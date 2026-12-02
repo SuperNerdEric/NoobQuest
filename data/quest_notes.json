@@ -241,6 +241,19 @@
    }
   ]
  },
+ "92872": {
+  "source": "Wowhead Forever quest 92872 comments, pasted by the user 2026-12-02: stand on the ledge behind Stromgarde Keep (17.6,71.9; also 19.8,71.3 and 16.0,64.3) and use the pouch; falling into the water fails it",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the Pouch of Tomb Dust from the cliff behind Stromgarde.",
+    "uiMap": 1417,
+    "x": 17.6,
+    "y": 71.9,
+    "minutes": 1.0
+   }
+  ]
+ },
  "93551": {
   "source": "Wowhead Forever comments",
   "replaces": [],
