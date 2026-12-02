@@ -28,7 +28,7 @@ function EQ.IsHardcore()
 	end
 	return false
 end
-EQ.STEP = { ACCEPT = 1, OBJ = 2, TURNIN = 3, FP = 4, SETHEARTH = 5, HEARTH = 6, GRIND = 7, BUY = 8, ABANDON = 9, DUNGEON = 10 }
+EQ.STEP = { ACCEPT = 1, OBJ = 2, TURNIN = 3, FP = 4, SETHEARTH = 5, HEARTH = 6, GRIND = 7, BUY = 8, ABANDON = 9, DUNGEON = 10, FLY = 11 }   -- FLY: shown only, from the nav route (Guide.FlightLine)
 
 -- do the bags hold at least n of an item? (C_Item.GetItemCount; nil-safe)
 function EQ.HaveItem(item, n)

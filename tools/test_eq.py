@@ -265,3 +265,22 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | 
 ''')
 print('shared kills:', _share)
 if not _share.startswith('ok'): sys.exit(1)
+
+# quest links: step lines and the quest log panel carry |Hquest links; plain text strips them
+_links = L.execute('''
+local G, UI = NoobQuest.Guide, NoobQuest.UI
+local fails = {}
+local s = G.steps[1]
+local verb, rest = G.Parts(s)
+if not (rest and rest:find("|Hquest:%d+:%-?%d+|h%[")) then fails[#fails+1] = "step text has no quest link: " .. tostring(rest) end
+if G.Plain(G.Describe(s)):find("|H", 1, true) then fails[#fails+1] = "Plain kept the link" end
+P.log[s[2]] = "accepted"; P.log[4402] = "done"; fire("QUEST_LOG_UPDATE")
+UI.ToggleQuests()
+local q = NoobQuestQuests
+if not (q and q:IsShown()) then fails[#fails+1] = "quest panel not shown" end
+local out = {}
+for id in pairs(NoobQuest.state.log) do out[#out+1] = G.Plain(G.QuestLink(id)) end
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. G.Plain(G.Describe(s)) .. " | log: " .. table.concat(out, ", ")
+''')
+print('quest links:', _links)
+if not _links.startswith('ok'): sys.exit(1)

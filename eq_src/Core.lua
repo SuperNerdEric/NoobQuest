@@ -22,6 +22,7 @@ EQ.defaults = {
 	replanEvery = 5,    -- re-plan in the background after this many turn-ins (the plan drifts as you level)
 	logcap = 40,        -- quest log size (Forever: 40); the plan never needs more slots than this
 	useCached = true,   -- follow the precomputed route while it fits; re-route otherwise
+	debugRoute = true,  -- chat lines when re-routing: the repaired guide route vs a fresh plan, which won and why (/nq debug)
 	autoNav = true,     -- point the navigation arrow at the current step
 	restBonus = 0,      -- extra XP multiplier from Well-Rested stacks (0.01 per stack)
 	maxSteps = 8,       -- steps shown in the window
@@ -250,7 +251,7 @@ end
 -- ------------------------------------------------------------------ state dump
 -- A snapshot of everything the planner sees, written to NoobQuestCharDB.dump (SavedVariables: saved on /reload or
 -- logout). Taken automatically after every plan and at logout; /nq dump takes one now.
-local function plainText(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+local function plainText(t) return (tostring(t or ""):gsub("|H[^|]*|h%[(.-)%]|h", "%1"):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 function EQ.Dump(reason)
 	local st, G, R = EQ.state, EQ.Guide, EQ.Router
 	local d = { reason = reason, when = date and date("%Y-%m-%d %H:%M:%S") or "", level = st.level, faction = EQ.faction,

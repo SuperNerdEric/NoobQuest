@@ -448,6 +448,30 @@ local function sharedKillShare(route)
 end
 R.SharedKillShare = sharedKillShare
 
+-- recheck every shared-kill pair after stops were removed or reordered (a seeded plan): a stop keeps its discount
+-- only while the stop before it still hunts the same monsters and its own quest is picked up before that
+local function copyStop(s)
+	local c = {}
+	for k, v in pairs(s) do c[k] = v end
+	return c
+end
+function R.Reglue(route, log)
+	local out, acc = {}, {}
+	for _, s0 in ipairs(route) do
+		local s = s0
+		if s.glued then s = copyStop(s0); s[4], s.full, s.glued = s0.full, nil, nil end
+		if s[1] == "accept" then acc[s[2]] = #out + 1 end
+		local q = EQ.Q[s[2]]
+		local names = q and not R.DungeonOf(q) and huntNames(s)
+		if names then
+			local w, g = sharedWork(out, #out + 1, s, s[3], names, log[s[2]] and 0 or acc[s[2]] or #out + 1)
+			if g then local c = copyStop(s); c[4], c.full, c.glued = w, s[4], true; s = c end
+		end
+		out[#out + 1] = s
+	end
+	return out
+end
+
 -- cheapest insertion of a quest's stops into a route copy, keeping their order (accept < objectives < turn-in) and
 -- starting no earlier than index lo0. Returns the new route, the added seconds, the index of the first and of the
 -- last inserted stop; nil if a stop cannot be placed.
@@ -527,6 +551,7 @@ local function questStops(id, q, inLog, logDone, pos)
 		local first = {}
 		for k, v in pairs(s[1]) do first[k] = v end
 		first[4] = first[4] + danger   -- charged at the first stop of the quest
+		first.danger = danger          -- R.Play counts only DANGER_REAL of it as time (the rest steers choices)
 		s[1] = first
 	end
 	return s
@@ -956,9 +981,96 @@ function R.PlanWindow(state, rules, region, opts)
 	end
 
 	R.blocked = false
+	local base, sinceRescore = 0, 0
+	if opts.seed then
+		-- start from a given route (the repaired guide route): drop the quests that no longer fit - done, skipped,
+		-- outside this rung's rules or the region, prerequisites not turned in before their pickup, picked up below
+		-- their level or above their window, stops out of order - until all that is left fits; then the greedy loop
+		-- below fills the gaps and extends it
+		route = R.Reglue(opts.seed, state.log)
+		local RANKS = { accept = 0, obj = 1, buy = 1, turnin = 2 }
+		R.seedDropped, R.seedWhy, R.seedEx = 0, {}, {}
+		local function drop(bad, id, why)
+			if not bad[id] then bad[id] = why end
+		end
+		for _ = 1, 25 do
+			scan()
+			local first, acc, bad, any, rank = {}, {}, {}, false, {}
+			for i, st in ipairs(route) do
+				local id = st[2]
+				if st[1] ~= "dungeon" then
+					if not first[id] then first[id] = i end
+					if st[1] == "accept" then acc[id] = i end
+					local rk = RANKS[st[1]] or 1
+					if rk < (rank[id] or -1) then drop(bad, id, "order"); any = true end
+					rank[id] = max(rank[id] or -1, rk)
+				end
+			end
+			for id, i0 in pairs(first) do
+				local q = Q[id]
+				local why = (not q or done[id] or skipped[id]) and "done" or (R.DungeonOf(q) and "dungeon") or nil
+				if not why then
+					-- a guide quest fits when any rung of the rule ladder allows it there (the guide was built with that
+					-- ladder; cached mode follows it by the same rule: Guide.lua fits())
+					local lo, hi = eligible(id, q)
+					local rules0 = rules
+					for _, rung in ipairs(R.Ladder()) do
+						rules = rung
+						local l2, h2 = eligible(id, q)
+						if l2 then lo, hi = min(lo or l2, l2), max(hi or h2, h2) end
+					end
+					rules = rules0
+					if lo and not state.log[id] then lo = lo - 0.2 end   -- the same slack as Guide.lua fits() (0.25)
+					if not lo then why = "rules"
+					else
+						if not state.log[id] then
+							local ok, after = prereqsPlanned(q, done, turnAt, state.log)
+							if not acc[id] then why = "no pickup"
+							elseif not ok or acc[id] <= (after or 0) then why = "prerequisite" end
+						end
+						local need = state.log[id] and lo - 0.05 or max(lo - 0.05, q[F.RL] or 1)
+						if not why and levels[i0] < need then
+							why = "level low"
+							if #R.seedEx < 4 then
+								R.seedEx[#R.seedEx + 1] = string.format("%s needs %.1f, plan has you %.1f there (guide had %.1f)",
+									q[F.NAME], need, levels[i0], route[i0].gl or 0)
+							end
+						end
+						if not why and levels[i0] > hi then why = "level high" end
+					end
+				end
+				if why then drop(bad, id, why); any = true end
+			end
+			if not any and not logFits(route) then   -- the quest log overflows: give up the latest pickup
+				local last
+				for id, i in pairs(acc) do if not last or i > acc[last] then last = id end end
+				if last then drop(bad, last, "log full"); any = true end
+			end
+			if not any then
+				local set = {}
+				for id in pairs(first) do set[id] = true end
+				if not R.RouteOk(route, done, state.log, set) then   -- a gated quest not offered at its pickup
+					local last
+					for id, i in pairs(first) do if gated[id] and (not last or i > first[last]) then last = id end end
+					if last then drop(bad, last, "not offered"); any = true end
+				end
+			end
+			if not any then break end
+			local r2 = {}
+			for _, st in ipairs(route) do
+				if st[1] == "dungeon" or not bad[st[2]] then r2[#r2 + 1] = st end
+			end
+			for _, why in pairs(bad) do R.seedDropped = R.seedDropped + 1; R.seedWhy[why] = (R.seedWhy[why] or 0) + 1 end
+			route = R.Reglue(r2, state.log)
+		end
+		for _, st in ipairs(route) do
+			if st[1] ~= "dungeon" and not planned[st[2]] then planned[st[2]] = true; nPlanned = nPlanned + 1 end
+		end
+		R.seedKept = nPlanned
+		base = routeCostFrom(pos, route)
+	end
 	scan()
 	rescore()
-	local base, sinceRescore = 0, 0
 	while nPlanned < lookahead and base < horizon do
 		R.progress = { string.format("Choosing quests (%d of up to %d)", nPlanned, lookahead), 0.05 + 0.85 * nPlanned / lookahead }
 		local best
@@ -1136,14 +1248,25 @@ function R.GrindRate(L)
 	return EQ.MobXP(L, max(1, L - 2)) * 2.2 / 60
 end
 
--- play a plan forward from the state: each leg by travel or the hearthstone (when off cooldown), work time, quest + kill
--- XP at turn-ins, run XP (and inside turn-ins) at dungeon stops. Returns cumulative {{seconds, xp}, ...}
+-- play a plan forward from the state: each leg by travel or the hearthstone (when off cooldown), work time, kill XP at
+-- the objective stops (each its share of the quest's kills by work; a glued stop only its extra kills), quest XP at
+-- turn-ins, run XP (and inside turn-ins) at dungeon stops. Returns cumulative {{seconds, xp}, ...}. Kill XP lands where
+-- the kills happen, so a cut at any time T sees the XP earned by then (comparing plans at a fixed time ahead).
 function R.Play(route, state, runQuests)
 	local db, Q = EQ.db, EQ.Q
 	local L, t, pos, xp, out = state.level, 0, state.pos, 0, {}
 	local hsIn = EQ.state.hsReady and 0 or max(0, (EQ.state.hsReadyAt or 0) - GetTime())
 	local bind = EQ.state.bind
-	local shared = sharedKillShare(route)
+	local work = {}
+	for _, st in ipairs(route) do
+		if st[1] == "obj" and not st.rep then work[st[2]] = (work[st[2]] or 0) + (st.full or st[4]) end
+	end
+	local function killXP(q, id, lv)
+		if state.logDone[id] then return 0 end
+		local k = 0
+		for _, kk in ipairs(q[F.KILLS] or {}) do k = k + kk[1] * EQ.MobXP(floor(lv), kk[2]) end
+		return k * (state.log[id] and leftShare(id, q, state.logDone[id]) or 1)
+	end
 	for _, st in ipairs(route) do
 		tick()
 		local leg = EQ.Travel.Seconds(pos, st[3])
@@ -1151,16 +1274,15 @@ function R.Play(route, state, runQuests)
 			local h = EQ.Travel.HS_CAST + EQ.Travel.Seconds(bind, st[3])
 			if h + 60 < leg then leg, hsIn = h, t + 3600 end
 		end
-		t = t + leg + st[4]; pos = st[3]
+		t = t + leg + st[4] - (1 - R.DANGER_REAL) * (st.danger or 0); pos = st[3]
 		local dxp = 0
 		local q = Q[st[2]]
-		if st[1] == "turnin" and q then
+		if st[1] == "obj" and q and not st.rep and work[st[2]] then
+			local full = st.full or st[4]
+			dxp = killXP(q, st[2], L) * full / max(work[st[2]], 1) * (st.glued and st[4] / full or 1)
+		elseif st[1] == "turnin" and q then
 			dxp = EQ.QuestXP(floor(L), q[F.QL] > 0 and q[F.QL] or floor(L), q[F.XP], db.restBonus)
-			if not state.logDone[st[2]] then
-				local kills = 0
-				for _, k in ipairs(q[F.KILLS] or {}) do kills = kills + k[1] * EQ.MobXP(floor(L), k[2]) end
-				dxp = dxp + kills * (1 - (shared[st[2]] or 0))
-			end
+			if not work[st[2]] then dxp = dxp + killXP(q, st[2], L) end   -- no objective stop left: kills come with it
 		elseif st[1] == "dungeon" then
 			dxp = EQ.DungeonRunXP(st[2], L)
 			for _, qid in ipairs((runQuests and runQuests[st[2]]) or {}) do
@@ -1182,6 +1304,19 @@ local function xpAt(curve, T)
 		pt, px = c[1], c[2]
 	end
 	return px
+end
+
+-- projected XP SCORE_HOURS ahead when a plan is played from this state; a plan that ends sooner is followed by
+-- grinding at the level it ends on. Forward only (static quest/monster XP and travel times, no past pace).
+R.SCORE_HOURS = 6
+R.DANGER_REAL = 0.3   -- share of a danger charge that is real time (detours, extra pulls); same as tools/router.py
+function R.Score(route, state, runQuests)
+	local T = R.SCORE_HOURS * 3600
+	local c = R.Play(route, state, runQuests)
+	if #c == 0 then return R.GrindRate(state.level) * T, 0 end
+	local x, e = xpAt(c, T), c[#c]
+	if e[1] < T then x = x + R.GrindRate(EQ.AddXP(state.level, e[2])) * (T - e[1]) end
+	return x, e[1]
 end
 
 -- With dungeons on: plan the questing-only alternative from this state, plan again with runs allowed (a run must beat
@@ -1209,6 +1344,118 @@ function R.PlanPair(state, rules, region)
 	if keep then return with end
 	R.dropped, R.runQuests, R.blocked = bDrop, bRun, bBlocked
 	return base
+end
+
+-- The guide route (Data/Route_*.lua, built offline with ruin-and-recreate) as a seed for this character: start where
+-- the guide is about 2 levels below us (quests we skipped there may still pay), take its next `lookahead` quests in
+-- the guide's order, leave out what we completed or skipped and dungeon quests (their runs are planned live), and
+-- rebuild each quest's stops from our state (only what is left for a quest in the log). PlanWindow then drops what
+-- does not fit and fills the gaps greedily. Returns seed stops and {entry, entryLevel, quests} or nil.
+R.SEED_LEVELS = 3
+function R.CachedSeed(state)
+	local rows, STEP = EQ.Route, EQ.STEP
+	if not rows or #rows == 0 then return nil end
+	local entry
+	for i, s in ipairs(rows) do if (s[6] or 0) >= state.level - 2 then entry = i; break end end
+	if not entry then return nil end
+	local info, order, cap = {}, {}, EQ.db.lookahead or 200
+	for i = entry, #rows do
+		local s = rows[i]
+		if (s[6] or 0) > state.level + R.SEED_LEVELS then break end   -- the guide's next few levels; greedy extends it
+		local t, id = s[1], s[2]
+		if t == STEP.ACCEPT or t == STEP.OBJ or t == STEP.TURNIN or t == STEP.BUY then
+			local e = info[id]
+			if not e and #order < cap then e = { obj = {} }; info[id] = e; order[#order + 1] = id end
+			if e then
+				if t == STEP.ACCEPT then e.acc = e.acc or i
+				elseif t == STEP.TURNIN then e.turn = e.turn or i
+				else e.obj[#e.obj + 1] = i end
+			end
+		end
+	end
+	local seed, kept = {}, 0
+	for _, id in ipairs(order) do
+		local q, e = EQ.Q[id], info[id]
+		local inLog = state.log[id]
+		if q and e.turn and (inLog or e.acc) and not state.completed[id] and not EQ.char.skipped[id] and not R.DungeonOf(q) then
+			local used, k = {}, 0
+			for _, st in ipairs(questStops(id, q, inLog, state.logDone[id], state.pos)) do
+				local at
+				if st[1] == "accept" then at = e.acc
+				elseif st[1] == "turnin" then at = e.turn
+				else   -- the guide row of the same objective (by name), else the next unused objective row of the quest
+					local name = st[5] and st[5][12]
+					if name and name ~= "" then
+						for _, ri in ipairs(e.obj) do if not used[ri] and rows[ri][15] == name then at = ri; break end end
+					end
+					if not at then for _, ri in ipairs(e.obj) do if not used[ri] then at = ri; break end end end
+					if at then used[at] = true else at = e.turn - 0.5 end
+				end
+				k = k + 1
+				st.gl = rows[floor(at)] and rows[floor(at)][6]   -- the guide's level there (debug lines)
+				seed[#seed + 1] = { at, k, st }
+			end
+			kept = kept + 1
+		end
+	end
+	table.sort(seed, function(a, b) if a[1] ~= b[1] then return a[1] < b[1] end return a[2] < b[2] end)
+	local out = {}
+	for i, s in ipairs(seed) do out[i] = s[3] end
+	return out, { entry = entry, entryLevel = rows[entry][6] or 0, quests = kept, considered = #order }
+end
+
+-- debug lines in chat (/nq debug toggles): which plan was picked and why
+local function dbg(fmt, ...)
+	if EQ.db.debugRoute then EQ.Print("|cff999999[route]|r " .. string.format(fmt, ...)) end
+end
+R.Debug = dbg
+
+-- The repaired guide route against the fresh greedy plan, same rules and region: both played forward from this state
+-- and judged by the XP projected SCORE_HOURS ahead. Never worse than greedy alone (by that projection).
+local function withRepaired(fresh, state, rules, region)
+	local seed, meta = nil, nil
+	if EQ.db.useCached and EQ.Route and #EQ.Route > 0 then seed, meta = R.CachedSeed(state) end
+	local t0 = GetTime()
+	local fs, fEnd = R.Score(fresh, state, R.runQuests)
+	local seenF, nF = {}, 0
+	for _, st in ipairs(fresh) do
+		if st[1] ~= "dungeon" and not seenF[st[2]] then seenF[st[2]] = true; nF = nF + 1 end
+	end
+	dbg("fresh greedy: %d quests, %d stops, %.0f XP projected in %d h (%.0f XP/h), plan %.1f h",
+		nF, #fresh, fs, R.SCORE_HOURS, fs / R.SCORE_HOURS, fEnd / 3600)
+	if not seed or #seed == 0 then
+		dbg("no guide route to repair (%s) - using fresh greedy", seed and "guide has nothing left from here" or "none for this character")
+		return fresh
+	end
+	local fDrop, fRun, fBlocked = R.dropped, R.runQuests, R.blocked
+	local opts = { seed = seed }
+	if EQ.db.includeDungeons then opts.rate = R.GrindRate(state.level) else opts.noDungeons = true end
+	R.stage = (R.stage or "") .. ", repairing the guide route"
+	local rep = R.PlanWindow(state, rules, region, opts)
+	local kept, dropped = R.seedKept or 0, R.seedDropped or 0
+	local rs, rEnd = R.Score(rep, state, R.runQuests)
+	local seen, nQ = {}, 0
+	for _, st in ipairs(rep) do
+		if st[1] ~= "dungeon" and not seen[st[2]] then seen[st[2]] = true; nQ = nQ + 1 end
+	end
+	local gain = 100 * (rs - fs) / max(fs, 1)
+	local whys = {}
+	for why, n in pairs(R.seedWhy or {}) do whys[#whys + 1] = why .. " " .. n end
+	table.sort(whys)
+	if #whys > 0 then dbg("guide quests dropped: %s", table.concat(whys, ", ")) end
+	for _, ex in ipairs(R.seedEx or {}) do dbg("  e.g. %s", ex) end
+	dbg("repaired guide: entry step %d (guide level %.1f, you %.1f); of the guide's next %d quests %d usable, %d kept, %d dropped as not fitting; plan %d quests (%d from the guide, %d added by greedy), %d stops, %.0f XP projected in %d h (%.0f XP/h), plan %.1f h",
+		meta.entry, meta.entryLevel, state.level, meta.considered, meta.quests, kept, dropped, nQ, kept, nQ - kept, #rep,
+		rs, R.SCORE_HOURS, rs / R.SCORE_HOURS, rEnd / 3600)
+	if rs > fs then
+		dbg("picked |cff33ff33repaired guide|r: %+.1f%% projected XP over fresh greedy (compared in %.1f s)", gain, GetTime() - t0)
+		R.picked = "repaired"
+		return rep
+	end
+	dbg("picked |cff33ff33fresh greedy|r: repaired guide projects %+.1f%% (compared in %.1f s)", gain, GetTime() - t0)
+	R.picked = "fresh"
+	R.dropped, R.runQuests, R.blocked = fDrop, fRun, fBlocked
+	return fresh
 end
 
 function R.Plan(state)
@@ -1239,6 +1486,10 @@ function R.Plan(state)
 					R.stage = R.stage .. ", after abandoning " .. #abandon
 					route = R.PlanPair(s2, rules, region or nil)
 				end
+			end
+			if #route > 0 and not (abandon and #abandon > 0) then
+				dbg("planning at level %.2f (%s)", state.level, R.stage or "")
+				route = withRepaired(route, state, rules, region or nil)
 			end
 			if #route > 0 then
 				R.lastRoute = route   -- the stops behind the steps (tests check the shared-kill pairs on it)

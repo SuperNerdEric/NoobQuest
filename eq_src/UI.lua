@@ -30,6 +30,52 @@ local function text(parent, font, justify)
 	return fs
 end
 
+-- ------------------------------------------------------------------ quest links
+-- Quest names in the windows are the game's quest links: hover shows the quest tooltip, click opens it, shift-click
+-- puts the link in the chat box (like the quest log and chat do).
+local function questTooltipFallback(id)
+	local q = EQ.Q[id]
+	local F = EQ.F
+	GameTooltip:SetText((q and q[F.NAME]) or ("Quest " .. id), 1, 0.82, 0)
+	if q then GameTooltip:AddLine("Level " .. tostring(q[F.QL]) .. " (requires " .. tostring(q[F.RL]) .. ")", 1, 1, 1) end
+	local prog = EQ.state.progress and EQ.state.progress[id]
+	if EQ.state.logDone and EQ.state.logDone[id] then
+		GameTooltip:AddLine("Ready to turn in", 0, 1, 0)
+	elseif prog and #prog > 0 then
+		for _, o in ipairs(prog) do
+			local c = o.finished and 0.5 or 1
+			GameTooltip:AddLine(o.text, c, c, c)
+		end
+	elseif q and q[F.TEXT] and q[F.TEXT] ~= "" then
+		GameTooltip:AddLine(q[F.TEXT], 1, 1, 1, true)
+	end
+end
+
+local function linkEnter(self, link)
+	if GameTooltip:IsForbidden() then return end
+	GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+	local ok = pcall(GameTooltip.SetHyperlink, GameTooltip, link)
+	if not ok or GameTooltip:NumLines() == 0 then
+		local id = tonumber(tostring(link):match("^quest:(%d+)"))
+		if not id then GameTooltip:Hide(); return end
+		questTooltipFallback(id)
+	end
+	GameTooltip:Show()
+end
+local function linkLeave() GameTooltip:Hide() end
+local function linkClick(self, link, text, button)
+	-- shift-click with the chat box open: insert the link; otherwise the game's own handling (quest tooltip)
+	if IsModifiedClick and IsModifiedClick("CHATLINK") and ChatEdit_InsertLink and ChatEdit_InsertLink(text) then return end
+	pcall(SetItemRef, link, text, button, self)
+end
+
+local function enableLinks(f)
+	f:SetHyperlinksEnabled(true)
+	f:SetScript("OnHyperlinkEnter", linkEnter)
+	f:SetScript("OnHyperlinkLeave", linkLeave)
+	f:SetScript("OnHyperlinkClick", linkClick)
+end
+
 -- ------------------------------------------------------------------ main window
 local main, lines, status, title
 -- Each step line: a small secure button holding the verb ("Accept", "Turn in", "Kill" ...) and the rest of the text
@@ -67,6 +113,7 @@ end
 local function buildMain()
 	main = panel("NoobQuestFrame", WIDTH + 20, 120 + 10 * SLOT_H)
 	main:SetPoint("RIGHT", UIParent, "RIGHT", -60, 60)
+	enableLinks(main)
 	-- a frame holding secure buttons cannot be moved in combat
 	main:SetScript("OnDragStart", function(self) if not InCombatLockdown() then self:StartMoving() end end)
 	title = text(main, "GameFontNormal")
@@ -75,14 +122,16 @@ local function buildMain()
 	status:SetPoint("TOPLEFT", 10, -24); status:SetWidth(WIDTH)
 	lines = {}
 	for i = 1, 10 do lines[i] = lineButton(i) end
-	local skip = button(main, "Skip", 70, function() EQ.Guide.Skip() end)
+	local skip = button(main, "Skip", 52, function() EQ.Guide.Skip() end)
 	skip:SetPoint("BOTTOMLEFT", 8, 8)
-	local reroute = button(main, "Re-route", 80, function() EQ.Guide.ForceReroute() end)
+	local reroute = button(main, "Re-route", 72, function() EQ.Guide.ForceReroute() end)
 	reroute:SetPoint("LEFT", skip, "RIGHT", 4, 0)
-	local cached = button(main, "Guide", 64, function() EQ.Guide.UseCached() end)
+	local cached = button(main, "Guide", 54, function() EQ.Guide.UseCached() end)
 	cached:SetPoint("LEFT", reroute, "RIGHT", 4, 0)
-	local opts = button(main, "Settings", 80, function() UI.ToggleSettings() end)
-	opts:SetPoint("LEFT", cached, "RIGHT", 4, 0)
+	local quests = button(main, "Quests", 62, function() UI.ToggleQuests() end)
+	quests:SetPoint("LEFT", cached, "RIGHT", 4, 0)
+	local opts = button(main, "Settings", 70, function() UI.ToggleSettings() end)
+	opts:SetPoint("LEFT", quests, "RIGHT", 4, 0)
 end
 
 local function hearthText()
@@ -94,6 +143,7 @@ local function hearthText()
 end
 
 function UI.Update()
+	if UI.UpdateQuests then UI.UpdateQuests() end
 	if not main or not main:IsShown() then return end
 	local G = EQ.Guide
 	local lv = EQ.state.level or 1
@@ -109,6 +159,9 @@ function UI.Update()
 	end
 	local n = math.min(#lines, EQ.db.maxSteps)
 	local shown, seenObj, k = {}, {}, 1
+	-- the route to the current step takes a flight: that is what to do first, so it goes on top
+	local fly = G.FlightLine and G.FlightLine()
+	if fly then shown[1] = fly end
 	while #shown < n and G.steps[k] do
 		local s = G.steps[k]
 		local key = s[1] == EQ.STEP.OBJ and (s[2] .. ":" .. tostring(s[15] or "") .. ":" .. tostring(s[16] or "")) -- one line per objective / sub-step
@@ -182,6 +235,77 @@ function UI.Toggle()
 	if main:IsShown() then main:Hide(); EQ.db.hidden = true else main:Show(); EQ.db.hidden = false; UI.Update() end
 end
 
+-- ------------------------------------------------------------------ quest log panel
+-- Every quest in the log as a quest link, in plan order, with what the plan does with it.
+local qpanel, qrows, qtitle
+local QROW_H, QWIDTH = 15, 300
+local WHY = { value = "not worth it now", unsafe = "unsafe for you", place = "no known location",
+	hardcore = "means dying", rep = "reputation", repconflict = "reputation conflict", repneed = "needs reputation" }
+
+local function buildQuests()
+	qpanel = panel("NoobQuestQuests", QWIDTH + 20, 60)
+	qpanel:SetPoint("TOPRIGHT", main, "TOPLEFT", -4, 0)
+	qpanel:Hide()   -- new frames start shown; the toggle shows it
+	enableLinks(qpanel)
+	qtitle = text(qpanel, "GameFontNormal")
+	qtitle:SetPoint("TOPLEFT", 10, -8)
+	local hint = text(qpanel, "GameFontDisableSmall")
+	hint:SetPoint("TOPLEFT", 10, -24); hint:SetText("Hover for details, shift-click to link in chat")
+	qrows = {}
+	local close = CreateFrame("Button", nil, qpanel, "UIPanelCloseButton")
+	close:SetPoint("TOPRIGHT", 2, 2)
+	close:SetScript("OnClick", function() qpanel:Hide() end)
+end
+
+local function questRow(i)
+	if not qrows[i] then
+		local fs = text(qpanel)
+		fs:SetPoint("TOPLEFT", 10, -42 - (i - 1) * QROW_H); fs:SetWidth(QWIDTH); fs:SetWordWrap(false)
+		qrows[i] = fs
+	end
+	return qrows[i]
+end
+
+function UI.UpdateQuests()
+	if not qpanel or not qpanel:IsShown() then return end
+	local st, G, STEP = EQ.state, EQ.Guide, EQ.STEP
+	local first = {}   -- quest -> its first step in the plan
+	for k, s in ipairs(G.steps or {}) do
+		local t = s[1]
+		if (t == STEP.ACCEPT or t == STEP.OBJ or t == STEP.TURNIN) and not first[s[2]] then first[s[2]] = k end
+	end
+	local why = {}
+	for _, d in ipairs(EQ.Router.dropped or {}) do why[d[1]] = d[2] end
+	local ids = {}
+	for id in pairs(st.log or {}) do ids[#ids + 1] = id end
+	table.sort(ids, function(a, b)
+		local fa, fb = first[a] or 1e9, first[b] or 1e9
+		if fa ~= fb then return fa < fb end
+		return a < b
+	end)
+	for i, id in ipairs(ids) do
+		local note
+		if st.logDone and st.logDone[id] then note = "|cff00ff00ready to turn in|r"
+		elseif EQ.char.skipped and EQ.char.skipped[id] then note = "|cff999999skipped|r"
+		elseif first[id] then note = "|cff999999step " .. first[id] .. "|r"
+		elseif why[id] then note = "|cffff8040" .. (WHY[why[id]] or why[id]) .. "|r"
+		else note = "|cff999999not planned|r" end
+		if st.logDone and st.logDone[id] and first[id] then note = note .. " |cff999999(step " .. first[id] .. ")|r" end
+		local fs = questRow(i)
+		fs:SetText(G.QuestLink(id) .. "  " .. note)
+		fs:Show()
+	end
+	for i = #ids + 1, #qrows do qrows[i]:Hide() end
+	qtitle:SetText(string.format("Quest log (%d/%d)", st.logCount or #ids, EQ.db.logcap or 40))
+	qpanel:SetHeight(50 + math.max(1, #ids) * QROW_H)
+end
+
+function UI.ToggleQuests()
+	if not main then buildMain() end
+	if not qpanel then buildQuests() end
+	if qpanel:IsShown() then qpanel:Hide() else qpanel:Show(); UI.UpdateQuests() end
+end
+
 -- ------------------------------------------------------------------ settings window
 local settings
 local SLIDERS = {
@@ -213,6 +337,7 @@ local function buildSettings()
 	settings = panel("NoobQuestSettings", 360, 120 + #SLIDERS * 44 + #CHECKS * 26)
 	settings:SetPoint("CENTER")
 	settings:SetFrameStrata("DIALOG")
+	settings:Hide()   -- new frames start shown; the toggle shows it
 	local t = text(settings, "GameFontNormal"); t:SetPoint("TOPLEFT", 12, -10); t:SetText("NoobQuest settings")
 	local y = -40
 	for _, def in ipairs(SLIDERS) do
@@ -257,7 +382,9 @@ SlashCmdList.NOOBQUEST = function(msg)
 	msg = (msg or ""):lower()
 	if msg == "config" or msg == "settings" or msg == "options" then UI.ToggleSettings()
 	elseif msg == "reroute" then EQ.Guide.ForceReroute()
+	elseif msg == "debug" then EQ.db.debugRoute = not EQ.db.debugRoute; EQ.Print("route debug lines " .. (EQ.db.debugRoute and "on" or "off"))
 	elseif msg == "dump" then EQ.Dump("manual"); EQ.Print("state saved - /reload to write it to SavedVariables")
+	elseif msg == "quests" or msg == "log" then UI.ToggleQuests()
 	elseif msg == "skip" then EQ.Guide.Skip()
 	elseif msg == "guide" then EQ.Guide.UseCached()
 	elseif msg == "reset" then EQ.char.skipped = {}; EQ.char.routeIndex = 1; EQ.Guide.UseCached(); EQ.Print("skips and route position reset")
@@ -271,7 +398,7 @@ local function buildOptionsPage()
 	local t = text(o, "GameFontNormalLarge"); t:SetPoint("TOPLEFT", 16, -16); t:SetText("NoobQuest")
 	local d = text(o, "GameFontHighlight"); d:SetPoint("TOPLEFT", t, "BOTTOMLEFT", 0, -8); d:SetWidth(560)
 	d:SetText("Safety-first leveling router: picks, orders and re-routes quests for you.\n\n" ..
-		"Commands: /noobquest, /nq or /noobq (window), /nq config, /nq reroute, /nq skip, /nq guide, /nq reset.\n" ..
+		"Commands: /noobquest, /nq or /noobq (window), /nq config, /nq reroute, /nq skip, /nq guide, /nq reset, /nq debug, /nq quests.\n" ..
 		"(/eq is the game's own shortcut for /equip, so it cannot open NoobQuest.)")
 	local b1 = button(o, "Show / hide the NoobQuest window", 240, function() UI.Toggle() end)
 	b1:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -16)

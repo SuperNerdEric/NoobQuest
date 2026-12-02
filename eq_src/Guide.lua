@@ -18,6 +18,21 @@ local function questName(id)
 	return q and q[F.NAME] or ("quest " .. tostring(id))
 end
 
+-- the game's own quest link: hover shows the quest tooltip, shift-click puts it in chat. The client's GetQuestLink
+-- (localized name, difficulty colour) when it gives one, else built from our data like RXPGuides does.
+local function questLink(id)
+	if GetQuestLink then
+		local ok, link = pcall(GetQuestLink, id)
+		if ok and canaccessvalue and not canaccessvalue(link) then ok = false end   -- secret value
+		if ok and type(link) == "string" and link:find("|Hquest:", 1, true) then return link end
+	end
+	local q = EQ.Q[id]
+	local name = q and q[F.NAME] or (C_QuestLog and C_QuestLog.GetTitleForQuestID and C_QuestLog.GetTitleForQuestID(id))
+	if type(name) ~= "string" or name == "" then return questName(id) end
+	return string.format("|cffffff00|Hquest:%d:%d|h[%s]|h|r", id, q and q[F.QL] or -1, name)
+end
+G.QuestLink = questLink
+
 -- text for a step
 -- the step's verb ("Accept", "Turn in", "Kill", ...) and the rest of its text, for the clickable verb
 function G.Parts(s)
@@ -84,39 +99,44 @@ function G.Describe(s)
 		elseif q and EQ.HasBit(q[F.FLAGS], EQ.FLAG.escort) and not EQ.db.autoEscort then
 			extra = " |cffff8800- accept it yourself when your party is ready|r"   -- escorts start at once
 		end
-		return "Accept |cffffff00" .. questName(id) .. "|r" .. extra
+		return "Accept " .. questLink(id) .. extra
 	elseif t == STEP.OBJ then
 		local note = s[16] and EQ.Notes[id] and EQ.Notes[id].steps[s[16]]
-		if note then return note[1] .. " |cff999999(" .. questName(id) .. ")|r" end
+		if note then return note[1] .. " (" .. questLink(id) .. ")" end
 		local rep = s[17]
 		if type(rep) == "table" then   -- reputation farm: {faction, target, mob, kills}
 			local left = math.max(0, rep[2] - EQ.Rep(rep[1]))
 			local kills = rep[5] and rep[5] > 0 and math.ceil(left / rep[5]) or rep[4]
-			return "|cffffff00" .. questName(id) .. "|r: kill " .. tostring(rep[3]) .. " for reputation - "
+			return questLink(id) .. ": kill " .. tostring(rep[3]) .. " for reputation - "
 				.. left .. " to go (~" .. kills .. " kills)"
 		end
 		local q = EQ.Q[id]
 		local text = q and q[F.TEXT] or ""
 		local _, _, o = EQ.ObjProgress(id, s[15])
 		if o then text = o.text end   -- the client's own line, e.g. "Mottled Boar slain: 3/10"
-		return "Do |cffffff00" .. questName(id) .. "|r" .. (text ~= "" and (": " .. text) or "")
+		local w = G.Via(s)
+		if w then text = "|cff80c0ff" .. w[1] .. string.format(" (%.1f, %.1f)", w[3], w[4]) .. "|r first - " .. text end
+		return "Do " .. questLink(id) .. (text ~= "" and (": " .. text) or "")
 	elseif t == STEP.TURNIN then
 		local note = EQ.Notes[id]
-		return "Turn in |cffffff00" .. questName(id) .. "|r" .. ((note and note.turnin ~= "") and (" - " .. note.turnin) or "")
+		return "Turn in " .. questLink(id) .. ((note and note.turnin ~= "") and (" - " .. note.turnin) or "")
 	elseif t == STEP.FP then return "Get the flight path: " .. tostring(s[10])
+	elseif t == STEP.FLY then
+		return "Fly to |cff00ff00" .. tostring(s[10]) .. "|r" .. (s[19] and (" from " .. s[19]) or "")
+			.. (s[20] and (" (talk to " .. s[20] .. ")") or "")
 	elseif t == STEP.SETHEARTH then return "Set your Hearthstone at |cff00ff00" .. tostring(s[10]) .. "|r (talk to the innkeeper)"
 	elseif t == STEP.HEARTH then return "Use your Hearthstone to |cff00ff00" .. tostring(s[10] ~= "" and s[10] or "your bind point") .. "|r"
 	elseif t == STEP.BUY then
 		local n, item = s[13] or 1, (s[14] and s[14] ~= "") and s[14] or "the quest item"
 		return "Buy " .. (n > 1 and (n .. " x ") or "") .. "|cffffff00" .. item .. "|r" .. ((s[10] and s[10] ~= "") and (" " .. s[10]) or "")
-			.. " (for " .. questName(id) .. ")"
+			.. " (for " .. questLink(id) .. ")"
 	elseif t == STEP.DUNGEON then
 		local names = {}
-		for _, qid in ipairs(type(s[12]) == "table" and s[12] or {}) do names[#names + 1] = questName(qid) end
+		for _, qid in ipairs(type(s[12]) == "table" and s[12] or {}) do names[#names + 1] = questLink(qid) end
 		return "Run |cffff8040" .. tostring(s[10]) .. "|r (about " .. tostring(s[11]) .. " min with a group)"
 			.. (#names > 0 and (" for: " .. table.concat(names, ", ")) or "")
 	elseif t == STEP.ABANDON then
-		return "Abandon |cffff8040" .. questName(id) .. "|r - quest log full, not worth doing now"
+		return "Abandon " .. questLink(id) .. " - quest log full, not worth doing now"
 			.. (s[10] == "dungeon" and " (leads to a dungeon quest)" or "") .. " - Skip to keep it"
 	elseif t == STEP.GRIND then return tostring(s[10] ~= "" and s[10] or "Grind nearby monsters") .. " until the next quest opens up"
 	end
@@ -200,22 +220,118 @@ local function cachedSteps()
 end
 
 local function plain(text)
+	text = text:gsub("|H[^|]*|h%[(.-)%]|h", "%1")   -- quest links -> their name
 	text = text:gsub("|c%x%x%x%x%x%x%x%x", "")
 	text = text:gsub("|r", "")
 	return text
 end
 G.Plain = plain
 
+-- waypoints walked to before a quest's objectives (Data/Notes.lua 'via': cave entrances the straight arrow would
+-- miss, e.g. the Slag Pit under the Cauldron). G.viaDone[questID] = how many are reached; a waypoint counts once
+-- the player stands within VIA_YARDS of it, and reaching a later one counts the earlier ones too.
+local VIA_YARDS = 15
+G.viaDone = {}
+function G.Via(s)
+	if not s or s[1] ~= STEP.OBJ then return nil end
+	local note = EQ.Notes[s[2]]
+	local via = note and note.via
+	if not via then return nil end
+	local done, pos = G.viaDone[s[2]] or 0, EQ.state.pos
+	if pos then
+		for k = #via, done + 1, -1 do
+			local w = via[k]
+			local dx, dy = pos[2] - w[6], pos[3] - w[7]
+			if w[5] == pos[1] and dx * dx + dy * dy < VIA_YARDS * VIA_YARDS then done = k; break end
+		end
+		G.viaDone[s[2]] = done
+	end
+	return via[done + 1], done + 1
+end
+
+-- warm the nav library for the step after this one while it has nothing else to do: a route from this step's place
+-- to the next one's, thrown away. The walk from wherever you end up standing is still searched live, but the next
+-- place's map clusters, flight/boat plan and endpoint connections are already loaded by then.
+local prefetched
+local function prefetch()
+	local s = G.steps[1]
+	local api = ShortestPathForever and ShortestPathForever.API
+	if not s or s[3] == 0 or not (api and api.PlanRoute and api.JourneyState) or InCombatLockdown() then return end
+	local nxt
+	for k = 2, #G.steps do
+		local t = G.steps[k]
+		if t[3] ~= 0 and (t[3] ~= s[3] or abs(t[4] - s[4]) + abs(t[5] - s[5]) > 1) then nxt = t; break end
+	end
+	if not nxt then return end
+	local key = s[3] .. ":" .. s[4] .. ":" .. s[5] .. ">" .. nxt[3] .. ":" .. nxt[4] .. ":" .. nxt[5]
+	if key == prefetched then return end
+	local ok, state = pcall(api.JourneyState)
+	if not ok or not state or state.pending or state.settling then return end   -- the live arrow's search comes first
+	local started = pcall(api.PlanRoute, "NoobQuest-ahead", { map = s[3], x = s[4] / 100, y = s[5] / 100 },
+		{ map = nxt[3], x = nxt[4] / 100, y = nxt[5] / 100 }, function() end)
+	if started then prefetched = key end
+end
+
+-- lastNav is only set once the nav library took the destination: it refuses in combat, while it is still loading
+-- after login, on a taxi or in an instance. A refused one is sent again on the next refresh (every 2 s), so the
+-- arrow can no longer go missing until a /reload.
 local function navigate()
 	local s = G.steps[1]
 	if not s or not EQ.db.autoNav or s[3] == 0 then return end
-	local key = s[1] .. ":" .. s[2] .. ":" .. s[3]
-	if key == lastNav then return end
-	lastNav = key
+	local w, k = G.Via(s)
+	local key = s[1] .. ":" .. s[2] .. ":" .. s[3] .. ":" .. (w and k or 0)
 	local api = ShortestPathForever and ShortestPathForever.API
-	if api and api.Navigate and not InCombatLockdown() then
-		pcall(api.Navigate, "NoobQuest", s[3], s[4] / 100, s[5] / 100, plain(G.Describe(s)))
+	if key == lastNav then
+		-- ours, but gone for a reason other than arriving (another addon took it, or a failed search): send it again
+		if api and api.CurrentStop and api.Ended and not InCombatLockdown() then
+			local okS, stop = pcall(api.CurrentStop, "NoobQuest")
+			local okE, why = pcall(api.Ended, "NoobQuest")
+			if okS and okE and not stop and why and why ~= "arrived" and why ~= "replaced" and why ~= "cancelled" then
+				lastNav = nil
+			end
+		end
+		if key == lastNav then prefetch(); return end
 	end
+	if not (api and api.Navigate) or InCombatLockdown() then return end
+	local ok, accepted
+	if w then ok, accepted = pcall(api.Navigate, "NoobQuest", w[2], w[3] / 100, w[4] / 100, w[1])
+	else ok, accepted = pcall(api.Navigate, "NoobQuest", s[3], s[4] / 100, s[5] / 100, plain(G.Describe(s))) end
+	if ok and accepted then lastNav = key end
+end
+
+-- the flight in the nav library's current route, as a step row for the overlay: "Fly to <destination>", the verb
+-- targets and marks the flight master. nil when the route to the current step has no flight in it.
+local function nearestNode(place)
+	local cont, wx, wy = EQ.WorldFromMap(place.map, place.x, place.y)
+	if not cont then return nil end
+	local best, bd = nil, 80 * 80
+	for _, n in ipairs(EQ.W.nodes or {}) do   -- {id, continent, x, y, name, faction, flightMaster}
+		if n[2] == cont then
+			local dx, dy = n[3] - wx, n[4] - wy
+			local d = dx * dx + dy * dy
+			if d < bd then best, bd = n, d end
+		end
+	end
+	return best
+end
+
+function G.FlightLine()
+	local api = ShortestPathForever and ShortestPathForever.API
+	if not (api and api.Journey) or not G.steps[1] then return nil end
+	local ok, j = pcall(api.Journey)
+	if not ok or type(j) ~= "table" or j.owner ~= "NoobQuest" then return nil end
+	for _, leg in ipairs(j.legs or {}) do
+		if leg.mode == "flight" and leg.from and leg.to then
+			local from, to = nearestNode(leg.from), nearestNode(leg.to)
+			local dest = to and to[5] or (leg.text ~= "" and leg.text) or "the next flight point"
+			local row = { STEP.FLY, from and from[1] or 0, leg.from.map, leg.from.x * 100, leg.from.y * 100,
+				EQ.state.level, from and from[2] or -1, from and from[3] or 0, from and from[4] or 0, dest, 0 }
+			row[19] = from and from[5] or nil
+			if from and from[7] and from[7] ~= "" then row[20], row[21] = from[7], 0 end
+			return row
+		end
+	end
+	return nil
 end
 
 -- accept steps for quests closed for good (a quest done off the plan closed it, e.g. They Call Him Smiling Jim once
@@ -227,7 +343,7 @@ local function dropUnoffered(steps)
 		if s[1] == STEP.ACCEPT and not st.log[id] and not st.completed[id] and not EQ.char.skipped[id]
 			and EQ.Router.ClosedForGood(id) then
 			EQ.char.skipped[id] = true; any = true
-			EQ.Print(questName(id) .. " is no longer offered (a quest you completed closed it) - left out")
+			EQ.Print(questLink(id) .. " is no longer offered (a quest you completed closed it) - left out")
 		end
 	end
 	return any
@@ -286,14 +402,14 @@ function G.Replan()
 			local id, why = d[1], d[2]
 			if not G.toldDropped[id] and not abandoning[id] then
 				G.toldDropped[id] = true
-				if why == "place" then noplace[#noplace + 1] = questName(id)
-				elseif why == "unsafe" then unsafe[#unsafe + 1] = questName(id)
-				elseif why == "hardcore" then hardcore[#hardcore + 1] = questName(id)
+				if why == "place" then noplace[#noplace + 1] = questLink(id)
+				elseif why == "unsafe" then unsafe[#unsafe + 1] = questLink(id)
+				elseif why == "hardcore" then hardcore[#hardcore + 1] = questLink(id)
 				elseif why == "rep" or why == "repconflict" or why == "repneed" then
-					rep[#rep + 1] = questName(id) .. (why == "repconflict" and " (would cost reputation a quest in your log needs)"
+					rep[#rep + 1] = questLink(id) .. (why == "repconflict" and " (would cost reputation a quest in your log needs)"
 						or why == "repneed" and " (reputation too low to continue)" or " (reputation out of reach safely)")
-				elseif EQ.DungeonChain[id] then dungeon[#dungeon + 1] = questName(id)
-				else low[#low + 1] = questName(id) end
+				elseif EQ.DungeonChain[id] then dungeon[#dungeon + 1] = questLink(id)
+				else low[#low + 1] = questLink(id) end
 			end
 		end
 		if #low > 0 then EQ.Print("not planned (not worth the time at your level now): " .. table.concat(low, ", ")) end
@@ -316,10 +432,10 @@ function G.Skip()
 		EQ.Print("skipped the " .. tostring(s[10]) .. " run and its quests")
 	elseif s[1] == STEP.ABANDON then
 		EQ.char.keepInLog[s[2]] = true   -- the player keeps it: never suggest abandoning it again
-		EQ.Print("keeping " .. questName(s[2]) .. " - it will not be suggested for abandoning again")
+		EQ.Print("keeping " .. questLink(s[2]) .. " - it will not be suggested for abandoning again")
 	elseif s[1] == STEP.ACCEPT or s[1] == STEP.OBJ or s[1] == STEP.TURNIN then
 		EQ.char.skipped[s[2]] = true
-		EQ.Print("skipped " .. questName(s[2]))
+		EQ.Print("skipped " .. questLink(s[2]))
 	end
 	table.remove(G.steps, 1)
 	if G.mode == "cached" then EQ.char.routeIndex = (EQ.char.routeIndex or 1) + 1 end
@@ -338,7 +454,7 @@ function G.CheckStartItems()
 		if not seenStart[id] and not st.completed[id] and not st.log[id] and EQ.HaveItem(item, 1) then
 			seenStart[id] = true
 			if EQ.Router.Usable(EQ.Q[id]) then
-				EQ.Print("looted " .. (EQ.Q[id][F.SITEMNAME] or "an item") .. " - it starts " .. questName(id) .. "; re-planning")
+				EQ.Print("looted " .. (EQ.Q[id][F.SITEMNAME] or "an item") .. " - it starts " .. questLink(id) .. "; re-planning")
 				if G.mode == "cached" then G.mode = "live"; G.steps = {} end
 				if not EQ.Router.Busy() then G.Replan() end
 				return

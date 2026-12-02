@@ -1139,3 +1139,48 @@ User downloaded the Wowhead Forever pages for notes/wowhead_links.txt (Downloads
   Only these 71 faction rows changed. Raids and multi-dungeon quests (Anthion, Saving the Best, Three Kings...) left out.
   Check: Troll Mage --dungeons batches A Lesson in Literacy into Zul'Farrak and Shards of the Felvine into Dire Maul.
   The cached *_D guide routes (Warrior) were not rebuilt; the live router picks the tags up.
+
+## Shared kills, repaired guide route vs fresh greedy, offline ruin-and-recreate (2026-12-01)
+- Shared kills (Router.lua + router.py): an objective stop placed right after another quest's stop on the same monsters
+  (<= 60 s apart, its quest picked up before) costs only max(own - other, 25% own, 15 s); the pair is glued (never split
+  or moved), its kill XP counted once (scan, value, play/R.Play, execute). Offline effect is inside greedy noise.
+- Greedy noise: min-vs-grind 0.35 -> 0.36 moves hours-to-60 by -1.4..+3.8 h per race. Compare many races, not one.
+- play() now mirrors execute() (kill XP at objective stops, only DANGER_REAL of danger as time): it was 20-40% low per
+  window (RCHECK=1 prints executed vs projected). Lua R.Play got the same two fixes.
+- router.py --lns N: per window, ruin (around a spot / a stretch / random few of the head) + randomized greedy recreate
+  (plan_lookahead seed=, noise=), kept if the XP projected SCORE_H (6) h ahead is higher. Forward only, no past pace.
+  To level 30, 10 races: lns 30 ~ -0.2 h (noise), lns 100 -0.6 h avg (-1.4%), 8 of 9 better. build_routes.py runs all
+  20 routes in parallel (12 cores).
+- Live (Router.lua R.Plan -> withRepaired): every plan also builds the guide route repaired for this character
+  (R.CachedSeed: guide from ~2 levels below us to 3 above, done/skipped/dungeon quests out, stops rebuilt from our
+  state; PlanWindow opts.seed drops what does not fit - a guide quest fits if any ladder rung allows it, as Guide.fits
+  - then greedy fills/extends) and keeps whichever projects more XP 6 h ahead (R.Score). Debug lines in chat
+  (/nq debug, default on): both plans' projections, what the repair dropped and why, which won.
+- tools/test_repair.py: characters who followed the guide to level X skipping a share of it; prints the debug lines.
+  Before the route rebuild: repaired wins 2 of 8 (Dwarf 18 +2.1%, Troll 35 +23.5%), fresh greedy the rest (-6..-23%).
+
+## Quest links in the window + quest log panel (2026-12-01)
+User: quest names should be the game's quest links (tooltip on hover, shift-click links them in chat).
+- Forever has native quest links (Questie's ChatFilter matches |Hquest:id:level|h; EllesmereUI uses GetQuestLink(questID)).
+- Guide.QuestLink(id): GetQuestLink(id) when it returns a link (pcall, secret-value check), else built like RXPGuides:
+  |cffffff00|Hquest:id:level|h[name]|h|r. Every quest name in step text and NoobQuest chat lines is a link now.
+  G.Plain / Core plainText strip links to their name (arrow titles, dumps, test output).
+- UI.lua: main window and quest panel SetHyperlinksEnabled; enter = GameTooltip:SetHyperlink (fallback: our name,
+  level, log objectives), click = ChatEdit_InsertLink on shift with chat open, else SetItemRef.
+- "Quests" button (/nq quests): panel left of the window, every log quest as a link in plan order with
+  ready to turn in / step N / skipped / why not planned (R.dropped reason).
+- Fix: the settings window and new panel start hidden (new frames are shown, so the first toggle hid them).
+- test_eq.py "quest links" check. Not verified in the client yet.
+
+## Arrow retry, next-leg prefetch, Fly line (2026-12-01)
+User: the arrow sometimes never shows until /reload; precompute the next path when idle; show flights as a step.
+- Guide.lua navigate(): lastNav was set before API.Navigate, which refuses in combat, while Nav loads after login, on a
+  taxi or in an instance - the step then never got its arrow. Now set only when Navigate returns true (retried every
+  2 s refresh), and cleared when our journey ended for a reason other than arrived/replaced/cancelled.
+- prefetch(): when JourneyState is neither pending nor settling, API.PlanRoute("NoobQuest-ahead") from this step's
+  place to the next one's, result discarded: warms the next area's grids, flight/boat plan and endpoint costs. The
+  walk from the player's real position is still searched live (it cannot be known ahead). Not measured in the client.
+- STEP.FLY (shown only): G.FlightLine() reads API.Journey(); a "flight" leg in our journey becomes a top line
+  "Fly to <dest> from <node> (talk to <flight master>)", matched to W.nodes within 80 yd; the verb targets + stars him.
+- Checked offline with a stubbed Nav API (refuse -> retry, no resend while alive/after arrival, resend after error,
+  fly line text/target, other owner ignored). Not verified in the client yet.

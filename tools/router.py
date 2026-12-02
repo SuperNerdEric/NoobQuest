@@ -7,9 +7,13 @@ Rules (user spec, all overridable on the command line and later in the addon GUI
   - if nothing fits: loosen (guard 15->5 yd, below 8->12, above 0->1), only then grind
 Planning: rolling-horizon cheapest insertion with precedence (accept < objectives < turn-in), projected level along
 the route for eligibility, quest-log cap, travel via walking / known flight paths / boats-zeppelins / hearthstone.
-Usage: python -I router.py H Orc [--to 30] [--horizon 90] [--above 0] [--below 8] [--guard 15]
+Each window's plan can then be improved by ruin-and-recreate (--lns N iterations; see lns()), judged only by the XP
+the plan projects from the current state (play() mirrors execute()). Shared kills: an objective stop right after
+another quest's stop on the same monsters costs only the extra work (see Stop / shared_work).
+Usage: python -I router.py H Orc [--to 30] [--lns 60] [--lns-log] [--score-hours 6] [--above 0] [--below 8] [--guard 15]
+All routes at once, on every core: python -I build_routes.py
 """
-import json, math, os, re, sys, time
+import json, math, os, random, re, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import qdb, xpmath
@@ -572,7 +576,8 @@ def improve(route, pos0, tr, rounds=3):
 def execute(st, QP, tr, route, upto_s, max_turnins=None):
     """walk the route until upto_s seconds elapsed (always finishing accept/turnin stops)."""
     t0 = st.t; nturn = 0
-    for k, qid, pt, w in route:
+    for stop in route:
+        k, qid, pt, w = stop
         if (st.t - t0 > upto_s or (max_turnins is not None and nturn >= max_turnins)) and k != 'turnin': break
         if st.level >= TO: break          # the target level is reached: the rest of the plan is not walked
         if k == 'dungeon':
@@ -637,6 +642,9 @@ def execute(st, QP, tr, route, upto_s, max_turnins=None):
                     # and kill XP use the same share (the planned stop time could be 15 s for hundreds of kills)
                     st.t += obj_work(o, hit[1]) - w
                 kx = obj_kill_xp(o, st.level)
+                if getattr(stop, 'glued', False):   # shared kills: their XP came with the stop before (counted once)
+                    kx *= 1 - (stop.full - stop[3]) / max(stop.full, 1.0)
+                    st.shared_s = getattr(st, 'shared_s', 0.0) + stop.full - stop[3]
                 st.xp_src['kill'] += kx; st.add_xp(kx)
                 r = o.get('rep')
                 if r:   # the farm reached the target; the same kills cost standing with the other side
@@ -721,6 +729,72 @@ def kill_xp_total(qp, L, skip=()):
     return sum(obj_kill_xp(o, L) for p, l, ws, o in qp.obj if id(o) not in skip)
 
 
+class Stop(tuple):
+    """a route stop (kind, qid, point, work seconds) that unpacks like the plain 4-tuples, plus shared-kill facts:
+    names = monsters an objective stop hunts (None otherwise); glued = it doubles up with the stop before it (same
+    monsters, same camp, its quest picked up before that stop), so work is only the extra; full = its own work."""
+    def __new__(cls, t, names=None, full=None, glued=False):
+        s = super().__new__(cls, t)
+        s.names, s.full, s.glued = names, full, glued
+        return s
+
+
+SHARE_SECONDS = 60.0    # the two stops are at most this far apart (travel seconds); same as Router.lua
+SHARE_MIN = 0.25        # a glued stop still costs at least this share of its own work (extra drops, looting)
+
+
+def hunt_names(o):
+    """the monsters a kill/loot objective targets (top 3 by drop rate, as the addon targets them), else None"""
+    if o.get('rep') or o.get('buy') or not o.get('mobs'): return None
+    ms = sorted(o['mobs'], key=lambda m: -(m.get('dropRate') or 0))
+    n = frozenset(list(dict.fromkeys(m['name'] for m in ms if m.get('name')))[:3])
+    return n or None
+
+
+def shared_work(r, i, sp, acc, tr):
+    """seconds stop sp costs at index i of r: its own work, or only the extra work when it doubles up with r[i-1]
+    (acc: index of its quest's accept in r, -1 when already in the log). Returns (seconds, glued)."""
+    names = getattr(sp, 'names', None)
+    if not names or i - 1 <= acc: return sp[3], False
+    ps = r[i - 1]
+    pn = getattr(ps, 'names', None)
+    if not pn or ps[1] == sp[1] or not (names & pn) or tr.seconds(ps[2], sp[2]) > SHARE_SECONDS: return sp[3], False
+    w = max(15.0, SHARE_MIN * sp[3], sp[3] - (ps.full or ps[3]))
+    return (w, True) if w < sp[3] else (sp[3], False)
+
+
+def unglue(s):
+    """a stop with its own full work again"""
+    if not getattr(s, 'glued', False): return s
+    return Stop((s[0], s[1], s[2], s.full), s.names)
+
+
+def reglue(route, log, tr):
+    """recheck every shared-kill pair after stops were removed or moved: a glued stop keeps its discount only while
+    the stop before it still hunts the same monsters (and its quest is picked up before it)"""
+    out, acc = [], {}
+    for s in route:
+        s = unglue(s)
+        if s[0] == 'accept': acc[s[1]] = len(out)
+        if getattr(s, 'names', None):
+            a = -1 if s[1] in log else acc.get(s[1], len(out))
+            w, g = shared_work(out, len(out), s, a, tr)
+            if g: s = Stop((s[0], s[1], s[2], w), s.names, s[3], True)
+        out.append(s)
+    return out
+
+
+def shared_share(route):
+    """quest id -> share of its kill XP its glued stops got from the stop before them (counted once, there)"""
+    work, saved = {}, {}
+    for s in route:
+        if s[0] == 'obj':
+            full = getattr(s, 'full', None) or s[3]
+            work[s[1]] = work.get(s[1], 0.0) + full
+            if getattr(s, 'glued', False): saved[s[1]] = saved.get(s[1], 0.0) + full - s[3]
+    return {q: v / max(work[q], 1.0) for q, v in saved.items()}
+
+
 def near_positions(route, p, lo):
     n = len(route)
     if n - lo < 2 * NEAR_K + 2:
@@ -741,26 +815,37 @@ def near_positions(route, p, lo):
 
 def insert_stops(route, stops, pos0, tr, lo0, hi0=None):
     """cheapest insertion keeping the stops' order, from index lo0 (0-based) and, if hi0 is given, before the stop
-    now at index hi0 (a dungeon run the stops must precede). Returns (route, added s, first, last)."""
+    now at index hi0 (a dungeon run the stops must precede). A stop that doubles up with the stop before it (shared
+    kills) costs only its extra work and is glued there; a glued pair is never split. Returns (route, added s,
+    first, last)."""
     r = list(route); lo = lo0; add = 0.0; first = None; hi = hi0
+    acc = -1
     for sp in stops:
-        bi, bc = None, math.inf
+        bi, bc, bw = None, math.inf, None
         for i in near_positions(r, sp[2], lo):
             if hi is not None and i > hi: continue
+            if i < len(r) and getattr(r[i], 'glued', False): continue
             prev = r[i - 1][2] if i > 0 else pos0
             nxt = r[i][2] if i < len(r) else None
-            c = tr.seconds(prev, sp[2]) + sp[3] + ((tr.seconds(sp[2], nxt) - tr.seconds(prev, nxt)) if nxt else 0)
-            if c < bc: bi, bc = i, c
+            w, g = shared_work(r, i, sp, acc, tr)
+            c = tr.seconds(prev, sp[2]) + w + ((tr.seconds(sp[2], nxt) - tr.seconds(prev, nxt)) if nxt else 0)
+            if c < bc: bi, bc, bw = i, c, (w if g else None)
         if bi is None or bc == math.inf: return None
+        if bw is not None: sp = Stop((sp[0], sp[1], sp[2], bw), sp.names, sp[3], True)
+        if sp[0] == 'accept': acc = bi
         r.insert(bi, sp); lo = bi + 1; add += bc
         if hi is not None: hi += 1
         if first is None: first = bi
     return r, add, first, lo - 1
 
 
-def plan_lookahead(st, QP, tr, R, home=None, no_dungeons=False, rate_at=None):
+def plan_lookahead(st, QP, tr, R, home=None, no_dungeons=False, rate_at=None, seed=None, seed_planned=None,
+                   noise=0.0, rng=None):
     """no_dungeons: plan the questing-only alternative (no dungeon runs). rate_at(level): XP/s that alternative earns
-    around that level - the opportunity cost a dungeon run must beat (forward-looking, from the current state)."""
+    around that level - the opportunity cost a dungeon run must beat (forward-looking, from the current state).
+    seed: a route to start from (cleaned of what no longer fits, then filled and extended greedily); seed_planned: its
+    planned quests (dungeon quests done wholly inside a run have no stop of their own). noise: each pick is made by
+    ratio x (1 + noise x random) - a randomized greedy for ruin-and-recreate (rng: random.Random)."""
     pos0 = st.pos
     route, planned = [], set()
     cap = LOGCAP
@@ -776,11 +861,12 @@ def plan_lookahead(st, QP, tr, R, home=None, no_dungeons=False, rate_at=None):
         if stage != 'done':
             done_o = st.objdone.get(qid, ())
             for p, l, ws, o in qp.obj:
-                if id(o) not in done_o: s.append(('buy' if o.get('buy') else 'obj', qid, p, obj_work(o, ws)))
+                if id(o) not in done_o:
+                    s.append(Stop(('buy' if o.get('buy') else 'obj', qid, p, obj_work(o, ws)), None if qp.dungeon else hunt_names(o)))
         if not qp.end_in: s.append(('turnin', qid, qp.e[0], 5))
         dz = 0 if qp.dungeon else danger_s(qp.q, st.level)   # walking in and out past dangerous monsters
         if dz and s:
-            s[0] = s[0][:3] + (s[0][3] + dz,)
+            s[0] = Stop(s[0][:3] + (s[0][3] + dz,), getattr(s[0], 'names', None))
             DANGER_CHARGED[(qid, s[0][0])] = dz
         for p, l, ws, o in qp.obj: MAPPT[p] = l
         MAPPT[qp.s[0]] = qp.s[1]; MAPPT[qp.e[0]] = qp.e[1]
@@ -843,6 +929,7 @@ def plan_lookahead(st, QP, tr, R, home=None, no_dungeons=False, rate_at=None):
     def scan():
         L, used = st.level, len(st.log)
         levels, turn_at, mx = [], {}, used
+        shared = shared_share(route)
         for i, (k, qid, pt, w) in enumerate(route):
             levels.append(L)
             if k == 'dungeon':
@@ -856,7 +943,7 @@ def plan_lookahead(st, QP, tr, R, home=None, no_dungeons=False, rate_at=None):
             if k == 'accept': used += 1
             elif k == 'turnin':
                 qp = QP[qid]
-                kills = 0 if st.log.get(qid) == 'done' else kill_xp_total(qp, L, st.objdone.get(qid, ()))
+                kills = 0 if st.log.get(qid) == 'done' else kill_xp_total(qp, L, st.objdone.get(qid, ())) * (1 - shared.get(qid, 0))
                 if L < 60:
                     L = min(60.0, L + (quest_value(qp, L, (0, 0, None))[1] + kills) / xpmath.XP_TO_NEXT[int(L)])
                 turn_at[qid] = i; used -= 1
@@ -930,6 +1017,16 @@ def plan_lookahead(st, QP, tr, R, home=None, no_dungeons=False, rate_at=None):
                 v += 0.5 * xpmath.quest_xp(int(L), fq['questLevel'] or int(L), fq['xp']['base'])
         return v
 
+    def shared_cut(qid, r, first, last, L):
+        """kill XP of this quest's glued stops: it is earned with the stop they double up with (counted there)"""
+        work = saved = 0.0
+        for s in r[first:last + 1]:
+            if s[1] == qid and s[0] == 'obj':
+                work += getattr(s, 'full', None) or s[3]
+                if getattr(s, 'glued', False): saved += s.full - s[3]
+        if not saved: return 0.0
+        return kill_xp_total(QP[qid], L, st.objdone.get(qid, ())) * saved / max(work, 1.0)
+
     def rescore(levels, turn_at):
         Lend = levels[-1]
         step = max(1, len(route) // 12)
@@ -949,9 +1046,47 @@ def plan_lookahead(st, QP, tr, R, home=None, no_dungeons=False, rate_at=None):
         cand.sort(reverse=True)
         return [qid for _, qid in cand[:60]]
 
+    base = 0.0
+    if seed is not None:
+        # start from a given route (ruin-and-recreate, or a repaired cached route): drop the quests that no longer fit
+        # here - done, outside the rules/region, prerequisites not before their pickup, picked up below their level -
+        # until everything left fits, then let the greedy loop below fill the gaps and extend it
+        route = reglue(list(seed), st.log, tr)
+        for _ in range(20):
+            levels, turn_at, _mx = scan()
+            first, acc = {}, {}
+            for i, s in enumerate(route):
+                if s[0] == 'dungeon': continue
+                first.setdefault(s[1], i)
+                if s[0] == 'accept': acc[s[1]] = i
+            bad = set()
+            for q, i0 in first.items():
+                qp = QP.get(q)
+                if qp is None or q in st.done or (no_dungeons and qp.dungeon): bad.add(q); continue
+                w = window_for(q)
+                if not w: bad.add(q); continue
+                if q not in st.log:
+                    if (q not in acc and not qp.start_in) or not rep_ok(qp.q, st): bad.add(q); continue
+                    after = prereqs_planned(qp, turn_at)
+                    if after is None or (q in acc and acc[q] <= after): bad.add(q); continue
+                if levels[i0] < need_level(qp, w, q in st.log) or levels[i0] > w[1]: bad.add(q)
+            if not bad and not log_fits(route):      # the quest log overflows: give up the last pickup
+                bad.add(max(acc, key=acc.get))
+            if not bad and not route_ok(route, st.done, st.log, set(first)):   # a gated quest is not offered there
+                g = [q for q in first if q in GATED]
+                if g: bad.add(max(g, key=lambda q: first[q]))
+            if not bad: break
+            route = [s for s in route if s[0] == 'dungeon' or s[1] not in bad]
+            alive = {QP[s[1]].dungeon for s in route if s[0] != 'dungeon' and s[1] in QP}
+            route = reglue([s for s in route if s[0] != 'dungeon' or s[1] in alive], st.log, tr)
+        planned = {s[1] for s in route if s[0] != 'dungeon'}
+        runs = {s[1] for s in route if s[0] == 'dungeon'}
+        planned |= {q for q in (seed_planned or ()) if q in QP and QP[q].dungeon in runs and q not in st.done}
+        p = pos0
+        for s in route: base += tr.seconds(p, s[2]) + s[3]; p = s[2]
     levels, turn_at, mx = scan()
     shortlist = rescore(levels, turn_at)
-    base, since = 0.0, 0
+    since = 0
     def start_index(qid, levels, turn_at):
         """(window, first index the quest may start at) or None"""
         qp = QP[qid]
@@ -1021,7 +1156,9 @@ def plan_lookahead(st, QP, tr, R, home=None, no_dungeons=False, rate_at=None):
                     if w and w[0] <= levels[-1] + 1 and w[1] >= st.level: span.add(did); break
             for did in span:
                 b = bundle(did, levels, turn_at)
-                if b and (best is None or b[0] > best[0]): best = (b[0], b[1], b[2], b[3])
+                if b:
+                    rk = b[0] * (1 + noise * rng.random()) if noise else b[0]
+                    if best is None or rk > best[4]: best = (b[0], b[1], b[2], b[3], rk)
         committed = [QP[x] for x in list(st.done) + list(st.log) + list(planned) if x in QP]
         for qid in shortlist:
             if qid in planned: continue
@@ -1038,15 +1175,16 @@ def plan_lookahead(st, QP, tr, R, home=None, no_dungeons=False, rate_at=None):
             at = levels[min(first, len(levels) - 1)]
             if at < need_level(qp, w, qid in st.log) or at > w[1]: continue
             if qid in GATED and not route_ok(r, st.done, st.log, planned | {qid}): continue   # offered at its accept?
-            ratio = value(qid, max(at, st.level), w, run_added) / max(add, 30)
+            ratio = (value(qid, max(at, st.level), w, run_added) - shared_cut(qid, r, first, last, max(at, st.level))) / max(add, 30)
             if ratio < MIN_VS_GRIND * grind_rate(at): continue
             if run_added and ratio < OPP_COST * avg_rate(at): continue   # adding a run: opportunity cost
-            if best is None or ratio > best[0]: best = (ratio, qid, r, add)
+            rk = ratio * (1 + noise * rng.random()) if noise else ratio
+            if best is None or rk > best[4]: best = (ratio, qid, r, add, rk)
         if best is None:
             if since == 0: break
             shortlist = rescore(levels, turn_at); since = 0
             continue
-        ratio_b, qid, route, add = best
+        ratio_b, qid, route, add = best[:4]
         for q in (qid if isinstance(qid, list) else [qid]): planned.add(q)
         plan_value[0] += ratio_b * max(add, 30)
         base += add
@@ -1055,30 +1193,40 @@ def plan_lookahead(st, QP, tr, R, home=None, no_dungeons=False, rate_at=None):
         if since >= 10: shortlist = rescore(levels, turn_at); since = 0
     dropped = [q for q in st.log if q not in planned]
     PLANNED.clear(); PLANNED.update(planned)
-    return improve_head(route, pos0, tr, ok=lambda r: route_ok(r, st.done, st.log, planned)), dropped
+    return reglue(improve_head(route, pos0, tr, ok=lambda r: route_ok(r, st.done, st.log, planned)), st.log, tr), dropped
 
 
 def play(st, QP, tr, route):
     """play a plan from the current state the way execute() does - each leg by the faster of travel and the
-    hearthstone (off cooldown), work time, quest + kill XP at turn-ins, run XP at dungeon stops. Returns the cumulative
+    hearthstone (off cooldown), work time (only the real share of a danger charge), kill XP at each objective stop
+    (a glued stop's shared kills once), quest XP at turn-ins, run XP at dungeon stops. Returns the cumulative
     [(seconds, xp)] after each stop."""
     L, t, pos = st.level, 0.0, st.pos
     hs_ready, bind = st.hs_ready - st.t, st.bind
     xp, out = 0.0, []
-    for k, qid, pt, w in route:
+    used = {}
+    for stop in route:
+        k, qid, pt, w = stop
         leg = tr.seconds(pos, pt)
         if t >= hs_ready:
             h = HS_CAST + tr.seconds(bind, pt)
             if h + 60 < leg: leg, hs_ready = h, t + HS_CD
+        w = w - (1 - DANGER_REAL) * DANGER_CHARGED.get((qid, k), 0)
         t += leg + w; pos = pt; dxp = 0.0
-        if k == 'turnin' and qid in QP:
-            qp = QP[qid]
-            dxp = quest_value(qp, L, (0, 0, None))[1] + (0 if st.log.get(qid) == 'done' else kill_xp_total(qp, L, st.objdone.get(qid, ())))
+        if k in ('obj', 'buy') and qid in QP and st.log.get(qid) != 'done':
+            u = used.setdefault(qid, set(st.objdone.get(qid, ())))
+            o = next((ob for p, l, _ws, ob in QP[qid].obj if p == pt and id(ob) not in u), None)
+            if o is not None:
+                u.add(id(o))
+                dxp = obj_kill_xp(o, L)
+                if getattr(stop, 'glued', False): dxp *= 1 - (stop.full - stop[3]) / max(stop.full, 1.0)
+        elif k == 'turnin' and qid in QP:
+            dxp = quest_value(QP[qid], L, (0, 0, None))[1]
         elif k == 'dungeon':
             dxp = dungeon_run_xp(qid, L)
             dxp += sum(quest_value(QP[q2], L, (0, 0, None))[1] for q2 in PLANNED if QP[q2].dungeon == qid and QP[q2].end_in)
         xp += dxp
-        if L < 60 and dxp: L = min(60.0, L + dxp / xpmath.XP_TO_NEXT[int(L)])
+        if L < 60 and dxp: L = level_after(L, dxp)
         out.append((t, xp))
     return out
 
@@ -1100,17 +1248,104 @@ def rate_profile(st, QP, tr, route):
     return lambda x: overall
 
 
+# ---------------------------------------------------------------- ruin and recreate (large neighbourhood search)
+# Greedy insertion commits early and never takes a choice back. Ruin-and-recreate does: take a related group of quests
+# out of the plan (around one spot, one stretch, or a random few from the part about to be walked), let the
+# randomized greedy fill the gap again from that seed, and keep the result only if it projects more XP. Scored
+# forward only: the plan is played from the current state (play()) and judged by the XP it has earned SCORE_H hours
+# ahead (a plan that ends sooner is followed by grinding at the level it ends on). No past pace enters.
+LNS_ITERS = int(opt('--lns', 0))
+RNG = random.Random(f'{FAC}-{RACE}-{INCLUDE_DUNGEONS}')   # reproducible builds
+SCORE_H = opt('--score-hours', 6.0)
+LNS_LOG = '--lns-log' in args
+LAST_KW = {}     # how plan_pair built the plan it returned (no_dungeons / rate_at): recreate plans the same way
+LNS_STATS = {'iters': 0, 'kept': 0, 'gain': 0.0, 'windows': 0, 'cpu': 0.0}
+
+
+def level_after(L, xp):
+    while xp > 0 and L < 60:
+        lv = int(L); need = xpmath.XP_TO_NEXT[lv] * (1 - (L - lv))
+        if xp >= need: xp -= need; L = lv + 1.0
+        else: L += xp / xpmath.XP_TO_NEXT[lv]; xp = 0
+    return L
+
+
+def score_route(st, QP, tr, route, planned):
+    """projected XP SCORE_H hours ahead when this plan is played from the current state"""
+    keep = set(PLANNED); PLANNED.clear(); PLANNED.update(planned)
+    c = play(st, QP, tr, route)
+    PLANNED.clear(); PLANNED.update(keep)
+    T = SCORE_H * 3600
+    if not c: return grind_rate(st.level) * T
+    x = xp_at(c, T)
+    if c[-1][0] < T: x += grind_rate(level_after(st.level, c[-1][1])) * (T - c[-1][0])
+    return x
+
+
+def ruin_pick(route, rng):
+    """the quests to take out: around one stop, one stretch of the route, or a random few - all from the head (the
+    part about to be walked: up to twice the turn-ins a window commits). Dungeon quests stay (their run binds them)."""
+    n_turn, head = 0, len(route)
+    for i, s in enumerate(route):
+        if s[0] == 'turnin':
+            n_turn += 1
+            if n_turn >= 2 * COMMIT_TURNINS: head = i + 1; break
+    head = max(min(head, len(route)), min(len(route), 20))
+    movable = lambda s: s[0] != 'dungeon' and s[1] in QPREF and not QPREF[s[1]].dungeon
+    if head == 0: return set()
+    i0 = rng.randrange(head)
+    mode = rng.random()
+    if mode < 0.4:      # around one spot
+        c = route[i0][2]; rad = rng.choice((250.0, 500.0, 900.0))
+        near = sorted((math.hypot(s[2][1] - c[1], s[2][2] - c[2]), s[1]) for s in route[:head]
+                      if movable(s) and s[2][0] == c[0] and math.hypot(s[2][1] - c[1], s[2][2] - c[2]) <= rad)
+        out = []
+        for _, q in near:
+            if q not in out: out.append(q)
+        return set(out[:rng.randint(4, 20)])
+    if mode < 0.75:     # one stretch
+        return {s[1] for s in route[i0:i0 + rng.randint(6, 30)] if movable(s)}
+    qs = list(dict.fromkeys(s[1] for s in route[:head] if movable(s)))   # a random few
+    return set(rng.sample(qs, min(len(qs), rng.randint(3, 12))))
+
+
+def lns(st, QP, tr, R, home, route, planned, kw, rng):
+    t0 = time.time()
+    best_r, best_p = route, set(planned)
+    best_s = s0 = score_route(st, QP, tr, route, best_p)
+    kept = 0
+    for _ in range(LNS_ITERS):
+        out = ruin_pick(best_r, rng)
+        if not out: continue
+        seed = [s for s in best_r if s[0] == 'dungeon' or s[1] not in out]
+        noise = rng.choice((0.0, 0.05, 0.15, 0.3))
+        r, _drop = plan_lookahead(st, QP, tr, R, home, seed=seed, seed_planned=best_p - out, noise=noise, rng=rng, **kw)
+        p = set(PLANNED)
+        sc = score_route(st, QP, tr, r, p)
+        if sc > best_s + 1e-6: best_r, best_p, best_s = r, p, sc; kept += 1
+    PLANNED.clear(); PLANNED.update(best_p)
+    dt = time.time() - t0
+    LNS_STATS['iters'] += LNS_ITERS; LNS_STATS['kept'] += kept; LNS_STATS['windows'] += 1
+    LNS_STATS['gain'] += best_s - s0; LNS_STATS['cpu'] += dt
+    if LNS_LOG:
+        print('LNS L%.1f: %.0f -> %.0f XP in %.0f h ahead (%+.2f%%), %d of %d kept, %.1fs'
+              % (st.level, s0, best_s, SCORE_H, 100 * (best_s - s0) / max(s0, 1), kept, LNS_ITERS, dt), flush=True)
+    return best_r, best_p
+
+
 def plan_pair(st, QP, tr, R, home):
     """With dungeons: plan the questing-only alternative from this state, then a plan with dungeon runs allowed (each
     run must beat the alternative's rate), then play both forward and keep the one that has earned more XP by the time
     the shorter one ends - a run displaces the rest of the plan, which a per-second bar alone does not see. With no
     questing alternative, the plan with runs must beat grinding. Forward-looking: no past pace is used."""
+    LAST_KW.clear()
     if not DUNGEONS:
         return plan_lookahead(st, QP, tr, R, home)
     base, bdrop = plan_lookahead(st, QP, tr, R, home, no_dungeons=True)
     base_planned = set(PLANNED)
-    route, drop = plan_lookahead(st, QP, tr, R, home, rate_at=rate_profile(st, QP, tr, base) if base else
-                                 (lambda x: grind_rate(x)))
+    rate = rate_profile(st, QP, tr, base) if base else (lambda x: grind_rate(x))
+    route, drop = plan_lookahead(st, QP, tr, R, home, rate_at=rate)
+    LAST_KW['rate_at'] = rate
     if not any(x[0] == 'dungeon' for x in route):
         return route, drop
     ca = play(st, QP, tr, route)
@@ -1122,10 +1357,12 @@ def plan_pair(st, QP, tr, R, home):
         if xp_at(ca, T) >= xp_at(cb, T):
             return route, drop
         PLANNED.clear(); PLANNED.update(base_planned)
+        LAST_KW.clear(); LAST_KW['no_dungeons'] = True
         return base, bdrop
     if ca and ca[-1][1] / max(ca[-1][0], 1) >= grind_rate(st.level):
         return route, drop
     PLANNED.clear(); PLANNED.update(base_planned)
+    LAST_KW.clear(); LAST_KW['no_dungeons'] = True
     return base, bdrop
 
 
@@ -1147,6 +1384,8 @@ def improve_head(route, pos0, tr, n=150, rounds=2, ok=None):
         for i in range(min(len(route), n)):
             s = route[i]
             if s[0] == 'dungeon' or (s[1] in QPREF and QPREF[s[1]].dungeon): continue   # keep run order constraints
+            # a shared-kill pair stays where insertion put it (moving either stop would lose the discount)
+            if (getattr(s, 'glued', False) or (i + 1 < len(route) and getattr(route[i + 1], 'glued', False))): continue
             prev = route[i - 1][2] if i > 0 else pos0
             nxt = route[i + 1][2] if i + 1 < len(route) else None
             gain = leg(prev, s[2]) + leg(s[2], nxt) - leg(prev, nxt)
@@ -1154,7 +1393,7 @@ def improve_head(route, pos0, tr, n=150, rounds=2, ok=None):
             bj, bc = None, gain - 1.0
             runs = [x for x, y in enumerate(r2) if y[0] == 'dungeon']
             for j in near_positions(r2, s[2], 0):
-                if j > n: continue
+                if j > n or (j < len(r2) and getattr(r2[j], 'glued', False)): continue
                 p = r2[j - 1][2] if j > 0 else pos0
                 q = r2[j][2] if j < len(r2) else None
                 c = leg(p, s[2]) + leg(s[2], q) - leg(p, q)
@@ -1231,6 +1470,9 @@ def main():
                 route, dropped = plan_pair(st, QP, tr, R, home)
                 if route: break
             if route: break
+        if route and LNS_ITERS:
+            route, kept = lns(st, QP, tr, R, home, route, set(PLANNED), dict(LAST_KW), RNG)
+            dropped = [q for q in st.log if q not in kept]
         if os.environ.get('RTRACE') and os.environ['RTRACE'] in st.log:
             q = os.environ['RTRACE']
             print('TRACE', round(st.level, 2), round(st.t / 60), q, st.log.get(q), 'dropped' if q in dropped else 'planned',
@@ -1256,7 +1498,12 @@ def main():
                 if k == 'turnin' and qid in QP:
                     _xx += quest_value(QP[qid], _L, (0, 0, None))[1] + kill_xp_total(QP[qid], _L, st.objdone.get(qid, ())); _n += 1
                 if _n >= COMMIT_TURNINS: break
+        if os.environ.get('RCHECK'):
+            _c = play(st, QP, tr, route); _t0, _x0 = st.t, getattr(st, 'xp_total', 0.0)
         execute(st, QP, tr, route, math.inf, COMMIT_TURNINS)
+        if os.environ.get('RCHECK'):
+            _dt, _dx = st.t - _t0, getattr(st, 'xp_total', 0.0) - _x0
+            print('RCHECK L%.1f walked %.0f min: executed %.0f XP, play() said %.0f (%+.1f%%)' % (st.level, _dt / 60, _dx, xp_at(_c, _dt), 100 * (xp_at(_c, _dt) - _dx) / max(_dx, 1)))
         if os.environ.get('RPROF'):
             print('PROF L%.1f planned %.2f XP/s (%d min) | executed %.2f XP/s (%d min)' % (
                 st.level, _xx / max(_tt, 1), _tt / 60, (st.xp_total - _x0) / max(st.t - _t0, 1), (st.t - _t0) / 60))
@@ -1275,7 +1522,10 @@ def main():
     for s in st.steps:
         if 't' in s: lv_t.setdefault(int(s['level']), s['t'])
     print(f"reached {st.level:.2f} in {st.t / 3600:.1f} h, quests {len(st.done)}, grind {st.grind_s / 60:.0f} min, steps {len(st.steps)}, cpu {time.time() - t0:.0f}s")
-    print('xp sources:', {k: round(v) for k, v in st.xp_src.items()})
+    print('xp sources:', {k: round(v) for k, v in st.xp_src.items()}, '| shared kills saved %.0f min' % (getattr(st, 'shared_s', 0) / 60))
+    if LNS_ITERS:
+        print('ruin-and-recreate: %d windows, %d iterations, %d kept, +%.0f XP projected, %.0fs' % (
+            LNS_STATS['windows'], LNS_STATS['iters'], LNS_STATS['kept'], LNS_STATS['gain'], LNS_STATS['cpu']))
     print('hours at each level:', {k: round(v / 60, 1) for k, v in sorted(lv_t.items())})
     print('wrote', path)
 

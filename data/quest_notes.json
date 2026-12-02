@@ -1,5 +1,5 @@
 {
- "_about": "Hand-written sub-steps for quests whose data alone gives vague steps. Each step: text (< 20 words), uiMap, x, y (map %), minutes (work at that spot), haveItem (step done once the bags hold it) and/or objName (done when that client objective is finished). 'replaces' = objective names these steps stand in for. Sources noted per quest. Keys are quest IDs (comma-separated) or a label with 'match': {name, objective} - the notes then attach to every quest (both factions, every variant) with that name and objective. Optional: 'turnin' (text added to the turn-in step), 'diesOnPurpose' (completing it means dying: never routed on Hardcore realms; clears the 'unknown objectives' flag the item would otherwise set). Maps without offline bounds (Shen'dralas) are placed in game. Optional per step: target ('A;B' NPC names the clickable verb targets and marks), friendly (true = star instead of skull).",
+ "_about": "Hand-written sub-steps for quests whose data alone gives vague steps. Each step: text (< 20 words), uiMap, x, y (map %), minutes (work at that spot), haveItem (step done once the bags hold it) and/or objName (done when that client objective is finished). 'replaces' = objective names these steps stand in for. Sources noted per quest. Keys are quest IDs (comma-separated) or a label with 'match': {name, objective} - the notes then attach to every quest (both factions, every variant) with that name and objective. Optional: 'turnin' (text added to the turn-in step), 'diesOnPurpose' (completing it means dying: never routed on Hardcore realms; clears the 'unknown objectives' flag the item would otherwise set). Maps without offline bounds (Shen'dralas) are placed in game. Optional per step: target ('A;B' NPC names the clickable verb targets and marks), friendly (true = star instead of skull). Optional 'via': waypoints {text, uiMap, x, y} the arrow visits in order before the quest's objectives (a cave entrance far from the spot right above the objective); each counts once the player is within 15 yards.",
  "Khan Hratha": {
   "source": "Wowhead (Classic) quest 1380/1381 page + comments, pasted by the user 2026-12-01; mouthpiece camp and drop rate from QuestieDB/Wowhead data; Forever version 96222 (Umarak) confirmed on Wowhead Forever: needs the War Horn Mouthpiece and the horn atop the highest peak",
   "replaces": [
@@ -5955,5 +5955,24 @@
     "minutes": 1.0
    }
   ]
+ },
+ "7722": {
+  "source": "Wowhead Forever quest 7722 comments (12554: 'Enter the cave @ 49,46'; arghyay: far right entrance, cross the bridge; SnwBorder52: jump down onto the bridge from the cliff) pasted by the user 2026-12-01; drop spot 48.8,44.1 as in quest 7727's note",
+  "replaces": [],
+  "via": [
+   {
+    "text": "Drop from the north rim onto the metal walkway below.",
+    "uiMap": 1427,
+    "x": 48.8,
+    "y": 44.1
+   },
+   {
+    "text": "Enter the far-right Slag Pit cave; stay left.",
+    "uiMap": 1427,
+    "x": 49.0,
+    "y": 46.0
+   }
+  ],
+  "steps": []
  }
 }
