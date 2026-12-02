@@ -686,12 +686,6 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from)
 	return bestR, max(bestAdd, 0), bestFirst, bestLast, false
 end
 
-local function routeCostFrom(pos, route)
-	local t, p = 0, pos
-	for _, st in ipairs(route) do t = t + EQ.Travel.Seconds(p, st[3]) + st[4]; p = st[3] end
-	return t
-end
-
 -- order check: accept before obj before turnin for every quest
 local RANK = { accept = 0, obj = 1, buy = 1, turnin = 2 }
 local function orderOk(r)
@@ -854,8 +848,8 @@ local function logValue(id, q, L, db, logDone)
 	return v
 end
 
--- Plan from the current state: up to db.lookahead quests (default 200; chains extend through follow-ups that open
--- inside the plan), capped at db.horizon minutes. Quests already in the log compete like any other quest (no pickup
+-- Plan from the current state: db.lookahead quests (default 200; chains extend through follow-ups that open inside
+-- the plan), or fewer only when no quest is left that can be done (and beats db.minVsGrind). No time cap. Quests already in the log compete like any other quest (no pickup
 -- needed); the ones not worth doing now are left out (R.dropped). The quest-log cap is kept along the route.
 -- state: {pos, level, completed, log, logDone, logCount}
 -- opts: {noDungeons = true} plans the questing-only alternative; {rate = XP/s} is that alternative's rate, the bar a
@@ -872,7 +866,6 @@ function R.PlanWindow(state, rules, region, opts)
 	local done = state.completed
 	local route, planned, nPlanned = {}, {}, 0
 	local lookahead = db.lookahead or 200
-	local horizon = (db.horizon or 720) * 60
 	local cap = db.logcap or 20
 	-- a quest must beat this share of grinding XP per second at the level it is done (else grinding is better)
 	local function minRatio(lv)
@@ -1030,7 +1023,7 @@ function R.PlanWindow(state, rules, region, opts)
 	end
 
 	R.blocked = false
-	local base, sinceRescore = 0, 0
+	local sinceRescore = 0
 	if opts.seed then
 		-- start from a given route (the repaired guide route): drop the quests that no longer fit - done, skipped,
 		-- outside this rung's rules or the region, prerequisites not turned in before their pickup, picked up below
@@ -1132,11 +1125,10 @@ function R.PlanWindow(state, rules, region, opts)
 			if d and runs[d] and not planned[id] and not done[id] then planned[id] = true; nPlanned = nPlanned + 1 end
 		end
 		R.seedKept = nPlanned
-		base = routeCostFrom(pos, route)
 	end
 	scan()
 	rescore()
-	while nPlanned < lookahead and base < horizon do
+	while nPlanned < lookahead do
 		R.progress = { string.format("Choosing quests (%d of up to %d)", nPlanned, lookahead), 0.05 + 0.85 * nPlanned / lookahead }
 		local best
 		local roomy = maxOcc < cap
@@ -1240,7 +1232,7 @@ function R.PlanWindow(state, rules, region, opts)
 			if sinceRescore == 0 then break end
 			rescore(); sinceRescore = 0          -- the shortlist ran dry: look again from the plan's end state
 		else
-			route = best[3]; base = base + best[4]
+			route = best[3]
 			for _, pid in ipairs(best[2]) do planned[pid] = true; nPlanned = nPlanned + 1 end
 			scan()
 			sinceRescore = sinceRescore + 1

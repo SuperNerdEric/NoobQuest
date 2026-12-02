@@ -14,7 +14,6 @@ EQ.defaults = {
 	autoEscort = false, -- also auto-accept escort quests (off: they start at once - accept when your party is ready)
 	includeElite = false, -- route elite/group quests too (elite targets, elite packs or bosses at objectives)
 	includeDungeons = false, -- route dungeon quests: one run per dungeon does all its quests (run time x1.5, group XP)
-	horizon = 720,      -- the plan stops at this many minutes even if it has fewer quests than lookahead
 	homeUntil = 10,     -- below this level: quests in the safe region first (no zeppelins, no walking through high zones)
 	safeMargin = 3,     -- safe region: zones whose minimum level is at most ours + this (cities always)
 	lookahead = 200,    -- quests planned ahead (follow-ups that open inside the plan count too)
@@ -319,9 +318,8 @@ local handlers = {}
 function handlers.ADDON_LOADED(name)
 	if name ~= "NoobQuest" then return end
 	NoobQuestDB = copyDefaults(NoobQuestDB or {}, EQ.defaults)
-	if (NoobQuestDB.version or 1) < 2 then   -- v2: horizon is now a cap behind the 200-quest lookahead
-		NoobQuestDB.horizon = EQ.defaults.horizon; NoobQuestDB.version = 2
-	end
+	if (NoobQuestDB.version or 1) < 2 then NoobQuestDB.version = 2 end
+	NoobQuestDB.horizon = nil   -- the plan's time cap is gone: it plans lookahead quests, or until none is left
 	if NoobQuestDB.version < 3 then           -- v3: the quest log holds 40 on Forever
 		if (NoobQuestDB.logcap or 20) == 20 then NoobQuestDB.logcap = 40 end
 		NoobQuestDB.version = 3
