@@ -369,13 +369,15 @@ ALLOWED = {
     'table.insert', 'table.remove', 'table.sort', 'table.concat', 'math.floor', 'math.ceil', 'math.max', 'math.min', 'math.sqrt',
     'math.abs', 'math.huge', 'coroutine.create', 'coroutine.resume', 'coroutine.status', 'coroutine.yield', 'time', 'date', 'wipe',
     'setmetatable', 'rawget', 'tinsert', 'tremove', 'coroutine.running',
+    'C_QuestLog.GetTitleForQuestID', 'ChatEdit_InsertLink', 'IsModifiedClick',
 }
 METHODS = {'lower', 'upper', 'HookScript', 'sub', 'match', 'gmatch', 'SetOwner', 'RegisterForClicks', 'SetAttribute', 'SetMaxLines', 'GetStringWidth', 'SetColorTexture', 'RegisterEvent', 'UnregisterEvent', 'SetScript', 'SetSize', 'SetPoint', 'SetMovable', 'EnableMouse', 'RegisterForDrag',
            'StartMoving', 'StopMovingOrSizing', 'CreateFontString', 'SetText', 'Show', 'Hide', 'SetBackdrop', 'SetBackdropColor',
            'SetBackdropBorderColor', 'SetJustifyH', 'SetJustifyV', 'SetWidth', 'SetHeight', 'SetValue', 'SetMinMaxValues',
            'SetValueStep', 'SetObeyStepOnDrag', 'GetValue', 'SetChecked', 'GetChecked', 'ClearAllPoints', 'SetClampedToScreen',
            'SetFrameStrata', 'IsShown', 'SetAllPoints', 'SetTextColor', 'GetXY', 'SetUserPlaced', 'SetWordWrap', 'SetNonSpaceWrap',
-           'CreateTexture', 'SetColorTexture', 'gsub', 'find', 'Cancel', 'SetScrollChild', 'SetScrollChild', 'SetFontObject', 'SetEnabled', 'SetAlpha', 'GetPoint', 'SetScale'}
+           'CreateTexture', 'SetColorTexture', 'gsub', 'find', 'Cancel', 'SetScrollChild', 'SetScrollChild', 'SetFontObject', 'SetEnabled', 'SetAlpha', 'GetPoint', 'SetScale',
+           'GetName', 'AddLine', 'NumLines', 'IsForbidden', 'SetHyperlinksEnabled'}
 
 
 def audit(path):

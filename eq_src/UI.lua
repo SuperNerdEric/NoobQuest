@@ -13,8 +13,29 @@ local function panel(name, w, h)
 	f:SetBackdropColor(0, 0, 0, 0.75)
 	f:SetMovable(true); f:EnableMouse(true); f:RegisterForDrag("LeftButton"); f:SetClampedToScreen(true)
 	f:SetScript("OnDragStart", f.StartMoving)
-	f:SetScript("OnDragStop", f.StopMovingOrSizing)
+	f:SetScript("OnDragStop", function(self) self:StopMovingOrSizing(); UI.SavePos(self) end)
 	return f
+end
+
+-- Window positions live in NoobQuestDB.framePos[name] so a dragged window stays put across /reload and restarts.
+-- SetUserPlaced(false): we restore it ourselves, the client's layout cache must not fight us.
+function UI.SavePos(f)
+	local name = f:GetName()
+	if not name or not EQ.db then return end
+	local point, _, relPoint, x, y = f:GetPoint(1)
+	if not point then return end
+	EQ.db.framePos = EQ.db.framePos or {}
+	EQ.db.framePos[name] = { point, relPoint, x, y }
+	if f.SetUserPlaced then f:SetUserPlaced(false) end
+end
+
+-- Puts the window where the player last left it; false when there is nothing saved (caller uses its default spot).
+local function restorePos(f)
+	local p = EQ.db and EQ.db.framePos and EQ.db.framePos[f:GetName()]
+	if type(p) ~= "table" or not p[1] then return false end
+	f:ClearAllPoints()
+	f:SetPoint(p[1], UIParent, p[2] or p[1], p[3] or 0, p[4] or 0)
+	return true
 end
 
 local function button(parent, text, w, onClick)
@@ -112,7 +133,7 @@ end
 
 local function buildMain()
 	main = panel("NoobQuestFrame", WIDTH + 20, 120 + 10 * SLOT_H)
-	main:SetPoint("RIGHT", UIParent, "RIGHT", -60, 60)
+	if not restorePos(main) then main:SetPoint("RIGHT", UIParent, "RIGHT", -60, 60) end
 	enableLinks(main)
 	-- a frame holding secure buttons cannot be moved in combat
 	main:SetScript("OnDragStart", function(self) if not InCombatLockdown() then self:StartMoving() end end)
@@ -244,7 +265,7 @@ local WHY = { value = "not worth it now", unsafe = "unsafe for you", place = "no
 
 local function buildQuests()
 	qpanel = panel("NoobQuestQuests", QWIDTH + 20, 60)
-	qpanel:SetPoint("TOPRIGHT", main, "TOPLEFT", -4, 0)
+	if not restorePos(qpanel) then qpanel:SetPoint("TOPRIGHT", main, "TOPLEFT", -4, 0) end
 	qpanel:Hide()   -- new frames start shown; the toggle shows it
 	enableLinks(qpanel)
 	qtitle = text(qpanel, "GameFontNormal")
@@ -335,7 +356,7 @@ local CHECKS = {
 
 local function buildSettings()
 	settings = panel("NoobQuestSettings", 360, 120 + #SLIDERS * 44 + #CHECKS * 26)
-	settings:SetPoint("CENTER")
+	if not restorePos(settings) then settings:SetPoint("CENTER") end
 	settings:SetFrameStrata("DIALOG")
 	settings:Hide()   -- new frames start shown; the toggle shows it
 	local t = text(settings, "GameFontNormal"); t:SetPoint("TOPLEFT", 12, -10); t:SetText("NoobQuest settings")

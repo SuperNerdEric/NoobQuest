@@ -50,10 +50,14 @@ local function frameObj()
   function m.GetStringWidth(self) return #(rawget(self, 'text') or '') * 6 end
   function m.SetAttribute(self, k, v) local a = rawget(self, 'attr') or {}; rawset(self, 'attr', a); a[k] = v end
   function m.GetAttribute(self, k) local a = rawget(self, 'attr'); return a and a[k] end
+  function m.SetPoint(self, ...) rawset(self, 'pt', {...}) end
+  function m.ClearAllPoints(self) rawset(self, 'pt', nil) end
+  function m.GetPoint(self) local p = rawget(self, 'pt'); if p then return p[1], p[2], p[3], p[4], p[5] end end
+  function m.GetName(self) return rawget(self, 'name') end
   setmetatable(f, {__index = function(t, k) return m[k] or function() end end})
   return f
 end
-function CreateFrame(_, name) local f = frameObj(); if name then _G[name] = f end; return f end
+function CreateFrame(_, name) local f = frameObj(); if name then _G[name] = f; rawset(f, 'name', name) end; return f end
 UIParent = frameObj()
 SlashCmdList = {}
 function IsSecureCmd(c) return c:upper() == '/EQ' end
@@ -284,3 +288,21 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. G.Plain(G
 ''')
 print('quest links:', _links)
 if not _links.startswith('ok'): sys.exit(1)
+
+# window positions: a dragged window is saved to NoobQuestDB and put back there when it is built again (after a restart)
+_pos = L.execute('''
+local UI, db = NoobQuest.UI, NoobQuest.db
+local fails = {}
+local main = NoobQuestFrame
+main:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 123, -45)   -- the player drags it here
+main.scripts.OnDragStop(main)
+local p = db.framePos and db.framePos.NoobQuestFrame
+if not (p and p[1] == "TOPLEFT" and p[3] == 123 and p[4] == -45) then fails[#fails+1] = "drag not saved" end
+db.framePos.NoobQuestSettings = { "BOTTOM", "BOTTOM", 10, 200 }   -- saved last session
+UI.ToggleSettings()
+local sp = NoobQuestSettings and NoobQuestSettings.pt
+if not (sp and sp[1] == "BOTTOM" and sp[2] == UIParent and sp[4] == 10 and sp[5] == 200) then fails[#fails+1] = "settings not restored" end
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('window positions:', _pos)
+if not _pos.startswith('ok'): sys.exit(1)
