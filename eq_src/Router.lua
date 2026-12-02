@@ -866,7 +866,7 @@ function R.PlanWindow(state, rules, region, opts)
 	local done = state.completed
 	local route, planned, nPlanned = {}, {}, 0
 	local lookahead = db.lookahead or 200
-	local cap = db.logcap or 20
+	local cap = EQ.LOG_CAP
 	-- a quest must beat this share of grinding XP per second at the level it is done (else grinding is better)
 	local function minRatio(lv)
 		lv = floor(lv)
@@ -1282,7 +1282,7 @@ function R.AbandonList(state)
 		if a[2] ~= b[2] then return not a[2] end   -- non-dungeon chains first
 		return a[3] < b[3]                          -- then the least XP first
 	end)
-	local need = max(1, (state.logCount or 0) - ((db.logcap or 40) - 8))
+	local need = max(1, (state.logCount or 0) - (EQ.LOG_CAP - 8))
 	local out = {}
 	for k = 1, min(need, #list) do out[k] = { list[k][1], list[k][2] } end
 	return out
