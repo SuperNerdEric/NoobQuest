@@ -1,18 +1,18 @@
-"""Build the cached guide routes with the addon's own Lua router (eq_src/Simulate.lua -> Router.lua), one process per
+"""Build the cached guide routes with the addon's own Lua router (nq_src/Simulate.lua -> Router.lua), one process per
 route on every core. A thin wrapper: it loads the Lua into LuaJIT (lupa), stubs the few WoW calls the router touches
-at load time, calls NoobQuest.Sim.Build and writes data/route_<F>_<race>[_D].json (rows in the addon's EQ.Route
-format). No routing logic lives here. Then python -I build_eq.py packs them into Data/Route_*.lua.
+at load time, calls NoobQuest.Sim.Build and writes data/route_<F>_<race>[_D].json (rows in the addon's NQ.Route
+format). No routing logic lives here. Then python -I build_nq.py packs them into Data/Route_*.lua.
 
 Usage: python -I build_routes.py [--lns 30] [--jobs N] [--only Orc,Human] [--no-dungeons] [--to 60] [--suffix _try]
-       [--debug]   (--suffix writes experiment files build_eq.py ignores; --debug prints the router's [route] lines)
+       [--debug]   (--suffix writes experiment files build_nq.py ignores; --debug prints the router's [route] lines)
 """
 import json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SRC = os.path.join(ROOT, 'eq_src')
-DATA = os.path.join(ROOT, 'NoobQuest', 'Data')    # quest / world tables built by build_eq.py
+SRC = os.path.join(ROOT, 'nq_src')
+DATA = os.path.join(ROOT, 'NoobQuest', 'Data')    # quest / world tables built by build_nq.py
 RACES = [('H', 'Orc'), ('H', 'Troll'), ('H', 'Undead'), ('H', 'Tauren'), ('H', 'SkyborneH'),
          ('A', 'Human'), ('A', 'Dwarf'), ('A', 'Gnome'), ('A', 'NightElf'), ('A', 'SkyborneA')]
 
@@ -26,7 +26,7 @@ function CreateFrame() return frameObj() end
 C_Timer = {After = function() end, NewTicker = function() return {Cancel = function() end} end}
 function GetTime() return 0 end
 -- the client's map -> world call, for the one map our data has no bounds for: Shen'dralas (2652), approximated from
--- the nav addon's zone box (x -3200..-2112, y 256..1600) as tools/test_eq.py does
+-- the nav addon's zone box (x -3200..-2112, y 256..1600) as tools/test_nq.py does
 function CreateVector2D(x, y) return {x = x, y = y} end
 C_Map = {GetWorldPosFromMapPos = function(map, v)
   if map == 2652 then return 1, {GetXY = function() return -2112 - v.y * 1088, 1600 - v.x * 1344 end} end
@@ -47,7 +47,7 @@ def to_py(v):
 
 
 def sources(fac):
-    """the Lua the builder runs, read once up front (a build_eq.py run meanwhile rewrites NoobQuest/Data)"""
+    """the Lua the builder runs, read once up front (a build_nq.py run meanwhile rewrites NoobQuest/Data)"""
     out = [open(os.path.join(DATA, f), encoding='utf-8').read() for f in ('World.lua', f'Quests_{fac}.lua', 'Notes.lua')]
     return out + [open(os.path.join(SRC, f), encoding='utf-8').read()
                   for f in ('Data.lua', 'Core.lua', 'Travel.lua', 'Router.lua', 'Simulate.lua')]
@@ -69,7 +69,7 @@ def build(job):
     rows, summary = L.eval('NoobQuest.Sim.Build')(opts)
     times = L.eval('NoobQuest.Sim.times')
     rows = [to_py(rows[i]) for i in range(1, len(rows) + 1)]
-    out = {'faction': fac, 'race': race, 'class': 'Warrior', 'dungeons': dungeons, 'toLevel': to, 'builder': 'eq_src/Simulate.lua',
+    out = {'faction': fac, 'race': race, 'class': 'Warrior', 'dungeons': dungeons, 'toLevel': to, 'builder': 'nq_src/Simulate.lua',
            **{k: to_py(summary[k]) for k in summary.keys()}, 'cpu': round(time.time() - t0, 1),
            'rows': rows, 't': [round(times[i] / 60, 1) for i in range(1, len(rows) + 1)]}
     return tag, out

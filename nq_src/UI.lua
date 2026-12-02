@@ -1,7 +1,7 @@
 -- NoobQuest UI: step window, settings window, slash commands (/eq, /noobquest).
-local EQ = NoobQuest
+local NQ = NoobQuest
 local UI = {}
-EQ.UI = UI
+NQ.UI = UI
 
 -- One flat look for every NoobQuest window: nearly opaque dark panel, 1-pixel square border, a darker header band
 -- with a thin accent line under it, a footer band with flat buttons. Only plain colour textures and the game's fonts.
@@ -116,17 +116,17 @@ end
 -- SetUserPlaced(false): we restore it ourselves, the client's layout cache must not fight us.
 function UI.SavePos(f)
 	local name = f:GetName()
-	if not name or not EQ.db then return end
+	if not name or not NQ.db then return end
 	local point, _, relPoint, x, y = f:GetPoint(1)
 	if not point then return end
-	EQ.db.framePos = EQ.db.framePos or {}
-	EQ.db.framePos[name] = { point, relPoint, x, y }
+	NQ.db.framePos = NQ.db.framePos or {}
+	NQ.db.framePos[name] = { point, relPoint, x, y }
 	if f.SetUserPlaced then f:SetUserPlaced(false) end
 end
 
 -- Puts the window where the player last left it; false when there is nothing saved (caller uses its default spot).
 local function restorePos(f)
-	local p = EQ.db and EQ.db.framePos and EQ.db.framePos[f:GetName()]
+	local p = NQ.db and NQ.db.framePos and NQ.db.framePos[f:GetName()]
 	if type(p) ~= "table" or not p[1] then return false end
 	f:ClearAllPoints()
 	f:SetPoint(p[1], UIParent, p[2] or p[1], p[3] or 0, p[4] or 0)
@@ -150,12 +150,12 @@ end
 -- Quest names in the windows are the game's quest links: hover shows the quest tooltip, click opens it, shift-click
 -- puts the link in the chat box (like the quest log and chat do).
 local function questTooltipFallback(id)
-	local q = EQ.Q[id]
-	local F = EQ.F
+	local q = NQ.Q[id]
+	local F = NQ.F
 	GameTooltip:SetText((q and q[F.NAME]) or ("Quest " .. id), 1, 0.82, 0)
 	if q then GameTooltip:AddLine("Level " .. tostring(q[F.QL]) .. " (requires " .. tostring(q[F.RL]) .. ")", 1, 1, 1) end
-	local prog = EQ.state.progress and EQ.state.progress[id]
-	if EQ.state.logDone and EQ.state.logDone[id] then
+	local prog = NQ.state.progress and NQ.state.progress[id]
+	if NQ.state.logDone and NQ.state.logDone[id] then
 		GameTooltip:AddLine("Ready to turn in", 0, 1, 0)
 	elseif prog and #prog > 0 then
 		for _, o in ipairs(prog) do
@@ -195,7 +195,7 @@ end
 -- ------------------------------------------------------------------ main window
 -- one line per objective / sub-step: an objective's later visits (the route comes back to it) share this key
 local function objKey(s)
-	return s[1] == EQ.STEP.OBJ and (s[2] .. ":" .. tostring(s[15] or "") .. ":" .. tostring(s[16] or ""))
+	return s[1] == NQ.STEP.OBJ and (s[2] .. ":" .. tostring(s[15] or "") .. ":" .. tostring(s[16] or ""))
 end
 
 local main, lines, status, title
@@ -224,7 +224,7 @@ local function lineButton(i)
 	end)
 	b:SetScript("OnLeave", function() GameTooltip:Hide() end)
 	-- objects cannot be targeted: the click points the arrow at the nearest spawn (insecure hook after the click)
-	b:HookScript("OnClick", function(self) if self.objStep then EQ.Guide.NavigateNearest(self.objStep) end end)
+	b:HookScript("OnClick", function(self) if self.objStep then NQ.Guide.NavigateNearest(self.objStep) end end)
 	b.rest = main:CreateFontString(nil, "OVERLAY", i == 1 and "GameFontHighlight" or "GameFontHighlightSmall")
 	b.rest:SetJustifyH("LEFT"); b.rest:SetJustifyV("TOP"); b.rest:SetWordWrap(true)
 	if b.rest.SetMaxLines then b.rest:SetMaxLines(2) end
@@ -246,9 +246,9 @@ local function buildMain()
 	lines = {}
 	for i = 1, 10 do lines[i] = lineButton(i) end
 	local foot = footerBand(main, MAIN_FOOT)
-	local skip = flatButton(foot, "Skip", 50, false, function() EQ.Guide.Skip() end)
+	local skip = flatButton(foot, "Skip", 50, false, function() NQ.Guide.Skip() end)
 	skip:SetPoint("LEFT", 8, 0)
-	local reroute = flatButton(foot, "Re-route", 76, true, function() EQ.Guide.ForceReroute() end)
+	local reroute = flatButton(foot, "Re-route", 76, true, function() NQ.Guide.ForceReroute() end)
 	reroute:SetPoint("LEFT", skip, "RIGHT", 5, 0)
 	local full = flatButton(foot, "Full Route", 84, false, function() UI.ToggleRoute() end)
 	full:SetPoint("LEFT", reroute, "RIGHT", 5, 0)
@@ -257,7 +257,7 @@ local function buildMain()
 end
 
 local function hearthText()
-	local st = EQ.state
+	local st = NQ.state
 	local name = st.bindName or "?"
 	if st.hsReady then return "Hearth: " .. name .. " (ready)" end
 	local left = (st.hsReadyAt or 0) - GetTime()
@@ -267,17 +267,17 @@ end
 -- zone name of a uiMap, from our zone table; a map we do not list (a city district, a cave) takes its parent's
 local function mapZoneName(map)
 	if not map then return nil end
-	local z = EQ.W.zones and EQ.W.zones[map]
+	local z = NQ.W.zones and NQ.W.zones[map]
 	if not z and C_Map and C_Map.GetMapInfo then
 		local info = C_Map.GetMapInfo(map)
-		z = info and EQ.W.zones and EQ.W.zones[info.parentMapID]
+		z = info and NQ.W.zones and NQ.W.zones[info.parentMapID]
 	end
 	return z and z[6]
 end
 
 -- " (Zone)" after a step that happens in another zone than the one we stand in
 local function zoneSuffix(s)
-	local pos = EQ.state.pos
+	local pos = NQ.state.pos
 	local here, there = mapZoneName(pos and pos[4]), mapZoneName(s and s[3])
 	if not here or not there or here == there then return "" end
 	return " |cff999999(" .. there .. ")|r"
@@ -287,19 +287,19 @@ function UI.Update()
 	if UI.UpdateQuests then UI.UpdateQuests() end
 	if UI.UpdateRoute then UI.UpdateRoute() end
 	if not main or not main:IsShown() then return end
-	local G = EQ.Guide
-	local lv = EQ.state.level or 1
-	local P = EQ.Router.progress
+	local G = NQ.Guide
+	local lv = NQ.state.level or 1
+	local P = NQ.Router.progress
 	status:SetText(string.format("Level %.2f  |  %s  |  %s", lv, hearthText(),
 		G.mode == "cached" and "guide route" or "live route"))
-	if EQ.Router.Busy() and P then
+	if NQ.Router.Busy() and P then
 		-- planning: say what it is doing and how far along
 		UI.SetLine(1, nil, string.format("Planning your route... %d%%", math.floor((P[2] or 0) * 100)))
-		UI.SetLine(2, nil, "   " .. (P[1] or "") .. (EQ.Router.stage and ("  [" .. EQ.Router.stage .. "]") or ""))
+		UI.SetLine(2, nil, "   " .. (P[1] or "") .. (NQ.Router.stage and ("  [" .. NQ.Router.stage .. "]") or ""))
 		for i = 3, #lines do UI.SetLine(i, nil, nil) end
 		return
 	end
-	local n = math.min(#lines, EQ.db.maxSteps)
+	local n = math.min(#lines, NQ.db.maxSteps)
 	local shown, seenObj, k = {}, {}, 1
 	-- the route to the current step takes a flight: that is what to do first, so it goes on top
 	local fly = G.FlightLine and G.FlightLine()
@@ -321,7 +321,7 @@ function UI.Update()
 			UI.SetLine(i, nil, nil)
 		end
 	end
-	if not G.steps[1] then UI.SetLine(1, nil, EQ.Router.Busy() and "Planning your route..." or "No step yet - press Re-route") end
+	if not G.steps[1] then UI.SetLine(1, nil, NQ.Router.Busy() and "Planning your route..." or "No step yet - press Re-route") end
 end
 
 -- one line: verb (a link-coloured secure button when there is an NPC to target) + rest of the text
@@ -329,8 +329,8 @@ local LINK, PLAIN = "|cff66bbff", "|cffffffff"
 function UI.SetLine(i, s, rest, verb, who, hostile)
 	local b = lines[i]
 	local prefix = (i == 1 and "> " or "")
-	local useID, useName = EQ.Guide.UseItem(s)
-	local clickable = who or useID or (s and s[1] == EQ.STEP.ACCEPT and s[22] and s[22] ~= 0) or (s and EQ.Guide.ObjectSpots(s))
+	local useID, useName = NQ.Guide.UseItem(s)
+	local clickable = who or useID or (s and s[1] == NQ.STEP.ACCEPT and s[22] and s[22] ~= 0) or (s and NQ.Guide.ObjectSpots(s))
 	b.verb:SetText(verb and (prefix .. (clickable and LINK or PLAIN) .. verb .. "|r") or prefix)
 	b.rest:SetText(rest or "")
 	if InCombatLockdown() then layoutPending = true; return end   -- secure button: size and macro after combat
@@ -340,9 +340,9 @@ function UI.SetLine(i, s, rest, verb, who, hostile)
 	b.rest:SetPoint("TOPLEFT", main, "TOPLEFT", 10 + w + (verb and 3 or 0), TOP - (i - 1) * SLOT_H)
 	b.rest:SetWidth(WIDTH - w - 3)
 	b.who, b.tip, b.objStep = who, nil, nil
-	local item = s and s[1] == EQ.STEP.ACCEPT and s[22] and s[22] ~= 0 and s[22]
+	local item = s and s[1] == NQ.STEP.ACCEPT and s[22] and s[22] ~= 0 and s[22]
 	local spots, oname = nil, nil
-	if s and not who and not item and not useID then spots, oname = EQ.Guide.ObjectSpots(s) end
+	if s and not who and not item and not useID then spots, oname = NQ.Guide.ObjectSpots(s) end
 	if useID then
 		-- the step is done by using an item (throw the pouch, drink the sapta): the click uses it, after targeting
 		-- the step's NPC when it has one (use it on that target)
@@ -387,9 +387,9 @@ regen:RegisterEvent("PLAYER_REGEN_ENABLED")
 regen:SetScript("OnEvent", function() if layoutPending then layoutPending = false; UI.Update() end end)
 
 function UI.Toggle()
-	if InCombatLockdown() then EQ.Print("the window can be shown or hidden after combat"); return end
+	if InCombatLockdown() then NQ.Print("the window can be shown or hidden after combat"); return end
 	if not main then buildMain() end
-	if main:IsShown() then main:Hide(); EQ.db.hidden = true else main:Show(); EQ.db.hidden = false; UI.Update() end
+	if main:IsShown() then main:Hide(); NQ.db.hidden = true else main:Show(); NQ.db.hidden = false; UI.Update() end
 end
 
 -- ------------------------------------------------------------------ quest log panel
@@ -424,14 +424,14 @@ end
 
 function UI.UpdateQuests()
 	if not qpanel or not qpanel:IsShown() then return end
-	local st, G, STEP = EQ.state, EQ.Guide, EQ.STEP
+	local st, G, STEP = NQ.state, NQ.Guide, NQ.STEP
 	local first = {}   -- quest -> its first step in the plan
 	for k, s in ipairs(G.steps or {}) do
 		local t = s[1]
 		if (t == STEP.ACCEPT or t == STEP.OBJ or t == STEP.TURNIN) and not first[s[2]] then first[s[2]] = k end
 	end
 	local why = {}
-	for _, d in ipairs(EQ.Router.dropped or {}) do why[d[1]] = d[2] end
+	for _, d in ipairs(NQ.Router.dropped or {}) do why[d[1]] = d[2] end
 	local ids = {}
 	for id in pairs(st.log or {}) do ids[#ids + 1] = id end
 	table.sort(ids, function(a, b)
@@ -442,7 +442,7 @@ function UI.UpdateQuests()
 	for i, id in ipairs(ids) do
 		local note
 		if st.logDone and st.logDone[id] then note = "|cff00ff00ready to turn in|r"
-		elseif EQ.char.skipped and EQ.char.skipped[id] then note = "|cff999999skipped|r"
+		elseif NQ.char.skipped and NQ.char.skipped[id] then note = "|cff999999skipped|r"
 		elseif first[id] then note = "|cff999999step " .. first[id] .. "|r"
 		elseif why[id] then note = "|cffff8040" .. (WHY[why[id]] or why[id]) .. "|r"
 		else note = "|cff999999not planned|r" end
@@ -452,7 +452,7 @@ function UI.UpdateQuests()
 		fs:Show()
 	end
 	for i = #ids + 1, #qrows do qrows[i]:Hide() end
-	qtitle:SetText(string.format("|cffffffffQuest log|r  %s%d/%d|r", ACCENT_HEX, st.logCount or #ids, EQ.LOG_CAP))
+	qtitle:SetText(string.format("|cffffffffQuest log|r  %s%d/%d|r", ACCENT_HEX, st.logCount or #ids, NQ.LOG_CAP))
 	qpanel:SetHeight(50 + math.max(1, #ids) * QROW_H)
 end
 
@@ -479,7 +479,7 @@ local rlist, rminutes, rdings, roff, rfirst = {}, nil, 0, 0, 1
 local FRESH = 12                 -- lines refreshed in place between full rebuilds
 
 local function stepText(i, s)
-	local verb, rest = EQ.Guide.Parts(s)
+	local verb, rest = NQ.Guide.Parts(s)
 	return verb and ((i == 1 and ACCENT_HEX or "|cffffffff") .. verb .. "|r " .. rest) or rest
 end
 
@@ -552,7 +552,7 @@ local function stepLevel(s, cached)
 end
 
 local function zoneName(s)
-	local z = EQ.W.zones and EQ.W.zones[s[3]]
+	local z = NQ.W.zones and NQ.W.zones[s[3]]
 	return z and z[6]
 end
 
@@ -566,9 +566,9 @@ end
 -- number of level-ups marked
 function UI.UpdateRoute(force)
 	if not rpanel or not rpanel:IsShown() then return end
-	local G = EQ.Guide
+	local G = NQ.Guide
 	local steps = G.FullRoute()
-	local sig = G.mode .. ":" .. tostring(EQ.char.routeIndex) .. ":" .. #steps .. ":" .. tostring(steps[1]) .. ":" .. tostring(G.steps[1])
+	local sig = G.mode .. ":" .. tostring(NQ.char.routeIndex) .. ":" .. #steps .. ":" .. tostring(steps[1]) .. ":" .. tostring(G.steps[1])
 	if not force and sig == lastSig then
 		if GetTime() - lastBuilt < 3 then return end
 		lastBuilt = GetTime()
@@ -602,13 +602,13 @@ function UI.UpdateRoute(force)
 		end
 	end
 	if cached then   -- the guide route: from the end of the step before the current one
-		local prev = EQ.Route[(EQ.char.routeIndex or 1) - 1]
+		local prev = NQ.Route[(NQ.char.routeIndex or 1) - 1]
 		startT = prev and tonumber(prev[23])
 	end
 	startT = startT or firstT   -- (live plan: the current step's own time is not counted)
 	local minutes = (lastT and startT) and math.max(0, lastT - startT) or nil
 	local items, y, lastZone = {}, 0, nil
-	local level, dings = EQ.state.level or 1, 0
+	local level, dings = NQ.state.level or 1, 0
 	local function add(it) it.top = y; items[#items + 1] = it; y = y + it.h end
 	for i, s in ipairs(list) do
 		local zone = zoneName(s)
@@ -636,7 +636,7 @@ function UI.UpdateRoute(force)
 	rscroll:SetContentHeight(math.max(1, y + 6))   -- (clamps the scroll offset, which re-renders)
 	renderRoute()
 	if #list == 0 then
-		rsub:SetText(EQ.Router.Busy() and "Planning your route..." or "No route yet - press Re-route")
+		rsub:SetText(NQ.Router.Busy() and "Planning your route..." or "No route yet - press Re-route")
 	else
 		rsub:SetText(#list .. " steps  -  " .. (minutes and ("about " .. duration(minutes) .. " left  -  ") or "")
 			.. (dings > 0 and (string.format("level %d at the end", math.floor(level)) .. "  -  ") or "")
@@ -773,15 +773,15 @@ local function settingRow(content, y, def, controls)
 		local value = text(row, "GameFontHighlight", "RIGHT"); value:SetWidth(70)
 		value:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -8); value:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
 		local s = flatSlider(row, def[4], def[5], step, function(v)
-			EQ.db[key] = v; value:SetText(fmt(v))
+			NQ.db[key] = v; value:SetText(fmt(v))
 		end)
 		s:SetPoint("RIGHT", value, "LEFT", -10, 0)
-		controls[#controls + 1] = function() s:SetValue(EQ.db[key]); value:SetText(fmt(EQ.db[key])) end
+		controls[#controls + 1] = function() s:SetValue(NQ.db[key]); value:SetText(fmt(NQ.db[key])) end
 	else
-		local sw = switch(row, function(on) EQ.db[key] = on end)
+		local sw = switch(row, function(on) NQ.db[key] = on end)
 		sw:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -7)
 		row:SetScript("OnMouseUp", function() sw:Click() end)   -- the whole row flips the switch
-		controls[#controls + 1] = function() sw:Set(EQ.db[key]) end
+		controls[#controls + 1] = function() sw:Set(NQ.db[key]) end
 	end
 	return h
 end
@@ -828,13 +828,13 @@ local function buildSettings()
 
 	-- footer
 	local foot = footerBand(settings, FOOT_H)
-	local apply = flatButton(foot, "Apply and re-route", 160, true, function() settings:Hide(); EQ.Guide.ForceReroute() end)
+	local apply = flatButton(foot, "Apply and re-route", 160, true, function() settings:Hide(); NQ.Guide.ForceReroute() end)
 	apply:SetPoint("LEFT", PAD, 0)
 	local close = flatButton(foot, "Close", 80, false, function() settings:Hide() end)
 	close:SetPoint("RIGHT", -PAD, 0)
 	local defaults = flatButton(foot, "Defaults", 90, false, function()
 		for _, sec in ipairs(SECTIONS) do
-			for _, def in ipairs(sec[2]) do EQ.db[def[1]] = EQ.defaults[def[1]] end
+			for _, def in ipairs(sec[2]) do NQ.db[def[1]] = NQ.defaults[def[1]] end
 		end
 		refreshSettings()
 	end)
@@ -924,13 +924,13 @@ local SLASHES = { "/noobquest", "/nq", "/noobq" }
 SlashCmdList.NOOBQUEST = function(msg)
 	msg = (msg or ""):lower()
 	if msg == "config" or msg == "settings" or msg == "options" then UI.ToggleSettings()
-	elseif msg == "reroute" then EQ.Guide.ForceReroute()
-	elseif msg == "debug" then EQ.db.debugRoute = not EQ.db.debugRoute; EQ.Print("route debug lines " .. (EQ.db.debugRoute and "on" or "off"))
-	elseif msg == "dump" then EQ.Dump("manual"); EQ.Print("state saved - /reload to write it to SavedVariables")
+	elseif msg == "reroute" then NQ.Guide.ForceReroute()
+	elseif msg == "debug" then NQ.db.debugRoute = not NQ.db.debugRoute; NQ.Print("route debug lines " .. (NQ.db.debugRoute and "on" or "off"))
+	elseif msg == "dump" then NQ.Dump("manual"); NQ.Print("state saved - /reload to write it to SavedVariables")
 	elseif msg == "quests" or msg == "log" then UI.ToggleQuests()
-	elseif msg == "skip" then EQ.Guide.Skip()
-	elseif msg == "guide" then EQ.Guide.UseCached()
-	elseif msg == "reset" then EQ.char.skipped = {}; EQ.char.routeIndex = 1; EQ.Guide.UseCached(); EQ.Print("skips and route position reset")
+	elseif msg == "skip" then NQ.Guide.Skip()
+	elseif msg == "guide" then NQ.Guide.UseCached()
+	elseif msg == "reset" then NQ.char.skipped = {}; NQ.char.routeIndex = 1; NQ.Guide.UseCached(); NQ.Print("skips and route position reset")
 	else UI.Toggle() end
 end
 
@@ -947,7 +947,7 @@ local function buildOptionsPage()
 	b1:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -16)
 	local b2 = button(o, "Open NoobQuest settings", 240, function() UI.ShowSettings() end)
 	b2:SetPoint("TOPLEFT", b1, "BOTTOMLEFT", 0, -8)
-	local b3 = button(o, "Re-route now", 240, function() EQ.Guide.ForceReroute() end)
+	local b3 = button(o, "Re-route now", 240, function() NQ.Guide.ForceReroute() end)
 	b3:SetPoint("TOPLEFT", b2, "BOTTOMLEFT", 0, -8)
 	if Settings and Settings.RegisterCanvasLayoutCategory and Settings.RegisterAddOnCategory then
 		local ok, category = pcall(Settings.RegisterCanvasLayoutCategory, o, "NoobQuest")
@@ -960,15 +960,15 @@ buildOptionsPage()
 
 -- ------------------------------------------------------------------ item tooltips
 -- Like RestedXP: an item the next db.lookahead quests of the route use gets a line per quest in its tooltip (bags,
--- loot, vendor, links), so it is not sold or destroyed. EQ.Guide.ItemUses says which quests and how.
+-- loot, vendor, links), so it is not sold or destroyed. NQ.Guide.ItemUses says which quests and how.
 local TIP_MAX = 4
 local function tagItem(tip, item)
-	if not (EQ.db and EQ.db.itemTooltips ~= false and EQ.Q and EQ.Guide and EQ.Guide.started) then return end
+	if not (NQ.db and NQ.db.itemTooltips ~= false and NQ.Q and NQ.Guide and NQ.Guide.started) then return end
 	if not item or (canaccessvalue and not canaccessvalue(item)) then return end
 	item = tonumber(item)
-	local uses = item and EQ.Guide.ItemUses(item)
+	local uses = item and NQ.Guide.ItemUses(item)
 	if not uses or #uses == 0 then return end
-	local F = EQ.F
+	local F = NQ.F
 	for k, u in ipairs(uses) do
 		if k > TIP_MAX then
 			tip:AddLine("|cff33ccffNoobQuest|r: and " .. (#uses - TIP_MAX) .. " more upcoming quests", 1, 1, 1)
@@ -982,7 +982,7 @@ local function tagItem(tip, item)
 		elseif u.role == "starts" then what = "Starts"
 		elseif u.role == "use" then what = "Used in"
 		else what = "Needed for" end
-		tip:AddLine("|cff33ccffNoobQuest|r: " .. what .. " |cffffff00" .. (EQ.Q[u.quest][F.NAME] or ("quest " .. u.quest)) .. "|r", 1, 1, 1)
+		tip:AddLine("|cff33ccffNoobQuest|r: " .. what .. " |cffffff00" .. (NQ.Q[u.quest][F.NAME] or ("quest " .. u.quest)) .. "|r", 1, 1, 1)
 	end
 	if tip.Show then tip:Show() end   -- resize to the added lines
 end
@@ -1009,16 +1009,16 @@ local f = CreateFrame("Frame")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
 local warned
 f:SetScript("OnEvent", function()
-	if not EQ.db then return end
+	if not NQ.db then return end
 	if not warned then
 		warned = true
 		C_Timer.After(0, UI.AddMenuButton)   -- after other addons' PLAYER_LOGIN game-menu hooks (EllesmereUI), so ours runs last
 		-- tell the player if a built-in (secure) command shadows one of ours
 		for _, cmd in ipairs(SLASHES) do
 			local ok, taken = pcall(IsSecureCmd, cmd)
-			if ok and taken then EQ.Print(cmd .. " is taken by the game - use /noobquest") end
+			if ok and taken then NQ.Print(cmd .. " is taken by the game - use /noobquest") end
 		end
 	end
 	if not main then buildMain() end
-	if EQ.db.hidden then main:Hide() else main:Show(); UI.Update() end
+	if NQ.db.hidden then main:Hide() else main:Show(); UI.Update() end
 end)

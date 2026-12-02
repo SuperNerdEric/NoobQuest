@@ -2,17 +2,17 @@
 --  * Cached mode: follow the precomputed route (Data/Route_<faction>_<race>.lua) while it fits the character.
 --  * Live mode: the router plans from the current state (skips, quests done out of order, level off the route).
 -- Step rows: {type, id, uiMap, x, y, level, continent, worldX, worldY, label, minutes [, itemID, count, itemName (buy)]}
-local EQ = NoobQuest
+local NQ = NoobQuest
 local G = {}
-EQ.Guide = G
+NQ.Guide = G
 
-local F, STEP = EQ.F, EQ.STEP
+local F, STEP = NQ.F, NQ.STEP
 local floor, abs = math.floor, math.abs
 
 -- The navigation that draws the arrow, route lines and map/minimap pins: our embedded copy (NoobQuestNav), or the
 -- standalone ShortestPathForever while that is loaded (the embedded copy stands down then: only one may drive the
 -- game's map waypoint).
-function EQ.NavAPI()
+function NQ.NavAPI()
 	local nav = rawget(_G, "NoobQuestNav") or rawget(_G, "ShortestPathForever")
 	return type(nav) == "table" and nav.API or nil
 end
@@ -22,7 +22,7 @@ G.steps = {}          -- upcoming steps (index 1 = current)
 local lastNav
 
 local function questName(id)
-	local q = EQ.Q[id]
+	local q = NQ.Q[id]
 	return q and q[F.NAME] or ("quest " .. tostring(id))
 end
 
@@ -34,7 +34,7 @@ local function questLink(id)
 		if ok and canaccessvalue and not canaccessvalue(link) then ok = false end   -- secret value
 		if ok and type(link) == "string" and link:find("|Hquest:", 1, true) then return link end
 	end
-	local q = EQ.Q[id]
+	local q = NQ.Q[id]
 	local name = q and q[F.NAME] or (C_QuestLog and C_QuestLog.GetTitleForQuestID and C_QuestLog.GetTitleForQuestID(id))
 	if type(name) ~= "string" or name == "" then return questName(id) end
 	return string.format("|cffffff00|Hquest:%d:%d|h[%s]|h|r", id, q and q[F.QL] or -1, name)
@@ -53,23 +53,23 @@ end
 
 -- object spawns of an objective step (clusters {uiMap, x, y, cont, wx, wy}), for "arrow to the nearest"
 function G.ObjectSpots(s)
-	local q = s[1] == STEP.OBJ and EQ.Q[s[2]]
+	local q = s[1] == STEP.OBJ and NQ.Q[s[2]]
 	if not q then return nil end
 	for _, p in ipairs(q[F.OBJ] or {}) do
 		if p[12] == s[15] and type(p[15]) == "table" and #p[15] > 0 then return p[15], p[12] end
 	end
 end
 
--- item an objective step is done with (a hand-written note step's useItem, or the objective's: tools/build_eq.py
+-- item an objective step is done with (a hand-written note step's useItem, or the objective's: tools/build_nq.py
 -- use_item): itemID, itemName - clicking the step's verb uses it
 function G.UseItem(s)
 	if not s or s[1] ~= STEP.OBJ then return nil end
-	local note = s[16] and EQ.Notes[s[2]] and EQ.Notes[s[2]].steps[s[16]]
+	local note = s[16] and NQ.Notes[s[2]] and NQ.Notes[s[2]].steps[s[16]]
 	if note then
 		if (note[13] or 0) ~= 0 then return note[13], note[14] end
 		return nil
 	end
-	local q = EQ.Q[s[2]]
+	local q = NQ.Q[s[2]]
 	for _, p in ipairs(q and q[F.OBJ] or {}) do
 		if p[12] == s[15] and (p[16] or 0) ~= 0 then return p[16], p[17] end
 	end
@@ -78,7 +78,7 @@ end
 -- point the arrow at the nearest spawn of the step's object
 function G.NavigateNearest(s)
 	local spots, name = G.ObjectSpots(s)
-	local pos = EQ.state.pos
+	local pos = NQ.state.pos
 	if not spots or not pos then return end
 	local best, bd
 	for _, c in ipairs(spots) do
@@ -89,10 +89,10 @@ function G.NavigateNearest(s)
 		end
 	end
 	best = best or spots[1]
-	local api = EQ.NavAPI()
+	local api = NQ.NavAPI()
 	if api and api.Navigate and not InCombatLockdown() then
 		pcall(api.Navigate, "NoobQuest", best[1], best[2] / 100, best[3] / 100, tostring(name))
-		EQ.Print("arrow: nearest " .. tostring(name) .. string.format(" (%.0f yd)", math.sqrt(bd or 0)))
+		NQ.Print("arrow: nearest " .. tostring(name) .. string.format(" (%.0f yd)", math.sqrt(bd or 0)))
 	end
 end
 
@@ -100,13 +100,13 @@ end
 function G.Target(s)
 	local t = s[1]
 	if t == STEP.SETHEARTH then
-		for _, inn in ipairs(EQ.W.inns or {}) do if inn[1] == s[2] then return inn[2], false end end
+		for _, inn in ipairs(NQ.W.inns or {}) do if inn[1] == s[2] then return inn[2], false end end
 		return nil
 	end
 	local name = s[20]
-	if (not name or name == "" or name == 0) and EQ.Q[s[2]] then   -- older precomputed rows: derive it
-		local q = EQ.Q[s[2]]
-		if t == STEP.ACCEPT then name = q[EQ.F.SNAME] elseif t == STEP.TURNIN then name = q[EQ.F.ENAME] end
+	if (not name or name == "" or name == 0) and NQ.Q[s[2]] then   -- older precomputed rows: derive it
+		local q = NQ.Q[s[2]]
+		if t == STEP.ACCEPT then name = q[NQ.F.SNAME] elseif t == STEP.TURNIN then name = q[NQ.F.ENAME] end
 		return (name and name ~= "") and name or nil, false
 	end
 	if not name or name == "" or name == 0 then return nil end
@@ -116,30 +116,30 @@ end
 function G.Describe(s)
 	local t, id = s[1], s[2]
 	if t == STEP.ACCEPT then
-		local q = EQ.Q[id]
+		local q = NQ.Q[id]
 		local extra = ""
 		if s[22] and s[22] ~= 0 and q then extra = " - use |cffffff00" .. (q[F.SITEMNAME] or "the item") .. "|r from your bags"
-		elseif q and EQ.HasBit(q[F.FLAGS], EQ.FLAG.escort) and not EQ.db.autoEscort then
+		elseif q and NQ.HasBit(q[F.FLAGS], NQ.FLAG.escort) and not NQ.db.autoEscort then
 			extra = " |cffff8800- accept it yourself when your party is ready|r"   -- escorts start at once
 		end
 		return "Accept " .. questLink(id) .. extra
 	elseif t == STEP.OBJ then
-		local note = s[16] and EQ.Notes[id] and EQ.Notes[id].steps[s[16]]
+		local note = s[16] and NQ.Notes[id] and NQ.Notes[id].steps[s[16]]
 		if note then return note[1] .. " (" .. questLink(id) .. ")" end
 		local rep = s[17]
 		if type(rep) == "table" then   -- reputation farm: {faction, target, mob, kills}
-			local left = math.max(0, rep[2] - EQ.Rep(rep[1]))
+			local left = math.max(0, rep[2] - NQ.Rep(rep[1]))
 			local kills = rep[5] and rep[5] > 0 and math.ceil(left / rep[5]) or rep[4]
 			return questLink(id) .. ": kill " .. tostring(rep[3]) .. " for reputation - "
 				.. left .. " to go (~" .. kills .. " kills)"
 		end
-		local q = EQ.Q[id]
+		local q = NQ.Q[id]
 		local text = q and q[F.TEXT] or ""
-		local _, _, o = EQ.ObjProgress(id, s[15])
+		local _, _, o = NQ.ObjProgress(id, s[15])
 		if o then text = o.text end   -- the client's own line, e.g. "Mottled Boar slain: 3/10"
 		return "Do " .. questLink(id) .. (text ~= "" and (": " .. text) or "")
 	elseif t == STEP.TURNIN then
-		local note = EQ.Notes[id]
+		local note = NQ.Notes[id]
 		return "Turn in " .. questLink(id) .. ((note and note.turnin ~= "") and (" - " .. note.turnin) or "")
 	elseif t == STEP.GO then return tostring(s[10]) .. string.format(" (%.1f, %.1f) - for ", s[4], s[5]) .. questLink(id)
 	elseif t == STEP.FP then return "Get the flight path: " .. tostring(s[10])
@@ -167,40 +167,40 @@ end
 
 -- is a step already satisfied (or no longer possible)?
 local function satisfied(s)
-	local st, t, id = EQ.state, s[1], s[2]
-	if t == STEP.ACCEPT then return st.completed[id] or st.log[id] or EQ.char.skipped[id] end
+	local st, t, id = NQ.state, s[1], s[2]
+	if t == STEP.ACCEPT then return st.completed[id] or st.log[id] or NQ.char.skipped[id] end
 	if t == STEP.OBJ then
-		if st.completed[id] or st.logDone[id] or EQ.char.skipped[id] or not st.log[id] then return true end
-		if type(s[17]) == "table" then return EQ.Rep(s[17][1]) >= s[17][2] end   -- reputation reached
-		local note = s[16] and EQ.Notes[id] and EQ.Notes[id].steps[s[16]]
+		if st.completed[id] or st.logDone[id] or NQ.char.skipped[id] or not st.log[id] then return true end
+		if type(s[17]) == "table" then return NQ.Rep(s[17][1]) >= s[17][2] end   -- reputation reached
+		local note = s[16] and NQ.Notes[id] and NQ.Notes[id].steps[s[16]]
 		if note then
 			-- a sub-step: done when its item/objective says so; a later sub-step done implies this one
-			for k = s[16], #EQ.Notes[id].steps do
-				if EQ.Router.NoteStepDone(id, k, EQ.Notes[id].steps[k]) then return true end
+			for k = s[16], #NQ.Notes[id].steps do
+				if NQ.Router.NoteStepDone(id, k, NQ.Notes[id].steps[k]) then return true end
 			end
 			return false
 		end
-		return (EQ.ObjProgress(id, s[15])) and true or false   -- this objective done, others may remain
+		return (NQ.ObjProgress(id, s[15])) and true or false   -- this objective done, others may remain
 	end
-	if t == STEP.TURNIN then return st.completed[id] or EQ.char.skipped[id] end
+	if t == STEP.TURNIN then return st.completed[id] or NQ.char.skipped[id] end
 	if t == STEP.GO then   -- reached, or nothing left to walk in for
-		return st.completed[id] or st.logDone[id] or EQ.char.skipped[id] or not st.log[id] or G.ViaAt(id) >= (s[12] or 1)
+		return st.completed[id] or st.logDone[id] or NQ.char.skipped[id] or not st.log[id] or G.ViaAt(id) >= (s[12] or 1)
 	end
-	if t == STEP.ABANDON then return not st.log[id] or EQ.char.keepInLog[id] end
+	if t == STEP.ABANDON then return not st.log[id] or NQ.char.keepInLog[id] end
 	if t == STEP.DUNGEON then
 		-- done when every quest the run serves is finished (objectives complete, or turned in inside), or skipped
 		local qs = type(s[12]) == "table" and s[12] or {}
 		if #qs == 0 then return false end
 		for _, qid in ipairs(qs) do
-			if not (st.completed[qid] or st.logDone[qid] or EQ.char.skipped[qid]) then return false end
+			if not (st.completed[qid] or st.logDone[qid] or NQ.char.skipped[qid]) then return false end
 		end
 		return true
 	end
 	if t == STEP.BUY then
-		return st.completed[id] or st.logDone[id] or EQ.char.skipped[id] or not st.log[id] or EQ.HaveItem(s[12], s[13] or 1)
+		return st.completed[id] or st.logDone[id] or NQ.char.skipped[id] or not st.log[id] or NQ.HaveItem(s[12], s[13] or 1)
 	end
-	if t == STEP.FP then return EQ.char.knownTaxi[id] end
-	if t == STEP.SETHEARTH then return (id and id > 0 and EQ.char.bindInn == id) or st.bindName == s[10] end
+	if t == STEP.FP then return NQ.char.knownTaxi[id] end
+	if t == STEP.SETHEARTH then return (id and id > 0 and NQ.char.bindInn == id) or st.bindName == s[10] end
 	if t == STEP.HEARTH then
 		local p = st.pos
 		if not p or p[1] ~= s[7] then return false end
@@ -215,25 +215,25 @@ end
 local function fits(s)
 	local t, id = s[1], s[2]
 	if t ~= STEP.ACCEPT then return true end
-	local q = EQ.Q[id]
-	if not q or not EQ.Router.Usable(q) then return false end
-	if not EQ.Router.PrereqsMet(q, EQ.state.completed) then return false end
-	local L = EQ.state.level
-	for _, rules in ipairs(EQ.Router.Ladder()) do   -- same ladder the planner (and the guide builder) uses
-		local lo, hi = EQ.Router.Window(q, rules)
+	local q = NQ.Q[id]
+	if not q or not NQ.Router.Usable(q) then return false end
+	if not NQ.Router.PrereqsMet(q, NQ.state.completed) then return false end
+	local L = NQ.state.level
+	for _, rules in ipairs(NQ.Router.Ladder()) do   -- same ladder the planner (and the guide builder) uses
+		local lo, hi = NQ.Router.Window(q, rules)
 		if lo and L >= lo - 0.25 and L <= hi then return true end
 	end
 	return false
 end
 
 local function cachedSteps()
-	local R, out = EQ.Route, {}
-	local i = EQ.char.routeIndex or 1
+	local R, out = NQ.Route, {}
+	local i = NQ.char.routeIndex or 1
 	-- move the pointer past satisfied steps
 	while R[i] and satisfied(R[i]) do i = i + 1 end
-	EQ.char.routeIndex = i
+	NQ.char.routeIndex = i
 	local j = i
-	while R[j] and #out < (EQ.db.maxSteps + 4) do
+	while R[j] and #out < (NQ.db.maxSteps + 4) do
 		local s = R[j]
 		if not satisfied(s) then
 			if not fits(s) then return out, false, s end
@@ -248,8 +248,8 @@ end
 -- mode (in the guide's order; a step that stops fitting still triggers a re-route), the whole live plan otherwise
 function G.FullRoute()
 	if G.mode ~= "cached" then return G.steps end
-	local R, out = EQ.Route, {}
-	for j = EQ.char.routeIndex or 1, #R do
+	local R, out = NQ.Route, {}
+	for j = NQ.char.routeIndex or 1, #R do
 		if not satisfied(R[j]) then out[#out + 1] = R[j] end
 	end
 	return out
@@ -264,15 +264,15 @@ end
 G.Plain = plain
 
 -- "go" steps (Data/Notes.lua 'via': a cave entrance or path the straight arrow would miss, e.g. the Slag Pit under
--- the Cauldron) are checkpoints, not quest progress. EQ.char.goSeen["uiMap:x:y"] = a waypoint we have reached. On a
+-- the Cauldron) are checkpoints, not quest progress. NQ.char.goSeen["uiMap:x:y"] = a waypoint we have reached. On a
 -- quest's path a waypoint counts once we stand within VIA_YARDS of it after reaching the one before it (so walking
 -- the rim above a cave mouth does not count as entering it). Reached waypoints are shared: quests going in through
 -- the same entrance all see it, and other quests can be done in between. Get more than VIA_LEASH yards away from
 -- every path through a waypoint (its waypoints, then the objective) and it resets, so the go steps come back.
 -- Kept per character, so a /reload inside the cave does not send you back out.
 local VIA_YARDS, VIA_LEASH = 15, 80
-local function seen() return EQ.Router.ViaSeen() end
-local function viaKey(w) return EQ.Router.ViaKey(w) end
+local function seen() return NQ.Router.ViaSeen() end
+local function viaKey(w) return NQ.Router.ViaKey(w) end
 
 -- a quest's path in world points {continent, x, y}: its waypoints, then the objective spot nearest the last one
 local paths = {}
@@ -281,7 +281,7 @@ local function viaPath(id, via)
 	local path = {}
 	for _, w in ipairs(via) do path[#path + 1] = { w[5], w[6], w[7] } end
 	local last, best, bd = path[#path], nil, nil
-	for _, p in ipairs((EQ.Q[id] and EQ.Q[id][F.OBJ]) or {}) do
+	for _, p in ipairs((NQ.Q[id] and NQ.Q[id][F.OBJ]) or {}) do
 		if p[4] == last[1] then
 			local d = (p[5] - last[2]) ^ 2 + (p[6] - last[3]) ^ 2
 			if not bd or d < bd then best, bd = p, d end
@@ -308,13 +308,13 @@ local function offPath2(path, c, x, y)
 	return best
 end
 
-G.ViaDone = function(id) return EQ.Router.ViaDone(id) end   -- shared with the cached-route builder (Router.lua)
-G.ViaMark = function(id, k) return EQ.Router.ViaMark(id, k) end
+G.ViaDone = function(id) return NQ.Router.ViaDone(id) end   -- shared with the cached-route builder (Router.lua)
+G.ViaMark = function(id, k) return NQ.Router.ViaMark(id, k) end
 
 -- standing at quest id's next waypoint: it is reached. Returns how many are reached in a row.
 function G.ViaAt(id)
-	local at, pos = G.ViaDone(id), EQ.state.pos
-	local w = pos and EQ.Notes[id].via[at + 1]
+	local at, pos = G.ViaDone(id), NQ.state.pos
+	local w = pos and NQ.Notes[id].via[at + 1]
 	if w and w[5] == pos[1] and (pos[2] - w[6]) ^ 2 + (pos[3] - w[7]) ^ 2 < VIA_YARDS * VIA_YARDS then
 		seen()[viaKey(w)] = true
 		at = G.ViaDone(id)
@@ -325,10 +325,10 @@ end
 -- forget reached waypoints we are now far from (farther than VIA_LEASH from every quest path through them).
 -- true when one was forgotten: its go steps are due again (G.Refresh)
 local function checkVia()
-	local pos, any = EQ.state.pos, false
+	local pos, any = NQ.state.pos, false
 	if not pos or not next(seen()) then return false end
 	local near = {}
-	for id, n in pairs(EQ.Notes) do
+	for id, n in pairs(NQ.Notes) do
 		if n.via then
 			local path
 			for _, w in ipairs(n.via) do
@@ -352,7 +352,7 @@ end
 local prefetched
 local function prefetch()
 	local s = G.steps[1]
-	local api = EQ.NavAPI()
+	local api = NQ.NavAPI()
 	if not s or s[3] == 0 or not (api and api.PlanRoute and api.JourneyState) or InCombatLockdown() then return end
 	local nxt
 	for k = 2, #G.steps do
@@ -374,9 +374,9 @@ end
 -- arrow can no longer go missing until a /reload.
 local function navigate()
 	local s = G.steps[1]
-	if not s or not EQ.db.autoNav or s[3] == 0 then return end
+	if not s or not NQ.db.autoNav or s[3] == 0 then return end
 	local key = s[1] .. ":" .. s[2] .. ":" .. s[3] .. ":" .. s[4] .. ":" .. s[5]
-	local api = EQ.NavAPI()
+	local api = NQ.NavAPI()
 	if key == lastNav then
 		-- ours, but gone for a reason other than arriving (another addon took it, or a failed search): send it again
 		if api and api.CurrentStop and api.Ended and not InCombatLockdown() then
@@ -397,10 +397,10 @@ end
 -- the flight in the nav library's current route, as a step row for the overlay: "Fly to <destination>", the verb
 -- targets and marks the flight master. nil when the route to the current step has no flight in it.
 local function nearestNode(place)
-	local cont, wx, wy = EQ.WorldFromMap(place.map, place.x, place.y)
+	local cont, wx, wy = NQ.WorldFromMap(place.map, place.x, place.y)
 	if not cont then return nil end
 	local best, bd = nil, 80 * 80
-	for _, n in ipairs(EQ.W.nodes or {}) do   -- {id, continent, x, y, name, faction, flightMaster}
+	for _, n in ipairs(NQ.W.nodes or {}) do   -- {id, continent, x, y, name, faction, flightMaster}
 		if n[2] == cont then
 			local dx, dy = n[3] - wx, n[4] - wy
 			local d = dx * dx + dy * dy
@@ -411,7 +411,7 @@ local function nearestNode(place)
 end
 
 function G.FlightLine()
-	local api = EQ.NavAPI()
+	local api = NQ.NavAPI()
 	if not (api and api.Journey) or not G.steps[1] then return nil end
 	local ok, j = pcall(api.Journey)
 	if not ok or type(j) ~= "table" or j.owner ~= "NoobQuest" then return nil end
@@ -420,7 +420,7 @@ function G.FlightLine()
 			local from, to = nearestNode(leg.from), nearestNode(leg.to)
 			local dest = to and to[5] or (leg.text ~= "" and leg.text) or "the next flight point"
 			local row = { STEP.FLY, from and from[1] or 0, leg.from.map, leg.from.x * 100, leg.from.y * 100,
-				EQ.state.level, from and from[2] or -1, from and from[3] or 0, from and from[4] or 0, dest, 0 }
+				NQ.state.level, from and from[2] or -1, from and from[3] or 0, from and from[4] or 0, dest, 0 }
 			row[19] = from and from[5] or nil
 			if from and from[7] and from[7] ~= "" then row[20], row[21] = from[7], 0 end
 			return row
@@ -432,13 +432,13 @@ end
 -- accept steps for quests closed for good (a quest done off the plan closed it, e.g. They Call Him Smiling Jim once
 -- James Hyal is completed): leave them out and say why, once. Ordering within the plan is the planner's job.
 local function dropUnoffered(steps)
-	local st, any = EQ.state, false
+	local st, any = NQ.state, false
 	for _, s in ipairs(steps or {}) do
 		local id = s[2]
-		if s[1] == STEP.ACCEPT and not st.log[id] and not st.completed[id] and not EQ.char.skipped[id]
-			and EQ.Router.ClosedForGood(id) then
-			EQ.char.skipped[id] = true; any = true
-			EQ.Print(questLink(id) .. " is no longer offered (a quest you completed closed it) - left out")
+		if s[1] == STEP.ACCEPT and not st.log[id] and not st.completed[id] and not NQ.char.skipped[id]
+			and NQ.Router.ClosedForGood(id) then
+			NQ.char.skipped[id] = true; any = true
+			NQ.Print(questLink(id) .. " is no longer offered (a quest you completed closed it) - left out")
 		end
 	end
 	return any
@@ -453,30 +453,30 @@ function G.Refresh()
 	if checkVia() then
 		-- strayed off a cave path we had started on: its go steps are due again
 		if G.mode == "cached" then   -- step the guide pointer back onto them (they sit right before the objective)
-			local R, i = EQ.Route, EQ.char.routeIndex or 1
+			local R, i = NQ.Route, NQ.char.routeIndex or 1
 			for k = i - 1, math.max(1, i - 12), -1 do
 				local s = R[k]
 				if s and s[1] == STEP.GO and G.ViaDone(s[2]) < (s[12] or 1) then i = k end
 			end
-			EQ.char.routeIndex = i
-		elseif not EQ.Router.Busy() then
+			NQ.char.routeIndex = i
+		elseif not NQ.Router.Busy() then
 			G.steps = {}   -- live: plan again (the planner adds the go steps back)
 		end
 	end
-	if G.mode == "cached" and (not EQ.db.useCached or #EQ.Route == 0) then
+	if G.mode == "cached" and (not NQ.db.useCached or #NQ.Route == 0) then
 		G.mode = "live"   -- nothing to follow (no guide route for this character yet): plan from where you are
 	end
-	if G.mode == "cached" and EQ.db.useCached and #EQ.Route > 0 then
+	if G.mode == "cached" and NQ.db.useCached and #NQ.Route > 0 then
 		local steps, ok, bad = cachedSteps()
 		-- off track: level far from the route's expectation, or a step that no longer fits -> live routing
 		local cur = steps[1]
-		local farLevel = cur and abs((cur[6] or EQ.state.level) - EQ.state.level) > 1.5
+		local farLevel = cur and abs((cur[6] or NQ.state.level) - NQ.state.level) > 1.5
 		local off = (not ok and #steps == 0) or farLevel
 		if off then
 			G.mode = "live"; G.steps = {}   -- the guide rows shown so far are what no longer fits: plan afresh
 			if farLevel then
-				EQ.Print(string.format("you are level %.1f, the guide route expects %.1f here - planning from where you are", EQ.state.level, cur[6]))
-			elseif bad then EQ.Print("route step no longer fits (" .. plain(G.Describe(bad)) .. ") - re-routing") end
+				NQ.Print(string.format("you are level %.1f, the guide route expects %.1f here - planning from where you are", NQ.state.level, cur[6]))
+			elseif bad then NQ.Print("route step no longer fits (" .. plain(G.Describe(bad)) .. ") - re-routing") end
 		elseif #steps == 0 then
 			G.mode = "live"   -- the guide route is used up
 		else
@@ -488,29 +488,29 @@ function G.Refresh()
 		local keep = {}
 		for _, s in ipairs(G.steps) do if not satisfied(s) then keep[#keep + 1] = s end end
 		G.steps = keep
-		if #keep == 0 and not EQ.Router.Busy() then G.Replan() end
+		if #keep == 0 and not NQ.Router.Busy() then G.Replan() end
 	end
 	navigate()
-	if EQ.UI then EQ.UI.Update() end
+	if NQ.UI then NQ.UI.Update() end
 end
 
 function G.Replan()
-	if not EQ.state.pos then EQ.RefreshPosition() end
-	if not EQ.state.pos then return end
-	EQ.Router.Run({ pos = EQ.state.pos, level = EQ.state.level, completed = EQ.state.completed,
-		log = EQ.state.log, logDone = EQ.state.logDone, logCount = EQ.state.logCount }, function(steps, rung)
+	if not NQ.state.pos then NQ.RefreshPosition() end
+	if not NQ.state.pos then return end
+	NQ.Router.Run({ pos = NQ.state.pos, level = NQ.state.level, completed = NQ.state.completed,
+		log = NQ.state.log, logDone = NQ.state.logDone, logCount = NQ.state.logCount }, function(steps, rung)
 		G.steps = steps or {}
 		G.rung = rung
 		G.turnins = 0
-		pcall(EQ.Dump, "plan")   -- snapshot for debugging (NoobQuestCharDB.dump, saved on /reload or logout)
-		if rung and rung > 1 then EQ.Print("rules loosened (step " .. rung .. " of the ladder) to find quests") end
+		pcall(NQ.Dump, "plan")   -- snapshot for debugging (NoobQuestCharDB.dump, saved on /reload or logout)
+		if rung and rung > 1 then NQ.Print("rules loosened (step " .. rung .. " of the ladder) to find quests") end
 		-- quests in the log that are not worth their time now (e.g. all-grey monsters): say so once per quest
 		G.toldDropped = G.toldDropped or {}
 		-- one summary line per kind, each quest mentioned once; abandon steps already speak for themselves
 		local abandoning = {}
 		for _, st in ipairs(G.steps) do if st[1] == STEP.ABANDON then abandoning[st[2]] = true end end
 		local low, dungeon, noplace, unsafe, hardcore, rep = {}, {}, {}, {}, {}, {}
-		for _, d in ipairs(EQ.Router.dropped or {}) do
+		for _, d in ipairs(NQ.Router.dropped or {}) do
 			local id, why = d[1], d[2]
 			if not G.toldDropped[id] and not abandoning[id] then
 				G.toldDropped[id] = true
@@ -520,18 +520,18 @@ function G.Replan()
 				elseif why == "rep" or why == "repconflict" or why == "repneed" then
 					rep[#rep + 1] = questLink(id) .. (why == "repconflict" and " (would cost reputation a quest in your log needs)"
 						or why == "repneed" and " (reputation too low to continue)" or " (reputation out of reach safely)")
-				elseif EQ.DungeonChain[id] then dungeon[#dungeon + 1] = questLink(id)
+				elseif NQ.DungeonChain[id] then dungeon[#dungeon + 1] = questLink(id)
 				else low[#low + 1] = questLink(id) end
 			end
 		end
-		if #low > 0 then EQ.Print("not planned (not worth the time at your level now): " .. table.concat(low, ", ")) end
-		if #dungeon > 0 then EQ.Print("not planned, kept for dungeon runs: " .. table.concat(dungeon, ", ")) end
-		if #rep > 0 then EQ.Print("not planned: " .. table.concat(rep, ", ")) end
-		if #hardcore > 0 then EQ.Print("not planned (completing it means dying - not on a Hardcore realm): " .. table.concat(hardcore, ", ")) end
-		if #noplace > 0 then EQ.Print("not planned (no map position, do by hand): " .. table.concat(noplace, ", ")) end
-		if #unsafe > 0 then EQ.Print("not planned (elite/group quest or monsters above your level - kept for a group; Settings: 'Include elite/group quests' routes them): " .. table.concat(unsafe, ", ")) end
+		if #low > 0 then NQ.Print("not planned (not worth the time at your level now): " .. table.concat(low, ", ")) end
+		if #dungeon > 0 then NQ.Print("not planned, kept for dungeon runs: " .. table.concat(dungeon, ", ")) end
+		if #rep > 0 then NQ.Print("not planned: " .. table.concat(rep, ", ")) end
+		if #hardcore > 0 then NQ.Print("not planned (completing it means dying - not on a Hardcore realm): " .. table.concat(hardcore, ", ")) end
+		if #noplace > 0 then NQ.Print("not planned (no map position, do by hand): " .. table.concat(noplace, ", ")) end
+		if #unsafe > 0 then NQ.Print("not planned (elite/group quest or monsters above your level - kept for a group; Settings: 'Include elite/group quests' routes them): " .. table.concat(unsafe, ", ")) end
 		navigate()
-		if EQ.UI then EQ.UI.Update() end
+		if NQ.UI then NQ.UI.Update() end
 	end)
 end
 
@@ -540,19 +540,19 @@ function G.Skip()
 	local s = G.steps[1]
 	if not s then return end
 	if s[1] == STEP.DUNGEON then   -- not running it: its quests are left out from now on
-		for _, qid in ipairs(type(s[12]) == "table" and s[12] or {}) do EQ.char.skipped[qid] = true end
-		EQ.Print("skipped the " .. tostring(s[10]) .. " run and its quests")
+		for _, qid in ipairs(type(s[12]) == "table" and s[12] or {}) do NQ.char.skipped[qid] = true end
+		NQ.Print("skipped the " .. tostring(s[10]) .. " run and its quests")
 	elseif s[1] == STEP.ABANDON then
-		EQ.char.keepInLog[s[2]] = true   -- the player keeps it: never suggest abandoning it again
-		EQ.Print("keeping " .. questLink(s[2]) .. " - it will not be suggested for abandoning again")
+		NQ.char.keepInLog[s[2]] = true   -- the player keeps it: never suggest abandoning it again
+		NQ.Print("keeping " .. questLink(s[2]) .. " - it will not be suggested for abandoning again")
 	elseif s[1] == STEP.GO then   -- already past it (or found another way in): the quest stays
 		G.ViaMark(s[2], s[12] or 1)
 	elseif s[1] == STEP.ACCEPT or s[1] == STEP.OBJ or s[1] == STEP.TURNIN then
-		EQ.char.skipped[s[2]] = true
-		EQ.Print("skipped " .. questLink(s[2]))
+		NQ.char.skipped[s[2]] = true
+		NQ.Print("skipped " .. questLink(s[2]))
 	end
 	table.remove(G.steps, 1)
-	if G.mode == "cached" then EQ.char.routeIndex = (EQ.char.routeIndex or 1) + 1 end
+	if G.mode == "cached" then NQ.char.routeIndex = (NQ.char.routeIndex or 1) + 1 end
 	G.Refresh()
 end
 
@@ -561,16 +561,16 @@ local startItems, seenStart
 function G.CheckStartItems()
 	if not startItems then
 		startItems, seenStart = {}, {}
-		for id, q in pairs(EQ.Q) do if (q[F.SITEM] or 0) > 0 then startItems[id] = q[F.SITEM] end end
+		for id, q in pairs(NQ.Q) do if (q[F.SITEM] or 0) > 0 then startItems[id] = q[F.SITEM] end end
 	end
-	local st = EQ.state
+	local st = NQ.state
 	for id, item in pairs(startItems) do
-		if not seenStart[id] and not st.completed[id] and not st.log[id] and EQ.HaveItem(item, 1) then
+		if not seenStart[id] and not st.completed[id] and not st.log[id] and NQ.HaveItem(item, 1) then
 			seenStart[id] = true
-			if EQ.Router.Usable(EQ.Q[id]) then
-				EQ.Print("looted " .. (EQ.Q[id][F.SITEMNAME] or "an item") .. " - it starts " .. questLink(id) .. "; re-planning")
+			if NQ.Router.Usable(NQ.Q[id]) then
+				NQ.Print("looted " .. (NQ.Q[id][F.SITEMNAME] or "an item") .. " - it starts " .. questLink(id) .. "; re-planning")
 				if G.mode == "cached" then G.mode = "live"; G.steps = {} end
-				if not EQ.Router.Busy() then G.Replan() end
+				if not NQ.Router.Busy() then G.Replan() end
 				return
 			end
 		end
@@ -585,14 +585,14 @@ local ROLE = { "collect", "needed", "use" }
 local itemIndex, itemKey
 local function upcomingQuests()
 	local out, seen = {}, {}
-	local st, skipped, cap = EQ.state, EQ.char and EQ.char.skipped or {}, EQ.db.lookahead or 200
+	local st, skipped, cap = NQ.state, NQ.char and NQ.char.skipped or {}, NQ.db.lookahead or 200
 	local function add(id)
-		if #out < cap and EQ.Q[id] and not seen[id] and not st.completed[id] and not skipped[id] then
+		if #out < cap and NQ.Q[id] and not seen[id] and not st.completed[id] and not skipped[id] then
 			seen[id] = true; out[#out + 1] = id
 		end
 	end
 	local rows, i = G.steps or {}, 1
-	if G.mode == "cached" and #EQ.Route > 0 then rows, i = EQ.Route, EQ.char.routeIndex or 1 end
+	if G.mode == "cached" and #NQ.Route > 0 then rows, i = NQ.Route, NQ.char.routeIndex or 1 end
 	while rows[i] and #out < cap do
 		local t = rows[i][1]
 		if t == STEP.ACCEPT or t == STEP.OBJ or t == STEP.TURNIN or t == STEP.BUY then add(rows[i][2]) end
@@ -601,8 +601,8 @@ local function upcomingQuests()
 	return out
 end
 function G.ItemUses(item)
-	local key = table.concat({ G.mode, EQ.char and EQ.char.routeIndex or 0, tostring(G.steps), #(G.steps or {}),
-		EQ.db.lookahead or 200 }, "|")
+	local key = table.concat({ G.mode, NQ.char and NQ.char.routeIndex or 0, tostring(G.steps), #(G.steps or {}),
+		NQ.db.lookahead or 200 }, "|")
 	if key ~= itemKey then
 		itemKey, itemIndex = key, {}
 		local function add(iid, use)
@@ -613,7 +613,7 @@ function G.ItemUses(item)
 			list[#list + 1] = use
 		end
 		for n, id in ipairs(upcomingQuests()) do
-			local q = EQ.Q[id]
+			local q = NQ.Q[id]
 			if (q[F.SITEM] or 0) > 0 then add(q[F.SITEM], { quest = id, n = n, role = "starts", count = 1 }) end
 			if type(q[F.ITEMS]) == "table" then
 				for _, it in ipairs(q[F.ITEMS]) do add(it[1], { quest = id, n = n, role = ROLE[it[3]] or "needed", count = it[2] }) end
@@ -621,14 +621,14 @@ function G.ItemUses(item)
 			for _, p in ipairs(q[F.OBJ] or {}) do
 				if (p[16] or 0) ~= 0 then add(p[16], { quest = id, n = n, role = "use", count = 1 }) end
 			end
-			local note = EQ.Notes and EQ.Notes[id]
+			local note = NQ.Notes and NQ.Notes[id]
 			for _, ns in ipairs(note and note.steps or {}) do
 				if (ns[13] or 0) ~= 0 then add(ns[13], { quest = id, n = n, role = "use", count = 1 }) end
 			end
 		end
 	end
 	-- a quest turned in since the index was built (the pointer moves on the next refresh) no longer counts
-	local out, done = {}, EQ.state.completed
+	local out, done = {}, NQ.state.completed
 	for _, u in ipairs(itemIndex[item] or {}) do if not done[u.quest] then out[#out + 1] = u end end
 	return out
 end
@@ -639,7 +639,7 @@ function G.ForceReroute()
 end
 
 function G.UseCached()
-	if #EQ.Route == 0 then EQ.Print("there is no guide route for this character yet - using the live route"); return end
+	if #NQ.Route == 0 then NQ.Print("there is no guide route for this character yet - using the live route"); return end
 	G.mode = "cached"; lastNav = nil; G.Refresh()
 end
 
@@ -649,7 +649,7 @@ function G.OnQuest(kind)
 	-- a long plan drifts as you level: re-plan in the background every few turn-ins (current steps stay until ready)
 	if kind == "turnin" and G.mode == "live" then
 		G.turnins = (G.turnins or 0) + 1
-		if G.turnins >= (EQ.db.replanEvery or 5) and not EQ.Router.Busy() then G.turnins = 0; G.Replan() end
+		if G.turnins >= (NQ.db.replanEvery or 5) and not NQ.Router.Busy() then G.turnins = 0; G.Replan() end
 	end
 end
 function G.OnLevel() G.Refresh() end

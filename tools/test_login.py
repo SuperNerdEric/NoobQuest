@@ -1,12 +1,12 @@
 """Regression: a level-48 Human whose guide pointer sits on Dwarven Outfitters (route row 10). Client events fire
 before PLAYER_ENTERING_WORLD while the state still says level 1; the guide must not show (or keep) that level-1
-quest once the real state is read. Usage: python -I tools/test_login.py (after python tools/build_eq.py)"""
+quest once the real state is read. Usage: python -I tools/test_login.py (after python tools/build_nq.py)"""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.argv = ['test_eq.py', 'Human', '48.4', '1453', '50', '50']
-src = open(os.path.join(HERE, 'test_eq.py'), encoding='utf-8').read()
-__file__ = os.path.join(HERE, 'test_eq.py')
-exec(src[:src.index("L.execute('fire(\"ADDON_LOADED\"")])   # stubs + data load from test_eq.py
+sys.argv = ['test_nq.py', 'Human', '48.4', '1453', '50', '50']
+src = open(os.path.join(HERE, 'test_nq.py'), encoding='utf-8').read()
+__file__ = os.path.join(HERE, 'test_nq.py')
+exec(src[:src.index("L.execute('fire(\"ADDON_LOADED\"")])   # stubs + data load from test_nq.py
 L.execute('fire("ADDON_LOADED", "NoobQuest"); NoobQuestCharDB.routeIndex = 10')
 L.execute('fire("QUEST_LOG_UPDATE"); fire("BAG_UPDATE_DELAYED"); runTimers(1)')   # before PEW: level still 1
 pre = L.eval('#NoobQuest.Guide.steps')

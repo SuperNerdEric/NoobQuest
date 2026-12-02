@@ -1,6 +1,6 @@
 """Offline test of the NoobQuest addon in Lua 5.1 (lupa) with stubbed WoW APIs.
 Loads Data + NoobQuest sources (not Nav), simulates login, quest events and a live re-route, prints the steps
-and timings. Usage: python -I test_eq.py [race] [level] [zone x y]"""
+and timings. Usage: python -I test_nq.py [race] [level] [zone x y]"""
 import os, sys, time
 from lupa import lua51
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -97,8 +97,8 @@ P.prog = {}
 function C_QuestLog.GetQuestObjectives(id) return P.prog[id] or {} end
 '''
 L.execute(STUBS)
-if os.environ.get('EQ_TAXI'):   # flight paths the navigation addon knows (ShortestPathForeverCharDB.taxi)
-    L.execute('ShortestPathForeverCharDB = {taxi = {' + ','.join(f'[{x}] = true' for x in os.environ['EQ_TAXI'].split(',')) + '}}')
+if os.environ.get('NQ_TAXI'):   # flight paths the navigation addon knows (ShortestPathForeverCharDB.taxi)
+    L.execute('ShortestPathForeverCharDB = {taxi = {' + ','.join(f'[{x}] = true' for x in os.environ['NQ_TAXI'].split(',')) + '}}')
 L.execute(f'P.race = "{race}"')
 if race in ('Human', 'Dwarf', 'Gnome', 'NightElf', 'SkyborneA'): L.execute('P.faction = "Alliance"; P.bind = "Stormwind City"')
 if race == 'Undead': L.execute('P.map, P.x, P.y = 1420, 0.302, 0.716')
@@ -131,7 +131,7 @@ for f in order:
         L.execute(open(p, encoding='utf-8').read())
 print(f'loaded in {time.time() - t0:.2f}s (Lua parse+exec)')
 L.execute('fire("ADDON_LOADED", "NoobQuest"); fire("PLAYER_ENTERING_WORLD")')
-EQ = L.eval('NoobQuest')
+NQ = L.eval('NoobQuest')
 print('quests loaded', L.eval('(function() local n=0 for _ in pairs(NoobQuest.Q) do n=n+1 end return n end)()'), 'route rows', L.eval('#NoobQuest.Route'))
 print('mode', L.eval('NoobQuest.Guide.mode'), 'state level', L.eval('NoobQuest.state.level'))
 desc = L.eval('function(i) local s = NoobQuest.Guide.steps[i]; return s and NoobQuest.Guide.Plain(NoobQuest.Guide.Describe(s)) end')
@@ -151,9 +151,9 @@ print('after first quest ->', desc(1))
 
 # live re-route timing
 t0 = time.time()
-if os.environ.get('EQ_MINVS'): L.execute('NoobQuest.db.minVsGrind = ' + os.environ['EQ_MINVS'])
-if os.environ.get('EQ_ELITE'): L.execute('NoobQuest.db.includeElite = true')
-if os.environ.get('EQ_DUNG'): L.execute('NoobQuest.db.includeDungeons = true')
+if os.environ.get('NQ_MINVS'): L.execute('NoobQuest.db.minVsGrind = ' + os.environ['NQ_MINVS'])
+if os.environ.get('NQ_ELITE'): L.execute('NoobQuest.db.includeElite = true')
+if os.environ.get('NQ_DUNG'): L.execute('NoobQuest.db.includeDungeons = true')
 L.execute('NoobQuest.Guide.ForceReroute()')
 n = 0
 while L.eval('NoobQuest.Router.Busy()') and n < 20000:
@@ -183,7 +183,7 @@ if BIND:
 
 print('options page registered as:', L.eval('REG'), '| slash:', L.eval('SLASH_NOOBQUEST1'), L.eval('SLASH_NOOBQUEST2'), L.eval('SLASH_NOOBQUEST3'))
 
-if os.environ.get('EQ_DUMP'):
+if os.environ.get('NQ_DUMP'):
     rows = L.eval('''function()
       local t = {}
       for i, s in ipairs(NoobQuest.Guide.steps) do
@@ -198,7 +198,7 @@ if os.environ.get('EQ_DUMP'):
     low = [l for l in lines if l.startswith('T ') and int(l.split('| ql ')[1].split(' ')[0]) < 38]
     print('turn-ins of quests below level 38:', len(low)); print('\n'.join(low[:25]))
 
-if os.environ.get('EQ_LINES'):
+if os.environ.get('NQ_LINES'):
     L.execute('NoobQuest.db.hidden = false; NoobQuest.UI.Update()')
     for i in range(1, 9):
         b = L.eval(f'_G.NoobQuestStepButton{i}')
@@ -209,27 +209,27 @@ if os.environ.get('EQ_LINES'):
 
 # every accept in the live plan offered at its point (Questie's rules against what is completed / in the log there)
 _bad = L.execute('''
-local EQ, S = NoobQuest, NoobQuest.STEP
-local done = setmetatable({}, {__index = EQ.state.completed})
-local active, bad, lv = {}, {}, EQ.state.level
-for id in pairs(EQ.state.log) do active[id] = true end
-for _, s in ipairs(EQ.Guide.steps or {}) do
+local NQ, S = NoobQuest, NoobQuest.STEP
+local done = setmetatable({}, {__index = NQ.state.completed})
+local active, bad, lv = {}, {}, NQ.state.level
+for id in pairs(NQ.state.log) do active[id] = true end
+for _, s in ipairs(NQ.Guide.steps or {}) do
   local t, id = s[1], s[2]
   if t == S.ACCEPT then
-    local q = EQ.Q[id]
-    if q and not EQ.Router.PrereqsMet(q, done, active) then bad[#bad + 1] = id .. " " .. q[1] end
+    local q = NQ.Q[id]
+    if q and not NQ.Router.PrereqsMet(q, done, active) then bad[#bad + 1] = id .. " " .. q[1] end
     if q and lv + 1e-9 < (q[3] or 1) then bad[#bad + 1] = string.format("%d level %.2f<%d", id, lv, q[3]) end
     active[id] = true
   elseif t == S.TURNIN then
     active[id] = nil; done[id] = true
-    local q = EQ.Q[id]
+    local q = NQ.Q[id]
     if q then   -- projected level: quest XP + its kill XP (same as the planner's scan)
-      local x = EQ.QuestXP(math.floor(lv), q[2] > 0 and q[2] or math.floor(lv), q[5], EQ.db.restBonus)
-      if not EQ.state.logDone[id] then for _, k in ipairs(q[18] or {}) do x = x + k[1] * EQ.MobXP(math.floor(lv), k[2]) end end
-      lv = EQ.AddXP(lv, x)
+      local x = NQ.QuestXP(math.floor(lv), q[2] > 0 and q[2] or math.floor(lv), q[5], NQ.db.restBonus)
+      if not NQ.state.logDone[id] then for _, k in ipairs(q[18] or {}) do x = x + k[1] * NQ.MobXP(math.floor(lv), k[2]) end end
+      lv = NQ.AddXP(lv, x)
     end
   elseif t == S.ABANDON then active[id] = nil
-  elseif t == S.DUNGEON then for _, x in ipairs(type(s[12]) == "table" and s[12] or {}) do if EQ.Q[x] and EQ.Q[x][25] == 1 then done[x] = true; active[x] = nil end end end
+  elseif t == S.DUNGEON then for _, x in ipairs(type(s[12]) == "table" and s[12] or {}) do if NQ.Q[x] and NQ.Q[x][25] == 1 then done[x] = true; active[x] = nil end end end
 end
 return table.concat(bad, ", ")
 ''')
@@ -334,24 +334,24 @@ if not _use.startswith('ok'): sys.exit(1)
 # collapsed quest log header: its quests are missing from the listing but still in the log - their objectives
 # must not count as done (Skulk Rock Clean-up showed only "Turn in" while the kills were 0/10)
 _col = L.execute('''
-local EQ = NoobQuest
+local NQ = NoobQuest
 local fails = {}
 P.log[2877] = "accepted"
 P.prog[2877] = { {text = "Green Sludge slain: 0/10", numFulfilled = 0, numRequired = 10, finished = false} }
-EQ.RefreshLog()
-if not EQ.state.log[2877] then fails[#fails+1] = "not in the log while expanded" end
+NQ.RefreshLog()
+if not NQ.state.log[2877] then fails[#fails+1] = "not in the log while expanded" end
 P.collapsed[2877] = true
-EQ.RefreshLog()
-if not EQ.state.log[2877] then fails[#fails+1] = "lost under a collapsed header" end
-if EQ.state.logDone[2877] then fails[#fails+1] = "counted as complete" end
-if EQ.ObjProgress(2877, "Green Sludge") then fails[#fails+1] = "kills counted as done" end
+NQ.RefreshLog()
+if not NQ.state.log[2877] then fails[#fails+1] = "lost under a collapsed header" end
+if NQ.state.logDone[2877] then fails[#fails+1] = "counted as complete" end
+if NQ.ObjProgress(2877, "Green Sludge") then fails[#fails+1] = "kills counted as done" end
 P.log[2877] = nil; P.collapsed[2877] = nil; P.prog[2877] = nil
-EQ.RefreshLog()
-if EQ.state.log[2877] or EQ.char.logSeen[2877] then fails[#fails+1] = "kept after it left the log" end
+NQ.RefreshLog()
+if NQ.state.log[2877] or NQ.char.logSeen[2877] then fails[#fails+1] = "kept after it left the log" end
 P.log[2878] = "accepted"; P.collapsed[2878] = true   -- accepted straight into a collapsed header
-EQ.RefreshLog(2878)
-if not EQ.state.log[2878] then fails[#fails+1] = "accepted quest under a collapsed header not found" end
-P.log[2878] = nil; P.collapsed[2878] = nil; EQ.RefreshLog()
+NQ.RefreshLog(2878)
+if not NQ.state.log[2878] then fails[#fails+1] = "accepted quest under a collapsed header not found" end
+P.log[2878] = nil; P.collapsed[2878] = nil; NQ.RefreshLog()
 return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
 print('collapsed log header:', _col)

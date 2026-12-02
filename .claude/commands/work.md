@@ -36,8 +36,8 @@ Note: `/NoobQuest/` (the built addon) is gitignored and the game's AddOns juncti
 
 Do the task as you normally would, following the repo's conventions and your memory/feedback rules. Verify it where you can:
 
-- `python tools/build_eq.py` when `eq_src/` or the data pipeline changed
-- `python tools/test_eq.py` (and `tools/test_repair.py` or `tools/check_routes.py` when routing changed)
+- `python tools/build_nq.py` when `nq_src/` or the data pipeline changed
+- `python tools/test_nq.py` (and `tools/test_repair.py` or `tools/check_routes.py` when routing changed)
 
 Commit in logical commits with clear messages (and the attribution trailer the session tells you to use). If you can't verify something, say so in the final report. Don't hide it.
 
@@ -66,7 +66,7 @@ For each conflicted file (`git diff --name-only --diff-filter=U`):
 1. Read both sides and find out **why** each one changed. Use `git log -p origin/main --not "$BRANCH" -- <file>` for main's side and `git log -p "$BRANCH" --not origin/main -- <file>` for yours.
 2. **Keep the goal of both sides.** Combine them so both behaviors survive: keep both additions, apply both fixes, rename consistently, and so on. This is the default.
 3. **Only when the two truly can't coexist**, prefer the work branch (`theirs`), the more recent change being merged in. Write down what main's side lost.
-4. **Generated files** (for example `data/route_*.json` and other build outputs): don't merge them line by line. Resolve the sources, then rerun the generator (`python tools/build_routes.py` or `python tools/build_eq.py`, whichever produces that file) and stage its output. If the generator can't run, take `theirs` and flag it.
+4. **Generated files** (for example `data/route_*.json` and other build outputs): don't merge them line by line. Resolve the sources, then rerun the generator (`python tools/build_routes.py` or `python tools/build_nq.py`, whichever produces that file) and stage its output. If the generator can't run, take `theirs` and flag it.
 5. Make sure no conflict markers remain (`git grep -nE '^(<<<<<<<|=======|>>>>>>>)'` on the touched files), then `git add` the files.
 
 After resolving, run the same builds/tests as in step 2 on the merged result. If they fail because of the merge, fix the problem on this merge (amend the merge commit, or add a follow-up commit on the detached HEAD). Then finish with `git commit --no-edit` (or `git merge --continue`).
@@ -114,7 +114,7 @@ git -C "$REPO" merge --ff-only origin/main
 Then rebuild the addon (`/NoobQuest/` is gitignored build output) and check the junction:
 
 ```bash
-cd "$REPO" && python tools/build_eq.py
+cd "$REPO" && python tools/build_nq.py
 WOW="${NOOBQUEST_WOW:-D:\\World of Warcraft\\_forever_}"
 cmd //c dir "$WOW\\Interface\\AddOns" | grep -i "NoobQuest"
 ```
