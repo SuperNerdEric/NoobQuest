@@ -254,6 +254,29 @@
    }
   ]
  },
+ "98071": {
+  "source": "Wowhead Forever quest 98071 comments, pasted by the user 2026-12-02: inside Dun Garok go left, round the back and down to the bottom floor; use the case from the bags by the fireplace (table and chairs); the hops lie between the two staircases down to it (Homebrew Hops object spawns 71.8,81.7 / 72.0,80.4 / 72.6,79.8 / 72.9,80.3). Fireplace spot is estimated from the hops spawns",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the Case of Fallrook Varietal at Dun Garok's bottom fireplace.",
+    "uiMap": 1424,
+    "x": 72.3,
+    "y": 80.9,
+    "minutes": 2.0,
+    "objName": "Fallrook Varietal delivered"
+   },
+   {
+    "text": "Loot the Sack of Homebrew Hops between the two staircases.",
+    "uiMap": 1424,
+    "x": 72.0,
+    "y": 80.4,
+    "minutes": 1.0,
+    "haveItem": 279389,
+    "objName": "Sack of Homebrew Hops"
+   }
+  ]
+ },
  "93551": {
   "source": "Wowhead Forever comments",
   "replaces": [],
