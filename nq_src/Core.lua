@@ -5,7 +5,7 @@ local NQ = NoobQuest
 NQ.LOG_CAP = 40   -- quest log size on Forever (fixed by the game, not a setting); the plan never needs more slots
 
 NQ.defaults = {
-	above = 0,          -- monsters we fight may be at most this many levels above us
+	above = 0,          -- -3..3: monsters we fight may be at most this many levels above us (negative: below us)
 	below = 8,          -- ... and at least our level minus this
 	guard = 15,         -- hostile monsters within this many yards of an objective count as fights
 	preferLo = 2,       -- preferred band: monsters this many levels below us ...

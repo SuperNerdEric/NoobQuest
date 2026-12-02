@@ -74,7 +74,9 @@ function R.Window(q, r)
 		end
 	end
 	if (elites >= 2 or boss) and not NQ.db.includeElite then return nil end
-	local lo = max(q[F.RL] or 1, fh - r.above)
+	-- (above may be negative: monsters must then be below us; a quest with no monsters has no such floor)
+	local lo = q[F.RL] or 1
+	if fh > 0 then lo = max(lo, fh - r.above) end
 	local hi = fl and (fl + r.below) or 60
 	if (q[F.RMAX] or 0) > 0 then hi = min(hi, q[F.RMAX]) end
 	if lo > hi then return nil end
