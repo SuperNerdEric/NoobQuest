@@ -472,7 +472,7 @@ ALLOWED = {
     'math.abs', 'math.huge', 'coroutine.create', 'coroutine.resume', 'coroutine.status', 'coroutine.yield', 'time', 'date', 'wipe',
     'setmetatable', 'rawget', 'tinsert', 'tremove', 'coroutine.running',
     'C_QuestLog.GetTitleForQuestID', 'ChatEdit_InsertLink', 'IsModifiedClick',
-    'hooksecurefunc', 'HideUIPanel', 'TooltipDataProcessor.AddTooltipPostCall', 'GetCursorPosition',
+    'os.clock', 'hooksecurefunc', 'HideUIPanel', 'TooltipDataProcessor.AddTooltipPostCall', 'GetCursorPosition',
 }
 METHODS = {'lower', 'upper', 'HookScript', 'sub', 'match', 'gmatch', 'SetOwner', 'RegisterForClicks', 'SetAttribute', 'SetMaxLines', 'GetStringWidth', 'SetColorTexture', 'RegisterEvent', 'UnregisterEvent', 'SetScript', 'SetSize', 'SetPoint', 'SetMovable', 'EnableMouse', 'RegisterForDrag',
            'StartMoving', 'StopMovingOrSizing', 'CreateFontString', 'SetText', 'Show', 'Hide', 'SetBackdrop', 'SetBackdropColor',
