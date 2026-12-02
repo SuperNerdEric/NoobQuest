@@ -460,3 +460,23 @@ return "ok | " .. table.concat(out, " | ")
 ''')
 print('item tooltips:', _tip)
 if not str(_tip).startswith('ok'): sys.exit(1)
+
+# Full Route window: every upcoming step of the route, starting with the overlay's current step
+_route = L.execute('''
+local UI, G = NoobQuest.UI, NoobQuest.Guide
+local n = UI.ToggleRoute()
+local fails = {}
+if not (NoobQuestRoute and NoobQuestRoute:IsShown()) then fails[#fails+1] = "window not shown" end
+if not n or n < #G.steps - 5 then fails[#fails+1] = "only " .. tostring(n) .. " of " .. #G.steps .. " steps listed" end
+if #G.FullRoute() < #G.steps then fails[#fails+1] = "full route shorter than the overlay's steps" end
+local mode = G.mode
+G.mode = "cached"   -- following the guide: the rest of the precomputed route, far more than the overlay holds
+local cached = UI.UpdateRoute(true)
+if #NoobQuest.Route > 0 and (not cached or cached < 50) then fails[#fails+1] = "guide route: only " .. tostring(cached) .. " steps" end
+G.mode = mode
+UI.ToggleRoute()
+if NoobQuestRoute:IsShown() then fails[#fails+1] = "toggle did not hide it" end
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. tostring(n) .. " steps live, " .. tostring(cached) .. " on the guide route"
+''')
+print('full route window:', _route)
+if not _route.startswith('ok'): sys.exit(1)

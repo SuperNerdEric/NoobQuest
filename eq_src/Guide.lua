@@ -244,6 +244,17 @@ local function cachedSteps()
 	return out, true
 end
 
+-- every upcoming step of the route being followed (the Full Route window): the rest of the guide route in cached
+-- mode (in the guide's order; a step that stops fitting still triggers a re-route), the whole live plan otherwise
+function G.FullRoute()
+	if G.mode ~= "cached" then return G.steps end
+	local R, out = EQ.Route, {}
+	for j = EQ.char.routeIndex or 1, #R do
+		if not satisfied(R[j]) then out[#out + 1] = R[j] end
+	end
+	return out
+end
+
 local function plain(text)
 	text = text:gsub("|H[^|]*|h%[(.-)%]|h", "%1")   -- quest links -> their name
 	text = text:gsub("|c%x%x%x%x%x%x%x%x", "")
