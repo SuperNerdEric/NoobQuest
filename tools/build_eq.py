@@ -417,7 +417,8 @@ METHODS = {'lower', 'upper', 'HookScript', 'sub', 'match', 'gmatch', 'SetOwner',
            'CreateTexture', 'SetColorTexture', 'gsub', 'find', 'Cancel', 'SetScrollChild', 'SetScrollChild', 'SetFontObject', 'SetEnabled', 'SetAlpha', 'GetPoint', 'SetScale',
            'GetName', 'AddLine', 'NumLines', 'IsForbidden', 'SetHyperlinksEnabled',
            'GetAlpha', 'GetFont', 'SetFont', 'GetFontString', 'GetWidth', 'GetHeight', 'GetText', 'GetParent', 'GetStringHeight',
-           'SetOrientation', 'SetThumbTexture', 'EnumerateActive', 'EnableMouseWheel', 'SetVerticalScroll', 'Click', 'Set'}
+           'SetOrientation', 'SetThumbTexture', 'EnumerateActive', 'EnableMouseWheel', 'SetVerticalScroll', 'Click', 'Set',
+           'SetContentHeight'}
 
 
 def audit(path):

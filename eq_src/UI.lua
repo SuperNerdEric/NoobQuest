@@ -67,6 +67,38 @@ local function footerBand(f, h)
 	return foot
 end
 
+-- scrolling body between a header and a footer, with a thin scroll bar on the right (hidden when everything
+-- fits) and the mouse wheel; scroll:SetContentHeight(h) after filling the content frame
+local function scrollArea(f, top, bottom, viewH, pad)
+	local scroll = CreateFrame("ScrollFrame", nil, f)
+	scroll:SetPoint("TOPLEFT", pad, -top); scroll:SetPoint("BOTTOMRIGHT", -(pad + 12), bottom)
+	local content = CreateFrame("Frame", nil, scroll)
+	scroll:SetScrollChild(content)
+	local bar = CreateFrame("Slider", nil, f)
+	bar:SetOrientation("VERTICAL"); bar:SetWidth(6)
+	bar:SetPoint("TOPRIGHT", f, "TOPRIGHT", -pad + 4, -(top + 7))
+	bar:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -pad + 4, bottom + 7)
+	local track = tex(bar, "BACKGROUND", C.track); track:SetAllPoints(true); track:SetAlpha(0.6)
+	local thumb = tex(bar, "OVERLAY", C.accent); thumb:SetAlpha(0.8); thumb:SetSize(6, 28)
+	bar:SetThumbTexture(thumb)
+	bar:SetValueStep(1); bar:SetMinMaxValues(0, 0); bar:SetValue(0)
+	local range = 0
+	bar:SetScript("OnValueChanged", function(_, v) scroll:SetVerticalScroll(v) end)
+	scroll:EnableMouseWheel(true)
+	scroll:SetScript("OnMouseWheel", function(_, delta)
+		bar:SetValue(math.max(0, math.min(range, (bar:GetValue() or 0) - delta * 48)))
+	end)
+	function scroll.SetContentHeight(_, h)
+		content:SetHeight(h)
+		range = math.max(0, h - viewH)
+		thumb:SetHeight(math.max(28, (viewH - 16) * viewH / math.max(h, 1)))
+		bar:SetMinMaxValues(0, range)
+		if (bar:GetValue() or 0) > range then bar:SetValue(range) end
+		if range <= 0 then bar:Hide() else bar:Show() end
+	end
+	return scroll, content
+end
+
 local function panel(name, w, h)
 	local f = CreateFrame("Frame", name, UIParent, "BackdropTemplate")
 	f:SetSize(w, h)
@@ -158,6 +190,11 @@ local function enableLinks(f)
 end
 
 -- ------------------------------------------------------------------ main window
+-- one line per objective / sub-step: an objective's later visits (the route comes back to it) share this key
+local function objKey(s)
+	return s[1] == EQ.STEP.OBJ and (s[2] .. ":" .. tostring(s[15] or "") .. ":" .. tostring(s[16] or ""))
+end
+
 local main, lines, status, title
 -- Each step line: a small secure button holding the verb ("Accept", "Turn in", "Kill" ...) and the rest of the text
 -- beside it. Clicking the verb runs /cleartarget, /targetexact <NPC> (each name) and /tm !N (star for quest NPCs,
@@ -210,8 +247,10 @@ local function buildMain()
 	skip:SetPoint("LEFT", 8, 0)
 	local reroute = flatButton(foot, "Re-route", 76, true, function() EQ.Guide.ForceReroute() end)
 	reroute:SetPoint("LEFT", skip, "RIGHT", 5, 0)
+	local full = flatButton(foot, "Full Route", 84, false, function() UI.ToggleRoute() end)
+	full:SetPoint("LEFT", reroute, "RIGHT", 5, 0)
 	local opts = flatButton(foot, "Settings", 72, false, function() UI.ToggleSettings() end)
-	opts:SetPoint("LEFT", reroute, "RIGHT", 5, 0)
+	opts:SetPoint("LEFT", full, "RIGHT", 5, 0)
 end
 
 local function hearthText()
@@ -224,6 +263,7 @@ end
 
 function UI.Update()
 	if UI.UpdateQuests then UI.UpdateQuests() end
+	if UI.UpdateRoute then UI.UpdateRoute() end
 	if not main or not main:IsShown() then return end
 	local G = EQ.Guide
 	local lv = EQ.state.level or 1
@@ -244,7 +284,7 @@ function UI.Update()
 	if fly then shown[1] = fly end
 	while #shown < n and G.steps[k] do
 		local s = G.steps[k]
-		local key = s[1] == EQ.STEP.OBJ and (s[2] .. ":" .. tostring(s[15] or "") .. ":" .. tostring(s[16] or "")) -- one line per objective / sub-step
+		local key = objKey(s)
 		if not (key and seenObj[key]) then shown[#shown + 1] = s end
 		if key then seenObj[key] = true end
 		k = k + 1
@@ -400,6 +440,132 @@ function UI.ToggleQuests()
 	if qpanel:IsShown() then qpanel:Hide() else qpanel:Show(); UI.UpdateQuests() end
 end
 
+-- ------------------------------------------------------------------ full route window
+-- Every step still ahead in the route being followed, numbered, grouped under the zone it happens in, the current
+-- step highlighted; quest names are links. The guide route can run to ~2000 steps: the whole list is laid out again
+-- only when the route changes; otherwise every few seconds just the first lines are rewritten (objective counts).
+local rpanel, rscroll, rcontent, rsub
+local rrows = {}
+local R_W, R_H, R_HEAD, R_PAD = 540, 620, 44, 14
+local R_CONTENT_W = R_W - 2 * R_PAD - 12
+local lastSig, lastBuilt = nil, 0
+local rlist, rstepRow = {}, {}   -- the steps shown, and the row each one sits in
+local FRESH = 12                 -- lines rewritten in place between full rebuilds
+
+local function stepText(i, s)
+	local verb, rest = EQ.Guide.Parts(s)
+	return verb and ((i == 1 and ACCENT_HEX or "|cffffffff") .. verb .. "|r " .. rest) or rest
+end
+
+local function routeRow(i)
+	local r = rrows[i]
+	if r then return r end
+	r = CreateFrame("Frame", nil, rcontent)
+	r:SetWidth(R_CONTENT_W)
+	enableLinks(r)
+	r.bg = r:CreateTexture(nil, "BACKGROUND"); r.bg:SetAllPoints(true)
+	r.num = text(r, "GameFontHighlightSmall", "RIGHT"); r.num:SetPoint("TOPLEFT", 0, -4); r.num:SetWidth(30)
+	r.num:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	r.txt = text(r, "GameFontHighlight"); r.txt:SetPoint("TOPLEFT", 38, -3); r.txt:SetWidth(R_CONTENT_W - 44)
+	r.zone = text(r, "GameFontNormal"); r.zone:SetPoint("BOTTOMLEFT", 4, 5)
+	r.zone:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
+	r.line = tex(r, "ARTWORK", C.border); r.line:SetHeight(1)
+	r.line:SetPoint("LEFT", r.zone, "RIGHT", 8, 0); r.line:SetPoint("RIGHT", r, "RIGHT", -4, 0)
+	rrows[i] = r
+	return r
+end
+
+local function zoneName(s)
+	local z = EQ.W.zones and EQ.W.zones[s[3]]
+	return z and z[6]
+end
+
+local function duration(min)
+	min = math.floor(min + 0.5)
+	if min < 60 then return min .. " min" end
+	return math.floor(min / 60) .. " h " .. (min % 60) .. " min"
+end
+
+-- refills the list; returns how many steps it shows
+function UI.UpdateRoute(force)
+	if not rpanel or not rpanel:IsShown() then return end
+	local G = EQ.Guide
+	local steps = G.FullRoute()
+	local sig = G.mode .. ":" .. tostring(EQ.char.routeIndex) .. ":" .. #steps .. ":" .. tostring(steps[1]) .. ":" .. tostring(G.steps[1])
+	if not force and sig == lastSig then
+		if GetTime() - lastBuilt < 3 then return end
+		lastBuilt = GetTime()
+		for i = 1, math.min(FRESH, #rlist) do rstepRow[i].txt:SetText(stepText(i, rlist[i])) end
+		return #rlist
+	end
+	lastSig, lastBuilt = sig, GetTime()
+	local list, seenObj = {}, {}
+	local fly = G.FlightLine and G.FlightLine()
+	if fly then list[1] = fly end
+	local minutes = 0
+	for _, s in ipairs(steps) do
+		local key = objKey(s)
+		if not (key and seenObj[key]) then list[#list + 1] = s end
+		if key then seenObj[key] = true end
+		minutes = minutes + (tonumber(s[11]) or 0)
+	end
+	local y, n, lastZone = 0, 0, nil
+	for i, s in ipairs(list) do
+		local zone = zoneName(s)
+		if zone and zone ~= lastZone then
+			n = n + 1
+			local r = routeRow(n)
+			r:ClearAllPoints(); r:SetPoint("TOPLEFT", 0, y); r:SetHeight(30)
+			r.num:SetText(""); r.txt:SetText(""); r.bg:SetColorTexture(0, 0, 0, 0)
+			r.zone:SetText(zone:upper()); r.zone:Show(); r.line:Show(); r:Show()
+			y = y - 30
+			lastZone = zone
+		end
+		n = n + 1
+		local r = routeRow(n)
+		rstepRow[i] = r
+		r.zone:Hide(); r.line:Hide()
+		r.num:SetText(i .. ".")
+		r.txt:SetText(stepText(i, s))
+		if i == 1 then r.bg:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.10)
+		elseif i % 2 == 0 then r.bg:SetColorTexture(1, 1, 1, 0.025)
+		else r.bg:SetColorTexture(0, 0, 0, 0) end
+		local h = math.max(r.txt:GetStringHeight() or 0, 14) + 7
+		r:ClearAllPoints(); r:SetPoint("TOPLEFT", 0, y); r:SetHeight(h); r:Show()
+		y = y - h
+	end
+	for i = n + 1, #rrows do rrows[i]:Hide() end
+	rlist = list
+	rscroll:SetContentHeight(math.max(1, 6 - y))
+	if #list == 0 then
+		rsub:SetText(EQ.Router.Busy() and "Planning your route..." or "No route yet - press Re-route")
+	else
+		rsub:SetText(#list .. " steps  -  about " .. duration(minutes) .. "  -  " .. (G.mode == "cached" and "guide route" or "live route"))
+	end
+	return #list
+end
+
+local function buildRoute()
+	rpanel = panel("NoobQuestRoute", R_W, R_H)
+	if not restorePos(rpanel) then rpanel:SetPoint("CENTER") end
+	rpanel:SetFrameStrata("DIALOG")
+	rpanel:Hide()   -- new frames start shown; the toggle shows it
+	if UISpecialFrames then tinsert(UISpecialFrames, "NoobQuestRoute") end   -- Escape closes it
+	local head = headerBand(rpanel, R_HEAD, function() rpanel:Hide() end)
+	local title = text(head, "GameFontNormalLarge"); title:SetPoint("TOPLEFT", R_PAD, -6)
+	title:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r  |cff8a8c90Full route|r")
+	rsub = text(head, "GameFontHighlightSmall"); rsub:SetPoint("TOPLEFT", R_PAD, -26); rsub:SetWidth(R_W - 80)
+	rsub:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	rscroll, rcontent = scrollArea(rpanel, R_HEAD + 1, 8, R_H - R_HEAD - 10, R_PAD)
+	rcontent:SetWidth(R_CONTENT_W)
+	rpanel:SetScript("OnShow", function() UI.UpdateRoute(true) end)
+end
+
+function UI.ToggleRoute()
+	if not rpanel then buildRoute() end
+	if rpanel:IsShown() then rpanel:Hide() else rpanel:Show(); return UI.UpdateRoute(true) end
+end
+
 -- ------------------------------------------------------------------ settings window
 -- A flat, nearly opaque window: header (drag to move, X to close), the settings grouped in sections inside a
 -- scrolling area with its own thin scroll bar, and a footer with Apply / Defaults / Close. Built only from plain
@@ -518,27 +684,6 @@ local function sectionHeader(content, y, title)
 	return 34
 end
 
--- thin vertical scroll bar beside a scroll frame; hidden when everything fits
-local function scrollBar(parent, scroll, contentH)
-	local range = math.max(0, contentH - VIEW_H)
-	local bar = CreateFrame("Slider", nil, parent)
-	bar:SetOrientation("VERTICAL"); bar:SetWidth(6)
-	bar:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -PAD + 4, -(HEAD_H + 8))
-	bar:SetPoint("BOTTOMRIGHT", parent, "BOTTOMRIGHT", -PAD + 4, FOOT_H + 8)
-	local track = tex(bar, "BACKGROUND", C.track); track:SetAllPoints(true); track:SetAlpha(0.6)
-	local thumb = tex(bar, "OVERLAY", C.accent); thumb:SetAlpha(0.8)
-	thumb:SetSize(6, math.max(28, (VIEW_H - 16) * VIEW_H / math.max(contentH, 1)))
-	bar:SetThumbTexture(thumb)
-	bar:SetMinMaxValues(0, range); bar:SetValueStep(1); bar:SetValue(0)
-	bar:SetScript("OnValueChanged", function(_, v) scroll:SetVerticalScroll(v) end)
-	scroll:EnableMouseWheel(true)
-	scroll:SetScript("OnMouseWheel", function(_, delta)
-		bar:SetValue(math.max(0, math.min(range, (bar:GetValue() or 0) - delta * 48)))
-	end)
-	if range <= 0 then bar:Hide() end
-	return bar
-end
-
 local controls = {}
 local function refreshSettings() for _, f in ipairs(controls) do f() end end
 
@@ -561,20 +706,15 @@ local function buildSettings()
 	title:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r  |cff8a8c90Settings|r")
 
 	-- scrolling body
-	local scroll = CreateFrame("ScrollFrame", nil, settings)
-	scroll:SetPoint("TOPLEFT", PAD, -(HEAD_H + 1)); scroll:SetPoint("BOTTOMRIGHT", -(PAD + 12), FOOT_H + 1)
-	local content = CreateFrame("Frame", nil, scroll)
+	local scroll, content = scrollArea(settings, HEAD_H + 1, FOOT_H + 1, VIEW_H, PAD)
 	content:SetWidth(CONTENT_W)
-	scroll:SetScrollChild(content)
 	local y = 0
 	for _, sec in ipairs(SECTIONS) do
 		y = y - sectionHeader(content, y, sec[1])
 		for _, def in ipairs(sec[2]) do y = y - settingRow(content, y, def, controls) end
 		y = y - 6
 	end
-	local contentH = 8 - y
-	content:SetHeight(contentH)
-	scrollBar(settings, scroll, contentH)
+	scroll:SetContentHeight(8 - y)
 
 	-- footer
 	local foot = footerBand(settings, FOOT_H)
