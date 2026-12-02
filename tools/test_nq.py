@@ -228,6 +228,10 @@ for _, s in ipairs(NQ.Guide.steps or {}) do
       if not NQ.state.logDone[id] then for _, k in ipairs(q[18] or {}) do x = x + k[1] * NQ.MobXP(math.floor(lv), k[2]) end end
       lv = NQ.AddXP(lv, x)
     end
+  elseif t == S.OBJ and type(s[17]) == "table" then   -- reputation farm: its kills' XP (same as the planner's scan)
+    local rp, ml = NQ.Q[id] and NQ.Q[id][26], 0
+    for _, src in ipairs(type(rp) == "table" and rp[3] or {}) do if src[13] == s[17][3] then ml = math.floor((src[3] + src[4]) / 2) end end
+    lv = NQ.AddXP(lv, s[17][4] * NQ.MobXP(math.floor(lv), ml))
   elseif t == S.ABANDON then active[id] = nil
   elseif t == S.DUNGEON then for _, x in ipairs(type(s[12]) == "table" and s[12] or {}) do if NQ.Q[x] and NQ.Q[x][25] == 1 then done[x] = true; active[x] = nil end end end
 end
