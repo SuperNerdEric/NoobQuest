@@ -504,6 +504,6 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. tostring(
 print('full route window:', _route)
 if not _route.startswith('ok'): sys.exit(1)
 _w = NQ.Travel.stats
-_n = sum(_w[k] for k in ('exact', 'anchors', 'snapped', 'formula')) or 1
-print('baked walks: ' + ', '.join(f"{k} {100 * _w[k] / _n:.0f}%" for k in ('exact', 'anchors', 'snapped', 'formula'))
+_n = sum(_w[k] for k in ('exact', 'anchors', 'snapped', 'network', 'formula')) or 1
+print('baked walks: ' + ', '.join(f"{k} {100 * _w[k] / _n:.0f}%" for k in ('exact', 'anchors', 'snapped', 'network', 'formula'))
       + f' of {_n} distinct walks')

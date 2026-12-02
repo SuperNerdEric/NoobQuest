@@ -24,6 +24,21 @@ python tools/build_nq.py
 python tools/test_nq.py
 ```
 
+### Baked walking costs
+
+The router's travel times use real walking paths, baked offline with the embedded navigation's own collision-map
+search: flight masters, docks, inns, quest hubs and quest points within about 1000 yd of each other
+(`data/walk_costs.json.gz`, packed into `Data/Walks.lua` by `build_nq.py`). Rebake after quest data or navigation data
+changes. It is time-boxed to 9 minutes (`--budget` seconds) and bakes the most valuable pairs first. Pairs already in
+the cache are reused, so a rebake spends its time on new places first and then on further tiers (a navigation data
+change starts over). Then rebuild the guide routes, since they use the same travel model.
+
+```powershell
+python tools/bake_walks.py
+python tools/build_nq.py
+python tools/build_routes.py
+```
+
 `Interface/AddOns/NoobQuest` in the WoW Forever client is a junction to `NoobQuest/`, so after a build a `/reload` in
 game picks up the change. The tools read QuestieDB and ShortestPathForever from the client folder, which defaults to
 `D:\World of Warcraft\_forever_`. Set `NOOBQUEST_WOW` to use another one.

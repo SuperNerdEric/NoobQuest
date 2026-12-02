@@ -6,7 +6,7 @@ local NQ = NoobQuest
 local T = {}
 NQ.Travel = T
 
-local sqrt, huge, floor = math.sqrt, math.huge, math.floor
+local sqrt, huge, floor, abs = math.sqrt, math.huge, math.floor, math.abs
 local RUN, MOUNT40, PATH = 7.0, 11.2, 1.35
 T.HS_CAST = 25
 
@@ -41,7 +41,7 @@ end
 local byte = string.byte
 local walkId, walkGrid, walkCost, walkAnch, walkPts   -- built on first use from NQ.Walks
 local snapCache, snapCount, ydCache, ydCount = {}, 0, {}, 0
-T.stats = { exact = 0, anchors = 0, snapped = 0, formula = 0 }   -- how each distinct pair was answered
+T.stats = { exact = 0, anchors = 0, snapped = 0, network = 0, formula = 0 }   -- how each distinct pair was answered
 
 local function initWalks()
 	walkId, walkGrid = {}, {}
@@ -149,18 +149,21 @@ local function viaAnchors(ia, ib)
 end
 
 -- walking yards from a to b on one continent: baked where it can be, else straight line x PATH.
--- direct = true: only a pair baked directly (no stepping stones), for the network's many point-to-node walks
+-- direct = true: only a pair baked directly (no stepping stones), for the network's many point-to-node walks.
+-- Second result `weak`: two known places with no baked way between them (far apart, or no walk at all, such as an
+-- island): the straight-line yards would flatter them, so T.Seconds asks the flight / boat network first.
 local function walkYards(a, b, direct)
 	if walkId == nil then initWalks() end
 	local straight = dist(a[2], a[3], b[2], b[3])
-	if straight < 1 then return 0 end
+	if straight < 1 then return 0, false end
 	local k = (direct and "d" or "") .. key(a) .. ">" .. key(b)
 	local c = ydCache[k]
-	if c then return c end
+	if c then return abs(c), c < 0 end   -- weak ones are kept negative
 	local y, how
 	local ia, da = resolve(a)
 	local ib, db = resolve(b)
-	if ia and ib and (da + db == 0 or straight > SNAP) then   -- two points close together: a snap is no help
+	local known = ia and ib and (da + db == 0 or straight > SNAP)   -- two points close together: a snap is no help
+	if known then
 		local yb = baked(ia, ib)
 		if not yb and not direct then
 			yb = viaAnchors(ia, ib)
@@ -171,18 +174,23 @@ local function walkYards(a, b, direct)
 			how = (da + db > 0) and "snapped" or how or "exact"
 		end
 	end
-	if not y then y, how = straight * PATH, "formula" end
+	local weak = false
+	if not y then
+		y, how = straight * PATH, "formula"
+		weak = known and not direct and straight > SNAP
+		if weak then how = "network" end
+	end
 	if not direct then T.stats[how] = T.stats[how] + 1 end
 	if ydCount > 60000 then ydCache, ydCount = {}, 0 end
-	ydCache[k] = y; ydCount = ydCount + 1
-	return y
+	ydCache[k] = weak and -y or y; ydCount = ydCount + 1
+	return y, weak
 end
 T.WalkYards = walkYards
 
--- walking seconds at speed spd (mounted: plus the time to mount)
+-- walking seconds at speed spd (mounted: plus the time to mount), and walkYards' weak flag
 local function walkSeconds(a, b, spd, direct)
-	local y = walkYards(a, b, direct)
-	return y / spd + ((spd > RUN and y > 30) and T.MOUNT_UP or 0)
+	local y, weak = walkYards(a, b, direct)
+	return y / spd + ((spd > RUN and y > 30) and T.MOUNT_UP or 0), weak
 end
 
 function T.Dirty() nodesDirty = true; models = {} end
@@ -310,7 +318,9 @@ function T.Seconds(a, b, spd)
 	local k = key(a) .. ">" .. key(b)
 	local c = m.pair[k]
 	if c then return c end
-	local best = a[1] == b[1] and walkSeconds(a, b, m.speed) or huge
+	local walk, weak = huge, false
+	if a[1] == b[1] then walk, weak = walkSeconds(a, b, m.speed) end
+	local best = weak and huge or walk   -- no baked way: the network's walks (baked to its nodes) decide first
 	if best > 90 then
 		local va, vb = vec(m, a)[2], vec(m, b)[1]
 		for j = 1, #nodes do
@@ -318,6 +328,7 @@ function T.Seconds(a, b, spd)
 			if t < best then best = t end
 		end
 	end
+	if best == huge then best = walk end   -- nothing reaches it: the straight-line estimate after all
 	if m.pairCount > 60000 then m.pair, m.pairCount = {}, 0 end
 	m.pair[k] = best; m.pairCount = m.pairCount + 1
 	return best

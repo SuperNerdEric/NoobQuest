@@ -80,7 +80,7 @@ def build(job):
 def walk_share(w):
     """how the travel model answered the distinct walks it was asked (nq_src/Travel.lua T.stats)"""
     n = sum(w.values()) or 1
-    return ' '.join(f"{k} {100 * w.get(k, 0) / n:.0f}%" for k in ('exact', 'anchors', 'snapped', 'formula'))
+    return ' '.join(f"{k} {100 * w.get(k, 0) / n:.0f}%" for k in ('exact', 'anchors', 'snapped', 'network', 'formula'))
 
 
 def main():
