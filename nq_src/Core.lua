@@ -324,6 +324,10 @@ function handlers.ADDON_LOADED(name)
 	if NoobQuestDB.version < 3 then NoobQuestDB.version = 3 end
 	NoobQuestDB.logcap = nil    -- the quest log size is fixed by the game (NQ.LOG_CAP), no longer a setting
 	if type(NoobQuestDB.avoidDanger) ~= "number" then NoobQuestDB.avoidDanger = NQ.defaults.avoidDanger end   -- was a checkbox briefly
+	-- the level ranges were two separate sliders each and could cross (an empty range): put them back in order
+	local db = NoobQuestDB
+	if db.preferLo > db.preferHi then db.preferLo, db.preferHi = db.preferHi, db.preferLo end
+	if -db.below > db.above then db.below = -db.above end
 	NoobQuestCharDB = NoobQuestCharDB or {}
 	local c = NoobQuestCharDB
 	c.skipped = c.skipped or {}
