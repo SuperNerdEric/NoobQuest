@@ -1057,6 +1057,7 @@ function R.PlanWindow(state, rules, region, opts)
 			scan()
 			local first, acc, bad, any, rank = {}, {}, {}, false, {}
 			for i, st in ipairs(route) do
+				tick()
 				local id = st[2]
 				if st[1] ~= "dungeon" then
 					if not first[id] then first[id] = i end
@@ -1067,6 +1068,7 @@ function R.PlanWindow(state, rules, region, opts)
 				end
 			end
 			for id, i0 in pairs(first) do
+				tick()
 				local q = Q[id]
 				local why = (not q or done[id] or skipped[id]) and "done" or (R.DungeonOf(q) and not opts.keepDungeons and "dungeon") or nil
 				if not why then
@@ -1219,6 +1221,7 @@ function R.PlanWindow(state, rules, region, opts)
 		for did in pairs((db.includeDungeons and not opts.noDungeons) and NQ.W.dungeons or {}) do
 			local fits = false
 			if not runIn[did] then
+				tick()
 				for _, qid in ipairs(R.QuestsOfDungeon(did)) do
 					if not planned[qid] and not done[qid] and Q[qid] and R.Usable(Q[qid]) then
 						local lo, hi = R.Window(Q[qid], rules)
