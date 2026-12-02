@@ -199,8 +199,25 @@ def quest_rows(fac):
                                 [list(g) for g in (q.get('approach') or [])],   # 28: monsters around the quest's spots
                                 giver_name(q['start']), giver_name(q['end']),   # 29, 30: quest giver / turn-in NPC (targeting)
                                 int(sitem['id']) if sitem else 0, (sitem or {}).get('name') or '',   # 31, 32: start item
-                                gate_row(q.get('gate'))]))   # 33: when Questie offers it (see eq_src/Data.lua GATE)
+                                gate_row(q.get('gate')),   # 33: when Questie offers it (see eq_src/Data.lua GATE)
+                                quest_items(q)]))   # 34: items the quest uses (bag tooltips)
     return rows
+
+
+def quest_items(q):
+    """{{itemID, count, role}, ...}: items the quest uses, for the bag tooltip tag (eq_src/Guide.lua ItemUses).
+    role 1 = an objective collects it, 2 = needed for the quest (not an objective: a key, a bauble to use),
+    3 = the quest gives it to use. The item that starts the quest is [31]. 0 when none."""
+    out, seen = [], set()
+    def add(iid, n, role):
+        iid = int(iid or 0)
+        if iid > 0 and iid not in seen:
+            seen.add(iid); out.append([iid, int(n or 1), role])
+    for o in q['objectives']:
+        if o['kind'] == 'item': add(o.get('id'), o.get('count'), 1)
+    for iid in q['items'].get('required') or []: add(iid, 1, 2)
+    add(q['items'].get('provided'), 1, 3)
+    return out or 0
 
 
 def gate_row(g):
@@ -407,7 +424,7 @@ ALLOWED = {
     'math.abs', 'math.huge', 'coroutine.create', 'coroutine.resume', 'coroutine.status', 'coroutine.yield', 'time', 'date', 'wipe',
     'setmetatable', 'rawget', 'tinsert', 'tremove', 'coroutine.running',
     'C_QuestLog.GetTitleForQuestID', 'ChatEdit_InsertLink', 'IsModifiedClick',
-    'hooksecurefunc', 'HideUIPanel',
+    'hooksecurefunc', 'HideUIPanel', 'TooltipDataProcessor.AddTooltipPostCall',
 }
 METHODS = {'lower', 'upper', 'HookScript', 'sub', 'match', 'gmatch', 'SetOwner', 'RegisterForClicks', 'SetAttribute', 'SetMaxLines', 'GetStringWidth', 'SetColorTexture', 'RegisterEvent', 'UnregisterEvent', 'SetScript', 'SetSize', 'SetPoint', 'SetMovable', 'EnableMouse', 'RegisterForDrag',
            'StartMoving', 'StopMovingOrSizing', 'CreateFontString', 'SetText', 'Show', 'Hide', 'SetBackdrop', 'SetBackdropColor',
@@ -417,7 +434,7 @@ METHODS = {'lower', 'upper', 'HookScript', 'sub', 'match', 'gmatch', 'SetOwner',
            'CreateTexture', 'SetColorTexture', 'gsub', 'find', 'Cancel', 'SetScrollChild', 'SetScrollChild', 'SetFontObject', 'SetEnabled', 'SetAlpha', 'GetPoint', 'SetScale',
            'GetName', 'AddLine', 'NumLines', 'IsForbidden', 'SetHyperlinksEnabled',
            'GetAlpha', 'GetFont', 'SetFont', 'GetFontString', 'GetWidth', 'GetHeight', 'GetText', 'GetParent', 'GetStringHeight',
-           'SetOrientation', 'SetThumbTexture', 'EnumerateActive', 'EnableMouseWheel', 'SetVerticalScroll', 'Click', 'Set'}
+           'SetOrientation', 'SetThumbTexture', 'EnumerateActive', 'EnableMouseWheel', 'SetVerticalScroll', 'Click', 'Set', 'GetItem'}
 
 
 def audit(path):

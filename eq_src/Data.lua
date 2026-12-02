@@ -16,7 +16,8 @@ EQ.F = { NAME = 1, QL = 2, RL = 3, RMAX = 4, XP = 5, FLO = 6, FHI = 7, FLAGS = 8
 	REP = 26,      -- reputation objective {faction, target, {{perKill, maxStanding, minL, maxL, uiMap, x, y, cont, wx, wy, sideFaction, sideValue, mob}}}
 	REPREQ = 27,
 	APPROACH = 28, SNAME = 29, ENAME = 30, SITEM = 31, SITEMNAME = 32,
-	GATE = 33 }   -- 33: when the quest is offered (Questie's IsDoable): 0 or {blockDone {}, blockActive {}, needActive, needStarted, altFor {[pre] = {exclusive alternatives}}}   -- 31/32: item that starts the quest (bags)   -- 29/30: quest giver / turn-in NPC name (clickable verbs)  -- monsters within 250 yd of the quest's spots {{level, elite 0/1, count}, ...} (walking in and out)  -- reputation to pick it up {minFaction, minStanding, maxFaction, maxStanding}   -- dungeon id, giver / ender inside the dungeon
+	GATE = 33,
+	ITEMS = 34 }   -- 34: items the quest uses {{itemID, count, role}} or 0; role 1 objective, 2 needed, 3 given to use   -- 33: when the quest is offered (Questie's IsDoable): 0 or {blockDone {}, blockActive {}, needActive, needStarted, altFor {[pre] = {exclusive alternatives}}}   -- 31/32: item that starts the quest (bags)   -- 29/30: quest giver / turn-in NPC name (clickable verbs)  -- monsters within 250 yd of the quest's spots {{level, elite 0/1, count}, ...} (walking in and out)  -- reputation to pick it up {minFaction, minStanding, maxFaction, maxStanding}   -- dungeon id, giver / ender inside the dungeon
 EQ.FLAG = { repeatable = 1, dungeon = 2, escort = 4, timed = 8, event = 16, itemStarted = 32, eliteTarget = 64,
 	classQuest = 128, profession = 256, unknownObjectives = 512, diesOnPurpose = 1024 }
 

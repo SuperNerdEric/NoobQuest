@@ -397,3 +397,66 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
 print('escape menu button:', _menu)
 if not _menu.startswith('ok'): sys.exit(1)
+
+# item tooltips: an item an upcoming route quest uses gets a "NoobQuest: ..." line; a quest past the lookahead or
+# completed does not tag it. Checked on the live plan and on the guide route (cached mode).
+_tip = L.execute(r'''
+local G, F = NoobQuest.Guide, NoobQuest.F
+local db = NoobQuest.db
+local function tip() local t = {lines = {}}; function t:AddLine(s) self.lines[#self.lines+1] = s end; return t end
+local function check(mode)
+  local fails, keepMode = {}, G.mode
+  G.mode = mode
+  -- the first upcoming quest with an item objective, and how many distinct quests come before it
+  local first, item, ahead
+  local seen, n = {}, 0
+  local rows, i = G.steps, 1
+  if mode == "cached" then rows, i = NoobQuest.Route, NoobQuest.char.routeIndex or 1 end
+  while rows[i] do
+    local id, t = rows[i][2], rows[i][1]
+    if (t == 1 or t == 2 or t == 3 or t == 8) and NoobQuest.Q[id] and not seen[id] and not NoobQuest.state.completed[id]
+      and not NoobQuest.char.skipped[id] then
+      seen[id] = true; n = n + 1
+      local its = NoobQuest.Q[id][F.ITEMS]
+      if type(its) == "table" and its[1][3] == 1 then first, item, ahead = id, its[1][1], n; break end
+    end
+    i = i + 1
+  end
+  if not first then G.mode = keepMode; return nil end
+  local t = tip(); NoobQuest.UI.TagItem(t, item)
+  local name = NoobQuest.Q[first][F.NAME]
+  local hit = false
+  for _, l in ipairs(t.lines) do if l:find("Collect 0/", 1, true) and l:find(name, 1, true) then hit = true end end
+  if not hit then fails[#fails+1] = mode .. ": no tag for item " .. item .. ": " .. tostring(t.lines[1]) end
+  local keep = db.lookahead
+  db.lookahead = ahead - 1
+  t = tip(); NoobQuest.UI.TagItem(t, item)
+  for _, l in ipairs(t.lines) do if l:find(name, 1, true) then fails[#fails+1] = mode .. ": tagged past the lookahead" end end
+  db.lookahead = keep
+  NoobQuest.state.completed[first] = true
+  t = tip(); NoobQuest.UI.TagItem(t, item)
+  for _, l in ipairs(t.lines) do if l:find(name, 1, true) then fails[#fails+1] = mode .. ": completed quest still tags it" end end
+  NoobQuest.state.completed[first] = nil
+  db.itemTooltips = false
+  t = tip(); NoobQuest.UI.TagItem(t, item)
+  if #t.lines > 0 then fails[#fails+1] = mode .. ": tagged with the setting off" end
+  db.itemTooltips = true
+  t = tip(); NoobQuest.UI.TagItem(t, 1)
+  if #t.lines > 0 then fails[#fails+1] = mode .. ": unrelated item tagged" end
+  G.mode = keepMode
+  if #fails > 0 then return table.concat(fails, "; ") end
+  return "ok", mode .. ": " .. name .. " (item " .. item .. ", quest " .. ahead .. " ahead)"
+end
+local out, checked = {}, 0
+for _, mode in ipairs({"live", "cached"}) do
+  if mode == "live" or #NoobQuest.Route > 0 then
+    local r, what = check(mode)
+    if r and r ~= "ok" then return r end
+    if r then checked = checked + 1; out[#out+1] = what end
+  end
+end
+if checked == 0 then return "no upcoming quest with an item objective" end
+return "ok | " .. table.concat(out, " | ")
+''')
+print('item tooltips:', _tip)
+if not str(_tip).startswith('ok'): sys.exit(1)
