@@ -442,6 +442,7 @@ local SECTIONS = {
 	} },
 	{ "Display", {
 		{ "maxSteps", "Steps shown", "Steps listed in the NoobQuest window.", 3, 10, 1, tostring },
+		{ "itemTooltips", "Tag quest items", "Item tooltips name the upcoming quests that use the item." },
 	} },
 }
 
@@ -707,6 +708,52 @@ local function buildOptionsPage()
 	end
 end
 buildOptionsPage()
+
+-- ------------------------------------------------------------------ item tooltips
+-- Like RestedXP: an item the next db.lookahead quests of the route use gets a line per quest in its tooltip (bags,
+-- loot, vendor, links), so it is not sold or destroyed. EQ.Guide.ItemUses says which quests and how.
+local TIP_MAX = 4
+local function tagItem(tip, item)
+	if not (EQ.db and EQ.db.itemTooltips ~= false and EQ.Q and EQ.Guide and EQ.Guide.started) then return end
+	if not item or (canaccessvalue and not canaccessvalue(item)) then return end
+	item = tonumber(item)
+	local uses = item and EQ.Guide.ItemUses(item)
+	if not uses or #uses == 0 then return end
+	local F = EQ.F
+	for k, u in ipairs(uses) do
+		if k > TIP_MAX then
+			tip:AddLine("|cff33ccffNoobQuest|r: and " .. (#uses - TIP_MAX) .. " more upcoming quests", 1, 1, 1)
+			break
+		end
+		local what
+		if u.role == "collect" then
+			local ok, have = pcall(C_Item.GetItemCount, item)
+			have = ok and type(have) == "number" and have or 0
+			what = "Collect " .. math.min(have, u.count) .. "/" .. u.count .. " for"
+		elseif u.role == "starts" then what = "Starts"
+		elseif u.role == "use" then what = "Used in"
+		else what = "Needed for" end
+		tip:AddLine("|cff33ccffNoobQuest|r: " .. what .. " |cffffff00" .. (EQ.Q[u.quest][F.NAME] or ("quest " .. u.quest)) .. "|r", 1, 1, 1)
+	end
+	if tip.Show then tip:Show() end   -- resize to the added lines
+end
+UI.TagItem = tagItem
+if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType then
+	pcall(TooltipDataProcessor.AddTooltipPostCall, Enum.TooltipDataType.Item, function(tip, data)
+		if tip and not tip:IsForbidden() and type(data) == "table" then tagItem(tip, data.id) end
+	end)
+else   -- older tooltips: the item from the tooltip's link
+	for _, tip in ipairs({ GameTooltip, ItemRefTooltip }) do
+		if tip and tip.HookScript then
+			tip:HookScript("OnTooltipSetItem", function(self)
+				local ok, _, link = pcall(self.GetItem, self)
+				if ok and type(link) == "string" and (not canaccessvalue or canaccessvalue(link)) then
+					tagItem(self, link:match("item:(%d+)"))
+				end
+			end)
+		end
+	end
+end
 
 -- show the window on login unless the player hid it
 local f = CreateFrame("Frame")

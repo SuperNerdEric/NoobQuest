@@ -566,6 +566,62 @@ function G.CheckStartItems()
 	end
 end
 
+-- Items the route still needs, for the bag tooltip tag (like RestedXP's): the next db.lookahead quests of the route
+-- (cached mode: the guide rows from the pointer on; live mode: the plan) and what each uses - objective items,
+-- items needed or given for the quest (F.ITEMS), a note step's useItem and the item that starts it (F.SITEM).
+-- G.ItemUses(itemID) -> {{quest = id, n = #ahead (1 = next), role = "collect"/"needed"/"use"/"starts", count}, ...}
+local ROLE = { "collect", "needed", "use" }
+local itemIndex, itemKey
+local function upcomingQuests()
+	local out, seen = {}, {}
+	local st, skipped, cap = EQ.state, EQ.char and EQ.char.skipped or {}, EQ.db.lookahead or 200
+	local function add(id)
+		if #out < cap and EQ.Q[id] and not seen[id] and not st.completed[id] and not skipped[id] then
+			seen[id] = true; out[#out + 1] = id
+		end
+	end
+	local rows, i = G.steps or {}, 1
+	if G.mode == "cached" and #EQ.Route > 0 then rows, i = EQ.Route, EQ.char.routeIndex or 1 end
+	while rows[i] and #out < cap do
+		local t = rows[i][1]
+		if t == STEP.ACCEPT or t == STEP.OBJ or t == STEP.TURNIN or t == STEP.BUY then add(rows[i][2]) end
+		i = i + 1
+	end
+	return out
+end
+function G.ItemUses(item)
+	local key = table.concat({ G.mode, EQ.char and EQ.char.routeIndex or 0, tostring(G.steps), #(G.steps or {}),
+		EQ.db.lookahead or 200 }, "|")
+	if key ~= itemKey then
+		itemKey, itemIndex = key, {}
+		local function add(iid, use)
+			if not iid or iid == 0 then return end
+			local list = itemIndex[iid]
+			if not list then list = {}; itemIndex[iid] = list end
+			for _, u in ipairs(list) do if u.quest == use.quest then return end end   -- first role per quest
+			list[#list + 1] = use
+		end
+		for n, id in ipairs(upcomingQuests()) do
+			local q = EQ.Q[id]
+			if (q[F.SITEM] or 0) > 0 then add(q[F.SITEM], { quest = id, n = n, role = "starts", count = 1 }) end
+			if type(q[F.ITEMS]) == "table" then
+				for _, it in ipairs(q[F.ITEMS]) do add(it[1], { quest = id, n = n, role = ROLE[it[3]] or "needed", count = it[2] }) end
+			end
+			for _, p in ipairs(q[F.OBJ] or {}) do
+				if (p[16] or 0) ~= 0 then add(p[16], { quest = id, n = n, role = "use", count = 1 }) end
+			end
+			local note = EQ.Notes and EQ.Notes[id]
+			for _, ns in ipairs(note and note.steps or {}) do
+				if (ns[13] or 0) ~= 0 then add(ns[13], { quest = id, n = n, role = "use", count = 1 }) end
+			end
+		end
+	end
+	-- a quest turned in since the index was built (the pointer moves on the next refresh) no longer counts
+	local out, done = {}, EQ.state.completed
+	for _, u in ipairs(itemIndex[item] or {}) do if not done[u.quest] then out[#out + 1] = u end end
+	return out
+end
+
 function G.ForceReroute()
 	G.mode = "live"; G.steps = {}; lastNav = nil
 	G.Replan()
