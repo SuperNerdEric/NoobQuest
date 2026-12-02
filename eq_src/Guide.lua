@@ -434,6 +434,10 @@ local function dropUnoffered(steps)
 end
 
 function G.Refresh()
+	-- events and the 2 s ticker fire before PLAYER_ENTERING_WORLD, while the state still holds its defaults (level 1,
+	-- nothing completed): a level-48 character then "fit" the start of the guide route (Dwarven Outfitters) and kept
+	-- it. Nothing is planned or shown until G.Start, after the state is read.
+	if not G.started then return end
 	if dropUnoffered(G.steps) and G.mode == "live" then G.steps = {} end
 	if checkVia() then
 		-- strayed off a cave path we had started on: its go steps are due again
@@ -458,7 +462,7 @@ function G.Refresh()
 		local farLevel = cur and abs((cur[6] or EQ.state.level) - EQ.state.level) > 1.5
 		local off = (not ok and #steps == 0) or farLevel
 		if off then
-			G.mode = "live"
+			G.mode = "live"; G.steps = {}   -- the guide rows shown so far are what no longer fits: plan afresh
 			if farLevel then
 				EQ.Print(string.format("you are level %.1f, the guide route expects %.1f here - planning from where you are", EQ.state.level, cur[6]))
 			elseif bad then EQ.Print("route step no longer fits (" .. plain(G.Describe(bad)) .. ") - re-routing") end
@@ -572,7 +576,7 @@ function G.UseCached()
 	G.mode = "cached"; lastNav = nil; G.Refresh()
 end
 
-function G.Start() G.Refresh() end
+function G.Start() G.started = true; G.Refresh() end
 function G.OnQuest(kind)
 	G.Refresh()
 	-- a long plan drifts as you level: re-plan in the background every few turn-ins (current steps stay until ready)
