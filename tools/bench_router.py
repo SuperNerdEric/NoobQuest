@@ -201,7 +201,7 @@ def run_state(st, root, sim, runtime, lns, seed, fresh, var=None):
         'cpu': cpu, 'rowsHash': hashlib.sha1(json.dumps(walked).encode()).hexdigest()[:12], 'plans': plans,
         'slowSpots': dict(sorted(slow.items(), key=lambda kv: -kv[1])[:20]),
         # what the greedy loop took (single quests, dungeon runs, hub bundles) and, on whole journeys, each turn-in
-        'picks': {k: v for k, v in L.eval('NoobQuest.Router.picks').items()},
+        'picks': {k: v for k, v in (L.eval('NoobQuest.Router.picks') or {}).items()},   # older routers: none
         'turnins': [[w[1], w[5]] for w in walked if w[0] == 3] if st.get('to') else None,
     }
 
