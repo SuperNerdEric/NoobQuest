@@ -470,7 +470,7 @@ ALLOWED = {
     'string.format', 'string.byte', 'string.lower', 'string.find', 'string.sub', 'string.gsub', 'string.match', 'string.rep', 'string.len',
     'table.insert', 'table.remove', 'table.sort', 'table.concat', 'math.floor', 'math.ceil', 'math.max', 'math.min', 'math.sqrt',
     'math.abs', 'math.huge', 'coroutine.create', 'coroutine.resume', 'coroutine.status', 'coroutine.yield', 'time', 'date', 'wipe',
-    'setmetatable', 'rawget', 'tinsert', 'tremove', 'coroutine.running',
+    'setmetatable', 'rawget', 'tinsert', 'tremove', 'coroutine.running', 'debugprofilestop',
     'C_QuestLog.GetTitleForQuestID', 'ChatEdit_InsertLink', 'IsModifiedClick',
     'os.clock', 'hooksecurefunc', 'HideUIPanel', 'TooltipDataProcessor.AddTooltipPostCall', 'GetCursorPosition',
 }

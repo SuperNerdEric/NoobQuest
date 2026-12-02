@@ -9,18 +9,26 @@ NQ.Router = R
 local F, FLAG = NQ.F, NQ.FLAG
 local huge, floor, max, min, sqrt = math.huge, math.floor, math.max, math.min, math.sqrt
 local HasBit = NQ.HasBit
-local yieldEvery = 1500
+-- Time-budgeted slices: a planning coroutine yields once its slice has run SLICE_MS (checked every CHECK ticks), and
+-- R.Run resumes it every frame, so a frame never carries more than about SLICE_MS of planning.
+R.SLICE_MS = 5
+local CHECK = 16
+local now = debugprofilestop or function() return 0 end   -- (milliseconds; offline tools without it never yield by time)
 local ops = 0
 local ticks = 0   -- all ticks ever (benchmark work counter: NQ.Router.TickCount)
+local sliceStart = 0
 
 local function tick()
 	ops = ops + 1
 	ticks = ticks + 1
-	if ops >= yieldEvery then
+	if ops >= CHECK then
 		ops = 0
-		if coroutine.running and coroutine.running() then coroutine.yield() end
+		if coroutine.running and coroutine.running() and now() - sliceStart >= R.SLICE_MS then coroutine.yield() end
 	end
 end
+
+-- start a slice's clock (call right before each coroutine.resume of a planning coroutine)
+function R.BeginSlice() sliceStart = now() end
 
 function R.TickCount() return ticks end
 
@@ -1783,7 +1791,9 @@ function R.Run(state, done)
 	local started, slices = GetTime(), 0
 	R.progress = { "Starting", 0 }
 	if NQ.UI then NQ.UI.Update() end
-	job = C_Timer.NewTicker(0.05, function(t)
+	-- every frame (the shortest ticker), a slice of at most about R.SLICE_MS
+	job = C_Timer.NewTicker(0.01, function(t)
+		R.BeginSlice()
 		local ok, steps, li = coroutine.resume(co)
 		slices = slices + 1
 		if not ok then
@@ -1796,7 +1806,7 @@ function R.Run(state, done)
 			t:Cancel(); job = nil; R.progress = nil
 			NQ.Print(string.format("route ready: %d steps (%.1f s)", #(steps or {}), GetTime() - started))
 			done(steps, li)
-		elseif slices % 4 == 0 and NQ.UI then
+		elseif slices % 10 == 0 and NQ.UI then
 			NQ.UI.Update()
 		end
 	end)

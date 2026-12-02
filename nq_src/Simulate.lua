@@ -250,6 +250,7 @@ function S.Build(opts)
 			local t0, ticks0, slices, maxSlice = os.clock(), tc(), 0, 0
 			while true do
 				local s0 = os.clock()
+				if R.BeginSlice then R.BeginSlice() end
 				local ok, res = coroutine.resume(co)
 				local dt = os.clock() - s0
 				slices = slices + 1
