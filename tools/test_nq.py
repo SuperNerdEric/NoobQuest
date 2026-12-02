@@ -123,7 +123,7 @@ if PROG:
         L.execute(f'P.prog[{qid}] = P.prog[{qid}] or {{}}; table.insert(P.prog[{qid}], {{text = "{text}", numFulfilled = {have}, numRequired = {need}, finished = {str(have == need).lower()}}})')
 L.execute('HAVE = {}; C_Item.GetItemCount = function(id) return HAVE[id] or 0 end')
 
-order = ['Data/World.lua', 'Data/Quests_H.lua', 'Data/Quests_A.lua', 'Data/Notes.lua', f'Data/Route_H_{race}.lua', f'Data/Route_A_{race}.lua', 'Data.lua', 'Core.lua', 'Travel.lua', 'Router.lua', 'Guide.lua', 'Automation.lua', 'UI.lua']
+order = ['Data/World.lua', 'Data/Quests_H.lua', 'Data/Quests_A.lua', 'Data/Notes.lua', 'Data/Walks.lua', f'Data/Route_H_{race}.lua', f'Data/Route_A_{race}.lua', 'Data.lua', 'Core.lua', 'Travel.lua', 'Router.lua', 'Guide.lua', 'Automation.lua', 'UI.lua']
 t0 = time.time()
 for f in order:
     p = os.path.join(ADDON, f)
@@ -529,3 +529,7 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. tostring(
 ''')
 print('full route window:', _route)
 if not _route.startswith('ok'): sys.exit(1)
+_w = NQ.Travel.stats
+_n = sum(_w[k] for k in ('exact', 'anchors', 'snapped', 'network', 'formula')) or 1
+print('baked walks: ' + ', '.join(f"{k} {100 * _w[k] / _n:.0f}%" for k in ('exact', 'anchors', 'snapped', 'network', 'formula'))
+      + f' of {_n} distinct walks')

@@ -9,7 +9,7 @@ In game: `/noobquest` or `/nq` (also `/noobq`). Try `/nq config`, `/nq reroute`,
 ## Layout
 
 - `nq_src/`: addon Lua sources
-- `tools/`: Python data pipeline (`build_questdb.py`, `build_nq.py`), the guide-route wrapper `build_routes.py` (runs the addon's own Lua router) and the Lua test harness (`test_nq.py`)
+- `tools/`: Python data pipeline (`build_questdb.py`, `build_nq.py`), the guide-route wrapper `build_routes.py` (runs the addon's own Lua router) and the walking-cost baker `bake_walks.py` and the Lua test harness (`test_nq.py`)
 - `data/`: extracted quest, NPC and item data, Forever XP data, and precomputed routes
 - `vendor/`: embedded ShortestPathForever navigation (GPL-3.0-or-later), rebranded as NoobQuest Navigation by
   `tools/vendor_spf.py` (own globals `NoobQuestNav*`, `/nqnav`, own SavedVariables; RestedXP/Guidelime/TomTom
@@ -22,6 +22,21 @@ In game: `/noobquest` or `/nq` (also `/noobq`). Try `/nq config`, `/nq reroute`,
 ```powershell
 python tools/build_nq.py
 python tools/test_nq.py
+```
+
+### Baked walking costs
+
+The router's travel times use real walking paths, baked offline with the embedded navigation's own collision-map
+search: flight masters, docks, inns, quest hubs and quest points within about 1000 yd of each other
+(`data/walk_costs.json.gz`, packed into `Data/Walks.lua` by `build_nq.py`). Rebake after quest data or navigation data
+changes. It is time-boxed to 9 minutes (`--budget` seconds) and bakes the most valuable pairs first. Pairs already in
+the cache are reused, so a rebake spends its time on new places first and then on further tiers (a navigation data
+change starts over). Then rebuild the guide routes, since they use the same travel model.
+
+```powershell
+python tools/bake_walks.py
+python tools/build_nq.py
+python tools/build_routes.py
 ```
 
 `Interface/AddOns/NoobQuest` in the WoW Forever client is a junction to `NoobQuest/`, so after a build a `/reload` in
