@@ -464,19 +464,30 @@ if not str(_tip).startswith('ok'): sys.exit(1)
 # Full Route window: every upcoming step of the route, starting with the overlay's current step
 _route = L.execute('''
 local UI, G = NoobQuest.UI, NoobQuest.Guide
-local n = UI.ToggleRoute()
+local n, liveMin = UI.ToggleRoute()
 local fails = {}
 if not (NoobQuestRoute and NoobQuestRoute:IsShown()) then fails[#fails+1] = "window not shown" end
 if not n or n < #G.steps - 5 then fails[#fails+1] = "only " .. tostring(n) .. " of " .. #G.steps .. " steps listed" end
 if #G.FullRoute() < #G.steps then fails[#fails+1] = "full route shorter than the overlay's steps" end
 local mode = G.mode
 G.mode = "cached"   -- following the guide: the rest of the precomputed route, far more than the overlay holds
-local cached = UI.UpdateRoute(true)
+local cached, cachedMin = UI.UpdateRoute(true)
 if #NoobQuest.Route > 0 and (not cached or cached < 50) then fails[#fails+1] = "guide route: only " .. tostring(cached) .. " steps" end
+-- time left comes from the routes' own timelines: the planner's for a live plan, the guide builder's for the guide
+if not liveMin or liveMin <= 0 then fails[#fails+1] = "live plan: no time left (" .. tostring(liveMin) .. ")" end
+local R, ri = NoobQuest.Route, NoobQuest.char.routeIndex or 1
+G.mode = "cached"
+local full = G.FullRoute()
+G.mode = mode
+local last = full[#full]
+local want = last and last[23] and (last[23] - (ri > 1 and R[ri - 1][23] or 0))
+if want and not (cachedMin and math.abs(cachedMin - want) < 1) then
+  fails[#fails+1] = "guide route: " .. tostring(cachedMin) .. " min left, want " .. tostring(want)
+end
 G.mode = mode
 UI.ToggleRoute()
 if NoobQuestRoute:IsShown() then fails[#fails+1] = "toggle did not hide it" end
-return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. tostring(n) .. " steps live, " .. tostring(cached) .. " on the guide route"
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. tostring(n) .. " steps live (" .. string.format("%.0f", liveMin or -1) .. " min), " .. tostring(cached) .. " on the guide route (" .. string.format("%.0f", cachedMin or -1) .. " min)"
 ''')
 print('full route window:', _route)
 if not _route.startswith('ok'): sys.exit(1)
