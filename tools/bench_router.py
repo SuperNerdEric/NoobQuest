@@ -38,6 +38,42 @@ LEVELS = [1, 8, 15, 22, 30, 38, 45, 52]
 SKIPS = [0.0, 0.15, 0.4]
 DUNGEON_RACES = {'Orc', 'Human'}
 BEHIND = [('H', 'Orc', 22), ('A', 'Human', 30), ('H', 'Undead', 38), ('A', 'NightElf', 15)]
+# the long track: whole 1-60 journeys (what is fast for the next few hours may not be fast over the whole climb)
+JOURNEYS = [('H', 'Orc'), ('H', 'Undead'), ('H', 'Tauren'), ('H', 'Troll'), ('H', 'SkyborneH'),
+            ('A', 'Human'), ('A', 'NightElf'), ('A', 'Dwarf'), ('A', 'Gnome'), ('A', 'SkyborneA')]
+JOURNEY_DUNGEONS = {'Orc', 'Human'}
+JOURNEY_HOURS = 600
+
+# Planner variants (Router.lua R.X switches, settings, score horizon, runtime ruin-and-recreate): name -> lua run before
+# the build, R.X switches, db setting overrides, ruin-and-recreate iterations per plan. 'base' is the router as shipped.
+VARIANTS = {
+    'base': {},
+    'minVs20': {'db': {'minVsGrind': 20}}, 'minVs50': {'db': {'minVsGrind': 50}},
+    'minVs65': {'db': {'minVsGrind': 65}}, 'minVs80': {'db': {'minVsGrind': 80}},
+    'H4': {'lua': 'NoobQuest.Router.SCORE_HOURS = 4'}, 'H9': {'lua': 'NoobQuest.Router.SCORE_HOURS = 9'},
+    'H12': {'lua': 'NoobQuest.Router.SCORE_HOURS = 12'}, 'H20': {'lua': 'NoobQuest.Router.SCORE_HOURS = 20'},
+    'short30': {'x': {'short': 30}}, 'short120': {'x': {'short': 120}},
+    'look100': {'db': {'lookahead': 100}}, 'look300': {'db': {'lookahead': 300}},
+    'bar0.8': {'x': {'bar': 0.8}}, 'bar1.0': {'x': {'bar': 1.0}},
+    'profit0.5': {'x': {'profit': 0.5}}, 'profit1.0': {'x': {'profit': 1.0}},
+    'urg0.5': {'x': {'urgency': 0.5}}, 'urg1.5': {'x': {'urgency': 1.5}},
+    'tailOwn0.8': {'x': {'tailOwn': 0.8}}, 'smooth': {'x': {'smooth': True}},
+    'hubs4': {'x': {'hubs': 4}}, 'hubs8': {'x': {'hubs': 8}}, 'hubs4c2000': {'x': {'hubs': 4, 'hubCell': 2000}},
+    'pilot3': {'x': {'pilot': 3}}, 'warm': {'x': {'warm': True}},
+    'lns10': {'lns': 10}, 'lns30': {'lns': 30},
+    'lns10worst': {'lns': 10, 'x': {'lnsWorst': 0.3}}, 'lns10hub': {'lns': 10, 'x': {'lnsHub': 0.3}},
+}
+
+
+def variant(name):
+    """a variant by name; '+' combines several (later ones win on the same setting)"""
+    out = {'lua': [], 'db': {}, 'x': {}, 'lns': 0}
+    for part in name.split('+'):
+        v = VARIANTS[part]
+        if v.get('lua'): out['lua'].append(v['lua'])
+        out['db'].update(v.get('db', {})); out['x'].update(v.get('x', {}))
+        out['lns'] = max(out['lns'], v.get('lns', 0))
+    return out
 
 STUBS = r'''
 local function frameObj()
@@ -71,6 +107,16 @@ def states():
     return out
 
 
+def journeys():
+    """the long track: a fresh character of each race played from level 1 to 60"""
+    out = []
+    for fac, race in JOURNEYS:
+        for d in ([False, True] if race in JOURNEY_DUNGEONS else [False]):
+            out.append({'id': f"J-{race}{'_D' if d else ''}", 'fac': fac, 'race': race, 'level': 1, 'skip': 0.0,
+                        'dungeons': d, 'behind': 0, 'to': 60.0, 'maxHours': JOURNEY_HOURS})
+    return out
+
+
 def start_of(st, root):
     """the character at state st, from the guide route it followed: completed quests, position, flight paths, bind"""
     if st['level'] <= 1: return None
@@ -101,12 +147,16 @@ def sources(root, fac, sim):
     return out + [open(sim, encoding='utf-8').read()]
 
 
-def run_state(st, root, sim, runtime, lns, seed, fresh):
+def run_state(st, root, sim, runtime, lns, seed, fresh, var=None):
     import lupa
     rt = getattr(lupa, 'luajit21' if runtime == 'luajit' else 'lua51')
     L = rt.LuaRuntime(unpack_returned_tuples=True)
     L.execute(STUBS)
     for c in sources(root, st['fac'], sim): L.execute(c)
+    var = var or variant('base')
+    for code in var['lua']: L.execute(code)
+    for k, v in var['x'].items(): L.eval('NoobQuest.Router.X')[k] = v
+    lns = max(lns, var['lns'])
     plans, slow = [], {}
 
     def on_plan(info):
@@ -121,8 +171,9 @@ def run_state(st, root, sim, runtime, lns, seed, fresh):
         return v
     start = start_of(st, root)
     opts = {'faction': 'Horde' if st['fac'] == 'H' else 'Alliance', 'race': st['race'], 'dungeons': st['dungeons'],
-            'lns': lns, 'seed': seed, 'toLevel': min(60.0, st['level'] + SPAN), 'useCached': not fresh,
-            'maxHours': MAX_HOURS, 'onPlan': on_plan}
+            'lns': lns, 'seed': seed, 'toLevel': st.get('to', min(60.0, st['level'] + SPAN)), 'useCached': not fresh,
+            'maxHours': st.get('maxHours', MAX_HOURS), 'onPlan': on_plan}
+    if var['db']: opts['db'] = L.table_from(var['db'])
     if start: opts['start'] = lt(start)
     t0 = time.process_time()
     rows, summary = L.eval('NoobQuest.Sim.Build')(L.table_from(opts))
@@ -147,25 +198,26 @@ def cmd_run(args):
     pair = os.path.abspath(opt('--pair')) if opt('--pair') else None   # also measure this checkout, as the base
     sim = os.path.abspath(opt('--sim', os.path.join(ROOT, 'nq_src', 'Simulate.lua')))
     runtime, lns, seeds, fresh = opt('--runtime', 'lua51'), int(opt('--lns', 0)), int(opt('--seeds', 1)), '--fresh' in args
-    todo = states()
+    var = opt('--variant')
+    todo = journeys() if '--journeys' in args else states()
     if opt('--only'): todo = [s for s in todo if s['id'] in opt('--only').split(',')]
     if opt('--shard'):
         i, n = map(int, opt('--shard').split('/'))
         todo = todo[i::n]
-    sides = [('base', pair), ('head', root)] if pair else [('', root)]
+    sides = [('base', pair), ('head', root)] if pair else [(var or '', root)]
     for side, _ in sides: os.makedirs(os.path.join(out, side), exist_ok=True)
     print(f'{len(todo)} states, {runtime}, lns {lns} x {seeds} seed(s){", fresh" if fresh else ""}, router from '
           + ', '.join(f'{n or "this run"} {r}' for n, r in sides), flush=True)
     for st in todo:
         for side, rt_root in sides:   # base then head on the same machine, state by state: runner noise cancels
-            run_one(st, side, rt_root, sim, runtime, lns, seeds, fresh, out)
+            run_one(st, side, rt_root, sim, runtime, lns, seeds, fresh, out, variant(var) if var else None)
 
 
-def run_one(st, side, root, sim, runtime, lns, seeds, fresh, out):
+def run_one(st, side, root, sim, runtime, lns, seeds, fresh, out, var=None):
     best = None
     for k in range(seeds):
         try:
-            r = run_state(st, root, sim, runtime, lns, 1 + k * 7919, fresh)
+            r = run_state(st, root, sim, runtime, lns, 1 + k * 7919, fresh, var)
         except Exception as e:   # a crash is a result too: the summary shows it
             r = {'id': st['id'], 'state': st, 'error': f'{type(e).__name__}: {e}'[:2000]}
         if 'error' in r: best = best or r; continue
@@ -197,7 +249,7 @@ def cmd_summary(args):
     def opt(name, d=None): return args[args.index(name) + 1] if name in args else d
     pos = [a for i, a in enumerate(args) if not a.startswith('--') and (i == 0 or not args[i - 1].startswith('--'))]
     base, head, best = load(pos[0]), load(pos[1]), load(opt('--best'))
-    ids = [s['id'] for s in states() if s['id'] in base or s['id'] in head]
+    ids = [s['id'] for s in states() + journeys() if s['id'] in base or s['id'] in head]
     L = ['## Router benchmark', '',
          f'{len(ids)} states, each played {SPAN} levels. Hours: closed-loop time to gain the levels (lower is better). '
          'Score: the first plan\'s XP 6 h ahead by the frozen yardstick (higher is better). '
@@ -254,10 +306,85 @@ def cmd_summary(args):
     print(text)
 
 
+def cmd_matrix(args):
+    """the experiment job matrix (JSON for GitHub Actions): every variant x (short-track shards + journey shards)"""
+    def opt(name, d=None): return args[args.index(name) + 1] if name in args else d
+    want = opt('--variants', 'all')
+    names = list(VARIANTS) if want in ('', 'all') else [v.strip() for v in want.split(',') if v.strip()]
+    if 'base' not in names: names = ['base'] + names
+    for n in names: variant(n)   # an unknown name fails here, before any job starts
+    ns, nl = int(opt('--short', 2)), int(opt('--long', 6))
+    parts = [(f's{i}', f'--shard {i}/{ns}') for i in range(ns)] + [(f'j{i}', f'--journeys --shard {i}/{nl}') for i in range(nl)]
+    print(json.dumps({'include': [{'variant': n, 'part': p, 'args': a} for n in names for p, a in parts]}))
+
+
+def cmd_leaderboard(args):
+    """every variant against base: long track (whole 1-60 journeys) first, then the short track"""
+    def opt(name, d=None): return args[args.index(name) + 1] if name in args else d
+    res = args[0]
+    best = load(opt('--best'))
+    names = sorted(d for d in os.listdir(res) if os.path.isdir(os.path.join(res, d)))
+    data = {n: load(os.path.join(res, n)) for n in names}
+    base = data.get('base', {})
+    sids, jids = [s['id'] for s in states()], [s['id'] for s in journeys()]
+
+    def ok(r): return bool(r) and 'error' not in r
+
+    def row(n):
+        d = data[n]
+        both = lambda ids: [i for i in ids if ok(d.get(i)) and ok(base.get(i))]
+        sb, jb = both(sids), both(jids)
+        sh = [pct(d[i]['hours'], base[i]['hours']) for i in sb]
+        sc = [pct(d[i]['score'], base[i]['score']) for i in sb if base[i]['score']]
+        jt, jbt = sum(d[i]['hours'] for i in jb), sum(base[i]['hours'] for i in jb)
+        cpu = [d[i]['planCpu'] / base[i]['planCpu'] for i in sb + jb if base[i]['planCpu'] > 0 and d[i]['planCpu'] > 0]
+        gap = [pct(d[i]['hours'], best[i]['hours']) for i in sids if ok(d.get(i)) and ok(best.get(i))]
+        nan = float('nan')
+        return {'name': n, 'long': pct(jt, jbt) if jbt else nan, 'longH': jt, 'nLong': len(jb),
+                'longWins': sum(d[i]['hours'] < base[i]['hours'] - 0.05 for i in jb),
+                'longLosses': sum(d[i]['hours'] > base[i]['hours'] + 0.05 for i in jb),
+                'longWorst': max((pct(d[i]['hours'], base[i]['hours']) for i in jb), default=nan),
+                'short': statistics.mean(sh) if sh else nan, 'shortMed': statistics.median(sh) if sh else nan,
+                'wins': sum(x < -0.05 for x in sh), 'losses': sum(x > 0.05 for x in sh), 'nShort': len(sh),
+                'score': statistics.mean(sc) if sc else nan,
+                'cpu': statistics.geometric_mean(cpu) if cpu else nan,
+                'worstPlan': max((d[i]['planCpuMax'] for i in d if ok(d[i])), default=0),
+                'errors': sum(1 for i in d if not ok(d[i])), 'gap': statistics.mean(gap) if gap else nan,
+                'perJourney': {i: d[i]['hours'] for i in jids if ok(d.get(i))}}
+    key = lambda r: (r['long'] if r['long'] == r['long'] else 999, r['short'] if r['short'] == r['short'] else 999)
+    rows = sorted((row(n) for n in names), key=key)
+    L = ['## Planner variants against base', '',
+         f'**1-60**: total hours of {len(jids)} whole journeys, level 1 to 60 (lower is better: the headline), and in how '
+         f'many journeys the variant was faster / slower. **5 levels**: {len(sids)} mid-game states, hours to gain {SPAN} '
+         'levels against base (mean / median). **Score**: first plan, frozen 6 h yardstick. **CPU**: planner time against '
+         'base (geometric mean, different runners: ±15% is noise). **Worst plan**: the longest single plan (s).', '',
+         '| variant | 1-60 hours Δ | 1-60 faster / slower (worst) | 5-level Δ mean / median | faster / slower | score Δ | 5-level gap to best-known | CPU × | worst plan s | errors |',
+         '|---|---|---|---|---|---|---|---|---|---|']
+    for r in rows:
+        L.append(f"| {r['name']} | {r['long']:+.2f}% ({r['longH']:.0f} h, {r['nLong']}) | {r['longWins']} / {r['longLosses']} "
+                 f"({r['longWorst']:+.1f}%) | {r['short']:+.2f}% / {r['shortMed']:+.2f}% | {r['wins']} / {r['losses']} of "
+                 f"{r['nShort']} | {r['score']:+.2f}% | {r['gap']:+.2f}% | {r['cpu']:.2f} | {r['worstPlan']:.1f} | {r['errors']} |")
+    if base:
+        L += ['', '<details><summary>1-60 hours per journey</summary>', '',
+              '| variant | ' + ' | '.join(jids) + ' |', '|---|' + '---|' * len(jids)]
+        for r in rows:
+            L.append(f"| {r['name']} | " + ' | '.join(f"{r['perJourney'][i]:.1f}" if i in r['perJourney'] else '–'
+                                                  for i in jids) + ' |')
+        L += ['', '</details>']
+    errs = [f"- {n} `{i}`: {data[n][i]['error'][:300]}" for n in names for i in data[n] if 'error' in data[n][i]]
+    if errs: L += ['', '**Errors:**'] + errs[:40]
+    text = '\n'.join(L) + '\n'
+    if opt('--out'): open(opt('--out'), 'w', encoding='utf-8').write(text)
+    if opt('--json'): json.dump(rows, open(opt('--json'), 'w'))
+    print(text)
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a or a[0] == 'list':
         for s in states(): print(s['id'])
     elif a[0] == 'run': cmd_run(a[1:])
     elif a[0] == 'summary': cmd_summary(a[1:])
+    elif a[0] == 'matrix': cmd_matrix(a[1:])
+    elif a[0] == 'leaderboard': cmd_leaderboard(a[1:])
     else: print(__doc__)

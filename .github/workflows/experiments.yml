@@ -1,0 +1,84 @@
+# Planner experiments (tools/bench_router.py VARIANTS): every variant of one router, played on the short track
+# (44 mid-game states, 5 levels each) and the long track (whole 1-60 journeys), ranked against the router as shipped.
+# Run it: gh workflow run experiments.yml -f variants=all            (or a comma list; '+' combines, e.g. hubs4+H9)
+#         -f ref=<branch> to measure another router; -f best_run=<bench.yml run id> for the gap to the best-known plans
+name: Planner experiments
+
+on:
+  workflow_dispatch:
+    inputs:
+      variants:
+        description: Variants to run (comma list, '+' combines; all = every single one). base always runs.
+        default: all
+      ref:
+        description: Router ref measured (empty = the ref this run was started on)
+        default: ''
+      runtime:
+        description: lua51 or luajit
+        default: luajit
+      best_run:
+        description: bench.yml run id whose best-known results to compare with (- = none)
+        default: '46979764046'
+  push:
+    branches: ['exp/**']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "matrix=$(python3 -I tools/bench_router.py matrix --variants '${{ inputs.variants || 'all' }}')" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: setup
+    name: ${{ matrix.variant }} ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness }
+      - uses: actions/checkout@v4
+        with: { path: target, ref: '${{ inputs.ref || github.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install 'lupa>=2.0'
+      - run: |
+          [ -f target/data/qdb_enums.json ] || { cp harness/tools/qdb.py target/tools/qdb.py; cp harness/data/qdb_enums.json target/data/; }
+          python -I target/tools/build_nq.py > build.log 2>&1 || { tail -50 build.log; exit 1; }
+      - name: Play
+        run: >
+          python -I harness/tools/bench_router.py run --root target --sim harness/nq_src/Simulate.lua
+          --variant '${{ matrix.variant }}' ${{ matrix.args }} --out out --runtime ${{ inputs.runtime || 'luajit' }}
+      - uses: actions/upload-artifact@v4
+        with: { name: 'exp-${{ matrix.variant }}-${{ matrix.part }}', path: out }
+
+  leaderboard:
+    needs: run
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'exp-*', path: res, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.best_run != '-' }}
+        continue-on-error: true
+        with: { pattern: 'best-*', path: best, merge-multiple: true, run-id: '${{ inputs.best_run || ''46979764046'' }}', github-token: '${{ github.token }}' }
+      - name: Rank
+        run: |
+          python -I tools/bench_router.py leaderboard res --best best --out leaderboard.md --json leaderboard.json
+          cat leaderboard.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: leaderboard, path: 'leaderboard.*' }
