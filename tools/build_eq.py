@@ -439,7 +439,7 @@ METHODS = {'lower', 'upper', 'HookScript', 'sub', 'match', 'gmatch', 'SetOwner',
            'GetName', 'AddLine', 'NumLines', 'IsForbidden', 'SetHyperlinksEnabled',
            'GetAlpha', 'GetFont', 'SetFont', 'GetFontString', 'GetWidth', 'GetHeight', 'GetText', 'GetParent', 'GetStringHeight',
            'SetOrientation', 'SetThumbTexture', 'EnumerateActive', 'EnableMouseWheel', 'SetVerticalScroll', 'Click', 'Set', 'GetItem',
-           'SetContentHeight'}
+           'SetContentHeight', 'SetShown'}
 
 
 def audit(path):
