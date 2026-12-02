@@ -88,8 +88,10 @@ C_Container = {GetItemCooldown=function() return 0, 0, 1 end}
 C_Item = {GetItemCount=function() return 1 end}
 C_QuestLog = {}
 function C_QuestLog.GetAllCompletedQuestIDs() local t={} for id in pairs(P.completed) do t[#t+1]=id end return t end
-function C_QuestLog.GetNumQuestLogEntries() local n=0 for _ in pairs(P.log) do n=n+1 end return n, n end
-function C_QuestLog.GetInfo(i) local k=0 for id in pairs(P.log) do k=k+1 if k==i then return {questID=id, isHeader=false} end end end
+P.collapsed = {}   -- quests under a collapsed zone header: left out of the listing, as the client does
+function C_QuestLog.GetNumQuestLogEntries() local n=0 for id in pairs(P.log) do if not P.collapsed[id] then n=n+1 end end return n, n end
+function C_QuestLog.GetInfo(i) local k=0 for id in pairs(P.log) do if not P.collapsed[id] then k=k+1 if k==i then return {questID=id, isHeader=false} end end end end
+function C_QuestLog.IsOnQuest(id) return P.log[id] ~= nil end
 function C_QuestLog.IsComplete(id) return P.log[id] == "done" end
 P.prog = {}
 function C_QuestLog.GetQuestObjectives(id) return P.prog[id] or {} end
@@ -328,6 +330,32 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
 print('use-item steps:', _use)
 if not _use.startswith('ok'): sys.exit(1)
+
+# collapsed quest log header: its quests are missing from the listing but still in the log - their objectives
+# must not count as done (Skulk Rock Clean-up showed only "Turn in" while the kills were 0/10)
+_col = L.execute('''
+local EQ = NoobQuest
+local fails = {}
+P.log[2877] = "accepted"
+P.prog[2877] = { {text = "Green Sludge slain: 0/10", numFulfilled = 0, numRequired = 10, finished = false} }
+EQ.RefreshLog()
+if not EQ.state.log[2877] then fails[#fails+1] = "not in the log while expanded" end
+P.collapsed[2877] = true
+EQ.RefreshLog()
+if not EQ.state.log[2877] then fails[#fails+1] = "lost under a collapsed header" end
+if EQ.state.logDone[2877] then fails[#fails+1] = "counted as complete" end
+if EQ.ObjProgress(2877, "Green Sludge") then fails[#fails+1] = "kills counted as done" end
+P.log[2877] = nil; P.collapsed[2877] = nil; P.prog[2877] = nil
+EQ.RefreshLog()
+if EQ.state.log[2877] or EQ.char.logSeen[2877] then fails[#fails+1] = "kept after it left the log" end
+P.log[2878] = "accepted"; P.collapsed[2878] = true   -- accepted straight into a collapsed header
+EQ.RefreshLog(2878)
+if not EQ.state.log[2878] then fails[#fails+1] = "accepted quest under a collapsed header not found" end
+P.log[2878] = nil; P.collapsed[2878] = nil; EQ.RefreshLog()
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('collapsed log header:', _col)
+if not _col.startswith('ok'): sys.exit(1)
 
 # Escape menu: our button goes under Options/Shop, the buttons below it move down and the menu grows by one row
 # per layout (a second layout must not grow it again)

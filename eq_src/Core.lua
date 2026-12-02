@@ -60,34 +60,57 @@ end
 
 -- quest log: which quests, which are complete, how many slots are used, and each objective's progress
 -- (C_QuestLog.GetQuestObjectives: {text = "Mottled Boar slain: 3/10", numFulfilled, numRequired, finished})
-function EQ.RefreshLog()
+-- The listing leaves out quests under a collapsed zone header, so every quest we know of (seen in the log before,
+-- just accepted, or in the plan) is also asked about by ID. Without that, a collapsed header made its quests look
+-- abandoned: their objective steps counted as done and only the turn-ins were left on screen.
+function EQ.RefreshLog(acceptedID)
 	local log, done, progress, count = {}, {}, {}, 0
+	local seen = EQ.char and EQ.char.logSeen
+	local function add(id)
+		count = count + 1
+		log[id] = true
+		if C_QuestLog.IsComplete(id) then
+			done[id] = true
+		elseif C_QuestLog.GetQuestObjectives then
+			local ok, objs = pcall(C_QuestLog.GetQuestObjectives, id)
+			if ok and type(objs) == "table" then
+				local list = {}
+				for _, o in ipairs(objs) do
+					local text = safe(o.text)
+					if type(text) == "string" then
+						list[#list + 1] = { text = text, low = text:lower(), have = safe(o.numFulfilled) or 0,
+							need = safe(o.numRequired) or 0, finished = safe(o.finished) and true or false }
+					end
+				end
+				progress[id] = list
+			end
+		end
+	end
 	local n = C_QuestLog.GetNumQuestLogEntries and select(1, C_QuestLog.GetNumQuestLogEntries()) or 0
 	for i = 1, (safe(n) or 0) do
 		local info = C_QuestLog.GetInfo(i)
 		if info and not info.isHeader and info.questID then
 			local id = safe(info.questID)
-			if id then
-				count = count + 1
-				log[id] = true
-				if C_QuestLog.IsComplete(id) then
-					done[id] = true
-				elseif C_QuestLog.GetQuestObjectives then
-					local ok, objs = pcall(C_QuestLog.GetQuestObjectives, id)
-					if ok and type(objs) == "table" then
-						local list = {}
-						for _, o in ipairs(objs) do
-							local text = safe(o.text)
-							if type(text) == "string" then
-								list[#list + 1] = { text = text, low = text:lower(), have = safe(o.numFulfilled) or 0,
-									need = safe(o.numRequired) or 0, finished = safe(o.finished) and true or false }
-							end
-						end
-						progress[id] = list
-					end
-				end
+			if id and not log[id] then add(id) end
+		end
+	end
+	if C_QuestLog.IsOnQuest then
+		local ask = {}
+		for id in pairs(EQ.state.log or {}) do ask[id] = true end
+		if seen then for id in pairs(seen) do ask[id] = true end end
+		if type(acceptedID) == "number" then ask[acceptedID] = true end
+		local steps = EQ.Guide and EQ.Guide.steps
+		if steps then for _, s in ipairs(steps) do if type(s[2]) == "number" and EQ.Q and EQ.Q[s[2]] then ask[s[2]] = true end end end
+		for id in pairs(ask) do
+			if not log[id] then
+				local ok, on = pcall(C_QuestLog.IsOnQuest, id)
+				if ok and safe(on) then add(id) end
 			end
 		end
+	end
+	if seen then   -- remember what is in the log now; forget what left it
+		for id in pairs(seen) do if not log[id] then seen[id] = nil end end
+		for id in pairs(log) do seen[id] = true end
 	end
 	EQ.state.log, EQ.state.logDone, EQ.state.progress, EQ.state.logCount = log, done, progress, count
 end
@@ -307,6 +330,7 @@ function handlers.ADDON_LOADED(name)
 	local c = NoobQuestCharDB
 	c.skipped = c.skipped or {}
 	c.keepInLog = c.keepInLog or {}
+	c.logSeen = c.logSeen or {}       -- quests seen in the log or accepted (found again under a collapsed header)
 	c.noteDone = c.noteDone or {}     -- quest sub-steps already done ("questID:step"), e.g. the mouthpiece was found   -- quests the player chose to keep when NoobQuest suggested abandoning them
 	c.knownTaxi = c.knownTaxi or {}
 	c.routeIndex = c.routeIndex or 1
@@ -330,7 +354,7 @@ function handlers.PLAYER_ENTERING_WORLD()
 end
 
 function handlers.QUEST_ACCEPTED(id)
-	EQ.RefreshLog(); if EQ.Guide then EQ.Guide.OnQuest("accept", id) end
+	EQ.RefreshLog(id); if EQ.Guide then EQ.Guide.OnQuest("accept", id) end
 end
 
 function handlers.QUEST_TURNED_IN(id)
