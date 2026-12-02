@@ -620,7 +620,6 @@ local SET_W, SET_H, HEAD_H, FOOT_H, PAD = 600, 740, 40, 46, 14
 local CONTENT_W = SET_W - 2 * PAD - 12        -- room for the scroll bar on the right
 local VIEW_H = SET_H - HEAD_H - FOOT_H - 2    -- visible height of the scrolling area
 
-local function hours(v) return v % 60 == 0 and (v / 60 .. " h") or (v .. " min") end
 local DANGER = { [0] = "Off", "Light", "Medium", "Strong" }
 -- { key, label, description, min, max, step, format(v) }  /  { key, label, description } for on/off switches
 local SECTIONS = {
@@ -639,8 +638,7 @@ local SECTIONS = {
 		{ "safeMargin", "Safe zone margin", "A zone is safe when its minimum level is at most yours plus this.", 0, 10, 1, function(v) return "+" .. v end },
 	} },
 	{ "Planning", {
-		{ "lookahead", "Plan ahead", "How many quests the plan looks ahead.", 20, 300, 10, function(v) return v .. " quests" end },
-		{ "horizon", "Plan at most", "The plan stops here even with fewer quests.", 60, 1440, 60, hours },
+		{ "lookahead", "Plan ahead", "The plan holds this many quests, unless fewer are left to do.", 20, 300, 10, function(v) return v .. " quests" end },
 		{ "minVsGrind", "Minimum quest value", "Skip quests paying under this share of grinding XP per minute.", 0, 100, 5, function(v) return v .. "%" end },
 		{ "logcap", "Quest log size", "Abandon suggestions start when the log is this full.", 5, 40, 1, tostring },
 		{ "loosen", "Loosen rules before grinding", "Widen the level band and radius before falling back to grinding." },
