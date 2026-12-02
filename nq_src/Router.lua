@@ -846,7 +846,7 @@ R.LeftShare = leftShare
 
 -- value of finishing a quest already in the log: turn-in XP, the kill XP still ahead, and half the XP of the
 -- follow-ups it opens (the same rule as for a new quest - only the pickup is already done)
-local function logValue(id, q, L, db, logDone)
+local function logValue(id, q, L, db, logDone, done)
 	local xp = NQ.QuestXP(floor(L), q[F.QL] > 0 and q[F.QL] or floor(L), q[F.XP], db.restBonus)
 	local kills = 0
 	for _, k in ipairs(q[F.KILLS] or {}) do kills = kills + k[1] * NQ.MobXP(floor(L), k[2]) end
@@ -855,7 +855,7 @@ local function logValue(id, q, L, db, logDone)
 	if rp then v = v + rp.xp end   -- reputation still to farm: its kills' XP (same rule as a new quest)
 	for _, f in ipairs(followups[id] or {}) do
 		local fq = NQ.Q[f]
-		if fq and R.Usable(fq) then
+		if fq and not (done and done[f]) and R.Usable(fq) then   -- (a follow-up already done opens nothing)
 			v = v + 0.5 * NQ.QuestXP(floor(L), fq[F.QL] > 0 and fq[F.QL] or floor(L), fq[F.XP], db.restBonus)
 		end
 	end
@@ -1023,7 +1023,7 @@ function R.PlanWindow(state, rules, region, opts)
 					local first = stops[1] and stops[1][3]
 					local near = huge
 					if first then for _, a in ipairs(anchors) do near = min(near, NQ.Travel.Seconds(a, first)) end end
-					local v = inLog and logValue(id, q, L, db, state.logDone[id]) or chainValue(id, q, Lnow, fl, db, done)
+					local v = inLog and logValue(id, q, L, db, state.logDone[id], done) or chainValue(id, q, Lnow, fl, db, done)
 					cand[#cand + 1] = { id, v / max(near + est, 30), inLog }
 				end
 			end
@@ -1176,7 +1176,7 @@ function R.PlanWindow(state, rules, region, opts)
 				planned[id] = was
 				if not okR then return nil end
 			end
-			local v = inLog and logValue(id, q, at, db, state.logDone[id]) or chainValue(id, q, max(at, L), fl, db, done)
+			local v = inLog and logValue(id, q, at, db, state.logDone[id], done) or chainValue(id, q, max(at, L), fl, db, done)
 			if runAdded then v = v + NQ.DungeonRunXP(R.DungeonOf(q), at) end   -- the run's kill XP comes with it
 			-- shared kills: their XP is already counted with the other quest (the cost was cut the same way)
 			local work, saved = 0, 0
@@ -1289,7 +1289,7 @@ function R.AbandonList(state)
 	for _, d in ipairs(R.dropped or {}) do
 		local id, why = d[1], d[2]
 		if why == "value" and not keep[id] and Q[id] and not HasBit(Q[id][F.FLAGS], FLAG.eliteTarget) then   -- elite/group: kept like dungeons
-			list[#list + 1] = { id, NQ.DungeonChain[id] and true or false, logValue(id, Q[id], state.level, db, state.logDone[id]) }
+			list[#list + 1] = { id, NQ.DungeonChain[id] and true or false, logValue(id, Q[id], state.level, db, state.logDone[id], state.completed) }
 		end
 	end
 	table.sort(list, function(a, b)
