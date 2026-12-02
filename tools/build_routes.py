@@ -48,7 +48,8 @@ def to_py(v):
 
 def sources(fac):
     """the Lua the builder runs, read once up front (a build_nq.py run meanwhile rewrites NoobQuest/Data)"""
-    out = [open(os.path.join(DATA, f), encoding='utf-8').read() for f in ('World.lua', f'Quests_{fac}.lua', 'Notes.lua')]
+    out = [open(os.path.join(DATA, f), encoding='utf-8').read() for f in ('World.lua', f'Quests_{fac}.lua', 'Notes.lua', 'Walks.lua')
+           if os.path.exists(os.path.join(DATA, f))]
     return out + [open(os.path.join(SRC, f), encoding='utf-8').read()
                   for f in ('Data.lua', 'Core.lua', 'Travel.lua', 'Router.lua', 'Simulate.lua')]
 
@@ -68,11 +69,18 @@ def build(job):
     t0 = time.time()
     rows, summary = L.eval('NoobQuest.Sim.Build')(opts)
     times = L.eval('NoobQuest.Sim.times')
+    walks = to_py(L.eval('NoobQuest.Travel.stats'))
     rows = [to_py(rows[i]) for i in range(1, len(rows) + 1)]
     out = {'faction': fac, 'race': race, 'class': 'Warrior', 'dungeons': dungeons, 'toLevel': to, 'builder': 'nq_src/Simulate.lua',
-           **{k: to_py(summary[k]) for k in summary.keys()}, 'cpu': round(time.time() - t0, 1),
+           **{k: to_py(summary[k]) for k in summary.keys()}, 'cpu': round(time.time() - t0, 1), 'walks': walks,
            'rows': rows, 't': [round(times[i] / 60, 1) for i in range(1, len(rows) + 1)]}
     return tag, out
+
+
+def walk_share(w):
+    """how the travel model answered the distinct walks it was asked (nq_src/Travel.lua T.stats)"""
+    n = sum(w.values()) or 1
+    return ' '.join(f"{k} {100 * w.get(k, 0) / n:.0f}%" for k in ('exact', 'anchors', 'snapped', 'formula'))
 
 
 def main():
@@ -98,7 +106,8 @@ def main():
             path = os.path.join(ROOT, 'data', f"route_{j[0]}_{tag}{suffix}.json")
             json.dump(out, open(path, 'w'), separators=(',', ':'))
             print(f"{tag:12s} level {out['level']:.2f} in {out['hours']:.1f} h, {out['quests']} quests, grind {out['grindMinutes']:.0f} min, "
-                  f"{out['windows']} plans, ruin-and-recreate kept {out['lnsKept']} of {out['lnsTried']}, cpu {out['cpu']:.0f}s", flush=True)
+                  f"{out['windows']} plans, ruin-and-recreate kept {out['lnsKept']} of {out['lnsTried']}, cpu {out['cpu']:.0f}s, "
+                  f"walks {walk_share(out['walks'])}", flush=True)
     print(f'done in {(time.time() - t0) / 60:.1f} min')
 
 

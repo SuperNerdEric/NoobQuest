@@ -57,6 +57,8 @@ function NQ.LoadData(faction, race)
 	NQ.Q = {}
 	local f = faction == "Horde" and "H" or "A"
 	if L["Quests_" .. f] then L["Quests_" .. f](NQ.Q) end
+	NQ.Walks = {}   -- real walking yards between quest places, baked offline (Data/Walks.lua; NQ.Travel reads it)
+	if L.Walks then L.Walks(NQ.Walks) end
 	NQ.Notes = {}   -- hand-written sub-steps for quests whose data alone gives vague steps (Data/Notes.lua)
 	if L.Notes then L.Notes(NQ.Notes) end
 	NQ.DungeonChain = {}   -- dungeon quests and quests whose chain leads to one (kept when the log is full)

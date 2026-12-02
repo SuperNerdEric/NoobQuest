@@ -1,5 +1,6 @@
--- NoobQuest travel model: walking (run speed x path factor), known flight paths, boats/zeppelins/lifts (average wait
--- + ride) and the hearthstone. The guide builder (Simulate.lua) uses this same model, so cached and live routes agree.
+-- NoobQuest travel model: walking (real path yards baked offline, else run speed x path factor), known flight paths,
+-- boats/zeppelins/lifts (average wait + ride) and the hearthstone. The guide builder (Simulate.lua) uses this same
+-- model, so cached and live routes agree.
 -- The node-to-node table is rebuilt (Floyd-Warshall, ~100 nodes) only when known flight paths change.
 local NQ = NoobQuest
 local T = {}
@@ -18,6 +19,170 @@ local speed = RUN   -- the default model's speed (the player's level now)
 local function dist(ax, ay, bx, by)
 	local dx, dy = ax - bx, ay - by
 	return sqrt(dx * dx + dy * dy)
+end
+
+local function key(p) return p[1] .. ":" .. floor(p[2]) .. ":" .. floor(p[3]) end
+
+-- ------------------------------------------------------------------ baked walks
+-- Real walking yards between the places the router travels between (Data/Walks.lua, baked offline by
+-- tools/bake_walks.py with the embedded navigation's own collision-map search). Yards, not seconds: the same path
+-- serves every speed. K.p: flat {continent, x, y, ...} (place id = position / 3); K.c[id]: the place's costs,
+-- 6-symbol records (target id, yards) sorted by target id; K.a[id]: its nearest hubs / fast-travel points (3 symbols
+-- each), the stepping stones for pairs not baked directly.
+-- A place matches by its exact world position; any other point (where the player stands) snaps to the nearest place
+-- within SNAP yd and walks that bit by the straight-line estimate. Only what neither reaches uses straight line x PATH.
+T.MOUNT_UP = 2      -- seconds to mount for a walking leg when mounted (legs over 30 yd)
+local SNAP = 150
+local SYM = {}
+do
+	local abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+	for i = 1, 64 do SYM[string.byte(abc, i)] = i - 1 end
+end
+local byte = string.byte
+local walkId, walkGrid, walkCost, walkAnch, walkPts   -- built on first use from NQ.Walks
+local snapCache, snapCount, ydCache, ydCount = {}, 0, {}, 0
+T.stats = { exact = 0, anchors = 0, snapped = 0, formula = 0 }   -- how each distinct pair was answered
+
+local function initWalks()
+	walkId, walkGrid = {}, {}
+	local K = NQ.Walks
+	if not (K and K.p) then return end
+	walkPts, walkCost, walkAnch = K.p, K.c or {}, K.a or {}
+	for i = 1, #walkPts / 3 do
+		local c, x, y = walkPts[3 * i - 2], walkPts[3 * i - 1], walkPts[3 * i]
+		walkId[c .. ":" .. x .. ":" .. y] = i
+		local g = c .. ":" .. floor(x / SNAP) .. ":" .. floor(y / SNAP)
+		local cell = walkGrid[g]
+		if not cell then cell = {}; walkGrid[g] = cell end
+		cell[#cell + 1] = i
+	end
+end
+
+local function num3(s, i)
+	local a, b, c = byte(s, i, i + 2)
+	return SYM[a] * 4096 + SYM[b] * 64 + SYM[c]
+end
+
+local function find(s, tid)
+	local lo, hi = 1, #s / 6
+	while lo <= hi do
+		local mid = floor((lo + hi) / 2)
+		local t = num3(s, mid * 6 - 5)
+		if t == tid then return num3(s, mid * 6 - 2) elseif t < tid then lo = mid + 1 else hi = mid - 1 end
+	end
+end
+-- yards from place ia to place ib as baked (the reverse pair when only that one is), nil when not baked
+local function baked(ia, ib)
+	if ia == ib then return 0 end
+	local s = walkCost[ia]
+	local y = s and find(s, ib)
+	if y then return y end
+	s = walkCost[ib]
+	return s and find(s, ia)
+end
+
+-- the place a point is (exact) or snaps to, and the straight yards to it
+local function resolve(p)
+	local k = key(p)
+	local id = walkId[k]
+	if id then return id, 0 end
+	local hit = snapCache[k]
+	if hit then return hit[1], hit[2] end
+	local c, gx, gy = p[1], floor(p[2] / SNAP), floor(p[3] / SNAP)
+	local best, bd = nil, SNAP * SNAP
+	for i = -1, 1 do
+		for j = -1, 1 do
+			for _, q in ipairs(walkGrid[c .. ":" .. (gx + i) .. ":" .. (gy + j)] or {}) do
+				local dx, dy = walkPts[3 * q - 1] - p[2], walkPts[3 * q] - p[3]
+				local d = dx * dx + dy * dy
+				if d < bd then best, bd = q, d end
+			end
+		end
+	end
+	local d = best and sqrt(bd) or 0
+	if snapCount > 5000 then snapCache, snapCount = {}, 0 end
+	snapCache[k] = { best, d }; snapCount = snapCount + 1
+	return best, d
+end
+
+-- ia to ib through their nearest hubs / fast-travel points: walk to one, its baked yards to one near ib, walk on
+-- (a place's anchors with its yards to them, and anchor-to-anchor yards, are decoded once: few places, reused a lot)
+local anchOf, anchPair, anchPairCount = {}, {}, 0
+local function anchorsOf(i)
+	local l = anchOf[i]
+	if l then return l end
+	l = {}
+	local A = walkAnch[i]
+	for j = 1, A and #A or 0, 3 do
+		local a = num3(A, j)
+		local y = baked(i, a)
+		if y then l[#l + 1] = a; l[#l + 1] = y end
+	end
+	anchOf[i] = l
+	return l
+end
+local NOPAIR = -1
+local function anchorYards(a, b)
+	local k = a * 65536 + b
+	local y = anchPair[k]
+	if not y then
+		y = baked(a, b) or NOPAIR
+		if anchPairCount > 100000 then anchPair, anchPairCount = {}, 0 end
+		anchPair[k] = y; anchPairCount = anchPairCount + 1
+	end
+	return y
+end
+local function viaAnchors(ia, ib)
+	local A, B = anchorsOf(ia), anchorsOf(ib)   -- {anchor, yards between it and the place, ...}
+	local best
+	for i = 1, #A, 2 do
+		local a, y1 = A[i], A[i + 1]
+		for j = 1, #B, 2 do
+			local y2 = anchorYards(a, B[j])
+			if y2 >= 0 then
+				local y = y1 + y2 + B[j + 1]
+				if not best or y < best then best = y end
+			end
+		end
+	end
+	return best
+end
+
+-- walking yards from a to b on one continent: baked where it can be, else straight line x PATH.
+-- direct = true: only a pair baked directly (no stepping stones), for the network's many point-to-node walks
+local function walkYards(a, b, direct)
+	if walkId == nil then initWalks() end
+	local straight = dist(a[2], a[3], b[2], b[3])
+	if straight < 1 then return 0 end
+	local k = (direct and "d" or "") .. key(a) .. ">" .. key(b)
+	local c = ydCache[k]
+	if c then return c end
+	local y, how
+	local ia, da = resolve(a)
+	local ib, db = resolve(b)
+	if ia and ib and (da + db == 0 or straight > SNAP) then   -- two points close together: a snap is no help
+		local yb = baked(ia, ib)
+		if not yb and not direct then
+			yb = viaAnchors(ia, ib)
+			if yb then how = "anchors" end
+		end
+		if yb then
+			y = yb + (da + db) * PATH
+			how = (da + db > 0) and "snapped" or how or "exact"
+		end
+	end
+	if not y then y, how = straight * PATH, "formula" end
+	if not direct then T.stats[how] = T.stats[how] + 1 end
+	if ydCount > 60000 then ydCache, ydCount = {}, 0 end
+	ydCache[k] = y; ydCount = ydCount + 1
+	return y
+end
+T.WalkYards = walkYards
+
+-- walking seconds at speed spd (mounted: plus the time to mount)
+local function walkSeconds(a, b, spd, direct)
+	local y = walkYards(a, b, direct)
+	return y / spd + ((spd > RUN and y > 30) and T.MOUNT_UP or 0)
 end
 
 function T.Dirty() nodesDirty = true; models = {} end
@@ -67,7 +232,7 @@ local function build(spd)
 		for j = 1, n do
 			local b = nodes[j]
 			if i == j then row[j] = 0
-			elseif a[1] == b[1] then row[j] = dist(a[2], a[3], b[2], b[3]) * PATH / spd
+			elseif a[1] == b[1] then row[j] = walkSeconds(a, b, spd, true)
 			else row[j] = huge end
 		end
 		D[i] = row
@@ -103,23 +268,27 @@ end
 
 local function model(spd) return models[spd] or build(spd) end
 
-local function key(p) return p[1] .. ":" .. floor(p[2]) .. ":" .. floor(p[3]) end
-
--- best time from point p to every node via the network, and walk time from every node to p
+-- best time from point p to every node via the network, and walk time from every node to p (pairs baked directly,
+-- else straight line: these are many walks, and a node far from p is rarely the one that wins)
 local function vec(m, p)
 	local k = key(p)
 	local v = m.vec[k]
 	if v then return v end
 	local n = #nodes
-	local walk, via = {}, {}
+	local walkTo, walkFrom, via = {}, {}, {}
 	for i = 1, n do
 		local nd = nodes[i]
-		walk[i] = nd[1] == p[1] and dist(nd[2], nd[3], p[2], p[3]) * PATH / m.speed or huge
+		if nd[1] == p[1] then
+			walkTo[i] = walkSeconds(nd, p, m.speed, true)
+			walkFrom[i] = walkSeconds(p, nd, m.speed, true)
+		else
+			walkTo[i], walkFrom[i] = huge, huge
+		end
 	end
 	for j = 1, n do
 		local best = huge
 		for i = 1, n do
-			local w = walk[i]
+			local w = walkFrom[i]
 			if w < best then
 				local t = w + m.D[i][j]
 				if t < best then best = t end
@@ -127,7 +296,7 @@ local function vec(m, p)
 		end
 		via[j] = best
 	end
-	v = { walk, via }
+	v = { walkTo, via }
 	if m.vecCount > 3000 then m.vec, m.vecCount = {}, 0 end
 	m.vec[k] = v; m.vecCount = m.vecCount + 1
 	return v
@@ -141,7 +310,7 @@ function T.Seconds(a, b, spd)
 	local k = key(a) .. ">" .. key(b)
 	local c = m.pair[k]
 	if c then return c end
-	local best = a[1] == b[1] and dist(a[2], a[3], b[2], b[3]) * PATH / m.speed or huge
+	local best = a[1] == b[1] and walkSeconds(a, b, m.speed) or huge
 	if best > 90 then
 		local va, vb = vec(m, a)[2], vec(m, b)[1]
 		for j = 1, #nodes do
