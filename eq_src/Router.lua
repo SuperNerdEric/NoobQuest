@@ -395,6 +395,59 @@ local function nearPositions(r, tp, lo)
 	return out
 end
 
+-- Shared kills: two quests that want the same monsters at the same camp. Killing for one counts for the other when
+-- both are in the log, so an objective stop placed right after a matching stop of another quest (accepted before it)
+-- only costs the extra work. That stop is "glued" to the one before it: nothing is inserted between them and the
+-- tidy pass leaves both in place, so the discount stays true.
+local SHARE_SECONDS = 60     -- the two stops are at most this far apart (travel seconds)
+local SHARE_MIN = 0.25       -- a glued stop still costs at least this share of its own work (extra drops, looting)
+local nameSets = {}
+local function huntNames(st)
+	if st[1] ~= "obj" or st.note or st.rep then return nil end
+	local p = st[5]
+	local s = p and p[14] == 1 and p[13]
+	if not s or s == "" then return nil end
+	local set = nameSets[s]
+	if not set then
+		set = {}
+		for n in s:gmatch("[^;]+") do set[n] = true end
+		nameSets[s] = set
+	end
+	return set
+end
+local function sameHunt(a, b)
+	for n in pairs(a) do if b[n] then return true end end
+	return false
+end
+-- seconds a stop costs at position i of r: its own work, or only the extra work when it doubles up with r[i - 1]
+-- (needs the quest picked up before that stop: index accAt, 0 when it is already in the log)
+local function sharedWork(r, i, sp, tp, names, accAt)
+	local ps = names and i > accAt + 1 and r[i - 1]
+	if not ps or ps[2] == sp[2] then return sp[4] end
+	local pn = huntNames(ps)
+	if not pn or not sameHunt(names, pn) or EQ.Travel.Seconds(ps[3], tp) > SHARE_SECONDS then return sp[4] end
+	local w = max(15, SHARE_MIN * sp[4], sp[4] - (ps.full or ps[4]))
+	if w >= sp[4] then return sp[4] end
+	return w, true
+end
+R.SharedWork = sharedWork
+R.HuntNames = huntNames
+
+-- quest id -> share of its kill XP already earned by the stop its glued stops double up with (counted once)
+local function sharedKillShare(route)
+	local work, saved, out = {}, {}, {}
+	for _, st in ipairs(route) do
+		if st[1] == "obj" then
+			local full = st.full or st[4]
+			work[st[2]] = (work[st[2]] or 0) + full
+			if st.glued then saved[st[2]] = (saved[st[2]] or 0) + full - st[4] end
+		end
+	end
+	for id, s in pairs(saved) do out[id] = s / max(work[id], 1) end
+	return out
+end
+R.SharedKillShare = sharedKillShare
+
 -- cheapest insertion of a quest's stops into a route copy, keeping their order (accept < objectives < turn-in) and
 -- starting no earlier than index lo0. Returns the new route, the added seconds, the index of the first and of the
 -- last inserted stop; nil if a stop cannot be placed.
@@ -403,18 +456,23 @@ local function insertStops(route, stops, pos, lo0, hi0)
 	local r = {}
 	for k = 1, #route do r[k] = route[k] end
 	local lo, add, first, hi = lo0 or 1, 0, nil, hi0
+	local accAt = 0
 	for _, sp in ipairs(stops) do
-		local bestI, bestC, bestP
+		local bestI, bestC, bestP, bestW
+		local sq = EQ.Q[sp[2]]
+		local names = not sp.alts and not (sq and R.DungeonOf(sq)) and huntNames(sp)
 		for _, op in ipairs(sp.alts or { sp[5] or false }) do
 			local tp = op and W(op) or sp[3]
 			if tp and tp[1] and tp[1] >= 0 then
 				for _, i in ipairs(nearPositions(r, tp, lo)) do
-					if not (hi and i > hi) then   -- stops that must precede a dungeon run stay before it
+					-- stops that must precede a dungeon run stay before it; a glued pair is never split
+					if not (hi and i > hi) and not (r[i] and r[i].glued) then
 						local prev = i > 1 and r[i - 1][3] or pos
 						local nxt = r[i] and r[i][3]
-						local c = S(prev, tp) + sp[4] + (nxt and (S(tp, nxt) - S(prev, nxt)) or 0)
+						local w, glued = sharedWork(r, i, sp, tp, names, accAt)
+						local c = S(prev, tp) + w + (nxt and (S(tp, nxt) - S(prev, nxt)) or 0)
 						tick()
-						if not bestC or c < bestC then bestI, bestC, bestP = i, c, op end
+						if not bestC or c < bestC then bestI, bestC, bestP, bestW = i, c, op, glued and w end
 					end
 				end
 			end
@@ -422,9 +480,15 @@ local function insertStops(route, stops, pos, lo0, hi0)
 		if not bestI or bestC >= huge then return nil end
 		local st = sp
 		if sp.alts then st = { sp[1], sp[2], W(bestP), sp[4], bestP } end
+		if bestW then
+			st = {}
+			for k, v in pairs(sp) do st[k] = v end
+			st[4], st.full, st.glued = bestW, sp[4], true
+		end
 		if sp.note then st.note = sp.note end
 		if sp.byItem then st.byItem = sp.byItem end
 		if sp.rep then st.rep = sp.rep end
+		if sp[1] == "accept" then accAt = bestI end
 		table.insert(r, bestI, st); lo = bestI + 1; add = add + bestC
 		if hi then hi = hi + 1 end
 		first = first or bestI
@@ -584,8 +648,10 @@ local function improve(route, pos, ok)
 		local improved = false
 		for i = 1, min(#route, IMPROVE_N) do
 			local st = route[i]
-			-- dungeon runs and the stops of dungeon quests keep the order insertion gave them
+			-- dungeon runs and the stops of dungeon quests keep the order insertion gave them; so do both stops of a
+			-- shared-kill pair (moving either one would cost the discount the plan was built on)
 			local fixed = st[1] == "dungeon" or (EQ.Q[st[2]] and R.DungeonOf(EQ.Q[st[2]]))
+				or st.glued or (route[i + 1] and route[i + 1].glued)
 			local prev = i > 1 and route[i - 1][3] or pos
 			local nxt = route[i + 1] and route[i + 1][3]
 			local gain = leg(prev, st[3]) + leg(st[3], nxt) - leg(prev, nxt)
@@ -593,7 +659,7 @@ local function improve(route, pos, ok)
 			for k = 1, #route do if k ~= i then r2[#r2 + 1] = route[k] end end
 			local bestJ, bestC = nil, gain - 1
 			for _, j in ipairs(fixed and {} or nearPositions(r2, st[3], 1)) do
-				if j <= IMPROVE_N + 1 then
+				if j <= IMPROVE_N + 1 and not (r2[j] and r2[j].glued) then
 					local p = j > 1 and r2[j - 1][3] or pos
 					local n = r2[j] and r2[j][3]
 					local c = leg(p, st[3]) + leg(st[3], n) - leg(p, n)
@@ -746,6 +812,7 @@ function R.PlanWindow(state, rules, region, opts)
 	local levels, turnAt, occ, maxOcc
 	local function scan()
 		levels, turnAt, occ = {}, {}, {}
+		local shared = sharedKillShare(route)
 		local lv, used = L, state.logCount or 0
 		maxOcc = used
 		for i, st in ipairs(route) do
@@ -768,6 +835,7 @@ function R.PlanWindow(state, rules, region, opts)
 				if left > 0 then
 					for _, k in ipairs(q[F.KILLS] or {}) do kills = kills + k[1] * EQ.MobXP(floor(lv), k[2]) end
 					kills = kills * left
+					kills = kills * (1 - (shared[st[2]] or 0))
 				end
 				lv = EQ.AddXP(lv, EQ.QuestXP(floor(lv), q[F.QL] > 0 and q[F.QL] or floor(lv), q[F.XP], db.restBonus) + kills)
 				turnAt[st[2]] = i
@@ -913,7 +981,7 @@ function R.PlanWindow(state, rules, region, opts)
 				for i = (after or 0) + 1, #levels do if levels[i] >= need then from = i; break end end
 				if not from then return nil end
 			end
-			local r, add, first, _, runAdded = insertQuest(rt, id, q, inLog, state.logDone[id], pos, from)
+			local r, add, first, last, runAdded = insertQuest(rt, id, q, inLog, state.logDone[id], pos, from)
 			if not r and inLog then unplaceable[id] = true end
 			if not r then return nil end
 			if not (inLog or roomy or logFits(r)) then R.blocked = true; return nil end   -- log full
@@ -927,6 +995,21 @@ function R.PlanWindow(state, rules, region, opts)
 			end
 			local v = inLog and logValue(id, q, at, db, state.logDone[id]) or chainValue(id, q, max(at, L), fl, db, done)
 			if runAdded then v = v + EQ.DungeonRunXP(R.DungeonOf(q), at) end   -- the run's kill XP comes with it
+			-- shared kills: their XP is already counted with the other quest (the cost was cut the same way)
+			local work, saved = 0, 0
+			for k = first or 1, last or #r do
+				local st = r[k]
+				if st[2] == id and st[1] == "obj" then
+					work = work + (st.full or st[4])
+					if st.glued then saved = saved + st.full - st[4] end
+				end
+			end
+			if saved > 0 then
+				local kills = 0
+				for _, k in ipairs(q[F.KILLS] or {}) do kills = kills + k[1] * EQ.MobXP(floor(at), k[2]) end
+				if inLog then kills = kills * leftShare(id, q, state.logDone[id]) end
+				v = v - kills * saved / max(work, 1)
+			end
 			return r, add, v, at, runAdded
 		end
 		for _, id in ipairs(shortlist) do
@@ -1060,6 +1143,7 @@ function R.Play(route, state, runQuests)
 	local L, t, pos, xp, out = state.level, 0, state.pos, 0, {}
 	local hsIn = EQ.state.hsReady and 0 or max(0, (EQ.state.hsReadyAt or 0) - GetTime())
 	local bind = EQ.state.bind
+	local shared = sharedKillShare(route)
 	for _, st in ipairs(route) do
 		tick()
 		local leg = EQ.Travel.Seconds(pos, st[3])
@@ -1073,7 +1157,9 @@ function R.Play(route, state, runQuests)
 		if st[1] == "turnin" and q then
 			dxp = EQ.QuestXP(floor(L), q[F.QL] > 0 and q[F.QL] or floor(L), q[F.XP], db.restBonus)
 			if not state.logDone[st[2]] then
-				for _, k in ipairs(q[F.KILLS] or {}) do dxp = dxp + k[1] * EQ.MobXP(floor(L), k[2]) end
+				local kills = 0
+				for _, k in ipairs(q[F.KILLS] or {}) do kills = kills + k[1] * EQ.MobXP(floor(L), k[2]) end
+				dxp = dxp + kills * (1 - (shared[st[2]] or 0))
 			end
 		elseif st[1] == "dungeon" then
 			dxp = EQ.DungeonRunXP(st[2], L)
@@ -1155,6 +1241,7 @@ function R.Plan(state)
 				end
 			end
 			if #route > 0 then
+				R.lastRoute = route   -- the stops behind the steps (tests check the shared-kill pairs on it)
 				local steps = R.ToSteps(route, state)
 				for k = #(abandon or {}), 1, -1 do
 					local a = abandon[k]

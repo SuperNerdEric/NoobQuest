@@ -228,3 +228,40 @@ end
 return table.concat(bad, ", ")
 ''')
 print('live plan accepts not offered:', _bad or 'none')
+
+# shared kills: a stop that doubles up with the stop before it (same monsters, same camp) costs only the extra work
+_share = L.execute('''
+local R = NoobQuest.Router
+local function hunt(names) return { "obj", 1, {1, 0, 0}, 0, {0,0,0,0,0,0, 0, 0,0,"","","x", names, 1} } end
+local a = hunt("Mottled Boar"); a[2], a[4] = 101, 120
+local b = hunt("Mottled Boar;Bristleback Quilboar"); b[2], b[4] = 102, 200
+local c = hunt("Scorpid Worker"); c[2], c[4] = 103, 150
+local fails = {}
+local W = function(r, i, sp, acc) return R.SharedWork(r, i, sp, sp[3], R.HuntNames(sp), acc) end
+local w, g = W({ a }, 2, b, 0)
+if not (g and w == 80) then fails[#fails+1] = "same camp: " .. tostring(w) end          -- 200 - 120 = 80
+w, g = W({ a }, 2, c, 0);  if g then fails[#fails+1] = "other monster glued" end
+w, g = W({ a }, 2, b, 1);  if g then fails[#fails+1] = "glued before its accept" end
+local b2 = hunt("Mottled Boar"); b2[2], b2[4] = 102, 100
+w, g = W({ a }, 2, b2, 0); if not (g and w == 25) then fails[#fails+1] = "floor: " .. tostring(w) end   -- 25% of 100
+
+-- the live plan: every glued stop follows a matching stop of another quest, picked up (or in the log) before it
+local route = R.lastRoute or {}
+local acc, n, saved = {}, 0, 0
+for id in pairs(NoobQuest.state.log) do acc[id] = true end
+for i, st in ipairs(route) do
+  if st[1] == "accept" then acc[st[2]] = true end
+  if st.glued then
+    n = n + 1; saved = saved + st.full - st[4]
+    local p = route[i - 1]
+    local pn, sn = p and R.HuntNames(p), R.HuntNames(st)
+    local same = false
+    if pn and sn then for k in pairs(sn) do if pn[k] then same = true end end end
+    if not same or p[2] == st[2] then fails[#fails+1] = "pair " .. i .. " does not share monsters" end
+    if not acc[st[2]] then fails[#fails+1] = "pair " .. i .. " before its accept" end
+  end
+end
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | live plan: %d shared stops, %.0f s saved", n, saved)
+''')
+print('shared kills:', _share)
+if not _share.startswith('ok'): sys.exit(1)
