@@ -11,7 +11,9 @@ installed next to NoobQuest:
  - the user-facing name is "NoobQuest Navigation" (the credits keep their original wording)
  - it never follows another guide: the RestedXP, Guidelime, Dugi and Zygor followers and the TomTom shim start off
    (and are turned off once in older saves), and it never claims /way
- - it always runs, also next to the standalone addon (it used to stand down and lend NoobQuest the standalone's API)
+ - while the standalone ShortestPathForever is loaded, the embedded copy does not start and NoobQuest drives the
+   standalone's API instead: two navigations would fight over the game's one map waypoint (each takes the other's
+   waypoint for a player pin and stops its own guide), so only one may run
 """
 import os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -22,6 +24,10 @@ DST = os.path.join(VENDOR, 'Nav')
 SKIP_DIRS = {'.git', '.github', 'docs', 'tests', 'tools'}
 KEEP_NAME = ('Data/Credits.lua', 'Libs/ForeverCore/Data/Credits.lua')   # contributors' own words stay as written
 
+GUARD = ('-- NoobQuest: do not start this embedded copy while the standalone ShortestPathForever is loaded (it loads\n'
+         '-- first via OptionalDeps). Both would drive the one map waypoint; NoobQuest uses the standalone API instead.\n'
+         'if C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("ShortestPathForever") then\n'
+         '\tlocal _, host = ...\n\thost.ForeverCoreHostChunks = nil\n\treturn\nend\n')
 OLD_GUARD = re.compile(r'-- (?:RXPGuides_ForeverSafe|NoobQuest): do not start this embedded copy.*?\nend\n', re.S)
 
 # (file, old, new): NoobQuest's own behaviour. Each old text must be found once, unless new is already there.
@@ -67,6 +73,8 @@ def rebrand():
             rel = os.path.relpath(p, DST).replace(os.sep, '/')
             s = open(p, encoding='utf-8', errors='surrogateescape').read()
             t = rewrite(s, rel)
+            if rel == 'ForeverCoreRun.lua':
+                t = GUARD + t
             if t != s:
                 n_rw += 1
                 open(p, 'w', encoding='utf-8', errors='surrogateescape', newline='').write(t)
@@ -82,9 +90,11 @@ def rebrand():
     for p in (os.path.join(VENDOR, 'Bindings.xml'), os.path.join(VENDOR, 'nav_toc.txt')):
         s = open(p, encoding='utf-8-sig').read()
         t = rewrite(s, '')
-        if p.endswith('nav_toc.txt'):   # load order only: no other addon has to load before ours
+        if p.endswith('nav_toc.txt'):   # the standalone loads first, so the guard sees it; RXP need not
             t = re.sub(r'(## OptionalDeps: )([^\n]*)', lambda m: m.group(1) + ', '.join(
-                d for d in m.group(2).split(', ') if d not in ('NoobQuestNav', 'RXPGuides')), t)
+                'ShortestPathForever' if d == 'NoobQuestNav' else d for d in m.group(2).split(', ') if d != 'RXPGuides'), t)
+            if 'ShortestPathForever' not in t:
+                t = t.replace('## OptionalDeps: ', '## OptionalDeps: ShortestPathForever, ', 1)
         if t != s:
             n_rw += 1
             open(p, 'w', encoding='utf-8', newline='').write(t)

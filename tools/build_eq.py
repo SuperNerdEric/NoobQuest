@@ -413,6 +413,12 @@ def main():
     shutil.copytree(os.path.join(VENDOR, 'Nav'), os.path.join(OUT, 'Nav'),
                     ignore=lambda d, names: [n for n in names if n.endswith(('.toc', '.md')) or n == 'bundle.json'])
     for f in ('Bindings.xml', 'LICENSE'): shutil.copy(os.path.join(VENDOR, f), os.path.join(OUT, f))
+    # ForeverCore finds an embedded copy's art at <addon>\Libs\ForeverCore\media (numbered stop rings, diamond, icon)
+    # and the report window's icon at <addon>\media\Icon, both from the addon folder, not from Nav\.
+    shutil.rmtree(os.path.join(OUT, 'Libs'), ignore_errors=True)
+    shutil.copytree(os.path.join(VENDOR, 'Nav', 'Libs', 'ForeverCore', 'media'), os.path.join(OUT, 'Libs', 'ForeverCore', 'media'))
+    os.makedirs(os.path.join(OUT, 'media'), exist_ok=True)
+    shutil.copy(os.path.join(VENDOR, 'Nav', 'media', 'Icon.tga'), os.path.join(OUT, 'media', 'Icon.tga'))
     write_world()
     counts = {f: write_quests(f) for f in ('H', 'A')}
     nroutes = write_routes()
