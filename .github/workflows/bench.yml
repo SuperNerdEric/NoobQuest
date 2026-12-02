@@ -1,0 +1,133 @@
+# Router benchmark (tools/bench_router.py, notes/router_plan.md phase 0).
+# Measures the router of two refs on the same fixed character states and posts the comparison as the run summary.
+# Run it: gh workflow run bench.yml -f base=main -f head=<branch>   (or push to a bench/** branch: head = that push)
+# Best-known reference: -f best_lns=200 -f best_seeds=3 (long ruin-and-recreate on the base router, LuaJIT); reuse an
+# earlier run's reference with -f best_run=<run id>.
+name: Router benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Ref measured as the base
+        default: main
+      head:
+        description: Ref measured as the head (empty = the ref this run was started on)
+        default: ''
+      best_lns:
+        description: Ruin-and-recreate iterations per plan for the best-known reference (0 = skip)
+        default: '0'
+      best_seeds:
+        description: Seeds per state for the best-known reference
+        default: '3'
+      best_run:
+        description: Run id whose best-known results to reuse (empty = none / this run's)
+        default: ''
+  push:
+    branches: ['bench/**']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  bench:
+    # base and head on the same runner, alternating state by state, so CPU and slice timings compare fairly
+    name: shard ${{ matrix.shard }}/8
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - name: Harness (this run's ref)
+        uses: actions/checkout@v4
+        with: { path: harness }
+      - name: Base router
+        uses: actions/checkout@v4
+        with: { path: base, ref: '${{ inputs.base || ''main'' }}' }
+      - name: Head router
+        uses: actions/checkout@v4
+        with: { path: head, ref: '${{ inputs.head || github.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install 'lupa>=2.0'
+      - name: Build addon data
+        run: |
+          for t in base head; do
+            # refs from before the QuestieDB snapshot (data/qdb_enums.json) need it to build without a WoW client
+            [ -f $t/data/qdb_enums.json ] || { cp harness/tools/qdb.py $t/tools/qdb.py; cp harness/data/qdb_enums.json $t/data/; }
+            python -I $t/tools/build_nq.py > build-$t.log 2>&1 || { tail -50 build-$t.log; exit 1; }
+          done
+      - name: Benchmark
+        run: >
+          python -I harness/tools/bench_router.py run --root head --pair base --sim harness/nq_src/Simulate.lua
+          --shard ${{ matrix.shard }}/8 --out out --runtime lua51
+      - uses: actions/upload-artifact@v4
+        with: { name: 'bench-${{ matrix.shard }}', path: out }
+
+  tests:
+    # the addon's offline tests on the head: login + live re-route (test_nq.py), guide repair scenarios (test_repair.py)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.head || github.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install 'lupa>=2.0'
+      - run: python -I tools/build_nq.py
+      - run: python -I tools/test_nq.py
+      - run: python -I tools/test_repair.py
+
+  best:
+    name: best-known ${{ matrix.shard }}/22
+    if: ${{ inputs.best_lns != '' && inputs.best_lns != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: harness }
+      - uses: actions/checkout@v4
+        with: { path: target, ref: '${{ inputs.base || ''main'' }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install 'lupa>=2.0'
+      - run: |
+          [ -f target/data/qdb_enums.json ] || { cp harness/tools/qdb.py target/tools/qdb.py; cp harness/data/qdb_enums.json target/data/; }
+          python -I target/tools/build_nq.py > build.log 2>&1 || (tail -50 build.log; exit 1)
+      - name: Best-known (long ruin-and-recreate)
+        run: >
+          python -I harness/tools/bench_router.py run --root target --sim harness/nq_src/Simulate.lua
+          --shard ${{ matrix.shard }}/22 --out out --runtime luajit --lns ${{ inputs.best_lns }} --seeds ${{ inputs.best_seeds }}
+      - uses: actions/upload-artifact@v4
+        with: { name: 'best-${{ matrix.shard }}', path: out }
+
+  summary:
+    needs: [bench, best]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'bench-[0-9]*', path: res, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.best_lns != '' && inputs.best_lns != '0' }}
+        with: { pattern: 'best-*', path: best, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.best_run != '' && inputs.best_run != null }}
+        with: { pattern: 'best-*', path: best, merge-multiple: true, run-id: '${{ inputs.best_run }}', github-token: '${{ github.token }}' }
+      - name: Compare
+        run: |
+          python -I tools/bench_router.py summary res/base res/head --best best --out summary.md
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p all && cp -r res/base res/head all/ && (cp -r best all/ 2>/dev/null || true) && cp summary.md all/
+      - uses: actions/upload-artifact@v4
+        with: { name: bench-summary, path: all }

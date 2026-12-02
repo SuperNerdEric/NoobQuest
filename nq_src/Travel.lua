@@ -22,6 +22,7 @@ local function dist(ax, ay, bx, by)
 end
 
 local function key(p) return p[1] .. ":" .. floor(p[2]) .. ":" .. floor(p[3]) end
+local WEAK = { __mode = "k" }   -- caches keyed by point tables: a point no longer used can be collected
 
 -- ------------------------------------------------------------------ baked walks
 -- Real walking yards between the places the router travels between (Data/Walks.lua, baked offline by
@@ -193,7 +194,11 @@ local function walkSeconds(a, b, spd, direct)
 	return y / spd + ((spd > RUN and y > 30) and T.MOUNT_UP or 0), weak
 end
 
-function T.Dirty() nodesDirty = true; models = {} end
+local generation = 0   -- bumped by T.Dirty: a model build that yielded meanwhile starts over
+function T.Dirty() nodesDirty = true; models = {}; generation = generation + 1 end
+
+-- let a planning coroutine yield here if its frame slice is used up (NQ.Router.MaybeYield; nothing outside one)
+local function maybeYield() local y = NQ.Router and NQ.Router.MaybeYield; if y then y() end end
 
 function T.SetLevel(level)
 	speed = level >= T.MOUNT_LEVEL and MOUNT40 or RUN
@@ -230,8 +235,11 @@ local function buildNodes()
 	nodesDirty = false
 end
 
-local function build(spd)
+-- the network model at speed spd: all-pairs seconds between nodes. Yields between rows when planning (the biggest
+-- single piece of work in a plan); if the network changed meanwhile (T.Dirty), it starts over.
+local function buildOnce(spd)
 	if nodesDirty or not nodes then buildNodes() end
+	local gen = generation
 	local W = NQ.W
 	local n = #nodes
 	local D = {}
@@ -244,6 +252,8 @@ local function build(spd)
 			else row[j] = huge end
 		end
 		D[i] = row
+		maybeYield()
+		if gen ~= generation then return nil end
 	end
 	local known = NQ.char and NQ.char.knownTaxi or {}
 	for _, p in ipairs(W.paths) do -- {from, to, seconds}
@@ -268,13 +278,23 @@ local function build(spd)
 				end
 			end
 		end
+		maybeYield()
+		if gen ~= generation then return nil end
 	end
-	local m = { D = D, speed = spd, vec = {}, vecCount = 0, pair = {}, pairCount = 0 }
+	local m = { D = D, speed = spd, vec = {}, vecCount = 0, pair = {}, pairCount = 0,
+		idPair = setmetatable({}, WEAK), idCount = 0 }
 	models[spd] = m
 	return m
 end
+local function build(spd)
+	while true do
+		local m = buildOnce(spd)
+		if m then return m end
+	end
+end
 
 local function model(spd) return models[spd] or build(spd) end
+local secondsKeyed   -- defined below T.Seconds (its slow path)
 
 -- best time from point p to every node via the network, and walk time from every node to p (pairs baked directly,
 -- else straight line: these are many walks, and a node far from p is rarely the one that wins)
@@ -315,6 +335,20 @@ end
 function T.Seconds(a, b, spd)
 	if not a or not b then return 600 end
 	local m = model(spd or speed)
+	-- fast path: the same two point tables asked again (the planner reuses its point tables: no key strings to build).
+	-- A miss falls through to the position-keyed cache, so the answer is the same either way.
+	local row = m.idPair[a]
+	local c = row and row[b]
+	if c then return c end
+	c = secondsKeyed(m, a, b)
+	if m.idCount > 60000 then m.idPair, m.idCount = setmetatable({}, WEAK), 0; row = nil end
+	if not row then row = setmetatable({}, WEAK); m.idPair[a] = row end
+	row[b] = c; m.idCount = m.idCount + 1
+	return c
+end
+
+-- the position-keyed cache and the computation behind T.Seconds
+function secondsKeyed(m, a, b)
 	local k = key(a) .. ">" .. key(b)
 	local c = m.pair[k]
 	if c then return c end

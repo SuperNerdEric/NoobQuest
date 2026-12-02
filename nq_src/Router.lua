@@ -9,16 +9,32 @@ NQ.Router = R
 local F, FLAG = NQ.F, NQ.FLAG
 local huge, floor, max, min, sqrt = math.huge, math.floor, math.max, math.min, math.sqrt
 local HasBit = NQ.HasBit
-local yieldEvery = 1500
+-- Time-budgeted slices: a planning coroutine yields once its slice has run SLICE_MS (checked every CHECK ticks), and
+-- R.Run resumes it every frame, so a frame never carries more than about SLICE_MS of planning.
+R.SLICE_MS = 5
+local CHECK = 16
+local now = debugprofilestop or function() return 0 end   -- (milliseconds; offline tools without it never yield by time)
 local ops = 0
+local ticks = 0   -- all ticks ever (benchmark work counter: NQ.Router.TickCount)
+local sliceStart = 0
 
 local function tick()
 	ops = ops + 1
-	if ops >= yieldEvery then
+	ticks = ticks + 1
+	if ops >= CHECK then
 		ops = 0
-		if coroutine.running and coroutine.running() then coroutine.yield() end
+		if coroutine.running and coroutine.running() and now() - sliceStart >= R.SLICE_MS then coroutine.yield() end
 	end
 end
+
+-- start a slice's clock (call right before each coroutine.resume of a planning coroutine)
+function R.BeginSlice() sliceStart = now() end
+-- yield now if the slice is used up (for long loops elsewhere, such as the travel model's build)
+function R.MaybeYield()
+	if coroutine.running and coroutine.running() and now() - sliceStart >= R.SLICE_MS then coroutine.yield() end
+end
+
+function R.TickCount() return ticks end
 
 -- static usability for this character (type, race, class, data)
 R.DUNGEON_ABOVE = 2   -- dungeon quests: monsters may be up to this many levels above us (group content)
@@ -834,7 +850,7 @@ R.LeftShare = leftShare
 
 -- value of finishing a quest already in the log: turn-in XP, the kill XP still ahead, and half the XP of the
 -- follow-ups it opens (the same rule as for a new quest - only the pickup is already done)
-local function logValue(id, q, L, db, logDone)
+local function logValue(id, q, L, db, logDone, done)
 	local xp = NQ.QuestXP(floor(L), q[F.QL] > 0 and q[F.QL] or floor(L), q[F.XP], db.restBonus)
 	local kills = 0
 	for _, k in ipairs(q[F.KILLS] or {}) do kills = kills + k[1] * NQ.MobXP(floor(L), k[2]) end
@@ -843,7 +859,7 @@ local function logValue(id, q, L, db, logDone)
 	if rp then v = v + rp.xp end   -- reputation still to farm: its kills' XP (same rule as a new quest)
 	for _, f in ipairs(followups[id] or {}) do
 		local fq = NQ.Q[f]
-		if fq and R.Usable(fq) then
+		if fq and not (done and done[f]) and R.Usable(fq) then   -- (a follow-up already done opens nothing)
 			v = v + 0.5 * NQ.QuestXP(floor(L), fq[F.QL] > 0 and fq[F.QL] or floor(L), fq[F.XP], db.restBonus)
 		end
 	end
@@ -1011,7 +1027,7 @@ function R.PlanWindow(state, rules, region, opts)
 					local first = stops[1] and stops[1][3]
 					local near = huge
 					if first then for _, a in ipairs(anchors) do near = min(near, NQ.Travel.Seconds(a, first)) end end
-					local v = inLog and logValue(id, q, L, db, state.logDone[id]) or chainValue(id, q, Lnow, fl, db, done)
+					local v = inLog and logValue(id, q, L, db, state.logDone[id], done) or chainValue(id, q, Lnow, fl, db, done)
 					cand[#cand + 1] = { id, v / max(near + est, 30), inLog }
 				end
 			end
@@ -1041,6 +1057,7 @@ function R.PlanWindow(state, rules, region, opts)
 			scan()
 			local first, acc, bad, any, rank = {}, {}, {}, false, {}
 			for i, st in ipairs(route) do
+				tick()
 				local id = st[2]
 				if st[1] ~= "dungeon" then
 					if not first[id] then first[id] = i end
@@ -1051,6 +1068,7 @@ function R.PlanWindow(state, rules, region, opts)
 				end
 			end
 			for id, i0 in pairs(first) do
+				tick()
 				local q = Q[id]
 				local why = (not q or done[id] or skipped[id]) and "done" or (R.DungeonOf(q) and not opts.keepDungeons and "dungeon") or nil
 				if not why then
@@ -1164,7 +1182,7 @@ function R.PlanWindow(state, rules, region, opts)
 				planned[id] = was
 				if not okR then return nil end
 			end
-			local v = inLog and logValue(id, q, at, db, state.logDone[id]) or chainValue(id, q, max(at, L), fl, db, done)
+			local v = inLog and logValue(id, q, at, db, state.logDone[id], done) or chainValue(id, q, max(at, L), fl, db, done)
 			if runAdded then v = v + NQ.DungeonRunXP(R.DungeonOf(q), at) end   -- the run's kill XP comes with it
 			-- shared kills: their XP is already counted with the other quest (the cost was cut the same way)
 			local work, saved = 0, 0
@@ -1203,6 +1221,7 @@ function R.PlanWindow(state, rules, region, opts)
 		for did in pairs((db.includeDungeons and not opts.noDungeons) and NQ.W.dungeons or {}) do
 			local fits = false
 			if not runIn[did] then
+				tick()
 				for _, qid in ipairs(R.QuestsOfDungeon(did)) do
 					if not planned[qid] and not done[qid] and Q[qid] and R.Usable(Q[qid]) then
 						local lo, hi = R.Window(Q[qid], rules)
@@ -1277,7 +1296,7 @@ function R.AbandonList(state)
 	for _, d in ipairs(R.dropped or {}) do
 		local id, why = d[1], d[2]
 		if why == "value" and not keep[id] and Q[id] and not HasBit(Q[id][F.FLAGS], FLAG.eliteTarget) then   -- elite/group: kept like dungeons
-			list[#list + 1] = { id, NQ.DungeonChain[id] and true or false, logValue(id, Q[id], state.level, db, state.logDone[id]) }
+			list[#list + 1] = { id, NQ.DungeonChain[id] and true or false, logValue(id, Q[id], state.level, db, state.logDone[id], state.completed) }
 		end
 	end
 	table.sort(list, function(a, b)
@@ -1683,6 +1702,7 @@ function R.ToSteps(route, state)
 	local steps, viaShown = {}, {}
 	local clock = R.Play(route, state, R.runQuests)   -- {seconds, xp, level at the end of the stop}, one per stop
 	for i, st in ipairs(route) do
+		tick()
 		local p = st[3]
 		local via, vk = nil, nil
 		if st[1] == "obj" and st[5] and not st.rep then via, vk = viaFirst(st[2]) end
@@ -1730,6 +1750,7 @@ function R.ToSteps(route, state)
 	local known, fac, taken = NQ.char.knownTaxi or {}, NQ.faction, {}
 	local withFp, inside = {}, {}
 	for _, s in ipairs(steps) do
+		tick()
 		-- past a quest's cave-entrance steps we are inside: no flight path detour between them and the objective
 		if s[1] == NQ.STEP.GO then inside[s[2]] = true end
 		local skip = s[1] == NQ.STEP.OBJ and inside[s[2]]
@@ -1751,6 +1772,7 @@ function R.ToSteps(route, state)
 	-- set the hearthstone where the plan keeps returning (>= 4 stops near one inn that is not our bind)
 	local counts, inns = {}, {}
 	for _, st in ipairs(route) do
+		tick()
 		local inn = NQ.Travel.NearestInn(st[3])
 		if inn then counts[inn[1]] = (counts[inn[1]] or 0) + 1; inns[inn[1]] = inn end
 	end
@@ -1779,7 +1801,9 @@ function R.Run(state, done)
 	local started, slices = GetTime(), 0
 	R.progress = { "Starting", 0 }
 	if NQ.UI then NQ.UI.Update() end
-	job = C_Timer.NewTicker(0.05, function(t)
+	-- every frame (the shortest ticker), a slice of at most about R.SLICE_MS
+	job = C_Timer.NewTicker(0.01, function(t)
+		R.BeginSlice()
 		local ok, steps, li = coroutine.resume(co)
 		slices = slices + 1
 		if not ok then
@@ -1792,7 +1816,7 @@ function R.Run(state, done)
 			t:Cancel(); job = nil; R.progress = nil
 			NQ.Print(string.format("route ready: %d steps (%.1f s)", #(steps or {}), GetTime() - started))
 			done(steps, li)
-		elseif slices % 4 == 0 and NQ.UI then
+		elseif slices % 10 == 0 and NQ.UI then
 			NQ.UI.Update()
 		end
 	end)

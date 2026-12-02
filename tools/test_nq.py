@@ -26,6 +26,7 @@ L = lua51.LuaRuntime(unpack_returned_tuples=True)
 STUBS = r'''
 local clock = 1000
 function GetTime() return clock end
+function debugprofilestop() return os.clock() * 1000 end
 function advance(s) clock = clock + s end
 local tickers = {}
 C_Timer = {}
