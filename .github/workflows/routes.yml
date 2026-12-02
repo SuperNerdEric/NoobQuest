@@ -1,0 +1,116 @@
+# Guide routes (data/route_*.json): rebuilt here, never on the dev machine. One runner per guide (10 races x with and
+# without dungeons), then one job checks them and commits them to main.
+# Starts on its own when a push to main changes what the router plans with; a newer push cancels an older run.
+# By hand: gh workflow run routes.yml            (on main: commits; on another ref: builds and uploads only)
+# Then locally: git pull --ff-only && python tools/build_nq.py   (/work step 8 does this when the run finishes)
+name: Guide routes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - '!data/route_*.json'
+      - 'nq_src/Router.lua'
+      - 'nq_src/Travel.lua'
+      - 'nq_src/Data.lua'
+      - 'nq_src/Core.lua'
+      - 'nq_src/Simulate.lua'
+      - 'tools/build_routes.py'
+      - 'tools/build_nq.py'
+      - 'tools/qdb.py'
+  workflow_dispatch:
+
+concurrency:
+  group: routes-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  # what the routes are built from; a commit to main that changes none of these leaves finished routes valid
+  INPUTS: >-
+    data nq_src/Router.lua nq_src/Travel.lua nq_src/Data.lua nq_src/Core.lua nq_src/Simulate.lua
+    tools/build_routes.py tools/build_nq.py tools/qdb.py
+
+jobs:
+  build:
+    name: ${{ matrix.race }}${{ matrix.dungeons && '_D' || '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        race: [Orc, Troll, Undead, Tauren, SkyborneH, Human, Dwarf, Gnome, NightElf, SkyborneA]
+        dungeons: [false, true]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install 'lupa>=2.0'
+      - name: Build addon data
+        run: python -I tools/build_nq.py > build.log 2>&1 || { tail -50 build.log; exit 1; }
+      - name: Build the route
+        run: python -I tools/build_routes.py --jobs 1 --only ${{ matrix.race }} ${{ matrix.dungeons && '--dungeons-only' || '--no-dungeons' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: route-${{ matrix.race }}${{ matrix.dungeons && '_D' || '' }}
+          path: data/route_*.json
+          if-no-files-found: error
+          retention-days: 7
+
+  commit:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install 'lupa>=2.0'
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'route-*', path: built, merge-multiple: true }
+      - name: Check the routes
+        run: |
+          n=$(ls built/route_*.json | wc -l)
+          [ "$n" = 20 ] || { echo "::error::expected 20 routes, got $n"; exit 1; }
+          python -I - <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, glob, sys
+          bad = 0
+          print('| guide | level | hours | quests | cpu s |\n|---|---|---|---|---|')
+          for p in sorted(glob.glob('built/route_*.json')):
+              r = json.load(open(p))
+              ok = r['level'] >= r['toLevel'] - 0.01
+              bad += not ok
+              print(f"| {p.split('route_')[1][:-5]} | {r['level']:.2f}{'' if ok else ' FAIL'} | {r['hours']:.1f} | {r['quests']} | {r['cpu']:.0f} |")
+          sys.exit(1 if bad else 0)
+          EOF
+          cp built/route_*.json data/
+          python -I tools/build_nq.py > build.log 2>&1 || { tail -50 build.log; exit 1; }
+          python -I tools/check_routes.py | tail -1 | sed 's/^/check_routes: /' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit to main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          built=${GITHUB_SHA::7}
+          for i in 1 2 3 4 5; do
+            git reset -q --hard
+            git fetch -q origin main
+            # main moved on to new route inputs: those routes are stale, and that push started a newer run
+            if ! git diff --quiet "$GITHUB_SHA" origin/main -- $INPUTS ':!data/route_*.json'; then
+              echo "main changed the route inputs since $built; leaving it to the newer run" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git checkout -q --detach origin/main
+            cp built/route_*.json data/
+            git add data/route_*.json
+            if git diff --cached --quiet; then echo "routes unchanged" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            git commit -q -m "Guide routes rebuilt for $built" -m "Built by the Guide routes workflow, run $GITHUB_RUN_ID."
+            if git push -q origin HEAD:main; then
+              echo "committed $(git rev-parse --short HEAD) to main" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+            fi
+          done
+          echo "::error::could not push to main"; exit 1
