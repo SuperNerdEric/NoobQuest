@@ -7,11 +7,11 @@
 -- stops, flight paths learned where the plan picks them up, the hearthstone set where it says. A plan is walked until
 -- it has turned in COMMIT quests, then the router plans again from there (as the addon re-plans while you play).
 -- Not loaded in game (not in the .toc).
-local EQ = NoobQuest
+local NQ = NoobQuest
 local S = {}
-EQ.Sim = S
+NQ.Sim = S
 
-local F, STEP = EQ.F, EQ.STEP
+local F, STEP = NQ.F, NQ.STEP
 local floor, max, min, sqrt = math.floor, math.max, math.min, math.sqrt
 
 S.COMMIT = 40          -- turn-ins walked per plan before planning again
@@ -24,7 +24,7 @@ S.START = {            -- first quest giver of each race: zone name, map x, y
 }
 
 local function mapPoint(zoneName, x, y)
-	for map, z in pairs(EQ.W.zones) do
+	for map, z in pairs(NQ.W.zones) do
 		if z[6] == zoneName then
 			local cont, minX, minY, maxX, maxY = z[1], z[2], z[3], z[4], z[5]
 			return { cont, maxX - y / 100 * (maxX - minX), maxY - x / 100 * (maxY - minY), map, x, y }
@@ -33,18 +33,18 @@ local function mapPoint(zoneName, x, y)
 end
 
 -- opts: {faction = "Horde"|"Alliance", race, class = "WARRIOR", dungeons = bool, toLevel = 60, lns = iterations,
---        seed = number, log = function(msg)}. Returns rows (EQ.Route format, level at each step), summary.
+--        seed = number, log = function(msg)}. Returns rows (NQ.Route format, level at each step), summary.
 function S.Build(opts)
-	local R, T = EQ.Router, EQ.Travel
+	local R, T = NQ.Router, NQ.Travel
 	local log = opts.log or function() end
 	-- a fresh character: default settings, nothing known, no guide route to repair (this builds it)
-	EQ.db = {}
-	for k, v in pairs(EQ.defaults) do EQ.db[k] = v end
-	EQ.db.includeDungeons, EQ.db.useCached, EQ.db.debugRoute = opts.dungeons and true or false, false, opts.debug or false
-	EQ.char = { skipped = {}, keepInLog = {}, noteDone = {}, knownTaxi = {}, routeIndex = 1 }
-	EQ.faction, EQ.race, EQ.class = opts.faction, opts.race, opts.class or "WARRIOR"
-	EQ.LoadData(EQ.faction, EQ.race)
-	EQ.Route = {}
+	NQ.db = {}
+	for k, v in pairs(NQ.defaults) do NQ.db[k] = v end
+	NQ.db.includeDungeons, NQ.db.useCached, NQ.db.debugRoute = opts.dungeons and true or false, false, opts.debug or false
+	NQ.char = { skipped = {}, keepInLog = {}, noteDone = {}, knownTaxi = {}, routeIndex = 1 }
+	NQ.faction, NQ.race, NQ.class = opts.faction, opts.race, opts.class or "WARRIOR"
+	NQ.LoadData(NQ.faction, NQ.race)
+	NQ.Route = {}
 	T.Dirty()
 	R.LNS.iters = opts.lns or 0
 	R.SeedRandom(opts.seed or 1)
@@ -53,23 +53,23 @@ function S.Build(opts)
 	local clock = 0                -- seconds played
 	local objDone, rep, bags = {}, {}, {}
 	local hsReadyAt = 0
-	EQ.ObjProgress = function(id, name)
+	NQ.ObjProgress = function(id, name)
 		local d = objDone[id]
 		if d and d[(name or ""):lower()] then return true, 1 end
 		return nil
 	end
-	EQ.Rep = function(f) return rep[f] or 0 end
-	EQ.HaveItem = function(item, n) return (bags[item] or 0) >= (n or 1) end
-	local st0 = S.START[EQ.race]
+	NQ.Rep = function(f) return rep[f] or 0 end
+	NQ.HaveItem = function(item, n) return (bags[item] or 0) >= (n or 1) end
+	local st0 = S.START[NQ.race]
 	local state = { level = 1, completed = {}, log = {}, logDone = {}, progress = {}, logCount = 0,
 		pos = mapPoint(st0[1], st0[2], st0[3]), hsReady = true, hsReadyAt = 0 }
-	EQ.state = state
+	NQ.state = state
 	local inn = T.NearestInn(state.pos, 3000)
-	if inn then state.bind = { inn[8], inn[9], inn[10], inn[5], inn[6], inn[7] }; EQ.char.bindInn = inn[1] end
+	if inn then state.bind = { inn[8], inn[9], inn[10], inn[5], inn[6], inn[7] }; NQ.char.bindInn = inn[1] end
 
 	local rows, xpTotal, grindS, stats = {}, 0, 0, { quests = 0, windows = 0, hearths = 0 }
 	local objWork = {}             -- quest -> its objective stops' work when picked up (each stop earns its share of kills)
-	local function addXP(x) xpTotal = xpTotal + x; state.level = EQ.AddXP(state.level, x) end
+	local function addXP(x) xpTotal = xpTotal + x; state.level = NQ.AddXP(state.level, x) end
 	local function emit(row)
 		local r = {}
 		for k, v in pairs(row) do r[k] = v end
@@ -80,7 +80,7 @@ function S.Build(opts)
 	S.times = {}
 	local function killXP(q, L)
 		local k = 0
-		for _, kk in ipairs(q[F.KILLS] or {}) do k = k + kk[1] * EQ.MobXP(floor(L), kk[2]) end
+		for _, kk in ipairs(q[F.KILLS] or {}) do k = k + kk[1] * NQ.MobXP(floor(L), kk[2]) end
 		return k
 	end
 	local function hsSync()
@@ -119,7 +119,7 @@ function S.Build(opts)
 	-- one stop of the plan, as the player does it. Returns "turnin" for a turn-in, true for any other done stop.
 	local function walk(stop)
 		local kind, id = stop[1], stop[2]
-		local q = EQ.Q[id]
+		local q = NQ.Q[id]
 		if kind == "accept" then
 			if state.completed[id] or state.log[id] or not R.PrereqsMet(q, state.completed, state.log)
 				or floor(state.level + 1e-9) < (q[F.RL] or 1) then return false end
@@ -142,7 +142,7 @@ function S.Build(opts)
 			local p = stop[5]
 			if stop.rep then   -- the farm reaches the target standing; the same kills cost the other side standing
 				local rp = stop.rep
-				local plan = R.RepPlan(q, state.level, EQ.db.above)
+				local plan = R.RepPlan(q, state.level, NQ.db.above)
 				if plan and plan.xp then addXP(plan.xp) end
 				rep[rp[1]] = max(rep[rp[1]] or 0, rp[2])
 				if plan and (plan.sideFaction or 0) ~= 0 then rep[plan.sideFaction] = (rep[plan.sideFaction] or 0) + (plan.sideLoss or 0) end
@@ -154,12 +154,12 @@ function S.Build(opts)
 					addXP(killXP(q, state.level) * min(1, full / objWork[id]) * (stop.glued and stop[4] / full or 1))
 				end
 			end
-			if stop.note then EQ.char.noteDone[id .. ":" .. stop.note] = true end
+			if stop.note then NQ.char.noteDone[id .. ":" .. stop.note] = true end
 			objDone[id] = objDone[id] or {}
 			objDone[id][((p and p[12]) or ""):lower()] = true
 			if leftStops(id, q) == 0 then state.logDone[id] = true end
 		elseif kind == "turnin" then
-			local x = EQ.QuestXP(floor(state.level), q[F.QL] > 0 and q[F.QL] or floor(state.level), q[F.XP], EQ.db.restBonus)
+			local x = NQ.QuestXP(floor(state.level), q[F.QL] > 0 and q[F.QL] or floor(state.level), q[F.XP], NQ.db.restBonus)
 			if (objWork[id] or 0) == 0 then x = x + killXP(q, state.level) end   -- no objective stop: kills come with it
 			addXP(x)
 			state.completed[id] = true
@@ -167,15 +167,15 @@ function S.Build(opts)
 			stats.quests = stats.quests + 1
 			return "turnin"
 		elseif kind == "dungeon" then
-			addXP(EQ.DungeonRunXP(id, state.level))
+			addXP(NQ.DungeonRunXP(id, state.level))
 			for _, qid in ipairs((R.runQuests and R.runQuests[id]) or {}) do
-				local dq = EQ.Q[qid]
+				local dq = NQ.Q[qid]
 				if dq and not state.completed[qid] then
 					if not state.log[qid] and dq[F.SIN] == 1 then state.log[qid] = true; state.logCount = state.logCount + 1 end
 					if state.log[qid] then
 						state.logDone[qid] = true   -- its objectives are inside
 						if dq[F.EIN] == 1 then
-							addXP(EQ.QuestXP(floor(state.level), dq[F.QL] > 0 and dq[F.QL] or floor(state.level), dq[F.XP], EQ.db.restBonus))
+							addXP(NQ.QuestXP(floor(state.level), dq[F.QL] > 0 and dq[F.QL] or floor(state.level), dq[F.XP], NQ.db.restBonus))
 							state.completed[qid] = true; abandon(qid); stats.quests = stats.quests + 1
 						end
 					end
@@ -223,28 +223,28 @@ function S.Build(opts)
 				elseif t == STEP.ABANDON then
 					if state.log[row[2]] then emit(row); abandon(row[2]) end
 				elseif t == STEP.FP then
-					if not EQ.char.knownTaxi[row[2]] then   -- a detour to the flight master next to the next stop
+					if not NQ.char.knownTaxi[row[2]] then   -- a detour to the flight master next to the next stop
 						local nxt = route and route[si] and route[si][3]
 						if nxt and nxt[1] == row[7] then
 							local dx, dy = row[8] - nxt[2], row[9] - nxt[3]
 							clock = clock + 2 * sqrt(dx * dx + dy * dy) * 1.35 / (state.level >= T.MOUNT_LEVEL and 11.2 or 7.0)
 						end
-						EQ.char.knownTaxi[row[2]] = true; T.Dirty()
+						NQ.char.knownTaxi[row[2]] = true; T.Dirty()
 						emit(row)
 					end
 				elseif t == STEP.SETHEARTH then
-					if EQ.char.bindInn ~= row[2] then
+					if NQ.char.bindInn ~= row[2] then
 						local nxt = route and route[si] and route[si][3]
 						if nxt and nxt[1] == row[7] then
 							local dx, dy = row[8] - nxt[2], row[9] - nxt[3]
 							clock = clock + 2 * sqrt(dx * dx + dy * dy) * 1.35 / (state.level >= T.MOUNT_LEVEL and 11.2 or 7.0) + 15
 						end
 						state.bind = { row[7], row[8], row[9], row[3], row[4], row[5] }
-						EQ.char.bindInn = row[2]
+						NQ.char.bindInn = row[2]
 						emit(row)
 					end
 				elseif t == STEP.GO then
-					EQ.Router.ViaMark(row[2], row[12] or 1)
+					NQ.Router.ViaMark(row[2], row[12] or 1)
 					emit(row)
 				end
 			end
@@ -252,7 +252,7 @@ function S.Build(opts)
 		if did == 0 then
 			-- nothing of the plan could be walked (objectives the data cannot reach): drop the log and grind a little
 			stuck = stuck + 1
-			for id in pairs(state.log) do emit({ STEP.ABANDON, id, 0, 0, 0, 0, -1, 0, 0, "", 0 }); abandon(id); EQ.char.skipped[id] = true end
+			for id in pairs(state.log) do emit({ STEP.ABANDON, id, 0, 0, 0, 0, -1, 0, 0, "", 0 }); abandon(id); NQ.char.skipped[id] = true end
 			addXP(R.GrindRate(state.level) * S.GRIND_S); clock = clock + S.GRIND_S; grindS = grindS + S.GRIND_S
 			if stuck > 50 then break end
 		else

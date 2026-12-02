@@ -1,9 +1,9 @@
 -- NoobQuest travel model: walking (run speed x path factor), known flight paths, boats/zeppelins/lifts (average wait
 -- + ride) and the hearthstone. The guide builder (Simulate.lua) uses this same model, so cached and live routes agree.
 -- The node-to-node table is rebuilt (Floyd-Warshall, ~100 nodes) only when known flight paths change.
-local EQ = NoobQuest
+local NQ = NoobQuest
 local T = {}
-EQ.Travel = T
+NQ.Travel = T
 
 local sqrt, huge, floor = math.sqrt, math.huge, math.floor
 local RUN, MOUNT40, PATH = 7.0, 11.2, 1.35
@@ -31,7 +31,7 @@ function T.SpeedAt(level) return (level and level >= T.MOUNT_LEVEL) and MOUNT40 
 
 local legs
 local function buildNodes()
-	local W, fac = EQ.W, EQ.faction
+	local W, fac = NQ.W, NQ.faction
 	nodes, taxiIndex = {}, {}
 	for _, n in ipairs(W.nodes) do -- {id, continent, x, y, name, faction}
 		if n[6] == fac or n[6] == "Neutral" then
@@ -59,7 +59,7 @@ end
 
 local function build(spd)
 	if nodesDirty or not nodes then buildNodes() end
-	local W = EQ.W
+	local W = NQ.W
 	local n = #nodes
 	local D = {}
 	for i = 1, n do
@@ -72,7 +72,7 @@ local function build(spd)
 		end
 		D[i] = row
 	end
-	local known = EQ.char and EQ.char.knownTaxi or {}
+	local known = NQ.char and NQ.char.knownTaxi or {}
 	for _, p in ipairs(W.paths) do -- {from, to, seconds}
 		local i, j = taxiIndex[p[1]], taxiIndex[p[2]]
 		if i and j and known[p[1]] and known[p[2]] then
@@ -169,8 +169,8 @@ end
 
 function T.NearestInn(p, radius)
 	local best, bd = nil, radius or 450
-	for _, inn in ipairs(EQ.W.inns or {}) do -- {npc, name, town, faction, uiMap, x, y, continent, wx, wy}
-		if inn[8] == p[1] and inn[4]:find(EQ.faction == "Horde" and "H" or "A", 1, true) then   -- own-faction or shared inns only
+	for _, inn in ipairs(NQ.W.inns or {}) do -- {npc, name, town, faction, uiMap, x, y, continent, wx, wy}
+		if inn[8] == p[1] and inn[4]:find(NQ.faction == "Horde" and "H" or "A", 1, true) then   -- own-faction or shared inns only
 			local d = dist(inn[9], inn[10], p[2], p[3])
 			if d < bd then best, bd = inn, d end
 		end

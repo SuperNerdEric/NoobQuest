@@ -1,10 +1,10 @@
 -- NoobQuest: settings, saved variables, player state (level, XP, quest log, completed quests, hearthstone,
 -- position, known flight paths) and event wiring. Only Forever-verified APIs (see _guide_project/notes/api_audit.md).
-local EQ = NoobQuest
+local NQ = NoobQuest
 
-EQ.LOG_CAP = 40   -- quest log size on Forever (fixed by the game, not a setting); the plan never needs more slots
+NQ.LOG_CAP = 40   -- quest log size on Forever (fixed by the game, not a setting); the plan never needs more slots
 
-EQ.defaults = {
+NQ.defaults = {
 	above = 0,          -- monsters we fight may be at most this many levels above us
 	below = 8,          -- ... and at least our level minus this
 	guard = 15,         -- hostile monsters within this many yards of an objective count as fights
@@ -31,8 +31,8 @@ EQ.defaults = {
 }
 
 local frame = CreateFrame("Frame")
-EQ.frame = frame
-EQ.state = { level = 1, completed = {}, log = {}, logDone = {}, pos = nil, hsReady = true, bind = nil }
+NQ.frame = frame
+NQ.state = { level = 1, completed = {}, log = {}, logDone = {}, pos = nil, hsReady = true, bind = nil }
 
 local function copyDefaults(dst, src)
 	for k, v in pairs(src) do
@@ -41,7 +41,7 @@ local function copyDefaults(dst, src)
 	return dst
 end
 
-function EQ.Print(msg)
+function NQ.Print(msg)
 	print("|cff33ccffNoobQuest|r: " .. tostring(msg))
 end
 
@@ -51,9 +51,9 @@ local function safe(v) -- refuse secret values (Forever addon disarmament)
 	return v
 end
 
-function EQ.RefreshCompleted()
+function NQ.RefreshCompleted()
 	local ids = C_QuestLog.GetAllCompletedQuestIDs and C_QuestLog.GetAllCompletedQuestIDs()
-	local c = EQ.state.completed
+	local c = NQ.state.completed
 	if type(ids) == "table" then
 		for _, id in ipairs(ids) do c[id] = true end
 	end
@@ -64,9 +64,9 @@ end
 -- The listing leaves out quests under a collapsed zone header, so every quest we know of (seen in the log before,
 -- just accepted, or in the plan) is also asked about by ID. Without that, a collapsed header made its quests look
 -- abandoned: their objective steps counted as done and only the turn-ins were left on screen.
-function EQ.RefreshLog(acceptedID)
+function NQ.RefreshLog(acceptedID)
 	local log, done, progress, count = {}, {}, {}, 0
-	local seen = EQ.char and EQ.char.logSeen
+	local seen = NQ.char and NQ.char.logSeen
 	local function add(id)
 		count = count + 1
 		log[id] = true
@@ -97,11 +97,11 @@ function EQ.RefreshLog(acceptedID)
 	end
 	if C_QuestLog.IsOnQuest then
 		local ask = {}
-		for id in pairs(EQ.state.log or {}) do ask[id] = true end
+		for id in pairs(NQ.state.log or {}) do ask[id] = true end
 		if seen then for id in pairs(seen) do ask[id] = true end end
 		if type(acceptedID) == "number" then ask[acceptedID] = true end
-		local steps = EQ.Guide and EQ.Guide.steps
-		if steps then for _, s in ipairs(steps) do if type(s[2]) == "number" and EQ.Q and EQ.Q[s[2]] then ask[s[2]] = true end end end
+		local steps = NQ.Guide and NQ.Guide.steps
+		if steps then for _, s in ipairs(steps) do if type(s[2]) == "number" and NQ.Q and NQ.Q[s[2]] then ask[s[2]] = true end end end
 		for id in pairs(ask) do
 			if not log[id] then
 				local ok, on = pcall(C_QuestLog.IsOnQuest, id)
@@ -113,13 +113,13 @@ function EQ.RefreshLog(acceptedID)
 		for id in pairs(seen) do if not log[id] then seen[id] = nil end end
 		for id in pairs(log) do seen[id] = true end
 	end
-	EQ.state.log, EQ.state.logDone, EQ.state.progress, EQ.state.logCount = log, done, progress, count
+	NQ.state.log, NQ.state.logDone, NQ.state.progress, NQ.state.logCount = log, done, progress, count
 end
 
 -- progress of one objective of a quest in the log, matched by our objective name in the client's line.
 -- Returns finished, fraction done (0..1); nil when unknown.
-function EQ.ObjProgress(id, name)
-	local list = EQ.state.progress and EQ.state.progress[id]
+function NQ.ObjProgress(id, name)
+	local list = NQ.state.progress and NQ.state.progress[id]
 	if not list or not name or name == "" then return nil end
 	name = name:lower()
 	for _, o in ipairs(list) do
@@ -134,7 +134,7 @@ end
 -- reputation standing with a faction (C_Reputation.GetFactionDataByID().currentStanding: Neutral 0, Friendly 3000,
 -- Honored 9000, Revered 21000, Exalted 42000; Hated below -6000). Cached; cleared on UPDATE_FACTION. Unknown -> 0.
 local repCache = {}
-function EQ.Rep(faction)
+function NQ.Rep(faction)
 	local v = repCache[faction]
 	if v == nil then
 		v = 0
@@ -146,17 +146,17 @@ function EQ.Rep(faction)
 	end
 	return v
 end
-function EQ.ResetRep() repCache = {} end
+function NQ.ResetRep() repCache = {} end
 
-function EQ.RefreshLevel()
+function NQ.RefreshLevel()
 	local lv = safe(UnitLevel("player")) or 1
 	local xp, max = safe(UnitXP("player")) or 0, safe(UnitXPMax("player")) or 1
-	EQ.state.level = lv + (max > 0 and xp / max or 0)
+	NQ.state.level = lv + (max > 0 and xp / max or 0)
 end
 
 -- world position of a map point (x, y in 0..1) from the client, for maps our data has no rectangle for
 -- (Shen'dralas). Same call the embedded Nav uses. Returns continent, worldX, worldY or nil.
-function EQ.WorldFromMap(map, x, y)
+function NQ.WorldFromMap(map, x, y)
 	if not (C_Map.GetWorldPosFromMapPos and CreateVector2D) then return nil end
 	local ok, cont, world = pcall(C_Map.GetWorldPosFromMapPos, map, CreateVector2D(x, y))
 	if not ok or not cont or not world then return nil end
@@ -167,17 +167,17 @@ function EQ.WorldFromMap(map, x, y)
 end
 
 -- inns the offline data could not place (continent -1): ask the client once
-function EQ.PlaceInns()
-	for _, inn in ipairs(EQ.W.inns or {}) do
+function NQ.PlaceInns()
+	for _, inn in ipairs(NQ.W.inns or {}) do
 		if inn[8] == -1 and inn[5] and inn[5] > 0 then
-			local cont, wx, wy = EQ.WorldFromMap(inn[5], inn[6] / 100, inn[7] / 100)
+			local cont, wx, wy = NQ.WorldFromMap(inn[5], inn[6] / 100, inn[7] / 100)
 			if cont then inn[8], inn[9], inn[10] = cont, wx, wy end
 		end
 	end
 end
 
 -- player world position {continent, worldX, worldY, uiMap, x, y} via our zone bounds (client fallback)
-function EQ.RefreshPosition()
+function NQ.RefreshPosition()
 	local map = C_Map.GetBestMapForUnit("player")
 	if not map then return end
 	local pos = C_Map.GetPlayerMapPosition(map, "player")
@@ -185,22 +185,22 @@ function EQ.RefreshPosition()
 	local x, y = pos:GetXY()
 	x, y = safe(x), safe(y)
 	if not x or not y then return end
-	local z = EQ.W.zones[map]
+	local z = NQ.W.zones[map]
 	if not z then
-		local cont, wx, wy = EQ.WorldFromMap(map, x, y)
-		if cont then EQ.state.pos = { cont, wx, wy, map, x * 100, y * 100 }; return end
+		local cont, wx, wy = NQ.WorldFromMap(map, x, y)
+		if cont then NQ.state.pos = { cont, wx, wy, map, x * 100, y * 100 }; return end
 		local info = C_Map.GetMapInfo(map)
-		z = info and EQ.W.zones[info.parentMapID]
+		z = info and NQ.W.zones[info.parentMapID]
 		if not z then return end
 	end
 	local cont, minX, minY, maxX, maxY = z[1], z[2], z[3], z[4], z[5]
-	EQ.state.pos = { cont, maxX - y * (maxX - minX), maxY - x * (maxY - minY), map, x * 100, y * 100 }
+	NQ.state.pos = { cont, maxX - y * (maxX - minX), maxY - x * (maxY - minY), map, x * 100, y * 100 }
 end
 
 -- hearthstone: cooldown and current bind (GetBindLocation gives the town name; matched to our inn table)
 local HEARTHSTONE = 6948
-function EQ.RefreshHearth()
-	local st = EQ.state
+function NQ.RefreshHearth()
+	local st = NQ.state
 	local start, duration = C_Container.GetItemCooldown(HEARTHSTONE)
 	start, duration = safe(start) or 0, safe(duration) or 0
 	st.hsReadyAt = (start > 0 and duration > 1.5) and (start + duration) or 0
@@ -213,11 +213,11 @@ function EQ.RefreshHearth()
 		-- which inn: one we learned for this name (by standing at it when binding), the last known bind if its town
 		-- still matches, else the first inn whose town is this name
 		local inn
-		for _, row in ipairs(EQ.W.inns or {}) do
+		for _, row in ipairs(NQ.W.inns or {}) do
 			if row[1] == char.bindAlias[name] then inn = row; break end
 		end
 		if not inn then
-			for _, row in ipairs(EQ.W.inns or {}) do
+			for _, row in ipairs(NQ.W.inns or {}) do
 				if row[3] == name and (not inn or row[1] == char.bindInn) then inn = row end
 			end
 		end
@@ -230,29 +230,29 @@ end
 
 -- the hearthstone was just bound: we are standing at that innkeeper, so the nearest inn of ours is the bind.
 -- Remember the client's name for it, so inns whose town name differs from GetBindLocation still track.
-function EQ.LearnBind()
-	EQ.RefreshPosition()
-	local p, name = EQ.state.pos, GetBindLocation and safe(GetBindLocation())
-	if p and name and name ~= "" and EQ.Travel then
-		local inn = EQ.Travel.NearestInn(p, 80)
+function NQ.LearnBind()
+	NQ.RefreshPosition()
+	local p, name = NQ.state.pos, GetBindLocation and safe(GetBindLocation())
+	if p and name and name ~= "" and NQ.Travel then
+		local inn = NQ.Travel.NearestInn(p, 80)
 		if inn then
 			NoobQuestCharDB.bindAlias = NoobQuestCharDB.bindAlias or {}
 			NoobQuestCharDB.bindAlias[name] = inn[1]
 			NoobQuestCharDB.bindInn = inn[1]
 		end
 	end
-	EQ.RefreshHearth()
+	NQ.RefreshHearth()
 end
 
-function EQ.RefreshAll()
-	EQ.RefreshLevel(); EQ.RefreshLog(); EQ.RefreshPosition(); EQ.RefreshHearth()
+function NQ.RefreshAll()
+	NQ.RefreshLevel(); NQ.RefreshLog(); NQ.RefreshPosition(); NQ.RefreshHearth()
 end
 
 -- flight paths. Our own scan used the zone map, which lists no flight master's nodes on this client, so it never
 -- learned any. Our embedded navigation (and the standalone ShortestPathForever, if installed) scans flight masters
 -- slot by slot and saves the known nodes per character in <DB>.taxi: merge every such table into ours.
 local TAXI_DBS = { "NoobQuestNavCharDB", "ShortestPathForeverCharDB" }   -- read only
-function EQ.SyncTaxi()
+function NQ.SyncTaxi()
 	local known, changed = NoobQuestCharDB.knownTaxi, false
 	for _, name in ipairs(TAXI_DBS) do
 		local db = _G[name]
@@ -263,40 +263,40 @@ function EQ.SyncTaxi()
 			end
 		end
 	end
-	if changed and EQ.Travel then EQ.Travel.Dirty() end
+	if changed and NQ.Travel then NQ.Travel.Dirty() end
 	return changed
 end
 
 -- the navigation addon scans the flight master when the map opens; read its result a moment later
-function EQ.LearnTaxi()
-	C_Timer.After(1, function() if EQ.SyncTaxi() and EQ.Guide then EQ.Guide.OnQuest("fp") end end)
+function NQ.LearnTaxi()
+	C_Timer.After(1, function() if NQ.SyncTaxi() and NQ.Guide then NQ.Guide.OnQuest("fp") end end)
 end
 
 -- ------------------------------------------------------------------ state dump
 -- A snapshot of everything the planner sees, written to NoobQuestCharDB.dump (SavedVariables: saved on /reload or
 -- logout). Taken automatically after every plan and at logout; /nq dump takes one now.
 local function plainText(t) return (tostring(t or ""):gsub("|H[^|]*|h%[(.-)%]|h", "%1"):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
-function EQ.Dump(reason)
-	local st, G, R = EQ.state, EQ.Guide, EQ.Router
-	local d = { reason = reason, when = date and date("%Y-%m-%d %H:%M:%S") or "", level = st.level, faction = EQ.faction,
-		race = EQ.race, class = EQ.class, bind = st.bindName, bindInn = EQ.char.bindInn, hearthReady = st.hsReady,
+function NQ.Dump(reason)
+	local st, G, R = NQ.state, NQ.Guide, NQ.Router
+	local d = { reason = reason, when = date and date("%Y-%m-%d %H:%M:%S") or "", level = st.level, faction = NQ.faction,
+		race = NQ.race, class = NQ.class, bind = st.bindName, bindInn = NQ.char.bindInn, hearthReady = st.hsReady,
 		mode = G and G.mode, rung = G and G.rung, stage = R and R.stage, logCount = st.logCount }
 	local p = st.pos
 	if p then d.pos = { continent = p[1], worldX = p[2], worldY = p[3], uiMap = p[4], x = p[5], y = p[6] } end
 	d.log = {}
 	for id in pairs(st.log or {}) do
-		local q = EQ.Q[id]
+		local q = NQ.Q[id]
 		local objs = {}
 		for _, o in ipairs((st.progress or {})[id] or {}) do objs[#objs + 1] = o.text end
-		d.log[id] = { name = q and q[EQ.F.NAME] or "(not routable: dungeon/class/profession/event...)", done = st.logDone[id] and true or nil,
-			objectives = objs, dungeonChain = EQ.DungeonChain and EQ.DungeonChain[id] or nil }
+		d.log[id] = { name = q and q[NQ.F.NAME] or "(not routable: dungeon/class/profession/event...)", done = st.logDone[id] and true or nil,
+			objectives = objs, dungeonChain = NQ.DungeonChain and NQ.DungeonChain[id] or nil }
 	end
 	local done = {}
 	for id in pairs(st.completed or {}) do done[#done + 1] = id end
 	table.sort(done)
 	d.completed = done
 	local taxi = {}
-	for id in pairs(EQ.char.knownTaxi or {}) do taxi[#taxi + 1] = id end
+	for id in pairs(NQ.char.knownTaxi or {}) do taxi[#taxi + 1] = id end
 	table.sort(taxi)
 	d.knownTaxi = taxi
 	d.steps = {}
@@ -306,10 +306,10 @@ function EQ.Dump(reason)
 	end
 	d.dropped = {}
 	for _, x in ipairs(R and R.dropped or {}) do
-		local q = EQ.Q[x[1]]
-		d.dropped[#d.dropped + 1] = x[1] .. " " .. (q and q[EQ.F.NAME] or "?") .. " (" .. tostring(x[2]) .. ")"
+		local q = NQ.Q[x[1]]
+		d.dropped[#d.dropped + 1] = x[1] .. " " .. (q and q[NQ.F.NAME] or "?") .. " (" .. tostring(x[2]) .. ")"
 	end
-	EQ.char.dump = d
+	NQ.char.dump = d
 	return d
 end
 
@@ -318,12 +318,12 @@ local handlers = {}
 
 function handlers.ADDON_LOADED(name)
 	if name ~= "NoobQuest" then return end
-	NoobQuestDB = copyDefaults(NoobQuestDB or {}, EQ.defaults)
+	NoobQuestDB = copyDefaults(NoobQuestDB or {}, NQ.defaults)
 	if (NoobQuestDB.version or 1) < 2 then NoobQuestDB.version = 2 end
 	NoobQuestDB.horizon = nil   -- the plan's time cap is gone: it plans lookahead quests, or until none is left
 	if NoobQuestDB.version < 3 then NoobQuestDB.version = 3 end
-	NoobQuestDB.logcap = nil    -- the quest log size is fixed by the game (EQ.LOG_CAP), no longer a setting
-	if type(NoobQuestDB.avoidDanger) ~= "number" then NoobQuestDB.avoidDanger = EQ.defaults.avoidDanger end   -- was a checkbox briefly
+	NoobQuestDB.logcap = nil    -- the quest log size is fixed by the game (NQ.LOG_CAP), no longer a setting
+	if type(NoobQuestDB.avoidDanger) ~= "number" then NoobQuestDB.avoidDanger = NQ.defaults.avoidDanger end   -- was a checkbox briefly
 	NoobQuestCharDB = NoobQuestCharDB or {}
 	local c = NoobQuestCharDB
 	c.skipped = c.skipped or {}
@@ -332,54 +332,54 @@ function handlers.ADDON_LOADED(name)
 	c.noteDone = c.noteDone or {}     -- quest sub-steps already done ("questID:step"), e.g. the mouthpiece was found   -- quests the player chose to keep when NoobQuest suggested abandoning them
 	c.knownTaxi = c.knownTaxi or {}
 	c.routeIndex = c.routeIndex or 1
-	EQ.db, EQ.char = NoobQuestDB, NoobQuestCharDB
-	EQ.faction = UnitFactionGroup("player")
+	NQ.db, NQ.char = NoobQuestDB, NoobQuestCharDB
+	NQ.faction = UnitFactionGroup("player")
 	-- the client's race token -> our data key: Undead report "Scourge"; Skyborne get the faction suffix (SkyborneH/A)
 	local _, race = UnitRace("player")
 	race = race == "Scourge" and "Undead" or race
-	if race and race:find("^Skyborne") and not race:find("[HA]$") then race = "Skyborne" .. (EQ.faction == "Horde" and "H" or "A") end
-	EQ.race = race
-	EQ.LoadData(EQ.faction, race)
-	EQ.PlaceInns()
+	if race and race:find("^Skyborne") and not race:find("[HA]$") then race = "Skyborne" .. (NQ.faction == "Horde" and "H" or "A") end
+	NQ.race = race
+	NQ.LoadData(NQ.faction, race)
+	NQ.PlaceInns()
 	local _, class = UnitClass("player")
-	EQ.class = class
+	NQ.class = class
 end
 
 function handlers.PLAYER_ENTERING_WORLD()
-	EQ.SyncTaxi()
-	EQ.RefreshCompleted(); EQ.RefreshAll()
-	if EQ.Guide then EQ.Guide.Start() end
+	NQ.SyncTaxi()
+	NQ.RefreshCompleted(); NQ.RefreshAll()
+	if NQ.Guide then NQ.Guide.Start() end
 end
 
 function handlers.QUEST_ACCEPTED(id)
-	EQ.RefreshLog(id); if EQ.Guide then EQ.Guide.OnQuest("accept", id) end
+	NQ.RefreshLog(id); if NQ.Guide then NQ.Guide.OnQuest("accept", id) end
 end
 
 function handlers.QUEST_TURNED_IN(id)
-	if id then EQ.state.completed[id] = true end
-	EQ.RefreshLog(); if EQ.Guide then EQ.Guide.OnQuest("turnin", id) end
+	if id then NQ.state.completed[id] = true end
+	NQ.RefreshLog(); if NQ.Guide then NQ.Guide.OnQuest("turnin", id) end
 end
 
 function handlers.QUEST_REMOVED(id)
-	EQ.RefreshLog(); if EQ.Guide then EQ.Guide.OnQuest("removed", id) end
+	NQ.RefreshLog(); if NQ.Guide then NQ.Guide.OnQuest("removed", id) end
 end
 
 function handlers.QUEST_LOG_UPDATE()
-	EQ.RefreshLog(); if EQ.Guide then EQ.Guide.OnQuest("update") end
+	NQ.RefreshLog(); if NQ.Guide then NQ.Guide.OnQuest("update") end
 end
 
-function handlers.PLAYER_LEVEL_UP() EQ.RefreshLevel(); if EQ.Guide then EQ.Guide.OnLevel() end end
-function handlers.PLAYER_XP_UPDATE() EQ.RefreshLevel(); if EQ.Guide then EQ.Guide.OnLevel() end end
+function handlers.PLAYER_LEVEL_UP() NQ.RefreshLevel(); if NQ.Guide then NQ.Guide.OnLevel() end end
+function handlers.PLAYER_XP_UPDATE() NQ.RefreshLevel(); if NQ.Guide then NQ.Guide.OnLevel() end end
 function handlers.BAG_UPDATE_DELAYED()   -- buy steps tick off; a looted quest-starting item re-plans
-	EQ.RefreshHearth()
-	if EQ.Guide then EQ.Guide.Refresh(); EQ.Guide.CheckStartItems() end
+	NQ.RefreshHearth()
+	if NQ.Guide then NQ.Guide.Refresh(); NQ.Guide.CheckStartItems() end
 end
-function handlers.ZONE_CHANGED_NEW_AREA() EQ.RefreshPosition(); EQ.RefreshHearth(); if EQ.Guide then EQ.Guide.OnMove() end end
-function handlers.TAXIMAP_OPENED() EQ.LearnTaxi(); if EQ.Guide then EQ.Guide.OnQuest("fp") end end
-function handlers.UPDATE_FACTION() EQ.ResetRep(); if EQ.Guide then EQ.Guide.Refresh() end end   -- reputation steps tick off
-function handlers.HEARTHSTONE_BOUND() EQ.LearnBind(); if EQ.Guide then EQ.Guide.OnQuest("bind") end end
-function handlers.TAXIMAP_CLOSED() if EQ.SyncTaxi() and EQ.Guide then EQ.Guide.OnQuest("fp") end end
-function handlers.PLAYER_LOGOUT() if EQ.db then pcall(EQ.Dump, "logout") end end
+function handlers.ZONE_CHANGED_NEW_AREA() NQ.RefreshPosition(); NQ.RefreshHearth(); if NQ.Guide then NQ.Guide.OnMove() end end
+function handlers.TAXIMAP_OPENED() NQ.LearnTaxi(); if NQ.Guide then NQ.Guide.OnQuest("fp") end end
+function handlers.UPDATE_FACTION() NQ.ResetRep(); if NQ.Guide then NQ.Guide.Refresh() end end   -- reputation steps tick off
+function handlers.HEARTHSTONE_BOUND() NQ.LearnBind(); if NQ.Guide then NQ.Guide.OnQuest("bind") end end
+function handlers.TAXIMAP_CLOSED() if NQ.SyncTaxi() and NQ.Guide then NQ.Guide.OnQuest("fp") end end
+function handlers.PLAYER_LOGOUT() if NQ.db then pcall(NQ.Dump, "logout") end end
 
 for ev in pairs(handlers) do pcall(frame.RegisterEvent, frame, ev) end -- tolerate events this client lacks
 frame:SetScript("OnEvent", function(_, ev, ...)
@@ -389,7 +389,7 @@ end)
 
 -- position / hearth refresh every 2 s (cheap) so steps advance on arrival
 C_Timer.NewTicker(2, function()
-	if not EQ.W then return end
-	EQ.RefreshPosition(); EQ.RefreshHearth()
-	if EQ.Guide then EQ.Guide.OnMove() end
+	if not NQ.W then return end
+	NQ.RefreshPosition(); NQ.RefreshHearth()
+	if NQ.Guide then NQ.Guide.OnMove() end
 end)

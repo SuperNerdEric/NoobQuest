@@ -3,28 +3,28 @@
 -- once: accept when the party is ready). Rewards with a choice are left to the player.
 -- Calls used here are the ones RXPGuides' QuestAutomation uses on Forever (GOSSIP_SHOW / QUEST_GREETING /
 -- QUEST_DETAIL / QUEST_PROGRESS / QUEST_COMPLETE / QUEST_ACCEPT_CONFIRM).
-local EQ = NoobQuest
+local NQ = NoobQuest
 local A = {}
-EQ.Automation = A
-local STEP = EQ.STEP
+NQ.Automation = A
+local STEP = NQ.STEP
 
 local function on()
-	return EQ.db and EQ.db.autoQuests and not IsControlKeyDown()
+	return NQ.db and NQ.db.autoQuests and not IsControlKeyDown()
 end
 
 local function isEscort(id)
-	local q = EQ.Q and EQ.Q[id]
-	return q and EQ.HasBit(q[EQ.F.FLAGS], EQ.FLAG.escort)
+	local q = NQ.Q and NQ.Q[id]
+	return q and NQ.HasBit(q[NQ.F.FLAGS], NQ.FLAG.escort)
 end
 
 -- quests the plan picks up: accept steps in the live plan, or the guide route's next stretch
 local function planned(id, kind)
-	local G = EQ.Guide
+	local G = NQ.Guide
 	for _, s in ipairs(G.steps or {}) do if s[1] == kind and s[2] == id then return true end end
-	if G.mode == "cached" and EQ.Route then
-		local i = EQ.char.routeIndex or 1
-		for k = i, math.min(#EQ.Route, i + 150) do
-			local s = EQ.Route[k]
+	if G.mode == "cached" and NQ.Route then
+		local i = NQ.char.routeIndex or 1
+		for k = i, math.min(#NQ.Route, i + 150) do
+			local s = NQ.Route[k]
 			if s[1] == kind and s[2] == id then return true end
 		end
 	end
@@ -32,21 +32,21 @@ local function planned(id, kind)
 end
 
 function A.WantAccept(id)
-	if not id or not on() or EQ.char.skipped[id] then return false end
-	if isEscort(id) and not EQ.db.autoEscort then return false end
+	if not id or not on() or NQ.char.skipped[id] then return false end
+	if isEscort(id) and not NQ.db.autoEscort then return false end
 	return planned(id, STEP.ACCEPT)
 end
 
 -- turn in what the plan turns in, and any routable quest we finished (it only gives XP); never a skipped one
 function A.WantTurnIn(id)
-	if not id or not on() or EQ.char.skipped[id] then return false end
-	return planned(id, STEP.TURNIN) or (EQ.Q and EQ.Q[id] ~= nil)
+	if not id or not on() or NQ.char.skipped[id] then return false end
+	return planned(id, STEP.TURNIN) or (NQ.Q and NQ.Q[id] ~= nil)
 end
 
 local function byName(name, set)   -- old-style greeting lists titles: find the quest id
 	for id in pairs(set or {}) do
-		local q = EQ.Q[id]
-		if q and q[EQ.F.NAME] == name then return id end
+		local q = NQ.Q[id]
+		if q and q[NQ.F.NAME] == name then return id end
 	end
 end
 
@@ -56,20 +56,20 @@ local handlers = {}
 -- (the data missed a rule that closes it). Leave it out from now on and plan again, so the guide never waits on a
 -- quest the game will not give. ids: available quest ids (gossip), or nil with titles (old-style greeting).
 local function checkOffered(ids, titles)
-	local G = EQ.Guide
+	local G = NQ.Guide
 	local s = G and G.steps and G.steps[1]
 	if not s or s[1] ~= STEP.ACCEPT then return end
 	local id = s[2]
-	local q = EQ.Q and EQ.Q[id]
-	if not q or EQ.state.log[id] or EQ.state.completed[id] or EQ.char.skipped[id] then return end
+	local q = NQ.Q and NQ.Q[id]
+	if not q or NQ.state.log[id] or NQ.state.completed[id] or NQ.char.skipped[id] then return end
 	local npc = UnitName("npc")
 	if npc == nil or (issecretvalue and issecretvalue(npc)) then return end
-	if npc ~= q[EQ.F.SNAME] then return end                          -- not this quest's giver
-	if math.floor(EQ.state.level) < (q[EQ.F.RL] or 1) then return end     -- too low: the level is the reason, it comes later
+	if npc ~= q[NQ.F.SNAME] then return end                          -- not this quest's giver
+	if math.floor(NQ.state.level) < (q[NQ.F.RL] or 1) then return end     -- too low: the level is the reason, it comes later
 	for _, v in ipairs(ids or {}) do if v == id then return end end
-	for _, t in ipairs(titles or {}) do if t == q[EQ.F.NAME] then return end end
-	EQ.char.skipped[id] = true
-	EQ.Print(npc .. " does not offer " .. q[EQ.F.NAME] .. " to you (a quest you did closed it) - left out, re-planning")
+	for _, t in ipairs(titles or {}) do if t == q[NQ.F.NAME] then return end end
+	NQ.char.skipped[id] = true
+	NQ.Print(npc .. " does not offer " .. q[NQ.F.NAME] .. " to you (a quest you did closed it) - left out, re-planning")
 	G.steps = {}
 	if G.mode == "cached" then G.Refresh() else G.Replan() end
 end
@@ -98,11 +98,11 @@ function handlers.QUEST_GREETING()
 	if not on() then return end
 	for i = 1, (GetNumActiveQuests() or 0) do
 		local title, isComplete = GetActiveTitle(i)
-		local id = byName(title, EQ.state.log)
+		local id = byName(title, NQ.state.log)
 		if isComplete and A.WantTurnIn(id) then return SelectActiveQuest(i) end
 	end
 	local wanted = {}
-	for _, s in ipairs(EQ.Guide.steps or {}) do if s[1] == STEP.ACCEPT then wanted[s[2]] = true end end
+	for _, s in ipairs(NQ.Guide.steps or {}) do if s[1] == STEP.ACCEPT then wanted[s[2]] = true end end
 	for i = 1, (GetNumAvailableQuests() or 0) do
 		local id = byName(GetAvailableTitle(i), wanted)
 		if A.WantAccept(id) then return SelectAvailableQuest(i) end
@@ -116,7 +116,7 @@ end
 
 -- a party member started an escort / shared a quest: only with autoEscort
 function handlers.QUEST_ACCEPT_CONFIRM()
-	if on() and EQ.db.autoEscort then ConfirmAcceptQuest() end
+	if on() and NQ.db.autoEscort then ConfirmAcceptQuest() end
 end
 
 function handlers.QUEST_PROGRESS()
@@ -130,7 +130,7 @@ function handlers.QUEST_COMPLETE()
 	if (GetNumQuestChoices() or 0) <= 1 then
 		GetQuestReward(1)
 	else
-		EQ.Print("pick your reward to finish the turn-in")
+		NQ.Print("pick your reward to finish the turn-in")
 	end
 end
 
