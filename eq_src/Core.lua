@@ -2,6 +2,8 @@
 -- position, known flight paths) and event wiring. Only Forever-verified APIs (see _guide_project/notes/api_audit.md).
 local EQ = NoobQuest
 
+EQ.LOG_CAP = 40   -- quest log size on Forever (fixed by the game, not a setting); the plan never needs more slots
+
 EQ.defaults = {
 	above = 0,          -- monsters we fight may be at most this many levels above us
 	below = 8,          -- ... and at least our level minus this
@@ -19,7 +21,6 @@ EQ.defaults = {
 	lookahead = 200,    -- quests planned ahead (follow-ups that open inside the plan count too)
 	minVsGrind = 35,    -- plan a quest only if its XP per minute (travel included) beats this % of grinding's
 	replanEvery = 5,    -- re-plan in the background after this many turn-ins (the plan drifts as you level)
-	logcap = 40,        -- quest log size (Forever: 40); the plan never needs more slots than this
 	useCached = true,   -- follow the precomputed route while it fits; re-route otherwise
 	debugRoute = true,  -- chat lines when re-routing: the repaired guide route vs a fresh plan, which won and why (/nq debug)
 	autoNav = true,     -- point the navigation arrow at the current step
@@ -320,10 +321,8 @@ function handlers.ADDON_LOADED(name)
 	NoobQuestDB = copyDefaults(NoobQuestDB or {}, EQ.defaults)
 	if (NoobQuestDB.version or 1) < 2 then NoobQuestDB.version = 2 end
 	NoobQuestDB.horizon = nil   -- the plan's time cap is gone: it plans lookahead quests, or until none is left
-	if NoobQuestDB.version < 3 then           -- v3: the quest log holds 40 on Forever
-		if (NoobQuestDB.logcap or 20) == 20 then NoobQuestDB.logcap = 40 end
-		NoobQuestDB.version = 3
-	end
+	if NoobQuestDB.version < 3 then NoobQuestDB.version = 3 end
+	NoobQuestDB.logcap = nil    -- the quest log size is fixed by the game (EQ.LOG_CAP), no longer a setting
 	if type(NoobQuestDB.avoidDanger) ~= "number" then NoobQuestDB.avoidDanger = EQ.defaults.avoidDanger end   -- was a checkbox briefly
 	NoobQuestCharDB = NoobQuestCharDB or {}
 	local c = NoobQuestCharDB

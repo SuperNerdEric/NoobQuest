@@ -433,7 +433,7 @@ function UI.UpdateQuests()
 		fs:Show()
 	end
 	for i = #ids + 1, #qrows do qrows[i]:Hide() end
-	qtitle:SetText(string.format("|cffffffffQuest log|r  %s%d/%d|r", ACCENT_HEX, st.logCount or #ids, EQ.db.logcap or 40))
+	qtitle:SetText(string.format("|cffffffffQuest log|r  %s%d/%d|r", ACCENT_HEX, st.logCount or #ids, EQ.LOG_CAP))
 	qpanel:SetHeight(50 + math.max(1, #ids) * QROW_H)
 end
 
@@ -688,7 +688,6 @@ local SECTIONS = {
 	{ "Planning", {
 		{ "lookahead", "Plan ahead", "The plan holds this many quests, unless fewer are left to do.", 20, 300, 10, function(v) return v .. " quests" end },
 		{ "minVsGrind", "Minimum quest value", "Skip quests paying under this share of grinding XP per minute.", 0, 100, 5, function(v) return v .. "%" end },
-		{ "logcap", "Quest log size", "Abandon suggestions start when the log is this full.", 5, 40, 1, tostring },
 		{ "loosen", "Loosen rules before grinding", "Widen the level band and radius before falling back to grinding." },
 		{ "useCached", "Follow the precomputed route", "Use the built-in route while it fits; re-route otherwise." },
 	} },
