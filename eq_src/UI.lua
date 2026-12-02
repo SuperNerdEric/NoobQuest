@@ -3,14 +3,74 @@ local EQ = NoobQuest
 local UI = {}
 EQ.UI = UI
 
-local BACKDROP = { bgFile = "Interface\\Tooltips\\UI-Tooltip-Background", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
-	tile = true, tileSize = 16, edgeSize = 14, insets = { left = 3, right = 3, top = 3, bottom = 3 } }
+-- One flat look for every NoobQuest window: nearly opaque dark panel, 1-pixel square border, a darker header band
+-- with a thin accent line under it, a footer band with flat buttons. Only plain colour textures and the game's fonts.
+local WHITE = "Interface\\Buttons\\WHITE8X8"
+local C = {
+	bg = { 0.067, 0.071, 0.078, 0.97 }, header = { 0.094, 0.098, 0.110, 1 }, border = { 0.20, 0.21, 0.23, 1 },
+	row = { 1, 1, 1, 0.035 }, track = { 0.20, 0.21, 0.23, 1 }, knobOff = { 0.55, 0.56, 0.58, 1 },
+	accent = { 1.00, 0.76, 0.25, 1 }, dim = { 0.60, 0.61, 0.64 }, button = { 0.14, 0.145, 0.16, 1 },
+}
+local ACCENT_HEX = "|cffffc240"
+
+local function tex(parent, layer, color)
+	local t = parent:CreateTexture(nil, layer or "BACKGROUND")
+	t:SetColorTexture(color[1], color[2], color[3], color[4] or 1)
+	return t
+end
+
+local function flatBackdrop(f, bg, border)
+	f:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
+	f:SetBackdropColor(bg[1], bg[2], bg[3], bg[4] or 1)
+	f:SetBackdropBorderColor(border[1], border[2], border[3], border[4] or 1)
+end
+
+local function flatButton(parent, label, w, primary, onClick)
+	local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+	b:SetSize(w, 26)
+	flatBackdrop(b, primary and C.accent or C.button, primary and C.accent or C.border)
+	local fs = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	fs:SetPoint("CENTER"); fs:SetText(label)
+	if primary then fs:SetTextColor(0.08, 0.08, 0.08) end
+	local hl = b:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(true); hl:SetColorTexture(1, 1, 1, 0.12)
+	b:SetScript("OnClick", onClick)
+	return b
+end
+
+-- header band: darker strip across the top, thin accent line under it, an X on the right when onClose is given
+local function headerBand(f, h, onClose)
+	local head = CreateFrame("Frame", nil, f)
+	head:SetPoint("TOPLEFT", 1, -1); head:SetPoint("TOPRIGHT", -1, -1); head:SetHeight(h)
+	tex(head, "BACKGROUND", C.header):SetAllPoints(true)
+	local sep = tex(head, "ARTWORK", C.accent); sep:SetHeight(1); sep:SetAlpha(0.7)
+	sep:SetPoint("BOTTOMLEFT", 0, 0); sep:SetPoint("BOTTOMRIGHT", 0, 0)
+	if onClose then
+		local x = CreateFrame("Button", nil, head)
+		x:SetSize(h - 10, h - 10); x:SetPoint("RIGHT", -5, 0)
+		local xs = x:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge"); xs:SetPoint("CENTER"); xs:SetText("x")
+		xs:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+		local xhl = x:CreateTexture(nil, "HIGHLIGHT"); xhl:SetAllPoints(true); xhl:SetColorTexture(1, 1, 1, 0.08)
+		x:SetScript("OnEnter", function() xs:SetTextColor(1, 1, 1) end)
+		x:SetScript("OnLeave", function() xs:SetTextColor(C.dim[1], C.dim[2], C.dim[3]) end)
+		x:SetScript("OnClick", onClose)
+	end
+	return head
+end
+
+-- footer band: darker strip across the bottom with a border-coloured line on top (holds the flat buttons)
+local function footerBand(f, h)
+	local foot = CreateFrame("Frame", nil, f)
+	foot:SetPoint("BOTTOMLEFT", 1, 1); foot:SetPoint("BOTTOMRIGHT", -1, 1); foot:SetHeight(h)
+	tex(foot, "BACKGROUND", C.header):SetAllPoints(true)
+	local sep = tex(foot, "ARTWORK", C.border); sep:SetHeight(1)
+	sep:SetPoint("TOPLEFT", 0, 0); sep:SetPoint("TOPRIGHT", 0, 0)
+	return foot
+end
 
 local function panel(name, w, h)
 	local f = CreateFrame("Frame", name, UIParent, "BackdropTemplate")
 	f:SetSize(w, h)
-	f:SetBackdrop(BACKDROP)
-	f:SetBackdropColor(0, 0, 0, 0.75)
+	flatBackdrop(f, C.bg, C.border)
 	f:SetMovable(true); f:EnableMouse(true); f:RegisterForDrag("LeftButton"); f:SetClampedToScreen(true)
 	f:SetScript("OnDragStart", f.StartMoving)
 	f:SetScript("OnDragStop", function(self) self:StopMovingOrSizing(); UI.SavePos(self) end)
@@ -104,7 +164,7 @@ local main, lines, status, title
 -- skull for enemies) - addons cannot target or mark directly on Forever (SetRaidTarget is forbidden), a secure macro
 -- on a click can. Lines sit in fixed slots: secure buttons cannot move, resize or change in combat, so their layout
 -- and macros are only refreshed out of combat (texts still update).
-local SLOT_H, TOP, WIDTH = 28, -42, 330
+local SLOT_H, TOP, WIDTH, MAIN_HEAD, MAIN_FOOT = 28, -48, 330, 40, 38
 local layoutPending = false
 
 local function lineButton(i)
@@ -137,22 +197,25 @@ local function buildMain()
 	enableLinks(main)
 	-- a frame holding secure buttons cannot be moved in combat
 	main:SetScript("OnDragStart", function(self) if not InCombatLockdown() then self:StartMoving() end end)
-	title = text(main, "GameFontNormal")
-	title:SetPoint("TOPLEFT", 10, -8); title:SetText("NoobQuest")
-	status = text(main, "GameFontDisableSmall")
-	status:SetPoint("TOPLEFT", 10, -24); status:SetWidth(WIDTH)
+	local head = headerBand(main, MAIN_HEAD, function() UI.Toggle() end)
+	title = text(head, "GameFontNormalLarge")
+	title:SetPoint("TOPLEFT", 9, -5); title:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r")
+	status = text(head, "GameFontHighlightSmall")
+	status:SetPoint("TOPLEFT", 9, -23); status:SetWidth(WIDTH - 24); status:SetWordWrap(false)
+	status:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	lines = {}
 	for i = 1, 10 do lines[i] = lineButton(i) end
-	local skip = button(main, "Skip", 52, function() EQ.Guide.Skip() end)
-	skip:SetPoint("BOTTOMLEFT", 8, 8)
-	local reroute = button(main, "Re-route", 72, function() EQ.Guide.ForceReroute() end)
-	reroute:SetPoint("LEFT", skip, "RIGHT", 4, 0)
-	local cached = button(main, "Guide", 54, function() EQ.Guide.UseCached() end)
-	cached:SetPoint("LEFT", reroute, "RIGHT", 4, 0)
-	local quests = button(main, "Quests", 62, function() UI.ToggleQuests() end)
-	quests:SetPoint("LEFT", cached, "RIGHT", 4, 0)
-	local opts = button(main, "Settings", 70, function() UI.ToggleSettings() end)
-	opts:SetPoint("LEFT", quests, "RIGHT", 4, 0)
+	local foot = footerBand(main, MAIN_FOOT)
+	local reroute = flatButton(foot, "Re-route", 76, true, function() EQ.Guide.ForceReroute() end)
+	reroute:SetPoint("LEFT", 8, 0)
+	local skip = flatButton(foot, "Skip", 50, false, function() EQ.Guide.Skip() end)
+	skip:SetPoint("LEFT", reroute, "RIGHT", 5, 0)
+	local cached = flatButton(foot, "Guide", 54, false, function() EQ.Guide.UseCached() end)
+	cached:SetPoint("LEFT", skip, "RIGHT", 5, 0)
+	local quests = flatButton(foot, "Quests", 62, false, function() UI.ToggleQuests() end)
+	quests:SetPoint("LEFT", cached, "RIGHT", 5, 0)
+	local opts = flatButton(foot, "Settings", 72, false, function() UI.ToggleSettings() end)
+	opts:SetPoint("LEFT", quests, "RIGHT", 5, 0)
 end
 
 local function hearthText()
@@ -283,14 +346,13 @@ local function buildQuests()
 	if not restorePos(qpanel) then qpanel:SetPoint("TOPRIGHT", main, "TOPLEFT", -4, 0) end
 	qpanel:Hide()   -- new frames start shown; the toggle shows it
 	enableLinks(qpanel)
-	qtitle = text(qpanel, "GameFontNormal")
-	qtitle:SetPoint("TOPLEFT", 10, -8)
-	local hint = text(qpanel, "GameFontDisableSmall")
-	hint:SetPoint("TOPLEFT", 10, -24); hint:SetText("Hover for details, shift-click to link in chat")
+	local head = headerBand(qpanel, 38, function() qpanel:Hide() end)
+	qtitle = text(head, "GameFontNormalLarge")
+	qtitle:SetPoint("TOPLEFT", 9, -4)
+	local hint = text(head, "GameFontHighlightSmall")
+	hint:SetPoint("TOPLEFT", 9, -22); hint:SetText("Hover for details, shift-click to link in chat")
+	hint:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	qrows = {}
-	local close = CreateFrame("Button", nil, qpanel, "UIPanelCloseButton")
-	close:SetPoint("TOPRIGHT", 2, 2)
-	close:SetScript("OnClick", function() qpanel:Hide() end)
 end
 
 local function questRow(i)
@@ -332,7 +394,7 @@ function UI.UpdateQuests()
 		fs:Show()
 	end
 	for i = #ids + 1, #qrows do qrows[i]:Hide() end
-	qtitle:SetText(string.format("Quest log (%d/%d)", st.logCount or #ids, EQ.db.logcap or 40))
+	qtitle:SetText(string.format("|cffffffffQuest log|r  %s%d/%d|r", ACCENT_HEX, st.logCount or #ids, EQ.db.logcap or 40))
 	qpanel:SetHeight(50 + math.max(1, #ids) * QROW_H)
 end
 
@@ -347,13 +409,6 @@ end
 -- scrolling area with its own thin scroll bar, and a footer with Apply / Defaults / Close. Built only from plain
 -- colour textures and the game's fonts (no art files).
 local settings
-local WHITE = "Interface\\Buttons\\WHITE8X8"
-local C = {
-	bg = { 0.067, 0.071, 0.078, 0.97 }, header = { 0.094, 0.098, 0.110, 1 }, border = { 0.20, 0.21, 0.23, 1 },
-	row = { 1, 1, 1, 0.035 }, track = { 0.20, 0.21, 0.23, 1 }, knobOff = { 0.55, 0.56, 0.58, 1 },
-	accent = { 1.00, 0.76, 0.25, 1 }, dim = { 0.60, 0.61, 0.64 }, button = { 0.14, 0.145, 0.16, 1 },
-}
-local ACCENT_HEX = "|cffffc240"
 local SET_W, SET_H, HEAD_H, FOOT_H, PAD = 600, 740, 40, 46, 14
 local CONTENT_W = SET_W - 2 * PAD - 12        -- room for the scroll bar on the right
 local VIEW_H = SET_H - HEAD_H - FOOT_H - 2    -- visible height of the scrolling area
@@ -393,30 +448,6 @@ local SECTIONS = {
 		{ "maxSteps", "Steps shown", "Steps listed in the NoobQuest window.", 3, 10, 1, tostring },
 	} },
 }
-
-local function tex(parent, layer, color)
-	local t = parent:CreateTexture(nil, layer or "BACKGROUND")
-	t:SetColorTexture(color[1], color[2], color[3], color[4] or 1)
-	return t
-end
-
-local function flatBackdrop(f, bg, border)
-	f:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
-	f:SetBackdropColor(bg[1], bg[2], bg[3], bg[4] or 1)
-	f:SetBackdropBorderColor(border[1], border[2], border[3], border[4] or 1)
-end
-
-local function flatButton(parent, label, w, primary, onClick)
-	local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
-	b:SetSize(w, 26)
-	flatBackdrop(b, primary and C.accent or C.button, primary and C.accent or C.border)
-	local fs = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-	fs:SetPoint("CENTER"); fs:SetText(label)
-	if primary then fs:SetTextColor(0.08, 0.08, 0.08) end
-	local hl = b:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(true); hl:SetColorTexture(1, 1, 1, 0.12)
-	b:SetScript("OnClick", onClick)
-	return b
-end
 
 -- on/off switch: grey track with the knob left, accent track with the knob right
 local function switch(parent, onToggle)
@@ -526,24 +557,12 @@ local function buildSettings()
 	if UISpecialFrames then tinsert(UISpecialFrames, "NoobQuestSettings") end   -- Escape closes it
 
 	-- header: drag handle, branded title, close X
-	local head = CreateFrame("Frame", nil, settings)
-	head:SetPoint("TOPLEFT", 1, -1); head:SetPoint("TOPRIGHT", -1, -1); head:SetHeight(HEAD_H)
-	tex(head, "BACKGROUND", C.header):SetAllPoints(true)
-	local sep = tex(head, "ARTWORK", C.accent); sep:SetHeight(1); sep:SetAlpha(0.7)
-	sep:SetPoint("BOTTOMLEFT", 0, 0); sep:SetPoint("BOTTOMRIGHT", 0, 0)
+	local head = headerBand(settings, HEAD_H, function() settings:Hide() end)
 	head:EnableMouse(true); head:RegisterForDrag("LeftButton")
 	head:SetScript("OnDragStart", function() settings:StartMoving() end)
 	head:SetScript("OnDragStop", function() settings:StopMovingOrSizing(); UI.SavePos(settings) end)
 	local title = text(head, "GameFontNormalLarge"); title:SetPoint("LEFT", PAD, 0)
 	title:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r  |cff8a8c90Settings|r")
-	local x = CreateFrame("Button", nil, head)
-	x:SetSize(HEAD_H - 8, HEAD_H - 8); x:SetPoint("RIGHT", -6, 0)
-	local xs = x:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge"); xs:SetPoint("CENTER"); xs:SetText("x")
-	xs:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	local xhl = x:CreateTexture(nil, "HIGHLIGHT"); xhl:SetAllPoints(true); xhl:SetColorTexture(1, 1, 1, 0.08)
-	x:SetScript("OnEnter", function() xs:SetTextColor(1, 1, 1) end)
-	x:SetScript("OnLeave", function() xs:SetTextColor(C.dim[1], C.dim[2], C.dim[3]) end)
-	x:SetScript("OnClick", function() settings:Hide() end)
 
 	-- scrolling body
 	local scroll = CreateFrame("ScrollFrame", nil, settings)
@@ -562,11 +581,7 @@ local function buildSettings()
 	scrollBar(settings, scroll, contentH)
 
 	-- footer
-	local foot = CreateFrame("Frame", nil, settings)
-	foot:SetPoint("BOTTOMLEFT", 1, 1); foot:SetPoint("BOTTOMRIGHT", -1, 1); foot:SetHeight(FOOT_H)
-	tex(foot, "BACKGROUND", C.header):SetAllPoints(true)
-	local fsep = tex(foot, "ARTWORK", C.border); fsep:SetHeight(1)
-	fsep:SetPoint("TOPLEFT", 0, 0); fsep:SetPoint("TOPRIGHT", 0, 0)
+	local foot = footerBand(settings, FOOT_H)
 	local apply = flatButton(foot, "Apply and re-route", 160, true, function() settings:Hide(); EQ.Guide.ForceReroute() end)
 	apply:SetPoint("LEFT", PAD, 0)
 	local close = flatButton(foot, "Close", 80, false, function() settings:Hide() end)
