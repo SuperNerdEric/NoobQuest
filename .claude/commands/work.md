@@ -1,5 +1,5 @@
 ---
-description: Do a task in its own worktree off the latest main, push it to a branch, merge it into main (conflicts resolved automatically) and sync the local checkout; full guide rebuilds run afterwards in the background
+description: Do a task in its own worktree off the latest main, push it to a branch, merge it into main (conflicts resolved automatically) and sync the local checkout; full guide rebuilds run afterwards on GitHub Actions and get pulled in when done
 argument-hint: <what you want done>
 ---
 
@@ -41,7 +41,7 @@ Do the task as you normally would, following the repo's conventions and your mem
 
 Commit in logical commits with clear messages (and the attribution trailer the session tells you to use). If you can't verify something, say so in the final report. Don't hide it.
 
-**Get the fix to the user first; full guide rebuilds come last.** Don't run `python tools/build_routes.py` (the ~50 min rebuild of all 20 `data/route_*.json` guides) in this step, even when the change affects routing (questdb, `quest_notes.json`, router or travel code, walk costs). Commit the source and the quick generated files (`build_questdb.py` output, the addon build), leave the route files as they are on main, and go straight through steps 3–7 so the user can `/reload` and test. The in-game live route re-plans from the new data, so stale guides are fine for testing. `check_routes.py` may report guide steps that break new rules until the rebuild; note the count and move on. Step 8 does the rebuild afterwards.
+**Get the fix to the user first; full guide rebuilds come last.** **Never run `python tools/build_routes.py` on this machine** (the ~50 min rebuild of all 20 `data/route_*.json` guides), even when the change affects routing (questdb, `quest_notes.json`, router or travel code, walk costs). Commit the source and the quick generated files (`build_questdb.py` output, the addon build), leave the route files as they are on main, and go straight through steps 3–7 so the user can `/reload` and test. The in-game live route re-plans from the new data, so stale guides are fine for testing. `check_routes.py` may report guide steps that break new rules until the rebuild; note the count and move on. The guides are rebuilt on GitHub Actions (`.github/workflows/routes.yml`), which starts by itself when the merge reaches main; step 8 pulls the result in.
 
 ## 3. Push the branch
 
@@ -68,7 +68,7 @@ For each conflicted file (`git diff --name-only --diff-filter=U`):
 1. Read both sides and find out **why** each one changed. Use `git log -p origin/main --not "$BRANCH" -- <file>` for main's side and `git log -p "$BRANCH" --not origin/main -- <file>` for yours.
 2. **Keep the goal of both sides.** Combine them so both behaviors survive: keep both additions, apply both fixes, rename consistently, and so on. This is the default.
 3. **Only when the two truly can't coexist**, prefer the work branch (`theirs`), the more recent change being merged in. Write down what main's side lost.
-4. **Generated files**: don't merge them line by line. Resolve the sources, then rerun the quick generators (`python tools/build_questdb.py`, `python tools/build_nq.py`) and stage their output. **Route files** (`data/route_*.json`) are the exception: take main's version (`git checkout --ours -- data/route_*.json`) and let step 8 rebuild them, so the merge doesn't wait ~50 min. If any other generator can't run, take `theirs` and flag it.
+4. **Generated files**: don't merge them line by line. Resolve the sources, then rerun the quick generators (`python tools/build_questdb.py`, `python tools/build_nq.py`) and stage their output. **Route files** (`data/route_*.json`) are the exception: take main's version (`git checkout --ours -- data/route_*.json`) and let the Actions rebuild replace them, so the merge doesn't wait. If any other generator can't run, take `theirs` and flag it.
 5. Make sure no conflict markers remain (`git grep -nE '^(<<<<<<<|=======|>>>>>>>)'` on the touched files), then `git add` the files.
 
 After resolving, run the same builds/tests as in step 2 on the merged result. If they fail because of the merge, fix the problem on this merge (amend the merge commit, or add a follow-up commit on the detached HEAD). Then finish with `git commit --no-edit` (or `git merge --continue`).
@@ -137,17 +137,24 @@ Tell the user, briefly:
 - what was verified (builds/tests run and their results) and what wasn't
 - **merge conflicts**: "none", or one line per file with how it was resolved. Put any **risky** resolution first and explain clearly what could regress and what to check.
 - **local sync**: whether the main checkout was fast-forwarded and rebuilt (they can `/reload` in game now), whether their uncommitted work was stashed and restored cleanly, and any problem from step 6 (diverged `main`, pop conflicts with the stash name, build failure, junction issue).
-- **guides**: whether step 8's route rebuild was started (it runs in the background), or "not needed".
+- **guides**: the Guide routes run on GitHub Actions (link it) that step 8 is waiting on, or "not needed" when no routing input changed.
 
-## 8. Rebuild the guides in the background (when routing inputs changed)
+## 8. Pull in the rebuilt guides when GitHub Actions finishes
 
-Only after step 7's report, and only if the change affects what the router plans (questdb, `quest_notes.json`, `nq_src/Router.lua`/`Travel.lua`/`Data.lua`, walk costs). Use a fresh worktree off the new `origin/main` with its own unique branch, `work/<slug>-routes`:
+Only after step 7's report. A push to main that changes what the router plans with (`data/**` other than the routes, `nq_src/Router.lua`/`Travel.lua`/`Data.lua`/`Core.lua`/`Simulate.lua`, `tools/build_routes.py`/`build_nq.py`/`qdb.py`) starts the **Guide routes** workflow by itself: 20 runners build one guide each, then a job checks them and commits them to main as `github-actions[bot]` ("Guide routes rebuilt for <sha>"). A newer such push cancels an older run. Nothing runs on this machine.
+
+Find the run for the merge you pushed and wait for it in the background, never in the foreground. The user's other requests come first:
 
 ```bash
-git -C "$REPO" fetch origin
-RWT=C:/Users/Eric/Projects/NoobQuest-worktrees/$SLUG-routes
-git -C "$REPO" worktree add -b "work/$SLUG-routes" "$RWT" origin/main
-cd "$RWT" && python tools/build_nq.py && python tools/build_routes.py   # run in the background
+MERGE=$(git -C "$REPO" rev-parse origin/main)   # the merge SHA from step 4
+RUN=$(gh run list --workflow routes.yml --commit "$MERGE" --json databaseId -q '.[0].databaseId')   # may take ~10 s to appear
+gh run watch "$RUN" --exit-status > /dev/null   # run in the background; you're told when it exits
 ```
 
-Don't wait in the foreground, and don't block the user: answer their other requests while it runs. When it finishes, check every guide reaches its level, run `test_nq.py` and `check_routes.py`, commit the routes ("Guide routes rebuilt: <why>"), and then run steps 3–6 for that branch. If main changed routing inputs again in the meantime, rerun the rebuild on the merged result rather than taking either side's routes. Then report in a line or two: hours per guide, quests added or dropped, and the merge SHA.
+When it exits:
+
+- **Success**: run step 6 again (fast-forward the main checkout, `build_nq.py`, junction check), so the user's repo and addon have the new guides after `/reload`. Report in a line or two: the bot's commit, and the hours and quest counts from the run summary (`gh run view "$RUN"`).
+- **Cancelled** (a newer push to main started its own run) or the commit job says main changed the route inputs: watch the newest Guide routes run on main instead.
+- **Failed**: report the failing job and its log tail (`gh run view "$RUN" --log-failed | tail -40`). Don't rebuild locally.
+
+If no run appeared, no routing input changed, so there's nothing to pull. `gh workflow run routes.yml` starts one by hand on main.

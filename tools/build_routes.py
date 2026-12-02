@@ -3,8 +3,8 @@ route on every core. A thin wrapper: it loads the Lua into LuaJIT (lupa), stubs 
 at load time, calls NoobQuest.Sim.Build and writes data/route_<F>_<race>[_D].json (rows in the addon's NQ.Route
 format). No routing logic lives here. Then python -I build_nq.py packs them into Data/Route_*.lua.
 
-Usage: python -I build_routes.py [--lns 30] [--jobs N] [--only Orc,Human] [--no-dungeons] [--to 60] [--suffix _try]
-       [--debug]   (--suffix writes experiment files build_nq.py ignores; --debug prints the router's [route] lines)
+Usage: python -I build_routes.py [--lns 30] [--jobs N] [--only Orc,Human] [--no-dungeons | --dungeons-only] [--to 60]
+       [--suffix _try] [--debug]   (--suffix writes experiment files build_nq.py ignores; --debug prints the router's [route] lines)
 """
 import json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -89,12 +89,12 @@ def main():
     lns, jobs_n, to = int(opt('--lns', 30)), int(opt('--jobs', os.cpu_count() or 4)), float(opt('--to', 60))
     only = [x for x in opt('--only', '').split(',') if x]
     suffix, debug = opt('--suffix', ''), '--debug' in args
-    variants = [False] if '--no-dungeons' in args else [False, True]
+    variants = [False] if '--no-dungeons' in args else [True] if '--dungeons-only' in args else [False, True]
     # dungeon routes plan two alternatives per window: start them first so they do not finish last
     code = {f: sources(f) for f in ('H', 'A')}
     jobs = [(f, r, d, lns, to, debug, code[f]) for d in reversed(variants) for f, r in RACES if not only or r in only]
     print(f'{len(jobs)} routes, {jobs_n} at a time, ruin-and-recreate {lns} per plan', flush=True)
-    t0 = time.time()
+    t0, failed = time.time(), False
     with ProcessPoolExecutor(jobs_n) as ex:
         futs = {ex.submit(build, j): j for j in jobs}
         for fu in as_completed(futs):
@@ -102,13 +102,14 @@ def main():
             try:
                 tag, out = fu.result()
             except Exception as e:
-                print(f'{j[1]}{"_D" if j[2] else ""}: FAILED {e}', flush=True); continue
+                print(f'{j[1]}{"_D" if j[2] else ""}: FAILED {e}', flush=True); failed = True; continue
             path = os.path.join(ROOT, 'data', f"route_{j[0]}_{tag}{suffix}.json")
             json.dump(out, open(path, 'w'), separators=(',', ':'))
             print(f"{tag:12s} level {out['level']:.2f} in {out['hours']:.1f} h, {out['quests']} quests, grind {out['grindMinutes']:.0f} min, "
                   f"{out['windows']} plans, ruin-and-recreate kept {out['lnsKept']} of {out['lnsTried']}, cpu {out['cpu']:.0f}s, "
                   f"walks {walk_share(out['walks'])}", flush=True)
     print(f'done in {(time.time() - t0) / 60:.1f} min')
+    if failed: sys.exit(1)
 
 
 if __name__ == '__main__':
