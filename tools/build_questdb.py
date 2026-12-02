@@ -467,6 +467,17 @@ def finds_turnin_npc(txt, enders):
 _RT = os.path.join(ROOT, 'data', 'questie_runtime.json')
 RUNTIME = json.load(open(_RT, encoding='utf-8')) if os.path.exists(_RT) else {'hidden': {}, 'fixes': {'H': {}, 'A': {}}}
 
+# Hand-checked prerequisites QuestieDB lacks (data/quest_prereqs.json, quest id -> its preQuestSingle): new Forever
+# chains often come with none, so the router offers a later step before the game does. Applied on top of Questie's
+# own fixes for both factions.
+_PRE = os.path.join(ROOT, 'data', 'quest_prereqs.json')
+PREREQS = {k: v for k, v in json.load(open(_PRE, encoding='utf-8')).items() if not k.startswith('_')} \
+    if os.path.exists(_PRE) else {}
+for _fac in ('H', 'A'):
+    _fx = RUNTIME['fixes'].setdefault(_fac, {})
+    for _qid, _pre in PREREQS.items():
+        _fx[_qid] = dict(_fx.get(_qid, {}), preQuestSingle=_pre['preQuestSingle'], preQuestGroup=None)
+
 
 def gate(q, QF):
     """when Questie offers a quest, beyond level and prerequisites (QuestieDB.IsDoable):
