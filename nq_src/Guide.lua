@@ -484,9 +484,17 @@ function G.Refresh()
 		end
 	end
 	if G.mode == "live" then
-		-- drop satisfied steps; re-plan when the list runs out
-		local keep = {}
-		for _, s in ipairs(G.steps) do if not satisfied(s) then keep[#keep + 1] = s end end
+		-- drop satisfied steps; re-plan when the list runs out. A quest not picked up yet reads as "not in the log",
+		-- which satisfied() takes as abandoned: its objective, cave and buy steps stay while its accept is still ahead
+		-- (dropping them left only "Accept" and "Turn in", and accepting never brought the kills back)
+		local pending, keep = {}, {}
+		for _, s in ipairs(G.steps) do if s[1] == STEP.ACCEPT and not satisfied(s) then pending[s[2]] = true end end
+		for _, s in ipairs(G.steps) do
+			local t = s[1]
+			if not satisfied(s) or (pending[s[2]] and (t == STEP.OBJ or t == STEP.GO or t == STEP.BUY)) then
+				keep[#keep + 1] = s
+			end
+		end
 		G.steps = keep
 		if #keep == 0 and not NQ.Router.Busy() then G.Replan() end
 	end

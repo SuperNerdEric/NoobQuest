@@ -357,6 +357,32 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('collapsed log header:', _col)
 if not _col.startswith('ok'): sys.exit(1)
 
+# quests not picked up yet keep their objective steps in a live plan: "not in the log" must not read as done before
+# the accept (Slay the Spitelash / Skulk Rock Clean-up showed only Accept and Turn in, the kills were dropped)
+_pend = L.execute('''
+local NQ, STEP = NoobQuest, NoobQuest.STEP
+local G = NQ.Guide
+G.ForceReroute()
+for _ = 1, 400 do if not NQ.Router.Busy() then break end runTimers(1) end
+G.Refresh(); G.Refresh()
+local acc, work = {}, {}
+for _, s in ipairs(G.steps) do
+	if s[1] == STEP.ACCEPT then acc[s[2]] = true
+	elseif s[1] == STEP.OBJ or s[1] == STEP.BUY then work[s[2]] = true end
+end
+local kept, lost = 0, {}
+for id in pairs(acc) do
+	local q = NQ.Q[id]
+	if q and #(q[NQ.F.OBJ] or {}) > 0 then
+		if work[id] then kept = kept + 1 else lost[#lost + 1] = q[NQ.F.NAME] end
+	end
+end
+if kept == 0 and #lost == 0 then return "no planned quest with objectives to check (" .. #G.steps .. " steps)" end
+return (#lost == 0 and "ok" or ("objective steps dropped before the accept: " .. table.concat(lost, ", "))) .. " | " .. kept .. " quests keep theirs"
+''')
+print('steps before the accept:', _pend)
+if not _pend.startswith('ok'): sys.exit(1)
+
 # Escape menu: our button goes under Options/Shop, the buttons below it move down and the menu grows by one row
 # per layout (a second layout must not grow it again)
 _menu = L.execute('''
