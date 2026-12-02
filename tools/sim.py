@@ -7,7 +7,7 @@ Guide source = RXP guide text plus optional sim comments (stripped on packaging)
   --sim grind=<minutes>  explicit grind/kill-on-the-way minutes at this point
   --sim skip             ignore XP of the step (e.g. optional elite)
   --sim mounted          from here on travel at mount speed
-Model (see PROGRESS.md): quest XP w/ classic penalty; mob XP Forever formula; objective kills
+Model: quest XP w/ classic penalty; mob XP Forever formula; objective kills
 from objectivesText numbers (default 8, drops x1.7); travel = straight-line * 1.35 / speed;
 en-route kills: 0.6 mob per travel-minute at (level-3); same-zone .goto only (zone changes use
 --sim travel=<min> or .fly/.hs steps).
