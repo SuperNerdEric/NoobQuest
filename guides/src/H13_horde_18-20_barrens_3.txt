@@ -1,0 +1,144 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 12-20
+#name 18-20 The Barrens (Part 3)
+#displayname 18-20 The Barrens (Part 3)
+#next 20-22 Stonetalon (Part 2)
+
+step
+    .goto 1413,52.2,31.0
+    .target Sergra Darkthorn
+    >>At the Crossroads, talk to |cRXP_FRIENDLY_Sergra Darkthorn|r, |cRXP_FRIENDLY_Thork|r and |cRXP_FRIENDLY_Mankrik|r
+    .accept 881 >> Accept Echeyakee
+    .accept 6541 >> Accept Report to Kadrak
+    .accept 4921 >> Accept Lost in Battle
+    .target +Thork
+    .target +Mankrik
+step
+    .goto 1413,51.9,30.5
+    .home >> Set your Hearthstone at the Crossroads
+step
+    .goto 1413,55.9,17.2
+    >>Go north to Echeyakee's lair. Use the horn to call |cRXP_ENEMY_Echeyakee|r and kill it
+    .complete 881,1
+    .mob Echeyakee
+step
+    .goto 1413,56.5,7.5
+    >>Continue north to the Venture Co. drill site. Click |cRXP_PICK_Wizzlecrank's Shredder|r
+    .accept 858 >> Accept Ignition
+step
+    .goto 1413,56.3,8.6
+    >>Kill |cRXP_ENEMY_Supervisor Lugwizzle|r (18) for the Ignition Key. Pull the workers around him first
+    .complete 858,1
+    .mob Supervisor Lugwizzle
+step
+    .goto 1413,56.5,7.5
+    >>Use the key on the shredder, then protect Wizzlecrank until he gets out of the drill site
+    .turnin 858 >> Turn in Ignition
+    .accept 863 >> Accept The Escape
+    .complete 863,1
+step
+    .goto 1413,48.1,5.4
+    .target Kadrak
+    >>Go west to |cRXP_FRIENDLY_Kadrak|r at the Mor'shan watch tower
+    .turnin 6541 >> Turn in Report to Kadrak
+    .turnin 6542 >> Turn in Report to Kadrak
+step
+    .goto 1413,38.9,14.5
+    >>Go south-west to the harpy roosts. Kill |cRXP_ENEMY_Witchwing Slayers|r for |cRXP_LOOT_Harpy Lieutenant Rings|r
+    .complete 875,1
+    .mob Witchwing Slayer
+step
+    #optional
+    .goto 1413,42.0,11.4
+    .target Walton
+    >>|cRXP_WARN_Optional:|r |cRXP_FRIENDLY_Walton|r's Trouble in the Valley sends you after Corporal Adamore (18) nearby
+    .accept 95621 >> Accept Trouble in the Valley
+    .complete 95621,1
+    .turnin 95621 >> Turn in Trouble in the Valley
+    --sim skip
+step
+    .hs >> Hearth to the Crossroads
+step
+    .goto 1413,52.2,31.0
+    .target Sergra Darkthorn
+    .turnin 881 >> Turn in Echeyakee
+    .accept 905 >> Accept The Angry Scytheclaws
+    .target +Darsok Swiftdagger
+    .turnin 875 >> Turn in Harpy Lieutenants
+    +|cRXP_WARN_Skip Serena Bloodfeather (20)|r
+step
+    .goto 1413,52.4,36.7
+    >>Go south. Kill |cRXP_ENEMY_Sunscale Scytheclaws|r for their feathers and |cRXP_LOOT_Intact Raptor Horns|r, and use the feathers on the three nests. |cRXP_WARN_A level 41 elite Dark Rider can pass here - keep clear|r
+    .complete 905,1
+    .complete 905,2
+    .complete 905,3
+    .complete 865,1
+    .mob Sunscale Scytheclaw
+step
+    .goto 1413,49.3,50.3
+    >>Continue south past the Stagnant Oasis. Find the |cRXP_FRIENDLY_Beaten Corpse|r east of the road
+    .complete 4921,1
+step
+    .goto 1413,44.5,59.1
+    .target Omusa Thunderhorn
+    >>Follow the road south to Camp Taurajo. Get the flight path, then talk to |cRXP_FRIENDLY_Mangletooth|r
+    .fp Camp Taurajo >> Get the Camp Taurajo flight path
+    .accept 5052 >> Accept Blood Shards of Agamaggan
+    .target +Mangletooth
+step
+    .goto 1413,47.5,53.0
+    >>Go north-east to the Bristleback camps. Kill |cRXP_ENEMY_Bristleback Water Seekers|r (16-17) at the edge until one drops a |cRXP_LOOT_Blood Shard|r. |cRXP_WARN_Razormane Raiders (16-19) also patrol here - pull carefully|r
+    .complete 5052,1
+    .mob Bristleback Water Seeker
+step
+    #optional
+    .xp <19,1
+    .goto 1413,44.5,59.3
+    .target Mangletooth
+    >>|cRXP_WARN_Level 19+ only:|r Tribes at War needs Bristleback Thornweavers (18-19) and Geomancers (19-20)
+    .accept 878 >> Accept Tribes at War
+    --sim skip
+step
+    #optional
+    .goto 1413,47.5,53.0
+    .complete 878,1
+    .complete 878,2
+    .complete 878,3
+    .isOnQuest 878
+    --sim skip
+step
+    .goto 1413,44.5,59.3
+    .target Mangletooth
+    .turnin 5052 >> Turn in Blood Shards of Agamaggan
+step
+    #optional
+    .goto 1413,44.5,59.3
+    .target Mangletooth
+    .turnin 878 >> Turn in Tribes at War
+    .isQuestComplete 878
+step
+    .goto 1413,44.5,59.1
+    .target Omusa Thunderhorn
+    .fly Crossroads >> Fly to the Crossroads
+step
+    .goto 1413,52.0,31.6
+    .target Mankrik
+    .turnin 4921 >> Turn in Lost in Battle
+    .accept 95774 >> Accept Her Name Is Olgra
+    +|cRXP_WARN_Her Name Is Olgra needs Razormane Raiders (16-19) south of the Crossroads - do it if you are 20+, otherwise abandon it|r
+    .target +Sergra Darkthorn
+    .turnin 905 >> Turn in The Angry Scytheclaws
+step
+    .goto 1413,51.5,30.3
+    .target Devrak
+    .fly Ratchet >> Fly to Ratchet
+step
+    .goto 1413,63.0,37.2
+    .target Sputtervalve
+    .turnin 863 >> Turn in The Escape
+    .target +Mebok Mizzyrix
+    .turnin 865 >> Turn in Raptor Horns

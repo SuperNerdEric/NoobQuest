@@ -1,0 +1,153 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 20-30
+#name 26-27 Ashenvale, Needles & Barrens
+#displayname 26-27 Ashenvale, Needles & Barrens
+#next 27-29 Thousand Needles West
+
+step
+    #completewith next
+    +|cRXP_WARN_From level 25, spread-out beasts and single named monsters can be one level above you. Pull them alone at full health. Camps of humanoids still wait until you are their level.|r
+step
+    .goto 1456,47.0,49.8
+    .target Tal
+    .fly Splintertree >> In Thunder Bluff, fly to Splintertree Post
+step
+    .goto 1440,56.5,63.5
+    >>Ride west along the road to the Foulweald furbolg camp. Clear the furbolgs (23-25) around the totem mound, then place |cRXP_PICK_Karang's Banner|r on it. Kill the waves of furbolgs before they reach the banner, then kill |cRXP_ENEMY_Chief Murgut|r (26) and loot his totem. |cRXP_WARN_Oakpaw (27, rare) wanders the camp - avoid him|r
+    .complete 6621,1
+    .mob Chief Murgut
+    .mob Foulweald Warrior
+    .mob Foulweald Totemic
+    .isOnQuest 6621
+step
+    .goto 1440,73.2,61.6
+    .target Vhulgra
+    .fly Zoram'gar >> Ride back to Splintertree Post and fly to Zoram'gar Outpost
+step
+    .goto 1440,11.9,34.5
+    .target Karang Amakkar
+    .turnin 6621 >> Turn in King of the Foulweald
+    .isOnQuest 6621
+step
+    .goto 1440,12.2,33.8
+    .target Andruk
+    .fly Freewind Post >> Fly to Freewind Post
+step
+    .goto 1441,44.6,50.3
+    .target Hagar Lightninghoof
+    >>At Freewind Post, talk to |cRXP_FRIENDLY_Hagar Lightninghoof|r
+    .accept 4821 >> Accept Alien Egg
+step
+    .goto 1441,48.8,53.9
+    >>Go down the lift and south-east. Find the |cRXP_PICK_Alien Egg|r. |cRXP_WARN_Pesterhide Hyenas (26-27) roam in packs of two - pull them away one at a time. Needles Cougars (27-28) prowl further out|r
+    .complete 4821,1
+step
+    .goto 1441,44.6,50.3
+    .target Hagar Lightninghoof
+    .turnin 4821 >> Turn in Alien Egg
+    .accept 4865 >> Accept Serpent Wild
+    +|cRXP_WARN_Serpent Wild is a delivery to Whitereach Post in western Thousand Needles - you go there in the next part|r
+step
+    .goto 1441,45.1,49.1
+    .target Nyse
+    .fly Camp Taurajo >> Fly to Camp Taurajo
+step
+    .goto 1413,49.0,86.3
+    .target Feegly the Exiled
+    >>Ride south past Bael Modan to |cRXP_FRIENDLY_Feegly the Exiled|r on the hill east of the dig. |cRXP_WARN_He is right next to Razorfen Kraul - do NOT go further south or east; the quilboar there are level 33-34 elites|r
+    .accept 857 >> Accept The Tear of the Moons
+step
+    .goto 1413,49.1,84.2
+    >>Go into the Bael'dun keep at the dig site. Open |cRXP_PICK_General Twinbraid's Strongbox|r for the |cRXP_LOOT_Tear of the Moons|r. |cRXP_WARN_Clear the soldiers and riflemen (23-25) on the way in; the Officers (26) are one level above you - avoid them or fight them alone at full health|r
+    .complete 857,1
+    .mob Bael'dun Officer
+step
+    .goto 1413,49.0,86.3
+    .target Feegly the Exiled
+    .turnin 857 >> Turn in The Tear of the Moons
+step
+    .xp 26 >> Isha Awak and Gerenzo are level 27, so be level 26 before them. If you are short, kill |cRXP_ENEMY_Bael'dun Soldiers|r and |cRXP_ENEMY_Riflemen|r (23-25) at the Bael Modan dig or |cRXP_ENEMY_Razormane Warfrenzies|r (24-25) at the camps to the west
+    .goto 1413,47.6,85.2
+    .mob Bael'dun Soldier
+    .mob Bael'dun Rifleman
+    .mob Razormane Warfrenzy
+step
+    .goto 1413,44.5,59.1
+    .target Omusa Thunderhorn
+    >>Ride back north to Camp Taurajo
+    .fly Ratchet >> Fly to Ratchet
+step
+    .goto 1413,65.8,43.9
+    .target Mahren Skyseer
+    >>Walk south down the coast road to |cRXP_FRIENDLY_Mahren Skyseer|r
+    .accept 873 >> Accept Isha Awak
+step
+    .goto 1413,64.4,50.7
+    >>Swim out to sea south of Mahren. Kill |cRXP_ENEMY_Isha Awak|r (27), a large sea creature, for its heart. |cRXP_WARN_Fight it at full health and watch your breath bar|r
+    .complete 873,1
+    .mob Isha Awak
+step
+    .goto 1413,65.8,43.9
+    .target Mahren Skyseer
+    .turnin 873 >> Turn in Isha Awak
+step
+    .goto 1413,63.1,37.2
+    .target Bragok
+    .fly Sun Rock >> Walk back to Ratchet and fly to Sun Rock Retreat
+step
+    .goto 1442,47.2,61.2
+    .target Maggran Earthbinder
+    .accept 6282 >> Accept Harpies Threaten
+step
+    .goto 1442,32.0,62.0
+    >>Ride west to the harpy roosts. Kill 7 each of |cRXP_ENEMY_Bloodfury Harpies|r and |cRXP_ENEMY_Ambushers|r (23-24) here, then go south to around 32,69 for 7 |cRXP_ENEMY_Slayers|r and 7 |cRXP_ENEMY_Roguefeathers|r (25-26). |cRXP_WARN_Elite "Primordial Anomalies" (25) gather near the southern roost - pull harpies away from them. Bloodfury Ripper (26, elite) patrols alone - let her pass|r
+    .complete 6282,1
+    .complete 6282,2
+    .complete 6282,3
+    .complete 6282,4
+    .mob Bloodfury Harpy
+    .mob Bloodfury Ambusher
+    .mob Bloodfury Slayer
+    .mob Bloodfury Roguefeather
+step
+    .goto 1442,47.2,61.2
+    .target Maggran Earthbinder
+    >>Return to Sun Rock Retreat
+    .turnin 6282 >> Turn in Harpies Threaten
+    +|cRXP_WARN_Skip Bloodfury Bloodline - Bloodfury Ripper is an elite|r
+step
+    .goto 1442,59.0,62.6
+    .target Ziz Fizziks
+    >>Ride east to Windshear Crag. Talk to |cRXP_FRIENDLY_Ziz Fizziks|r
+    .accept 1096 >> Accept Gerenzo Wrenchwhistle
+step
+    .goto 1442,63.5,40.0
+    >>Go north to the Windshear Mine. Kill |cRXP_ENEMY_Gerenzo Wrenchwhistle|r (27) at the mine and take his mechanical arm. The goblins around him (20-22) are easy. |cRXP_WARN_A level 40 Compact Harvest Reaper is near the mine - stay well away from it|r
+    .complete 1096,1
+    .mob Gerenzo Wrenchwhistle
+step
+    .goto 1442,66.5,45.5
+    >>Go east to the Venture Co. copter pad. Use the |cRXP_PICK_Toxic Fogger|r on it. The goblins around it (18-21) are easy
+    .complete 1086,1
+step
+    .goto 1442,59.0,62.6
+    .target Ziz Fizziks
+    >>Ride back south to |cRXP_FRIENDLY_Ziz Fizziks|r
+    .turnin 1096 >> Turn in Gerenzo Wrenchwhistle
+step
+    .goto 1442,45.1,59.8
+    .target Tharm
+    >>Ride back to Sun Rock Retreat
+    .fly Thunder Bluff >> Fly to Thunder Bluff
+step
+    .goto 1456,22.8,20.9
+    .target Apothecary Zamah
+    .turnin 1086 >> Turn in The Flying Machine Airport
+step
+    .goto 1456,47.0,49.8
+    .target Tal
+    .fly Freewind Post >> Fly to Freewind Post

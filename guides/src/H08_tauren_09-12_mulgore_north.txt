@@ -1,0 +1,163 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 01-12 Starting Zones
+#name 9-12 Mulgore North (Tauren)
+#displayname 8-12 Mulgore (North)
+#next 9-11 Durotar South (Tauren)
+
+step
+    .goto 1412,46.5,64.9
+    .target Ruul Eagletalon
+    >>In Bloodhoof Village, talk to |cRXP_FRIENDLY_Ruul Eagletalon|r
+    .accept 743 >> Accept Dangers of the Windfury
+step
+    .goto 1412,51.0,49.0
+    >>Go north. Kill |cRXP_ENEMY_Prairie Stalkers|r and |cRXP_ENEMY_Flatland Cougars|r for claws, a |cRXP_LOOT_Flatland Cougar Femur|r, and a |cRXP_LOOT_Swoop Gizzard|r from |cRXP_ENEMY_Swoops|r. Pull one at a time
+    .complete 756,1
+    .complete 756,2
+    .complete 766,2
+    .complete 766,4
+    .mob Prairie Stalker
+    .mob Flatland Cougar
+    .mob Swoop
+step
+    .goto 1412,47.5,63.6
+    .target Mull Thunderhorn
+    >>Return to Bloodhoof
+    .turnin 756 >> Turn in Thunderhorn Totem
+    .accept 758 >> Accept Thunderhorn Cleansing
+    .target +Maur Raincaller
+    .turnin 766 >> Turn in Mazzranache
+step
+    .goto 1412,44.2,51.1
+    >>Use the totem at the |cRXP_PICK_Thunderhorn Water Well|r north of the village
+    .complete 758,1
+step
+    .goto 1412,33.1,54.8
+    >>Go west to the Bael'dun dig site. Kill |cRXP_ENEMY_Bael'dun Diggers|r and |cRXP_ENEMY_Appraisers|r for |cRXP_LOOT_Prospector's Picks|r, then destroy them at the |cRXP_PICK_Forge|r
+    .complete 746,1
+    .mob Bael'dun Digger
+    .mob Bael'dun Appraiser
+step
+    .goto 1412,34.5,48.0
+    >>Kill |cRXP_ENEMY_Windfury Harpies|r and |cRXP_ENEMY_Wind Witches|r in the hills north of the dig for |cRXP_LOOT_Windfury Talons|r
+    .complete 743,1
+    .mob Windfury Harpy
+    .mob Windfury Wind Witch
+step
+    .goto 1412,34.3,43.3
+    .target Seer Wiserunner
+    >>Talk to |cRXP_FRIENDLY_Seer Wiserunner|r
+    .turnin 772 >> Turn in Rite of Vision
+    .accept 773 >> Accept Rite of Wisdom
+step
+    .goto 1412,46.7,63.4
+    .target Baine Bloodhoof
+    >>Hearth to Bloodhoof Village
+    .turnin 746 >> Turn in Dwarven Digging
+    .target +Mull Thunderhorn
+    .turnin 758 >> Turn in Thunderhorn Cleansing
+    .accept 759 >> Accept Wildmane Totem
+    .target +Ruul Eagletalon
+    .turnin 743 >> Turn in Dangers of the Windfury
+    .target +Brave Wildrunner
+    .accept 99080 >> Accept Drive Them Out
+step
+    .goto 1412,57.7,45.8
+    >>Go north-east to the Venture Co. mine. Kill |cRXP_ENEMY_Venture Co. Workers|r and |cRXP_ENEMY_Supervisors|r outside and inside. Collect Fizsprocket's notes inside if you have that quest
+    .complete 764,1
+    .complete 764,2
+    .mob Venture Co. Worker
+    .mob Venture Co. Supervisor
+step
+    .goto 1412,52.9,43.8
+    >>Kill |cRXP_ENEMY_Prairie Wolf Alphas|r west of the mine for |cRXP_LOOT_Prairie Alpha Teeth|r
+    .complete 759,1
+    .mob Prairie Wolf Alpha
+step
+    .goto 1412,57.0,34.5
+    .target Lorekeeper Raintotem
+    >>Go north to Red Rocks. Talk to |cRXP_FRIENDLY_Lorekeeper Raintotem|r
+    .accept 833 >> Accept A Sacred Burial
+step
+    .goto 1412,58.1,30.8
+    >>Kill |cRXP_ENEMY_Bristleback Interlopers|r at Red Rocks
+    .complete 833,1
+    .mob Bristleback Interloper
+step
+    .goto 1412,58.3,30.7
+    .target Ancestral Spirit
+    >>Speak with the |cRXP_FRIENDLY_Ancestral Spirit|r at the top of Red Rocks
+    .turnin 773 >> Turn in Rite of Wisdom
+    .accept 775 >> Accept Journey into Thunder Bluff
+step
+    .goto 1412,57.0,34.5
+    .target Lorekeeper Raintotem
+    .turnin 833 >> Turn in A Sacred Burial
+step
+    .goto 1412,42.7,25.0
+    >>Go west to the |cRXP_PICK_Wildmane Water Well|r. Hold the alpha teeth; the cleansing comes next
+    .complete 759,1
+step
+    .goto 1412,47.5,63.6
+    .target Mull Thunderhorn
+    >>Return to Bloodhoof Village
+    .turnin 759 >> Turn in Wildmane Totem
+    .accept 760 >> Accept Wildmane Cleansing
+    .target +Morin Cloudstalker
+    .turnin 764 >> Turn in The Venture Co.
+step
+    .goto 1412,42.7,25.0
+    >>Use the totem at the |cRXP_PICK_Wildmane Water Well|r
+    .complete 760,1
+step
+    .goto 1412,47.5,63.6
+    .target Mull Thunderhorn
+    .turnin 760 >> Turn in Wildmane Cleansing
+    .accept 98435 >> Accept Thunderhorn's Report
+step
+    #completewith next
+    .zone Thunder Bluff >> Ride the lift up into Thunder Bluff
+step
+    .goto 1456,60.3,51.7
+    .target Cairne Bloodhoof
+    >>Talk to |cRXP_FRIENDLY_Cairne Bloodhoof|r on the central rise
+    .turnin 775 >> Turn in Journey into Thunder Bluff
+    .turnin 98430 >> Turn in The Longwalkers
+step
+    .goto 1456,78.6,28.6
+    .target Arch Druid Hamuul Runetotem
+    >>Talk to |cRXP_FRIENDLY_Arch Druid Hamuul Runetotem|r on Elder Rise
+    .turnin 98435 >> Turn in Thunderhorn's Report
+step
+    .trainer >> Train your class spells in Thunder Bluff. Get the flight path
+step
+    .goto 1412,63.8,62.6
+    >>Go east to the Galak camp. Kill |cRXP_ENEMY_Galak Centaurs|r and |cRXP_ENEMY_Outrunners|r, then |cRXP_ENEMY_Herak the Pillager|r (11). Pull Herak alone
+    .complete 99080,1
+    .complete 99080,2
+    .complete 99080,3
+    .mob Galak Centaur
+    .mob Galak Outrunner
+    .mob Herak the Pillager
+step
+    .goto 1412,46.7,63.4
+    .target Baine Bloodhoof
+    .turnin 99080 >> Turn in Drive Them Out
+step
+    #optional
+    .xp <11,1
+    .goto 1412,61.2,49.3
+    >>|cRXP_WARN_Level 11+ only:|r Morin Cloudstalker's last quest, Supervisor Fizsprocket (12), is deep in the Venture Co. mine. Skip it if you are under 11
+    --sim skip
+step
+    #completewith next
+    .zone The Barrens >> Leave Mulgore through the east gate. Follow the road to the Crossroads, then north to Orgrimmar. |cRXP_WARN_Stay on the road - the Barrens mobs beside it are 10-14|r
+step
+    .goto 1413,51.5,30.3
+    .target Devrak
+    >>Get the Crossroads flight path on the way
+    .fp Crossroads >> Get the Crossroads flight path

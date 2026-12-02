@@ -1,0 +1,151 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 12-20
+#name 18-20 Westfall (Part 2)
+#displayname 16-19 Westfall (Part 2)
+#next 17-20 Darkshore (Safe)
+
+step
+    .goto 1453,71.3,72.2
+    .target Dungar Longdrink
+    .fly Sentinel Hill >> Fly to Sentinel Hill from Stormwind
+step
+    .goto 1436,57.0,47.2
+    .target Quartermaster Lewis
+    .turnin 6285 >> Turn in Return to Lewis
+step
+    .goto 1436,56.3,47.5
+    .target Gryan Stoutmantle
+    >>Talk to |cRXP_FRIENDLY_Gryan Stoutmantle|r at the top of the tower
+    .accept 65 >> Accept The Defias Brotherhood
+    .accept 13 >> Accept The People's Militia
+step
+    .goto 1436,54.0,53.0
+    .target Scout Galiaan
+    >>Talk to |cRXP_FRIENDLY_Scout Galiaan|r and |cRXP_FRIENDLY_Alba Fairmoon|r at the foot of the hill
+    .accept 153 >> Accept Red Leather Bandanas
+    .accept 92745 >> Accept The State of the Mines
+    .target +Alba Fairmoon
+step
+    #completewith Moonbrook
+    >>Kill |cRXP_ENEMY_Defias|r anywhere in Westfall for |cRXP_LOOT_Red Leather Bandanas|r
+    .complete 153,1
+step
+    .goto 1436,52.5,53.0
+    .target Alba Fairmoon
+    .accept 92747 >> Accept Moonbrook Espionage
+    .isQuestTurnedIn 92745
+step
+    #label Moonbrook
+    .goto 1436,44.0,68.0,40,0
+    .goto 1436,43.2,68.8
+    >>Go south to Moonbrook. Kill |cRXP_ENEMY_Defias Pillagers|r and |cRXP_ENEMY_Defias Looters|r around the town. |cRXP_WARN_Do not go near the Deadmines entrance building in the middle of town|r
+    .complete 13,1
+    .complete 13,2
+    .mob Defias Pillager
+    .mob Defias Looter
+step
+    .goto 1436,43.2,68.8
+    >>Loot |cRXP_PICK_Suspicious Crates|r in Moonbrook for |cRXP_LOOT_Suspicious Industrial Supplies|r
+    .complete 92747,1
+    .isOnQuest 92747
+step
+    .goto 1436,30.0,48.0
+    >>Go north-west to the Gold Coast Quarry. Kill |cRXP_ENEMY_Riverpaw Miners|r. |cRXP_WARN_Stay away from the coast - the murlocs there are level 15-19|r
+    .complete 92745,2
+    .mob Riverpaw Miner
+step
+    .goto 1436,56.3,47.5
+    .target Gryan Stoutmantle
+    >>Return to Sentinel Hill
+    .turnin 13 >> Turn in The People's Militia
+step
+    #completewith Watchers
+    >>Kill |cRXP_ENEMY_Harvest Golems|r and |cRXP_ENEMY_Harvest Watchers|r you pass for Harvesting the Harvesters
+    .complete 92909,1
+    .complete 92909,2
+step
+    #label Watchers
+    .goto 1436,44.0,36.0,40,0
+    .goto 1436,52.0,24.0
+    >>Kill |cRXP_ENEMY_Harvest Watchers|r in the fields north of Sentinel Hill
+    .complete 9,1
+    .mob Harvest Watcher
+step
+    .goto 1436,45.3,20.0
+    >>Kill |cRXP_ENEMY_Kobold Diggers|r just inside the |cRXP_PICK_Jangolode Mine|r
+    .complete 92745,1
+    .mob Kobold Digger
+step
+    .goto 1436,56.0,31.2
+    .target Farmer Saldean
+    >>Talk to |cRXP_FRIENDLY_Farmer Saldean|r and |cRXP_FRIENDLY_Ozwin Ironsprocket|r
+    .turnin 9 >> Turn in The Killing Fields
+    .turnin 92909 >> Turn in Harvesting the Harvesters
+    .target +Ozwin Ironsprocket
+step
+    .goto 1436,50.0,40.0
+    >>Finish |cRXP_LOOT_Red Leather Bandanas|r from Defias on the way back if needed
+    .complete 153,1
+step
+    .goto 1436,54.0,53.0
+    .target Scout Galiaan
+    .turnin 153 >> Turn in Red Leather Bandanas
+    .target +Alba Fairmoon
+    .turnin 92745 >> Turn in The State of the Mines
+step
+    .goto 1436,52.5,53.0
+    .target Alba Fairmoon
+    .turnin 92747 >> Turn in Moonbrook Espionage
+    .accept 92748 >> Accept Explosive Consultation
+    .isQuestComplete 92747
+step
+    #optional
+    +|cRXP_WARN_Skipped here: The Coast Isn't Clear and Keeper of the Flame (lighthouse) - their murlocs are level 18-19. People's Militia part 3 (level 17-18 Defias) is also left for later.|r
+step
+    .goto 1436,56.5,52.6
+    .target Thor
+    .fly Stormwind >> Fly to Stormwind
+step
+    .goto 1453,61.9,30.6
+    .target Sprite Jumpsprocket
+    >>Talk to |cRXP_FRIENDLY_Sprite Jumpsprocket|r in the Dwarven District
+    .turnin 92748 >> Turn in Explosive Consultation
+    .accept 92749 >> Accept A Dynamite Plan
+    .accept 92750 >> Accept Detonation at a Distance
+    .isOnQuest 92748
+step
+    .goto 1453,80.3,70.1
+    .target Jasper Fel
+    >>Talk to |cRXP_FRIENDLY_Jasper Fel|r in the Old Town
+    .turnin 92750 >> Turn in Detonation at a Distance
+    .accept 92751 >> Accept Detonation at a Distance
+    .isOnQuest 92750
+step
+    .goto 1453,61.9,30.6
+    .target Sprite Jumpsprocket
+    .turnin 92751 >> Turn in Detonation at a Distance
+    .isOnQuest 92751
+step
+    #optional
+    .goto 1453,61.9,30.6
+    .target Sprite Jumpsprocket
+    >>|cRXP_WARN_Optional:|r A Dynamite Plan needs 10 |cRXP_LOOT_Rough Dynamite|r (Engineering or the Auction House). If you have them, turn it in and accept the last part. Otherwise abandon it
+    .turnin 92749 >> Turn in A Dynamite Plan
+    .accept 92752 >> Accept Explosive Consultation
+    --sim skip
+step
+    #optional
+    +|cRXP_WARN_If you have the last Explosive Consultation, deliver it to Alba Fairmoon the next time you are at Sentinel Hill|r
+step
+    .goto 1453,57.7,47.9
+    .target Baros Alexston
+    >>Talk to |cRXP_FRIENDLY_Baros Alexston|r in Cathedral Square and |cRXP_FRIENDLY_Borgus Steelhand|r in the Dwarven District - both send letters to Auberdine, where you are going next
+    .accept 97926 >> Accept Making Do
+    .accept 97894 >> Accept Business in Auberdine
+    .target +Borgus Steelhand
+step
+    .trainer >> Train your class spells in Stormwind

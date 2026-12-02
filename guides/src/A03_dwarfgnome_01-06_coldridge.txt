@@ -1,0 +1,150 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 01-12 Starting Zones
+#name 1-5 Coldridge Valley (Dwarf/Gnome)
+#displayname 1-5 Coldridge Valley
+#defaultfor Dwarf/Gnome
+#next 5-9 Dun Morogh West (Dwarf/Gnome)
+
+step
+    #completewith next
+    +Safety-first guide: quests are ordered so the monsters you fight are low level for you. Elite quests are marked optional - skip them unless grouped.
+step
+    .goto 1426,29.9,71.2
+    .target Sten Stoutarm
+    >>Talk to |cRXP_FRIENDLY_Sten Stoutarm|r in front of Anvilmar
+    .accept 179 >> Accept Dwarven Outfitters
+step
+    #completewith Meat
+    >>Kill |cRXP_ENEMY_Rockjaw Troggs|r you pass, they will be a quest soon
+step
+    #label Meat
+    .goto 1426,30.0,75.0,40,0
+    .goto 1426,27.5,72.5
+    >>Kill |cRXP_ENEMY_Ragged Young Wolves|r. Loot their |cRXP_LOOT_Tough Wolf Meat|r
+    .complete 179,1
+    .mob Ragged Young Wolf
+step
+    .goto 1426,29.9,71.2
+    .target Sten Stoutarm
+    .turnin 179 >> Turn in Dwarven Outfitters
+    .accept 233 >> Accept Coldridge Valley Mail Delivery
+step
+    .goto 1426,29.7,71.2
+    .target Balir Frosthammer
+    .accept 170 >> Accept A New Threat
+step
+    .goto 1426,30.0,75.0,40,0
+    .goto 1426,27.5,72.5,40,0
+    .goto 1426,24.5,75.0
+    >>Kill |cRXP_ENEMY_Rockjaw Troggs|r and |cRXP_ENEMY_Burly Rockjaw Troggs|r south and west of Anvilmar
+    .complete 170,1
+    .complete 170,2
+    .mob Rockjaw Trogg
+    .mob Burly Rockjaw Trogg
+step
+    .goto 1426,29.7,71.2
+    .target Balir Frosthammer
+    .turnin 170 >> Turn in A New Threat
+step
+    .goto 1426,22.6,71.4
+    .target Talin Keeneye
+    >>Talk to |cRXP_FRIENDLY_Talin Keeneye|r at the camp to the west
+    .turnin 233 >> Turn in Coldridge Valley Mail Delivery
+    .accept 234 >> Accept Coldridge Valley Mail Delivery
+    .accept 183 >> Accept The Boar Hunter
+step
+    .goto 1426,21.0,72.0,40,0
+    .goto 1426,24.0,69.0
+    >>Kill |cRXP_ENEMY_Small Crag Boars|r
+    .complete 183,1
+    .mob Small Crag Boar
+step
+    .goto 1426,22.6,71.4
+    .target Talin Keeneye
+    .turnin 183 >> Turn in The Boar Hunter
+step
+    .goto 1426,25.1,75.7
+    .target Grelin Whitebeard
+    >>Talk to |cRXP_FRIENDLY_Grelin Whitebeard|r and |cRXP_FRIENDLY_Nori Pridedrift|r at the camp south of Anvilmar
+    .turnin 234 >> Turn in Coldridge Valley Mail Delivery
+    .accept 182 >> Accept The Troll Cave
+step
+    #completewith Whelps
+    >>Kill |cRXP_ENEMY_Frostmane Troll Whelps|r
+    .complete 182,1
+    .mob Frostmane Troll Whelp
+step
+    #label Whelps
+    .goto 1426,27.0,80.5
+    >>Finish the |cRXP_ENEMY_Frostmane Troll Whelps|r around the cave entrance
+    .complete 182,1
+    .mob Frostmane Troll Whelp
+step
+    .goto 1426,25.1,75.7
+    .target Grelin Whitebeard
+    .turnin 182 >> Turn in The Troll Cave
+    .accept 218 >> Accept The Stolen Journal
+step
+    .goto 1426,28.6,67.6
+    .target Felix Whindlebolt
+    >>Talk to |cRXP_FRIENDLY_Felix Whindlebolt|r north of Anvilmar
+    .accept 3361 >> Accept A Refugee's Quandary
+step
+    .goto 1426,20.9,76.1
+    >>Loot |cRXP_PICK_Felix's Box|r west of the camp
+    .complete 3361,1
+step
+    .goto 1426,22.8,80.0
+    >>Loot |cRXP_PICK_Felix's Chest|r
+    .complete 3361,2
+step
+    .goto 1426,26.3,79.3
+    >>Loot |cRXP_PICK_Felix's Bucket of Bolts|r
+    .complete 3361,3
+step
+    .goto 1426,30.5,80.2
+    >>Go to the back of the troll cave. Kill |cRXP_ENEMY_Grik'nir the Cold|r and loot |cRXP_LOOT_Grelin Whitebeard's Journal|r. Pull the whelps before him
+    .complete 218,1
+    .mob Grik'nir the Cold
+step
+    .goto 1426,25.1,75.7
+    .target Grelin Whitebeard
+    .turnin 218 >> Turn in The Stolen Journal
+    .accept 282 >> Accept Senir's Observations
+step
+    .goto 1426,25.0,76.0
+    .target Nori Pridedrift
+    .accept 3364 >> Accept Scalding Mornbrew Delivery
+step
+    .goto 1426,28.8,66.4
+    .target Durnan Furcutter
+    >>Run the mug to |cRXP_FRIENDLY_Durnan Furcutter|r inside Anvilmar quickly - it goes cold
+    .turnin 3364 >> Turn in Scalding Mornbrew Delivery
+    .accept 3365 >> Accept Bring Back the Mug
+step
+    .goto 1426,28.6,67.6
+    .target Felix Whindlebolt
+    .turnin 3361 >> Turn in A Refugee's Quandary
+step
+    .goto 1426,25.0,76.0
+    .target Nori Pridedrift
+    .turnin 3365 >> Turn in Bring Back the Mug
+step
+    .goto 1426,33.9,72.2
+    .target Hands Springsprocket
+    >>Talk to |cRXP_FRIENDLY_Hands Springsprocket|r at the tunnel east of Anvilmar
+    .accept 2160 >> Accept Supplies to Tannok
+step
+    .goto 1426,33.5,71.8
+    .target Mountaineer Thalos
+    .turnin 282 >> Turn in Senir's Observations
+    .accept 420 >> Accept Senir's Observations
+    .accept 96628 >> Accept The Adventurer
+step
+    .trainer >> Train your class spells in Anvilmar before leaving if you have the money
+step
+    .xp 5 >> Grind troggs or wolves to level 5 if needed

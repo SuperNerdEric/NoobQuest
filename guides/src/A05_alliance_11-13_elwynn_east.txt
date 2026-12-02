@@ -1,0 +1,220 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 01-12 Starting Zones
+#name 11-13 Elwynn Forest East
+#displayname 11-13 Elwynn Forest (East)
+#next 12-14 Dun Morogh East
+
+step << !Human
+    .goto 1429,42.1,65.9
+    .target Marshal Dughan
+    >>Talk to |cRXP_FRIENDLY_Marshal Dughan|r in Goldshire
+    .accept 62 >> Accept The Fargodeep Mine
+    .accept 109 >> Accept Report to Gryan Stoutmantle
+step << !Human
+    .goto 1429,39.5,81.5
+    >>Run into |cRXP_PICK_Fargodeep Mine|r to explore it. The kobolds here are far below you
+    .complete 62,1
+step << !Human
+    .goto 1429,42.1,65.9
+    .target Marshal Dughan
+    .turnin 62 >> Turn in The Fargodeep Mine
+    .accept 76 >> Accept The Jasperlode Mine
+step << !Human
+    .goto 1429,42.1,67.3
+    .target Remy "Two Times"
+    .accept 40 >> Accept A Fishy Peril
+step << !Human
+    .goto 1429,42.1,65.9
+    .target Marshal Dughan
+    .turnin 40 >> Turn in A Fishy Peril
+    .accept 35 >> Accept Further Concerns
+step
+    .xp 11 >> Be level 11 before heading eaststep
+    #completewith Jasperlode
+    >>Kill |cRXP_ENEMY_Kobold Geomancers|r. Loot their |cRXP_LOOT_Delicate Instruments|r
+    .complete 91723,1
+    .mob Kobold Geomancer
+step
+    .goto 1429,65.1,69.8
+    .target Hamish Bergwort
+    >>Head east. Talk to |cRXP_FRIENDLY_Hamish Bergwort|r and |cRXP_FRIENDLY_Blixie Fitzwink|r near the Tower of Azora
+    .accept 91723 >> Accept Delicate Instruments
+    .accept 91725 >> Accept Stolen Enchanting Supplies
+    .target +Blixie Fitzwink
+step
+    .goto 1429,74.0,72.2
+    .target Guard Thomas
+    >>Talk to |cRXP_FRIENDLY_Guard Thomas|r at the east bridge
+    .turnin 35 >> Turn in Further Concerns
+    .accept 37 >> Accept Find the Lost Guards
+step
+    .goto 1429,76.5,71.9
+    .target Ormin Pelford
+    >>Talk to the workers at the Eastvale Logging Camp
+    .accept 91733 >> Accept Downstream
+    .accept 5545 >> Accept A Bundle of Trouble
+    .accept 83 >> Accept Red Linen Goods
+    .accept 91732 >> Accept Good Steel
+    .target +Supervisor Raelen
+    .target +Sara Timberlain
+    .target +Hagar Lowe
+step
+    .goto 1429,80.3,59.7
+    >>Pick up |cRXP_PICK_Bundles of Wood|r under the trees north of the camp
+    .complete 5545,1
+step
+    .goto 1429,81.4,66.1
+    .target Supervisor Raelen
+    .turnin 5545 >> Turn in A Bundle of Trouble
+step
+    .goto 1429,74.2,76.4,25,0
+    .goto 1429,76.7,82.5,25,0
+    .goto 1429,77.3,86.8
+    >>Follow the river south. Loot the |cRXP_PICK_Waterlogged Saw|r, |cRXP_PICK_Waterlogged Axe|r and |cRXP_PICK_Waterlogged Toolbox|r
+    .complete 91733,1
+    .complete 91733,2
+    .complete 91733,3
+step
+    .goto 1429,76.5,71.9
+    .target Ormin Pelford
+    .turnin 91733 >> Turn in Downstream
+step
+    .goto 1429,72.7,60.3
+    >>Go north up the river. Click |cRXP_PICK_A half-eaten body|r
+    .turnin 37 >> Turn in Find the Lost Guards
+    .accept 45 >> Accept Discover Rolf's Fate
+step
+    .goto 1429,79.8,55.5
+    >>Pull the murlocs away one at a time, then click |cRXP_PICK_Rolf's corpse|r in the murloc village
+    .turnin 45 >> Turn in Discover Rolf's Fate
+    .accept 71 >> Accept Report to Thomas
+step
+    #label Jasperlode
+    .goto 1429,61.1,51.7
+    >>Explore the |cRXP_PICK_Jasperlode Mine|r. Loot |cRXP_PICK_Mining Tools|r and kill |cRXP_ENEMY_Kobold Geomancers|r inside
+    .complete 76,1
+    .complete 91732,1
+    .complete 91723,1
+    .mob Kobold Geomancer
+step
+    #optional
+    +|cRXP_WARN_Mother Fang and Geosculptor Yip in the mine are elites - avoid them|r
+step
+    .goto 1429,67.5,42.0
+    >>Loot |cRXP_PICK_Stolen Enchanting Supplies|r from the gnoll camps around Stone Cairn Lake. |cRXP_WARN_Pull gnolls one at a time|r
+    .complete 91725,1
+step
+    .goto 1429,65.1,69.8
+    .target Hamish Bergwort
+    .turnin 91723 >> Turn in Delicate Instruments
+    .turnin 91725 >> Turn in Stolen Enchanting Supplies
+    .target +Blixie Fitzwink
+step
+    .goto 1429,74.0,72.2
+    .target Guard Thomas
+    .turnin 71 >> Turn in Report to Thomas
+    .accept 39 >> Accept Deliver Thomas' Report
+step
+    .goto 1429,82.5,63.8
+    .target Hagar Lowe
+    .turnin 91732 >> Turn in Good Steel
+step
+    .xp 12 >> Be level 12 before the gnolls, Defias and prowlers (level 8-10)
+step
+    .goto 1429,42.1,65.9
+    .target Marshal Dughan
+    >>Return to Goldshire
+    .turnin 76 >> Turn in The Jasperlode Mine
+    .turnin 39 >> Turn in Deliver Thomas' Report
+    .accept 59 >> Accept Cloth and Leather Armor
+    .accept 239 >> Accept Westbrook Garrison Needs Help!
+step
+    .zone Stormwind City >> Run north into Stormwind
+step
+    .goto 1453,63.2,74.4
+    .target Morgan Pestle
+    >>Talk to |cRXP_FRIENDLY_Morgan Pestle|r in the Trade District
+    .turnin 61 >> Turn in Shipment to Stormwind
+step
+    .trainer >> Train your class spells. You are standing in a Might of Stormwind town - if Rend's head is announced, stay for the buff
+step
+    .goto 1429,24.2,74.5
+    .target Deputy Rainer
+    >>Travel to Westbrook Garrison
+    .turnin 239 >> Turn in Westbrook Garrison Needs Help!
+    .accept 11 >> Accept Riverpaw Gnoll Bounty
+step
+    .goto 1429,26.0,89.0
+    >>Kill |cRXP_ENEMY_Riverpaw Runts|r and |cRXP_ENEMY_Riverpaw Outrunners|r at Forest's Edge. Loot their |cRXP_LOOT_Painted Gnoll Armbands|r. |cRXP_WARN_Hogger (elite) patrols here - keep away|r
+    .complete 11,1
+    .mob Riverpaw Runt
+    .mob Riverpaw Outrunner
+step
+    .goto 1429,24.2,74.5
+    .target Deputy Rainer
+    .turnin 11 >> Turn in Riverpaw Gnoll Bounty
+step
+    .goto 1429,79.5,68.8
+    >>Travel back east to the Eastvale Logging Camp
+    .target Sara Timberlain
+    .turnin 59 >> Turn in Cloth and Leather Armor
+step
+    #completewith Princess
+    >>Kill |cRXP_ENEMY_Defias|r for |cRXP_LOOT_Red Linen Bandanas|r
+    .complete 83,1
+    .mob Defias Bandit
+    .mob Defias Rogue Wizard
+step
+    .goto 1429,74.0,72.2
+    .target Guard Thomas
+    .accept 52 >> Accept Protect the Frontier
+    .accept 46 >> Accept Bounty on Murlocs
+step
+    .goto 1429,80.5,66.7,40,0
+    .goto 1429,80.0,60.0
+    >>Kill |cRXP_ENEMY_Prowlers|r and |cRXP_ENEMY_Young Forest Bears|r
+    .complete 52,1
+    .complete 52,2
+    .mob Prowler
+    .mob Young Forest Bear
+step
+    .goto 1429,79.2,69.5,40,0
+    .goto 1429,74.9,63.7
+    >>Kill |cRXP_ENEMY_Murloc Foragers|r and |cRXP_ENEMY_Murloc Lurkers|r along the river. Loot |cRXP_LOOT_Torn Murloc Fins|r. |cRXP_WARN_Croaky is elite - skip him|r
+    .complete 46,1
+    .mob Murloc Forager
+    .mob Murloc Lurker
+step
+    #label Princess
+    .goto 1429,69.5,79.0
+    >>Kill |cRXP_ENEMY_Princess|r in the Brackwell Pumpkin Patch. Kill her |cRXP_ENEMY_Porcine Entourage|r first, one at a time
+    .complete 88,1
+    .mob Princess
+step
+    .goto 1429,70.0,78.0
+    >>Finish |cRXP_LOOT_Red Linen Bandanas|r from the Defias in the pumpkin patch
+    .complete 83,1
+    .mob Defias Bandit
+step
+    .goto 1429,74.0,72.2
+    .target Guard Thomas
+    .turnin 52 >> Turn in Protect the Frontier
+    .turnin 46 >> Turn in Bounty on Murlocs
+step
+    .goto 1429,79.5,68.8
+    .target Sara Timberlain
+    .turnin 83 >> Turn in Red Linen Goods
+step
+    .goto 1429,34.7,84.5
+    .target Ma Stonefield
+    >>Head back west to the Stonefield Farm
+    .turnin 88 >> Turn in Princess Must Die!
+    .isOnQuest 88
+step
+    .goto 1429,41.7,65.5
+    .target Smith Argus
+    .accept 1097 >> Accept Elmore's Task

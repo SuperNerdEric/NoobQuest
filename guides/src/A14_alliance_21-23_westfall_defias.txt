@@ -1,0 +1,139 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 20-30
+#name 21-23 Westfall (Defias Brotherhood)
+#displayname 21-23 Westfall (Defias Brotherhood)
+#next 21-24 Ashenvale (Safe)
+
+step
+    .goto 1436,56.3,47.5
+    .target Gryan Stoutmantle
+    >>Talk to |cRXP_FRIENDLY_Gryan Stoutmantle|r
+    .turnin 143 >> Turn in Messenger to Westfall
+    .accept 144 >> Accept Messenger to Westfall
+    .turnin 132 >> Turn in The Defias Brotherhood
+    .accept 135 >> Accept The Defias Brotherhood
+step
+    .goto 1436,52.5,53.0
+    .target Alba Fairmoon
+    .turnin 92752 >> Turn in Explosive Consultation
+    .isOnQuest 92752
+step
+    .goto 1436,56.5,52.6
+    .target Thor
+    .fly Stormwind >> Fly to Stormwind
+step
+    .goto 1453,78.3,70.7
+    .target Master Mathias Shaw
+    >>Go to SI:7 in the Old Town. Talk to |cRXP_FRIENDLY_Master Mathias Shaw|r
+    .turnin 135 >> Turn in The Defias Brotherhood
+    .accept 141 >> Accept The Defias Brotherhood
+step
+    .trainer >> Train your class spells in Stormwind
+step
+    .goto 1453,71.3,72.2
+    .target Dungar Longdrink
+    .fly Sentinel Hill >> Fly to Sentinel Hill
+step
+    .goto 1436,56.3,47.5
+    .target Gryan Stoutmantle
+    .turnin 141 >> Turn in The Defias Brotherhood
+    .accept 142 >> Accept The Defias Brotherhood
+step
+    .goto 1436,45.1,69.3
+    >>Find the |cRXP_ENEMY_Defias Messenger|r. He walks the road between Moonbrook and the Dagger Hills - wait on the road south of Sentinel Hill. Kill him and loot the message
+    .complete 142,1
+    .unitscan Defias Messenger
+step
+    .goto 1436,56.3,47.5
+    .target Gryan Stoutmantle
+    .turnin 142 >> Turn in The Defias Brotherhood
+step
+    .goto 1436,55.7,47.5
+    .target The Defias Traitor
+    >>Talk to |cRXP_FRIENDLY_The Defias Traitor|r and escort him to Moonbrook. Kill anything that attacks him
+    .accept 155 >> Accept The Defias Brotherhood
+step
+    .goto 1436,42.6,71.5
+    >>Follow the traitor until he shows you the hideout in Moonbrook
+    .complete 155,1
+step
+    .goto 1436,56.3,47.5
+    .target Gryan Stoutmantle
+    .turnin 155 >> Turn in The Defias Brotherhood
+    .accept 14 >> Accept The People's Militia
+    +|cRXP_WARN_Do not accept the next Defias Brotherhood part - it is a Deadmines dungeon quest|r
+step
+    .goto 1436,52.9,53.6
+    .home >> Set your Hearthstone at Sentinel Hill
+step
+    .goto 1436,30.0,86.0
+    .target Captain Grayson
+    >>Go to the Westfall Lighthouse on the south-west coast. Talk to |cRXP_FRIENDLY_Captain Grayson|r
+    .accept 152 >> Accept The Coast Isn't Clear
+    .accept 103 >> Accept Keeper of the Flame
+step
+    #completewith Coastrunners
+    .use 1357 >>If a murloc drops |cRXP_LOOT_Captain Sander's Treasure Map|r, use it to start an optional treasure hunt
+    .collect 1357,1,136,1
+    .accept 136 >> Accept Captain Sander's Hidden Treasure
+step
+    .goto 1436,30.0,75.0,40,0
+    .goto 1436,28.0,60.0
+    >>Work north up the coast. Kill |cRXP_ENEMY_Murloc Tidehunters|r and |cRXP_ENEMY_Murloc Oracles|r. Pull one at a time - murlocs run for help
+    .complete 152,1
+    .complete 152,3
+    .mob Murloc Tidehunter
+    .mob Murloc Oracle
+step
+    .goto 1436,28.5,35.7
+    >>Kill |cRXP_ENEMY_Murloc Warriors|r further north on the coast
+    .complete 152,2
+    .mob Murloc Warrior
+step
+    #label Coastrunners
+    .goto 1436,44.0,9.0
+    >>Follow the coast to the north shore. Kill |cRXP_ENEMY_Murloc Coastrunners|r
+    .complete 152,4
+    .mob Murloc Coastrunner
+step
+    .goto 1436,48.0,32.0,40,0
+    .goto 1436,45.3,43.1
+    >>Kill |cRXP_ENEMY_Harvest Golems|r and |cRXP_ENEMY_Watchers|r in the central fields for |cRXP_LOOT_Flasks of Oil|r
+    .complete 103,1
+    .mob Harvest Golem
+    .mob Harvest Watcher
+step
+    .goto 1436,30.0,86.0
+    .target Captain Grayson
+    >>Return to the lighthouse
+    .turnin 152 >> Turn in The Coast Isn't Clear
+    .turnin 103 >> Turn in Keeper of the Flame
+step
+    .goto 1436,40.0,80.0,40,0
+    .goto 1436,52.0,78.0
+    >>Go east into the Dagger Hills. Kill |cRXP_ENEMY_Defias Highwaymen|r, |cRXP_ENEMY_Pathstalkers|r and |cRXP_ENEMY_Knuckledusters|r
+    .complete 14,1
+    .complete 14,2
+    .complete 14,3
+    .mob Defias Highwayman
+    .mob Defias Pathstalker
+    .mob Defias Knuckleduster
+step
+    .hs >> Hearth to Sentinel Hill
+step
+    .goto 1436,56.3,47.5
+    .target Gryan Stoutmantle
+    .turnin 14 >> Turn in The People's Militia
+step
+    .goto 1436,56.5,52.6
+    .target Thor
+    .fly Lakeshire >> Fly to Lakeshire
+step
+    .goto 1433,24.9,44.5
+    .target Magistrate Solomon
+    .turnin 144 >> Turn in Messenger to Westfall
+    .accept 145 >> Accept Messenger to Darkshire

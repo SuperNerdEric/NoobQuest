@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Wowhead Bulk Saver</title>
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; color: #222; }
+  h1 { font-size: 20px; }
+  fieldset { border: 1px solid #ccc; border-radius: 6px; margin: 0 0 14px; padding: 10px 14px; }
+  legend { font-weight: 600; }
+  label { display: inline-block; margin: 4px 12px 4px 0; }
+  input[type=number] { width: 70px; }
+  button { padding: 6px 14px; margin-right: 6px; }
+  #status { font-weight: 600; margin: 10px 0; }
+  progress { width: 100%; height: 16px; }
+  #log { height: 320px; overflow: auto; background: #111; color: #ddd; font: 12px monospace; padding: 8px; border-radius: 6px; white-space: pre-wrap; }
+  .ok { color: #8f8; } .warn { color: #fd6; } .err { color: #f77; }
+  .muted { color: #666; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Wowhead Bulk Saver</h1>
+
+<fieldset>
+  <legend>1. Quests</legend>
+  <div id="linkCount"></div>
+  <div class="muted">Every WoW Forever quest from QuestieDB is built in (priority list first, then by ID).
+    To refresh it, run build_quest_list.py and reload the add-on.</div>
+</fieldset>
+
+<fieldset>
+  <legend>2. Output</legend>
+  <button id="pickDir">Choose output folder…</button>
+  <span id="dirName" class="muted">No folder chosen: files go to Downloads/<input id="dlSub" value="wowhead_pages" size="16"></span>
+  <br>
+  <label><input type="checkbox" id="skipExisting" checked> Skip pages already saved (pages that missed "All eras" are redone)</label>
+  <div id="scanRow">
+    Already-saved folder: <input type="file" id="scanDir" webkitdirectory multiple>
+    <div id="scanInfo" class="muted">Optional. Pick the wowhead_pages folder so the saver reads the files themselves.
+      Without it, it uses this browser's download history.</div>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>3. Options</legend>
+  <label>Seconds between pages: random from <input type="number" id="throttleMin" value="6" min="1" step="0.5">
+    to <input type="number" id="throttleMax" value="12" min="1" step="0.5"></label>
+  <br>
+  <label>Wait after "All eras" click (ms): random from <input type="number" id="settleMin" value="1200" min="0" step="100">
+    to <input type="number" id="settleMax" value="2500" min="0" step="100"></label>
+  <br>
+  <label>Take a break every <input type="number" id="breakEveryMin" value="30" min="1">
+    to <input type="number" id="breakEveryMax" value="60" min="1"> pages,
+    for <input type="number" id="breakMin" value="60" min="0"> to <input type="number" id="breakMax" value="180" min="0"> seconds</label>
+  <br>
+  <label>Page load timeout (s) <input type="number" id="loadTimeout" value="30" min="5"></label>
+  <br>
+  <label><input type="checkbox" id="stripScripts" checked> Remove &lt;script&gt; tags (page stays as captured)</label>
+  <label><input type="checkbox" id="inlineCss" checked> Inline stylesheets</label>
+  <label><input type="checkbox" id="foreground"> Show the worker tab while running</label>
+</fieldset>
+
+<button id="start">Start</button>
+<button id="stop" disabled>Stop</button>
+<div id="status">Idle.</div>
+<progress id="progress" value="0" max="1"></progress>
+<div id="log"></div>
+
+<script src="quests.js"></script>
+<script src="control.js"></script>
+</body>
+</html>

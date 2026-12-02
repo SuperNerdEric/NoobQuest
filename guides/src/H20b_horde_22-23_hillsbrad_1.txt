@@ -1,0 +1,169 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 20-30
+#name 22-23 Hillsbrad Foothills (Part 1)
+#displayname 22-23 Hillsbrad Foothills (Part 1)
+#next 23-25 Ashenvale (Part 2)
+
+step
+    #completewith next
+    +|cRXP_WARN_Hillsbrad on Forever: Southshore has level 55 Southshore Defenders, and Tarren Mill has level 55 Tarren Mill Elites (friendly to you). The Defenders sometimes march up the road between Southshore and Tarren Mill and even into Tarren Mill. Stay off that road (roughly x 49-55), never go near Southshore, and if you see Defenders coming, get out of their way and wait until the Tarren Mill Elites have dealt with them. This first visit does the level 20-24 quests; you come back at 25 for the rest. Also avoid the Dalaran ruins in the north-west (level 55 Kirin Tor guards).|r
+step
+    .goto 1413,51.5,30.3
+    .target Devrak
+    .fly Thunder Bluff >> At the Crossroads, fly to Thunder Bluff
+step
+    .goto 1456,54.1,47.0
+    .target Tah Winterhoof
+    >>In Thunder Bluff, talk to |cRXP_FRIENDLY_Tah Winterhoof|r
+    .turnin 97538 >> Turn in Pigments for Paints
+step
+    .goto 1456,69.8,30.9
+    .target Magatha Grimtotem
+    >>Go to Elder Rise. Talk to |cRXP_FRIENDLY_Magatha Grimtotem|r
+    .accept 1064 >> Accept Forsaken Aid
+step
+    .goto 1456,22.8,20.9
+    .target Apothecary Zamah
+    >>Go to the Pools of Vision below Spirit Rise. Talk to |cRXP_FRIENDLY_Apothecary Zamah|r
+    .turnin 1064 >> Turn in Forsaken Aid
+    .accept 1065 >> Accept Journey to Tarren Mill
+step
+    .trainer >> Train your class spells in Thunder Bluff
+step
+    .goto 1456,47.0,49.8
+    .target Tal
+    .fly Orgrimmar >> Fly to Orgrimmar
+step
+    #completewith next
+    .zone Tirisfal Glades >> Take the zeppelin from the tower outside Orgrimmar to Tirisfal Glades, then enter the Undercity
+step
+    .goto 1458,63.2,48.6
+    .target Michael Garrett
+    .fly Sepulcher >> In the Undercity, fly to the Sepulcher
+step
+    .goto 1424,20.8,47.4
+    .target Deathstalker Lesh
+    >>Ride south along the Silverpine road into Hillsbrad Foothills. Talk to |cRXP_FRIENDLY_Deathstalker Lesh|r just past the border
+    .accept 494 >> Accept Time To Strike
+step
+    #completewith TarrenMill
+    .goto 1424,36.0,36.0,20 >> Ride east past the farms. |cRXP_WARN_The farm humans (22-26) are hostile - go around them. Stay south of the Dalaran ruins (north-west) and north of Southshore|r
+step
+    #completewith TarrenMill
+    .goto 1424,51.0,27.0,20 >> Continue north-east, between the yeti caves to the north (level 30 yetis) and the road to the south. Cross the Southshore road quickly here
+step
+    #label TarrenMill
+    .goto 1424,60.1,18.6
+    .target Zarise
+    >>Ride up into Tarren Mill. Get the flight path from |cRXP_FRIENDLY_Zarise|r
+    .fp Tarren Mill >> Get the Tarren Mill flight path
+step
+    .goto 1424,62.3,20.4
+    .target High Executor Darthalia
+    >>Talk to |cRXP_FRIENDLY_High Executor Darthalia|r, |cRXP_FRIENDLY_Apothecary Lydon|r and |cRXP_FRIENDLY_Krusk|r, and read the |cRXP_PICK_WANTED poster|r
+    .turnin 494 >> Turn in Time To Strike
+    .accept 527 >> Accept Battle of Hillsbrad
+    .target +Apothecary Lydon
+    .turnin 1065 >> Turn in Journey to Tarren Mill
+    .accept 1066 >> Accept Blood of Innocents
+    .accept 496 >> Accept Elixir of Suffering
+    .target +Krusk
+    .accept 498 >> Accept The Rescue
+    .accept 549 >> Accept WANTED: Syndicate Personnel
+step
+    .goto 1424,62.8,19.0
+    .home >> Set your Hearthstone at Tarren Mill
+step
+    #completewith Farms
+    .goto 1424,51.0,27.0,20 >> Ride back south-west the way you came, crossing the Southshore road quickly
+step
+    #label Farms
+    .goto 1424,33.2,36.0
+    >>At the Hillsbrad farms, kill |cRXP_ENEMY_Hillsbrad Farmhands|r (22-23), |cRXP_ENEMY_Farmers|r (23-24), |cRXP_ENEMY_Farmer Ray|r (23) in the northern farmhouse and |cRXP_ENEMY_Farmer Getz|r (24) in the fields. |cRXP_WARN_Hillsbrad Footmen (25-26) patrol the fields - pull them alone or avoid them|r
+    .complete 527,1
+    .complete 527,2
+    .complete 527,3
+    .complete 527,4
+    .mob Hillsbrad Farmhand
+    .mob Hillsbrad Farmer
+    .mob Farmer Ray
+    .mob Farmer Getz
+step
+    .hs >> Hearth to Tarren Mill
+step
+    .goto 1424,62.3,20.4
+    .target High Executor Darthalia
+    .turnin 527 >> Turn in Battle of Hillsbrad
+    +|cRXP_WARN_The next Battle of Hillsbrad (peasants, 24-25) is for your second visit at level 25|r
+    .target +Deathguard Samsa
+    .accept 546 >> Accept Souvenirs of Death
+step
+    .goto 1424,64.0,24.0
+    >>Ride south-east out of Tarren Mill. Kill |cRXP_ENEMY_Gray Bears|r (21-22) for |cRXP_LOOT_Gray Bear Tongues|r and a |cRXP_ENEMY_Forest Moss Creeper|r (20-21) for |cRXP_LOOT_Creeper Ichor|r. Stay east of x=56
+    .complete 496,1
+    .complete 496,2
+    .mob Gray Bear
+    .mob Forest Moss Creeper
+step
+    .goto 1424,77.0,42.0
+    >>Ride south-east to Durnholde Keep. Kill |cRXP_ENEMY_Syndicate Rogues|r (21-22) and |cRXP_ENEMY_Watchmen|r (20-21), and |cRXP_ENEMY_Syndicate Shadow Mages|r (21-22) for |cRXP_LOOT_Vials of Innocent Blood|r. Loot |cRXP_LOOT_Hillsbrad Human Skulls|r from them too
+    .complete 549,1
+    .complete 549,2
+    .complete 1066,1
+    .complete 546,1
+    .mob Syndicate Rogue
+    .mob Syndicate Watchman
+    .mob Syndicate Shadow Mage
+step
+    .xp 23 >> The two Jailors are level 24 - be level 23 before you go into the keep. Kill more Syndicate outside if you are short
+    .mob Syndicate Watchman
+    .mob Syndicate Rogue
+step
+    .goto 1424,77.0,40.5
+    >>Inside the keep, free |cRXP_FRIENDLY_Drull|r (west cell) and |cRXP_FRIENDLY_Tog'thar|r (east cell). Kill the |cRXP_ENEMY_Jailors|r (24) for their keys if the cages are locked. |cRXP_WARN_Lord Tomas (24) patrols the south of the keep - pull him alone|r
+    .complete 498,1
+    .complete 498,2
+    .mob Jailor Eston
+    .mob Jailor Marlgen
+step
+    .hs >> Hearth to Tarren Mill
+step
+    .goto 1424,63.2,20.7
+    .target Krusk
+    .turnin 549 >> Turn in WANTED: Syndicate Personnel
+    .turnin 498 >> Turn in The Rescue
+    +|cRXP_WARN_Skip Infiltration - it is level 34|r
+    .target +Deathguard Samsa
+    .turnin 546 >> Turn in Souvenirs of Death
+step
+    .goto 1424,61.4,19.1
+    .target Apothecary Lydon
+    .turnin 1066 >> Turn in Blood of Innocents
+    .accept 1067 >> Accept Return to Thunder Bluff
+    .turnin 496 >> Turn in Elixir of Suffering
+    .accept 499 >> Accept Elixir of Suffering
+step
+    .goto 1424,61.5,19.1
+    .target Umpi
+    .turnin 499 >> Turn in Elixir of Suffering
+step
+    .goto 1424,60.1,18.6
+    .target Zarise
+    .fly Undercity >> Fly to the Undercity
+step
+    #completewith next
+    .zone Durotar >> Take the zeppelin from the tower west of the Undercity to Orgrimmar
+step
+    .goto 1454,45.1,63.9
+    .target Doras
+    .fly Thunder Bluff >> Fly to Thunder Bluff
+step
+    .goto 1456,22.8,20.9
+    .target Apothecary Zamah
+    .turnin 1067 >> Turn in Return to Thunder Bluff
+    .accept 1086 >> Accept The Flying Machine Airport
+    +|cRXP_WARN_Keep The Flying Machine Airport - you do it at Windshear Crag (Stonetalon) when you are next there, around level 26|r

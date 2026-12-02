@@ -1,0 +1,1271 @@
+-- NoobQuest live router: the in-game port of _guide_project/tools/router.py.
+-- Rolling-horizon cheapest insertion with precedence (accept < objectives < turn-in), projected level for eligibility,
+-- quest-log cap, rule ladder (guard -> below -> +1) before grinding, preferred 2-3-below band, chains (prereqs).
+-- Runs as a coroutine in small slices (EQ.Router.Run) so planning never stalls a frame.
+local EQ = NoobQuest
+local R = {}
+EQ.Router = R
+
+local F, FLAG = EQ.F, EQ.FLAG
+local huge, floor, max, min = math.huge, math.floor, math.max, math.min
+local HasBit = EQ.HasBit
+local yieldEvery = 1500
+local ops = 0
+
+local function tick()
+	ops = ops + 1
+	if ops >= yieldEvery then
+		ops = 0
+		if coroutine.running and coroutine.running() then coroutine.yield() end
+	end
+end
+
+-- static usability for this character (type, race, class, data)
+R.DUNGEON_ABOVE = 2   -- dungeon quests: monsters may be up to this many levels above us (group content)
+
+-- a dungeon quest we may route: the option is on and we know its dungeon (entrance, run)
+function R.DungeonOf(q)
+	local did = q[F.DUNGEON]
+	if did and did > 0 and EQ.db.includeDungeons and EQ.W.dungeons and EQ.W.dungeons[did] then return did end
+end
+
+function R.Usable(q)
+	local fl = q[F.FLAGS]
+	local dq = R.DungeonOf(q)
+	if (HasBit(fl, FLAG.dungeon) and not dq) or HasBit(fl, FLAG.event) or HasBit(fl, FLAG.profession) or HasBit(fl, FLAG.repeatable)
+		or (HasBit(fl, FLAG.itemStarted) and not ((q[F.SITEM] or 0) > 0 and EQ.HaveItem(q[F.SITEM], 1)))   -- the item is in our bags
+		or HasBit(fl, FLAG.unknownObjectives)
+		or (HasBit(fl, FLAG.diesOnPurpose) and EQ.IsHardcore())
+		or (HasBit(fl, FLAG.eliteTarget) and not EQ.db.includeElite and not dq) then return false end
+	local rm = q[F.RACE]
+	if rm and rm > 0 and not HasBit(rm, EQ.RACE_BITS[EQ.race] or 0) then return false end
+	local cm = q[F.CLASS]
+	if cm and cm > 0 and not HasBit(cm, EQ.CLASS_BITS[EQ.class] or 0) then return false end
+	return q[F.XP] and q[F.XP] > 0
+end
+
+-- level window {lo, hi, fightLo} under rules r = {above, below, guard}
+function R.Window(q, r)
+	local did = R.DungeonOf(q)
+	if did then
+		-- group content: the quest's monsters (the bosses it needs included) may be up to 2 levels above us, and not
+		-- grey; quests without monster data use the dungeon's published range
+		local fl, fh = q[F.FLO], q[F.FHI]
+		if not fl or fl < 0 or not fh or fh <= 0 then   -- no monster data: the dungeon's published range
+			fl, fh = EQ.W.dungeons[did][2], EQ.W.dungeons[did][3]
+		end
+		local lo = max(fh - R.DUNGEON_ABOVE, q[F.RL] or 1)
+		local hi = fl + r.below
+		if lo > hi then return nil end
+		return lo, hi, fl
+	end
+	local fh, fl = q[F.FHI] or 0, q[F.FLO]
+	if fl and fl < 0 then fl = nil end
+	local elites, boss = 0, false
+	for _, g in ipairs(q[F.GUARDS] or {}) do -- {maxL, minL, yards, rank}
+		if g[3] <= r.guard then
+			if g[4] == 1 or g[4] == 2 then elites = elites + 1
+			elseif g[4] == 3 then boss = true
+			elseif g[1] > 0 then
+				if g[1] > fh then fh = g[1] end
+				local gl = g[2] > 0 and g[2] or g[1]
+				if not fl or gl < fl then fl = gl end
+			end
+		end
+	end
+	if (elites >= 2 or boss) and not EQ.db.includeElite then return nil end
+	local lo = max(q[F.RL] or 1, fh - r.above)
+	local hi = fl and (fl + r.below) or 60
+	if (q[F.RMAX] or 0) > 0 then hi = min(hi, q[F.RMAX]) end
+	if lo > hi then return nil end
+	return lo, hi, fl
+end
+
+-- Questie's IsDoable from quests completed (done) and in the log (active): prerequisites (a preQuestGroup entry is also
+-- met by a quest exclusive to it), then the gate (F.GATE): quests whose completion or presence in the log closes it
+-- (exclusive, the next step of its chain, its breadcrumb target, availableUntilCompleted, disabledByQuest), a parent
+-- quest that must be in the log, a quest it is available starting with
+local function gateOf(q) local g = q[F.GATE]; return g ~= 0 and g or nil end
+local function prereqsMet(q, done, active)
+	local g = gateOf(q)
+	local alt = g and g[5]
+	local pa = q[F.PREALL]
+	if pa then
+		for _, p in ipairs(pa) do
+			if not done[p] then
+				local ok = false
+				for _, a in ipairs(alt and alt[p] or {}) do if done[a] then ok = true; break end end
+				if not ok then return false end
+			end
+		end
+	end
+	local py = q[F.PREANY]
+	if py and #py > 0 then
+		local any = false
+		for _, p in ipairs(py) do if done[p] then any = true; break end end
+		if not any then return false end
+	end
+	local ex = q[F.EXCL]
+	if ex then for _, p in ipairs(ex) do if done[p] then return false end end end
+	if g then
+		for _, x in ipairs(g[1]) do if done[x] then return false end end
+		if active then
+			for _, x in ipairs(g[2]) do if active[x] then return false end end
+			if g[3] > 0 and not active[g[3]] then return false end
+			if g[4] > 0 and not done[g[4]] and not active[g[4]] then return false end
+		end
+	end
+	return true
+end
+R.PrereqsMet = prereqsMet
+
+-- closed for good: a quest whose completion closes it is completed (exclusive, the next step of its chain, its
+-- breadcrumb target, availableUntilCompleted) - no plan order can bring it back
+function R.ClosedForGood(id)
+	local q = EQ.Q and EQ.Q[id]
+	local g = q and gateOf(q)
+	if not g then return false end
+	local done = EQ.state.completed or {}
+	for _, x in ipairs(g[1]) do if done[x] then return true end end
+	return false
+end
+
+-- every accept in the route offered at its point: prerequisites and gates against what is completed / in the log there.
+-- With a start level L0 (and logDone): also not below its required level, by the level projected along the route
+-- (quest + kill XP at turn-ins, run XP at dungeon stops - the planner's scan)
+function R.RouteOk(route, done0, log0, planned, L0, logDone)
+	local done, active = setmetatable({}, { __index = done0 }), {}
+	for id in pairs(log0) do active[id] = true end
+	local lv, db = L0, EQ.db
+	local function qxp(q) return EQ.QuestXP(floor(lv), q[F.QL] > 0 and q[F.QL] or floor(lv), q[F.XP], db.restBonus) end
+	for _, st in ipairs(route) do
+		local k, id = st[1], st[2]
+		if k == "dungeon" then
+			if lv then lv = EQ.AddXP(lv, EQ.DungeonRunXP(id, lv)) end
+			for _, qid in ipairs(R.QuestsOfDungeon(id)) do
+				if planned[qid] and EQ.Q[qid][F.EIN] == 1 then
+					done[qid] = true; active[qid] = nil
+					if lv then lv = EQ.AddXP(lv, qxp(EQ.Q[qid])) end
+				end
+			end
+		elseif k == "accept" then
+			local q = EQ.Q[id]
+			if q and not prereqsMet(q, done, active) then return false end
+			if q and lv and lv < (q[F.RL] or 1) then return false end
+			active[id] = true
+		elseif k == "turnin" then
+			active[id] = nil; done[id] = true
+			local q = EQ.Q[id]
+			if q and lv then
+				local x = qxp(q)
+				if not (logDone and logDone[id]) then
+					for _, kk in ipairs(q[F.KILLS] or {}) do x = x + kk[1] * EQ.MobXP(floor(lv), kk[2]) end
+				end
+				lv = EQ.AddXP(lv, x)
+			end
+		end
+	end
+	return true
+end
+
+-- Reputation calculator. Standing where each rank starts (0 Hated ... 7 Exalted); kills from a source stop counting at
+-- the end of its maxStanding rank. KILL_S = seconds per kill (same pace as kill objectives and grinding).
+local STAND = { -42000, -6000, -3000, 0, 3000, 9000, 21000, 42000, 43000 }
+local KILL_S = 30
+-- For a quest's reputation objective at level L: the cheapest safe way to reach the target standing.
+-- false = no reputation objective; nil = cannot be done (no source reaches it, or its monsters are above us);
+-- else {kills, seconds, xp, faction, target, mob, point, sideFaction, sideLoss}. Picks the source with the best XP per second.
+function R.RepPlan(q, L, above)
+	local rp = q[F.REP]
+	if not rp or rp == 0 then return false end
+	local need = rp[2] - EQ.Rep(rp[1])
+	if need <= 0 then return { kills = 0, seconds = 0, xp = 0, faction = rp[1], target = rp[2] } end
+	local mult = (EQ.race == "Human") and 1.1 or 1   -- Diplomacy: +10% reputation
+	above = above or EQ.db.above or 0
+	local best
+	for _, s in ipairs(rp[3]) do
+		local cap = STAND[(s[2] or 7) + 2] or STAND[9]
+		if rp[2] <= cap and s[4] <= L + above then
+			local kills = math.ceil(need / (s[1] * mult))
+			local secs = kills * KILL_S
+			local xp = kills * EQ.MobXP(floor(L), floor((s[3] + s[4]) / 2))
+			local rate = xp / secs
+			if not best or rate > best.rate or (rate == best.rate and secs < best.seconds) then
+				best = { kills = kills, seconds = secs, xp = xp, rate = rate, faction = rp[1], target = rp[2], mob = s[13], perKill = s[1] * mult,
+					point = { s[5], s[6], s[7], s[8], s[9], s[10] }, sideFaction = s[11] or 0, sideLoss = (s[12] or 0) * -kills }
+			end
+		end
+	end
+	return best
+end
+
+function R.Value(q, L, fl, db)
+	local xp = EQ.QuestXP(floor(L), q[F.QL] > 0 and q[F.QL] or floor(L), q[F.XP], db.restBonus)
+	local bonus = 1
+	if fl then
+		local d = L - fl
+		if d >= db.preferLo and d <= db.preferHi then bonus = 1.25 elseif d < 1 then bonus = 0.9 end
+	end
+	local kills = 0   -- kills the objectives take (drop rates included) plus monsters cleared around objects
+	for _, k in ipairs(q[F.KILLS] or {}) do kills = kills + k[1] * EQ.MobXP(floor(L), k[2]) end
+	local rp = R.RepPlan(q, L)
+	if rp then kills = kills + rp.xp end   -- reputation kills (grey ones give nothing)
+	return (xp + kills) * bonus, xp, kills
+end
+
+-- quests of each dungeon (built once from the quest table)
+local byDungeon
+function R.QuestsOfDungeon(did)
+	if not byDungeon then
+		byDungeon = {}
+		for id, q in pairs(EQ.Q) do
+			local d = q[F.DUNGEON]
+			if d and d > 0 then byDungeon[d] = byDungeon[d] or {}; table.insert(byDungeon[d], id) end
+		end
+	end
+	return byDungeon[did] or {}
+end
+
+-- leveling pace (XP/s) at level L from this race's precomputed route (W.pace): what a dungeon run must beat
+function R.Pace(L)
+	local p = EQ.W.pace and EQ.W.pace[(EQ.faction == "Horde" and "H" or "A") .. "_" .. tostring(EQ.race)]
+	if not p then return 0 end
+	return p[max(1, min(59, floor(L)))] or 0
+end
+
+-- low-level safe region: zones (uiMaps) reachable on foot from `map` without entering a zone whose minimum level
+-- is above level + margin (cities always safe). Returns a set {uiMap = true}, or nil when the map is unknown.
+function R.SafeRegion(map, level, margin)
+	local W = EQ.W
+	if not map or not W.adj or not W.zoneInfo then return nil end
+	if not W.zoneInfo[map] then
+		local info = C_Map.GetMapInfo(map)
+		map = info and info.parentMapID
+		if not map or not W.zoneInfo[map] then return nil end
+	end
+	local seen, todo = { [map] = true }, { map }
+	while #todo > 0 do
+		local u = table.remove(todo)
+		for _, v in ipairs(W.adj[u] or {}) do
+			local zi = W.zoneInfo[v]
+			if not seen[v] and zi and (zi[2] == 1 or (zi[1] > 0 and zi[1] <= level + margin)) then
+				seen[v] = true; todo[#todo + 1] = v
+			end
+		end
+	end
+	return seen
+end
+
+-- every stop of the quest inside the region (bought items: at least one of the shops)
+local function inRegion(q, region)
+	if not region then return true end
+	if not region[q[F.S][1]] or not region[q[F.E][1]] then return false end
+	local buyOk = {}
+	for _, p in ipairs(q[F.OBJ] or {}) do
+		local item = p[8]
+		if item and item > 0 then
+			if region[p[1]] then buyOk[item] = true elseif buyOk[item] == nil then buyOk[item] = false end
+		elseif not region[p[1]] then return false end
+	end
+	for _, ok in pairs(buyOk) do if not ok then return false end end
+	return true
+end
+
+-- stops: {kind ("accept"/"obj"/"turnin"), questID, point, workSeconds}
+-- quest points are {uiMap, x, y, continent, wx, wy}; travel points are {continent, wx, wy, uiMap, x, y}
+local wcache = setmetatable({}, { __mode = "k" })
+local function W(p)
+	if not p then return nil end
+	local w = wcache[p]
+	if not w then
+		local c, x, y = p[4], p[5], p[6]
+		if (not c or c < 0) and p[1] and p[1] > 0 then   -- no offline position (Shen'dralas): ask the client
+			local cc, wx, wy = EQ.WorldFromMap(p[1], p[2] / 100, p[3] / 100)
+			if cc then c, x, y = cc, wx, wy end
+		end
+		w = { c, x, y, p[1], p[2], p[3] }; wcache[p] = w
+	end
+	return w
+end
+R.W = W
+
+local function placed(p) local w = W(p); return w and w[1] and w[1] >= 0 end   -- quest point with a world position
+
+-- objective stops: one per objective point. Buy objectives list every vendor / auction house location for the item as
+-- alternatives (stop.alts); the insertion picks the one that costs the route least. Dropped when the bags hold enough.
+-- Stop: {kind, questID, travelPoint, workSeconds, objPoint [, alts = {objPoint...}]}
+-- a note step is done once its item is in the bags, its client objective is finished, or it was seen done before
+function R.NoteStepDone(id, k, st)
+	if EQ.char.noteDone[id .. ":" .. k] then return true end
+	if st[10] ~= "" and EQ.ObjProgress(id, st[10]) then return true end
+	if st[9] > 0 and EQ.HaveItem(st[9], 1) then EQ.char.noteDone[id .. ":" .. k] = true; return true end
+	return false
+end
+
+local function objStops(id, q, ref, out)
+	local objs = q[F.OBJ] or {}
+	local per = (q[F.WORK] or 60) / max(1, #objs)
+	local buys, order = {}, {}
+	-- hand-written sub-steps (Data/Notes.lua): one stop each, in order, instead of the objectives they replace
+	local note, replaced = EQ.Notes[id], {}
+	if note then
+		for _, name in ipairs(note.replaces) do replaced[name:lower()] = true end
+		local later = false
+		for k = #note.steps, 1, -1 do   -- a later step done means the earlier ones are too (the mouthpiece is used up)
+			local st = note.steps[k]
+			if later or R.NoteStepDone(id, k, st) then later = true; EQ.char.noteDone[id .. ":" .. k] = true end
+		end
+		for k, st in ipairs(note.steps) do
+			if not EQ.char.noteDone[id .. ":" .. k] then
+				local p = { st[2], st[3], st[4], st[5], st[6], st[7], st[8], 0, 0, "", "", st[10] }
+				out[#out + 1] = { "obj", id, W(p), st[8], p, note = k }
+			end
+		end
+	end
+	for _, p in ipairs(objs) do
+		if note and replaced[(p[12] or ""):lower()] then p = nil end
+		if p then
+		local item = p[8]
+		if item and item > 0 then
+			if not EQ.HaveItem(item, p[9] or 1) and placed(p) then
+				if not buys[item] then buys[item] = {}; order[#order + 1] = item end
+				table.insert(buys[item], p)
+			end
+		else
+			-- in the log already: skip objectives the client says are finished, shorten partly done ones
+			local finished, frac = EQ.ObjProgress(id, p[12])
+			if not finished then
+				-- elite/group objectives (waves, an elite boss, finding help) take far longer than the kill count says
+				local slow = HasBit(q[F.FLAGS], FLAG.eliteTarget) and 3 or 1
+				out[#out + 1] = { "obj", id, W(p), max(15, (p[7] or per) * slow * (1 - (frac or 0))), p }
+			end
+		end
+		end
+	end
+	for _, item in ipairs(order) do
+		local alts = buys[item]
+		out[#out + 1] = { "buy", id, W(alts[1]), 30, alts[1], alts = alts }
+	end
+	local rp = R.RepPlan(q, R.curLevel or EQ.state.level or 1, R.curAbove)
+	if rp and rp.kills > 0 then
+		local p = rp.point
+		out[#out + 1] = { "obj", id, W(p), rp.seconds, { p[1], p[2], p[3], p[4], p[5], p[6], rp.seconds, 0, 0, "", "", "" },
+			rep = { rp.faction, rp.target, rp.mob, rp.kills, rp.perKill } }
+	end
+	return out
+end
+
+R.progress = nil   -- {text, fraction} while planning, for the window
+R.dropped = nil    -- quests in the log the plan leaves out (not worth doing now)
+
+local NEAR_K = 6   -- insertion is tried next to the K route stops nearest the new stop (and at the ends)
+
+-- insertion positions worth trying for travel point tp in route r from index lo: next to the K nearest stops on the
+-- same continent (straight line), plus lo and the end. Keeps long plans (hundreds of stops) fast.
+local function nearPositions(r, tp, lo)
+	local n = #r
+	if n - lo < 2 * NEAR_K + 2 then
+		local all = {}
+		for i = lo, n + 1 do all[#all + 1] = i end
+		return all
+	end
+	local bestI, bestD = {}, {}
+	local c, x, y = tp[1], tp[2], tp[3]
+	for i = max(lo - 1, 1), n do
+		local p = r[i][3]
+		if p[1] == c then
+			local dx, dy = p[2] - x, p[3] - y
+			local d = dx * dx + dy * dy
+			if #bestI < NEAR_K or d < bestD[#bestD] then
+				local k = #bestI + 1
+				if k > NEAR_K then k = NEAR_K end
+				bestI[k], bestD[k] = i, d
+				while k > 1 and bestD[k] < bestD[k - 1] do
+					bestI[k], bestI[k - 1] = bestI[k - 1], bestI[k]
+					bestD[k], bestD[k - 1] = bestD[k - 1], bestD[k]
+					k = k - 1
+				end
+			end
+		end
+	end
+	local seen, out = {}, {}
+	local function add(i) if i >= lo and i <= n + 1 and not seen[i] then seen[i] = true; out[#out + 1] = i end end
+	add(lo); add(n + 1)
+	for _, i in ipairs(bestI) do add(i); add(i + 1) end
+	return out
+end
+
+-- cheapest insertion of a quest's stops into a route copy, keeping their order (accept < objectives < turn-in) and
+-- starting no earlier than index lo0. Returns the new route, the added seconds, the index of the first and of the
+-- last inserted stop; nil if a stop cannot be placed.
+local function insertStops(route, stops, pos, lo0, hi0)
+	local S = EQ.Travel.Seconds
+	local r = {}
+	for k = 1, #route do r[k] = route[k] end
+	local lo, add, first, hi = lo0 or 1, 0, nil, hi0
+	for _, sp in ipairs(stops) do
+		local bestI, bestC, bestP
+		for _, op in ipairs(sp.alts or { sp[5] or false }) do
+			local tp = op and W(op) or sp[3]
+			if tp and tp[1] and tp[1] >= 0 then
+				for _, i in ipairs(nearPositions(r, tp, lo)) do
+					if not (hi and i > hi) then   -- stops that must precede a dungeon run stay before it
+						local prev = i > 1 and r[i - 1][3] or pos
+						local nxt = r[i] and r[i][3]
+						local c = S(prev, tp) + sp[4] + (nxt and (S(tp, nxt) - S(prev, nxt)) or 0)
+						tick()
+						if not bestC or c < bestC then bestI, bestC, bestP = i, c, op end
+					end
+				end
+			end
+		end
+		if not bestI or bestC >= huge then return nil end
+		local st = sp
+		if sp.alts then st = { sp[1], sp[2], W(bestP), sp[4], bestP } end
+		if sp.note then st.note = sp.note end
+		if sp.byItem then st.byItem = sp.byItem end
+		if sp.rep then st.rep = sp.rep end
+		table.insert(r, bestI, st); lo = bestI + 1; add = add + bestC
+		if hi then hi = hi + 1 end
+		first = first or bestI
+	end
+	return r, add, first, lo - 1
+end
+
+-- walking in and out past dangerous monsters (within 250 yd of the quest's spots): extra seconds at level L.
+-- Normal monsters 3+ levels above us and elites from 3 below us up cost seconds each (detours, pulls), capped per quest.
+-- db.avoidDanger: 0 off, 1 light (3 s / 15 s, 3 min), 2 medium (5 s / 20 s, 5 min), 3 strong (10 s / 30 s, 10 min)
+local DANGER_LEVELS = { { 3, 15, 180 }, { 5, 20, 300 }, { 10, 30, 600 } }
+function R.Danger(q, L)
+	local lvlSetting = tonumber(EQ.db.avoidDanger) or 0
+	local d = DANGER_LEVELS[lvlSetting]
+	if not d then return 0 end
+	local t, lv = 0, floor(L)
+	for _, g in ipairs(q[F.APPROACH] or {}) do -- {level, elite, count}
+		if g[2] == 1 then
+			if g[1] >= lv - 3 then t = t + d[2] * g[3] end
+		elseif g[1] >= lv + 3 then t = t + d[1] * g[3] end
+	end
+	return min(t, d[3])
+end
+R.planLevel = 1
+
+local function questStops(id, q, inLog, logDone, pos)
+	local s = {}
+	local did = R.DungeonOf(q)
+	if not inLog and (q[F.SITEM] or 0) > 0 and pos then
+		s[1] = { "accept", id, pos, 5, byItem = q[F.SITEM] }   -- use the item from the bags: no walk to a giver
+	elseif not inLog and not (did and q[F.SIN] == 1) then s[1] = { "accept", id, W(q[F.S]), 5 } end
+	if not logDone then objStops(id, q, W(q[F.S]), s) end
+	if not (did and q[F.EIN] == 1) then s[#s + 1] = { "turnin", id, W(q[F.E]), 5 } end
+	local danger = (not did) and R.Danger(q, R.planLevel) or 0
+	if danger > 0 and s[1] then
+		local first = {}
+		for k, v in pairs(s[1]) do first[k] = v end
+		first[4] = first[4] + danger   -- charged at the first stop of the quest
+		s[1] = first
+	end
+	return s
+end
+
+local function runAt(route, did)
+	for i, st in ipairs(route) do if st[1] == "dungeon" and st[2] == did then return i end end
+end
+
+-- insert a quest. A dungeon quest needs its dungeon's run between its pickup / outside objectives and its turn-in;
+-- the run is shared: the first quest of that dungeon brings it (and its kill XP), the others only add their stops.
+-- Returns route, added seconds, first index, last index, runAdded; nil if it cannot be placed.
+local function insertQuest(route, id, q, inLog, logDone, pos, from)
+	local stops = questStops(id, q, inLog, logDone, pos)
+	local did = R.DungeonOf(q)
+	if not did or logDone then
+		local r, add, first, last = insertStops(route, stops, pos, from)
+		return r, add, first, last, false
+	end
+	local before, after = {}, {}
+	for _, st in ipairs(stops) do if st[1] == "turnin" then after[#after + 1] = st else before[#before + 1] = st end end
+	local k = runAt(route, did)
+	if not k then
+		local d = EQ.W.dungeons[did]
+		local all = {}
+		for _, st in ipairs(before) do all[#all + 1] = st end
+		all[#all + 1] = { "dungeon", did, W(d[6]), d[4] }
+		for _, st in ipairs(after) do all[#all + 1] = st end
+		local r, add, first, last = insertStops(route, all, pos, from)
+		return r, add, first, last, true
+	end
+	-- (A) join the run where it is: pickups before it, turn-ins after it
+	local bestR, bestAdd, bestFirst, bestLast
+	if not (k < from and #before > 0) then
+		local r, add, first = route, 0, k
+		local ok = true
+		if #before > 0 then
+			r, add, first = insertStops(route, before, pos, from, k)
+			ok = r ~= nil
+		end
+		if ok then
+			local k2 = runAt(r, did)
+			local last = k2
+			if #after > 0 then
+				local r2, add2, _, l2 = insertStops(r, after, pos, k2 + 1)
+				if r2 then r, add, last = r2, add + add2, l2 else ok = false end
+			end
+			if ok then bestR, bestAdd, bestFirst, bestLast = r, add, first, last end
+		end
+	end
+	-- (B) move the run later: take it out, insert this quest's pickups, put the run back after them (and after every
+	-- planned pickup for this dungeon, before every planned turn-in for it), then the turn-ins
+	if #before > 0 then
+		local S = EQ.Travel.Seconds
+		local run = route[k]
+		local prev = k > 1 and route[k - 1][3] or pos
+		local nxt = route[k + 1] and route[k + 1][3]
+		local gain = S(prev, run[3]) + run[4] + (nxt and (S(run[3], nxt) - S(prev, nxt)) or 0)
+		local r0 = {}
+		for i = 1, #route do if i ~= k then r0[#r0 + 1] = route[i] end end
+		local r1, add1, first, last1 = insertStops(r0, before, pos, from)
+		if r1 then
+			local lo, hi = last1 + 1, #r1 + 1
+			for i, st in ipairs(r1) do
+				local sq = EQ.Q[st[2]]
+				if st[1] ~= "dungeon" and sq and st[2] ~= id and R.DungeonOf(sq) == did then
+					if st[1] == "turnin" then hi = min(hi, i) else lo = max(lo, i + 1) end
+				end
+			end
+			if lo <= hi then
+				local r2, add2, kr = insertStops(r1, { run }, pos, lo, hi)
+				if r2 then
+					local r3, add3, l3 = r2, 0, kr
+					if #after > 0 then
+						local r4, a4, _, l4 = insertStops(r2, after, pos, kr + 1)
+						r3, add3, l3 = r4, a4, l4
+					end
+					if r3 then
+						local addB = add1 + add2 + add3 - gain
+						if not bestAdd or addB < bestAdd then bestR, bestAdd, bestFirst, bestLast = r3, addB, first, l3 end
+					end
+				end
+			end
+		end
+	end
+	if not bestR then return nil end
+	return bestR, max(bestAdd, 0), bestFirst, bestLast, false
+end
+
+local function routeCostFrom(pos, route)
+	local t, p = 0, pos
+	for _, st in ipairs(route) do t = t + EQ.Travel.Seconds(p, st[3]) + st[4]; p = st[3] end
+	return t
+end
+
+-- order check: accept before obj before turnin for every quest
+local RANK = { accept = 0, obj = 1, buy = 1, turnin = 2 }
+local function orderOk(r)
+	local seen, noteAt = {}, {}
+	for _, st in ipairs(r) do
+		local rk = RANK[st[1]] or -1
+		if rk < 0 then rk = nil end
+		if rk and rk < (seen[st[2]] or -1) then return false end
+		if rk and rk > (seen[st[2]] or -1) then seen[st[2]] = rk end
+		if st.note then
+			if st.note < (noteAt[st[2]] or 0) then return false end   -- sub-steps stay in order
+			noteAt[st[2]] = st.note
+		end
+	end
+	return true
+end
+
+-- relocate single stops to cheaper places (first IMPROVE_N stops: the part the player is about to walk)
+local IMPROVE_N = 150
+local function improve(route, pos, ok)
+	local S = EQ.Travel.Seconds
+	local function leg(a, b) return b and S(a, b) or 0 end
+	for _ = 1, 2 do
+		local improved = false
+		for i = 1, min(#route, IMPROVE_N) do
+			local st = route[i]
+			-- dungeon runs and the stops of dungeon quests keep the order insertion gave them
+			local fixed = st[1] == "dungeon" or (EQ.Q[st[2]] and R.DungeonOf(EQ.Q[st[2]]))
+			local prev = i > 1 and route[i - 1][3] or pos
+			local nxt = route[i + 1] and route[i + 1][3]
+			local gain = leg(prev, st[3]) + leg(st[3], nxt) - leg(prev, nxt)
+			local r2 = {}
+			for k = 1, #route do if k ~= i then r2[#r2 + 1] = route[k] end end
+			local bestJ, bestC = nil, gain - 1
+			for _, j in ipairs(fixed and {} or nearPositions(r2, st[3], 1)) do
+				if j <= IMPROVE_N + 1 then
+					local p = j > 1 and r2[j - 1][3] or pos
+					local n = r2[j] and r2[j][3]
+					local c = leg(p, st[3]) + leg(st[3], n) - leg(p, n)
+					tick()
+					if c < bestC then
+						table.insert(r2, j, st)
+						if orderOk(r2) and (not ok or ok(r2)) then bestJ, bestC = j, c end
+						table.remove(r2, j)
+					end
+				end
+			end
+			if bestJ then table.insert(r2, bestJ, st); route = r2; improved = true end
+		end
+		if not improved then break end
+	end
+	return route
+end
+
+-- follow-up quests: quests that list `id` as a prerequisite (built once)
+local followups
+local gated   -- quests whose availability depends on other quests' order: gated ones and the quests their gates name
+local function buildFollowups()
+	followups, gated = {}, {}
+	for id, q in pairs(EQ.Q) do
+		local g = gateOf(q)
+		if g then
+			gated[id] = true
+			for _, x in ipairs(g[1]) do gated[x] = true end
+			for _, x in ipairs(g[2]) do gated[x] = true end
+			if g[3] > 0 then gated[g[3]] = true end
+			if g[4] > 0 then gated[g[4]] = true end
+			for _, v in pairs(g[5]) do for _, x in ipairs(v) do gated[x] = true end end
+		end
+		for _, list in ipairs({ q[F.PREALL] or {}, q[F.PREANY] or {} }) do
+			for _, p in ipairs(list) do
+				followups[p] = followups[p] or {}
+				table.insert(followups[p], id)
+			end
+		end
+	end
+end
+
+-- prerequisites met by quests done or planned; returns ok and the route index the accept must come after
+local function prereqsPlanned(q, done, turnAt, log)
+	local after = 0
+	local g = gateOf(q)
+	local pa = q[F.PREALL]
+	if pa then
+		for _, p in ipairs(pa) do
+			local alts = g and g[5][p] or {}
+			local met = done[p]
+			for _, a in ipairs(alts) do if done[a] then met = true end end
+			if not met then
+				local t = turnAt[p]
+				for _, a in ipairs(alts) do if turnAt[a] and (not t or turnAt[a] < t) then t = turnAt[a] end end
+				if not t then return false end
+				after = max(after, t)
+			end
+		end
+	end
+	local py = q[F.PREANY]
+	if py and #py > 0 then
+		local best
+		for _, p in ipairs(py) do
+			if done[p] then best = 0; break end
+			if turnAt[p] and (not best or turnAt[p] < best) then best = turnAt[p] end
+		end
+		if not best then return false end
+		after = max(after, best)
+	end
+	local ex = q[F.EXCL]
+	if ex then for _, p in ipairs(ex) do if done[p] or turnAt[p] then return false end end end
+	if g then
+		for _, x in ipairs(g[1]) do if done[x] then return false end end   -- closed for good
+		log = log or {}
+		if g[3] > 0 and not log[g[3]] and not turnAt[g[3]] then return false end
+		if g[4] > 0 and not (done[g[4]] or log[g[4]] or turnAt[g[4]]) then return false end
+	end
+	return true, after
+end
+
+-- value of a quest at level L: XP (+ kills), with half the XP of the follow-ups it opens (chains)
+local function chainValue(id, q, L, fl, db, done)
+	local v = R.Value(q, L, fl, db)
+	for _, f in ipairs(followups[id] or {}) do
+		local fq = EQ.Q[f]
+		if fq and not done[f] and R.Usable(fq) then
+			v = v + 0.5 * EQ.QuestXP(floor(L), fq[F.QL] > 0 and fq[F.QL] or floor(L), fq[F.XP], db.restBonus)
+		end
+	end
+	return v
+end
+
+-- value of finishing a quest already in the log: turn-in XP plus the kill XP still ahead (no pickup needed)
+-- share of a log quest's objectives still to do (client progress), 0 when it is complete
+local function leftShare(id, q, logDone)
+	if logDone then return 0 end
+	local n, sum = 0, 0
+	for _, p in ipairs(q[F.OBJ] or {}) do
+		local fin, frac = EQ.ObjProgress(id, p[12])
+		if fin ~= nil then n = n + 1; sum = sum + (frac or 0) end
+	end
+	return n > 0 and (1 - sum / n) or 1
+end
+R.LeftShare = leftShare
+
+-- value of finishing a quest already in the log: turn-in XP, the kill XP still ahead, and half the XP of the
+-- follow-ups it opens (the same rule as for a new quest - only the pickup is already done)
+local function logValue(id, q, L, db, logDone)
+	local xp = EQ.QuestXP(floor(L), q[F.QL] > 0 and q[F.QL] or floor(L), q[F.XP], db.restBonus)
+	local kills = 0
+	for _, k in ipairs(q[F.KILLS] or {}) do kills = kills + k[1] * EQ.MobXP(floor(L), k[2]) end
+	local v = xp + kills * leftShare(id, q, logDone)
+	local rp = not logDone and R.RepPlan(q, L)
+	if rp then v = v + rp.xp end   -- reputation still to farm: its kills' XP (same rule as a new quest)
+	for _, f in ipairs(followups[id] or {}) do
+		local fq = EQ.Q[f]
+		if fq and R.Usable(fq) then
+			v = v + 0.5 * EQ.QuestXP(floor(L), fq[F.QL] > 0 and fq[F.QL] or floor(L), fq[F.XP], db.restBonus)
+		end
+	end
+	return v
+end
+
+-- Plan from the current state: up to db.lookahead quests (default 200; chains extend through follow-ups that open
+-- inside the plan), capped at db.horizon minutes. Quests already in the log compete like any other quest (no pickup
+-- needed); the ones not worth doing now are left out (R.dropped). The quest-log cap is kept along the route.
+-- state: {pos, level, completed, log, logDone, logCount}
+-- opts: {noDungeons = true} plans the questing-only alternative; {rate = XP/s} is that alternative's rate, the bar a
+-- dungeon run must beat (forward-looking: from this state, no past pace)
+function R.PlanWindow(state, rules, region, opts)
+	opts = opts or {}
+	local db, Q = EQ.db, EQ.Q
+	local skipped = EQ.char.skipped
+	local pos, L = state.pos, state.level
+	R.planLevel = L
+	if not followups then buildFollowups() end
+	local done = state.completed
+	local route, planned, nPlanned = {}, {}, 0
+	local lookahead = db.lookahead or 200
+	local horizon = (db.horizon or 720) * 60
+	local cap = db.logcap or 20
+	-- a quest must beat this share of grinding XP per second at the level it is done (else grinding is better)
+	local function minRatio(lv)
+		lv = floor(lv)
+		return (db.minVsGrind or 35) / 100 * EQ.MobXP(lv, max(1, lv - 2)) * 2.2 / 60
+	end
+
+	-- per-round route facts: projected level at each stop, turn-in index per quest, log occupancy
+	local levels, turnAt, occ, maxOcc
+	local function scan()
+		levels, turnAt, occ = {}, {}, {}
+		local lv, used = L, state.logCount or 0
+		maxOcc = used
+		for i, st in ipairs(route) do
+			levels[i] = lv
+			if st[1] == "dungeon" then
+				lv = EQ.AddXP(lv, EQ.DungeonRunXP(st[2], lv))
+				for pid in pairs(planned) do
+					local pq = Q[pid]
+					if pq[F.EIN] == 1 and R.DungeonOf(pq) == st[2] then
+						lv = EQ.AddXP(lv, EQ.QuestXP(floor(lv), pq[F.QL] > 0 and pq[F.QL] or floor(lv), pq[F.XP], db.restBonus))
+						turnAt[pid] = i
+					end
+				end
+			elseif st[1] == "accept" then used = used + 1
+			elseif st[1] == "turnin" then
+				local q = Q[st[2]]
+				-- turn-in XP plus the quest's kill XP (about 40% of all XP: leaving it out made plans think we stay low)
+				local kills = 0
+				local left = state.log[st[2]] and leftShare(st[2], q, state.logDone[st[2]]) or 1
+				if left > 0 then
+					for _, k in ipairs(q[F.KILLS] or {}) do kills = kills + k[1] * EQ.MobXP(floor(lv), k[2]) end
+					kills = kills * left
+				end
+				lv = EQ.AddXP(lv, EQ.QuestXP(floor(lv), q[F.QL] > 0 and q[F.QL] or floor(lv), q[F.XP], db.restBonus) + kills)
+				turnAt[st[2]] = i
+				used = used - 1
+			end
+			occ[i] = used
+			if used > maxOcc then maxOcc = used end
+		end
+		levels[#route + 1] = lv
+	end
+	local function logFits(r)   -- quest-log cap along a candidate route
+		local used = state.logCount or 0
+		for _, st in ipairs(r) do
+			if st[1] == "dungeon" then -- no log slot
+			elseif st[1] == "accept" then used = used + 1; if used > cap then return false end
+			elseif st[1] == "turnin" then used = used - 1 end
+		end
+		return true
+	end
+
+	-- the candidate pool: quests in the log, and quests we could pick up (rules, region, prerequisites done or planned)
+	local unplaceable, unsafe = {}, {}
+	R.curLevel, R.curAbove = L, rules.above
+	-- reputation the quests in the log must keep (their reputation objectives): {faction = highest target}
+	local repKeep = {}
+	for lid in pairs(state.log) do
+		local lq = Q[lid]
+		local rp = lq and lq[F.REP]
+		if rp and rp ~= 0 and not skipped[lid] then repKeep[rp[1]] = max(repKeep[rp[1]] or -99999, rp[2]) end
+	end
+	-- the reputation side of a quest: nil = fine; else a reason it cannot be planned now
+	local function repProblem(id, q)
+		local rr = q[F.REPREQ]
+		if not state.log[id] and rr and rr ~= 0 then   -- standing needed to pick it up
+			if rr[1] > 0 and EQ.Rep(rr[1]) < rr[2] then return "repneed" end
+			if rr[3] > 0 and EQ.Rep(rr[3]) > rr[4] then return "repneed" end
+		end
+		local rp = R.RepPlan(q, L, rules.above)
+		if rp == nil then return "rep" end           -- no safe way to reach the standing it needs
+		if rp and (rp.sideLoss or 0) > 0 and repKeep[rp.sideFaction] and rp.sideFaction ~= rp.faction
+			and EQ.Rep(rp.sideFaction) - rp.sideLoss < repKeep[rp.sideFaction] then
+			return "repconflict"                       -- those kills would cost standing another quest in the log needs
+		end
+	end
+	local function eligible(id, q)
+		if planned[id] or done[id] or skipped[id] then return nil end
+		local why = repProblem(id, q)
+		if why then
+			if state.log[id] then unsafe[id] = why end
+			return nil
+		end
+		if state.log[id] then
+			-- in the log: same safety rules as a new pickup (no elite/dungeon targets, no monsters above us);
+			-- grey monsters are fine here (they only cost value), so no upper level limit
+			local fl = q[F.FLAGS]
+			if R.DungeonOf(q) then
+				if state.logDone[id] then return 0, 99, nil end
+				local lo, hi = R.Window(q, rules)
+				if not lo then return nil end
+				return lo, 99, nil
+			end
+			if (HasBit(fl, FLAG.eliteTarget) and not db.includeElite) or HasBit(fl, FLAG.dungeon)
+				or (HasBit(fl, FLAG.diesOnPurpose) and EQ.IsHardcore()) then
+				unsafe[id] = HasBit(fl, FLAG.diesOnPurpose) and "hardcore" or true; return nil
+			end
+			local lo, _, flo = R.Window(q, rules)
+			if not lo then unsafe[id] = true; return nil end
+			return lo, 99, flo
+		end
+		if opts.noDungeons and R.DungeonOf(q) then return nil end
+		if not R.Usable(q) or not inRegion(q, region) then return nil end
+		local lo, hi, fl = R.Window(q, rules)
+		if not lo then return nil end
+		return lo, hi, fl
+	end
+	local cand, shortlist
+	local function rescore()
+		cand = {}
+		local anchors = { pos }
+		local step = max(1, floor(#route / 12))
+		for k = 1, #route, step do anchors[#anchors + 1] = route[k][3] end
+		local Lnow = levels and levels[#levels] or L
+		for id, q in pairs(Q) do
+			tick()
+			local lo, hi, fl = eligible(id, q)
+			if lo and state.log[id] then
+				local e = W(q[F.E])
+				if not e or not e[1] or e[1] < 0 then unplaceable[id] = true; lo = nil end   -- no map position for its turn-in
+			end
+			if lo then
+				local ok = prereqsPlanned(q, done, turnAt or {}, state.log)
+				local inLog = state.log[id]
+				if inLog or (ok and lo <= Lnow + 1 and hi >= L) then
+					-- time = travel to its first stop + its stops' work + travel between them: the stops the insertion
+					-- will place (only what is left for a quest in the log; a complete one is just its turn-in)
+					local stops = questStops(id, q, inLog, state.logDone[id], pos)
+					local est, prev = 0, nil
+					for _, st in ipairs(stops) do
+						if st[3] and st[3][1] and st[3][1] >= 0 then
+							if prev then est = est + EQ.Travel.Seconds(prev, st[3]) end
+							est = est + st[4]; prev = st[3]
+						end
+					end
+					local first = stops[1] and stops[1][3]
+					local near = huge
+					if first then for _, a in ipairs(anchors) do near = min(near, EQ.Travel.Seconds(a, first)) end end
+					local v = inLog and logValue(id, q, L, db, state.logDone[id]) or chainValue(id, q, Lnow, fl, db, done)
+					cand[#cand + 1] = { id, v / max(near + est, 30), inLog }
+				end
+			end
+		end
+		table.sort(cand, function(a, b) return a[2] > b[2] end)
+		-- the best 60 by that estimate, plus every quest in the log (at most 40): those always get the full evaluation
+		shortlist = {}
+		for k = 1, #cand do
+			if k <= 60 or cand[k][3] then shortlist[#shortlist + 1] = cand[k][1] end
+		end
+	end
+
+	R.blocked = false
+	scan()
+	rescore()
+	local base, sinceRescore = 0, 0
+	while nPlanned < lookahead and base < horizon do
+		R.progress = { string.format("Choosing quests (%d of up to %d)", nPlanned, lookahead), 0.05 + 0.85 * nPlanned / lookahead }
+		local best
+		local roomy = maxOcc < cap
+		-- insert one quest into route rt; returns r, add, value, level at its start, runAdded (nil if it does not fit)
+		local function try(id, rt)
+			local q = Q[id]
+			local inLog = state.log[id]
+			local lo, hi, fl = eligible(id, q)
+			if not lo then return nil end
+			local ok, after = true, 0
+			if not inLog then ok, after = prereqsPlanned(q, done, turnAt, state.log) end
+			if not ok then return nil end
+			-- not before the point in the plan where we are high enough for it
+			local from = (after or 0) + 1
+			-- (the giver does not offer it below its required level: no slack there)
+			local need = inLog and lo - 0.05 or max(lo - 0.05, q[F.RL] or 1)
+			if levels[min(from, #levels)] < need then
+				from = nil
+				for i = (after or 0) + 1, #levels do if levels[i] >= need then from = i; break end end
+				if not from then return nil end
+			end
+			local r, add, first, _, runAdded = insertQuest(rt, id, q, inLog, state.logDone[id], pos, from)
+			if not r and inLog then unplaceable[id] = true end
+			if not r then return nil end
+			if not (inLog or roomy or logFits(r)) then R.blocked = true; return nil end   -- log full
+			local at = levels[min(first or from, #levels)] or L
+			if at < need or at > hi then return nil end
+			if gated[id] then   -- offered at its accept, and nothing planned closes another planned quest too early
+				local was = planned[id]; planned[id] = true
+				local okR = R.RouteOk(r, done, state.log, planned)
+				planned[id] = was
+				if not okR then return nil end
+			end
+			local v = inLog and logValue(id, q, at, db, state.logDone[id]) or chainValue(id, q, max(at, L), fl, db, done)
+			if runAdded then v = v + EQ.DungeonRunXP(R.DungeonOf(q), at) end   -- the run's kill XP comes with it
+			return r, add, v, at, runAdded
+		end
+		for _, id in ipairs(shortlist) do
+			if not planned[id] then
+				local r, add, v, at, runAdded = try(id, route)
+				if r then
+					local ratio = v / max(add, 30)
+					-- a run is a big block of time: it must beat the pace we level at by questing (opportunity cost)
+					if runAdded and ratio < (opts.rate or 0) then ratio = -1 end
+					if ratio >= minRatio(at) and (not best or ratio > best[1]) then best = { ratio, { id }, r, add } end
+				end
+			end
+		end
+		-- dungeons without a run in the plan: every eligible quest of the dungeon + one run, judged together (the first
+		-- quest alone would have to pay for the whole run while the others ride along almost free)
+		local runIn = {}
+		for _, st in ipairs(route) do if st[1] == "dungeon" then runIn[st[2]] = true end end
+		-- every dungeon with a quest that fits the plan's level span (distant quest givers rarely reach the shortlist)
+		for did in pairs((db.includeDungeons and not opts.noDungeons) and EQ.W.dungeons or {}) do
+			local fits = false
+			if not runIn[did] then
+				for _, qid in ipairs(R.QuestsOfDungeon(did)) do
+					if not planned[qid] and not done[qid] and Q[qid] and R.Usable(Q[qid]) then
+						local lo, hi = R.Window(Q[qid], rules)
+						if lo and lo <= levels[#levels] + 1 and hi >= L then fits = true; break end
+					end
+				end
+			end
+			if fits then
+				local qs = {}
+				for _, qid in ipairs(R.QuestsOfDungeon(did)) do
+					if not planned[qid] and not done[qid] and not skipped[qid] then qs[#qs + 1] = qid end
+				end
+				table.sort(qs, function(a, b) return (Q[a][F.XP] or 0) > (Q[b][F.XP] or 0) end)
+				local rt, addT, valT, got, firstAt = route, 0, 0, {}, nil
+				for _, qid in ipairs(qs) do
+					local r, add, v, at = try(qid, rt)
+					if r then rt, addT, valT = r, addT + add, valT + v; got[#got + 1] = qid; firstAt = firstAt or at end
+				end
+				if #got > 0 then
+					local ratio = valT / max(addT, 30)
+					if ratio >= minRatio(firstAt) and ratio >= (opts.rate or 0) and (not best or ratio > best[1]) then
+						best = { ratio, got, rt, addT }
+					end
+				end
+			end
+		end
+		if not best then
+			if sinceRescore == 0 then break end
+			rescore(); sinceRescore = 0          -- the shortlist ran dry: look again from the plan's end state
+		else
+			route = best[3]; base = base + best[4]
+			for _, pid in ipairs(best[2]) do planned[pid] = true; nPlanned = nPlanned + 1 end
+			scan()
+			sinceRescore = sinceRescore + 1
+			if sinceRescore >= 10 then rescore(); sinceRescore = 0 end   -- follow-ups opened, level moved on
+		end
+	end
+	-- quests in the log that did not earn a place: tell the player they can drop them
+	R.dropped = {}
+	for id in pairs(state.log) do
+		if Q[id] and not planned[id] and not skipped[id] then
+			local u = unsafe[id]
+			R.dropped[#R.dropped + 1] = { id, (u == "hardcore" or u == "rep" or u == "repconflict" or u == "repneed") and u
+				or u and "unsafe" or unplaceable[id] and "place" or "value" }
+		end
+	end
+	-- which planned quests each run serves (shown on the run step)
+	R.runQuests = {}
+	for pid in pairs(planned) do
+		local did = R.DungeonOf(Q[pid])
+		if did and not state.logDone[pid] then
+			R.runQuests[did] = R.runQuests[did] or {}
+			table.insert(R.runQuests[did], pid)
+		end
+	end
+	R.progress = { "Tidying the route", 0.95 }
+	-- the tidy pass may move an accept earlier: still offered there, and not below its required level
+	return improve(route, pos, function(r) return R.RouteOk(r, done, state.log, planned, L, state.logDone) end)
+end
+
+-- When the full quest log blocks the plan: which log quests to abandon, and in what order. Only quests the plan left
+-- out (not worth doing now). Quests that are not dungeon quests and do not lead to one go first (lowest value first);
+-- quests in a chain toward a dungeon go last, since the player may want them for dungeon runs. Dungeon quests
+-- themselves are never suggested, nor quests the player chose to keep. Frees enough slots to leave 8 open.
+-- Returns {{questID, leadsToDungeon}, ...}
+function R.AbandonList(state)
+	local db, Q = EQ.db, EQ.Q
+	local keep = EQ.char.keepInLog or {}
+	local list = {}
+	for _, d in ipairs(R.dropped or {}) do
+		local id, why = d[1], d[2]
+		if why == "value" and not keep[id] and Q[id] and not HasBit(Q[id][F.FLAGS], FLAG.eliteTarget) then   -- elite/group: kept like dungeons
+			list[#list + 1] = { id, EQ.DungeonChain[id] and true or false, logValue(id, Q[id], state.level, db, state.logDone[id]) }
+		end
+	end
+	table.sort(list, function(a, b)
+		if a[2] ~= b[2] then return not a[2] end   -- non-dungeon chains first
+		return a[3] < b[3]                          -- then the least XP first
+	end)
+	local need = max(1, (state.logCount or 0) - ((db.logcap or 40) - 8))
+	local out = {}
+	for k = 1, min(need, #list) do out[k] = { list[k][1], list[k][2] } end
+	return out
+end
+
+-- Full plan with the rule ladder. Returns steps (route rows like the cached route) or a grind step.
+-- the rule ladder: the player's rules, then (if "loosen" is on) guard 5 yd, below +4, above +1
+function R.Ladder()
+	local db = EQ.db
+	local base = { above = db.above, below = db.below, guard = db.guard }
+	local ladder = { base }
+	if db.loosen then
+		ladder[2] = { above = base.above, below = base.below, guard = min(base.guard, 5) }
+		ladder[3] = { above = base.above, below = base.below + 4, guard = min(base.guard, 5) }
+		ladder[4] = { above = base.above + 1, below = base.below + 4, guard = min(base.guard, 5) }
+	end
+	return ladder
+end
+
+-- grinding XP/s at level L (2.2 kills a minute of monsters 2 levels below: the same model as the offline router)
+function R.GrindRate(L)
+	L = floor(L)
+	return EQ.MobXP(L, max(1, L - 2)) * 2.2 / 60
+end
+
+-- play a plan forward from the state: each leg by travel or the hearthstone (when off cooldown), work time, quest + kill
+-- XP at turn-ins, run XP (and inside turn-ins) at dungeon stops. Returns cumulative {{seconds, xp}, ...}
+function R.Play(route, state, runQuests)
+	local db, Q = EQ.db, EQ.Q
+	local L, t, pos, xp, out = state.level, 0, state.pos, 0, {}
+	local hsIn = EQ.state.hsReady and 0 or max(0, (EQ.state.hsReadyAt or 0) - GetTime())
+	local bind = EQ.state.bind
+	for _, st in ipairs(route) do
+		tick()
+		local leg = EQ.Travel.Seconds(pos, st[3])
+		if bind and t >= hsIn then
+			local h = EQ.Travel.HS_CAST + EQ.Travel.Seconds(bind, st[3])
+			if h + 60 < leg then leg, hsIn = h, t + 3600 end
+		end
+		t = t + leg + st[4]; pos = st[3]
+		local dxp = 0
+		local q = Q[st[2]]
+		if st[1] == "turnin" and q then
+			dxp = EQ.QuestXP(floor(L), q[F.QL] > 0 and q[F.QL] or floor(L), q[F.XP], db.restBonus)
+			if not state.logDone[st[2]] then
+				for _, k in ipairs(q[F.KILLS] or {}) do dxp = dxp + k[1] * EQ.MobXP(floor(L), k[2]) end
+			end
+		elseif st[1] == "dungeon" then
+			dxp = EQ.DungeonRunXP(st[2], L)
+			for _, qid in ipairs((runQuests and runQuests[st[2]]) or {}) do
+				local rq = Q[qid]
+				if rq and rq[F.EIN] == 1 then dxp = dxp + EQ.QuestXP(floor(L), rq[F.QL] > 0 and rq[F.QL] or floor(L), rq[F.XP], db.restBonus) end
+			end
+		end
+		xp = xp + dxp
+		if dxp > 0 then L = EQ.AddXP(L, dxp) end
+		out[#out + 1] = { t, xp }
+	end
+	return out
+end
+
+local function xpAt(curve, T)
+	local pt, px = 0, 0
+	for _, c in ipairs(curve) do
+		if c[1] >= T then return px + (c[2] - px) * (c[1] > pt and (T - pt) / (c[1] - pt) or 1) end
+		pt, px = c[1], c[2]
+	end
+	return px
+end
+
+-- With dungeons on: plan the questing-only alternative from this state, plan again with runs allowed (a run must beat
+-- the alternative's XP/s), then play both forward and keep the one with more XP by the time the shorter one ends (a run
+-- displaces the rest of the plan). No questing alternative: the plan with runs must beat grinding.
+function R.PlanPair(state, rules, region)
+	if not EQ.db.includeDungeons then return R.PlanWindow(state, rules, region) end
+	local base = R.PlanWindow(state, rules, region, { noDungeons = true })
+	local bDrop, bRun, bBlocked = R.dropped, R.runQuests, R.blocked
+	local bc = R.Play(base, state, bRun)
+	local rate = (#bc > 0 and bc[#bc][1] > 0) and bc[#bc][2] / bc[#bc][1] or R.GrindRate(state.level)
+	R.stage = (R.stage or "") .. ", with dungeon runs"
+	local with = R.PlanWindow(state, rules, region, { rate = rate })
+	local hasRun = false
+	for _, st in ipairs(with) do if st[1] == "dungeon" then hasRun = true; break end end
+	if not hasRun then return with end
+	local wc = R.Play(with, state, R.runQuests)
+	local keep
+	if #bc > 0 then
+		local T = min(wc[#wc][1], bc[#bc][1])
+		keep = xpAt(wc, T) >= xpAt(bc, T)
+	else
+		keep = #wc > 0 and wc[#wc][2] / max(wc[#wc][1], 1) >= R.GrindRate(state.level)
+	end
+	if keep then return with end
+	R.dropped, R.runQuests, R.blocked = bDrop, bRun, bBlocked
+	return base
+end
+
+function R.Plan(state)
+	local ladder = R.Ladder()
+	EQ.Travel.SetLevel(state.level)
+	-- below homeUntil the whole ladder runs inside the safe region first, then the whole world
+	local db = EQ.db
+	local regions = { false }
+	if state.level < (db.homeUntil or 0) then
+		local region = R.SafeRegion(state.pos and state.pos[4], state.level, db.safeMargin or 3)
+		if region then regions = { region, false } end
+	end
+	for ri, region in ipairs(regions) do
+		for li, rules in ipairs(ladder) do
+			R.stage = (region and "nearby zones" or "all zones") .. (li > 1 and (", loosened rules " .. li - 1) or "")
+			local route = R.PlanPair(state, rules, region or nil)
+			local abandon
+			if R.blocked then
+				-- the full log kept better quests out: suggest dropping log quests the plan does not use, then re-plan
+				abandon = R.AbandonList(state)
+				if #abandon > 0 then
+					local s2 = {}
+					for k, v in pairs(state) do s2[k] = v end
+					s2.log = {}
+					for id in pairs(state.log) do s2.log[id] = true end
+					for _, a in ipairs(abandon) do s2.log[a[1]] = nil end
+					s2.logCount = max(0, (state.logCount or 0) - #abandon)
+					R.stage = R.stage .. ", after abandoning " .. #abandon
+					route = R.PlanPair(s2, rules, region or nil)
+				end
+			end
+			if #route > 0 then
+				local steps = R.ToSteps(route, state)
+				for k = #(abandon or {}), 1, -1 do
+					local a = abandon[k]
+					table.insert(steps, 1, { EQ.STEP.ABANDON, a[1], 0, 0, 0, state.level, -1, 0, 0, a[2] and "dungeon" or "", 0 })
+				end
+				return steps, li
+			end
+		end
+	end
+	local lv = floor(state.level)
+	return { { EQ.STEP.GRIND, 0, 0, 0, 0, state.level, -1, 0, 0, "Grind monsters level " .. max(1, lv - 3) .. "-" .. max(1, lv - 2) .. " nearby", 10 } }, 0
+end
+
+local KIND = { accept = EQ.STEP.ACCEPT, obj = EQ.STEP.OBJ, turnin = EQ.STEP.TURNIN, buy = EQ.STEP.BUY, dungeon = EQ.STEP.DUNGEON }
+function R.ToSteps(route, state)
+	local steps = {}
+	for _, st in ipairs(route) do
+		local p = st[3]
+		local row = { KIND[st[1]], st[2], p[4], p[5], p[6], state.level, p[1], p[2], p[3], "", 0 }
+		if st[1] == "obj" and st[5] then row[12], row[13], row[14], row[15] = 0, 0, "", st[5][12] or "" end
+		if st.note then row[16] = st.note end   -- sub-step number (Data/Notes.lua)
+		if st.rep then row[17] = st.rep end     -- reputation farm {faction, target, mob, kills}
+		if st[1] == "dungeon" then
+			local d = EQ.W.dungeons[st[2]]
+			row[10], row[11], row[12] = d[1], floor(d[4] / 60), (R.runQuests and R.runQuests[st[2]]) or {}
+		end
+		if st[1] == "buy" then
+			local op = st[5]   -- {.., work, itemID, count, vendor, itemName}
+			row[10] = op[10] or ""; row[12] = op[8]; row[13] = op[9] or 1; row[14] = op[11] or ""
+		end
+		-- [20] NPC(s) the window's clickable verb targets ("A;B"), [21] 1 = hostile (skull) / 0 = friendly (star)
+		local q = EQ.Q[st[2]]
+		if st[1] == "accept" and q and st.byItem then row[22] = st.byItem   -- [22] item to use (starts the quest)
+		elseif st[1] == "accept" and q then row[20], row[21] = q[F.SNAME], 0
+		elseif st[1] == "turnin" and q then row[20], row[21] = q[F.ENAME], 0
+		elseif st.note and EQ.Notes[st[2]] then
+			local ns = EQ.Notes[st[2]].steps[st.note]
+			row[20], row[21] = ns[11], ns[12]
+		elseif (st[1] == "obj" or st[1] == "buy") and st[5] then row[20], row[21] = st[5][13], st[5][14]
+		end
+		steps[#steps + 1] = row
+	end
+	-- flight paths: the first time the route comes within FP_RADIUS yards of an own-faction (or neutral) flight master
+	-- we do not know, pick it up there (the router.py cached routes do the same)
+	local FP_RADIUS = 350
+	local known, fac, taken = EQ.char.knownTaxi or {}, EQ.faction, {}
+	local withFp = {}
+	for _, s in ipairs(steps) do
+		for _, n in ipairs(EQ.W.nodes or {}) do -- {id, continent, x, y, name, faction}
+			local id = n[1]
+			if not known[id] and not taken[id] and (n[6] == fac or n[6] == "Neutral") and n[2] == s[7] then
+				local dx, dy = n[3] - s[8], n[4] - s[9]
+				if dx * dx + dy * dy < FP_RADIUS * FP_RADIUS then
+					taken[id] = true
+					withFp[#withFp + 1] = { EQ.STEP.FP, id, s[3], s[4], s[5], s[6], n[2], n[3], n[4], n[5], 0 }
+					local fr = withFp[#withFp]
+					if n[7] and n[7] ~= "" then fr[20], fr[21] = n[7], 0 end   -- the flight master
+				end
+			end
+		end
+		withFp[#withFp + 1] = s
+	end
+	steps = withFp
+	-- set the hearthstone where the plan keeps returning (>= 4 stops near one inn that is not our bind)
+	local counts, inns = {}, {}
+	for _, st in ipairs(route) do
+		local inn = EQ.Travel.NearestInn(st[3])
+		if inn then counts[inn[1]] = (counts[inn[1]] or 0) + 1; inns[inn[1]] = inn end
+	end
+	local bestInn, n = nil, 0
+	for npc, c in pairs(counts) do if c > n then bestInn, n = npc, c end end
+	if bestInn and n >= 4 and bestInn ~= EQ.char.bindInn then   -- (the step targets the innkeeper, inn[2])
+		local inn = inns[bestInn]
+		local firstNear
+		for i, s in ipairs(steps) do
+			local dx, dy = s[8] - inn[9], s[9] - inn[10]
+			if s[7] == inn[8] and dx * dx + dy * dy < 450 * 450 then firstNear = i; break end
+		end
+		if firstNear then
+			table.insert(steps, firstNear, { EQ.STEP.SETHEARTH, inn[1], inn[5], inn[6], inn[7], state.level, inn[8], inn[9], inn[10], inn[3], 0 })
+		end
+	end
+	return steps
+end
+
+-- ------------------------------------------------------------------ async driver
+local job
+function R.Run(state, done)
+	if job then return end
+	ops = 0
+	local co = coroutine.create(function() return R.Plan(state) end)
+	local started, slices = GetTime(), 0
+	R.progress = { "Starting", 0 }
+	if EQ.UI then EQ.UI.Update() end
+	job = C_Timer.NewTicker(0.05, function(t)
+		local ok, steps, li = coroutine.resume(co)
+		slices = slices + 1
+		if not ok then
+			t:Cancel(); job = nil; R.progress = nil
+			EQ.Print("router error: " .. tostring(steps))
+			if EQ.UI then EQ.UI.Update() end
+			return
+		end
+		if coroutine.status(co) == "dead" then
+			t:Cancel(); job = nil; R.progress = nil
+			EQ.Print(string.format("route ready: %d steps (%.1f s)", #(steps or {}), GetTime() - started))
+			done(steps, li)
+		elseif slices % 4 == 0 and EQ.UI then
+			EQ.UI.Update()
+		end
+	end)
+end
+
+function R.Busy() return job ~= nil end

@@ -1,0 +1,58 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 20-30
+#name 23-25 Ashenvale (Part 2)
+#displayname 23-24 Ashenvale (Part 2) + Stonetalon
+#next 24-27 Duskwood (Safe)
+
+step
+    .goto 1453,21.8,56.8
+    .zone Darkshore >> Take the boat from Stormwind Harbor to Auberdine
+step
+    .goto 1439,36.3,45.6
+    .target Caylais Moonfeather
+    .fly Astranaar >> In Auberdine, fly to Astranaar
+step
+    .goto 1440,37.4,51.8
+    .target Pelturas Whitemoon
+    >>Talk to |cRXP_FRIENDLY_Pelturas Whitemoon|r and |cRXP_FRIENDLY_Shindrell Swiftfire|r
+    .accept 1033 >> Accept Elune's Tear
+    .accept 1134 >> Accept Pridewings of Stonetalon
+    .target +Shindrell Swiftfire
+step
+    .goto 1440,46.4,46.4
+    >>Go east to the small island in the lake. Loot |cRXP_PICK_Elune's Tear|r. |cRXP_WARN_Shadethicket Moss Eaters (21-23) wander here; Branch Snapper (rare, 25) sometimes walks by|r
+    .complete 1033,1
+step
+    .goto 1440,37.4,51.8
+    .target Pelturas Whitemoon
+    .turnin 1033 >> Turn in Elune's Tear
+    .accept 1034 >> Accept The Ruins of Stardust
+step
+    #completewith next
+    .zone Stonetalon Mountains >> Take the Talondeep Path south-west into Stonetalon
+step
+    .goto 1442,59.5,67.2
+    .target Gaxim Rustfizzle
+    .turnin 1077 >> Turn in Special Delivery for Gaxim
+step
+    .goto 1442,68.2,54.0
+    >>Kill |cRXP_ENEMY_Young Pridewings|r around the cliffs above Windshear Crag for |cRXP_LOOT_Pridewing Venom Sacs|r. |cRXP_WARN_Stay with the young ones (19-20); the adults deeper north are 21-24|r
+    .complete 1134,1
+    .mob Young Pridewing
+step
+    .goto 1440,33.3,67.8
+    >>Back in Ashenvale, go south of Astranaar to the Ruins of Stardust. Loot |cRXP_PICK_Stardust Covered Bushes|r. |cRXP_WARN_Shadethicket Raincallers (22-23) are here - clear only the ones next to the bushes|r
+    .complete 1034,1
+step
+    .goto 1440,37.4,51.8
+    .target Pelturas Whitemoon
+    .turnin 1034 >> Turn in The Ruins of Stardust
+    .target +Shindrell Swiftfire
+    .turnin 1134 >> Turn in Pridewings of Stonetalon
+step
+    #optional
+    +|cRXP_WARN_Skipped in Ashenvale for safety: Elemental Bracers (23-25 elementals), An Aggressive Defense (23-25 furbolgs), Raene's chests (26-30 worgen), Culling the Threat, Fallen Sky Lake|r

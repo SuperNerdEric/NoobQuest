@@ -1,0 +1,72 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 20-30
+#name 22-25 Stonetalon Mountains (Safe)
+#displayname 21-23 Stonetalon (Windshear Crag)
+#next 23-26 Wetlands (Safe)
+
+step
+    #completewith next
+    .zone Stonetalon Mountains >> From Astranaar, follow the road south-west and take the Talondeep Path tunnel into Stonetalon Mountains
+step
+    .goto 1442,59.9,66.8
+    .target Kaela Shadowspear
+    >>Talk to |cRXP_FRIENDLY_Kaela Shadowspear|r on the ridge overlooking Windshear Crag
+    .turnin 1070 >> Turn in On Guard in Stonetalon
+    .accept 1085 >> Accept On Guard in Stonetalon
+step
+    .goto 1442,59.5,67.2
+    .target Gaxim Rustfizzle
+    >>Talk to |cRXP_FRIENDLY_Gaxim Rustfizzle|r and |cRXP_FRIENDLY_Ziz Fizziks|r nearby
+    .turnin 1085 >> Turn in On Guard in Stonetalon
+    .accept 1071 >> Accept A Gnome's Respite
+    .accept 1093 >> Accept Super Reaper 6000
+    .target +Ziz Fizziks
+step
+    .goto 1442,67.2,51.9,40,0
+    .goto 1442,67.8,53.4
+    >>Go down into Windshear Crag. Kill |cRXP_ENEMY_Venture Co. Loggers|r and |cRXP_ENEMY_Deforesters|r. |cRXP_WARN_Stay out of the Windshear Mine area to the east - its diggers are 21-22|r
+    .complete 1071,1
+    .complete 1071,2
+    .mob Venture Co. Logger
+    .mob Venture Co. Deforester
+step
+    .goto 1442,68.6,51.2
+    >>Kill |cRXP_ENEMY_Venture Co. Operators|r on the shredders until one drops the |cRXP_LOOT_Super Reaper 6000 Blueprints|r
+    .complete 1093,1
+    .mob Venture Co. Operator
+step
+    .goto 1442,59.5,67.2
+    .target Gaxim Rustfizzle
+    .turnin 1071 >> Turn in A Gnome's Respite
+    .accept 1075 >> Accept A Scroll from Mauren
+    .target +Ziz Fizziks
+    .turnin 1093 >> Turn in Super Reaper 6000
+    +|cRXP_WARN_Skip Further Instructions - it sends you into the Barrens|r
+step
+    #optional
+    .xp >24,1
+    .goto 1442,71.9,60.0
+    .target Piznik
+    >>|cRXP_WARN_Optional, level 24+ only:|r guard |cRXP_FRIENDLY_Piznik|r while he mines - waves of level 21-22 Windshear Diggers attack
+    .accept 1090 >> Accept Gerenzo's Orders
+    .complete 1090,1
+    .turnin 1090 >> Turn in Gerenzo's Orders
+    .accept 1092 >> Accept Gerenzo's Orders
+    --sim skip
+step
+    #optional
+    .goto 1442,59.0,62.6
+    .target Ziz Fizziks
+    .turnin 1092 >> Turn in Gerenzo's Orders
+    .isQuestComplete 1092
+step
+    .goto 1440,34.4,48.0
+    >>Return to Astranaar through the Talondeep Path
+    .fly Auberdine >> Fly to Auberdine, then take the boat to Menethil Harbor
+step
+    #completewith next
+    +|cRXP_WARN_Keep A Scroll from Mauren - Collin Mauren is in Stormwind's Mage Quarter|r

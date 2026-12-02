@@ -1,0 +1,230 @@
+"""Offline test of the NoobQuest addon in Lua 5.1 (lupa) with stubbed WoW APIs.
+Loads Data + NoobQuest sources (not Nav), simulates login, quest events and a live re-route, prints the steps
+and timings. Usage: python -I test_eq.py [race] [level] [zone x y]"""
+import os, sys, time
+from lupa import lua51
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ADDON = os.path.join(ROOT, 'NoobQuest')
+LOGQ = []
+BIND = None
+PROG = None
+if '--prog' in sys.argv:   # e.g. --prog "788=Mottled Boar slain: 10/10;97279=Abandoned Training Weapons: 2/6"
+    i = sys.argv.index('--prog'); PROG = sys.argv[i + 1]; del sys.argv[i:i + 2]
+if '--bind' in sys.argv:
+    i = sys.argv.index('--bind'); BIND = sys.argv[i + 1]; del sys.argv[i:i + 2]
+COMPQ = []
+if '--completed' in sys.argv:   # completed quest ids: "1,2,3" or @file with ids separated by commas/whitespace
+    i = sys.argv.index('--completed'); v = sys.argv[i + 1]; del sys.argv[i:i + 2]
+    COMPQ = [int(x) for x in (open(v[1:]).read() if v.startswith('@') else v).replace(',', ' ').split()]
+if '--log' in sys.argv:
+    i = sys.argv.index('--log'); LOGQ = [int(x) for x in sys.argv[i + 1].split(',')]; del sys.argv[i:i + 2]
+race = sys.argv[1] if len(sys.argv) > 1 else 'Orc'
+level = float(sys.argv[2]) if len(sys.argv) > 2 else 1
+pos = (sys.argv[3], float(sys.argv[4]), float(sys.argv[5])) if len(sys.argv) > 5 else None
+
+L = lua51.LuaRuntime(unpack_returned_tuples=True)
+STUBS = r'''
+local clock = 1000
+function GetTime() return clock end
+function advance(s) clock = clock + s end
+local tickers = {}
+C_Timer = {}
+function C_Timer.After(s, f) tickers[#tickers+1] = {f=f, once=true} end
+function C_Timer.NewTicker(s, f) local t = {f=f}; function t:Cancel() self.dead = true end; tickers[#tickers+1] = t; return t end
+function runTimers(n) for _=1,n do for _, t in ipairs(tickers) do if not t.dead then t.f(t); if t.once then t.dead = true end end end end end
+local events = {}
+local function frameObj()
+  local f = {scripts={}, shown=true}
+  local m = {}
+  function m.RegisterEvent(self, ev) events[#events+1] = {self, ev} end
+  function m.SetScript(self, k, fn) self.scripts[k] = fn end
+  function m.CreateFontString(self) return frameObj() end
+  function m.CreateTexture(self) return frameObj() end
+  function m.IsShown(self) return self.shown end
+  function m.Show(self) self.shown = true end
+  function m.Hide(self) self.shown = false end
+  function m.SetText(self, t) self.text = t end
+  function m.GetChecked(self) return self.checked end
+  function m.SetChecked(self, v) self.checked = v end
+  function m.GetValue(self) return 0 end
+  function m.GetStringWidth(self) return #(rawget(self, 'text') or '') * 6 end
+  function m.SetAttribute(self, k, v) local a = rawget(self, 'attr') or {}; rawset(self, 'attr', a); a[k] = v end
+  function m.GetAttribute(self, k) local a = rawget(self, 'attr'); return a and a[k] end
+  setmetatable(f, {__index = function(t, k) return m[k] or function() end end})
+  return f
+end
+function CreateFrame(_, name) local f = frameObj(); if name then _G[name] = f end; return f end
+UIParent = frameObj()
+SlashCmdList = {}
+function IsSecureCmd(c) return c:upper() == '/EQ' end
+Settings = {RegisterCanvasLayoutCategory = function(f, n) REG = n; return {} end, RegisterAddOnCategory = function() end}
+function fire(ev, ...) for _, e in ipairs(events) do if e[2] == ev and e[1].scripts.OnEvent then e[1].scripts.OnEvent(e[1], ev, ...) end end end
+P = {faction="Horde", race="Orc", class="WARRIOR", level=1, xp=0, map=1411, x=0.433, y=0.685, completed={}, log={}, bind="Razor Hill"}
+function UnitFactionGroup() return P.faction end
+function UnitRace() return P.race, (P.race == "Undead" and "Scourge" or P.race) end   -- the client says Scourge
+function UnitClass() return P.class, P.class end
+function UnitLevel() return P.level end
+function UnitXP() return P.xp end
+function UnitXPMax() return 1000 end
+function InCombatLockdown() return false end
+function canaccessvalue() return true end
+function GetBindLocation() return P.bind end
+C_Map = {}
+function C_Map.GetBestMapForUnit() return P.map end
+function C_Map.GetPlayerMapPosition() return {GetXY=function() return P.x, P.y end} end
+function C_Map.GetMapInfo() return {parentMapID=0} end
+function CreateVector2D(x, y) return {x = x, y = y} end
+-- Shen'dralas (2652) has no offline bounds: approximate the client from the SPF ZoneCells box (x -3200..-2112, y 256..1600)
+function C_Map.GetWorldPosFromMapPos(map, v)
+  if map == 2652 then return 1, {GetXY = function() return -2112 - v.y * 1088, 1600 - v.x * 1344 end} end
+end
+C_GameRules = {IsHardcoreActive = function() return P.hardcore == true end}
+C_TaxiMap = {GetAllTaxiNodes=function() return {} end}
+C_Container = {GetItemCooldown=function() return 0, 0, 1 end}
+C_Item = {GetItemCount=function() return 1 end}
+C_QuestLog = {}
+function C_QuestLog.GetAllCompletedQuestIDs() local t={} for id in pairs(P.completed) do t[#t+1]=id end return t end
+function C_QuestLog.GetNumQuestLogEntries() local n=0 for _ in pairs(P.log) do n=n+1 end return n, n end
+function C_QuestLog.GetInfo(i) local k=0 for id in pairs(P.log) do k=k+1 if k==i then return {questID=id, isHeader=false} end end end
+function C_QuestLog.IsComplete(id) return P.log[id] == "done" end
+P.prog = {}
+function C_QuestLog.GetQuestObjectives(id) return P.prog[id] or {} end
+'''
+L.execute(STUBS)
+if os.environ.get('EQ_TAXI'):   # flight paths the navigation addon knows (ShortestPathForeverCharDB.taxi)
+    L.execute('ShortestPathForeverCharDB = {taxi = {' + ','.join(f'[{x}] = true' for x in os.environ['EQ_TAXI'].split(',')) + '}}')
+L.execute(f'P.race = "{race}"')
+if race in ('Human', 'Dwarf', 'Gnome', 'NightElf', 'SkyborneA'): L.execute('P.faction = "Alliance"; P.bind = "Stormwind City"')
+if race == 'Undead': L.execute('P.map, P.x, P.y = 1420, 0.302, 0.716')
+if race == 'Tauren': L.execute('P.map, P.x, P.y = 1412, 0.447, 0.762')
+if pos: L.execute(f'P.map, P.x, P.y = {pos[0]}, {pos[1] / 100}, {pos[2] / 100}')
+L.execute(f'P.level = {int(level)}; P.xp = {int((level - int(level)) * 1000)}')
+for q in LOGQ: L.execute(f'P.log[{q}] = "accepted"')
+for q in COMPQ: L.execute(f'P.completed[{q}] = true')
+REPS = {}
+if '--rep' in sys.argv:   # standings, e.g. --rep "93=-10000,92=5000"
+    i = sys.argv.index('--rep'); REPS = dict(x.split('=') for x in sys.argv[i + 1].split(',')); del sys.argv[i:i + 2]
+L.execute('P.rep = {}; C_Reputation = {GetFactionDataByID = function(f) return {factionID = f, name = "Faction " .. f, currentStanding = P.rep[f] or 0} end}')
+for f, v in REPS.items(): L.execute(f'P.rep[{int(f)}] = {int(v)}')
+DONEQ = []
+if '--done' in sys.argv:   # quests in the log that are complete (ready to turn in)
+    i = sys.argv.index('--done'); DONEQ = [int(x) for x in sys.argv[i + 1].split(',')]; del sys.argv[i:i + 2]
+for q in DONEQ: L.execute(f'P.log[{q}] = "done"')
+if PROG:
+    for part in PROG.split(';'):
+        qid, text = part.split('=', 1)
+        have, need = text.rsplit(' ', 1)[1].split('/')
+        L.execute(f'P.prog[{qid}] = P.prog[{qid}] or {{}}; table.insert(P.prog[{qid}], {{text = "{text}", numFulfilled = {have}, numRequired = {need}, finished = {str(have == need).lower()}}})')
+L.execute('HAVE = {}; C_Item.GetItemCount = function(id) return HAVE[id] or 0 end')
+
+order = ['Data/World.lua', 'Data/Quests_H.lua', 'Data/Quests_A.lua', 'Data/Notes.lua', f'Data/Route_H_{race}.lua', f'Data/Route_A_{race}.lua', 'Data.lua', 'Core.lua', 'Travel.lua', 'Router.lua', 'Guide.lua', 'Automation.lua', 'UI.lua']
+t0 = time.time()
+for f in order:
+    p = os.path.join(ADDON, f)
+    if os.path.exists(p):
+        L.execute(open(p, encoding='utf-8').read())
+print(f'loaded in {time.time() - t0:.2f}s (Lua parse+exec)')
+L.execute('fire("ADDON_LOADED", "NoobQuest"); fire("PLAYER_ENTERING_WORLD")')
+EQ = L.eval('NoobQuest')
+print('quests loaded', L.eval('(function() local n=0 for _ in pairs(NoobQuest.Q) do n=n+1 end return n end)()'), 'route rows', L.eval('#NoobQuest.Route'))
+print('mode', L.eval('NoobQuest.Guide.mode'), 'state level', L.eval('NoobQuest.state.level'))
+desc = L.eval('function(i) local s = NoobQuest.Guide.steps[i]; return s and NoobQuest.Guide.Plain(NoobQuest.Guide.Describe(s)) end')
+for i in range(1, 7):
+    d = desc(i)
+    if d: print('  ', i, d)
+
+# simulate: accept + complete + turn in the first quest via events
+L.execute('''
+local s = NoobQuest.Guide.steps[1]
+if s and s[1] == NoobQuest.STEP.ACCEPT then
+  P.log[s[2]] = "accepted"; fire("QUEST_ACCEPTED", s[2])
+  P.log[s[2]] = "done"; fire("QUEST_LOG_UPDATE")
+  P.log[s[2]] = nil; P.completed[s[2]] = true; fire("QUEST_TURNED_IN", s[2], 0, 0)
+end''')
+print('after first quest ->', desc(1))
+
+# live re-route timing
+t0 = time.time()
+if os.environ.get('EQ_MINVS'): L.execute('NoobQuest.db.minVsGrind = ' + os.environ['EQ_MINVS'])
+if os.environ.get('EQ_ELITE'): L.execute('NoobQuest.db.includeElite = true')
+if os.environ.get('EQ_DUNG'): L.execute('NoobQuest.db.includeDungeons = true')
+L.execute('NoobQuest.Guide.ForceReroute()')
+n = 0
+while L.eval('NoobQuest.Router.Busy()') and n < 20000:
+    L.execute('runTimers(1)'); n += 1
+print(f'live plan: {n} timer slices, {time.time() - t0:.2f}s CPU (lupa), steps', L.eval('#NoobQuest.Guide.steps'), 'mode', L.eval('NoobQuest.Guide.mode'))
+for i in range(1, 9):
+    d = desc(i)
+    if d: print('  ', i, d)
+zones = L.eval('function() local t = {} for i, s in ipairs(NoobQuest.Guide.steps) do local z = NoobQuest.W.zones[s[3]]; t[#t+1] = z and z[6] or tostring(s[3]) end return table.concat(t, ", ") end')()
+print('   zones of planned steps:', ', '.join(dict.fromkeys(zones.split(', '))))
+
+if LOGQ:
+    for i in range(1, 80):
+        d = desc(i)
+        if d and 'Buy' in d: print('  step', i, d)
+    print('--- bag now holds the bought items -> buy steps drop out')
+    L.execute('for i = 1, #NoobQuest.Guide.steps do local s = NoobQuest.Guide.steps[i]; if s[1] == 8 then HAVE[s[12]] = s[13] end end; fire("BAG_UPDATE_DELAYED")')
+    left = [desc(i) for i in range(1, 80) if desc(i) and 'Buy' in desc(i)]
+    print('   buy steps left:', left)
+
+if BIND:
+    L.execute(f'P.bind = "{BIND}"; fire("HEARTHSTONE_BOUND")')
+    print('bound: GetBindLocation =', BIND, '-> bindInn', L.eval('NoobQuestCharDB.bindInn'), 'alias', L.eval(f'NoobQuestCharDB.bindAlias["{BIND}"]'),
+          '| status:', L.eval('NoobQuest.state.bindName'))
+    L.execute('P.map, P.x, P.y = 1420, 0.5, 0.5; NoobQuest.RefreshPosition(); NoobQuest.RefreshHearth()')
+    print('after walking away, still bound to', L.eval('NoobQuestCharDB.bindInn'))
+
+print('options page registered as:', L.eval('REG'), '| slash:', L.eval('SLASH_NOOBQUEST1'), L.eval('SLASH_NOOBQUEST2'), L.eval('SLASH_NOOBQUEST3'))
+
+if os.environ.get('EQ_DUMP'):
+    rows = L.eval('''function()
+      local t = {}
+      for i, s in ipairs(NoobQuest.Guide.steps) do
+        if s[1] == 1 or s[1] == 3 then
+          local q = NoobQuest.Q[s[2]]; local z = NoobQuest.W.zones[s[3]]
+          t[#t+1] = (s[1] == 1 and "A " or "T ") .. q[1] .. " | ql " .. q[2] .. " | " .. (z and z[6] or "?")
+        end
+      end
+      return table.concat(t, string.char(10)) end''')()
+    lines = rows.split(chr(10))
+    print(len([l for l in lines if l.startswith('T ')]), 'turn-ins planned')
+    low = [l for l in lines if l.startswith('T ') and int(l.split('| ql ')[1].split(' ')[0]) < 38]
+    print('turn-ins of quests below level 38:', len(low)); print('\n'.join(low[:25]))
+
+if os.environ.get('EQ_LINES'):
+    L.execute('NoobQuest.db.hidden = false; NoobQuest.UI.Update()')
+    for i in range(1, 9):
+        b = L.eval(f'_G.NoobQuestStepButton{i}')
+        if b is None: break
+        verb = L.eval(f'rawget(NoobQuestStepButton{i}.verb, "text")'); rest = L.eval(f'rawget(NoobQuestStepButton{i}.rest, "text")')
+        mac = L.eval(f'NoobQuestStepButton{i}:GetAttribute("type") and NoobQuestStepButton{i}:GetAttribute("macrotext")')
+        if verb or rest: print(f'  line {i}: [{verb}] {rest}' + (('   => ' + mac.replace(chr(10), ' | ')) if mac else '   (no target)'))
+
+# every accept in the live plan offered at its point (Questie's rules against what is completed / in the log there)
+_bad = L.execute('''
+local EQ, S = NoobQuest, NoobQuest.STEP
+local done = setmetatable({}, {__index = EQ.state.completed})
+local active, bad, lv = {}, {}, EQ.state.level
+for id in pairs(EQ.state.log) do active[id] = true end
+for _, s in ipairs(EQ.Guide.steps or {}) do
+  local t, id = s[1], s[2]
+  if t == S.ACCEPT then
+    local q = EQ.Q[id]
+    if q and not EQ.Router.PrereqsMet(q, done, active) then bad[#bad + 1] = id .. " " .. q[1] end
+    if q and lv + 1e-9 < (q[3] or 1) then bad[#bad + 1] = string.format("%d level %.2f<%d", id, lv, q[3]) end
+    active[id] = true
+  elseif t == S.TURNIN then
+    active[id] = nil; done[id] = true
+    local q = EQ.Q[id]
+    if q then   -- projected level: quest XP + its kill XP (same as the planner's scan)
+      local x = EQ.QuestXP(math.floor(lv), q[2] > 0 and q[2] or math.floor(lv), q[5], EQ.db.restBonus)
+      if not EQ.state.logDone[id] then for _, k in ipairs(q[18] or {}) do x = x + k[1] * EQ.MobXP(math.floor(lv), k[2]) end end
+      lv = EQ.AddXP(lv, x)
+    end
+  elseif t == S.ABANDON then active[id] = nil
+  elseif t == S.DUNGEON then for _, x in ipairs(type(s[12]) == "table" and s[12] or {}) do if EQ.Q[x] and EQ.Q[x][25] == 1 then done[x] = true; active[x] = nil end end end
+end
+return table.concat(bad, ", ")
+''')
+print('live plan accepts not offered:', _bad or 'none')

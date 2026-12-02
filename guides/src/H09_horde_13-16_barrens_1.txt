@@ -1,0 +1,242 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 12-20
+#name 13-16 The Barrens (Safe)
+#displayname 12-16 The Barrens (Part 1)
+#next 15-18 The Barrens (Part 2)
+
+step
+    #completewith next
+    .zone The Barrens >> From Razor Hill, take the road west over the bridge into the Barrens, then south to the Crossroads. |cRXP_WARN_Stay on the road|r
+step
+    .goto 1413,51.5,30.3
+    .target Devrak
+    >>Get the Crossroads flight path
+    .fp Crossroads >> Get the Crossroads flight path
+step
+    .goto 1413,52.2,31.0
+    .target Sergra Darkthorn
+    >>Pick up quests around the Crossroads from |cRXP_FRIENDLY_Sergra Darkthorn|r, |cRXP_FRIENDLY_Thork|r, |cRXP_FRIENDLY_Gazrog|r, |cRXP_FRIENDLY_Tonga Runetotem|r, |cRXP_FRIENDLY_Apothecary Helbrim|r and |cRXP_FRIENDLY_Zargh|r
+    .turnin 842 >> Turn in Crossroads Conscription
+    .accept 844 >> Accept Plainstrider Menace
+    .accept 871 >> Accept Disrupt the Attacks
+    .accept 5041 >> Accept Supplies for the Crossroads
+    .accept 869 >> Accept Raptor Thieves
+    .accept 870 >> Accept The Forgotten Pools
+    .accept 1492 >> Accept Wharfmaster Dizzywig
+    .accept 6365 >> Accept Meats to Orgrimmar
+    .target +Thork
+    .target +Gazrog
+    .target +Tonga Runetotem
+    .target +Apothecary Helbrim
+    .target +Zargh
+step
+    .goto 1413,51.5,30.3
+    .target Devrak
+    .turnin 6365 >> Turn in Meats to Orgrimmar
+    .accept 6384 >> Accept Ride to Orgrimmar
+step
+    .goto 1413,51.9,30.5
+    .home >> Set your Hearthstone at the Crossroads inn
+step
+    +|cRXP_WARN_The Crossroads gets Warchief's Blessing when Rend's head is turned in. If it is announced, wait here for the herald.|r
+step
+    #completewith Razormane
+    >>Kill |cRXP_ENEMY_Greater Plainstriders|r and |cRXP_ENEMY_Fleeting Plainstriders|r for beaks and |cRXP_ENEMY_Sunscale Lashtails|r for |cRXP_LOOT_Raptor Heads|r as you go
+    .complete 844,1
+    .complete 869,1
+step
+    .goto 1413,55.0,26.0
+    >>Go north-east of the Crossroads. Kill |cRXP_ENEMY_Razormane Water Seekers|r, |cRXP_ENEMY_Thornweavers|r and |cRXP_ENEMY_Hunters|r
+    .complete 871,1
+    .complete 871,2
+    .complete 871,3
+    .mob Razormane Water Seeker
+    .mob Razormane Thornweaver
+    .mob Razormane Hunter
+step
+    #label Razormane
+    .goto 1413,59.0,25.8
+    >>Pick up the |cRXP_PICK_Crossroads' Supply Crates|r at the Razormane camp to the east
+    .complete 5041,1
+step
+    .goto 1413,51.0,25.0
+    >>Finish the plainstrider beaks and raptor heads north of the Crossroads. |cRXP_WARN_Stay with the Lashtails (11-13); the Screechers to the east are 13-15|r
+    .complete 844,1
+    .complete 869,1
+    .mob Greater Plainstrider
+    .mob Fleeting Plainstrider
+    .mob Sunscale Lashtail
+step
+    .goto 1413,52.2,31.0
+    .target Sergra Darkthorn
+    >>Return to the Crossroads
+    .turnin 844 >> Turn in Plainstrider Menace
+    .accept 845 >> Accept The Zhevra
+    .target +Thork
+    .turnin 871 >> Turn in Disrupt the Attacks
+    .turnin 5041 >> Turn in Supplies for the Crossroads
+    .target +Gazrog
+    .turnin 869 >> Turn in Raptor Thieves
+step
+    .goto 1413,45.1,22.5
+    >>Go north-west to the Forgotten Pools and explore the water. Kill |cRXP_ENEMY_Zhevra Runners|r on the way for |cRXP_LOOT_Zhevra Hooves|r
+    .complete 870,1
+    .complete 845,1
+    .mob Zhevra Runner
+step
+    .goto 1413,45.3,28.4
+    .target Regthar Deathgate
+    >>Go south to |cRXP_FRIENDLY_Regthar Deathgate|r
+    .accept 855 >> Accept Centaur Bracers
+step
+    .goto 1413,46.2,31.0
+    >>Kill |cRXP_ENEMY_Kolkar Wranglers|r and |cRXP_ENEMY_Stormers|r for |cRXP_LOOT_Centaur Bracers|r. |cRXP_WARN_Stay out of the bigger camp to the south-east|r
+    .complete 855,1
+    .mob Kolkar Wrangler
+    .mob Kolkar Stormer
+step
+    .goto 1413,45.3,28.4
+    .target Regthar Deathgate
+    .turnin 855 >> Turn in Centaur Bracers
+    +|cRXP_WARN_Kolkar Leaders (Barak Kodobane, 16) is optional - only at level 16+|r
+step
+    .goto 1413,52.2,31.0
+    .target Sergra Darkthorn
+    >>Return to the Crossroads
+    .turnin 845 >> Turn in The Zhevra
+    .accept 903 >> Accept Prowlers of the Barrens
+    .target +Tonga Runetotem
+    .turnin 870 >> Turn in The Forgotten Pools
+    .accept 877 >> Accept The Stagnant Oasis
+    .target +Thork
+    .accept 872 >> Accept The Disruption Ends
+step
+    .goto 1413,51.5,30.3
+    .target Devrak
+    .fly Orgrimmar >> Fly to Orgrimmar
+step
+    .goto 1454,54.1,68.4
+    .target Innkeeper Gryshka
+    >>Talk to |cRXP_FRIENDLY_Innkeeper Gryshka|r in the Valley of Strength, then |cRXP_FRIENDLY_Doras|r at the wind rider tower
+    .turnin 6384 >> Turn in Ride to Orgrimmar
+    .accept 6385 >> Accept Doras the Wind Rider Master
+step
+    .goto 1454,45.1,63.9
+    .target Doras
+    .turnin 6385 >> Turn in Doras the Wind Rider Master
+    .accept 6386 >> Accept Return to the Crossroads.
+    .fly Crossroads >> Fly back to the Crossroads
+step
+    .goto 1413,52.6,29.8
+    .target Zargh
+    .turnin 6386 >> Turn in Return to the Crossroads.
+step
+    .goto 1413,49.2,24.7
+    >>Kill |cRXP_ENEMY_Savannah Prowlers|r north-west of the Crossroads for |cRXP_LOOT_Prowler Claws|r
+    .complete 903,1
+    .mob Savannah Prowler
+step
+    .goto 1413,58.2,25.2
+    >>Go back to the Razormane camp. Kill |cRXP_ENEMY_Razormane Geomancers|r and |cRXP_ENEMY_Defenders|r, then |cRXP_ENEMY_Kreenig Snarlsnout|r (15). Pull one at a time
+    .complete 872,1
+    .complete 872,2
+    .complete 872,3
+    .mob Razormane Geomancer
+    .mob Razormane Defender
+    .mob Kreenig Snarlsnout
+step
+    .goto 1413,52.2,31.0
+    .target Sergra Darkthorn
+    .turnin 903 >> Turn in Prowlers of the Barrens
+    .target +Thork
+    .turnin 872 >> Turn in The Disruption Ends
+    +|cRXP_WARN_Skip Echeyakee and The Angry Scytheclaws for now - their mobs are 16-18|r
+step
+    #completewith Ratchet
+    .zone The Barrens >> Follow the road east to Ratchet. |cRXP_WARN_Savannah Matriarchs (17-18) roam near the road - give them room|r
+step
+    #label Ratchet
+    .goto 1413,63.1,37.2
+    .target Bragok
+    >>In Ratchet, get the flight path from |cRXP_FRIENDLY_Bragok|r, then talk to |cRXP_FRIENDLY_Wharfmaster Dizzywig|r, |cRXP_FRIENDLY_Gazlowe|r, |cRXP_FRIENDLY_Sputtervalve|r and |cRXP_FRIENDLY_Wrenix the Wretched|r
+    .fp Ratchet >> Get the Ratchet flight path
+    .turnin 1492 >> Turn in Wharfmaster Dizzywig
+    .accept 887 >> Accept Southsea Freebooters
+    .accept 894 >> Accept Samophlange
+    .accept 97253 >> Accept Parts and Pieces
+    .target +Wharfmaster Dizzywig
+    .target +Gazlowe
+    .target +Sputtervalve
+    .target +Wrenix the Wretched
+step
+    .goto 1413,63.8,46.4
+    >>Go south along the coast. Kill |cRXP_ENEMY_Southsea Brigands|r and |cRXP_ENEMY_Cannoneers|r and loot |cRXP_PICK_Complicated Parts|r at the upper pirate camp. Pull one at a time
+    .complete 887,1
+    .complete 887,2
+    .complete 97253,1
+    .mob Southsea Brigand
+    .mob Southsea Cannoneer
+step
+    .goto 1413,62.7,36.2
+    .target Gazlowe
+    >>Return to Ratchet
+    .turnin 887 >> Turn in Southsea Freebooters
+    .accept 890 >> Accept The Missing Shipment
+    .target +Wrenix the Wretched
+    .turnin 97253 >> Turn in Parts and Pieces
+step
+    .goto 1413,63.4,38.5
+    .target Wharfmaster Dizzywig
+    .turnin 890 >> Turn in The Missing Shipment
+    .accept 892 >> Accept The Missing Shipment
+step
+    .goto 1413,62.7,36.2
+    .target Gazlowe
+    .turnin 892 >> Turn in The Missing Shipment
+    +|cRXP_WARN_Stolen Booty and WANTED: Baron Longshore (16) are deeper in the pirate camp - leave them for later|r
+step
+    .hs >> Hearth to the Crossroads
+step
+    .xp 15 >> Be level 15 before the Samophlange site (Venture Co. 13-15)
+step
+    .goto 1413,52.4,11.7
+    >>Go north to the Venture Co. research site. Use the |cRXP_PICK_Control Console|r
+    .turnin 894 >> Turn in Samophlange
+    .accept 900 >> Accept Samophlange
+step
+    .goto 1413,52.4,11.7
+    >>Close the three valves around the site, then use the console again. Kill |cRXP_ENEMY_Venture Co. Peons|r in your way one at a time
+    .complete 900,1
+    .complete 900,2
+    .complete 900,3
+    .turnin 900 >> Turn in Samophlange
+    .accept 901 >> Accept Samophlange
+step
+    .goto 1413,52.8,10.4
+    >>Kill |cRXP_ENEMY_Tinkerer Sniggles|r (16) in the hut for the Console Key. Fight him at full health
+    .complete 901,1
+    .mob Tinkerer Sniggles
+step
+    .goto 1413,52.4,11.7
+    >>Use the key on the console
+    .turnin 901 >> Turn in Samophlange
+    .accept 902 >> Accept Samophlange
+step
+    .goto 1413,49.0,11.2
+    .target Wenikee Boltbucket
+    >>Talk to |cRXP_FRIENDLY_Wenikee Boltbucket|r just west
+    .accept 3921 >> Accept Wenikee Boltbucket
+    .turnin 3921 >> Turn in Wenikee Boltbucket
+    .accept 3922 >> Accept Nugget Slugs
+step
+    .goto 1413,56.3,8.3
+    >>Loot |cRXP_PICK_Nugget Slugs|r from the tool buckets around the site
+    .complete 3922,1
+step
+    .goto 1413,49.0,11.2
+    .target Wenikee Boltbucket
+    .turnin 3922 >> Turn in Nugget Slugs

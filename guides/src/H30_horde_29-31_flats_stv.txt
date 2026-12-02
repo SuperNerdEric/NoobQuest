@@ -1,0 +1,111 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 30-40
+#name 29-31 Shimmering Flats & Stranglethorn
+#displayname 29-31 Shimmering Flats & Stranglethorn
+#next 30-32 Next zone (coming soon)
+
+step
+    .goto 1456,47.0,49.8
+    .target Tal
+    .fly Freewind Post >> In Thunder Bluff, fly to Freewind Post
+step
+    #completewith Raceway
+    .goto 1441,77.8,77.3,40 >> Ride east along the road down into the Shimmering Flats and on to the Mirage Raceway in the south-east. |cRXP_WARN_Scorpid Reavers (31-32) and basilisks (30-35) roam the flats - keep to the road|r
+step
+    #label Raceway
+    .goto 1441,77.8,77.3
+    .target Kravel Koalbeard
+    >>At the Mirage Raceway, talk to |cRXP_FRIENDLY_Kravel Koalbeard|r, |cRXP_FRIENDLY_Wizzle Brassbolts|r and |cRXP_FRIENDLY_Pozzik|r
+    .accept 1110 >> Accept Rocket Car Parts
+    .accept 5762 >> Accept Hemet Nesingwary
+    .target +Wizzle Brassbolts
+    .accept 1105 >> Accept Hardened Shells
+    .target +Pozzik
+    .accept 1176 >> Accept Load Lightening
+    +|cRXP_WARN_Skip Salt Flat Venom and A Bump in the Road for now - Scorpid Terrors and Saltstone Gazers are 33-35|r
+step
+    #completewith Shells
+    >>Pick up |cRXP_PICK_Rocket Car Rubble|r all over the flats for |cRXP_LOOT_Rocket Car Parts|r as you go
+    .complete 1110,1
+step
+    #label Shells
+    .goto 1441,76.4,58.2
+    >>Ride north across the flats. Kill |cRXP_ENEMY_Sparkleshell Tortoises|r (30-31) for |cRXP_LOOT_Hardened Tortoise Shells|r. |cRXP_WARN_Saltstone Basilisks (30-31) and Scorpid Reavers (31-32) wander here - pull one at a time. Ironeye the Invincible (37, rare elite) and Vile Sting (35, rare elite) each patrol alone - give them room|r
+    .complete 1105,1
+    .mob Sparkleshell Tortoise
+step
+    .goto 1441,81.4,63.9
+    >>Go south-east. Kill |cRXP_ENEMY_Salt Flats Scavengers|r (30-32) for |cRXP_LOOT_Hollow Vulture Bones|r. |cRXP_WARN_Stay clear of the Saltstone Crystalhides (32-33) and the Swirling Vortexes (33-34)|r
+    .complete 1176,1
+    .mob Salt Flats Scavenger
+step
+    .goto 1441,77.5,71.3
+    >>Finish the |cRXP_LOOT_Rocket Car Parts|r from the |cRXP_PICK_Rocket Car Rubble|r scattered around the middle of the flats
+    .complete 1110,1
+step
+    .goto 1441,77.8,77.3
+    .target Kravel Koalbeard
+    >>Return to the Mirage Raceway
+    .turnin 1110 >> Turn in Rocket Car Parts
+    .target +Wizzle Brassbolts
+    .turnin 1105 >> Turn in Hardened Shells
+    .target +Pozzik
+    .turnin 1176 >> Turn in Load Lightening
+    .accept 1178 >> Accept Goblin Sponsorship
+step
+    .hs >> Hearth to Freewind Post
+step
+    .goto 1441,45.1,49.1
+    .target Nyse
+    .fly Ratchet >> Fly to Ratchet
+step
+    .goto 1413,62.7,36.2
+    .target Gazlowe
+    .turnin 1178 >> Turn in Goblin Sponsorship
+step
+    .goto 1413,63.1,37.2
+    .target Bragok
+    .fly Orgrimmar >> Fly to Orgrimmar
+step
+    .trainer >> Train your class spells in Orgrimmar
+step
+    #completewith next
+    .zone Stranglethorn Vale >> Take the zeppelin to Grom'gol Base Camp from the tower outside Orgrimmar
+step
+    .goto 1434,31.9,29.5
+    .target Durik
+    >>At Grom'gol Base Camp, get the flight path from |cRXP_FRIENDLY_Durik|r
+    .fp Grom'gol >> Get the Grom'gol Base Camp flight path
+step
+    .goto 1434,35.7,10.5
+    .target Barnil Stonepot
+    >>Ride north along the road to Nesingwary's Expedition. Talk to |cRXP_FRIENDLY_Barnil Stonepot|r, |cRXP_FRIENDLY_Hemet Nesingwary|r, |cRXP_FRIENDLY_Ajeck Rouack|r and |cRXP_FRIENDLY_Sir S. J. Erlgadin|r
+    .accept 583 >> Accept Welcome to the Jungle
+    .target +Hemet Nesingwary
+    .turnin 583 >> Turn in Welcome to the Jungle
+    .turnin 5762 >> Turn in Hemet Nesingwary
+    .target +Ajeck Rouack
+    .accept 185 >> Accept Tiger Mastery
+    .target +Sir S. J. Erlgadin
+    .accept 190 >> Accept Panther Mastery
+step
+    .goto 1434,37.0,11.5
+    >>Kill |cRXP_ENEMY_Young Stranglethorn Tigers|r (30-31) around the camp and |cRXP_ENEMY_Young Panthers|r (30-31) to the east. |cRXP_WARN_Leave the full-grown Stranglethorn Tigers (32-33) and the river crocolisks alone; panthers stalk unseen until they pounce|r
+    .complete 185,1
+    .complete 190,1
+    .mob Young Stranglethorn Tiger
+    .mob Young Panther
+step
+    .goto 1434,35.6,10.6
+    .target Ajeck Rouack
+    .turnin 185 >> Turn in Tiger Mastery
+    .target +Sir S. J. Erlgadin
+    .turnin 190 >> Turn in Panther Mastery
+    +|cRXP_WARN_Skip the next Tiger and Panther Mastery quests for now - the grown tigers and panthers are 32-33|r
+step
+    #completewith next
+    .zone Durotar >> Ride back south to Grom'gol and take the zeppelin to Orgrimmar

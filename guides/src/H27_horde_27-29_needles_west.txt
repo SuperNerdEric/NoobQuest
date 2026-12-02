@@ -1,0 +1,119 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 20-30
+#name 27-29 Thousand Needles West
+#displayname 26-27 Thousand Needles West & Gloomrise
+#next 27-29 Hillsbrad, Ashenvale & Needles
+
+step
+    .goto 1441,46.1,51.5
+    .home >> At Freewind Post, set your Hearthstone here
+step
+    .goto 1441,44.9,48.9
+    .target Elu
+    >>Talk to |cRXP_FRIENDLY_Elu|r and read the |cRXP_PICK_Wanted poster|r
+    .accept 4767 >> Accept Wind Rider
+    .accept 5147 >> Accept WANTED: Arnak Grimtotem
+step
+    #completewith Whitereach
+    .goto 1441,32.0,24.0,25 >> Ride north along the road towards the Great Lift. |cRXP_WARN_Stay on the road - the Shaman ritual area (level 38-40 elementals) is west of it around 33-41,33-45, and Galak Hold (26-30) is to the east|r
+step
+    #completewith Whitereach
+    >>Kill |cRXP_ENEMY_Pesterhide Hyenas|r (26-27) along the way - they roam in pairs, pull them apart
+    .mob Pesterhide Hyena
+step
+    #label Whitereach
+    .goto 1441,21.5,32.4
+    .target Motega Firemane
+    >>Near the lift, take the road west to Whitereach Post. Talk to |cRXP_FRIENDLY_Motega Firemane|r
+    .turnin 4865 >> Turn in Serpent Wild
+    +|cRXP_WARN_Skip Sacred Fire - the Incendia Agave grows in the Shaman ritual area. Skip Hypercapacitor Gizmo (its target, the Enraged Panther, is a level 30 elite)|r
+step
+    .xp 27 >> The Highperch wyverns are 28-29. Be level 27 first - kill |cRXP_ENEMY_Pesterhide Hyenas|r (26-27) and |cRXP_ENEMY_Crag Stalkers|r (25-26) east of Whitereach Post if you are short
+    .goto 1441,27.0,30.0
+    .mob Pesterhide Hyena
+    .mob Crag Stalker
+step
+    .goto 1441,13.4,37.3
+    >>Ride west to Highperch. Loot |cRXP_PICK_Highperch Wyvern Eggs|r from the nests. |cRXP_ENEMY_Highperch Wyverns|r and |cRXP_ENEMY_Consorts|r (28-29) guard them - pull one at a time. |cRXP_WARN_Avoid the Highperch Patriarch (30-31) on the western cliffs, and Rok'Alim the Pounder (30, elite) who wanders south-east of the nests|r
+    .complete 4767,1
+    .mob Highperch Wyvern
+    .mob Highperch Consort
+step
+    .goto 1441,17.9,40.6
+    .target Pao'ka Swiftmountain
+    >>Go south-east of the nests to |cRXP_FRIENDLY_Pao'ka Swiftmountain|r and escort him back to Whitereach Post. Wyverns attack on the way - kill them before they reach him. |cRXP_WARN_Rok'Alim the Pounder (30, elite) patrols alone around here - wait for him to walk past before you start|r
+    .accept 4770 >> Accept Homeward Bound
+    .complete 4770,1
+step
+    .goto 1441,21.5,32.4
+    .target Motega Firemane
+    .turnin 4770 >> Turn in Homeward Bound
+step
+    .goto 1441,38.0,26.4
+    .target Lakota Windsong
+    >>Ride back east past Whitereach and up to Darkcloud Pinnacle, north of the road. Clear the |cRXP_ENEMY_Grimtotem|r (25-27) on the way up one at a time, then talk to |cRXP_FRIENDLY_Lakota Windsong|r
+    .accept 4904 >> Accept Free at Last
+step
+    .goto 1441,38.0,26.4
+    >>Escort |cRXP_FRIENDLY_Lakota Windsong|r down from the Pinnacle. Grimtotem ambush you on the way - stay close to her and kill them one at a time
+    .complete 4904,1
+step
+    #optional
+    .xp <28,1
+    .goto 1441,38.1,26.9
+    >>|cRXP_WARN_Level 28+ only:|r kill |cRXP_ENEMY_Arnak Grimtotem|r (29) at the top of Darkcloud Pinnacle. Clear the Grimtotem around him first
+    .complete 5147,1
+    .mob Arnak Grimtotem
+    --sim skip
+step
+    .hs >> Hearth to Freewind Post
+step
+    .goto 1441,46.0,51.6
+    .target Thalia Amberhide
+    .turnin 4904 >> Turn in Free at Last
+    .target +Elu
+    .turnin 4767 >> Turn in Wind Rider
+step
+    #optional
+    .goto 1441,45.7,50.7
+    .target Cliffwatcher Longhorn
+    .turnin 5147 >> Turn in WANTED: Arnak Grimtotem
+    .isQuestComplete 5147
+    --sim skip
+step
+    .goto 1441,45.1,49.1
+    .target Nyse
+    .fly Thunder Bluff >> Fly to Thunder Bluff
+step
+    .goto 1412,32.5,20.7
+    .target Mazu'kon
+    >>Take the elevator down and ride north-west to the Horde camp south of Gloomrise. Talk to |cRXP_FRIENDLY_Mazu'kon|r, |cRXP_FRIENDLY_Yorn Grimtotem|r and |cRXP_FRIENDLY_Muln Earthfury|r
+    .accept 96241 >> Accept Talkin' bout Toxins, Mon
+    .target +Yorn Grimtotem
+    .accept 96260 >> Accept Stronger than Steel
+    .target +Muln Earthfury
+    .accept 96259 >> Accept Defending the Dead
+step
+    .goto 1412,33.5,10.5
+    >>Go north into Gloomrise. Kill |cRXP_ENEMY_Gloomrise Hatchlings|r (27-28) and |cRXP_ENEMY_Soldiers|r (28-29), and |cRXP_ENEMY_Gloomrise Spinners|r (28) for |cRXP_LOOT_Crystalline Silk|r. Use the |cRXP_PICK_Toxin Extractor|r on |cRXP_PICK_Gnawed Corpses|r. |cRXP_WARN_Do not go to the far north end - Broodmother Valraxx (30, elite) is there|r
+    .complete 96259,1
+    .complete 96259,2
+    .complete 96260,1
+    .complete 96241,1
+    .mob Gloomrise Hatchling
+    .mob Gloomrise Soldier
+    .mob Gloomrise Spinner
+step
+    .goto 1412,32.5,20.7
+    .target Mazu'kon
+    >>Return to the camp
+    .turnin 96241 >> Turn in Talkin' bout Toxins, Mon
+    .target +Yorn Grimtotem
+    .turnin 96260 >> Turn in Stronger than Steel
+    .target +Muln Earthfury
+    .turnin 96259 >> Turn in Defending the Dead
+    +|cRXP_WARN_Skip The Broodmother - Broodmother Valraxx is a level 30 elite|r

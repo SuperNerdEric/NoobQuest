@@ -1,0 +1,168 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 12-20
+#name 18-20 Loch Modan (Part 2)
+#displayname 18-20 Loch Modan (Part 2)
+#next 19-22 Redridge Mountains (Part 2)
+
+step
+    #completewith next
+    .fly Thelsamar >> From Stormwind, take the tram to Ironforge and fly to Thelsamar, then walk north to the Stonewrought Dam
+step
+    .goto 1432,46.0,13.6
+    .target Chief Engineer Hinderweir VII
+    >>Enter Loch Modan and go east along the north shore to the Stonewrought Dam. Talk to |cRXP_FRIENDLY_Chief Engineer Hinderweir VII|r
+    .accept 250 >> Accept A Dark Threat Looms
+step
+    .goto 1432,56.0,13.2
+    >>Cross the dam to the east ramp. Click the |cRXP_PICK_Suspicious Barrel|r
+    .turnin 250 >> Turn in A Dark Threat Looms
+    .accept 199 >> Accept A Dark Threat Looms
+step
+    .goto 1432,46.0,13.6
+    .target Chief Engineer Hinderweir VII
+    .turnin 199 >> Turn in A Dark Threat Looms
+    +|cRXP_WARN_Do not take the next part - it leads into the Wetlands' level 20+ areas|r
+step
+    #completewith Thelsamar
+    >>Collect for Thelsamar Blood Sausages on your way south: |cRXP_LOOT_Boar Intestines|r from |cRXP_ENEMY_Mountain Boars|r, |cRXP_LOOT_Spider Ichor|r from |cRXP_ENEMY_Forest Lurkers|r and |cRXP_LOOT_Bear Meat|r from |cRXP_ENEMY_Black Bears|r
+step
+    #label Thelsamar
+    .goto 1432,34.8,49.3
+    .target Vidra Hearthstove
+    >>Go south-west to Thelsamar. Talk to |cRXP_FRIENDLY_Vidra Hearthstove|r and |cRXP_FRIENDLY_Jern Hornhelm|r
+    .accept 418 >> Accept Thelsamar Blood Sausages
+    .accept 436 >> Accept Ironband's Excavation
+    .target +Jern Hornhelm
+step << Dwarf/Gnome
+    .goto 1432,37.0,47.8
+    .target Brock Stoneseeker
+    .turnin 6392 >> Turn in Return to Brock
+step
+    .goto 1432,35.5,48.4
+    .home >> Set your Hearthstone in Thelsamar
+step
+    .goto 1432,23.5,75.4
+    .target Mountaineer Gravelgaw
+    >>Go south to the southern guard tower. Talk to |cRXP_FRIENDLY_Mountaineer Gravelgaw|r and |cRXP_FRIENDLY_Mountaineer Wallbang|r
+    .accept 237 >> Accept In Defense of the King's Lands
+    .target +Mountaineer Wallbang
+step
+    #completewith Troggs
+    >>Kill |cRXP_ENEMY_Stonesplinter Skullthumpers|r and |cRXP_ENEMY_Stonesplinter Seers|r
+    .complete 237,1
+    .complete 237,2
+step
+    .goto 1432,31.8,86.3
+    .target Mountaineer Ylva
+    >>Follow the valley south to |cRXP_FRIENDLY_Mountaineer Ylva|r
+    .accept 86585 >> Accept Banner of the Fallen
+step
+    .goto 1432,32.4,86.1
+    >>Raise the standard and kill |cRXP_ENEMY_Headsplitter|r when it comes
+    .complete 86585,1
+    .mob Headsplitter
+step
+    #label Troggs
+    .goto 1432,36.8,71.4,40,0
+    .goto 1432,38.2,64.5
+    >>Finish the |cRXP_ENEMY_Skullthumpers|r and |cRXP_ENEMY_Seers|r in the valley
+    .complete 237,1
+    .complete 237,2
+    .mob Stonesplinter Skullthumper
+    .mob Stonesplinter Seer
+step
+    .goto 1432,23.5,76.4
+    .target Mountaineer Gravelgaw
+    .turnin 237 >> Turn in In Defense of the King's Lands
+    .accept 263 >> Accept In Defense of the King's Lands
+    .turnin 86585 >> Turn in Banner of the Fallen
+    .target +Captain Rugelfuss
+step
+    .goto 1432,42.1,68.7,40,0
+    .goto 1432,43.8,60.3
+    >>Kill |cRXP_ENEMY_Stonesplinter Shamans|r and |cRXP_ENEMY_Stonesplinter Bonesnappers|r further up the valley
+    .complete 263,1
+    .complete 263,2
+    .mob Stonesplinter Shaman
+    .mob Stonesplinter Bonesnapper
+step
+    .goto 1432,23.5,74.5
+    .target Mountaineer Wallbang
+    .turnin 263 >> Turn in In Defense of the King's Lands
+    .accept 217 >> Accept In Defense of the King's Lands
+step
+    .goto 1432,34.7,90.5
+    >>Kill |cRXP_ENEMY_Grawmug|r and his guards |cRXP_ENEMY_Gnasher|r and |cRXP_ENEMY_Brawler|r at the south end of the valley. |cRXP_WARN_Pull the guards away one at a time first|r
+    .complete 217,1
+    .complete 217,2
+    .complete 217,3
+    .mob Grawmug
+    .mob Gnasher
+    .mob Brawler
+step
+    .goto 1432,23.2,73.7
+    .target Captain Rugelfuss
+    .turnin 217 >> Turn in In Defense of the King's Lands
+step
+    .goto 1432,64.9,66.7
+    .target Magmar Fellhew
+    >>Go east around the south of the loch to the Ironband excavation. Talk to |cRXP_FRIENDLY_Magmar Fellhew|r
+    .turnin 436 >> Turn in Ironband's Excavation
+    +|cRXP_WARN_Skip Gathering Idols - the troggs inside the dig site are level 17-20|r
+step
+    .goto 1432,81.8,61.7
+    .target Marek Ironheart
+    >>Continue east to the Farstrider Lodge. Talk to |cRXP_FRIENDLY_Marek Ironheart|r and |cRXP_FRIENDLY_Daryl the Youngling|r
+    .accept 385 >> Accept Crocolisk Hunting
+    .accept 86758 >> Accept Twisting the Knife
+    .accept 257 >> Accept A Hunter's Boast
+    .target +Daryl the Youngling
+step
+    .goto 1432,75.4,67.2
+    >>Kill 6 |cRXP_ENEMY_Mountain Buzzards|r within 15 minutes
+    .complete 257,1
+    .mob Mountain Buzzard
+step
+    .goto 1432,83.5,65.5
+    .target Daryl the Youngling
+    .turnin 257 >> Turn in A Hunter's Boast
+    .accept 258 >> Accept A Hunter's Challenge
+step
+    .goto 1432,77.0,72.0
+    >>Kill 5 |cRXP_ENEMY_Elder Mountain Boars|r within 12 minutes
+    .complete 258,1
+    .mob Elder Mountain Boar
+step
+    .goto 1432,83.5,65.5
+    .target Daryl the Youngling
+    .turnin 258 >> Turn in A Hunter's Challenge
+    +|cRXP_WARN_Skip Vyrin's Revenge - Ol' Sooty is elite|r
+step
+    .goto 1432,56.4,41.9,40,0
+    .goto 1432,61.9,44.5
+    >>Kill |cRXP_ENEMY_Loch Crocolisks|r along the east shore for |cRXP_LOOT_Crocolisk Meat|r and |cRXP_LOOT_Skins|r. Kill |cRXP_ENEMY_Daggerfang|r for Marek's knife
+    .complete 385,1
+    .complete 385,2
+    .complete 86758,1
+    .mob Loch Crocolisk
+    .mob Daggerfang
+step
+    .goto 1432,81.8,61.7
+    .target Marek Ironheart
+    .turnin 385 >> Turn in Crocolisk Hunting
+    .turnin 86758 >> Turn in Twisting the Knife
+step
+    .hs >> Hearth to Thelsamar
+step
+    .goto 1432,34.8,49.3
+    .target Vidra Hearthstove
+    .turnin 418 >> Turn in Thelsamar Blood Sausages
+    .isQuestComplete 418
+step
+    .goto 1432,33.9,51.0
+    .target Thorgrum Borrelson
+    .fly Stormwind >> Fly to Stormwind (or Ironforge and take the tram)

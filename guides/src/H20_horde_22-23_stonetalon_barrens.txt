@@ -1,0 +1,100 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 20-30
+#name 22-23 Stonetalon & Southern Barrens
+#displayname 22-23 Stonetalon & Southern Barrens
+#next 22-23 Hillsbrad Foothills (Part 1)
+
+step
+    #completewith next
+    +|cRXP_WARN_From here to about level 25, some quest monsters are your own level. Pull them one at a time and eat/drink between fights. Camps of humanoids are still left until you outlevel them.|r
+step
+    .goto 1413,51.5,30.3
+    .target Devrak
+    .fly Thunder Bluff >> At the Crossroads, fly to Thunder Bluff
+step
+    .goto 1456,54.1,47.0
+    .target Tah Winterhoof
+    >>In Thunder Bluff, talk to |cRXP_FRIENDLY_Tah Winterhoof|r
+    .accept 97538 >> Accept Pigments for Paints
+step
+    .trainer >> Train your class spells in Thunder Bluff
+step
+    .goto 1456,47.0,49.8
+    .target Tal
+    .fly Sun Rock >> Fly to Sun Rock Retreat
+step
+    .goto 1442,48.5,40.2
+    >>Ride north to Mirkfallon Lake. Loot |cRXP_PICK_Mirkweed|r plants and |cRXP_PICK_Dried Mirkweed Piles|r around the lake shore. |cRXP_WARN_Pridewing wyverns (21-23) fly around the lake - pull them one at a time. Do not go north-west towards the Talon Den or the Mirkfallon dryads (26-27)|r
+    .complete 97538,1
+step
+    #completewith Seereth
+    .zone The Barrens >> Ride east through Windshear Crag and follow the path down into the Barrens
+step
+    #label Seereth
+    .goto 1413,35.3,27.9
+    .target Seereth Stonebreak
+    >>At the bottom of the path, talk to |cRXP_FRIENDLY_Seereth Stonebreak|r
+    .accept 1068 >> Accept Shredding Machines
+step
+    .goto 1442,74.5,97.9
+    .target Witch Doctor Jin'Zil
+    >>Go to the troll camp of Malaka'jin just south-west of Seereth, and into Jin'Zil's cave
+    .turnin 1060 >> Turn in Letter to Jin'Zil
+    +|cRXP_WARN_Skip Jin'Zil's Forest Magic - the mobs near its quest area are 26-30|r
+step
+    .goto 1442,67.2,46.7
+    >>Ride back up the path into Windshear Crag. Kill the shredders |cRXP_ENEMY_XT:4|r (23) here and |cRXP_ENEMY_XT:9|r (23) further south. |cRXP_WARN_Each one is your level or above - clear the loggers around it first, then fight it alone at full health|r
+    .complete 1068,1
+    .mob XT:4
+step
+    .goto 1442,64.1,56.6
+    .complete 1068,2
+    .mob XT:9
+step
+    .goto 1413,35.3,27.9
+    .target Seereth Stonebreak
+    >>Return down the path to |cRXP_FRIENDLY_Seereth Stonebreak|r
+    .turnin 1068 >> Turn in Shredding Machines
+step
+    .goto 1413,51.1,29.6
+    .target Korran
+    >>Ride east to the Crossroads. Talk to |cRXP_FRIENDLY_Korran|r
+    .accept 868 >> Accept Egg Hunt
+step
+    .goto 1413,51.5,30.3
+    .target Devrak
+    .fly Camp Taurajo >> Fly to Camp Taurajo
+step
+    .goto 1413,45.8,70.9
+    >>Ride south to the silithid hives. Loot |cRXP_PICK_Silithid Mounds|r for |cRXP_LOOT_Silithid Eggs|r. |cRXP_ENEMY_Silithid Swarmers|r (21-22), |cRXP_ENEMY_Creepers|r and |cRXP_ENEMY_Grubs|r (20-21) come out to fight - kill them one at a time. |cRXP_WARN_Stay away from the Bound Elementals (elite) further south-east|r
+    .complete 868,1
+    .mob Silithid Swarmer
+    .mob Silithid Creeper
+    .mob Silithid Grub
+step
+    .goto 1413,47.9,77.6
+    .target Sulhasa
+    >>Continue south. Talk to |cRXP_FRIENDLY_Sulhasa|r up in the tree
+    .accept 98093 >> Accept Field to Clear
+step
+    .goto 1413,47.0,77.0
+    >>Kill |cRXP_ENEMY_Hecklefang Stalkers|r and |cRXP_ENEMY_Stormhides|r (22-23) around the tree. Pull them one at a time. |cRXP_WARN_Avoid Greater Thunderhawks (23-24), the elite Bound Elementals and Hirzek (elite)|r
+    .complete 98093,1
+    .complete 98093,2
+    .mob Hecklefang Stalker
+    .mob Stormhide
+step
+    .goto 1413,47.9,77.6
+    .target Sulhasa
+    .turnin 98093 >> Turn in Field to Clear
+    +|cRXP_WARN_Skip Wrongly Blamed, Justly Corrected for now - the Alliance soldiers are a camp of 22-23 humanoids with an elite|r
+step
+    .hs >> Hearth to the Crossroads
+step
+    .goto 1413,51.1,29.6
+    .target Korran
+    .turnin 868 >> Turn in Egg Hunt

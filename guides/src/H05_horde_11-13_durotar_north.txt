@@ -1,0 +1,194 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 01-12 Starting Zones
+#name 11-13 Durotar North
+#displayname 11-13 Durotar (North + Echo Isles)
+#next 13-16 The Barrens (Safe)
+
+step << Orc/Troll
+    #completewith next
+    .zone Durotar >> Take the zeppelin from Tirisfal back to Durotar and follow the road south to Razor Hill
+step
+    .goto 1411,52.0,43.5
+    .target Gar'Thok
+    >>In Razor Hill, talk to |cRXP_FRIENDLY_Gar'Thok|r and |cRXP_FRIENDLY_Orgnil Soulscar|r
+    .accept 837 >> Accept Encroachment
+    .accept 806 >> Accept Dark Storms
+    .accept 99048 >> Accept A Missing Hand
+    .target +Orgnil Soulscar
+step
+    .goto 1411,51.5,41.6
+    .home >> Set your Hearthstone in Razor Hill
+step
+    .goto 1411,47.4,49.0,40,0
+    .goto 1411,42.1,43.0
+    >>Go west to the Razormane Grounds. Kill |cRXP_ENEMY_Razormane Quilboars|r, |cRXP_ENEMY_Scouts|r, |cRXP_ENEMY_Dustrunners|r and |cRXP_ENEMY_Battleguards|r. Pull one at a time
+    .complete 837,1
+    .complete 837,2
+    .complete 837,3
+    .complete 837,4
+    .mob Razormane Quilboar
+    .mob Razormane Scout
+    .mob Razormane Dustrunner
+    .mob Razormane Battleguard
+step
+    .goto 1411,43.1,30.2
+    .target Misha Tor'kren
+    >>Go north to the farmstead. Talk to |cRXP_FRIENDLY_Misha Tor'kren|r
+    .accept 816 >> Accept Lost But Not Forgotten
+step
+    .goto 1411,35.7,43.3
+    >>Kill |cRXP_ENEMY_Dreadmaw Crocolisks|r along the river to the west until you find a sign of Kron's fate. |cRXP_WARN_Avoid the Corrupted Dreadmaws further south (11-12)|r
+    .complete 816,1
+    .mob Dreadmaw Crocolisk
+step
+    .goto 1411,43.1,30.2
+    .target Misha Tor'kren
+    .turnin 816 >> Turn in Lost But Not Forgotten
+step
+    .goto 1411,41.5,18.6
+    .target Rhinag
+    >>Continue north to |cRXP_FRIENDLY_Rhinag|r, then east to |cRXP_FRIENDLY_Rezlak|r
+    .accept 812 >> Accept Need for a Cure
+step
+    .goto 1411,46.4,22.9
+    .target Rezlak
+    .accept 834 >> Accept Winds in the Desert
+    .accept 835 >> Accept Securing the Lines
+step
+    .goto 1411,49.2,28.9
+    >>Pick up |cRXP_PICK_Sacks of Supplies|r in Drygulch Ravine
+    .complete 834,1
+step
+    .goto 1411,53.0,23.0
+    >>Kill |cRXP_ENEMY_Dustwind Savages|r and |cRXP_ENEMY_Storm Witches|r further into the ravine
+    .complete 835,1
+    .complete 835,2
+    .mob Dustwind Savage
+    .mob Dustwind Storm Witch
+step
+    .goto 1411,46.4,22.9
+    .target Rezlak
+    .turnin 834 >> Turn in Winds in the Desert
+    .turnin 835 >> Turn in Securing the Lines
+step
+    .xp 11 >> Be level 11 before Fizzle Darkstorm (12)
+step
+    .goto 1411,42.1,26.7
+    >>Kill |cRXP_ENEMY_Fizzle Darkstorm|r in the camp north of Misha's farm. Pull his imps away first and fight him at full health
+    .complete 806,1
+    .mob Fizzle Darkstorm
+step
+    .hs >> Hearth to Razor Hill
+step
+    .goto 1411,52.2,43.1
+    .target Orgnil Soulscar
+    .turnin 806 >> Turn in Dark Storms
+    .accept 828 >> Accept Margoz
+    .target +Gar'Thok
+    .turnin 837 >> Turn in Encroachment
+step
+    .goto 1411,58.6,45.6
+    .target Heglan Shadeeye
+    >>Go east to |cRXP_FRIENDLY_Heglan Shadeeye|r north of Tiragarde Keep
+    .turnin 99048 >> Turn in A Missing Hand
+    .accept 99049 >> Accept Threat from Below
+step
+    .goto 1411,59.5,44.0
+    >>Search for the |cRXP_PICK_Abandoned Dagger|r, |cRXP_PICK_Strange Debris|r and |cRXP_PICK_Weapon Piece|r nearby
+    .complete 99049,1
+    .complete 99049,2
+    .complete 99049,3
+step
+    .goto 1411,52.2,43.1
+    .target Orgnil Soulscar
+    .turnin 99049 >> Turn in Threat from Below
+    .accept 99051 >> Accept Threat from Below
+step
+    .goto 1411,58.7,26.3
+    >>Go north-east to the coast. Kill |cRXP_ENEMY_Spitelash Scouts|r and |cRXP_ENEMY_Attendants|r for |cRXP_LOOT_Naga Spinefins|r
+    .complete 99051,1
+    .mob Spitelash Scout
+    .mob Spitelash Attendant
+step
+    .goto 1411,56.4,20.0
+    .target Margoz
+    >>Go north-west to |cRXP_FRIENDLY_Margoz|r below Skull Rock
+    .turnin 828 >> Turn in Margoz
+    .accept 827 >> Accept Skull Rock
+step
+    .goto 1411,53.0,27.5
+    >>Kill |cRXP_ENEMY_Burning Blade Thugs|r and |cRXP_ENEMY_Neophytes|r at the entrance of Skull Rock for |cRXP_LOOT_Searing Collars|r. |cRXP_WARN_Stay out of the deeper caves|r
+    .complete 827,1
+    .mob Burning Blade Thug
+    .mob Burning Blade Neophyte
+step
+    .goto 1411,56.4,20.0
+    .target Margoz
+    .turnin 827 >> Turn in Skull Rock
+    .accept 829 >> Accept Neeru Fireblade
+step
+    #completewith next
+    .zone Orgrimmar >> Go into Orgrimmar
+step
+    .goto 1454,49.5,50.6
+    .target Neeru Fireblade
+    >>Talk to |cRXP_FRIENDLY_Neeru Fireblade|r in the Cleft of Shadow, and get the antidote from |cRXP_FRIENDLY_Kor'ghan|r nearby
+    .turnin 829 >> Turn in Neeru Fireblade
+    .accept 809 >> Accept Ak'Zeloth
+    .complete 812,1
+    .target +Kor'ghan
+step
+    .trainer >> Train your class spells in Orgrimmar
+step
+    .goto 1411,41.5,18.6
+    .target Rhinag
+    >>Leave Orgrimmar and take the antidote to |cRXP_FRIENDLY_Rhinag|r
+    .turnin 812 >> Turn in Need for a Cure
+step
+    .goto 1411,52.2,43.1
+    .target Orgnil Soulscar
+    >>Return to Razor Hill
+    .turnin 99051 >> Turn in Threat from Below
+    +|cRXP_WARN_Skip the last part - Aggor the Young is elite|r
+step
+    .goto 1411,56.0,74.7
+    .target Master Gadrin
+    >>Go south to Sen'jin Village. Talk to |cRXP_FRIENDLY_Master Gadrin|r and |cRXP_FRIENDLY_Xar'Ti|r
+    .accept 808 >> Accept Minshina's Skull
+    .accept 826 >> Accept Zalazane
+    .accept 97225 >> Accept Forgotten Loa Idols
+    .accept 97223 >> Accept Bloodtalon Matriarch
+    .target +Xar'Ti
+step
+    .goto 1411,68.8,71.8
+    >>Kill the |cRXP_ENEMY_Bloodtalon Matriarch|r on the coast north-east of Sen'jin for her eggs
+    .complete 97223,1
+    .mob Bloodtalon Matriarch
+step
+    .goto 1411,67.5,85.0
+    >>Wade across to the Echo Isles. Kill |cRXP_ENEMY_Hexed Trolls|r and |cRXP_ENEMY_Voodoo Trolls|r, loot |cRXP_PICK_Forgotten Loa Idols|r, take Minshina's skull from the circle of power and kill |cRXP_ENEMY_Zalazane|r
+    .complete 97225,1
+    .complete 808,1
+    .complete 826,1
+    .complete 826,2
+    .complete 826,3
+    .mob Hexed Troll
+    .mob Voodoo Troll
+    .mob Zalazane
+step
+    .goto 1411,56.0,74.7
+    .target Master Gadrin
+    .turnin 808 >> Turn in Minshina's Skull
+    .turnin 826 >> Turn in Zalazane
+    .turnin 97225 >> Turn in Forgotten Loa Idols
+    .target +Xar'Ti
+    .turnin 97223 >> Turn in Bloodtalon Matriarch
+step
+    .goto 1411,50.8,43.6
+    .target Takrin Pathseeker
+    >>Return to Razor Hill. Talk to |cRXP_FRIENDLY_Takrin Pathseeker|r
+    .accept 840 >> Accept Conscript of the Horde

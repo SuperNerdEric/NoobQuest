@@ -1,0 +1,8 @@
+# built addon (tools/build_eq.py); Interface/AddOns/NoobQuest is a junction to it
+/NoobQuest/
+
+# raw page caches and scratch work
+/wowhead_pages/
+/scratch/
+__pycache__/
+*.pyc

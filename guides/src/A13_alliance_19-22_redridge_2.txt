@@ -1,0 +1,125 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 20-30
+#name 19-22 Redridge Mountains (Part 2)
+#displayname 19-22 Redridge (Part 2)
+#next 21-23 Westfall (Defias Brotherhood)
+
+step
+    .goto 1453,71.3,72.2
+    .target Dungar Longdrink
+    .fly Lakeshire >> Fly to Lakeshire
+step
+    .goto 1433,24.9,44.5
+    .target Magistrate Solomon
+    .turnin 121 >> Turn in Messenger to Stormwind
+    .accept 143 >> Accept Messenger to Westfall
+step
+    .goto 1433,25.9,47.3
+    .target Verner Osgood
+    >>Talk to |cRXP_FRIENDLY_Verner Osgood|r and |cRXP_FRIENDLY_Foreman Oslow|r
+    .turnin 119 >> Turn in Return to Verner
+    .accept 122 >> Accept Underbelly Scales
+    .accept 124 >> Accept A Baying of Gnolls
+    .accept 125 >> Accept The Lost Tools
+    .target +Foreman Oslow
+step
+    .goto 1433,21.4,45.4
+    .target Wiley the Black
+    >>Talk to |cRXP_FRIENDLY_Wiley the Black|r in the inn
+    .turnin 65 >> Turn in The Defias Brotherhood
+    .accept 132 >> Accept The Defias Brotherhood
+step
+    .goto 1433,22.6,47.4
+    .target Dockmaster Baren
+    >>Talk to |cRXP_FRIENDLY_Dockmaster Baren|r and |cRXP_FRIENDLY_Chef Breanna|r
+    .accept 127 >> Accept Selling Fish
+    .accept 92 >> Accept Redridge Goulash
+    .target +Chef Breanna
+step
+    .goto 1433,21.5,44.3
+    .home >> Set your Hearthstone in Lakeshire
+step
+    .goto 1433,36.4,54.7
+    >>Swim out into Lake Everstill. Loot the |cRXP_PICK_Sunken Chest|r on the lake bottom
+    .complete 125,1
+step
+    .goto 1433,38.6,67.4
+    >>Kill |cRXP_ENEMY_Black Dragon Whelps|r south of the lake for |cRXP_LOOT_Underbelly Whelp Scales|r
+    .complete 122,1
+    .mob Black Dragon Whelp
+step
+    .goto 1433,47.3,60.9
+    >>Kill |cRXP_ENEMY_Murloc Flesheaters|r and |cRXP_ENEMY_Minor Tidecallers|r on the east shore for |cRXP_LOOT_Spotted Sunfish|r. Keep any |cRXP_LOOT_Murloc Fins|r - a quest for them opens at level 20. |cRXP_WARN_Avoid the Nightcrawlers further east (21-22)|r
+    .complete 127,1
+    .mob Murloc Flesheater
+    .mob Murloc Minor Tidecaller
+step
+    .goto 1433,47.7,56.9
+    >>Kill |cRXP_ENEMY_Dire Condors|r north of the lake for |cRXP_LOOT_Tough Condor Meat|r
+    .complete 92,1
+    .mob Dire Condor
+step
+    .goto 1433,22.6,47.4
+    .target Dockmaster Baren
+    >>Return to Lakeshire
+    .turnin 127 >> Turn in Selling Fish
+step
+    .goto 1433,25.9,47.3
+    .target Verner Osgood
+    .turnin 122 >> Turn in Underbelly Scales
+    .turnin 125 >> Turn in The Lost Tools
+    .target +Foreman Oslow
+step
+    .goto 1433,24.0,34.8,40,0
+    .goto 1433,24.2,29.0
+    >>Go north of Lakeshire. Kill |cRXP_ENEMY_Redridge Brutes|r and |cRXP_ENEMY_Redridge Mystics|r. |cRXP_WARN_Stay south of the Bashers and Drudgers (19-21) further north|r
+    .complete 124,1
+    .complete 124,2
+    .mob Redridge Brute
+    .mob Redridge Mystic
+step
+    .goto 1433,24.2,55.0
+    >>Kill |cRXP_ENEMY_Great Goretusks|r west of the lake for |cRXP_LOOT_Great Goretusk Snouts|r
+    .complete 92,2
+    .mob Great Goretusk
+step
+    .goto 1433,22.6,47.4
+    .target Dockmaster Baren
+    .accept 150 >> Accept Murloc Poachers
+    .xp >20,1
+step
+    .goto 1433,47.3,60.9
+    >>Back on the east shore, kill murlocs for |cRXP_LOOT_Murloc Fins|r
+    .complete 150,1
+    .mob Murloc Flesheater
+    .mob Murloc Minor Tidecaller
+    .isOnQuest 150
+step
+    .xp 20 >> Be level 20 before the Greater Tarantulas (18-20). |cRXP_WARN_Pull them one at a time - they hit hard|r
+step
+    .goto 1433,49.1,43.6
+    >>Kill |cRXP_ENEMY_Greater Tarantulas|r north-east of the lake for |cRXP_LOOT_Crisp Spider Meat|r
+    .complete 92,3
+    .mob Greater Tarantula
+step
+    .goto 1433,25.9,47.3
+    .target Verner Osgood
+    .turnin 124 >> Turn in A Baying of Gnolls
+    +|cRXP_WARN_Skip Howling in the Hills (Yowler is in the level 20-21 gnoll area) and The Everstill Bridge|r
+step
+    .goto 1433,17.6,43.8
+    .target Chef Breanna
+    .turnin 92 >> Turn in Redridge Goulash
+step
+    .goto 1433,22.6,47.4
+    .target Dockmaster Baren
+    .turnin 150 >> Turn in Murloc Poachers
+    .isQuestComplete 150
+step
+    .goto 1433,25.5,59.4
+    .target Ariena Stormfeather
+    .fly Sentinel Hill >> Fly to Sentinel Hill

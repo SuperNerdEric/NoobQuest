@@ -1,0 +1,222 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 01-12 Starting Zones
+#name Tirisfal Glades Brill
+#displayname Tirisfal Glades (Brill)
+#next x
+#variant Undead | 5-9 Tirisfal Glades (Undead) | 9-11 Durotar South (Undead)
+#variant Orc/Troll | 9-11 Tirisfal Glades (Orc/Troll) | 11-13 Durotar North
+
+step << Orc/Troll
+    #completewith next
+    .zone Tirisfal Glades >> In Orgrimmar, take the zeppelin from the tower outside the city to Tirisfal Glades, then walk to Brill
+step << Orc/Troll
+    .goto 1420,60.6,51.8
+    +|cRXP_WARN_The monsters around Brill are level 5-9 - below you. Quest XP stays full value.|r
+step << Undead
+    .goto 1420,38.2,56.8
+    .target Calvin Montague
+    >>Follow the road east out of Deathknell. Talk to |cRXP_FRIENDLY_Calvin Montague|r
+    .accept 8 >> Accept A Rogue's Deal
+step << Undead
+    .goto 1420,40.9,54.2
+    .target Deathguard Simmer
+    >>Talk to |cRXP_FRIENDLY_Deathguard Simmer|r at the pumpkin farm and |cRXP_FRIENDLY_Gordo|r on the road
+    .accept 365 >> Accept Fields of Grief
+    .accept 5481 >> Accept Gordo's Task
+    .target +Gordo
+step << Undead
+    .goto 1420,35.6,50.3
+    >>Steal |cRXP_PICK_Tirisfal Pumpkins|r from the farm. Pick up |cRXP_PICK_Gloom Weed|r near the road as you go east
+    .complete 365,1
+    .complete 5481,1
+step
+    .goto 1420,60.6,51.8
+    .target Executor Zygand
+    >>In Brill, talk to |cRXP_FRIENDLY_Executor Zygand|r, |cRXP_FRIENDLY_Apothecary Johaan|r, |cRXP_FRIENDLY_Deathguard Dillinger|r, |cRXP_FRIENDLY_Magistrate Sevren|r and |cRXP_FRIENDLY_Deathguard Burgess|r
+    .turnin 383 >> Turn in Vital Intelligence << Undead
+    .accept 99134 >> Accept Discipline
+    .accept 99141 >> Accept Patience
+    .turnin 365 >> Turn in Fields of Grief << Undead
+    .accept 407 >> Accept Fields of Grief << Undead
+    .accept 404 >> Accept A Putrid Task
+    .accept 358 >> Accept Graverobbers
+    .target +Apothecary Johaan
+    .target +Deathguard Dillinger
+    .target +Magistrate Sevren
+    .target +Deathguard Burgess
+step << Undead
+    .goto 1420,57.4,48.9
+    .target Junior Apothecary Holland
+    >>Talk to |cRXP_FRIENDLY_Junior Apothecary Holland|r in the graveyard
+    .turnin 5481 >> Turn in Gordo's Task
+    .accept 5482 >> Accept Doom Weed
+step << Undead
+    .goto 1420,61.7,52.0
+    .target Innkeeper Renee
+    .turnin 8 >> Turn in A Rogue's Deal
+    .accept 590 >> Accept A Rogue's Deal
+step
+    .goto 1420,61.7,52.0
+    .home >> Set your Hearthstone in Brill
+step << Undead
+    .goto 1420,57.3,55.5
+    .target Eleanor Shackleton
+    >>Talk to |cRXP_FRIENDLY_Eleanor Shackleton|r at the campfire south of Brill and sit by it
+    .turnin 96656 >> Turn in The Adventurer
+    .accept 96607 >> Accept The Great Outdoors
+    .complete 96607,1
+    .turnin 96607 >> Turn in The Great Outdoors
+    .accept 96658 >> Accept Camping 101: Cooking
+step << Undead
+    .goto 1420,61.8,51.4
+    .target William Pickman
+    .turnin 96658 >> Turn in Camping 101: Cooking
+step
+    .goto 1420,58.5,51.4
+    .target Deathguard Bartholomew
+    .accept 86784 >> Accept Sticks and Bones
+step
+    .goto 1420,60.0,52.0
+    >>Punish 5 slacking |cRXP_FRIENDLY_Deathguards|r around Brill, then get reports from |cRXP_FRIENDLY_Deathguard Dillinger|r, |cRXP_FRIENDLY_Deathguard Kristof|r and |cRXP_FRIENDLY_Gordo|r on the road west
+    .complete 99134,1
+    .complete 99141,1
+    .complete 99141,2
+    .complete 99141,3
+step
+    .goto 1420,53.6,51.0
+    >>Kill |cRXP_ENEMY_Rotting Dead|r and |cRXP_ENEMY_Ravaged Corpses|r for |cRXP_LOOT_Putrid Claws|r west of Brill. Pick up |cRXP_PICK_Dry Branches|r
+    .complete 404,1
+    .complete 86784,1
+    .mob Rotting Dead
+    .mob Ravaged Corpse
+step
+    .xp 6 >> Kill Rotting Dead or darkhounds near Brill to reach level 6 if needed
+step
+    .goto 1420,60.6,51.8
+    .target Executor Zygand
+    >>Return to Brill
+    .turnin 99134 >> Turn in Discipline
+    .turnin 99141 >> Turn in Patience
+    .accept 427 >> Accept At War With The Scarlet Crusade
+    .target +Apothecary Johaan
+    .accept 367 >> Accept A New Plague
+    .target +Deathguard Burgess
+    .accept 374 >> Accept Proof of Demise
+    .target +Deathguard Dillinger
+    .turnin 404 >> Turn in A Putrid Task
+    .accept 426 >> Accept The Mills Overrun
+    .target +Deathguard Bartholomew
+    .turnin 86784 >> Turn in Sticks and Bones
+step << Undead
+    .goto 1420,62.0,51.3
+    >>Give the Laced Pumpkin to the |cRXP_FRIENDLY_Captured Scarlet Zealot|r in the Gallow's End Tavern cellar
+    .turnin 407 >> Turn in Fields of Grief
+step
+    .goto 1420,53.8,49.5
+    >>Kill |cRXP_ENEMY_Decrepit Darkhounds|r west of Brill for |cRXP_LOOT_Darkhound Blood|r
+    .complete 367,1
+    .mob Decrepit Darkhound
+step
+    .goto 1420,57.0,41.0
+    >>Go north. Kill |cRXP_ENEMY_Rot Hide Graverobbers|r and |cRXP_ENEMY_Mongrels|r. Pick |cRXP_PICK_Doom Weed|r around their camps
+    .complete 358,1
+    .complete 358,2
+    .complete 5482,1
+    .mob Rot Hide Graverobber
+    .mob Rot Hide Mongrel
+step
+    .goto 1420,47.5,38.0
+    >>Go west to the Agamand Mills. Kill |cRXP_ENEMY_Rattlecage Soldiers|r and |cRXP_ENEMY_Darkeye Bonecasters|r for |cRXP_LOOT_Notched Ribs|r and |cRXP_LOOT_Blackened Skulls|r. |cRXP_WARN_Avoid Devlin Agamand and the Cracked Skull Soldiers further north|r
+    .complete 426,1
+    .complete 426,2
+    .mob Rattlecage Soldier
+    .mob Darkeye Bonecaster
+step
+    .goto 1420,59.5,52.4
+    .target Apothecary Johaan
+    >>Return to Brill
+    .turnin 367 >> Turn in A New Plague
+    .accept 368 >> Accept A New Plague
+    .target +Magistrate Sevren
+    .turnin 358 >> Turn in Graverobbers
+    .accept 405 >> Accept The Prodigal Lich
+    .accept 359 >> Accept Forsaken Duties
+    .target +Deathguard Dillinger
+    .turnin 426 >> Turn in The Mills Overrun
+step
+    .goto 1420,32.0,46.3
+    .target Bareth Dawnstone
+    >>Go west to the Crusader's Outpost. Free |cRXP_FRIENDLY_Bareth Dawnstone|r and get him out
+    .accept 99144 >> Accept Seeking Refuge << Orc/Undead
+    .complete 99144,1 << Orc/Undead
+step
+    .goto 1420,32.5,48.0
+    >>Kill |cRXP_ENEMY_Scarlet Warriors|r around the outpost and collect |cRXP_LOOT_Scarlet Insignia Rings|r from all Scarlets
+    .complete 427,1
+    .complete 374,1
+    .mob Scarlet Warrior
+step
+    .goto 1420,47.5,35.5
+    >>Kill |cRXP_ENEMY_Vile Fin Puddlejumpers|r and |cRXP_ENEMY_Minor Oracles|r at the lake for |cRXP_LOOT_Vile Fin Scales|r
+    .complete 368,1
+    .mob Vile Fin Puddlejumper
+    .mob Vile Fin Minor Oracle
+step
+    .hs >> Hearth to Brill
+step
+    .goto 1420,60.6,51.8
+    .target Executor Zygand
+    .turnin 427 >> Turn in At War With The Scarlet Crusade
+    .target +Deathguard Burgess
+    .turnin 374 >> Turn in Proof of Demise
+    .target +Apothecary Johaan
+    .turnin 368 >> Turn in A New Plague
+    .target +Shari Stilwell
+    .turnin 99144 >> Turn in Seeking Refuge << Orc/Undead
+step << Undead
+    .goto 1420,57.4,48.9
+    .target Junior Apothecary Holland
+    .turnin 5482 >> Turn in Doom Weed
+step
+    .goto 1420,61.9,52.7
+    .target Gretchen Dedmar
+    .accept 375 >> Accept The Chill of Death
+step
+    .goto 1420,70.3,52.7
+    >>Go east. Kill |cRXP_ENEMY_Vampiric Duskbats|r for |cRXP_LOOT_Duskbat Pelts|r. You also need |cRXP_LOOT_Coarse Thread|r from a trade vendor in Brill
+    .complete 375,1
+    .complete 375,2
+    .mob Vampiric Duskbat
+step
+    .goto 1420,65.5,60.2
+    .target Deathguard Linnea
+    >>Go south-east to |cRXP_FRIENDLY_Deathguard Linnea|r
+    .turnin 359 >> Turn in Forsaken Duties
+    .accept 360 >> Accept Return to the Magistrate
+step
+    .goto 1420,61.9,52.7
+    .target Gretchen Dedmar
+    >>Return to Brill
+    .turnin 375 >> Turn in The Chill of Death
+    .target +Magistrate Sevren
+    .turnin 360 >> Turn in Return to the Magistrate
+step
+    #completewith next
+    .zone Undercity >> Follow the road west to the Undercity
+step
+    .goto 1458,84.1,17.4
+    .target Bethor Iceshard
+    >>Talk to |cRXP_FRIENDLY_Bethor Iceshard|r in the Magic Quarter
+    .turnin 405 >> Turn in The Prodigal Lich
+    .accept 366 >> Accept Return the Book
+step
+    .trainer >> Train your class spells in the Undercity
+step
+    .goto 1420,68.2,41.9
+    .target Gunther Arcanus
+    >>Return to Tirisfal. Deliver the book to |cRXP_FRIENDLY_Gunther Arcanus|r at Gunther's Retreat north-east of Brill
+    .turnin 366 >> Turn in Return the Book

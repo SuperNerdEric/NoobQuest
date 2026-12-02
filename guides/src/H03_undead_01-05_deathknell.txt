@@ -1,0 +1,131 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 01-12 Starting Zones
+#name 1-5 Deathknell (Undead)
+#displayname 1-5 Deathknell
+#defaultfor Undead
+#next 5-9 Tirisfal Glades (Undead)
+
+step
+    #completewith next
+    +Safety-first guide: quests are ordered so the monsters you fight are low level for you. Elite quests are marked optional.
+step
+    .goto 1420,30.2,71.7
+    .target Undertaker Mordo
+    .accept 363 >> Accept Rude Awakening
+step
+    .goto 1420,30.8,66.2
+    .target Shadow Priest Sarvis
+    >>Go up the hill into Deathknell. Talk to |cRXP_FRIENDLY_Shadow Priest Sarvis|r
+    .turnin 363 >> Turn in Rude Awakening
+    .accept 364 >> Accept The Mindless Ones
+step
+    .goto 1420,33.0,63.0
+    >>Kill |cRXP_ENEMY_Mindless Zombies|r and |cRXP_ENEMY_Wretched Zombies|r east of the church
+    .complete 364,1
+    .complete 364,2
+    .mob Mindless Zombie
+    .mob Wretched Zombie
+step
+    .xp 2 >> Kill a few more zombies to reach level 2 if needed
+step
+    .goto 1420,30.8,66.2
+    .target Shadow Priest Sarvis
+    .turnin 364 >> Turn in The Mindless Ones
+    .accept 3901 >> Accept Rattling the Rattlecages
+    .target +Novice Elreth
+    .accept 376 >> Accept The Damned
+step
+    .goto 1420,31.6,65.6
+    .target Deathguard Saltain
+    >>Talk to |cRXP_FRIENDLY_Deathguard Saltain|r, |cRXP_FRIENDLY_Executor Arren|r and |cRXP_FRIENDLY_Aramis Hammerhand|r
+    .accept 3902 >> Accept Scavenging Deathknell
+    .accept 380 >> Accept Night Web's Hollow
+    .accept 98389 >> Accept A Light in the Darkness
+    .target +Executor Arren
+    .target +Aramis Hammerhand
+step
+    #completewith Skeletons
+    >>Loot |cRXP_PICK_Equipment Boxes|r in the ruined houses, and kill |cRXP_ENEMY_Young Scavengers|r and |cRXP_ENEMY_Duskbats|r for |cRXP_LOOT_Scavenger Paws|r and |cRXP_LOOT_Duskbat Wings|r
+    .complete 3902,1
+    .complete 376,1
+    .complete 376,2
+step
+    #label Skeletons
+    .goto 1420,33.0,61.5
+    >>Kill |cRXP_ENEMY_Rattlecage Skeletons|r north-east of the church
+    .complete 3901,1
+    .mob Rattlecage Skeleton
+step
+    .goto 1420,32.0,64.0
+    >>Finish the |cRXP_PICK_Equipment Boxes|r, paws and wings
+    .complete 3902,1
+    .complete 376,1
+    .complete 376,2
+step
+    .goto 1420,30.8,66.2
+    .target Shadow Priest Sarvis
+    .turnin 3901 >> Turn in Rattling the Rattlecages
+    .target +Deathguard Saltain
+    .turnin 3902 >> Turn in Scavenging Deathknell
+    .target +Novice Elreth
+    .turnin 376 >> Turn in The Damned
+step
+    .xp 3 >> Be level 3 for the next quest
+step
+    .goto 1420,30.9,66.0
+    .target Novice Elreth
+    .accept 6395 >> Accept Marla's Last Wish
+step
+    .goto 1420,36.6,61.8
+    >>Kill |cRXP_ENEMY_Samuel Fipps|r and take his remains
+    .complete 6395,1
+    .mob Samuel Fipps
+step
+    .goto 1420,24.7,59.7
+    >>Go west into Night Web's Hollow. Kill |cRXP_ENEMY_Night Web Spiders|r and free the |cRXP_PICK_Webbed Victims|r. Pull one spider at a time
+    .complete 380,1
+    .complete 98389,1
+    .mob Night Web Spider
+step
+    .goto 1420,31.9,65.9
+    >>Bury Samuel's remains at |cRXP_PICK_Marla's Grave|r in the Deathknell graveyard
+    .complete 6395,2
+step
+    .goto 1420,32.1,66.0
+    .target Executor Arren
+    .turnin 380 >> Turn in Night Web's Hollow
+    .accept 381 >> Accept The Scarlet Crusade
+    .target +Aramis Hammerhand
+    .turnin 98389 >> Turn in A Light in the Darkness
+    .target +Novice Elreth
+    .turnin 6395 >> Turn in Marla's Last Wish
+step
+    .goto 1420,37.5,67.8
+    >>Go east to the Scarlet camp. Kill |cRXP_ENEMY_Scarlet Converts|r and |cRXP_ENEMY_Initiates|r for their armbands
+    .complete 381,1
+    .mob Scarlet Convert
+    .mob Scarlet Initiate
+step
+    .goto 1420,32.1,66.0
+    .target Executor Arren
+    .turnin 381 >> Turn in The Scarlet Crusade
+    .accept 382 >> Accept The Red Messenger
+step
+    .goto 1420,36.6,68.5
+    >>Kill |cRXP_ENEMY_Meven Korgal|r at the Scarlet camp. Clear his guards first
+    .complete 382,1
+    .mob Meven Korgal
+step
+    .goto 1420,32.1,66.0
+    .target Executor Arren
+    .turnin 382 >> Turn in The Red Messenger
+    .accept 383 >> Accept Vital Intelligence
+    .accept 96656 >> Accept The Adventurer
+step
+    .trainer >> Train your class spells in the church
+step
+    .xp 5 >> Kill zombies or skeletons to level 5 if needed

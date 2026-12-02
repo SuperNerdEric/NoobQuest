@@ -1,0 +1,185 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 20-30
+#name 24-27 Duskwood (Safe)
+#displayname 23-25 Duskwood (Deliveries)
+#next 25-28 Next zone (coming soon)
+
+step
+    #completewith next
+    +|cRXP_WARN_Duskwood on Forever has wandering level 24-25 "Lost" undead (Stalkers, Watchers, Knights) and rare level 30 ghouls almost everywhere. This guide keeps you on the roads and in towns - do not wander into the woods.|r
+step
+    #completewith Darkshire
+    .zone Duskwood >> From Stormwind, follow the road south through Elwynn and over the bridge into Duskwood, then east along the road to Darkshire
+step
+    #label Darkshire
+    .goto 1431,77.5,44.3
+    .target Felicia Maline
+    >>Get the Darkshire flight path
+    .fp Darkshire >> Get the Darkshire flight path
+step
+    .goto 1431,71.9,46.4
+    .target Lord Ello Ebonlocke
+    >>Talk to |cRXP_FRIENDLY_Lord Ello Ebonlocke|r in the town hall
+    .turnin 145 >> Turn in Messenger to Darkshire
+    .accept 146 >> Accept Messenger to Darkshire
+step
+    .goto 1431,73.0,44.4
+    .target Avette Fellwood
+    .turnin 95161 >> Turn in Remember That I Love You
+    .isOnQuest 95161
+step
+    .goto 1431,75.8,45.3
+    .target Madame Eva
+    >>Talk to |cRXP_FRIENDLY_Madame Eva|r, |cRXP_FRIENDLY_Chef Grual|r, |cRXP_FRIENDLY_Elaine Carevin|r and |cRXP_FRIENDLY_Commander Althea Ebonlocke|r around Darkshire
+    .accept 66 >> Accept The Legend of Stalvan
+    .accept 93 >> Accept Dusky Crab Cakes
+    .accept 163 >> Accept Raven Hill
+    .target +Chef Grual
+    .target +Elaine Carevin
+    .target +Commander Althea Ebonlocke
+step
+    .goto 1431,72.5,46.9
+    .target Clerk Daltry
+    .turnin 66 >> Turn in The Legend of Stalvan
+    .accept 67 >> Accept The Legend of Stalvan
+step
+    .goto 1431,73.8,44.5
+    .home >> Set your Hearthstone in Darkshire
+step
+    .goto 1431,36.0,35.0
+    >>Follow the road west. Just north of the road kill |cRXP_ENEMY_Venom Web Spiders|r and |cRXP_ENEMY_Pygmy Venom Web Spiders|r for |cRXP_LOOT_Gooey Spider Legs|r. |cRXP_WARN_Watch for wandering Lost Stalkers (24)|r
+    .complete 93,1
+    .mob Venom Web Spider
+    .mob Pygmy Venom Web Spider
+step
+    .goto 1431,18.4,56.4
+    .target Jitters
+    >>Continue west to Raven Hill. Find |cRXP_FRIENDLY_Jitters|r in the house north of the village
+    .turnin 163 >> Turn in Raven Hill
+    .accept 5 >> Accept Jitters' Growling Gut
+step
+    .hs >> Hearth to Darkshire
+step
+    .goto 1431,73.8,43.5
+    .target Chef Grual
+    .turnin 5 >> Turn in Jitters' Growling Gut
+    .turnin 93 >> Turn in Dusky Crab Cakes
+    .accept 240 >> Accept Return to Jitters
+    +|cRXP_WARN_Keep Return to Jitters for when you next pass Raven Hill, or abandon it if you will not go back west|r
+step
+    .goto 1431,77.5,44.3
+    .target Felicia Maline
+    .fly Sentinel Hill >> Fly to Sentinel Hill
+step
+    .goto 1436,41.5,66.7
+    >>Ride south to Moonbrook. Open the |cRXP_PICK_Old Footlocker|r in the schoolhouse. |cRXP_WARN_The Defias here are far below you now|r
+    .turnin 67 >> Turn in The Legend of Stalvan
+    .accept 68 >> Accept The Legend of Stalvan
+step
+    .goto 1436,56.5,52.6
+    .target Thor
+    .fly Darkshire >> Fly back to Darkshire
+step
+    .goto 1431,72.5,46.9
+    .target Clerk Daltry
+    .turnin 68 >> Turn in The Legend of Stalvan
+    .accept 69 >> Accept The Legend of Stalvan
+step
+    .goto 1431,77.5,44.3
+    .target Felicia Maline
+    .fly Stormwind >> Fly to Stormwind and walk to Goldshire
+step
+    .goto 1429,43.8,65.8
+    .target Innkeeper Farley
+    .turnin 69 >> Turn in The Legend of Stalvan
+    .accept 70 >> Accept The Legend of Stalvan
+step
+    .goto 1429,44.0,65.5
+    >>Open the chest upstairs in the inn for Stalvan's Undelivered Letter
+    .complete 70,1
+step
+    .goto 1453,42.5,72.4
+    .target Caretaker Folsom
+    >>Go to Stormwind's canals near the Mage Quarter. Talk to |cRXP_FRIENDLY_Caretaker Folsom|r
+    .turnin 70 >> Turn in The Legend of Stalvan
+    .accept 72 >> Accept The Legend of Stalvan
+step
+    .goto 1453,42.5,72.0
+    >>Search the |cRXP_PICK_Sealed Crate|r next to him
+    .turnin 72 >> Turn in The Legend of Stalvan
+    .accept 74 >> Accept The Legend of Stalvan
+step
+    .goto 1433,25.5,59.4
+    .target Ariena Stormfeather
+    >>Fly to Lakeshire and hand in your Darkshire letter
+    .fly Lakeshire >> Fly to Lakeshire
+step
+    .goto 1433,24.9,44.5
+    .target Magistrate Solomon
+    .turnin 146 >> Turn in Messenger to Darkshire
+step
+    .goto 1429,84.6,69.4
+    .target Marshal Haggard
+    >>Walk west over the bridge into east Elwynn. Talk to |cRXP_FRIENDLY_Marshal Haggard|r at his house
+    .turnin 74 >> Turn in The Legend of Stalvan
+    .accept 75 >> Accept The Legend of Stalvan
+step
+    .goto 1429,84.6,69.0
+    >>Check the chest upstairs for the Faded Journal Page
+    .complete 75,1
+step
+    .goto 1429,84.6,69.4
+    .target Marshal Haggard
+    .turnin 75 >> Turn in The Legend of Stalvan
+    .accept 78 >> Accept The Legend of Stalvan
+step
+    .goto 1433,25.5,59.4
+    .target Ariena Stormfeather
+    .fly Darkshire >> Fly from Lakeshire to Darkshire
+step
+    .goto 1431,73.8,44.5
+    .target Tavernkeep Smitts
+    .turnin 78 >> Turn in The Legend of Stalvan
+    .accept 79 >> Accept The Legend of Stalvan
+step
+    .goto 1431,73.5,46.8
+    .target Commander Althea Ebonlocke
+    .turnin 79 >> Turn in The Legend of Stalvan
+    .accept 80 >> Accept The Legend of Stalvan
+step
+    .goto 1431,72.5,46.9
+    .target Clerk Daltry
+    .turnin 80 >> Turn in The Legend of Stalvan
+    .accept 97 >> Accept The Legend of Stalvan
+step
+    .goto 1431,73.5,46.8
+    .target Commander Althea Ebonlocke
+    .turnin 97 >> Turn in The Legend of Stalvan
+    +|cRXP_WARN_Do not accept the final part - Stalvan Mistmantle is much higher level|r
+step
+    #optional
+    .xp <24,1
+    .goto 1431,73.5,46.8
+    .target Commander Althea Ebonlocke
+    >>|cRXP_WARN_Level 24+ only:|r accept The Night Watch
+    .accept 56 >> Accept The Night Watch
+step
+    #optional
+    .xp <24,1
+    .goto 1431,79.3,70.5
+    >>Follow the road south-east to the Tranquil Gardens Cemetery. Kill |cRXP_ENEMY_Skeletal Warriors|r and |cRXP_ENEMY_Skeletal Mages|r at its edge, one at a time. Do not go deeper in
+    .complete 56,1
+    .complete 56,2
+    .mob Skeletal Warrior
+    .mob Skeletal Mage
+    --sim skip
+step
+    #optional
+    .goto 1431,73.5,46.8
+    .target Commander Althea Ebonlocke
+    .turnin 56 >> Turn in The Night Watch
+    .isQuestComplete 56

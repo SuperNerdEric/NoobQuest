@@ -1,0 +1,111 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 20-30
+#name 25-27 Southern Barrens & Thousand Needles
+#displayname 24-25 Southern Barrens & Thousand Needles
+#next 25-26 Hillsbrad Foothills
+
+step
+    .goto 1440,73.2,61.6
+    .target Vhulgra
+    .fly Camp Taurajo >> At Splintertree Post, fly to Camp Taurajo. Do not set your Hearthstone here - you set it at Freewind Post later
+step
+    .goto 1413,47.3,85.6
+    >>Ride south to the Bael Modan dig site. Blow up the |cRXP_PICK_flying machine|r. Kill the |cRXP_ENEMY_Bael'dun Soldiers|r (23-24) and |cRXP_ENEMY_Riflemen|r (24-25) around it one at a time first. |cRXP_WARN_Avoid the Officers (26). Stay north of the dig - Razorfen Kraul's elites (33-34) are just south|r
+    .complete 849,1
+    .mob Bael'dun Soldier
+    .mob Bael'dun Rifleman
+    .isOnQuest 849
+step
+    .goto 1413,45.9,77.0
+    .target Gann Stonespire
+    .turnin 849 >> Turn in Revenge of Gann
+    .isOnQuest 849
+step
+    #completewith Moonhorn
+    .goto 1441,32.2,22.2,30 >> Ride south past the Razormane camps to the Great Lift and ride it down into Thousand Needles. |cRXP_WARN_Keep to the west side of the road near the lift - Razorfen Kraul's elite quilboar are east of it|r
+step
+    #label Moonhorn
+    .goto 1441,32.2,22.2
+    .target Brave Moonhorn
+    >>At the bottom of the lift, talk to |cRXP_FRIENDLY_Brave Moonhorn|r and |cRXP_FRIENDLY_Grish Longrunner|r
+    .accept 4542 >> Accept Message to Freewind Post
+    .target +Grish Longrunner
+    .turnin 5881 >> Turn in Calling in the Reserves
+step
+    #completewith Freewind
+    .goto 1441,45.7,50.7,40 >> Follow the road south-east to Freewind Post. |cRXP_WARN_Stay on the road: Galak Hold (26-30) is north-east of it, Grimtotem camps (25-28) west of it, and during the Shaman ritual event level 38-40 elementals spawn west of the road around 33-41,33-45|r
+step
+    #label Freewind
+    .goto 1441,45.7,50.7
+    .target Cliffwatcher Longhorn
+    >>Ride up to Freewind Post. Talk to |cRXP_FRIENDLY_Cliffwatcher Longhorn|r
+    .turnin 4542 >> Turn in Message to Freewind Post
+    .accept 4841 >> Accept Pacify the Centaur
+step
+    .goto 1441,45.1,49.1
+    .target Nyse
+    .fp Freewind Post >> Get the Freewind Post flight path
+step
+    .goto 1441,46.2,51.5
+    .home >> Set your Hearthstone at Freewind Post
+step
+    .goto 1441,46.5,41.5
+    >>Ride back north. Kill |cRXP_ENEMY_Galak Scouts|r, |cRXP_ENEMY_Windchasers|r (24-25) and |cRXP_ENEMY_Wranglers|r (25-26) at the centaur camps east of the road. |cRXP_WARN_Stay east of x=43 - west of that is where the ritual elementals and Ailgrha Splittusk (38, elite) can appear. Do not go north to Galak Hold (Maulers 27-28)|r
+    .complete 4841,1
+    .complete 4841,2
+    .complete 4841,3
+    .mob Galak Scout
+    .mob Galak Wrangler
+    .mob Galak Windchaser
+step
+    .hs >> Hearth to Freewind Post
+step
+    .goto 1441,45.7,50.7
+    .target Cliffwatcher Longhorn
+    .turnin 4841 >> Turn in Pacify the Centaur
+    +|cRXP_WARN_Skip Grimtotem Spying - the document chests are inside Grimtotem camps (25-28) next to the ritual area|r
+step
+    #optional
+    .xp <26,1
+    .goto 1441,44.6,50.3
+    .target Hagar Lightninghoof
+    >>|cRXP_WARN_Level 26+ only:|r Alien Egg - take it from |cRXP_FRIENDLY_Hagar Lightninghoof|r, then find the egg south-east of Freewind (48.8,53.9). Pesterhide Hyenas (26-27) roam there
+    .accept 4821 >> Accept Alien Egg
+    .complete 4821,1
+    .turnin 4821 >> Turn in Alien Egg
+    --sim skip
+step
+    .goto 1441,45.1,49.1
+    .target Nyse
+    .fly Camp Taurajo >> Fly to Camp Taurajo
+step
+    .xp 25 >> Lok Orcbane is level 25. If you are not 25 yet when you get back to the Razormane camps, kill Razormane Seers (23-24) and Warfrenzies (24-25) at the camps west of Gann until you are
+    .goto 1413,42.1,81.0
+    .mob Razormane Seer
+    .mob Razormane Warfrenzy
+step
+    .goto 1413,40.1,80.5
+    >>Ride south. At the westernmost Razormane camp, kill |cRXP_ENEMY_Lok Orcbane|r (25) for his skull. Clear around him first and fight him alone. |cRXP_WARN_Hagg Taurenbane (26, rare) wanders the camps|r
+    .complete 879,3
+    .mob Lok Orcbane
+    .isOnQuest 879
+step
+    .goto 1413,44.5,59.3
+    .target Mangletooth
+    >>Ride back north to Camp Taurajo
+    .turnin 879 >> Turn in Betrayal from Within
+    .accept 906 >> Accept Betrayal from Within
+    .isOnQuest 879
+step
+    .goto 1413,44.5,59.1
+    .target Omusa Thunderhorn
+    .fly Crossroads >> Fly to the Crossroads
+step
+    .goto 1413,51.5,30.9
+    .target Thork
+    .turnin 906 >> Turn in Betrayal from Within
+    .isOnQuest 906

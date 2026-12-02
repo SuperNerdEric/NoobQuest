@@ -1,0 +1,286 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 01-12 Starting Zones
+#name Elwynn Forest West
+#displayname Elwynn Forest (West)
+#next x
+#variant Human | 6-9 Elwynn Forest West | 9-11 Dun Morogh (Human)
+#variant Dwarf/Gnome | 9-11 Elwynn Forest West (Dwarf/Gnome) | 11-13 Elwynn Forest East
+#variant NightElf | 9-11 Elwynn Forest West (Night Elf) | 11-12 Dun Morogh West (Night Elf)
+#variant Skyborne | 12-13 Elwynn Forest West (Skyborne) | 11-13 Elwynn Forest East
+
+step << Dwarf/Gnome
+    #completewith next
+    .zone Stormwind City >> Take the Deeprun Tram from Ironforge to Stormwind, then leave the city through the main gate to Goldshire
+step << NightElf/Skyborne
+    #completewith next
+    .zone Elwynn Forest >> From Stormwind Harbor (or Stormwind Keep), walk through Stormwind and out of the main gate to Goldshire
+step << !Human
+    .goto 1429,42.1,65.9
+    +|cRXP_WARN_West Elwynn's mobs are level 5-9 - far below you, so this whole part is safe.|r
+step
+    .goto 1429,42.1,65.9
+    .target Marshal Dughan
+    >>Talk to |cRXP_FRIENDLY_Marshal Dughan|r in Goldshire
+    .turnin 54 >> Turn in Report to Goldshire << Human
+    .turnin 91772 >> Turn in Shhh! We're Hunting Kobolds << Human
+    .accept 62 >> Accept The Fargodeep Mine
+    .accept 91775 >> Accept Book Return << Human
+step
+    .goto 1429,43.8,65.8
+    .target Innkeeper Farley
+    >>Talk to |cRXP_FRIENDLY_Innkeeper Farley|r inside the inn
+    .turnin 2158 >> Turn in Rest and Relaxation << Human
+    .home >> Set your Hearthstone to Goldshire
+step
+    .goto 1429,43.3,65.7
+    .target William Pestle
+    .accept 60 >> Accept Kobold Candles
+step
+    .goto 1429,42.1,67.3
+    .target Remy "Two Times"
+    .accept 47 >> Accept Gold Dust Exchange
+step << Human
+    .goto 1429,44.9,63.4
+    .target Sam Sarsaparilla
+    >>Talk to |cRXP_FRIENDLY_Sam Sarsaparilla|r at the campfire north of the inn
+    .turnin 96627 >> Turn in The Adventurer
+    .accept 95998 >> Accept The Great Outdoors
+step << Human
+    .goto 1429,44.9,63.6
+    >>Sit by |cRXP_PICK_Sam's Basic Campfire|r until you get the |cRXP_BUFF_Boosted Rest|r buff
+    .complete 95998,1
+step << Human
+    .goto 1429,44.9,63.4
+    .target Sam Sarsaparilla
+    .turnin 95998 >> Turn in The Great Outdoors
+    .accept 96626 >> Accept Camping 101: Cooking
+step << Human
+    .goto 1429,44.4,66.0
+    .target Tomas
+    >>Talk to |cRXP_FRIENDLY_Tomas|r in the inn kitchen
+    .turnin 96626 >> Turn in Camping 101: Cooking
+step
+    .goto 1429,47.5,62.2
+    .target Jason Mathers
+    >>Talk to |cRXP_FRIENDLY_Jason Mathers|r and |cRXP_FRIENDLY_Lee Brown|r east of the inn
+    .accept 99127 >> Accept A Net Disaster
+    .accept 99143 >> Accept Bottles and Baubles
+    .target +Lee Brown
+step
+    .goto 1429,43.1,89.6
+    .target Maybell Maclure
+    >>Head south. Talk to |cRXP_FRIENDLY_Maybell Maclure|r at the Maclure Vineyards
+    .accept 106 >> Accept Young Lovers
+step
+    .goto 1429,34.5,84.2
+    .target "Auntie" Bernice Stonefield
+    >>Talk to |cRXP_FRIENDLY_"Auntie" Bernice Stonefield|r at the Stonefield Farm
+    .accept 85 >> Accept Lost Necklace
+step
+    .goto 1429,29.8,86.0
+    .target Tommy Joe Stonefield
+    >>Talk to |cRXP_FRIENDLY_Tommy Joe Stonefield|r by the river
+    .turnin 106 >> Turn in Young Lovers
+    .accept 111 >> Accept Speak with Gramma
+step
+    .goto 1429,34.9,83.9
+    .target Gramma Stonefield
+    >>Talk to |cRXP_FRIENDLY_Gramma Stonefield|r inside the farmhouse
+    .turnin 111 >> Turn in Speak with Gramma
+    .accept 107 >> Accept Note to William
+step
+    .goto 1429,43.1,85.7
+    .target Billy Maclure
+    >>Talk to |cRXP_FRIENDLY_Billy Maclure|r at the Maclure Vineyards
+    .turnin 85 >> Turn in Lost Necklace
+    .accept 86 >> Accept Pie for Billy
+step
+    .goto 1429,40.0,88.0,40,0
+    .goto 1429,36.0,89.0
+    >>Kill |cRXP_ENEMY_Stonetusk Boars|r around the farms. Loot their |cRXP_LOOT_Chunks of Boar Meat|r
+    .complete 86,1
+    .mob Stonetusk Boar
+step
+    .goto 1429,34.5,84.2
+    .target "Auntie" Bernice Stonefield
+    .turnin 86 >> Turn in Pie for Billy
+    .accept 84 >> Accept Back to Billy
+step
+    .goto 1429,43.1,85.7
+    .target Billy Maclure
+    .turnin 84 >> Turn in Back to Billy
+    .accept 87 >> Accept Goldtooth
+step
+    #completewith Fargodeep
+    >>Kill kobolds in and around Fargodeep Mine. Loot |cRXP_LOOT_Gold Dust|r and |cRXP_LOOT_Large Candles|r
+    .complete 47,1
+    .complete 60,1
+    .mob Kobold Tunneler
+    .mob Kobold Miner
+step
+    .goto 1429,39.5,81.5
+    >>Enter |cRXP_PICK_Fargodeep Mine|r to explore it
+    .complete 62,1
+step
+    #label Fargodeep
+    .goto 1429,39.1,81.7,30,0
+    .goto 1429,41.0,79.5
+    >>Kill |cRXP_ENEMY_Kobold Tunnelers|r and |cRXP_ENEMY_Kobold Miners|r. Some Book Return pages drop from them too
+    .complete 47,1
+    .complete 60,1
+    .complete 91775,2
+    .complete 91775,3
+    .mob Kobold Tunneler
+    .mob Kobold Miner
+step
+    .goto 1429,41.7,78.0
+    >>Kill |cRXP_ENEMY_Goldtooth|r at the lower level of the mine. Loot |cRXP_LOOT_Bernice's Necklace|r
+    .complete 87,1
+    .mob Goldtooth
+step << Human
+    #optional
+    .goto 1429,41.6,79.9
+    >>|cRXP_WARN_Optional elite:|r kill |cRXP_ENEMY_Nimsy|r for Book Return. Skip unless grouped or at full health - you can abandon Book Return
+    .complete 91775,1
+    .mob Nimsy
+    --sim skip
+step
+    .goto 1429,34.5,84.2
+    .target "Auntie" Bernice Stonefield
+    .turnin 87 >> Turn in Goldtooth
+step
+    .goto 1429,42.1,67.3
+    .target Remy "Two Times"
+    >>Return to Goldshire
+    .turnin 47 >> Turn in Gold Dust Exchange
+step
+    .goto 1429,43.3,65.7
+    .target William Pestle
+    .turnin 60 >> Turn in Kobold Candles
+    .accept 61 >> Accept Shipment to Stormwind
+    .turnin 107 >> Turn in Note to William
+    .accept 112 >> Accept Collecting Kelp
+step
+    .goto 1429,42.1,65.9
+    .target Marshal Dughan
+    .turnin 62 >> Turn in The Fargodeep Mine
+    .accept 76 >> Accept The Jasperlode Mine
+    .turnin 91775 >> Turn in Book Return
+    .isQuestComplete 91775
+step
+    .goto 1429,42.1,65.9
+    .target Marshal Dughan
+    .turnin 62 >> Turn in The Fargodeep Mine
+    .accept 76 >> Accept The Jasperlode Mine
+step
+    .goto 1429,48.4,64.4
+    >>Check the |cRXP_PICK_Fishing Traps|r along Crystal Lake's west shore
+    .complete 99127,1
+step
+    #completewith Kelp
+    >>Kill |cRXP_ENEMY_Murlocs|r around Crystal Lake for |cRXP_LOOT_Crystal Kelp Fronds|r. Loot |cRXP_PICK_Junk Piles|r in their camp
+    .complete 112,1
+    .complete 99143,1
+    .mob Murloc
+    .mob Murloc Streamrunner
+step
+    #label Kelp
+    .goto 1429,54.2,66.7,30,0
+    .goto 1429,56.0,66.7
+    >>Clear the murloc camp on the east shore of Crystal Lake
+    .complete 112,1
+    .complete 99143,1
+    .mob Murloc
+    .mob Murloc Streamrunner
+step
+    .goto 1429,47.5,62.2
+    .target Jason Mathers
+    .turnin 99127 >> Turn in A Net Disaster
+    .accept 99128 >> Accept Slimy Menace
+    .turnin 99143 >> Turn in Bottles and Baubles
+    .target +Lee Brown
+step
+    .goto 1429,54.0,66.5
+    >>Back to Crystal Lake - kill more |cRXP_ENEMY_Murlocs|r
+    .complete 99128,1
+    .mob Murloc
+    .mob Murloc Streamrunner
+step
+    .goto 1429,47.5,62.2
+    .target Jason Mathers
+    .turnin 99128 >> Turn in Slimy Menace
+    .accept 99129 >> Accept A Man About a Murloc
+step
+    .goto 1429,43.3,65.7
+    .target William Pestle
+    .turnin 112 >> Turn in Collecting Kelp
+    .accept 114 >> Accept The Escape
+step
+    .goto 1429,42.1,67.3
+    .target Remy "Two Times"
+    .turnin 99129 >> Turn in A Man About a Murloc
+    .accept 99130 >> Accept An Enticing Offer
+    .accept 40 >> Accept A Fishy Peril
+step
+    .goto 1429,42.1,65.9
+    .target Marshal Dughan
+    .turnin 40 >> Turn in A Fishy Peril
+    .accept 35 >> Accept Further Concerns
+step
+    #completewith Duskweed
+    >>Kill |cRXP_ENEMY_Stonetusk Boars|r on the way for |cRXP_LOOT_Vials of Animal Blood|r
+    .complete 99130,1
+    .mob Stonetusk Boar
+step
+    .goto 1429,43.1,89.6
+    .target Maybell Maclure
+    .turnin 114 >> Turn in The Escape
+step
+    #label Duskweed
+    .goto 1429,37.8,86.3
+    >>Pick |cRXP_PICK_Overgrown Duskweed|r around the Stonefield and Maclure farms
+    .complete 99130,2
+step
+    .goto 1429,38.0,88.0
+    >>Finish |cRXP_LOOT_Vials of Animal Blood|r from |cRXP_ENEMY_Stonetusk Boars|r
+    .complete 99130,1
+    .mob Stonetusk Boar
+step
+    .goto 1429,34.7,84.5
+    .target Ma Stonefield
+    >>Talk to |cRXP_FRIENDLY_Ma Stonefield|r
+    .accept 88 >> Accept Princess Must Die!
+step
+    .goto 1429,24.2,74.5
+    .target Deputy Rainer
+    >>Head west to Westbrook Garrison. Talk to |cRXP_FRIENDLY_Sergeant De Vries|r
+    .accept 91738 >> Accept An Apple Treat
+    .target +Sergeant De Vries
+step
+    .goto 1429,24.1,73.2
+    .target Sergeant De Vries
+    .turnin 91738 >> Turn in An Apple Treat
+    .isQuestComplete 91738
+step
+    #completewith next
+    +|cRXP_WARN_Do not go south of Westbrook to Forest's Edge yet. Hogger and the level 9-10 gnolls are left for later.|r
+step
+    .hs >> Hearth to Goldshire
+step
+    .goto 1429,42.1,67.3
+    .target Remy "Two Times"
+    .turnin 99130 >> Turn in An Enticing Offer
+    .accept 99131 >> Accept Baited for Success
+step
+    .goto 1429,47.5,62.2
+    .target Jason Mathers
+    .turnin 99131 >> Turn in Baited for Success
+step
+    .goto 1429,42.1,65.9
+    .target Marshal Dughan
+    .accept 109 >> Accept Report to Gryan Stoutmantle
+    +|cRXP_WARN_Keep Further Concerns in your log - you will finish east Elwynn after Dun Morogh, when its mobs are much lower than you|r

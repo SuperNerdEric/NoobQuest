@@ -1,0 +1,278 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 01-12 Starting Zones
+#name 5-10 Teldrassil (Night Elf)
+#displayname 5-10 Teldrassil
+#next 9-11 Elwynn Forest West (Night Elf)
+
+step
+    .goto 1438,55.6,59.8
+    .target Innkeeper Keldamyr
+    >>Follow the road south-west to Dolanaar. Talk to |cRXP_FRIENDLY_Innkeeper Keldamyr|r
+    .turnin 2159 >> Turn in Dolanaar Delivery
+    .home >> Set your Hearthstone in Dolanaar
+step
+    .goto 1438,57.6,56.6
+    .target Lyreena Duskblade
+    >>Talk to |cRXP_FRIENDLY_Lyreena Duskblade|r at the campfire, then sit by it
+    .turnin 96630 >> Turn in The Adventurer
+    .accept 96606 >> Accept The Great Outdoors
+    .complete 96606,1
+    .turnin 96606 >> Turn in The Great Outdoors
+    .accept 96634 >> Accept Camping 101: Cooking
+step
+    .goto 1438,57.1,61.3
+    .target Zarrin
+    .turnin 96634 >> Turn in Camping 101: Cooking
+step
+    .goto 1438,56.1,61.7
+    .target Corithras Moonrage
+    .turnin 928 >> Turn in Crown of the Earth
+    .accept 929 >> Accept Crown of the Earth
+step
+    .goto 1438,56.0,57.3
+    .target Athridas Bearmantle
+    >>Pick up quests in Dolanaar from |cRXP_FRIENDLY_Athridas Bearmantle|r, |cRXP_FRIENDLY_Tallonkai Swiftroot|r, |cRXP_FRIENDLY_Syral Bladeleaf|r, |cRXP_FRIENDLY_Aldia|r and |cRXP_FRIENDLY_Moon Priestess Amara|r
+    .accept 475 >> Accept A Troubling Breeze
+    .accept 2438 >> Accept The Emerald Dreamcatcher
+    .accept 997 >> Accept Denalan's Earth
+    .accept 87288 >> Accept Soft Saber Pelts
+    .accept 487 >> Accept The Road to Darnassus
+    .target +Tallonkai Swiftroot
+    .target +Syral Bladeleaf
+    .target +Aldia
+    .target +Moon Priestess Amara
+step
+    .goto 1438,60.4,56.2
+    .target Zenn Foulhoof
+    >>Talk to |cRXP_FRIENDLY_Zenn Foulhoof|r east of town
+    .accept 488 >> Accept Zenn's Bidding
+step
+    #completewith Starbreeze
+    >>Kill |cRXP_ENEMY_Nightsabers|r, |cRXP_ENEMY_Strigid Owls|r and |cRXP_ENEMY_Webwood Lurkers|r for Zenn's Bidding and |cRXP_LOOT_Soft Nightsaber Pelts|r
+    .complete 488,1
+    .complete 488,2
+    .complete 488,3
+    .complete 87288,1
+step
+    .goto 1438,63.4,58.1
+    >>Go east to Starbreeze Village. Fill the phial at the |cRXP_PICK_Starbreeze Village Moonwell|r
+    .complete 929,1
+step
+    #label Starbreeze
+    .goto 1438,66.3,58.5
+    .target Gaerolas Talvethren
+    .turnin 475 >> Turn in A Troubling Breeze
+    .accept 476 >> Accept Gnarlpine Corruption
+step
+    .goto 1438,68.0,59.6
+    >>Loot the |cRXP_PICK_Emerald Dreamcatcher|r from the dresser in the house upstairs. Kill the |cRXP_ENEMY_Gnarlpine|r furbolgs inside one at a time
+    .complete 2438,1
+step
+    .goto 1438,58.0,60.0
+    >>Finish Zenn's Bidding and the |cRXP_LOOT_Soft Nightsaber Pelts|r around Dolanaar
+    .complete 488,1
+    .complete 488,2
+    .complete 488,3
+    .complete 87288,1
+step
+    .goto 1438,56.0,57.3
+    .target Athridas Bearmantle
+    >>Return to Dolanaar
+    .turnin 476 >> Turn in Gnarlpine Corruption
+    .accept 483 >> Accept The Relics of Wakening
+    .target +Tallonkai Swiftroot
+    .turnin 2438 >> Turn in The Emerald Dreamcatcher
+    .accept 2459 >> Accept Ferocitas the Dream Eater
+    .target +Aldia
+    .turnin 87288 >> Turn in Soft Saber Pelts
+step
+    .goto 1438,56.1,61.7
+    .target Corithras Moonrage
+    .turnin 929 >> Turn in Crown of the Earth
+    .accept 933 >> Accept Crown of the Earth
+step
+    .goto 1438,60.4,56.2
+    .target Zenn Foulhoof
+    .turnin 488 >> Turn in Zenn's Bidding
+    .accept 489 >> Accept Seek Redemption!
+step
+    .goto 1438,60.9,68.5
+    .target Denalan
+    >>Go south to Lake Al'Ameth. Talk to |cRXP_FRIENDLY_Denalan|r
+    .turnin 997 >> Turn in Denalan's Earth
+    .accept 918 >> Accept Timberling Seeds
+    .accept 919 >> Accept Timberling Sprouts
+step
+    .goto 1438,58.9,67.3
+    >>Kill |cRXP_ENEMY_Timberlings|r around the lake for |cRXP_LOOT_Timberling Seeds|r and pick up |cRXP_PICK_Timberling Sprouts|r
+    .complete 918,1
+    .complete 919,1
+    .mob Timberling
+step
+    .goto 1438,53.9,64.3
+    >>Pick up |cRXP_PICK_Fel Cones|r under the trees west of the lake
+    .complete 489,1
+step
+    .goto 1438,60.9,68.5
+    .target Denalan
+    .turnin 918 >> Turn in Timberling Seeds
+    .turnin 919 >> Turn in Timberling Sprouts
+    .accept 922 >> Accept Rellian Greenspyre
+step
+    .goto 1438,69.0,53.0
+    >>Go north-east of Starbreeze. Kill |cRXP_ENEMY_Gnarlpine Mystics|r and loot the |cRXP_LOOT_Jewel of Ferocitas|r from |cRXP_ENEMY_Ferocitas|r
+    .complete 2459,1
+    .complete 2459,2
+    .mob Gnarlpine Mystic
+step
+    .goto 1438,60.4,56.2
+    .target Zenn Foulhoof
+    .turnin 489 >> Turn in Seek Redemption!
+step
+    .goto 1438,55.6,57.0
+    .target Tallonkai Swiftroot
+    .turnin 2459 >> Turn in Ferocitas the Dream Eater
+    .accept 932 >> Accept Twisted Hatred
+step
+    .goto 1438,46.5,53.3
+    >>Go west along the road. Kill |cRXP_ENEMY_Gnarlpine Ambushers|r
+    .complete 487,1
+    .mob Gnarlpine Ambusher
+step
+    .goto 1438,44.9,61.6
+    .target Oben Rageclaw
+    >>Enter the Ban'ethil Barrow Den. Talk to |cRXP_FRIENDLY_Oben Rageclaw|r and |cRXP_FRIENDLY_Sentinel Lynessa Duskblossom|r
+    .accept 2541 >> Accept The Sleeping Druid
+    .accept 99053 >> Accept Escaping Ban'ethil
+    .target +Sentinel Lynessa Duskblossom
+step
+    .goto 1438,45.0,60.0
+    >>Inside the den: loot the three relic chests, kill |cRXP_ENEMY_Gnarlpine Shamans|r for a |cRXP_LOOT_Shaman Voodoo Charm|r, and lead Lynessa out. Pull one at a time
+    .complete 483,1
+    .complete 483,2
+    .complete 483,3
+    .complete 2541,1
+    .complete 99053,1
+    .mob Gnarlpine Shaman
+step
+    .goto 1438,44.9,61.6
+    .target Oben Rageclaw
+    .turnin 2541 >> Turn in The Sleeping Druid
+    +|cRXP_WARN_Druid of the Claw (Rageclaw, level 10) is optional - do it only at level 10+|r
+step
+    .goto 1438,42.4,67.1
+    >>Go south to the |cRXP_PICK_Pools of Arlithrien|r moonwell and fill the phial
+    .complete 933,1
+step
+    .goto 1438,51.8,50.4
+    >>Kill |cRXP_ENEMY_Lord Melenas|r in the Fel Rock cave north of the road. Pull his helpers first
+    .complete 932,1
+    .mob Lord Melenas
+step
+    .goto 1438,56.0,57.3
+    .target Athridas Bearmantle
+    >>Return to Dolanaar
+    .turnin 483 >> Turn in The Relics of Wakening
+    .target +Tallonkai Swiftroot
+    .turnin 932 >> Turn in Twisted Hatred
+    .target +Moon Priestess Amara
+    .turnin 487 >> Turn in The Road to Darnassus
+    .target +Sentinel Kyra Starsong
+    .turnin 99053 >> Turn in Escaping Ban'ethil
+    .accept 99046 >> Accept The Lost Runner
+    +|cRXP_WARN_Skip Ursal the Mauler and the second Twisted Hatred - both have tougher named enemies|r
+step
+    .goto 1438,56.1,61.7
+    .target Corithras Moonrage
+    .turnin 933 >> Turn in Crown of the Earth
+    .accept 7383 >> Accept Crown of the Earth
+step
+    .goto 1438,37.5,36.8
+    .target Sentinel Eralya Leafshadow
+    >>Follow the road north-west toward the Oracle Glade. Find |cRXP_FRIENDLY_Sentinel Eralya Leafshadow|r by the road
+    .turnin 99046 >> Turn in The Lost Runner
+    .accept 99047 >> Accept Not Dead Yet
+step
+    .goto 1438,38.3,34.4
+    .target Sentinel Arynia Cloudsbreak
+    >>Talk to |cRXP_FRIENDLY_Sentinel Arynia Cloudsbreak|r in the Oracle Glade and fill the phial at the glade's moonwell
+    .accept 937 >> Accept The Enchanted Glade
+    .complete 7383,1
+step
+    .goto 1438,36.0,38.5
+    >>Kill |cRXP_ENEMY_Bloodfeather|r harpies around the glade for |cRXP_LOOT_Bloodfeather Belts|r. |cRXP_WARN_Leave the named harpies (10-12) alone|r
+    .complete 937,1
+    .mob Bloodfeather Harpy
+    .mob Bloodfeather Rogue
+    .mob Bloodfeather Sorceress
+step
+    .goto 1438,34.6,28.8
+    >>Pick up the |cRXP_PICK_Strange Fronded Plant|r north of the glade to start a quest
+    .accept 931 >> Accept The Shimmering Frond
+step
+    .goto 1438,38.3,34.4
+    .target Sentinel Arynia Cloudsbreak
+    .turnin 937 >> Turn in The Enchanted Glade
+step
+    .goto 1438,56.1,61.7
+    .target Corithras Moonrage
+    >>Hearth or walk back to Dolanaar
+    .turnin 7383 >> Turn in Crown of the Earth
+    .accept 935 >> Accept Crown of the Earth
+step
+    .goto 1438,55.3,56.8
+    .target Byancie
+    .turnin 99047 >> Turn in Not Dead Yet
+step
+    .goto 1438,60.9,68.5
+    .target Denalan
+    >>Go to Lake Al'Ameth
+    .turnin 931 >> Turn in The Shimmering Frond
+step
+    #completewith next
+    .zone Darnassus >> Follow the road west into Darnassus
+step
+    .goto 1457,38.2,21.6
+    .target Rellian Greenspyre
+    >>Talk to |cRXP_FRIENDLY_Rellian Greenspyre|r in the Cenarion Enclave
+    .turnin 922 >> Turn in Rellian Greenspyre
+step
+    .goto 1457,34.8,9.3
+    .target Arch Druid Fandral Staghelm
+    >>Climb the Cenarion Enclave tower to |cRXP_FRIENDLY_Arch Druid Fandral Staghelm|r
+    .turnin 935 >> Turn in Crown of the Earth
+step
+    .trainer >> Train your class spells in Darnassus
+step
+    #completewith next
+    >>Take the purple portal in Darnassus down to Rut'theran Village
+step
+    #optional
+    .xp <10,1
+    .goto 1438,56.3,92.4
+    .target Nessa Shadowsong
+    >>Level 10+: talk to |cRXP_FRIENDLY_Nessa Shadowsong|r on the dock and |cRXP_FRIENDLY_Vesprystus|r, then fly to Auberdine
+    .accept 6341 >> Accept The Bounty of Teldrassil
+    .turnin 6341 >> Turn in The Bounty of Teldrassil
+    .accept 6342 >> Accept Flight to Auberdine
+    .target +Vesprystus
+step
+    .goto 1438,55.0,94.0
+    >>Below level 10, take the boat from Rut'theran Village to Auberdine instead
+    .zone Darkshore >> Arrive in Auberdine
+step
+    #optional
+    .goto 1439,36.8,44.3
+    .target Laird
+    .turnin 6342 >> Turn in Flight to Auberdine
+    .isOnQuest 6342
+step
+    #completewith next
+    +|cRXP_WARN_Do not start the Darkshore quests yet - you will come back to Darkshore around level 17, when it is far safer|r
+step
+    .goto 1439,30.5,40.9
+    .zone Stormwind City >> Take the boat from Auberdine to Stormwind Harbor

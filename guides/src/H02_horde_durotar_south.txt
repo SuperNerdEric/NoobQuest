@@ -1,0 +1,169 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 01-12 Starting Zones
+#name Durotar South
+#displayname Durotar (South)
+#next x
+#variant Orc/Troll | 5-9 Durotar South (Orc/Troll) | 9-11 Tirisfal Glades (Orc/Troll)
+#variant Undead | 9-11 Durotar South (Undead) | 11-13 Durotar North
+#variant Tauren | 9-11 Durotar South (Tauren) | 11-13 Durotar North
+
+step << !Orc !Troll
+    #completewith next
+    .zone Durotar >> Travel to Orgrimmar (zeppelin from Tirisfal, or the road from the Barrens) and leave through the south gate into Durotar
+step << !Orc !Troll
+    .goto 1411,52.0,43.5
+    +|cRXP_WARN_South Durotar's mobs are level 5-8 - far below you, so this whole part is safe. Quest XP is still full value.|r
+step << Orc/Troll
+    .goto 1411,52.1,68.3
+    .target Ukor
+    >>Leave the Valley of Trials. Talk to |cRXP_FRIENDLY_Ukor|r on the road
+    .accept 2161 >> Accept A Peon's Burden
+step
+    .goto 1411,51.5,41.6
+    .target Innkeeper Grosk
+    >>Follow the road north from the valley to Razor Hill. Talk to |cRXP_FRIENDLY_Innkeeper Grosk|r
+    .turnin 2161 >> Turn in A Peon's Burden << Orc/Troll
+    .home >> Set your Hearthstone in Razor Hill
+step
+    .goto 1411,52.0,47.3
+    .target Brakk
+    >>Talk to |cRXP_FRIENDLY_Brakk|r at the campfire south of the inn and sit by it
+    .turnin 96652 >> Turn in The Adventurer << Orc/Troll
+    .accept 96604 >> Accept The Great Outdoors << Orc/Troll
+    .complete 96604,1 << Orc/Troll
+    .turnin 96604 >> Turn in The Great Outdoors << Orc/Troll
+    .accept 96655 >> Accept Camping 101: Cooking << Orc/Troll
+step
+    .goto 1411,51.1,42.5
+    .target Cook Torka
+    >>Talk to |cRXP_FRIENDLY_Cook Torka|r, |cRXP_FRIENDLY_Gar'Thok|r, |cRXP_FRIENDLY_Orgnil Soulscar|r, |cRXP_FRIENDLY_Furl Scornbrow|r (tower) and |cRXP_FRIENDLY_Turroc|r
+    .turnin 96655 >> Turn in Camping 101: Cooking << Orc/Troll
+    .accept 96825 >> Accept This Fruit Could Bite Back
+    .accept 815 >> Accept Break a Few Eggs
+    .accept 784 >> Accept Vanquish the Betrayers
+    .accept 791 >> Accept Carry Your Weight
+    .accept 96822 >> Accept For Honor
+    .target +Gar'Thok
+    .target +Orgnil Soulscar
+    .target +Furl Scornbrow
+    .target +Turroc
+step
+    #completewith Benedict
+    >>Kill |cRXP_ENEMY_Kul Tiras Sailors|r and |cRXP_ENEMY_Marines|r around Tiragarde Keep, keep their |cRXP_LOOT_Canvas Scraps|r, and loot the |cRXP_PICK_Raider's|r weapons outside the keep
+    .complete 784,1
+    .complete 784,2
+    .complete 791,1
+    .complete 96822,1
+    .complete 96822,2
+    .complete 96822,3
+step
+    #label Benedict
+    .goto 1411,59.7,58.3
+    >>Go east to Tiragarde Keep. Kill |cRXP_ENEMY_Lieutenant Benedict|r upstairs in the keep. Pull the marines first
+    .complete 784,3
+    .mob Lieutenant Benedict
+step
+    .goto 1411,58.0,56.0
+    >>Finish the sailors, marines, canvas and weapons
+    .complete 784,1
+    .complete 784,2
+    .complete 791,1
+    .complete 96822,1
+    .complete 96822,2
+    .complete 96822,3
+step
+    .goto 1411,52.0,43.5
+    .target Gar'Thok
+    >>Return to Razor Hill
+    .turnin 784 >> Turn in Vanquish the Betrayers
+    .accept 825 >> Accept From The Wreckage....
+    .target +Furl Scornbrow
+    .turnin 791 >> Turn in Carry Your Weight
+    .target +Turroc
+    .turnin 96822 >> Turn in For Honor
+step
+    .goto 1411,62.9,52.2
+    >>Swim out to the shipwreck off the coast. Loot the |cRXP_PICK_Gnomish Toolboxes|r
+    .complete 825,1
+step
+    .goto 1411,46.6,49.5
+    >>Go west of Razor Hill to the Razormane Grounds. Pick |cRXP_PICK_Prickly Pear Fruit|r. |cRXP_WARN_Stay on the near side - the quilboars further west are 8-10|r
+    .complete 96825,1
+step
+    .goto 1411,65.1,79.1
+    >>Go south along the coast. Loot |cRXP_PICK_Taillasher Eggs|r from the raptor nests
+    .complete 815,1
+step
+    .goto 1411,56.0,74.7
+    .target Master Gadrin
+    >>Follow the coast road south to Sen'jin Village. Talk to |cRXP_FRIENDLY_Master Gadrin|r, |cRXP_FRIENDLY_Master Vornal|r, |cRXP_FRIENDLY_Lar Prowltusk|r and |cRXP_FRIENDLY_Vel'rin Fang|r
+    .turnin 805 >> Turn in Report to Sen'jin Village << Orc/Troll
+    .accept 823 >> Accept Report to Orgnil
+    .accept 818 >> Accept A Solvent Spirit
+    .accept 786 >> Accept Thwarting Kolkar Aggression
+    .accept 96821 >> Accept Legging It
+    .accept 817 >> Accept Practical Prey
+    .target +Master Vornal
+    .target +Lar Prowltusk
+    .target +Vel'rin Fang
+step
+    .goto 1411,62.0,66.0
+    >>Kill |cRXP_ENEMY_Makrura Clackers|r and |cRXP_ENEMY_Shellhides|r on the coast for |cRXP_LOOT_Intact Makrura Eyes|r, and |cRXP_ENEMY_Clattering Scorpids|r for |cRXP_LOOT_Crawler Mucus|r
+    .complete 818,1
+    .complete 818,2
+    .mob Makrura Clacker
+    .mob Makrura Shellhide
+step
+    .goto 1411,63.5,88.0
+    >>Go south. Kill |cRXP_ENEMY_Durotar Tigers|r for |cRXP_LOOT_Durotar Tiger Furs|r
+    .complete 817,1
+    .mob Durotar Tiger
+step
+    .goto 1411,46.3,78.6
+    .target Pal'juh
+    >>Go west to Kolkar Crag. Find |cRXP_FRIENDLY_Pal'juh|r and help them escape
+    .accept 99123 >> Accept Lost in the Shadows
+step
+    .goto 1411,49.5,80.0
+    >>Burn the three sets of |cRXP_PICK_Attack Plans|r in the centaur tents. Kill |cRXP_ENEMY_Kolkar Drudges|r and |cRXP_ENEMY_Outrunners|r one at a time and keep their |cRXP_LOOT_Canvas Scraps|r
+    .complete 786,1
+    .complete 786,2
+    .complete 786,3
+    .complete 99123,1
+    .mob Kolkar Drudge
+    .mob Kolkar Outrunner
+step
+    .goto 1411,56.0,74.7
+    .target Master Vornal
+    >>Return to Sen'jin Village
+    .turnin 818 >> Turn in A Solvent Spirit
+    .turnin 99123 >> Turn in Lost in the Shadows
+    .target +Lar Prowltusk
+    .turnin 786 >> Turn in Thwarting Kolkar Aggression
+    .target +Vel'rin Fang
+    .turnin 817 >> Turn in Practical Prey
+step
+    .goto 1411,51.5,54.0
+    >>Follow the road north. Kill |cRXP_ENEMY_Ridgeshade Creepers|r and |cRXP_ENEMY_Lurkers|r along the cliffs
+    .complete 96821,1
+    .complete 96821,2
+    .mob Ridgeshade Creeper
+    .mob Ridgeshade Lurker
+step
+    .hs >> Hearth to Razor Hill
+step
+    .goto 1411,51.1,42.5
+    .target Cook Torka
+    .turnin 96825 >> Turn in This Fruit Could Bite Back
+    .turnin 815 >> Turn in Break a Few Eggs
+    .target +Gar'Thok
+    .turnin 825 >> Turn in From The Wreckage....
+    .turnin 96821 >> Turn in Legging It
+    .target +Orgnil Soulscar
+    .turnin 823 >> Turn in Report to Orgnil
+step
+    .trainer >> Train your class spells. Razor Hill gets Warchief's Blessing when Rend's head is turned in - if it is announced, stay here for the buff

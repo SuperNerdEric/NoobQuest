@@ -1,0 +1,123 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 20-30
+#name 21-24 Ashenvale (Safe)
+#displayname 21-23 Ashenvale (Part 1)
+#next 22-25 Stonetalon Mountains (Safe)
+
+step << !NightElf
+    .goto 1433,25.5,59.4
+    .target Ariena Stormfeather
+    .fly Stormwind >> Fly from Lakeshire to Stormwind
+step << !NightElf
+    .goto 1453,21.8,56.8
+    .zone Darkshore >> Take the boat from Stormwind Harbor to Auberdine
+step
+    #completewith Maestra
+    .zone Ashenvale >> Follow the road south from Auberdine through Darkshore into Ashenvale. |cRXP_WARN_Stay on the road through southern Darkshore|r
+step
+    #label Maestra
+    .goto 1440,26.2,38.7
+    .target Delgren the Purifier
+    >>Talk to |cRXP_FRIENDLY_Delgren the Purifier|r and |cRXP_FRIENDLY_Orendil Broadleaf|r at Maestra's Post
+    .turnin 967 >> Turn in The Tower of Althalaxx
+    .accept 970 >> Accept The Tower of Althalaxx
+    .accept 1010 >> Accept Bathran's Hair
+    .target +Orendil Broadleaf
+step
+    .goto 1440,34.4,48.0
+    .target Daelyshia
+    >>Follow the road east to Astranaar. Get the flight path
+    .fp Astranaar >> Get the Astranaar flight path
+step
+    .goto 1440,36.6,49.6
+    .target Raene Wolfrunner
+    >>Pick up quests in Astranaar from |cRXP_FRIENDLY_Raene Wolfrunner|r, |cRXP_FRIENDLY_Shindrell Swiftfire|r, |cRXP_FRIENDLY_Sentinel Thenysil|r and |cRXP_FRIENDLY_Faldreas Goeth'Shael|r
+    .accept 991 >> Accept Raene's Cleansing
+    .accept 1008 >> Accept The Zoram Strand
+    .accept 1070 >> Accept On Guard in Stonetalon
+    .accept 1056 >> Accept Journey to Stonetalon Peak
+    .target +Shindrell Swiftfire
+    .target +Sentinel Thenysil
+    .target +Faldreas Goeth'Shael
+step
+    .goto 1440,37.0,49.3
+    .home >> Set your Hearthstone at the Astranaar inn
+step
+    .goto 1440,31.7,23.0
+    >>Go north-west to the Forsaken camp near Bathran's Haunt. Loot |cRXP_PICK_Plant Bundles|r for |cRXP_LOOT_Bathran's Hair|r. |cRXP_WARN_Forsaken here are 18-20; Apothecary Falthis (rare, 22) can be among them|r
+    .complete 1010,1
+step
+    .goto 1440,31.3,30.6
+    >>Kill |cRXP_ENEMY_Dark Strand Cultists|r and |cRXP_ENEMY_Adepts|r at the Dark Strand camp until you find the |cRXP_LOOT_Glowing Soul Gem|r. |cRXP_WARN_Avoid the Enforcers (20-21) where possible|r
+    .complete 970,1
+    .mob Dark Strand Cultist
+    .mob Dark Strand Adept
+step
+    .goto 1440,26.2,38.7
+    .target Delgren the Purifier
+    .turnin 970 >> Turn in The Tower of Althalaxx
+    .target +Orendil Broadleaf
+    .turnin 1010 >> Turn in Bathran's Hair
+    .accept 1020 >> Accept Orendil's Cure
+step
+    .goto 1440,20.3,42.3
+    >>Go west to Teronis' Corpse by the lake. |cRXP_WARN_Saltspittle murlocs (19-21) live here - pull singles|r
+    .turnin 991 >> Turn in Raene's Cleansing
+    .accept 1023 >> Accept Raene's Cleansing
+step
+    .goto 1440,20.5,42.8
+    >>Kill |cRXP_ENEMY_Saltspittle|r murlocs until you loot the |cRXP_LOOT_Glowing Gem|r
+    .complete 1023,1
+    .mob Saltspittle Puddlejumper
+    .mob Saltspittle Warrior
+step
+    .goto 1440,14.8,31.3
+    .target Talen
+    >>Go north-west to |cRXP_FRIENDLY_Talen|r's camp. |cRXP_WARN_The Horde outpost Zoram'gar is just west - do not go past Talen's camp|r
+    .accept 1007 >> Accept The Ancient Statuette
+step
+    #completewith Statuette
+    >>Kill |cRXP_ENEMY_Wrathtail|r naga on the strand for |cRXP_LOOT_Wrathtail Heads|r
+    .complete 1008,1
+step
+    #label Statuette
+    .goto 1440,14.2,20.6
+    >>Go north along the Zoram Strand. Loot the |cRXP_PICK_Ancient Statuette|r. |cRXP_WARN_Wave Riders and Razortails are 18-20; Myrmidons further north are 20-21|r
+    .complete 1007,1
+step
+    .goto 1440,14.0,22.0
+    >>Finish the |cRXP_LOOT_Wrathtail Heads|r
+    .complete 1008,1
+    .mob Wrathtail Wave Rider
+    .mob Wrathtail Razortail
+    .mob Wrathtail Sea Witch
+step
+    .goto 1440,14.8,31.3
+    .target Talen
+    .turnin 1007 >> Turn in The Ancient Statuette
+    +|cRXP_WARN_Skip Ruuzel - he is surrounded by level 20-22 naga and Lady Vespia (rare)|r
+step
+    .hs >> Hearth to Astranaar
+step
+    .goto 1440,37.4,51.8
+    .target Pelturas Whitemoon
+    .turnin 1020 >> Turn in Orendil's Cure
+step
+    .goto 1440,36.6,49.6
+    .target Raene Wolfrunner
+    .turnin 1023 >> Turn in Raene's Cleansing
+    .accept 1024 >> Accept Raene's Cleansing
+    .target +Shindrell Swiftfire
+    .turnin 1008 >> Turn in The Zoram Strand
+step
+    .goto 1440,53.5,46.2
+    .target Shael'dryn
+    >>Go north-east to the moonwell. Talk to |cRXP_FRIENDLY_Shael'dryn|r
+    .turnin 1024 >> Turn in Raene's Cleansing
+step
+    .goto 1440,34.4,48.0
+    +|cRXP_WARN_Leave Elune's Tear, the Ruins of Stardust and the later Raene's Cleansing parts for your next Ashenvale visit - their mobs are 21-25|r

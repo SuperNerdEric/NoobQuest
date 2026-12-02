@@ -1,0 +1,726 @@
+"""Build the routing master table: data/questdb.json (full) + data/questdb.csv (one row per quest, for review).
+
+Per quest: level/requirements (faction, races, classes, reputation, skill, spell, max level), chain links
+(prereqs any/all, exclusive, breadcrumbs, next, parent/child), start/end givers with every spawn (zone name,
+map %, world yards) and patrol paths, objectives (kind, target, level, rank, count, drop rate, kills
+needed, location clusters), monsters near the objectives that will attack (hostility from FactionTemplate
+EnemyGroup), items (provided, required, buyable with vendor locations, rewards), base XP + level, flags
+(repeatable, dungeon, escort, timed, event, item-started, elite), and a time estimate.
+
+Sources: QuestieDB Forever (quests/npcs/objects/items, factionTemplate, wowhead drop rates), Questie Forever
+XP traces, ShortestPathForever zone bounds. XP at a given player level: xpmath.quest_xp (Forever formula).
+"""
+import csv, json, math, os, re, sys
+from collections import defaultdict
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import qdb, xpmath, luatable
+
+ROOT = qdb.ROOT
+SUP = os.path.join(qdb.QDB, 'support', 'Forever')
+ZG = json.load(open(os.path.join(ROOT, 'data', 'zonegraph.json')))
+
+# ---- faction template hostility (EnemyGroup bits: 1 player, 2 alliance, 4 horde, 8 monster)
+FT = {}
+for m in re.finditer(r'\[(\d+)\]\s*=\s*(\d+)', open(os.path.join(SUP, 'FactionTemplates', 'factionTemplateClassic.lua'), encoding='utf-8').read()):
+    FT[int(m.group(1))] = int(m.group(2))
+
+
+def hostile_to(npc, fac):
+    ft = npc.get('factionID')
+    f = npc.get('friendlyToFaction') or ''
+    if fac in f: return False
+    if ft is None: return not f            # Forever-new NPCs without template: hostile unless marked friendly
+    eg = FT.get(ft)
+    if eg is None: return not f
+    return bool(eg & 1) or bool(eg & (4 if fac == 'H' else 2))
+
+
+# ---- drop rates
+def load_drops():
+    s = open(os.path.join(SUP, 'DropTables', 'classicItemDrops.lua'), encoding='utf-8').read()
+    m = re.search(r'wowheadData\s*=\s*\[\[return (\{.*?\})\]\]', s, re.S)
+    p = luatable.P(m.group(1)); p.next()
+    return p.table()
+
+
+DROPS = load_drops()
+
+# reputation gained per kill (AzerothCore creature_onkill_reputation, data/kill_reputation.json):
+# creature -> [[faction, value, maxStanding], ...]; KILLREP_BY[faction] = [(creature, value, maxStanding, side effects)]
+_KR = json.load(open(os.path.join(qdb.ROOT, 'data', 'kill_reputation.json'), encoding='utf-8'))['kills'] \
+    if os.path.exists(os.path.join(qdb.ROOT, 'data', 'kill_reputation.json')) else {}
+KILLREP_BY = defaultdict(list)
+for _cid, _ents in _KR.items():
+    for _f, _v, _m in _ents:
+        if _v > 0:
+            KILLREP_BY[_f].append((int(_cid), _v, _m, [[f2, v2] for f2, v2, m2 in _ents if f2 != _f and v2 < 0]))
+
+# ---- geometry
+UIMAP = qdb.UIMAP
+
+
+def bounds(area):
+    u = UIMAP.get(int(area)) if str(area).lstrip('-').isdigit() else None
+    z = ZG['zones'].get(str(u)) if u else None
+    return u, (z or {}).get('bounds'), (z or {}).get('continent')
+
+
+def world(area, x, y):
+    u, b, cont = bounds(area)
+    if not b or None in b: return None
+    minX, minY, maxX, maxY = b
+    return (cont, round(maxX - y / 100 * (maxX - minX), 1), round(maxY - x / 100 * (maxY - minY), 1))
+
+
+def yards(area, a, b):
+    u, bb, _ = bounds(area)
+    if not bb or None in bb: return None
+    minX, minY, maxX, maxY = bb
+    return math.hypot((a[0] - b[0]) / 100 * (maxY - minY), (a[1] - b[1]) / 100 * (maxX - minX))
+
+
+def zname(area):
+    return qdb.zname(int(area)) if str(area).lstrip('-').isdigit() else str(area)
+
+
+def spawns(ent):
+    return qdb.spawn_list(ent) if ent else []
+
+
+def point(area, x, y):
+    w = world(area, x, y)
+    return {'zone': zname(area), 'areaId': int(area), 'uiMap': UIMAP.get(int(area)), 'x': x, 'y': y,
+            'world': list(w) if w else None}
+
+
+def patrol(ent):
+    wp = ent.get('waypoints') if ent else None
+    if not wp: return None
+    out = []
+    for z, paths in qdb._zmap(wp).items():
+        for path in paths or []:
+            pts = [p for p in path if p and p[0] is not None]
+            if len(pts) < 2: continue
+            length = sum((yards(z, pts[i], pts[i + 1]) or 0) for i in range(len(pts) - 1))
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            out.append({'zone': zname(z), 'areaId': int(z), 'points': len(pts), 'yards': round(length),
+                        'bbox': [min(xs), min(ys), max(xs), max(ys)], 'path': pts[:200]})
+    return out or None
+
+
+def clusters(pts, cell=4.0):
+    """group spawn points into ~cell% squares -> [{zone,x,y,count,spread}]"""
+    g = defaultdict(list)
+    for z, x, y in pts: g[(z, int(x // cell), int(y // cell))].append((x, y))
+    out = []
+    for (z, _, _), ps in sorted(g.items(), key=lambda kv: -len(kv[1])):
+        cx, cy = sum(p[0] for p in ps) / len(ps), sum(p[1] for p in ps) / len(ps)
+        out.append({**point(z, round(cx, 1), round(cy, 1)), 'count': len(ps)})
+    return out[:12]
+
+
+# ---- spatial index of NPCs for "monsters near the objective"
+INDEX = defaultdict(list)
+for nid, n in qdb.N.items():
+    if not n.get('maxLevel') or (n.get('maxLevel') or 0) > 75: continue
+    for z, x, y in spawns(n): INDEX[(z, int(x // 5), int(y // 5))].append((x, y, nid))
+
+
+def present_hostile(nid, n):
+    """monsters actually standing in Forever's world: QuestieDB Forever also carries Season of Discovery NPCs (ids
+    ~200000-239999, no faction template: Harvest Golem V000-A, Undying Laborer, Dark Rider...) and placeholders
+    ('Unknown', no level, tents and other level-1 objects); those are not there and must not block quests"""
+    i = int(nid)
+    if 200000 <= i < 240000 and n.get('factionID') is None: return False
+    if not n.get('maxLevel') or n['maxLevel'] <= 1 or (n.get('name') or 'Unknown') == 'Unknown': return False
+    return True
+
+
+def near_hostiles(pts, fac, exclude, radius_yd=35):
+    found = {}
+    for z, x, y in pts[:40]:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for (nx, ny, nid) in INDEX.get((z, int(x // 5) + dx, int(y // 5) + dy), ()):
+                    if nid in exclude: continue
+                    d = yards(z, (x, y), (nx, ny))
+                    if d is None or d > radius_yd: continue
+                    n = qdb.N[nid]
+                    if not present_hostile(nid, n): continue
+                    if not hostile_to(n, fac): continue
+                    r = found.setdefault(nid, {'id': int(nid), 'name': n.get('name'), 'minLevel': n.get('minLevel'),
+                                               'maxLevel': n.get('maxLevel'), 'rank': qdb.RANK.get(n.get('rank') or 0),
+                                               'minYards': d, 'seen': 0, 'spawnCount': len(spawns(n))})
+                    r['minYards'] = round(min(r['minYards'], d)); r['seen'] += 1
+    return sorted(found.values(), key=lambda r: r['minYards'])
+
+
+APPROACH_YD = 250
+
+
+def approach_danger(pts, fac, exclude, radius_yd=APPROACH_YD):
+    """monsters you walk past to reach and leave a quest's spots: every hostile spawn (unique) within radius_yd of any
+    point, the quest's own targets excluded. Returns [[level, elite (0/1), count], ...] grouped by level and rank; the
+    router charges extra time for the ones that are dangerous at the level the quest is done."""
+    seen, groups = set(), defaultdict(int)
+    for z, x, y in pts[:12]:
+        y5 = yards(z, (0, 0), (5, 0)) or 150          # yards per 5% index cell (x direction) in this zone
+        k = max(1, math.ceil(radius_yd / max(y5, 1)))
+        for dx in range(-k, k + 1):
+            for dy in range(-k, k + 1):
+                for (nx, ny, nid) in INDEX.get((z, int(x // 5) + dx, int(y // 5) + dy), ()):
+                    if nid in exclude or (nid, nx, ny) in seen: continue
+                    d = yards(z, (x, y), (nx, ny))
+                    if d is None or d > radius_yd: continue
+                    n = qdb.N[nid]
+                    if not present_hostile(nid, n) or not hostile_to(n, fac): continue
+                    seen.add((nid, nx, ny))
+                    rank = qdb.RANK.get(n.get('rank') or 0)
+                    groups[(n['maxLevel'], 1 if rank in ('elite', 'rare-elite', 'boss') else 0)] += 1
+    return sorted([[lv, el, c] for (lv, el), c in groups.items()], key=lambda g: (-g[0], -g[1]))[:12]
+
+
+# ---- helpers
+RACES = {v: k for k, v in qdb.RACE_BITS.items()}
+CLASSES = {v: k for k, v in qdb.CLASS_BITS.items()}
+
+
+def bits(mask, table):
+    return [table[b] for b in sorted(table) if mask and mask & b] if mask else []
+
+
+def factions(mask):
+    if not mask: return ['Alliance', 'Horde']
+    f = []
+    if mask & qdb.ALLIANCE_MASK: f.append('Alliance')
+    if mask & qdb.HORDE_MASK: f.append('Horde')
+    return f
+
+
+def count_for(name, text, default):
+    if not isinstance(name, str) or not name or not text: return default
+    last = name.split(' ')[-1]
+    if last.isdigit(): return default        # "Page 16": the number is part of the name ("pages 10, 11, 14 and 16")
+    stem = re.escape(last.rstrip('s')[:6])
+    m = re.search(r'(\d+)\s+(?:[\w\'-]+\s+){0,4}?' + stem, text, re.I)
+    return int(m.group(1)) if m and int(m.group(1)) < 100 else default
+
+
+REWARDS = defaultdict(list)
+for iid, it in qdb.I.items():
+    for q in it.get('questRewards') or []: REWARDS[str(q)].append({'id': int(iid), 'name': it.get('name')})
+
+EVENT_RE = re.compile(r'Flickering Flames|Needs Your Help|Honoring a Hero|Festival|Midsummer|Hallow|Winter Veil|Winter.s Presents|Great-father Winter|Greatfather Winter|Lunar|Love is|Brewfest|Noblegarden|Children|Darkmoon|Arena Master|Scouring the Desert', re.I)
+
+
+def giver(lst):
+    out = []
+    kinds = ('npc', 'object', 'item')
+    if isinstance(lst, dict):   # sparse Lua table, e.g. {'3': [items]} for item-started quests: slots 1 npcs, 2 objects, 3 items
+        lst = [lst.get(str(k)) or lst.get(k) for k in (1, 2, 3)]
+    for ki, ids in enumerate(lst or []):
+        for i in ids or []:
+            if ki == 2:
+                it = qdb.I.get(str(i)) or {}
+                out.append({'kind': 'item', 'id': i, 'name': it.get('name'),
+                            'dropsFrom': [{'npc': d, 'name': (qdb.N.get(str(d)) or {}).get('name')} for d in (it.get('npcDrops') or [])[:10]]})
+                continue
+            src = qdb.N if ki == 0 else qdb.O
+            e = src.get(str(i))
+            if not e: continue
+            sp = spawns(e)
+            out.append({'kind': kinds[ki], 'id': i, 'name': e.get('name'), 'spawns': [point(z, x, y) for z, x, y in sp[:20]],
+                        'spawnCount': len(sp), 'patrol': patrol(e)})
+    return out
+
+
+VENDOR_FLAG = 4   # Questie npcFlags (vanilla layout): 1 gossip, 2 quest giver, 4 vendor
+
+
+def is_shop(n, fac):
+    return bool(n) and bool((n.get('npcFlags') or 0) & VENDOR_FLAG) and not hostile_to(n, fac) and bool(spawns(n))
+
+
+def practical_droppers(mobs):
+    """the droppers you would actually farm: hostile, good drop rate (>= 40% of the best known), normal rank if any normal
+    dropper exists, and the lowest-level group (within 4 levels of the lowest). Rarer/higher droppers are ignored."""
+    # (Questie marks neutral beasts friendlyToFaction 'AH', so friendliness cannot tell what is attackable)
+    m = [x for x in mobs if spawns(qdb.N.get(str(x['id'])))] or mobs      # only droppers we can find on the map
+    rated = [x for x in m if x.get('dropRate')]
+    if rated:
+        best = max(x['dropRate'] for x in rated)
+        m = [x for x in rated if x['dropRate'] >= 0.4 * best]
+    normal = [x for x in m if x.get('rank') == 'normal']
+    if normal: m = normal
+    lv = [x['maxLevel'] for x in m if x.get('maxLevel')]
+    if lv:
+        lo = min(lv)
+        m = [x for x in m if not x.get('maxLevel') or x['maxLevel'] <= lo + 2]
+    return m
+
+
+AUCTION_FLAG = 4096   # npcFlags: auctioneer
+
+
+def _auction_houses(fac):
+    """one auctioneer per city, own-faction only (friendlyToFaction exactly 'H'/'A'): neutral houses (Booty Bay,
+    Gadgetzan, Everlook, Zephras, the Barrens one) are never used"""
+    out, seen = [], set()
+    for nid, n in sorted(qdb.N.items(), key=lambda kv: int(kv[0])):
+        if not ((n.get('npcFlags') or 0) & AUCTION_FLAG) or (n.get('friendlyToFaction') or '') != fac: continue
+        sp = spawns(n)
+        if not sp: continue
+        city = zname(sp[0][0])
+        if city in seen: continue
+        seen.add(city)
+        out.append({'npc': int(nid), 'name': n.get('name'), 'city': city, 'at': point(*sp[0])})
+    return out
+
+
+AUCTION_HOUSES = {f: _auction_houses(f) for f in ('H', 'A')}
+QUEST_ITEM_CLASS = 12
+
+
+def tradeable(it):
+    """can it be on the auction house? Quest-class items are soulbound; items that only come as quest rewards too."""
+    if (it.get('class') or 0) == QUEST_ITEM_CLASS: return False
+    # only goods players actually trade: consumables (0), reagents (5), trade goods (7). Armor/weapons may be dungeon
+    # BoP pieces (Magister's, Dreadmist), misc (15) is mostly quest junk or removed content (Moonroot)
+    if (it.get('class') or 0) not in (0, 5, 7): return False
+    if (it.get('itemLevel') or 0) <= 1: return False      # level-1 quest pieces (dolls, skulls, marks): soulbound
+    if it.get('questRewards') and not (it.get('vendors') or it.get('npcDrops') or it.get('objectDrops') or it.get('itemDrops')): return False
+    return True
+
+
+def objectives(q, fac):
+    objs, text = [], ' '.join(q.get('objectivesText') or [])
+    raw = q.get('objectives') or []
+    if isinstance(raw, dict): raw = [raw.get(str(i)) for i in range(1, 7)]
+    raw = [(list(g.values()) if isinstance(g, dict) else g) for g in raw]
+    target_ids = set()
+    pts_all = []
+
+    def add(kind, oid, name, count, mobs, objs_src, rate=None):
+        pts = []
+        for m in mobs: pts += [(z, x, y) for z, x, y in spawns(qdb.N.get(str(m['id'])))]
+        for o in objs_src: pts += spawns(qdb.O.get(str(o)))
+        pts_all.extend(pts)
+        kills = None
+        if kind == 'kill': kills = count
+        elif kind == 'item' and mobs:
+            r = rate or 35.0
+            kills = math.ceil(count * 100 / max(r, 1))
+        objs.append({'kind': kind, 'id': oid, 'name': name, 'count': count, 'dropRate': rate, 'killsNeeded': kills,
+                     'mobs': mobs, 'objects': [{'id': o, 'name': (qdb.O.get(str(o)) or {}).get('name')} for o in objs_src][:6],
+                     'locations': clusters(pts), '_pts': pts[:40]})
+
+    def mobinfo(nid):
+        n = qdb.N.get(str(nid)) or {}
+        target_ids.add(str(nid))
+        return {'id': nid, 'name': n.get('name'), 'minLevel': n.get('minLevel'), 'maxLevel': n.get('maxLevel'),
+                'rank': qdb.RANK.get(n.get('rank') or 0), 'hostile': hostile_to(n, fac) if n else None,
+                'friendly': bool(n) and fac in (n.get('friendlyToFaction') or '')}   # neutral beasts are attackable
+
+    if len(raw) > 0 and raw[0]:
+        for o in raw[0]:
+            if o and o[0] is not None:
+                n = qdb.N.get(str(o[0])) or {}
+                add('kill', o[0], n.get('name'), count_for(n.get('name'), text, 1 if (n.get('rank') or 0) else 8), [mobinfo(o[0])], [])
+    if len(raw) > 1 and raw[1]:
+        for o in raw[1]:
+            if o and o[0] is not None:
+                e = qdb.O.get(str(o[0])) or {}
+                add('object', o[0], o[1] if len(o) > 1 and o[1] else e.get('name'), count_for(e.get('name'), text, 1), [], [o[0]])
+    # items the quest needs but does not list as objectives (requiredSourceItems: keys, picks, the War Horn
+    # Mouthpiece for Khan Hratha) unless the quest giver hands them out: treated as extra item objectives (count 1),
+    # so the router farms / buys them, or marks the quest undoable when they have no source
+    raw = list(raw) + [None] * (3 - len(raw)) if len(raw) < 3 else list(raw)
+    listed = {o[0] for o in (raw[2] or []) if o}
+    extra = [r for r in (q.get('requiredSourceItems') or []) if r and r != q.get('sourceItemId') and r not in listed]
+    if extra: raw[2] = list(raw[2] or []) + [[r] for r in extra]
+    if len(raw) > 2 and raw[2]:
+        for o in raw[2]:
+            if not o or o[0] is None: continue
+            it = qdb.I.get(str(o[0])) or {}
+            cnt = 1 if o[0] in extra else count_for(it.get('name'), text, 1)
+            rates = DROPS.get(int(o[0])) or DROPS.get(str(o[0])) or {}
+            allm = [dict(mobinfo(n), dropRate=rates.get(n) or rates.get(str(n))) for n in (it.get('npcDrops') or [])[:15]]
+            mobs = practical_droppers(allm)
+            best = max([m['dropRate'] for m in mobs if m.get('dropRate')] or [None]) if mobs else None
+            vend = it.get('vendors') or []
+            shops = [v for v in vend if is_shop(qdb.N.get(str(v)), fac)]
+            if shops:
+                # buy it: faster and safer than farming drops. Vendor spawns are where we go.
+                vp = [sp for v in shops[:6] for sp in spawns(qdb.N.get(str(v)))[:3]]
+                add('item', o[0], it.get('name'), cnt, [], [], None)
+                pts_all.extend(vp)
+                objs[-1]['locations'] = clusters(vp)
+                objs[-1]['buy'] = {'item': int(o[0]), 'name': it.get('name'), 'count': cnt,
+                                   'vendors': [{'npc': v, 'name': (qdb.N.get(str(v)) or {}).get('name'),
+                                                'label': 'from ' + str((qdb.N.get(str(v)) or {}).get('name')),
+                                                'at': (lambda sp: point(*sp[0]) if sp else None)(spawns(qdb.N.get(str(v))))} for v in shops[:6]]}
+                objs[-1]['otherDroppers'] = len(allm)
+                continue
+            add('item', o[0], it.get('name'), cnt, mobs, (it.get('objectDrops') or [])[:10], best)
+            objs[-1]['otherDroppers'] = len(allm) - len(mobs)
+            if vend and not mobs and not (it.get('objectDrops') or []):
+                # only obtainable from NPCs by talking (not a shop): those NPCs are where we go; their surroundings count
+                vp = [sp for v in vend[:6] for sp in spawns(qdb.N.get(str(v)))[:3]]
+                pts_all.extend(vp)
+                objs[-1]['locations'] = clusters(vp)
+                objs[-1]['talkTo'] = [{'npc': v, 'name': (qdb.N.get(str(v)) or {}).get('name')} for v in vend[:6]]
+            if not objs[-1]['locations'] and int(o[0]) != (q.get('sourceItemId') or 0) and tradeable(it):
+                # nowhere in the world to get it (crafted, skinned, gathered): buy it at our faction's auction house
+                ah = AUCTION_HOUSES[fac]
+                objs[-1]['locations'] = [dict(a['at'], count=1) for a in ah]
+                objs[-1]['buy'] = {'item': int(o[0]), 'name': it.get('name'), 'count': cnt, 'auction': True,
+                                   'vendors': [dict(a, label='at the ' + a['city'] + ' Auction House') for a in ah]}
+    if len(raw) > 3 and raw[3]:
+        # reputation objective [faction, standing]: reach that standing. Sources = monsters whose kills give it
+        # (rep per kill, the rank where kills stop counting, the reputation lost with other factions), with locations
+        r = raw[3]
+        fid = r[0] if isinstance(r, list) else r
+        target = r[1] if isinstance(r, list) and len(r) > 1 else 3000
+        srcs = []
+        for cid, val, maxst, side in KILLREP_BY.get(fid, []):
+            n = qdb.N.get(str(cid))
+            sp = spawns(n) if n else []
+            if not sp or not n.get('maxLevel'): continue
+            srcs.append({'npc': cid, 'name': n.get('name'), 'minLevel': n.get('minLevel'), 'maxLevel': n.get('maxLevel'),
+                         'rank': qdb.RANK.get(n.get('rank') or 0), 'perKill': val, 'maxStanding': maxst, 'side': side,
+                         'spawnCount': len(sp), 'locations': clusters(sp)[:2]})
+        # farmable sources only: several spawns and not elite (a single named mob cannot be killed over and over)
+        farm = [s for s in srcs if s['spawnCount'] >= 3 and s['rank'] in ('normal', 'rare')]
+        srcs = farm or srcs
+        srcs.sort(key=lambda s: (-s['perKill'], -s['spawnCount']))
+        top = srcs[:1]
+        objs.append({'kind': 'reputation', 'faction': fid, 'target': target, 'sources': srcs[:8],
+                     'mobs': [{'id': s['npc'], 'name': s['name'], 'minLevel': s['minLevel'], 'maxLevel': s['maxLevel'],
+                               'rank': s['rank']} for s in top]})
+    if len(raw) > 4 and raw[4]:
+        for o in raw[4]:
+            if o and o[0]:
+                ids = o[0] if isinstance(o[0], list) else [o[0]]
+                nm = next((x for x in o[1:] if isinstance(x, str)), None) or (qdb.N.get(str(ids[0])) or {}).get('name')
+                add('killcredit', ids[0], nm, count_for(nm, text, 1), [mobinfo(i) for i in ids[:6]], [])
+    if len(raw) > 5 and raw[5]:
+        objs.append({'kind': 'spell', 'data': raw[5]})
+    if q.get('triggerEnd'):
+        te = q['triggerEnd']
+        objs.append({'kind': 'explore', 'text': te[0] if isinstance(te, list) else te,
+                     'locations': [point(z, p[0], p[1]) for z, ps in qdb._zmap(te[1] if isinstance(te, list) and len(te) > 1 else {}).items() for p in (ps or [])[:4] if p]})
+    return objs, target_ids, pts_all
+
+
+DUNGEON_NAMES = re.compile(r"Ragefire|Deadmines|Wailing Caverns|Shadowfang|Blackfathom|Stockade|Gnomeregan|Razorfen|Scarlet Monastery|"
+                           r"Uldaman|Zul'Farrak|Maraudon|Atal'Hakkar|Sunken Temple|Blackrock (Depths|Spire)|Dire Maul|Scholomance|"
+                           r"Stratholme|Molten Core|Blackwing|Zul'Gurub|Ahn'Qiraj|Onyxia|Naxxramas", re.I)
+DELIVERY_ACTION = re.compile(r'\b(use|kill|slay|destroy|eliminate|collect|gather|obtain|recover|retrieve|defeat|fill|search|\d+)\b', re.I)
+
+
+def finds_turnin_npc(txt, enders):
+    """a quest without objectives whose text just sends you to its own turn-in NPC/object ("Find Sergra Darkthorn at
+    the Crossroads") is a talk/delivery quest - unless it also asks for an action or leads into a dungeon"""
+    low = txt.lower()
+    named = any((e.get('name') or '').lower() in low for e in enders if e.get('name'))
+    return named and not DELIVERY_ACTION.search(txt) and not DUNGEON_NAMES.search(txt)
+
+
+# Questie's runtime-only rules (tools/questie_runtime.py): its quest blacklist on Forever (quests it never offers:
+# not in the game, duplicates, removed/replaced) and QuestieDB's per-faction Forever corrections
+_RT = os.path.join(ROOT, 'data', 'questie_runtime.json')
+RUNTIME = json.load(open(_RT, encoding='utf-8')) if os.path.exists(_RT) else {'hidden': {}, 'fixes': {'H': {}, 'A': {}}}
+
+
+def gate(q, QF):
+    """when Questie offers a quest, beyond level and prerequisites (QuestieDB.IsDoable):
+      blockDone   - completing any of these makes it unavailable: exclusiveTo, nextQuestInChain (a later step of its
+                    own chain), the quest it is a breadcrumb for, availableUntilCompleted
+      blockActive - having any of these in the log makes it unavailable: exclusiveTo, nextQuestInChain, the
+                    breadcrumb target, its own breadcrumbs, disabledByQuest
+      needActive  - parentQuest: only while that quest is in the log
+      needStarted - availableStartingWith: only once that quest is in the log or completed
+      altFor      - preQuestGroup entries met by an exclusive alternative ({pre: [quests exclusive to it]})"""
+    one = lambda k: [q[k]] if q.get(k) else []
+    excl = list(q.get('exclusiveTo') or [])
+    g = {'blockDone': sorted(set(excl + one('nextQuestInChain') + one('breadcrumbForQuestId') + one('availableUntilCompleted'))),
+         'blockActive': sorted(set(excl + one('nextQuestInChain') + one('breadcrumbForQuestId') + list(q.get('breadcrumbs') or [])
+                                   + one('disabledByQuest'))),
+         'needActive': q.get('parentQuest') or None, 'needStarted': q.get('availableStartingWith') or None, 'altFor': {}}
+    if not q.get('preQuestSingle'):
+        for p in q.get('preQuestGroup') or []:
+            ex = (QF(p) or {}).get('exclusiveTo') if p > 0 else None
+            if ex: g['altFor'][str(p)] = list(ex)
+    return g if any(g.values()) else None
+
+
+def build(fac):
+    out = {}
+    fixes = RUNTIME['fixes'].get(fac, {})
+    QF = lambda i: dict(qdb.Q.get(str(i)) or {}, **fixes.get(str(i), {})) if str(i) in qdb.Q else None
+    for qid, q in qdb.Q.items():
+        if qid in RUNTIME['hidden']: continue          # Questie never offers it on Forever
+        if qid in fixes: q = dict(q, **fixes[qid])
+        f = factions(q.get('requiredRaces'))
+        if (fac == 'H' and 'Horde' not in f) or (fac == 'A' and 'Alliance' not in f): continue
+        lvl, xp = qdb.quest_xp(qid)
+        src = (qdb.QXP.get(str(qid)) or [None, None, None])[2]
+        objs, targets, pts = objectives(q, fac)
+        txt = ' '.join(q.get('objectivesText') or [])
+        fight = [m for o in objs for m in o.get('mobs', []) if m.get('maxLevel')]
+        guards = near_hostiles(pts, fac, targets)
+        starters = giver(q.get('startedBy'))
+        escort_elites = False
+        if re.search(r'[Ee]scort|[Pp]rotect|[Dd]efend|[Hh]elp \w+ survive', txt) and not fight:
+            # escorts: you fight the local mobs that ambush; use the normal hostiles around the start and end points
+            sp = [(s0['areaId'], s0['x'], s0['y']) for st in starters for s0 in (st.get('spawns') or [])[:3]]
+            for o in objs:
+                sp += [(l['areaId'], l['x'], l['y']) for l in o.get('locations', [])[:3]]
+            allarea = near_hostiles(sp, fac, targets, 120)
+            if sum(1 for h in allarea if h['rank'] in ('elite', 'rare-elite', 'boss')) >= 2: escort_elites = True
+            area = [h for h in allarea if h['rank'] == 'normal' and h['maxLevel']]
+            if area:
+                area.sort(key=lambda h: h['maxLevel'])
+                lo = area[len(area) // 4]['minLevel'] or area[0]['maxLevel']; hi = area[(3 * len(area)) // 4]['maxLevel']
+                fight = [{'minLevel': lo, 'maxLevel': hi, 'rank': 'normal'}]
+        enders = giver(q.get('finishedBy'))
+        # items a quest needs that have no source of their own, when the quest starts at an object (a pack, a chest, a
+        # wrecked raft): they come out of that object (It's a Secret to Everybody 3845: compass, map, key in A Small Pack)
+        # only when that object is where a prerequisite quest ended (you opened it): 3844 ends at A Small Pack and 3845
+        # starts there. Objects that just start a quest (Felwood's corrupted flowers needing Cenarion Plant Salve) do not hold the items.
+        pre_end_objs = {o for p in (q.get('preQuestSingle') or []) + (q.get('preQuestGroup') or [])
+                        for o in (((qdb.Q.get(str(p)) or {}).get('finishedBy') or [None, None]) + [None, None])[1] or []}
+        sobj = [s0 for g in starters if g.get('kind') == 'object' and g.get('id') in pre_end_objs for s0 in (g.get('spawns') or [])[:1]]
+        if sobj:
+            for o in objs:
+                if o['kind'] == 'item' and not o.get('locations') and o.get('id') != q.get('sourceItemId'):
+                    o['locations'] = [dict(sobj[0], count=1)]; o['fromStartObject'] = True
+        # aggressive elite packs at the quest giver / turn-in (e.g. Jademir Oracles around Dream Bough): 2+ common elites
+        # within 25 yd make the quest an elite/group quest like a pack at the objective
+        gpts = [(s0['areaId'], s0['x'], s0['y']) for g in starters + enders for s0 in (g.get('spawns') or [])[:2]]
+        # only common elites (5+ spawns) count: unique named NPCs and summoned bosses are not standing guard there
+        gh = [h for h in near_hostiles(gpts, fac, targets, 25) if h['rank'] == 'elite' and (h.get('spawnCount') or 0) >= 5]
+        giver_elites = len(gh) >= 2
+        flags = {
+            'repeatable': bool((q.get('specialFlags') or 0) & 1),
+            'dungeon': qdb.is_dungeon_quest(q),
+            'escort': bool(re.search(r'[Ee]scort|[Pp]rotect|[Dd]efend|[Hh]elp \w+ survive', txt)),
+            'timed': bool(re.search(r'time limit|within \d+ minutes|before time', txt, re.I)),
+            'event': bool(EVENT_RE.search(q.get('name') or '')) or (lvl or 0) >= 60 and (q.get('requiredLevel') or 0) <= 1,
+            'itemStarted': bool(starters) and all(s['kind'] == 'item' or s.get('name') == 'Flesh Eater' for s in starters),
+            # an objective we cannot place (no spawn, vendor or object location; crafted items) -> the router cannot do it.
+            # No objectives at all: a talk/delivery quest only when the text says so and asks for no action.
+            'unknownObjectives': (bool(objs) and any(o['kind'] in ('item', 'kill', 'killcredit', 'object') and not o.get('locations')
+                                                      and o.get('id') != q.get('sourceItemId') for o in objs)) or
+                                 any(o['kind'] == 'reputation' and not o.get('sources') for o in objs) or
+                                 not objs and (not txt.strip() or (bool(re.search(r'\b(use|kill|slay|destroy|collect|gather|obtain|recover|retrieve|defeat|fill|'
+                                                                 r'find (?!out)|search|\d+)\b', txt, re.I)) and not finds_turnin_npc(txt, enders))),
+            'eliteTarget': any(m.get('rank') in ('elite', 'rare-elite', 'boss') for m in fight) or escort_elites or giver_elites,
+            'classQuest': bool(q.get('requiredClasses')),
+            # gathering professions: a herb (7/9) or ore/stone (7/7) objective that only comes from nodes, not from monsters
+            # or shops, needs Herbalism / Mining
+            'profession': bool(q.get('requiredSkill')) or any(
+                o['kind'] == 'item' and not o.get('mobs') and not o.get('buy') and o.get('objects')
+                and (qdb.I.get(str(o['id'])) or {}).get('class') == 7 and (qdb.I.get(str(o['id'])) or {}).get('subClass') in (7, 9)
+                for o in objs),
+            # content the client no longer offers (Season of Discovery stubs such as the Nightmare Incursion missions)
+            # Nightmare Incursions (all "Mission I-XVIII" dailies) are gone on Forever (Wowhead Forever: "no longer
+            # available"); QuestieDB still carries real text for some (Duskwood)
+            'removed': 'no longer available' in txt.lower() or 'nightmare incursion' in (txt + ' ' + (q.get('name') or '')).lower()
+                       or bool(re.match(r"^[\w' ]+ Mission [IVX]+: ", q.get('name') or '')),
+        }
+        # time estimate (minutes, excluding travel between hubs)
+        # per objective: minutes of work and the kills it takes ([[count, mobLevel], ...] -> mob XP), including
+        # incidental kills: normal monsters within 15 yd of objects/ground items that you have to clear to loot them
+        # objectives fed by the same monsters overlap (four book pages from the same trolls, "kill 10 X and bring 5 Y
+        # from X"): every kill counts for all of them, so the group needs max(kills), done at the first such objective
+        def mob_ids(o):
+            return {m['id'] for m in o.get('mobs', [])} if (o['kind'] in ('kill', 'killcredit') or (o['kind'] == 'item' and o.get('mobs'))) else set()
+        def need(o):
+            return o.get('killsNeeded') or (o.get('count') if o['kind'] != 'item' else 0) or 1
+        group = list(range(len(objs)))
+        def root(i):
+            while group[i] != i: i = group[i]
+            return i
+        for i in range(len(objs)):
+            for j in range(i):
+                if mob_ids(objs[i]) & mob_ids(objs[j]): group[root(i)] = root(j)
+        gmax, gfirst, gitems = {}, {}, {}
+        for i, o in enumerate(objs):
+            if mob_ids(o):
+                r = root(i); gmax[r] = max(gmax.get(r, 0), need(o)); gfirst.setdefault(r, i)
+                if o['kind'] == 'item': gitems[r] = gitems.get(r, 0) + 1
+        for r, m in gitems.items():   # waiting for the last of m random drops: about H(m) times one drop's kills
+            if m > 1: gmax[r] = math.ceil(gmax[r] * sum(1 / k for k in range(1, m + 1)))
+        t = 1.0
+        for oi, o in enumerate(objs):
+            pts_o = o.pop('_pts', None) or []
+            kl, w = [], 0.0
+            if mob_ids(o) and gfirst.get(root(oi)) != oi:
+                o['sharedKills'] = True          # its kills are counted with the first objective of the group
+                w += 0.2
+            elif o['kind'] in ('kill', 'killcredit') or (o['kind'] == 'item' and o.get('mobs')):
+                n = gmax.get(root(oi)) or need(o)
+                lvls = [((m.get('minLevel') or m['maxLevel']) + m['maxLevel']) / 2 for m in o.get('mobs', []) if m.get('maxLevel')]
+                if lvls: kl.append([n, round(min(lvls))])
+                w += n * 0.5
+            elif o.get('buy'): w += 1.0 if o['buy'].get('auction') else 0.5
+            elif o['kind'] in ('item', 'object'):
+                w += (o.get('count') or 1) * 0.4
+                g = [h for h in near_hostiles(pts_o, fac, targets, 15) if h['rank'] == 'normal' and h['maxLevel'] and (h.get('spawnCount') or 0) > 2]
+                if g:
+                    n = math.ceil(min(o.get('count') or 1, 8) * 0.5)
+                    lv = sorted(((h['minLevel'] or h['maxLevel']) + h['maxLevel']) / 2 for h in g)[len(g) // 2]
+                    kl.append([n, round(lv)]); w += n * 0.5
+            elif o['kind'] == 'explore': w += 1.0
+            if kl: o['kills'] = kl
+            o['minutes'] = round(w, 1)
+            t += w
+        if flags['escort']: t += 6
+        spread = 0
+        for o in objs:
+            locs = o.get('locations') or []
+            if len(locs) > 1:
+                spread += sum((yards(locs[0]['areaId'], (locs[0]['x'], locs[0]['y']), (l['x'], l['y'])) or 0) for l in locs[1:4] if l['areaId'] == locs[0]['areaId']) / 3
+        t += spread / 7.0 / 60
+        out[qid] = {
+            'id': int(qid), 'name': q.get('name'), 'questLevel': lvl, 'requiredLevel': q.get('requiredLevel'),
+            'requiredMaxLevel': q.get('requiredMaxLevel'), 'factions': f,
+            'races': bits(q.get('requiredRaces'), RACES) if q.get('requiredRaces') and len(f) < 2 or (q.get('requiredRaces') and bin(q.get('requiredRaces')).count('1') < 5) else [],
+            'classes': bits(q.get('requiredClasses'), CLASSES),
+            'reputation': {'min': q.get('requiredMinRep'), 'max': q.get('requiredMaxRep')} if q.get('requiredMinRep') or q.get('requiredMaxRep') else None,
+            'skill': q.get('requiredSkill'), 'spell': q.get('requiredSpell'),
+            # Questie checks preQuestGroup only when there is no preQuestSingle; negative entries: that quest exactly
+            'prereqAll': [] if q.get('preQuestSingle') else [abs(p) for p in q.get('preQuestGroup') or []],
+            'prereqAny': q.get('preQuestSingle') or [], 'gate': gate(q, QF),
+            'exclusiveTo': q.get('exclusiveTo') or [], 'next': q.get('nextQuestInChain'),
+            'breadcrumbFor': q.get('breadcrumbForQuestId'), 'breadcrumbs': q.get('breadcrumbs') or [],
+            'parent': q.get('parentQuest'), 'children': q.get('childQuests') or [], 'inGroupWith': q.get('inGroupWith') or [],
+            'zone': zname(q['zoneOrSort']) if (q.get('zoneOrSort') or 0) > 0 else q.get('zoneOrSort'),
+            'xp': {'base': xp, 'level': lvl, 'source': src},
+            'start': starters, 'end': enders, 'objectives': objs, 'objectivesText': txt,
+            'fightLevels': [min(m['minLevel'] for m in fight), max(m['maxLevel'] for m in fight)] if fight else None,
+            'nearbyHostiles': guards[:15],
+            'approach': approach_danger([(s0['areaId'], s0['x'], s0['y']) for g in starters + enders for s0 in (g.get('spawns') or [])[:2]]
+                                        + [(l['areaId'], l['x'], l['y']) for o in objs for l in (o.get('locations') or [])[:2] if l.get('areaId')],
+                                        fac, targets),
+            'items': {'provided': q.get('sourceItemId'), 'required': q.get('requiredSourceItems') or [],
+                      'buyable': [b for o in objs for b in o.get('buyFrom', [])], 'rewards': REWARDS.get(qid, [])[:8]},
+            'flags': flags, 'minutes': round(t, 1),
+        }
+        tag_dungeon(out[qid], q)
+    finalize_xp(out)
+    return out
+
+
+# ---- Forever XP corrections (data/wowhead_forever_xp.json, read from Wowhead's Forever quest pages: base XP, level and
+# the XP "multiplier" Forever applies - dungeon quests get 1.95-2.675x). QuestieDB's XP tables hold the base value only
+# (Classic numbers for old quests, nothing for many Forever-new quests).
+#   - fetched quest: its base XP / level, times its multiplier
+#   - dungeon quest not fetched: its dungeon's multiplier (median of that dungeon's fetched quests), else the median of
+#     all dungeon multipliers
+#   - no base XP anywhere: the median base XP of quests of the same level (better than 0, which excluded the quest)
+def finalize_xp(out):
+    import statistics
+    path = os.path.join(ROOT, 'data', 'wowhead_forever_xp.json')
+    WH = json.load(open(path)) if os.path.exists(path) else {}
+    dm = {}
+    for qid, w in WH.items():
+        o = out.get(qid)
+        if o and o.get('dungeon') and (w.get('mult') or 1) > 1: dm.setdefault(o['dungeon'], []).append(w['mult'])
+    dmult = {d: statistics.median(v) for d, v in dm.items()}
+    gmult = statistics.median([m for v in dm.values() for m in v]) if dm else 2.2
+    by_level = {}
+    for o in out.values():
+        if o['xp']['base'] and o['questLevel']: by_level.setdefault(o['questLevel'], []).append(o['xp']['base'])
+    med = {l: statistics.median(v) for l, v in by_level.items()}
+    for qid, o in out.items():
+        x = o['xp']; w = WH.get(qid)
+        base, lvl, mult, src = x['base'], x['level'] or o['questLevel'], 1.0, x['source']
+        if w and w.get('xp'):
+            base, src = w['xp'], 'wowhead'
+            lvl = lvl or w.get('level')
+        if w and w.get('mult'):
+            mult = w['mult']
+        elif o.get('dungeon'):
+            mult, src = dmult.get(o['dungeon'], gmult), (src or '') + '+dungeon-mult-estimate'
+        if not base and not (lvl and lvl > 0):
+            # no level either (Forever-new quests): its monsters' level, else required level + 3
+            fl = o.get('fightLevels')
+            lvl = fl[1] if fl else ((o.get('requiredLevel') or 0) + 3 if o.get('requiredLevel') else None)
+            src = 'level-estimate'
+        if not base and lvl and lvl > 0:
+            near = [med[l] for l in (lvl, lvl - 1, lvl + 1) if l in med]
+            if near: base, src = round(near[0] / 50) * 50, 'level-median-estimate'
+        if lvl and not o['questLevel']: o['questLevel'] = lvl
+        o['xp'] = {'base': round(base * mult) if base else base, 'raw': base, 'mult': mult, 'level': lvl, 'source': src}
+
+
+# ---- dungeon quests: which dungeon (data/dungeons.json from tools/dungeons.py), which objectives are done inside
+# (the run completes them), whether the giver/ender stands inside. Inside objectives have no map positions, so they
+# no longer make the quest "unknownObjectives".
+_DMAP = None
+
+
+def _dmap():
+    global _DMAP
+    if _DMAP is None:
+        import dungeons
+        par = dungeons.subzones()
+        path = os.path.join(ROOT, 'data', 'dungeons.json')
+        D = json.load(open(path)) if os.path.exists(path) else {}
+        _DMAP = {}
+        for did, d in D.items():
+            for a in d['ids']: _DMAP[a] = int(did)
+        for sub, p in par.items():
+            if p in _DMAP and sub not in _DMAP: _DMAP[sub] = _DMAP[p]
+    return _DMAP
+
+
+def tag_dungeon(o, q):
+    dm = _dmap()
+    if (q.get('zoneOrSort') or 0) in dm: o['flags']['dungeon'] = True   # Questie misses some (Shaper's Terrace)
+    if not o['flags'].get('dungeon'): return
+    did = dm.get(q.get('zoneOrSort') or 0)
+    inside_zone = lambda z: z is not None and dm.get(z) is not None and (did is None or dm.get(z) == did)
+    for ob in o['objectives']:
+        zs = [(qdb.N.get(str(m['id'])) or {}).get('zoneID') for m in ob.get('mobs', [])]
+        zs += [(qdb.O.get(str(x['id'])) or {}).get('zoneID') for x in ob.get('objects', [])]
+        if did is None:
+            did = next((dm[z] for z in zs if z in dm), None)
+        if ob['kind'] in ('item', 'kill', 'killcredit', 'object') and (any(inside_zone(z) for z in zs) or not ob.get('locations')):
+            ob['inDungeon'] = True
+    if did is None: return
+    o['dungeon'] = did
+    giver_inside = lambda gl: bool(gl) and all(not g.get('spawns') or inside_zone((qdb.N.get(str(g.get('id'))) or {}).get('zoneID')) for g in gl)
+    o['startInDungeon'] = giver_inside(o['start'])
+    o['endInDungeon'] = giver_inside(o['end'])
+    # only objectives outside the dungeon can make it undoable now
+    o['flags']['unknownObjectives'] = any(ob['kind'] in ('item', 'kill', 'killcredit', 'object') and not ob.get('locations')
+                                          and not ob.get('inDungeon') for ob in o['objectives'])
+
+
+if __name__ == '__main__':
+    for fac in sys.argv[1:] or ['H', 'A']:
+        tab = build(fac)
+        json.dump(tab, open(os.path.join(ROOT, 'data', f'questdb_{fac}.json'), 'w'))
+        with open(os.path.join(ROOT, 'data', f'questdb_{fac}.csv'), 'w', newline='', encoding='utf-8') as fh:
+            w = csv.writer(fh)
+            w.writerow(['id', 'name', 'qlvl', 'reqlvl', 'races', 'classes', 'rep', 'zone', 'xp', 'xp_src', 'fight_lo', 'fight_hi',
+                        'elite_target', 'near_hostile_max', 'near_elite', 'start', 'start_zone', 'start_xy', 'end', 'end_zone', 'end_xy',
+                        'prereq_all', 'prereq_any', 'next', 'minutes', 'dungeon', 'escort', 'repeatable', 'event', 'item_started', 'buyable'])
+            for q in tab.values():
+                s = (q['start'] or [{}])[0]; e = (q['end'] or [{}])[0]
+                sp = (s.get('spawns') or [{}])[0]; ep = (e.get('spawns') or [{}])[0]
+                nh = q['nearbyHostiles']
+                w.writerow([q['id'], q['name'], q['questLevel'], q['requiredLevel'], '/'.join(q['races']), '/'.join(q['classes']),
+                            json.dumps(q['reputation']) if q['reputation'] else '', q['zone'], q['xp']['base'], q['xp']['source'],
+                            *(q['fightLevels'] or ['', '']), q['flags']['eliteTarget'],
+                            max([h['maxLevel'] for h in nh if h['minYards'] <= 35] or ['']),
+                            ';'.join(f"{h['name']}{h['maxLevel']}@{h['minYards']}yd" for h in nh if h['rank'] != 'normal')[:120],
+                            s.get('name'), sp.get('zone'), f"{sp.get('x')},{sp.get('y')}" if sp else '',
+                            e.get('name'), ep.get('zone'), f"{ep.get('x')},{ep.get('y')}" if ep else '',
+                            ' '.join(map(str, q['prereqAll'])), ' '.join(map(str, q['prereqAny'])), q['next'] or '', q['minutes'],
+                            q['flags']['dungeon'], q['flags']['escort'], q['flags']['repeatable'], q['flags']['event'], q['flags']['itemStarted'],
+                            ';'.join(b['name'] or '' for b in q['items']['buyable'])])
+        print(fac, len(tab), 'quests')

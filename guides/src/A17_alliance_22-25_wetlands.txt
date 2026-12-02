@@ -1,0 +1,140 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 20-30
+#name 23-26 Wetlands (Safe)
+#displayname 22-24 Wetlands (Part 1)
+#next 23 Stormwind Deliveries
+
+step
+    .goto 1437,9.5,59.7
+    .target Shellei Brondir
+    >>Arrive at Menethil Harbor by boat from Auberdine. Get the flight path
+    .fp Menethil >> Get the Menethil Harbor flight path
+step
+    .goto 1437,10.1,56.9
+    .target Valstag Ironjaw
+    >> Pick up quests around town from |cRXP_FRIENDLY_Valstag Ironjaw|r, |cRXP_FRIENDLY_Karl Boran|r, |cRXP_FRIENDLY_James Halloran|r, |cRXP_FRIENDLY_Caitlin Grassman|r, |cRXP_FRIENDLY_First Mate Fitzsimmons|r and |cRXP_FRIENDLY_Tarrel Rockweaver|r
+    .accept 98197 >> Accept Spoils of War
+    .accept 279 >> Accept Claws from the Deep
+    .accept 484 >> Accept Young Crocolisk Skins
+    .accept 98282 >> Accept Alchemical Hazards
+    .accept 463 >> Accept The Greenwarden
+    .accept 305 >> Accept In Search of The Excavation Team
+    .target +Karl Boran
+    .target +James Halloran
+    .target +Caitlin Grassman
+    .target +First Mate Fitzsimmons
+    .target +Tarrel Rockweaver
+step
+    .goto 1437,9.2,55.6
+    >>Collect |cRXP_PICK_Khaz Modan Timber|r and |cRXP_PICK_Khaz Modan Iron|r lying around Menethil Harbor
+    .complete 98197,1
+    .complete 98197,2
+step
+    .goto 1437,10.1,56.9
+    .target Valstag Ironjaw
+    .turnin 98197 >> Turn in Spoils of War
+step
+    .goto 1437,10.7,60.9
+    .home >> Set your Hearthstone at the Menethil inn
+step
+    .goto 1437,15.5,40.1
+    >>Go north along the coast. Kill |cRXP_ENEMY_Bluegill Murlocs|r and loot their claws. |cRXP_WARN_These murlocs are your level - pull one at a time and eat between fights. Gobbler (22) is a named murloc - fight him alone|r
+    .complete 279,1
+    .mob Bluegill Murloc
+step
+    .goto 1437,8.3,58.6
+    .target Karl Boran
+    >>Return to Menethil
+    .turnin 279 >> Turn in Claws from the Deep
+    .accept 281 >> Accept Reclaiming Goods
+step
+    .goto 1437,13.5,41.4
+    >>Search the murloc hovels north of town. Click the |cRXP_PICK_Damaged Crate|r
+    .turnin 281 >> Turn in Reclaiming Goods
+    .accept 284 >> Accept The Search Continues
+step
+    .goto 1437,13.6,38.2
+    .turnin 284 >> Turn in The Search Continues
+    .accept 285 >> Accept Search More Hovels
+    >>Click the |cRXP_PICK_Sealed Barrel|r
+step
+    .goto 1437,13.9,34.8
+    >>Click the |cRXP_PICK_Half-buried Barrel|r
+    .turnin 285 >> Turn in Search More Hovels
+    .accept 286 >> Accept Return the Statuette
+step
+    .hs >> Hearth to Menethil Harbor
+step
+    .goto 1437,8.3,58.6
+    .target Karl Boran
+    .turnin 286 >> Turn in Return the Statuette
+    .accept 98189 >> Accept Return the Statuette
+step
+    .goto 1437,9.9,57.5
+    .target Captain Stoutfist
+    .turnin 98189 >> Turn in Return the Statuette
+    .accept 98190 >> Accept A Friend of the Family
+step
+    #completewith Rethiel
+    .zone Wetlands >> Follow the main road east out of Menethil. |cRXP_WARN_Stay on the road past the raptor hills (22-27)|r
+step
+    .goto 1437,45.0,49.1
+    >>Kill |cRXP_ENEMY_Young Wetlands Crocolisks|r near the road for |cRXP_LOOT_Young Crocolisk Skins|r
+    .complete 484,1
+    .mob Young Wetlands Crocolisk
+step
+    .goto 1437,38.9,52.3
+    .target Merrin Rockweaver
+    >>Turn off the road to the dig site. Talk to |cRXP_FRIENDLY_Merrin Rockweaver|r
+    .turnin 305 >> Turn in In Search of The Excavation Team
+    .accept 306 >> Accept In Search of The Excavation Team
+    +|cRXP_WARN_Skip the dig site's other quests for now - raptors and the dig are 22-27|r
+step
+    #label Rethiel
+    .goto 1437,56.4,40.4
+    .target Rethiel the Greenwarden
+    >>Continue east to |cRXP_FRIENDLY_Rethiel the Greenwarden|r. Also talk to |cRXP_FRIENDLY_Einar Stonegrip|r nearby
+    .turnin 463 >> Turn in The Greenwarden
+    .accept 276 >> Accept Tramping Paws
+    .accept 469 >> Accept Daily Delivery
+    .target +Einar Stonegrip
+step
+    .goto 1437,60.4,70.9
+    >>Go south. Kill |cRXP_ENEMY_Mosshide Gnolls|r and |cRXP_ENEMY_Mongrels|r
+    .complete 276,1
+    .complete 276,2
+    .mob Mosshide Gnoll
+    .mob Mosshide Mongrel
+step
+    .goto 1437,52.3,63.0
+    >>Kill |cRXP_ENEMY_Leech Stalkers|r and |cRXP_ENEMY_Cave Stalkers|r west of the gnolls for Alchemical Hazards
+    .complete 98282,1
+    .mob Leech Stalker
+    .mob Cave Stalker
+step
+    .goto 1437,56.4,40.4
+    .target Rethiel the Greenwarden
+    .turnin 276 >> Turn in Tramping Paws
+    +|cRXP_WARN_Leave Fire Taboo for later - its gnolls are 22-25|r
+step
+    .hs >> Hearth to Menethil Harbor
+step
+    .goto 1437,8.6,55.7
+    .target James Halloran
+    .turnin 484 >> Turn in Young Crocolisk Skins
+    .turnin 469 >> Turn in Daily Delivery
+step
+    .goto 1437,11.9,58.8
+    .target Caitlin Grassman
+    .turnin 98282 >> Turn in Alchemical Hazards
+step
+    .goto 1437,11.5,52.2
+    .target Tarrel Rockweaver
+    .turnin 306 >> Turn in In Search of The Excavation Team
+step
+    #completewith next
+    +|cRXP_WARN_Keep A Friend of the Family - deliver it to Highlord Bolvar Fordragon in Stormwind Keep, together with A Scroll from Mauren (Mage Quarter)|r

@@ -1,0 +1,211 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 01-12 Starting Zones
+#name 1-6 Northshire (Human)
+#displayname 1-6 Northshire
+#defaultfor Human
+#next 6-9 Elwynn Forest West
+
+step
+    #completewith next
+    +Safety-first guide: quests are ordered so the monsters you fight are low level for you. Elite quests are marked optional - skip them unless grouped.
+step
+    .goto 1429,48.2,42.9
+    .target Deputy Willem
+    >>Talk to |cRXP_FRIENDLY_Deputy Willem|r
+    .accept 783 >> Accept A Threat Within
+step
+    .goto 1429,48.9,41.6
+    .target Marshal McBride
+    >>Talk to |cRXP_FRIENDLY_Marshal McBride|r inside the abbey
+    .turnin 783 >> Turn in A Threat Within
+    .accept 7 >> Accept Kobold Camp Cleanup
+step
+    .goto 1429,48.2,42.9
+    .target Deputy Willem
+    >>Talk to |cRXP_FRIENDLY_Deputy Willem|r
+    .accept 5261 >> Accept Eagan Peltskinner
+step
+    .goto 1429,48.9,40.2
+    .target Eagan Peltskinner
+    >>Talk to |cRXP_FRIENDLY_Eagan Peltskinner|r behind the abbey
+    .turnin 5261 >> Turn in Eagan Peltskinner
+    .accept 33 >> Accept Wolves Across the Border
+step
+    #completewith Vermin
+    >>Kill |cRXP_ENEMY_Young Wolves|r and |cRXP_ENEMY_Timber Wolves|r on the way. Loot their |cRXP_LOOT_Tough Wolf Meat|r
+    .complete 33,1
+    .mob Young Wolf
+    .mob Timber Wolf
+step
+    #label Vermin
+    .goto 1429,49.2,36.3,40,0
+    .goto 1429,50.5,34.5
+    >>Kill |cRXP_ENEMY_Kobold Vermin|r north of the abbey
+    .complete 7,1
+    .mob Kobold Vermin
+step
+    .goto 1429,49.5,35.0
+    .use 247834 >>If you looted the |cRXP_LOOT_Nibbled-On Book|r, use it to start the quest
+    .collect 247834,1,91741,1
+    .accept 91741 >> Accept Nibbled-On Book
+    .isOnQuest 7
+step
+    .goto 1429,46.5,40.0,40,0
+    .goto 1429,49.5,45.0
+    >>Finish killing wolves for |cRXP_LOOT_Tough Wolf Meat|r
+    .complete 33,1
+    .mob Young Wolf
+    .mob Timber Wolf
+step
+    .goto 1429,48.9,40.2
+    .target Eagan Peltskinner
+    .turnin 33 >> Turn in Wolves Across the Border
+step
+    .goto 1429,49.6,40.4
+    .target Brother Paxton
+    >>Talk to |cRXP_FRIENDLY_Brother Paxton|r
+    .turnin 91741 >> Turn in Nibbled-On Book
+step
+    .goto 1429,49.5,40.7
+    .target Daniel
+    .accept 92124 >> Accept Book Inventory
+    .turnin 92124 >> Turn in Book Inventory
+    .isQuestTurnedIn 91741
+step
+    .goto 1429,49.6,40.4
+    .target Brother Paxton
+    .accept 91743 >> Accept Rascally Rodents
+    .isQuestTurnedIn 92124
+step
+    .goto 1429,48.9,41.6
+    .target Marshal McBride
+    .turnin 7 >> Turn in Kobold Camp Cleanup
+    .accept 15 >> Accept Investigate Echo Ridge
+step
+    .goto 1429,48.2,42.9
+    .target Deputy Willem
+    .accept 18 >> Accept Brotherhood of Thieves
+step
+    .goto 1429,45.6,47.7
+    .target Falkhaan Isenstrider
+    >>Talk to |cRXP_FRIENDLY_Falkhaan Isenstrider|r by the road south of the abbey
+    .accept 2158 >> Accept Rest and Relaxation
+step
+    #completewith Workers
+    >>Kill kobolds for |cRXP_FRIENDLY_Brother Paxton|r while you work
+    .complete 91743,1
+    .complete 91743,2
+    .complete 91743,3
+step
+    #label Workers
+    .goto 1429,48.9,34.6,40,0
+    .goto 1429,51.0,32.5
+    >>Kill |cRXP_ENEMY_Kobold Workers|r near Echo Ridge Mine
+    .complete 15,1
+    .mob Kobold Worker
+step
+    .goto 1429,48.9,41.6
+    .target Marshal McBride
+    .turnin 15 >> Turn in Investigate Echo Ridge
+    .accept 21 >> Accept Skirmish at Echo Ridge
+step
+    .goto 1429,49.6,40.4
+    .target Brother Paxton
+    .turnin 91743 >> Turn in Rascally Rodents
+    .accept 91745 >> Accept Mining Consultant
+    .isQuestComplete 91743
+step
+    .goto 1429,47.2,32.2
+    .target Kelsey Fargo
+    >>Talk to |cRXP_FRIENDLY_Kelsey Fargo|r at the mine entrance
+    .turnin 91745 >> Turn in Mining Consultant
+    .accept 91752 >> Accept The Big Picture
+    .isOnQuest 91745
+step
+    #completewith next
+    .goto 1429,48.0,30.0
+    +Enter Echo Ridge Mine
+step
+    .goto 1429,48.9,28.3
+    >>Kill |cRXP_ENEMY_Kobold Laborers|r inside the mine
+    .complete 21,1
+    .mob Kobold Laborer
+step
+    #optional
+    .goto 1429,49.2,28.0
+    >>|cRXP_WARN_Optional:|r kill |cRXP_ENEMY_Shinyfinder Narf|r at the back of the mine (marked elite but level 3). Skip if your health is low
+    .complete 91752,1
+    .mob Shinyfinder Narf
+    --sim skip
+step
+    .goto 1429,48.9,41.6
+    .target Marshal McBride
+    .turnin 21 >> Turn in Skirmish at Echo Ridge
+    .turnin 91752 >> Turn in The Big Picture
+    .accept 54 >> Accept Report to Goldshire
+    .accept 96627 >> Accept The Adventurer
+step
+    .goto 1429,48.9,41.6
+    .target Marshal McBride
+    .accept 91758 >> Accept Follow That Kobold!
+    .isQuestTurnedIn 91752
+step
+    .goto 1429,51.2,40.8
+    .target Tordrin Sternblade
+    .turnin 91758 >> Turn in Follow That Kobold!
+    .accept 91772 >> Accept Shhh! We're Hunting Kobolds
+    .isQuestTurnedIn 91752
+step
+    #completewith Thugs
+    >>Kill |cRXP_ENEMY_Defias Thugs|r in the vineyard east of the abbey. Loot their |cRXP_LOOT_Red Burlap Bandanas|r
+    .complete 18,1
+    .mob Defias Thug
+step
+    #label Thugs
+    .goto 1429,54.2,47.3,40,0
+    .goto 1429,55.5,45.0
+    >>Clear |cRXP_ENEMY_Defias Thugs|r for |cRXP_LOOT_Red Burlap Bandanas|r
+    .complete 18,1
+    .mob Defias Thug
+step
+    .goto 1429,48.2,42.9
+    .target Deputy Willem
+    .turnin 18 >> Turn in Brotherhood of Thieves
+    .accept 6 >> Accept Bounty on Garrick Padfoot
+    .accept 3903 >> Accept Milly Osworth
+step
+    .goto 1429,50.7,39.4
+    .target Milly Osworth
+    .turnin 3903 >> Turn in Milly Osworth
+    .accept 3904 >> Accept Milly's Harvest
+step
+    .goto 1429,54.0,48.9
+    >>Click the |cRXP_PICK_Milly's Harvest|r crates in the vineyard
+    .complete 3904,1
+step
+    .goto 1429,57.5,48.2
+    >>Kill |cRXP_ENEMY_Garrick Padfoot|r in the cottage area. Pull his Defias friends one at a time
+    .complete 6,1
+    .mob Garrick Padfoot
+step
+    .goto 1429,50.7,39.4
+    .target Milly Osworth
+    .turnin 3904 >> Turn in Milly's Harvest
+    .accept 3905 >> Accept Grape Manifest
+step
+    .goto 1429,48.2,42.9
+    .target Deputy Willem
+    .turnin 6 >> Turn in Bounty on Garrick Padfoot
+step
+    .goto 1429,49.5,41.6
+    .target Brother Neals
+    >>Talk to |cRXP_FRIENDLY_Brother Neals|r upstairs in the abbey bell tower
+    .turnin 3905 >> Turn in Grape Manifest
+step
+    .xp 6 >> Grind kobolds or wolves to level 6 if needed
+step
+    .trainer >> Train your class spells in the abbey

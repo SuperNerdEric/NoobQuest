@@ -1,0 +1,118 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 12-20
+#name 15-18 The Barrens (Part 2)
+#displayname 15-16 The Barrens (Part 2)
+#next 16-18 Silverpine Forest (Safe)
+
+step
+    .goto 1413,51.6,30.9
+    .target Darsok Swiftdagger
+    >>At the Crossroads, talk to |cRXP_FRIENDLY_Darsok Swiftdagger|r
+    .accept 867 >> Accept Harpy Raiders
+step
+    .goto 1413,55.0,42.0
+    >>Go south to the Stagnant Oasis and look around it. Kill |cRXP_ENEMY_Oasis Snapjaws|r at the water for |cRXP_LOOT_Altered Snapjaw Shells|r. |cRXP_WARN_Kolkar (14-16) camp east of the oasis - stay on the west side|r
+    .complete 877,1
+    .mob Oasis Snapjaw
+step
+    .goto 1413,52.3,31.9
+    .target Tonga Runetotem
+    >>Return to the Crossroads
+    .turnin 877 >> Turn in The Stagnant Oasis
+    .accept 880 >> Accept Altered Beings
+step
+    .goto 1413,50.1,40.8
+    >>Back at the oasis, kill |cRXP_ENEMY_Oasis Snapjaws|r for |cRXP_LOOT_Altered Snapjaw Shells|r
+    .complete 880,1
+    .mob Oasis Snapjaw
+step
+    .goto 1413,52.3,31.9
+    .target Tonga Runetotem
+    .turnin 880 >> Turn in Altered Beings
+    +|cRXP_WARN_Skip Mura Runetotem - it sends you to Silverpine Forest|r
+step
+    .goto 1413,45.3,28.4
+    .target Regthar Deathgate
+    >>Go west to |cRXP_FRIENDLY_Regthar Deathgate|r
+    .accept 850 >> Accept Kolkar Leaders
+step
+    .goto 1413,42.8,23.5
+    >>Kill |cRXP_ENEMY_Barak Kodobane|r (16) in the centaur camp north-west of Regthar. Clear the Kolkar around him first
+    .complete 850,1
+    .mob Barak Kodobane
+step
+    .goto 1413,40.9,17.0
+    >>Go north to the Witchwing harpy roosts. Kill |cRXP_ENEMY_Witchwing Harpies|r and |cRXP_ENEMY_Roguefeathers|r for |cRXP_LOOT_Witchwing Talons|r. |cRXP_WARN_Stay at the southern edge; Slayers and Windcallers (16-18) are deeper in|r
+    .complete 867,1
+    .mob Witchwing Harpy
+    .mob Witchwing Roguefeather
+step
+    .goto 1413,43.8,12.2
+    .target Vrang Wildgore
+    >>Go north-east to |cRXP_FRIENDLY_Vrang Wildgore|r
+    .accept 95494 >> Accept Bruised Pride and Lion Hides
+    .accept 95507 >> Accept Vrang's Game
+step
+    .goto 1413,45.1,14.2
+    >>Check the |cRXP_PICK_Sprung Traps|r around Vrang's camp for |cRXP_LOOT_Trapped Game|r, and kill |cRXP_ENEMY_Savannah Patriarchs|r for |cRXP_LOOT_Savannah Lion Hides|r
+    .complete 95507,1
+    .complete 95494,1
+    .mob Savannah Patriarch
+step
+    .goto 1413,43.8,12.2
+    .target Vrang Wildgore
+    .turnin 95494 >> Turn in Bruised Pride and Lion Hides
+    .turnin 95507 >> Turn in Vrang's Game
+    .accept 95495 >> Accept The Hermit Tanner
+step
+    .goto 1413,42.0,11.4
+    .target Walton
+    >>Bring the hides to |cRXP_FRIENDLY_Walton|r, the hermit on the ridge
+    .turnin 95495 >> Turn in The Hermit Tanner
+    +|cRXP_WARN_Trouble in the Valley (Corporal Adamore, 18) and Unwelcome Guests (19) are optional - only at 18+|r
+step
+    .goto 1413,45.3,28.4
+    .target Regthar Deathgate
+    >>Return south past the harpies
+    .turnin 850 >> Turn in Kolkar Leaders
+    +|cRXP_WARN_Verog the Dervish (18) is optional - only at 18+|r
+step
+    .goto 1413,51.6,30.9
+    .target Darsok Swiftdagger
+    .turnin 867 >> Turn in Harpy Raiders
+    .accept 875 >> Accept Harpy Lieutenants
+step
+    .goto 1413,51.5,30.3
+    .target Devrak
+    .fly Ratchet >> Fly to Ratchet
+step
+    .goto 1413,63.0,37.2
+    .target Sputtervalve
+    >>Talk to |cRXP_FRIENDLY_Sputtervalve|r, |cRXP_FRIENDLY_Gazlowe|r and |cRXP_FRIENDLY_Mebok Mizzyrix|r, and take the WANTED poster
+    .turnin 902 >> Turn in Samophlange
+    .accept 888 >> Accept Stolen Booty
+    .accept 895 >> Accept WANTED: Baron Longshore
+    .accept 865 >> Accept Raptor Horns
+    .target +Gazlowe
+    .target +Mebok Mizzyrix
+step
+    .xp 16 >> Be level 16 before the lower pirate camp (Baron Longshore, 16)
+step
+    .goto 1413,62.6,49.6
+    >>Go south to the lower pirate camp. Loot the |cRXP_PICK_Shipment of Boots|r and the |cRXP_PICK_Telescopic Lens|r, and kill |cRXP_ENEMY_Baron Longshore|r. Pull the pirates around him first
+    .complete 888,1
+    .complete 888,2
+    .complete 895,1
+    .mob Baron Longshore
+step
+    .goto 1413,62.7,36.2
+    .target Gazlowe
+    .turnin 888 >> Turn in Stolen Booty
+    .turnin 895 >> Turn in WANTED: Baron Longshore
+step
+    #completewith next
+    +|cRXP_WARN_Keep Harpy Lieutenants and Raptor Horns in your log. Echeyakee, The Angry Scytheclaws, the harpy Slayers and the Scytheclaws (16-18) are done on your next Barrens visit, around level 19|r

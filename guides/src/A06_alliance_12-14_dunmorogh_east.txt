@@ -1,0 +1,137 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 12-20
+#name 12-14 Dun Morogh East
+#displayname 12-14 Dun Morogh (East)
+#next 14-17 Loch Modan (Safe)
+
+step
+    #completewith next
+    .zone Dun Morogh >> Take the Deeprun Tram to Ironforge, leave through the front gate and follow the road east past Kharanos
+step
+    .goto 1426,49.4,48.4
+    .target Beldin Steelgrill
+    >>Talk to |cRXP_FRIENDLY_Beldin Steelgrill|r at Steelgrill's Depot
+    .accept 96408 >> Accept A Visitor to Dun Morogh
+step
+    .goto 1426,63.1,49.9
+    .target Rudra Amberstill
+    >>Continue east to the Amberstill Ranch
+    .accept 95212 >> Accept Never Saddle on Quality
+step
+    #optional
+    +|cRXP_WARN_Skip "Protecting the Herd" here - Vagash is elite|r
+step
+    .goto 1426,64.9,58.5
+    .target Earthseer Farsen
+    >>Climb to the camp overlooking the quarry. Talk to |cRXP_FRIENDLY_Earthseer Farsen|r
+    .turnin 96408 >> Turn in A Visitor to Dun Morogh
+    .accept 96392 >> Accept Farsen's Watch
+step
+    .goto 1426,64.9,58.5
+    .gossipoption 139831 >> Ask |cRXP_FRIENDLY_Earthseer Farsen|r for his far sight. Press Escape to cancel it once the objective completes
+    .complete 96392,1
+    .target Earthseer Farsen
+step
+    .goto 1426,64.9,58.5
+    .target Earthseer Farsen
+    .turnin 96392 >> Turn in Farsen's Watch
+    .accept 96390 >> Accept Nip 'Em in the Bud
+step
+    .goto 1426,69.1,56.3
+    .target Foreman Stonebrow
+    >>Go down to the Gol'Bolar Quarry camp. Talk to |cRXP_FRIENDLY_Foreman Stonebrow|r, |cRXP_FRIENDLY_Senator Mehr Stonehallow|r and |cRXP_FRIENDLY_Quarrymaster Thesten|r
+    .accept 432 >> Accept Those Blasted Troggs!
+    .accept 433 >> Accept The Public Servant
+    .target +Senator Mehr Stonehallow
+    .target +Quarrymaster Thesten
+step
+    #completewith Quarry
+    .use 268548 >>If a trogg drops the |cRXP_LOOT_Empty Powder Keg|r, use it to start Stolen Blasting Powder
+    .collect 268548,1,95213,1
+    .accept 95213 >> Accept Stolen Blasting Powder
+step
+    #label Quarry
+    .goto 1426,71.0,52.0,40,0
+    .goto 1426,72.5,54.0
+    >>Kill |cRXP_ENEMY_Rockjaw Skullthumpers|r and |cRXP_ENEMY_Rockjaw Bonesnappers|r in the quarry. Pull them out one at a time
+    .complete 432,1
+    .complete 433,1
+    .mob Rockjaw Skullthumper
+    .mob Rockjaw Bonesnapper
+step
+    .goto 1426,69.1,56.3
+    .target Foreman Stonebrow
+    .turnin 432 >> Turn in Those Blasted Troggs!
+    .turnin 433 >> Turn in The Public Servant
+    .target +Senator Mehr Stonehallow
+step
+    .goto 1426,69.2,54.8
+    .target Quarrymaster Thesten
+    .turnin 95213 >> Turn in Stolen Blasting Powder
+    .accept 95214 >> Accept Stolen Blasting Powder
+    .isOnQuest 95213
+step
+    #completewith Spies
+    >>Kill |cRXP_ENEMY_Elder Snow Leopards|r for |cRXP_LOOT_Pristine Leopard Pelts|r
+    .complete 95212,1
+    .mob Elder Snow Leopard
+step
+    .goto 1426,74.0,55.0
+    >>Kill |cRXP_ENEMY_Rockjaw Ambushers|r east of the quarry for |cRXP_LOOT_Stolen Blasting Powder|r. |cRXP_WARN_Stay away from the Rockjaw Backbreakers (11-12) further east|r
+    .complete 95214,1
+    .mob Rockjaw Ambusher
+    .isOnQuest 95214
+step
+    #label Spies
+    .goto 1426,78.0,61.0
+    >>Kill |cRXP_ENEMY_Dark Iron Spies|r south-east of the quarry. Pull one at a time
+    .complete 96390,1
+    .mob Dark Iron Spy
+step
+    .goto 1426,77.0,57.0
+    >>Finish the |cRXP_LOOT_Pristine Leopard Pelts|r
+    .complete 95212,1
+    .mob Elder Snow Leopard
+step
+    .goto 1426,64.9,58.5
+    .target Earthseer Farsen
+    .turnin 96390 >> Turn in Nip 'Em in the Bud
+step
+    .goto 1426,69.2,54.8
+    .target Quarrymaster Thesten
+    .turnin 95214 >> Turn in Stolen Blasting Powder
+    .isQuestComplete 95214
+step
+    .goto 1426,63.1,49.9
+    .target Rudra Amberstill
+    .turnin 95212 >> Turn in Never Saddle on Quality
+step
+    .goto 1426,83.9,39.2
+    .target Pilot Hammerfoot
+    >>Head north-east along the road. Talk to |cRXP_FRIENDLY_Pilot Hammerfoot|r
+    .accept 419 >> Accept The Lost Pilot
+step
+    .goto 1426,79.7,36.2
+    >>Click |cRXP_PICK_A Dwarven Corpse|r
+    .turnin 419 >> Turn in The Lost Pilot
+    .accept 417 >> Accept A Pilot's Revenge
+step
+    .goto 1426,78.3,37.8
+    >>Kill |cRXP_ENEMY_Mangeclaw|r (level 11) and loot his claw
+    .complete 417,1
+    .mob Mangeclaw
+step
+    .goto 1426,83.9,39.2
+    .target Pilot Hammerfoot
+    .turnin 417 >> Turn in A Pilot's Revenge
+step
+    .goto 1426,86.3,48.8
+    .target Mountaineer Barleybrew
+    >>Go through the North Gate pass towards Loch Modan
+    .turnin 413 >> Turn in Shimmer Stout
+    .accept 414 >> Accept Stout to Kadrell
+    .isOnQuest 413

@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Wowhead Bulk Saver",
+  "version": "1.5.1",
+  "description": "Opens a list of Wowhead links in your own browser, switches comments to 'All eras', and saves each page's HTML.",
+  "permissions": ["tabs", "scripting", "downloads", "storage"],
+  "host_permissions": ["https://*.wowhead.com/*", "https://*.zamimg.com/*"],
+  "action": { "default_title": "Wowhead Bulk Saver" },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "browser_specific_settings": {
+    "gecko": { "id": "wowhead-bulk-saver@local", "strict_min_version": "128.0" }
+  }
+}

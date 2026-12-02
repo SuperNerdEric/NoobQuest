@@ -1,0 +1,309 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 01-12 Starting Zones
+#name Dun Morogh West
+#displayname Dun Morogh (West)
+#next x
+#variant Dwarf/Gnome | 5-9 Dun Morogh West (Dwarf/Gnome) | 9-11 Elwynn Forest West (Dwarf/Gnome)
+#variant Human | 9-11 Dun Morogh (Human) | 11-13 Elwynn Forest East
+#variant NightElf | 11-12 Dun Morogh West (Night Elf) | 11-13 Elwynn Forest East
+
+step << Human/NightElf
+    #completewith next
+    .zone Stormwind City >> Go to Stormwind's Dwarven District and take the Deeprun Tram to Ironforge
+step << Human/NightElf
+    #completewith next
+    .zone Dun Morogh >> Leave Ironforge through the front gate and follow the road west to Kharanos
+step << Human/NightElf
+    .goto 1426,46.8,52.4
+    +|cRXP_WARN_Everything in this part of Dun Morogh is level 5-9 - far below you. Quest XP stays full value.|r
+step << Dwarf/Gnome
+    .goto 1426,47.2,52.2
+    .target Tannok Frosthammer
+    >>Walk through the tunnel to Kharanos. Talk to |cRXP_FRIENDLY_Tannok Frosthammer|r inside the inn
+    .turnin 2160 >> Turn in Supplies to Tannok
+step << Dwarf/Gnome
+    .goto 1426,46.7,53.8
+    .target Senir Whitebeard
+    >>Talk to |cRXP_FRIENDLY_Senir Whitebeard|r outside
+    .turnin 420 >> Turn in Senir's Observations
+step << Dwarf/Gnome
+    .goto 1426,46.7,53.9
+    .target Eric Brighthammer
+    >>Talk to |cRXP_FRIENDLY_Eric Brighthammer|r at the campfire
+    .turnin 96628 >> Turn in The Adventurer
+    .accept 96608 >> Accept The Great Outdoors
+step << Dwarf/Gnome
+    .goto 1426,46.8,54.0
+    >>Sit by the campfire until you get the |cRXP_BUFF_Boosted Rest|r buff
+    .complete 96608,1
+step << Dwarf/Gnome
+    .goto 1426,46.7,53.9
+    .target Eric Brighthammer
+    .turnin 96608 >> Turn in The Great Outdoors
+    .accept 96629 >> Accept Camping 101: Cooking
+step << Dwarf/Gnome
+    .goto 1426,47.7,52.3
+    .target Gremlock Pilsnor
+    .turnin 96629 >> Turn in Camping 101: Cooking
+step
+    .goto 1426,46.7,53.8
+    .target Senir Whitebeard
+    .accept 98322 >> Accept Secure the Mountain
+step
+    .goto 1426,46.8,52.4
+    .target Ragnar Thunderbrew
+    >>Talk to |cRXP_FRIENDLY_Ragnar Thunderbrew|r and |cRXP_FRIENDLY_Maxan Anvol|r in the inn. Buy a |cRXP_LOOT_Rhapsody Malt|r from |cRXP_FRIENDLY_Innkeeper Belm|r
+    .accept 384 >> Accept Beer Basted Boar Ribs
+    .accept 99158 >> Accept Dawn in the Mountains
+    .target +Maxan Anvol
+    .target +Innkeeper Belm
+    .collect 2894,1,384,1
+step
+    .goto 1426,45.3,51.9
+    .target Tognus Flintfire
+    .accept 98321 >> Accept Flintfire's Shipment
+step
+    .goto 1426,46.0,51.7
+    .target Tharek Blackstone
+    .accept 400 >> Accept Tools for Steelgrill
+step
+    .goto 1426,47.7,52.7
+    >>Go down into the Thunderbrew Distillery basement. Click the |cRXP_PICK_Unguarded Thunder Ale Barrel|r only after you have Bitter Rivals (next steps)
+    .isOnQuest 310
+    .turnin 310 >> Turn in Bitter Rivals
+    .accept 311 >> Accept Return to Marleth
+step
+    .goto 1426,50.4,49.1
+    .target Beldin Steelgrill
+    >>Go to Steelgrill's Depot east of Kharanos
+    .turnin 400 >> Turn in Tools for Steelgrill
+step
+    .goto 1426,49.4,48.4
+    .target Pilot Bellowfiz
+    >>Talk to the pilots and |cRXP_FRIENDLY_Loslor Rudge|r at the depot
+    .accept 317 >> Accept Stocking Jetsteam
+    .accept 313 >> Accept The Grizzled Den
+    .accept 5541 >> Accept Ammo for Rumbleshot
+    .target +Pilot Stonegear
+    .target +Loslor Rudge
+step
+    #completewith Ribs
+    >>Kill |cRXP_ENEMY_Crag Boars|r for |cRXP_LOOT_Crag Boar Ribs|r and |cRXP_ENEMY_Large Crag Boars|r for |cRXP_LOOT_Chunks of Boar Meat|r
+    .complete 384,1
+    .complete 317,1
+    .mob Crag Boar
+    .mob Large Crag Boar
+step
+    .goto 1426,44.1,57.0
+    >>Loot |cRXP_PICK_Rumbleshot's Ammo|r and talk to |cRXP_FRIENDLY_Mountaineer Gretchen|r
+    .complete 5541,1
+    .target Mountaineer Gretchen
+    .turnin 98322 >> Turn in Secure the Mountain
+    .accept 98319 >> Accept Secure the Mountain
+step
+    #label Ribs
+    .goto 1426,45.0,63.0
+    >>Finish |cRXP_LOOT_Crag Boar Ribs|r south of the road
+    .complete 384,1
+    .mob Crag Boar
+step
+    .goto 1426,40.7,65.1
+    .target Hegnar Rumbleshot
+    >>Deliver the ammo to |cRXP_FRIENDLY_Hegnar Rumbleshot|r
+    .turnin 5541 >> Turn in Ammo for Rumbleshot
+step
+    #completewith Den
+    >>Kill |cRXP_ENEMY_Wendigos|r and |cRXP_ENEMY_Young Wendigos|r for |cRXP_LOOT_Wendigo Manes|r
+    .complete 313,1
+    .mob Wendigo
+    .mob Young Wendigo
+step
+    #label Den
+    .goto 1426,42.0,50.5
+    >>Enter the |cRXP_PICK_Grizzled Den|r. Find |cRXP_FRIENDLY_Mountaineer Cornelius|r and loot |cRXP_PICK_Flintfire Shipments|r. |cRXP_WARN_Edan the Howler (9) wanders here - pull carefully|r
+    .complete 98319,1
+    .complete 98321,1
+    .complete 313,1
+    .mob Wendigo
+step
+    .goto 1426,44.1,57.1
+    .target Mountaineer Gretchen
+    .turnin 98319 >> Turn in Secure the Mountain
+    .accept 98323 >> Accept Secure the Mountain
+step
+    .goto 1426,40.0,46.0
+    >>Kill |cRXP_ENEMY_Ice Claw Bears|r for |cRXP_LOOT_Thick Bear Furs|r and finish |cRXP_LOOT_Chunks of Boar Meat|r
+    .complete 317,1
+    .complete 317,2
+    .mob Ice Claw Bear
+    .mob Large Crag Boar
+step
+    .goto 1426,46.7,53.8
+    .target Senir Whitebeard
+    >>Return to Kharanos
+    .turnin 98323 >> Turn in Secure the Mountain
+step
+    .goto 1426,46.8,52.4
+    .target Ragnar Thunderbrew
+    .turnin 384 >> Turn in Beer Basted Boar Ribs
+step
+    .goto 1426,45.3,51.9
+    .target Tognus Flintfire
+    .turnin 98321 >> Turn in Flintfire's Shipment
+step
+    .goto 1426,49.4,48.4
+    .target Pilot Bellowfiz
+    .turnin 317 >> Turn in Stocking Jetsteam
+    .accept 318 >> Accept Evershine
+    .turnin 313 >> Turn in The Grizzled Den
+    .target +Pilot Stonegear
+step
+    .goto 1426,30.2,45.7
+    .target Rejold Barleybrew
+    >>Travel west to Brewnall Village. Talk to |cRXP_FRIENDLY_Rejold|r, |cRXP_FRIENDLY_Marleth Barleybrew|r and |cRXP_FRIENDLY_Gretta Ganter|r
+    .turnin 318 >> Turn in Evershine
+    .accept 319 >> Accept A Favor for Evershine
+    .accept 315 >> Accept The Perfect Stout
+    .accept 310 >> Accept Bitter Rivals
+    .accept 98326 >> Accept Frosthowl
+    .target +Marleth Barleybrew
+    .target +Gretta Ganter
+step
+    .goto 1426,34.6,51.6
+    .target Tundra MacGrann
+    .accept 312 >> Accept Tundra MacGrann's Stolen Stash
+step
+    #optional
+    .goto 1426,38.5,53.9
+    >>|cRXP_WARN_Optional:|r loot |cRXP_PICK_MacGrann's Meat Locker|r in the cave. |cRXP_WARN_Old Icebeard (elite) lives here - only do this if he is not near the locker, or skip it|r
+    .complete 312,1
+    --sim skip
+step
+    #completewith Favor
+    >>Kill |cRXP_ENEMY_Ice Claw Bears|r, |cRXP_ENEMY_Snow Leopards|r and |cRXP_ENEMY_Winter Wolves|r for Evershine
+    .complete 319,1
+    .complete 319,2
+    .complete 319,3
+step
+    .goto 1426,39.3,48.8
+    >>Kill |cRXP_ENEMY_Frosthowl|r
+    .complete 98326,1
+    .mob Frosthowl
+step
+    .goto 1426,41.5,39.1
+    >>Kill |cRXP_ENEMY_Frostmane Seers|r and loot |cRXP_PICK_Shimmerweed Baskets|r at the Shimmer Ridge
+    .complete 315,1
+    .mob Frostmane Seer
+step
+    #label Favor
+    .goto 1426,34.0,42.0
+    >>Finish the animals for Evershine around Brewnall
+    .complete 319,1
+    .complete 319,2
+    .complete 319,3
+step
+    .goto 1426,30.2,45.7
+    .target Rejold Barleybrew
+    .turnin 319 >> Turn in A Favor for Evershine
+    .accept 320 >> Accept Return to Bellowfiz
+    .turnin 315 >> Turn in The Perfect Stout
+    .target +Gretta Ganter
+    .turnin 98326 >> Turn in Frosthowl
+step
+    .goto 1426,34.6,51.6
+    .target Tundra MacGrann
+    .turnin 312 >> Turn in Tundra MacGrann's Stolen Stash
+    .isQuestComplete 312
+step
+    .goto 1426,57.7,44.9
+    .target Father Gavin
+    >>Go east past Kharanos, then north up to |cRXP_FRIENDLY_Father Gavin|r
+    .turnin 99158 >> Turn in Dawn in the Mountains
+    .accept 99159 >> Accept Finding Warmth
+step
+    .goto 1426,55.9,52.0
+    >>Pick up |cRXP_PICK_Fallen Logs|r for firewood around the hills
+    .complete 99159,1
+step
+    .goto 1426,57.7,44.9
+    .target Father Gavin
+    .turnin 99159 >> Turn in Finding Warmth
+    .accept 99160 >> Accept Rime's Wrath
+    .accept 99162 >> Accept Treacherous Cold
+step
+    #completewith Rifles
+    >>Kill |cRXP_ENEMY_Minor Ice Elementals|r
+    .complete 99160,1
+    .mob Minor Ice Elemental
+step
+    .goto 1426,59.9,50.1
+    >>Loot |cRXP_PICK_Sunhammer's Rifle|r
+    .complete 99162,2
+step
+    .goto 1426,53.2,58.8
+    >>Loot |cRXP_PICK_Stoneanvil's Rifle|r
+    .complete 99162,1
+step
+    #label Rifles
+    .goto 1426,52.1,44.0
+    >>Loot |cRXP_PICK_Coalbeard's Rifle|r
+    .complete 99162,3
+step
+    .goto 1426,55.3,45.0
+    >>Finish the |cRXP_ENEMY_Minor Ice Elementals|r
+    .complete 99160,1
+    .mob Minor Ice Elemental
+step
+    .goto 1426,57.7,44.9
+    .target Father Gavin
+    .turnin 99160 >> Turn in Rime's Wrath
+    .turnin 99162 >> Turn in Treacherous Cold
+    .accept 99161 >> Accept Rime's Wrath
+step
+    .goto 1426,58.3,42.1
+    >>Kill |cRXP_ENEMY_Avala|r
+    .complete 99161,1
+    .mob Avala
+step
+    .goto 1426,57.7,44.9
+    .target Father Gavin
+    .turnin 99161 >> Turn in Rime's Wrath
+step
+    .goto 1426,46.7,53.8
+    .target Senir Whitebeard
+    >>On your way west through Kharanos, talk to |cRXP_FRIENDLY_Senir Whitebeard|r
+    .accept 287 >> Accept Frostmane Hold
+step
+    .goto 1426,25.0,51.0
+    >>Kill |cRXP_ENEMY_Frostmane Headhunters|r and explore Frostmane Hold
+    .complete 287,1
+    .complete 287,2
+    .mob Frostmane Headhunter
+step
+    .goto 1426,47.7,52.7
+    >>Back in Kharanos, go to the Thunderbrew basement and swap the |cRXP_PICK_Unguarded Thunder Ale Barrel|r
+    .turnin 310 >> Turn in Bitter Rivals
+    .accept 311 >> Accept Return to Marleth
+step
+    .goto 1426,46.7,53.8
+    .target Senir Whitebeard
+    .turnin 287 >> Turn in Frostmane Hold
+    .accept 291 >> Accept The Reports
+step
+    .goto 1426,49.4,48.4
+    .target Pilot Bellowfiz
+    .turnin 320 >> Turn in Return to Bellowfiz
+step
+    #optional
+    +|cRXP_WARN_Return to Marleth (Brewnall) is a long walk back west for little XP - skip it unless you are heading that way. |r
+step
+    .goto 1455,39.5,57.5
+    .target Senator Barin Redstone
+    >>Go to Ironforge. Talk to |cRXP_FRIENDLY_Senator Barin Redstone|r in the Hall of Explorers
+    .turnin 291 >> Turn in The Reports
+step
+    .trainer >> Train your class spells in Ironforge

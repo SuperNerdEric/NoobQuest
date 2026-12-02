@@ -1,0 +1,85 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 12-20
+#name 20-22 Stonetalon (Part 2)
+#displayname 19-20 Stonetalon (Part 2)
+#next 19-21 The Barrens (Part 4)
+
+step
+    .goto 1413,63.0,37.2
+    .target Sputtervalve
+    >>In Ratchet, talk to |cRXP_FRIENDLY_Sputtervalve|r
+    .accept 1483 >> Accept Ziz Fizziks
+step
+    .goto 1413,63.1,37.2
+    .target Bragok
+    .fly Sun Rock >> Fly to Sun Rock Retreat
+step
+    .goto 1442,47.5,58.4
+    .target Tammra Windfield
+    .turnin 6401 >> Turn in Kaya's Alive
+step
+    .goto 1442,59.0,62.6
+    .target Ziz Fizziks
+    >>Go east to Windshear Crag. Talk to |cRXP_FRIENDLY_Ziz Fizziks|r on the ridge
+    .turnin 1483 >> Turn in Ziz Fizziks
+    .accept 1093 >> Accept Super Reaper 6000
+step
+    .goto 1442,67.2,51.9
+    >>Go down into Windshear Crag. Kill |cRXP_ENEMY_Venture Co. Loggers|r for Goblin Invaders and |cRXP_ENEMY_Venture Co. Operators|r for the |cRXP_LOOT_Super Reaper 6000 Blueprints|r. |cRXP_WARN_Stay out of the Windshear Mine (21-22) and avoid the XT shredders (23)|r
+    .complete 1062,1
+    .complete 1093,1
+    .mob Venture Co. Logger
+    .mob Venture Co. Operator
+step
+    .goto 1442,59.0,62.6
+    .target Ziz Fizziks
+    .turnin 1093 >> Turn in Super Reaper 6000
+    .accept 1094 >> Accept Further Instructions
+step
+    .goto 1442,76.7,86.1
+    >>Go south-east to the Grimtotem camp near Camp Aparaje. Kill |cRXP_ENEMY_Grimtotem Brutes|r and |cRXP_ENEMY_Grundig Darkcloud|r (18). Pull Grundig alone
+    .complete 6629,1
+    .complete 6629,2
+    .mob Grimtotem Brute
+    .mob Grundig Darkcloud
+step
+    #optional
+    .xp <20,1
+    .goto 1442,57.4,89.4
+    >>|cRXP_WARN_Level 20+ only:|r Earthen Arise - open the Resonite cask in Boulderslide Ravine and kill Goggeroc (20). Get it from |cRXP_FRIENDLY_Mor'rogal|r at Sun Rock first
+    --sim skip
+step
+    .goto 1413,35.2,27.8
+    .target Makaba Flathoof
+    >>Take the path east down into the Barrens. Talk to |cRXP_FRIENDLY_Makaba Flathoof|r and |cRXP_FRIENDLY_Seereth Stonebreak|r
+    .turnin 6629 >> Turn in Kill Grundig Darkcloud
+    .target +Seereth Stonebreak
+    .turnin 1062 >> Turn in Goblin Invaders
+    .accept 1063 >> Accept The Elder Crone
+    +|cRXP_WARN_Skip Shredding Machines - XT:4 and XT:9 are level 23|r
+step
+    .goto 1413,51.5,30.3
+    .target Devrak
+    >>Go to the Crossroads and fly to Ratchet
+    .fly Ratchet >> Fly to Ratchet
+step
+    .goto 1413,63.0,37.2
+    .target Sputtervalve
+    .turnin 1094 >> Turn in Further Instructions
+    .accept 1095 >> Accept Further Instructions
+    +|cRXP_WARN_Further Instructions (part 2) is a delivery back to Ziz Fizziks in Windshear Crag - keep it for your next trip to Stonetalon|r
+step
+    .goto 1413,63.1,37.2
+    .target Bragok
+    .fly Thunder Bluff >> Fly to Thunder Bluff
+step
+    .goto 1456,69.8,30.9
+    .target Magatha Grimtotem
+    >>Go to Elder Rise. Talk to |cRXP_FRIENDLY_Magatha Grimtotem|r
+    .turnin 1063 >> Turn in The Elder Crone
+step
+    .trainer >> Train your class spells in Thunder Bluff

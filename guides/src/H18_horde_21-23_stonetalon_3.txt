@@ -1,0 +1,94 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 20-30
+#name 22-24 Stonetalon (Part 3)
+#displayname 21-22 Stonetalon (Part 3)
+#next 22-24 The Barrens (Part 5)
+
+step
+    .goto 1421,45.6,42.6
+    .target Karos Razok
+    >>From the Sepulcher, fly to the Undercity and take the zeppelin to Orgrimmar
+    .fly Undercity >> Fly to the Undercity
+step
+    #completewith next
+    .zone Durotar >> Take the zeppelin from the tower west of the Undercity to Orgrimmar
+step
+    .goto 1454,45.1,63.9
+    .target Doras
+    .fly Sun Rock >> In Orgrimmar, fly to Sun Rock Retreat
+step
+    .goto 1442,47.2,64.0
+    .target Mor'rogal
+    >>At Sun Rock Retreat, talk to |cRXP_FRIENDLY_Mor'rogal|r
+    .accept 6481 >> Accept Earthen Arise
+    +|cRXP_WARN_Earthen Arise is optional: Goggeroc is an elite. Accept it only if you plan to try him|r
+step
+    .goto 1442,59.0,62.6
+    .target Ziz Fizziks
+    >>Go east to Windshear Crag. Talk to |cRXP_FRIENDLY_Ziz Fizziks|r on the ridge
+    .turnin 1095 >> Turn in Further Instructions
+    +|cRXP_WARN_Skip Gerenzo Wrenchwhistle - he is level 27 inside the mine|r
+step
+    .goto 1442,71.9,60.0
+    .target Piznik
+    >>Go east to the mine entrance at the far side of the crag. Talk to |cRXP_FRIENDLY_Piznik|r
+    .accept 1090 >> Accept Gerenzo's Orders
+step
+    .goto 1442,71.9,60.0
+    >>Protect |cRXP_FRIENDLY_Piznik|r while he mines. |cRXP_ENEMY_Windshear Diggers|r, |cRXP_ENEMY_Overlords|r and |cRXP_ENEMY_Geomancers|r (20-22) attack in small waves - stay next to him and kill each one before the next arrives. |cRXP_WARN_Clear any loggers near the entrance first; if things go badly, run back up the ridge|r
+    .complete 1090,1
+    .mob Windshear Digger
+    .mob Windshear Overlord
+    .mob Windshear Geomancer
+step
+    .goto 1442,71.9,60.0
+    .target Piznik
+    .turnin 1090 >> Turn in Gerenzo's Orders
+    .accept 1092 >> Accept Gerenzo's Orders
+step
+    .goto 1442,59.0,62.6
+    .target Ziz Fizziks
+    .turnin 1092 >> Turn in Gerenzo's Orders
+step
+    .goto 1442,62.1,56.7
+    >>Go a little north-east of Ziz. Loot |cRXP_PICK_Deepmoss Eggs|r from the spider nests. |cRXP_WARN_Deepmoss Venomspitters (17-18) guard them; stay clear of the Light Shredders (20-21)|r
+    .complete 1069,1
+    .mob Deepmoss Venomspitter
+step
+    #optional
+    .goto 1442,59.1,75.7
+    >>|cRXP_WARN_Optional, elite:|r Arachnophobia - click the |cRXP_PICK_Wanted poster|r by the road south of Windshear Crag. |cRXP_ENEMY_Besseleth|r (21) is an ELITE spider in Sishir Canyon (53.3,72.5). Only with a group, or if your class handles elites well
+    .accept 6284 >> Accept Arachnophobia
+    .complete 6284,1
+    .mob Besseleth
+    --sim skip
+step
+    #optional
+    .goto 1442,57.4,89.4
+    >>|cRXP_WARN_Optional, elite:|r Earthen Arise - in Boulderslide Ravine, use the |cRXP_PICK_Enchanted Resonite Crystal|r on the Resonite cask. |cRXP_ENEMY_Goggeroc|r (20) is ELITE. Only with a group, or if your class handles elites well
+    .complete 6481,1
+    .mob Goggeroc
+    --sim skip
+step
+    #optional
+    .goto 1442,47.2,64.0
+    .target Mor'rogal
+    .turnin 6481 >> Turn in Earthen Arise
+    .isQuestComplete 6481
+    --sim skip
+step
+    #optional
+    .goto 1442,47.2,61.2
+    .target Maggran Earthbinder
+    .turnin 6284 >> Turn in Arachnophobia
+    .isQuestComplete 6284
+    --sim skip
+step
+    .goto 1442,45.1,59.8
+    .target Tharm
+    >>Go back west to Sun Rock Retreat
+    .fly Camp Taurajo >> Fly to Camp Taurajo

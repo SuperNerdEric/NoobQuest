@@ -1,0 +1,511 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 01-12 Starting Zones
+#name 7-12 Zephras Isle (Skyborne)
+#displayname 7-12 Zephras Isle
+#next 12-13 Elwynn Forest West (Skyborne)
+#variant Alliance Skyborne | 7-12 Zephras Isle (Skyborne) | 12-13 Elwynn Forest West (Skyborne)
+#variant Horde Skyborne | 7-12 Zephras Isle (Skyborne H) | 13-16 The Barrens (Safe)
+
+step
+    .goto 2521,44.9,45.5
+    .target Sania Silverstream
+    .turnin 93036 >> Turn in Infiltrating the Cult
+    .accept 92529 >> Accept Falaath Village
+step
+    .goto 2521,46.9,56.2
+    .target Missionary Jasaan
+    >>Go south to |cRXP_FRIENDLY_Missionary Jasaan|r at the entrance of Falaath Village
+    .turnin 92529 >> Turn in Falaath Village
+    .accept 92528 >> Accept Among the Faithful
+step
+    .goto 2521,48.0,54.0
+    >>Look around Falaath Village to learn the cult's plans
+    .complete 92528,1
+step
+    .goto 2521,45.7,45.5
+    .target Constable Aonda
+    >>Return to Shen'dar Village
+    .turnin 92528 >> Turn in Among the Faithful
+    .accept 92550 >> Accept Havoc in the Highlands
+    .accept 93926 >> Accept The Western Watch
+    .target +Danarii Bellowveil
+    .accept 92551 >> Accept Stolen Supplies << Alliance
+step
+    .goto 2521,48.0,54.0
+    >>In the ruins of Falaath Village: kill |cRXP_ENEMY_Al'Aketh Stormcallers|r, |cRXP_ENEMY_Living Lightning|r and the commander, and loot |cRXP_PICK_Stolen Shen'dar Supplies|r. Pull one at a time
+    .complete 92550,1
+    .complete 92550,2
+    .complete 92550,3
+    .complete 92551,1 << Alliance
+step
+    .goto 2521,42.3,62.0
+    .target Peacekeeper Vaaniel
+    >>Go west to the western watchtower
+    .turnin 93926 >> Turn in The Western Watch
+    .accept 93927 >> Accept A Last Request
+step
+    .goto 2521,42.4,62.1
+    >>Read the |cRXP_PICK_Bloody Note|r and find |cRXP_FRIENDLY_Raani Windgazer|r nearby
+    .complete 93927,1
+    .complete 93927,2
+step
+    .goto 2521,45.7,45.5
+    .target Constable Aonda
+    .turnin 92550 >> Turn in Havoc in the Highlands
+    .turnin 93927 >> Turn in A Last Request
+    .accept 92701 >> Accept To Valanaar << Alliance
+    .accept 92579 >> Accept To Valanaar << Horde
+    .accept 93948 >> Accept Deliver the Signet
+    .target +Danarii Bellowveil
+    .turnin 92551 >> Turn in Stolen Supplies << Alliance
+step
+    #optional
+    +|cRXP_WARN_Skip WANTED: Vulgara the Insatiable - she is elite|r
+step
+    .goto 2521,66.1,76.7
+    .target Valennia Stormfist
+    >>Travel south-east to Valanaar. Talk to |cRXP_FRIENDLY_Valennia Stormfist|r and |cRXP_FRIENDLY_Talaanis Shadowsong|r
+    .turnin 92701 >> Turn in To Valanaar << Alliance
+    .turnin 92579 >> Turn in To Valanaar << Horde
+    .accept 92699 >> Accept The Supreme Magister << Alliance
+    .accept 92700 >> Accept The Grand Skyseer << Horde
+    .target +Talaanis Shadowsong
+    .turnin 93948 >> Turn in Deliver the Signet
+    .accept 93949 >> Accept Bugged
+step << Alliance
+    .goto 2521,66.6,79.9
+    .target Elaadrin Evengale
+    .turnin 92699 >> Turn in The Supreme Magister
+step << Horde
+    .goto 2521,59.1,79.8
+    .target Ayessa Dawnsinger
+    >>Talk to |cRXP_FRIENDLY_Ayessa Dawnsinger|r in west Valanaar and listen to her story, then to |cRXP_FRIENDLY_Endaria Mistgaze|r nearby
+    .turnin 92700 >> Turn in The Grand Skyseer
+    .accept 92708 >> Accept A Grand Adventure
+    .complete 92708,1
+    .turnin 92708 >> Turn in A Grand Adventure
+    .accept 93735 >> Accept The Broken Construct
+    .accept 93736 >> Accept Unwelcome Spirits
+    .target +Endaria Mistgaze
+step
+    .goto 2521,66.3,79.8
+    .target Dondallion Whisperwind
+    >>Talk to |cRXP_FRIENDLY_Dondallion Whisperwind|r, |cRXP_FRIENDLY_Iaadaria Bitterwind|r, |cRXP_FRIENDLY_Alvarion Windfield|r, |cRXP_FRIENDLY_Nyalah Brightfire|r, |cRXP_FRIENDLY_Lotheluum Starbreeze|r and |cRXP_FRIENDLY_Ealaane Nimbuswalker|r around Valanaar
+    .accept 92727 >> Accept The Missing Scholar << Alliance
+    .accept 92741 >> Accept Unwelcome Visitors << Alliance
+    .accept 92679 >> Accept Blood Tithe
+    .accept 93317 >> Accept Crab Season
+    .accept 94484 >> Accept Unnerving Silence
+    .accept 94896 >> Accept Aid For The Refugees
+    .accept 94897 >> Accept The Fate of a Loved One
+    .target +Iaadaria Bitterwind
+    .target +Alvarion Windfield
+    .target +Nyalah Brightfire
+    .target +Lotheluum Starbreeze
+    .target +Ealaane Nimbuswalker
+step
+    .goto 2521,66.0,76.0
+    .home >> Set your Hearthstone in Valanaar
+step
+    .goto 2521,65.0,77.0
+    >>Kill |cRXP_ENEMY_Enchanted Skyhoppers|r around Valanaar
+    .complete 93949,1
+step
+    .goto 2521,66.1,76.7
+    .target Valennia Stormfist
+    .turnin 93949 >> Turn in Bugged
+step
+    #completewith Orchard
+    >>Kill |cRXP_ENEMY_Windsong Crawlers|r for |cRXP_LOOT_Windsong Crawler Meat|r
+    .complete 93317,1
+    .mob Windsong Crawler
+step << Alliance
+    .goto 2521,53.3,72.1
+    >>Go west along the road. Click the |cRXP_PICK_Bloodstained Satchel|r
+    .turnin 92727 >> Turn in The Missing Scholar
+    .accept 92849 >> Accept The Missing Scholar
+step << Alliance
+    .goto 2521,52.1,69.4
+    .target Fillion Flamebreeze
+    .turnin 92849 >> Turn in The Missing Scholar
+    .accept 92850 >> Accept The Missing Scholar
+step << Alliance
+    .goto 2521,52.3,65.8
+    >>Enter the Shriekling Den and kill the |cRXP_ENEMY_Shriekling Matriarch|r
+    .complete 92850,1
+    .mob Shriekling Matriarch
+step
+    #label Orchard
+    .goto 2521,46.7,82.0
+    .target Aamelia Windfield
+    >>Go south-west to the Windfield Orchard. Talk to |cRXP_FRIENDLY_Aamelia Windfield|r
+    .turnin 92679 >> Turn in Blood Tithe
+    .accept 92682 >> Accept Make Yourself Useful
+    .accept 92683 >> Accept Flutterfly Dust
+    .accept 92684 >> Accept Ornery Ornery Galestriders
+step
+    .goto 2521,48.9,78.2
+    >>Click the |cRXP_PICK_Malfunctioning Cyclone Construct|r north of the orchard
+    .accept 92698 >> Accept What Is My Purpose?
+step
+    .goto 2521,48.0,82.0
+    >>Pick |cRXP_PICK_Ripe Stormapples|r, kill |cRXP_ENEMY_Hungry Bandits|r and |cRXP_ENEMY_Flutterflies|r in the orchard
+    .complete 92682,1
+    .complete 92682,2
+    .complete 92683,1
+    .mob Hungry Bandit
+    .mob Flutterfly
+step
+    .goto 2521,53.0,76.0
+    >>Kill |cRXP_ENEMY_Ornery Galestriders|r for tenderloins and finish the |cRXP_LOOT_Windsong Crawler Meat|r
+    .complete 92684,1
+    .complete 93317,1
+    .mob Ornery Galestrider
+    .mob Windsong Crawler
+step
+    .goto 2521,46.7,82.0
+    .target Aamelia Windfield
+    .turnin 92682 >> Turn in Make Yourself Useful
+    .turnin 92683 >> Turn in Flutterfly Dust
+    .turnin 92684 >> Turn in Ornery Ornery Galestriders
+    .turnin 92698 >> Turn in What Is My Purpose?
+    .accept 92685 >> Accept The Hills Have Eyes
+step
+    .goto 2521,49.5,75.0
+    >>Kill |cRXP_ENEMY_Bandit Highwaymen|r on the hills for |cRXP_LOOT_Blood-Stained Bandit Masks|r
+    .complete 92685,1
+    .mob Bandit Highwayman
+step
+    .goto 2521,46.7,82.0
+    .target Aamelia Windfield
+    .turnin 92685 >> Turn in The Hills Have Eyes
+    .accept 92693 >> Accept Standing Our Ground
+step
+    .goto 2521,47.8,77.8
+    >>Tell Aamelia you are ready, then defeat |cRXP_ENEMY_Ferauu the Bludgeon|r when he arrives
+    .complete 92693,1
+    .mob Ferauu the Bludgeon
+step
+    .goto 2521,46.7,82.0
+    .target Aamelia Windfield
+    .turnin 92693 >> Turn in Standing Our Ground
+    .accept 92703 >> Accept Deliver the News
+step
+    .hs >> Hearth to Valanaar
+step
+    .goto 2521,62.1,73.3
+    .target Alvarion Windfield
+    .turnin 92703 >> Turn in Deliver the News
+    .target +Nyalah Brightfire
+    .turnin 93317 >> Turn in Crab Season
+step << Alliance
+    .goto 2521,66.2,79.9
+    .target Fillion Flamebreeze
+    .turnin 92850 >> Turn in The Missing Scholar
+    .accept 99260 >> Accept Fillion's Mission
+step << Alliance
+    .goto 2521,66.6,79.9
+    .target Elaadrin Evengale
+    .turnin 99260 >> Turn in Fillion's Mission
+    .accept 92840 >> Accept Catching Wind
+step << Alliance
+    .goto 2521,45.0,38.0
+    >>Take the Index Esoteria to the Overlook Standing Stones in the Shen'dar Highlands and use it on the |cRXP_PICK_Windstone Formations|r
+    .complete 92840,1
+step << Alliance
+    .goto 2521,66.6,79.9
+    .target Elaadrin Evengale
+    .turnin 92840 >> Turn in Catching Wind
+    .accept 92860 >> Accept In Service of Zephras
+step << Horde
+    .goto 2521,59.1,73.0
+    .target Riaani Nightwind
+    >>Find |cRXP_FRIENDLY_Riaani Nightwind|r on the west side of Valanaar and listen to him
+    .turnin 93735 >> Turn in The Broken Construct
+    .accept 93737 >> Accept The Broken Construct
+    .complete 93737,1
+    .turnin 93737 >> Turn in The Broken Construct
+    .accept 93738 >> Accept The Broken Construct
+step << Horde
+    .goto 2521,59.1,79.8
+    .target Ayessa Dawnsinger
+    .turnin 93738 >> Turn in The Broken Construct
+    .accept 93746 >> Accept A Firm Response
+step << Horde
+    .goto 2521,59.9,56.9
+    >>Go north along the road toward the Shrine of Akir and confront |cRXP_ENEMY_Belathaan Brightwish|r
+    .complete 93746,1
+    .mob Belathaan Brightwish
+step << Horde
+    .goto 2521,59.1,79.8
+    .target Ayessa Dawnsinger
+    .turnin 93746 >> Turn in A Firm Response
+    .accept 93740 >> Accept Blood for Blood
+    .accept 92871 >> Accept In Service of Zephras
+step
+    .goto 2521,66.1,76.7
+    .target Valennia Stormfist
+    .turnin 92860 >> Turn in In Service of Zephras << Alliance
+    .turnin 92871 >> Turn in In Service of Zephras << Horde
+    .accept 93320 >> Accept Tower Defense
+step
+    .goto 2521,69.7,67.1
+    .target Yorana Windyreed
+    >>Go north-east to the eastern watchtower
+    .turnin 93320 >> Turn in Tower Defense
+    .accept 92642 >> Accept Disrupting Logistics
+    .accept 92645 >> Accept Breaking the Breaker
+step
+    .goto 2521,66.0,67.0
+    >>Kill |cRXP_ENEMY_Al'Aketh Healers|r and |cRXP_ENEMY_Brawlers|r, then |cRXP_ENEMY_Commander Belguilos|r. Pull the commander alone
+    .complete 92642,1
+    .complete 92642,2
+    .complete 92645,1
+    .mob Al'Aketh Healer
+    .mob Al'Aketh Brawler
+    .mob Commander Belguilos
+step
+    .goto 2521,69.7,67.1
+    .target Yorana Windyreed
+    .turnin 92642 >> Turn in Disrupting Logistics
+    .turnin 92645 >> Turn in Breaking the Breaker
+    .accept 92880 >> Accept Return to Valanaar
+step
+    .goto 2521,66.1,76.7
+    .target Valennia Stormfist
+    .turnin 92880 >> Turn in Return to Valanaar
+    .accept 92881 >> Accept The High Elder's Request
+step
+    .goto 2521,66.2,76.5
+    .target Talaanis Shadowsong
+    .turnin 92881 >> Turn in The High Elder's Request
+    .accept 92643 >> Accept The Turncoat
+step
+    .goto 2521,56.8,61.1
+    .target Fendaal Windstone
+    >>Go north-west. Talk to |cRXP_FRIENDLY_Fendaal Windstone|r
+    .accept 98512 >> Accept Al'Aketh Assassins
+step
+    .goto 2521,56.3,59.2
+    >>Find the cultist turncoat in the house and take the glowing crystal from the |cRXP_PICK_Dead Cultist|r. Kill |cRXP_ENEMY_Al'Aketh Assassins|r around here
+    .complete 92643,1
+    .turnin 92643 >> Turn in The Turncoat
+    .accept 92644 >> Accept Unfortunate News
+    .complete 98512,1
+    .mob Al'Aketh Assassin
+step
+    .goto 2521,56.8,61.1
+    .target Fendaal Windstone
+    .turnin 98512 >> Turn in Al'Aketh Assassins
+step
+    .goto 2521,61.8,39.1
+    .target Elegael Thornpaw
+    >>Go north into Shadowgale Forest to |cRXP_FRIENDLY_Elegael Thornpaw|r
+    .turnin 94484 >> Turn in Unnerving Silence
+    .accept 94493 >> Accept A Sacrifice in Vain
+    .turnin 94493 >> Turn in A Sacrifice in Vain
+    .accept 94485 >> Accept Tears of the Lady
+    .accept 94486 >> Accept Feathers for Binding
+    .accept 94487 >> Accept Unwanted and Unworthy
+step
+    .goto 2521,54.0,38.9
+    .target Strange Hermit
+    >>Find the |cRXP_FRIENDLY_Strange Hermit|r to the west
+    .accept 93159 >> Accept The Strange Hermit
+    .turnin 93159 >> Turn in The Strange Hermit
+    .accept 93160 >> Accept The Forest's Bounty
+    .accept 93172 >> Accept Free the Hollows
+step
+    .goto 2521,58.0,38.0
+    >>Across Shadowgale Forest: kill |cRXP_ENEMY_Shadowgale Shrieklings|r (feathers and talons), destroy |cRXP_ENEMY_Wind Hollows|r, gather |cRXP_PICK_Shadowgale Acorns|r and |cRXP_PICK_Lady's Tear Moss|r
+    .complete 94486,1
+    .complete 92741,1 << Alliance
+    .complete 93736,1 << Horde
+    .complete 93172,1
+    .complete 93160,1
+    .complete 94485,1
+    .mob Shadowgale Shriekling
+    .mob Wind Hollow
+step
+    .goto 2521,57.5,32.0
+    >>In the ruins of Ban'aethal: loot |cRXP_PICK_Abandoned Belongings|r and find Resaan
+    .complete 94896,1
+    .complete 94897,1
+step
+    .goto 2521,63.0,38.0
+    >>Kill |cRXP_ENEMY_Al'Aketh Footsoldiers|r and |cRXP_ENEMY_Stormchasers|r for |cRXP_LOOT_Bloodied Heirlooms|r
+    .complete 94487,1
+    .complete 93740,1 << Horde
+    .mob Al'Aketh Footsoldier
+    .mob Al'Aketh Stormchaser
+step
+    .goto 2521,54.0,38.9
+    .target Strange Hermit
+    .turnin 93160 >> Turn in The Forest's Bounty
+    .turnin 93172 >> Turn in Free the Hollows
+step
+    .goto 2521,61.8,39.1
+    .target Elegael Thornpaw
+    .turnin 94485 >> Turn in Tears of the Lady
+    .turnin 94486 >> Turn in Feathers for Binding
+    .turnin 94487 >> Turn in Unwanted and Unworthy
+    .accept 94488 >> Accept The Ties That Bind
+    .accept 94489 >> Accept The Wounds of Betrayal
+step
+    .goto 2521,66.0,36.0
+    >>Kill |cRXP_ENEMY_Commander Haalien|r. Pull his guards first
+    .complete 94488,1
+    .mob Commander Haalien
+step
+    .goto 2521,62.0,40.0
+    >>Enter the Nightfang Den. Heal 7 druids and find Jorel Windsinger
+    .complete 94489,1
+    .complete 94489,2
+step
+    .goto 2521,61.8,39.1
+    .target Elegael Thornpaw
+    .turnin 94488 >> Turn in The Ties That Bind
+    .turnin 94489 >> Turn in The Wounds of Betrayal
+    .accept 94490 >> Accept Ripped Missive
+    .turnin 94490 >> Turn in Ripped Missive
+    .accept 94491 >> Accept The Fate of the Den
+step
+    .hs >> Hearth to Valanaar
+step
+    .goto 2521,66.2,76.5
+    .target Talaanis Shadowsong
+    >>Turn in everything in Valanaar
+    .turnin 92644 >> Turn in Unfortunate News
+    .accept 94568 >> Accept The Cult's True Plans
+    .complete 94568,1
+    .turnin 94568 >> Turn in The Cult's True Plans
+    .accept 92640 >> Accept Desperate Times
+    .target +Iaadaria Bitterwind
+    .turnin 92741 >> Turn in Unwelcome Visitors << Alliance
+    .target +Endaria Mistgaze
+    .turnin 93736 >> Turn in Unwelcome Spirits << Horde
+    .target +Ayessa Dawnsinger
+    .turnin 93740 >> Turn in Blood for Blood << Horde
+    .target +Lotheluum Starbreeze
+    .turnin 94491 >> Turn in The Fate of the Den
+    .target +Ealaane Nimbuswalker
+    .turnin 94896 >> Turn in Aid For The Refugees
+    .turnin 94897 >> Turn in The Fate of a Loved One
+step
+    .goto 2521,66.1,76.7
+    .target Valennia Stormfist
+    .complete 92640,1
+    .turnin 92640 >> Turn in Desperate Times
+    .accept 93065 >> Accept Prepare for Battle
+step
+    .goto 2521,61.1,70.9
+    .target Valennia Stormfist
+    .turnin 93065 >> Turn in Prepare for Battle
+    .accept 92947 >> Accept Making Our Move
+step
+    .goto 2521,61.5,51.0
+    >>Fight north to the Shrine of Akir. Kill |cRXP_ENEMY_Al'Aketh Guardians|r, |cRXP_ENEMY_Spiritcallers|r and |cRXP_ENEMY_Blademasters|r one at a time
+    .complete 92947,1
+    .complete 92947,2
+    .complete 92947,3
+    .mob Al'Aketh Guardian
+    .mob Al'Aketh Spiritcaller
+    .mob Al'Aketh Blademaster
+step
+    .goto 2521,63.8,50.5
+    .target Hyusaa Quickbreeze
+    .turnin 92947 >> Turn in Making Our Move
+    .accept 93958 >> Accept The Inner Sanctum
+step
+    .goto 2521,65.2,50.4
+    .target Valennia Stormfist
+    .turnin 93958 >> Turn in The Inner Sanctum
+    .accept 93835 >> Accept Confront Lorthuna << Alliance
+    .accept 92646 >> Accept Confront Lorthuna << Horde
+step
+    .goto 2521,65.2,50.4
+    >>Take the portal to the Rohashi Spires and join the confrontation with Lorthuna. Your allies do most of the fighting
+    .complete 93835,1 << Alliance
+    .complete 92646,1 << Horde
+step << Alliance
+    .goto 2521,66.6,79.9
+    .target Elaadrin Evengale
+    .turnin 93835 >> Turn in Confront Lorthuna
+    .accept 94369 >> Accept The Fate of Zephras
+step << Alliance
+    .goto 2521,66.2,76.5
+    .target Talaanis Shadowsong
+    .turnin 94369 >> Turn in The Fate of Zephras
+    .accept 93089 >> Accept What Comes Next
+step << Alliance
+    .goto 2521,66.6,79.9
+    .target Elaadrin Evengale
+    >>Tell |cRXP_FRIENDLY_Elaadrin Evengale|r you are ready to leave Zephras Isle, then listen to her story before the timer ends
+    .turnin 93089 >> Turn in What Comes Next
+    .accept 94946 >> Accept The Magical City of Dalaran
+    .accept 92709 >> Accept A Grand Adventure
+    .complete 92709,1
+    .turnin 92709 >> Turn in A Grand Adventure
+step << Alliance
+    .trainer >> Train your class spells before leaving the island
+step << Alliance
+    .goto 2521,65.8,83.4
+    >>Take the zeppelin from the south dock to Dalaran. |cRXP_WARN_Do not jump off early|r
+    .zone Alterac Mountains >> Arrive in Dalaran
+step << Alliance
+    .goto 1416,12.3,56.3
+    .target Denaaris Stargale
+    >>Talk to |cRXP_FRIENDLY_Denaaris Stargale|r on the landing platform, then click the Skyborne |cRXP_PICK_Portal|r to Stormwind
+    .turnin 94946 >> Turn in The Magical City of Dalaran
+    .accept 94947 >> Accept Welcome to Azeroth
+    .complete 94947,1
+step << Alliance
+    .goto 1453,80.2,38.4
+    .target Highlord Bolvar Fordragon
+    >>In Stormwind Keep, talk to |cRXP_FRIENDLY_Highlord Bolvar Fordragon|r
+    .turnin 94947 >> Turn in Welcome to Azeroth
+step << Horde
+    .goto 2521,59.1,79.8
+    .target Ayessa Dawnsinger
+    .turnin 92646 >> Turn in Confront Lorthuna
+    .accept 93836 >> Accept The Fate of Zephras
+step << Horde
+    .goto 2521,66.2,76.5
+    .target Talaanis Shadowsong
+    .turnin 93836 >> Turn in The Fate of Zephras
+    .accept 93090 >> Accept What Comes Next
+step << Horde
+    .goto 2521,59.1,79.8
+    .target Ayessa Dawnsinger
+    >>Tell |cRXP_FRIENDLY_Ayessa Dawnsinger|r you are ready to leave Zephras Isle
+    .turnin 93090 >> Turn in What Comes Next
+    .accept 95349 >> Accept The Earthen Ring
+step << Horde
+    .trainer >> Train your class spells before leaving the island
+step << Horde
+    #completewith next
+    >>Take the skycutter ship from Zephras Isle to Mulgore
+step << Horde
+    .goto 1412,33.4,22.6
+    .target Alaana Stormwalker
+    >>In north-west Mulgore, talk to |cRXP_FRIENDLY_Alaana Stormwalker|r
+    .turnin 95349 >> Turn in The Earthen Ring
+step << Horde
+    #completewith next
+    .zone Thunder Bluff >> Go south-east into Thunder Bluff and ride a lift up
+step << Horde
+    .goto 1456,47.0,49.8
+    .target Tal
+    >>Get the Thunder Bluff flight path and train your class spells
+    .fp Thunder Bluff >> Get the Thunder Bluff flight path
+step << Horde
+    #completewith next
+    .zone The Barrens >> Leave Mulgore through the east gate and follow the road to the Crossroads. |cRXP_WARN_Stay on the road - the Barrens mobs beside it are 10-14|r
+step << Horde
+    .goto 1413,51.5,30.3
+    .target Devrak
+    .fp Crossroads >> Get the Crossroads flight path

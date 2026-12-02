@@ -1,0 +1,124 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 20-30
+#name 22-24 The Barrens (Part 5)
+#displayname 21-22 The Barrens (Part 5)
+#next 22-23 Stonetalon & Southern Barrens
+
+step
+    .goto 1413,44.4,59.1
+    .target Omusa Thunderhorn
+    >>At Camp Taurajo, fly to Ratchet
+    .fly Ratchet >> Fly to Ratchet
+step
+    .goto 1413,62.4,37.6
+    .target Mebok Mizzyrix
+    >>In Ratchet, talk to |cRXP_FRIENDLY_Mebok Mizzyrix|r and |cRXP_FRIENDLY_Wharfmaster Dizzywig|r
+    .turnin 1069 >> Turn in Deepmoss Spider Eggs
+    .target +Wharfmaster Dizzywig
+    .accept 896 >> Accept Miner's Fortune
+    .target +Captain Thalo'thas Brightsun
+    .accept 891 >> Accept The Guns of Northwatch
+step
+    .goto 1413,63.1,37.2
+    .target Bragok
+    .fly Crossroads >> Fly to the Crossroads
+step
+    .goto 1413,52.0,31.6
+    .target Mankrik
+    >>At the Crossroads, talk to |cRXP_FRIENDLY_Mankrik|r, |cRXP_FRIENDLY_Darsok Swiftdagger|r and |cRXP_FRIENDLY_Gazrog|r
+    .accept 899 >> Accept Consumed by Hatred
+    .target +Darsok Swiftdagger
+    .accept 876 >> Accept Serena Bloodfeather
+    .target +Gazrog
+    .accept 3281 >> Accept Stolen Silver
+step
+    .goto 1413,51.9,29.9
+    .home >> Set your Hearthstone at the Crossroads
+step
+    .goto 1413,39.2,12.2
+    >>Ride north-west to the Witchwing harpy cliffs. Kill |cRXP_ENEMY_Serena Bloodfeather|r (20) for her head. |cRXP_WARN_Clear the harpies (16-18) around her first and fight her alone|r
+    .complete 876,1
+    .mob Serena Bloodfeather
+step
+    .goto 1413,42.0,11.4
+    .target Walton
+    >>Go east to |cRXP_FRIENDLY_Walton|r's camp
+    .accept 95508 >> Accept Unwelcome Guests
+step
+    .goto 1413,42.0,11.4
+    >>Help |cRXP_FRIENDLY_Walton|r fight off |cRXP_ENEMY_Terry Longdrink|r (19) and his |cRXP_ENEMY_Kul Tiras Marines|r (16-17). Kill the marines first if more than one comes at you
+    .complete 95508,1
+    .mob Terry Longdrink
+    .mob Kul Tiras Marine
+step
+    .goto 1413,42.0,11.4
+    .target Walton
+    .turnin 95508 >> Turn in Unwelcome Guests
+step
+    .goto 1413,60.8,4.0
+    >>Ride north-east to the Sludge Fen. Kill |cRXP_ENEMY_Venture Co. Enforcers|r and |cRXP_ENEMY_Overseers|r (14-18) until one drops the |cRXP_LOOT_Cats Eye Emerald|r. |cRXP_WARN_Boss Copperplug (19) is in the middle of the camp - pull him alone if you meet him|r
+    .complete 896,1
+    .mob Venture Co. Enforcer
+    .mob Venture Co. Overseer
+step
+    .goto 1413,51.6,30.9
+    .target Darsok Swiftdagger
+    >>Ride south back to the Crossroads
+    .turnin 876 >> Turn in Serena Bloodfeather
+    .accept 1060 >> Accept Letter to Jin'Zil
+    +|cRXP_WARN_Keep Letter to Jin'Zil - it is a delivery to Malaka'jin in southern Stonetalon, done in a later part|r
+step
+    .goto 1413,58.0,53.9
+    >>Ride south-east, past the Stagnant Oasis, to the raptor grounds west of Northwatch Hold. Loot the |cRXP_PICK_Stolen Silver|r chest
+    .complete 3281,1
+step
+    .goto 1413,61.0,55.0
+    >>Go east into Northwatch Hold. Kill |cRXP_ENEMY_Theramore Marines|r and |cRXP_ENEMY_Preservers|r (15-17) for |cRXP_LOOT_Theramore Medals|r, and kill |cRXP_ENEMY_Cannoneer Whessan|r (19, west tower), |cRXP_ENEMY_Captain Fairmount|r (20) and |cRXP_ENEMY_Cannoneer Smythe|r (19, east tower). |cRXP_WARN_A group of level 55 Theramore Elites stands in the south-east corner of the hold (63-64,58-59) - stay out of that corner|r
+    .complete 891,1
+    .complete 891,2
+    .complete 891,3
+    .complete 891,4
+    .mob Theramore Marine
+    .mob Theramore Preserver
+    .mob Captain Fairmount
+    .mob Cannoneer Whessan
+    .mob Cannoneer Smythe
+step
+    .goto 1413,62.0,55.0
+    .target Gilthares Firebough
+    >>In the hold's prison, talk to |cRXP_FRIENDLY_Gilthares Firebough|r and escort him north to Ratchet. Marines ambush you on the way - kill them before they reach him
+    .accept 898 >> Accept Free From the Hold
+    .complete 898,1
+step
+    .goto 1413,63.4,38.5
+    .target Wharfmaster Dizzywig
+    >>In Ratchet, talk to |cRXP_FRIENDLY_Wharfmaster Dizzywig|r and |cRXP_FRIENDLY_Captain Thalo'thas Brightsun|r
+    .turnin 896 >> Turn in Miner's Fortune
+    .target +Captain Thalo'thas Brightsun
+    .turnin 891 >> Turn in The Guns of Northwatch
+    .turnin 898 >> Turn in Free From the Hold
+step
+    .hs >> Hearth to the Crossroads
+step
+    .goto 1413,51.9,30.3
+    .target Gazrog
+    .turnin 3281 >> Turn in Stolen Silver
+step
+    .goto 1413,47.5,52.5
+    >>Ride south along the road towards Camp Taurajo. Kill |cRXP_ENEMY_Bristleback Quilboar|r (16-20) in the camps on both sides of the road for |cRXP_LOOT_Bristleback Quilboar Tusks|r. |cRXP_WARN_Pull one at a time; Geomancers cast from range|r
+    .complete 899,1
+    .mob Bristleback Hunter
+    .mob Bristleback Water Seeker
+    .mob Bristleback Thornweaver
+    .mob Bristleback Geomancer
+step
+    .goto 1413,52.0,31.6
+    .target Mankrik
+    >>Return to the Crossroads
+    .turnin 899 >> Turn in Consumed by Hatred
+step
+    .trainer >> If you have new class spells, train them in Orgrimmar or Thunder Bluff when you next pass through

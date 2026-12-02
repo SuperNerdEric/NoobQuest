@@ -1,0 +1,164 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 20-30
+#name 27-29 Hillsbrad, Ashenvale & Needles
+#displayname 27-29 Hillsbrad, Ashenvale & Needles
+#next 28-30 Needles, Hillsbrad & Freewind
+
+step
+    #completewith next
+    +|cRXP_WARN_Third Hillsbrad visit. Same rules: stay off the Southshore-Tarren Mill road (roughly x 49-55) and away from Southshore; cross the road only at its northern end, near 51,27.|r
+step
+    .goto 1456,47.0,49.8
+    .target Tal
+    >>Ride back up to Thunder Bluff
+    .fly Orgrimmar >> Fly to Orgrimmar
+step
+    #completewith next
+    .zone Tirisfal Glades >> Take the zeppelin from the tower outside Orgrimmar to Tirisfal Glades, then enter the Undercity
+step
+    .goto 1458,63.2,48.6
+    .target Michael Garrett
+    .fly Tarren Mill >> In the Undercity, fly to Tarren Mill
+step
+    .goto 1424,61.4,19.1
+    .target Apothecary Lydon
+    >>Talk to |cRXP_FRIENDLY_Apothecary Lydon|r and read the |cRXP_PICK_Dangerous!|r poster
+    .accept 509 >> Accept Elixir of Agony
+    .accept 567 >> Accept Dangerous!
+step
+    .goto 1424,62.8,19.0
+    .home >> Set your Hearthstone at Tarren Mill
+step
+    .goto 1424,64.4,61.3
+    >>Ride south, staying EAST of the road, to the Mudsnout gnoll camp. Pick |cRXP_PICK_Mudsnout Blossoms|r. Kill the |cRXP_ENEMY_Mudsnout Gnolls|r (26-27) and |cRXP_ENEMY_Shamans|r (27-28) around them one at a time. |cRXP_WARN_Feral Mountain Lions (27-28) roam the hills here; Ro'Bark (28, rare) wanders the camp|r
+    .complete 509,1
+    .mob Mudsnout Gnoll
+    .mob Mudsnout Shaman
+step
+    .hs >> Hearth to Tarren Mill
+step
+    .goto 1424,61.4,19.1
+    .target Apothecary Lydon
+    .turnin 509 >> Turn in Elixir of Agony
+    .accept 513 >> Accept Elixir of Agony
+step
+    #completewith Wilkes
+    .goto 1424,51.0,27.0,20 >> Ride south-west, crossing the Southshore road quickly at its northern end
+step
+    #label Wilkes
+    .goto 1424,32.6,39.8
+    >>At the farms, kill |cRXP_ENEMY_Citizen Wilkes|r (25) among the farm buildings
+    .complete 567,2
+    .mob Citizen Wilkes
+step
+    .goto 1424,35.9,46.6
+    >>Go south to the fields. Kill |cRXP_ENEMY_Farmer Kalaba|r (25)
+    .complete 567,4
+    .mob Farmer Kalaba
+step
+    .goto 1424,29.5,42.4
+    >>Go west into Hillsbrad town. Kill |cRXP_ENEMY_Clerk Horrace Whitesteed|r (26). |cRXP_WARN_Clear the Councilmen and Footmen (25-26) around him one at a time. Magistrate Burnside (30) is in the town hall next door - do not pull him|r
+    .complete 567,1
+    .mob Clerk Horrace Whitesteed
+step
+    .xp 28 >> Miner Hackett is level 29. Be level 28 first - if you are short, kill |cRXP_ENEMY_Hillsbrad Miners|r (26-27) outside the Azurelode Mine entrance, one at a time
+    .goto 1424,31.0,50.0
+    .mob Hillsbrad Miner
+step
+    .goto 1424,31.8,52.7
+    >>Go south to the Azurelode Mine. Kill |cRXP_ENEMY_Miner Hackett|r (29). |cRXP_WARN_Kill the Miners (26-27) and Foremen (27-28) between you and him one at a time. Foreman Bonds (30) is deeper in - do not go past Hackett|r
+    .complete 567,3
+    .mob Miner Hackett
+step
+    .hs >> Hearth to Tarren Mill
+step
+    .goto 1424,62.3,20.4
+    .target High Executor Darthalia
+    .turnin 567 >> Turn in Dangerous!
+step
+    .goto 1424,60.1,18.6
+    .target Zarise
+    .fly Undercity >> Fly to the Undercity
+step
+    .goto 1458,48.8,69.3
+    .target Master Apothecary Faranell
+    >>Go to the Apothecarium. Talk to |cRXP_FRIENDLY_Master Apothecary Faranell|r
+    .turnin 513 >> Turn in Elixir of Agony
+    +|cRXP_WARN_Skip the next Elixir of Agony for now - it needs Torn Fin murlocs (31-32) on the Hillsbrad coast|r
+step
+    #completewith next
+    .zone Durotar >> Take the zeppelin from the tower west of the Undercity to Orgrimmar
+step
+    .goto 1454,45.1,63.9
+    .target Doras
+    .fly Sun Rock >> Fly to Sun Rock Retreat
+step
+    .goto 1442,45.9,60.4
+    .target Braelyn Firehand
+    >>Talk to |cRXP_FRIENDLY_Braelyn Firehand|r
+    .accept 1088 >> Accept Ordanus
+step
+    .goto 1442,45.1,59.8
+    .target Tharm
+    .fly Splintertree >> Fly to Splintertree Post
+step
+    .goto 1440,62.0,51.4
+    >>Ride west along the road, then north into Raynewood Retreat. Kill |cRXP_ENEMY_Keeper Ordanus|r (29) at the top of the retreat and take his head. |cRXP_WARN_Clear the Laughing Sisters (24-25) and Cenarion Protectors (25-27) on the way up one at a time, then fight Ordanus alone at full health|r
+    .complete 1088,1
+    .mob Keeper Ordanus
+step
+    .goto 1440,73.2,61.6
+    .target Vhulgra
+    .fly Sun Rock >> Ride back to Splintertree Post and fly to Sun Rock Retreat
+step
+    .goto 1442,45.9,60.4
+    .target Braelyn Firehand
+    .turnin 1088 >> Turn in Ordanus
+    +|cRXP_WARN_Skip The Den - the Talon Den is full of elite druids and dryads (25-29)|r
+step
+    .goto 1442,45.1,59.8
+    .target Tharm
+    .fly Camp Taurajo >> Fly to Camp Taurajo
+step
+    .goto 1413,45.1,57.7
+    .target Tatternack Steelforge
+    .accept 1153 >> Accept A New Ore Sample
+step
+    .goto 1413,44.5,59.1
+    .target Omusa Thunderhorn
+    .fly Freewind Post >> Fly to Freewind Post
+step
+    .goto 1441,46.1,51.5
+    .home >> Set your Hearthstone at Freewind Post
+step
+    .goto 1441,45.7,50.7
+    .target Cliffwatcher Longhorn
+    .accept 5064 >> Accept Grimtotem Spying
+step
+    .goto 1441,38.1,26.9
+    >>Ride north along the road and up to Darkcloud Pinnacle. Kill |cRXP_ENEMY_Arnak Grimtotem|r (29) at the top. |cRXP_WARN_Clear the Grimtotem (25-28) around him first and fight him alone|r
+    .complete 5147,1
+    .mob Arnak Grimtotem
+step
+    .goto 1441,39.3,41.5
+    >>Go south-west to the Grimtotem camps. Open the three |cRXP_PICK_Document Chests|r: here, at 33.8,40.0 and at 31.8,32.6. Clear the Grimtotem (25-28) around each chest one at a time. |cRXP_WARN_During the Shaman ritual event, level 38-40 elementals appear in this area - if you see them, leave and come back later|r
+    .complete 5064,1
+    .complete 5064,2
+    .complete 5064,3
+step
+    .goto 1441,28.2,31.0
+    >>Ride west towards Whitereach Post. Kill |cRXP_ENEMY_Gravelsnout Diggers|r (28-29) around the kobold tunnels until one drops an |cRXP_LOOT_Unrefined Ore Sample|r. Pull one at a time
+    .complete 1153,1
+    .mob Gravelsnout Digger
+step
+    .hs >> Hearth to Freewind Post
+step
+    .goto 1441,45.7,50.7
+    .target Cliffwatcher Longhorn
+    .turnin 5147 >> Turn in WANTED: Arnak Grimtotem
+    .turnin 5064 >> Turn in Grimtotem Spying
+    +|cRXP_WARN_Keep A New Ore Sample - turn it in at Camp Taurajo when you next fly through|r

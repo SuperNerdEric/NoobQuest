@@ -1,0 +1,107 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 20-30
+#name 25-26 Hillsbrad Foothills
+#displayname 25-26 Hillsbrad Foothills (Part 2)
+#next 26-27 Ashenvale, Needles & Barrens
+
+step
+    #completewith next
+    +|cRXP_WARN_Second Hillsbrad visit. Same rules as before: stay off the Southshore-Tarren Mill road (roughly x 49-55), never go near Southshore, and get out of the way if level 55 Southshore Defenders march up the road.|r
+step
+    .goto 1413,51.5,30.3
+    .target Devrak
+    .fly Orgrimmar >> At the Crossroads, fly to Orgrimmar
+step
+    #completewith next
+    .zone Tirisfal Glades >> Take the zeppelin from the tower outside Orgrimmar to Tirisfal Glades, then enter the Undercity
+step
+    .goto 1458,63.2,48.6
+    .target Michael Garrett
+    .fly Tarren Mill >> In the Undercity, fly to Tarren Mill
+step
+    .goto 1424,62.3,20.4
+    .target High Executor Darthalia
+    >>Talk to |cRXP_FRIENDLY_High Executor Darthalia|r and |cRXP_FRIENDLY_Apothecary Lydon|r
+    .accept 528 >> Accept Battle of Hillsbrad
+    .accept 98094 >> Accept Scout Support
+    .target +Apothecary Lydon
+    .accept 501 >> Accept Elixir of Pain
+step
+    .goto 1424,62.8,19.0
+    .home >> Set your Hearthstone at Tarren Mill
+step
+    #completewith Peasants
+    .goto 1424,51.0,27.0,20 >> Ride south-west, crossing the Southshore road quickly at its northern end
+step
+    #completewith Peasants
+    >>Kill |cRXP_ENEMY_Starving Mountain Lions|r (23-24) west of the road for |cRXP_LOOT_Mountain Lion Blood|r. Do not chase them back towards the road
+    .complete 501,1
+    .mob Starving Mountain Lion
+step
+    #label Peasants
+    .goto 1424,33.4,44.5
+    >>In the southern fields of the Hillsbrad farms, kill |cRXP_ENEMY_Hillsbrad Peasants|r (24-25). |cRXP_WARN_Footmen (25-26) patrol here - pull them alone. Do not go east of the fields|r
+    .complete 528,1
+    .mob Hillsbrad Peasant
+step
+    .goto 1424,40.0,36.0
+    >>Finish the |cRXP_LOOT_Mountain Lion Blood|r on the |cRXP_ENEMY_Starving Mountain Lions|r (23-24) between the farms and the yeti caves. |cRXP_WARN_Stay west of x=46 and out of the yeti caves to the north (level 30)|r
+    .complete 501,1
+    .mob Starving Mountain Lion
+step
+    .hs >> Hearth to Tarren Mill
+step
+    .goto 1424,62.3,20.4
+    .target High Executor Darthalia
+    .turnin 528 >> Turn in Battle of Hillsbrad
+    .accept 529 >> Accept Battle of Hillsbrad
+    .target +Apothecary Lydon
+    .turnin 501 >> Turn in Elixir of Pain
+    .accept 502 >> Accept Elixir of Pain
+step
+    #completewith Smithy
+    .goto 1424,51.0,27.0,20 >> Ride back south-west to the farms, crossing the road quickly again
+step
+    .goto 1424,32.7,35.3
+    .target Stanley
+    >>At the northern farmhouse, find |cRXP_FRIENDLY_Stanley|r the dog and feed him the Elixir of Pain
+    .turnin 502 >> Turn in Elixir of Pain
+step
+    #label Smithy
+    .goto 1424,32.0,45.5
+    >>Go to the blacksmith in the southern farms. Kill 4 |cRXP_ENEMY_Hillsbrad Apprentice Blacksmiths|r (24-25) and |cRXP_ENEMY_Blacksmith Verringtan|r (26), and take the |cRXP_PICK_Shipment of Iron|r. |cRXP_WARN_Verringtan is one level above you at 25 - kill the apprentices first, then fight him alone at full health|r
+    .complete 529,1
+    .complete 529,2
+    .complete 529,3
+    .mob Hillsbrad Apprentice Blacksmith
+    .mob Blacksmith Verringtan
+step
+    .hs >> Hearth to Tarren Mill
+step
+    .goto 1424,62.3,20.4
+    .target High Executor Darthalia
+    .turnin 529 >> Turn in Battle of Hillsbrad
+    +|cRXP_WARN_Skip the next Battle of Hillsbrad - Magistrate Burnside is level 30, near Southshore|r
+step
+    .goto 1424,64.0,53.8
+    .target Deathstalker Masoj
+    >>Ride south-east out of Tarren Mill, staying east of the road, to |cRXP_FRIENDLY_Deathstalker Masoj|r north of Dun Garok
+    .turnin 98094 >> Turn in Scout Support
+    +|cRXP_WARN_Skip Valuable Vantages - one of its peaks is in Alterac with level 33-34 lions|r
+step
+    .hs >> Hearth to Tarren Mill
+step
+    .goto 1424,60.1,18.6
+    .target Zarise
+    .fly Undercity >> Fly to the Undercity
+step
+    #completewith next
+    .zone Durotar >> Take the zeppelin from the tower west of the Undercity to Orgrimmar
+step
+    .goto 1454,45.1,63.9
+    .target Doras
+    .fly Thunder Bluff >> Fly to Thunder Bluff

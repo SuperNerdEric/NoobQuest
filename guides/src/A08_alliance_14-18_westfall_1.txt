@@ -1,0 +1,185 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 12-20
+#name 14-16 Westfall (Safe)
+#displayname 14-16 Westfall (Part 1)
+#next 16-18 Redridge Mountains (Safe)
+
+step
+    #completewith next
+    .zone Westfall >> Leave Stormwind through the main gate and follow the road south-west through Elwynn into Westfall
+step
+    .goto 1436,60.0,19.4
+    .target Farmer Furlbrow
+    >>Talk to |cRXP_FRIENDLY_Farmer Furlbrow|r and |cRXP_FRIENDLY_Verna Furlbrow|r at their wagon just inside Westfall
+    .accept 64 >> Accept The Forgotten Heirloom
+    .accept 36 >> Accept Westfall Stew
+    .accept 151 >> Accept Poor Old Blanchy
+    .target +Verna Furlbrow
+step
+    #completewith Oats
+    >>Loot |cRXP_PICK_Sacks of Oats|r you pass in the fields
+    .complete 151,1
+step
+    #completewith Oats
+    .use 1972 >>If you loot the |cRXP_LOOT_Westfall Deed|r, use it to start Furlbrow's Deed
+    .collect 1972,1,184,1
+    .accept 184 >> Accept Furlbrow's Deed
+step
+    .goto 1436,56.4,30.5
+    .target Salma Saldean
+    >>Talk to |cRXP_FRIENDLY_Salma Saldean|r, |cRXP_FRIENDLY_Farmer Saldean|r and |cRXP_FRIENDLY_Ozwin Ironsprocket|r at Saldean's Farm
+    .turnin 36 >> Turn in Westfall Stew
+    .accept 38 >> Accept Westfall Stew
+    .accept 22 >> Accept Goretusk Liver Pie
+    .accept 9 >> Accept The Killing Fields
+    .accept 92909 >> Accept Harvesting the Harvesters
+    .target +Farmer Saldean
+    .target +Ozwin Ironsprocket
+step
+    .goto 1436,56.3,47.5
+    .target Gryan Stoutmantle
+    >>Follow the road south to Sentinel Hill. Talk to |cRXP_FRIENDLY_Gryan Stoutmantle|r and |cRXP_FRIENDLY_Captain Danuvin|r at the top of the tower
+    .turnin 109 >> Turn in Report to Gryan Stoutmantle
+    .accept 12 >> Accept The People's Militia
+    .accept 102 >> Accept Patrolling Westfall
+    .target +Captain Danuvin
+step
+    .goto 1436,52.5,53.0
+    .target Alba Fairmoon
+    >>Talk to |cRXP_FRIENDLY_Alba Fairmoon|r at the foot of the hill
+    .accept 92742 >> Accept Testing the Wells
+    .accept 92744 >> Accept Murloc Gills
+step
+    .goto 1436,57.0,47.2
+    .target Quartermaster Lewis
+    .accept 6181 >> Accept A Swift Message
+step
+    .goto 1436,56.5,52.6
+    .target Thor
+    >>Get the flight path from |cRXP_FRIENDLY_Thor|r
+    .turnin 6181 >> Turn in A Swift Message
+    .accept 6281 >> Accept Continue to Stormwind
+    .fp Sentinel Hill >> Get the Sentinel Hill flight path
+step
+    .goto 1436,56.3,47.0
+    +|cRXP_WARN_Sentinel Hill gets Might of Stormwind when Rend's head is turned in. If it is announced in chat, come here and wait for the crier.|r
+step
+    .home >> Set your Hearthstone at the Sentinel Hill inn
+    .goto 1436,52.9,53.6
+step
+    #completewith Golems
+    >>Kill |cRXP_ENEMY_Young Goretusks|r for |cRXP_LOOT_Goretusk Livers|r and |cRXP_LOOT_Goretusk Snouts|r and |cRXP_ENEMY_Young Fleshrippers|r for |cRXP_LOOT_Stringy Vulture Meat|r as you go
+    .complete 22,1
+    .complete 38,1
+    .complete 38,2
+    .mob Young Goretusk
+    .mob Young Fleshripper
+step
+    .goto 1436,46.1,38.1
+    .use 254545 >>Use the |cRXP_LOOT_Well Water Sample Kit|r at the |cRXP_PICK_Molsen Farm Water Well|r
+    .complete 92742,2
+step
+    #label Golems
+    .goto 1436,48.0,32.0,40,0
+    .goto 1436,56.0,36.0
+    >>Kill |cRXP_ENEMY_Harvest Golems|r for |cRXP_LOOT_Golem Isosprings|r. Leave the Harvest Watchers for now
+    .complete 92909,1
+    .mob Harvest Golem
+step
+    .goto 1436,44.0,24.0,40,0
+    .goto 1436,48.0,20.0
+    >>Kill |cRXP_ENEMY_Defias Smugglers|r and |cRXP_ENEMY_Defias Trappers|r around the north farms
+    .complete 12,1
+    .complete 12,2
+    .mob Defias Trapper
+    .mob Defias Smuggler
+step
+    .goto 1436,45.3,20.0
+    >>Enter the |cRXP_PICK_Jangolode Mine|r. Kill |cRXP_ENEMY_Kobold Diggers|r inside the entrance
+    .complete 92745,1
+    .mob Kobold Digger
+    .isOnQuest 92745
+step
+    .goto 1436,49.3,19.3
+    >>Search the |cRXP_PICK_wardrobe|r upstairs in the Furlbrow farmhouse for the pocket watch
+    .complete 64,1
+step
+    .goto 1436,56.6,18.7
+    .use 254545 >>Use the |cRXP_LOOT_Well Water Sample Kit|r at the |cRXP_PICK_Jansen Stead Water Well|r
+    .complete 92742,1
+step
+    .goto 1436,54.0,13.0
+    >>Kill |cRXP_ENEMY_Riverpaw Gnolls|r north of the Jansen Stead for |cRXP_LOOT_Gnoll Paws|r
+    .complete 102,1
+    .mob Riverpaw Gnoll
+step
+    #label Oats
+    .goto 1436,48.0,9.5,40,0
+    .goto 1436,40.0,12.0
+    >>Kill |cRXP_ENEMY_Murloc Coastrunners|r and |cRXP_ENEMY_Murloc Minor Oracles|r along the north coast for |cRXP_LOOT_Longshore Murloc Gills|r and |cRXP_LOOT_Murloc Eyes|r. |cRXP_WARN_Pull murlocs one at a time - they call friends|r
+    .complete 92744,1
+    .complete 38,3
+    .mob Murloc Coastrunner
+    .mob Murloc Minor Oracle
+step
+    .goto 1436,60.0,19.4
+    .target Farmer Furlbrow
+    .turnin 64 >> Turn in The Forgotten Heirloom
+    .turnin 151 >> Turn in Poor Old Blanchy
+    .turnin 184 >> Turn in Furlbrow's Deed
+    .target +Verna Furlbrow
+step
+    .goto 1436,56.0,40.0
+    >>Finish |cRXP_LOOT_Goretusk Livers|r, |cRXP_LOOT_Snouts|r and |cRXP_LOOT_Stringy Vulture Meat|r around the central farms
+    .complete 22,1
+    .complete 38,1
+    .complete 38,2
+    .mob Young Goretusk
+    .mob Young Fleshripper
+step
+    .goto 1436,56.4,30.5
+    .target Salma Saldean
+    .turnin 38 >> Turn in Westfall Stew
+    .turnin 22 >> Turn in Goretusk Liver Pie
+    .isQuestComplete 38
+step
+    .goto 1436,56.4,30.5
+    .target Salma Saldean
+    .turnin 22 >> Turn in Goretusk Liver Pie
+    .isQuestComplete 22
+step
+    .goto 1436,56.3,47.5
+    .target Gryan Stoutmantle
+    >>Return to Sentinel Hill
+    .turnin 12 >> Turn in The People's Militia
+    .turnin 102 >> Turn in Patrolling Westfall
+    .accept 13 >> Accept The People's Militia
+    .target +Captain Danuvin
+    +|cRXP_WARN_Keep The Killing Fields and Harvesting the Harvesters - the Harvest Watchers (14-15) are done on your second Westfall visit|r
+step
+    .goto 1436,52.5,53.0
+    .target Alba Fairmoon
+    .turnin 92742 >> Turn in Testing the Wells
+    .turnin 92744 >> Turn in Murloc Gills
+step
+    .goto 1436,56.5,52.6
+    .target Thor
+    .fly Stormwind >> Fly to Stormwind
+step
+    .goto 1453,77.2,61.0
+    .target Osric Strang
+    >>Talk to |cRXP_FRIENDLY_Osric Strang|r in the Old Town
+    .turnin 6281 >> Turn in Continue to Stormwind
+    .accept 6261 >> Accept Dungar Longdrink
+step
+    .goto 1453,71.3,72.2
+    .target Dungar Longdrink
+    .turnin 6261 >> Turn in Dungar Longdrink
+    .accept 6285 >> Accept Return to Lewis
+    +|cRXP_WARN_Keep Return to Lewis - you deliver it when you fly back to Sentinel Hill later|r
+step
+    .trainer >> Train your class spells in Stormwind

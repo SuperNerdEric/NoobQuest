@@ -1,0 +1,156 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 20-30
+#name 23-25 Stonetalon & Bael Modan
+#displayname 23-24 Stonetalon & Bael Modan
+#next 24-26 Stonetalon & Ashenvale
+
+step
+    .goto 1440,73.2,61.6
+    .target Vhulgra
+    .fly Sun Rock >> At Splintertree Post, fly to Sun Rock Retreat
+step
+    .goto 1442,47.2,61.2
+    .target Maggran Earthbinder
+    >>At Sun Rock Retreat, talk to |cRXP_FRIENDLY_Maggran Earthbinder|r and |cRXP_FRIENDLY_Tsunaman|r
+    .accept 86576 >> Accept Bloodfury Trinkets
+    +|cRXP_WARN_Skip Harpies Threaten - it needs Slayers and Roguefeathers (25-26)|r
+    .target +Tsunaman
+    .accept 6393 >> Accept Elemental War
+step
+    .goto 1442,47.4,58.3
+    .home >> Set your Hearthstone at Sun Rock Retreat
+step
+    .goto 1442,37.0,53.4
+    >>Ride west into the Charred Vale. Kill |cRXP_ENEMY_Rogue Flame Spirits|r (23-24) for |cRXP_LOOT_Incendrites|r. |cRXP_WARN_Blackened Basilisks (23-24) wander here too - pull one at a time|r
+    .complete 6393,1
+    .mob Rogue Flame Spirit
+step
+    .goto 1442,33.3,60.1
+    >>Go south to the harpy roosts. Kill |cRXP_ENEMY_Bloodfury Harpies|r, |cRXP_ENEMY_Ambushers|r (23-24) and |cRXP_ENEMY_Windcallers|r (24-25) for |cRXP_LOOT_Glittering Sunstones|r. |cRXP_WARN_Bloodfury Ripper (26, ELITE) flies around 30.8,61.9 - stay away from her. Do not go south to the Slayers and Roguefeathers (25-26) or the Storm Witches (26-27)|r
+    .complete 86576,1
+    .mob Bloodfury Harpy
+    .mob Bloodfury Ambusher
+    .mob Bloodfury Windcaller
+step
+    .hs >> Hearth to Sun Rock Retreat
+step
+    .goto 1442,47.4,64.2
+    .target Tsunaman
+    .turnin 6393 >> Turn in Elemental War
+    .target +Mor'rogal
+    .turnin 86576 >> Turn in Bloodfury Trinkets
+step
+    .goto 1442,45.1,59.8
+    .target Tharm
+    .fly Camp Taurajo >> Fly to Camp Taurajo
+step
+    .goto 1413,45.1,57.7
+    .target Tatternack Steelforge
+    >>At Camp Taurajo, talk to |cRXP_FRIENDLY_Tatternack Steelforge|r and |cRXP_FRIENDLY_Mangletooth|r
+    .accept 893 >> Accept Weapons of Choice
+    .target +Mangletooth
+    .accept 879 >> Accept Betrayal from Within
+step
+    .goto 1413,44.6,59.5
+    .home >> Set your Hearthstone in Camp Taurajo
+step
+    .goto 1413,45.9,77.0
+    .target Gann Stonespire
+    >>Ride south. Talk to |cRXP_FRIENDLY_Gann Stonespire|r near the road
+    .accept 843 >> Accept Gann's Reclamation
+step
+    .goto 1413,47.6,85.2
+    >>Go south to the Bael Modan dig site. Kill |cRXP_ENEMY_Bael'dun Excavators|r (21-22) and |cRXP_ENEMY_Foremen|r (22-23). |cRXP_WARN_Stay out of the camp with the Soldiers and Riflemen (23-25), and do NOT go south of the dig - Razorfen Kraul's elite quilboar (33-34) are just past it|r
+    .complete 843,1
+    .complete 843,2
+    .mob Bael'dun Excavator
+    .mob Bael'dun Foreman
+step
+    .goto 1413,45.9,77.0
+    .target Gann Stonespire
+    .turnin 843 >> Turn in Gann's Reclamation
+    .accept 846 >> Accept Revenge of Gann
+step
+    .goto 1413,45.1,80.1
+    >>Go to the Razormane camps south-west of Gann. Kill |cRXP_ENEMY_Kuz|r (21) and loot his skull. Kill |cRXP_ENEMY_Razormane Pathfinders|r (20-21) and |cRXP_ENEMY_Stalkers|r (22-23) on the way for the Weapons of Choice items
+    .complete 879,1
+    .mob Kuz
+    .complete 893,1
+    .mob Razormane Stalker
+step
+    .goto 1413,43.8,83.3
+    >>Further south, kill |cRXP_ENEMY_Nak|r (23). Kill |cRXP_ENEMY_Razormane Seers|r (23-24) for the |cRXP_LOOT_Charred Razormane Wand|r. Pull one at a time - Seers cast from range
+    .complete 879,2
+    .mob Nak
+    .complete 893,2
+    .mob Razormane Seer
+step
+    .xp 24 >> Reach level 24 before the next step. If you are short, keep killing Razormane Stalkers and Seers here
+    .mob Razormane Stalker
+    .mob Razormane Seer
+step
+    .goto 1413,49.2,84.2
+    >>Go back east to the Bael'dun camp at the dig site. Kill |cRXP_ENEMY_Bael'dun Soldiers|r (23-24) and |cRXP_ENEMY_Riflemen|r (24-25) for |cRXP_LOOT_Nitroglycerin|r, |cRXP_LOOT_Wood Pulp|r and |cRXP_LOOT_Sodium Nitrate|r. |cRXP_WARN_Work from the edge, avoid the Officers (26) and Prospector Khazgorm (26), and stay north of the dig|r
+    .complete 846,1
+    .complete 846,2
+    .complete 846,3
+    .mob Bael'dun Soldier
+    .mob Bael'dun Rifleman
+step
+    .goto 1413,45.9,77.0
+    .target Gann Stonespire
+    .turnin 846 >> Turn in Revenge of Gann
+    .accept 849 >> Accept Revenge of Gann
+step
+    #optional
+    .xp <25,1
+    .goto 1413,47.3,85.6
+    >>|cRXP_WARN_Level 25+ only:|r blow up the Bael Modan flying machine inside the dig site. Clear the soldiers around it first
+    .complete 849,1
+    --sim skip
+step
+    #optional
+    .goto 1413,45.9,77.0
+    .target Gann Stonespire
+    .turnin 849 >> Turn in Revenge of Gann
+    .isQuestComplete 849
+    --sim skip
+step
+    .goto 1413,41.6,80.3
+    >>Go to the westernmost Razormane camp. Kill |cRXP_ENEMY_Razormane Warfrenzies|r (24-25) on the edge of the camp for the |cRXP_LOOT_Razormane War Shield|r. Pull one at a time. |cRXP_WARN_Hagg Taurenbane (26, rare) wanders the camps - avoid him|r
+    .complete 893,3
+    .mob Razormane Warfrenzy
+step
+    #optional
+    .xp <25,1
+    .goto 1413,40.1,80.5
+    >>|cRXP_WARN_Level 25+ only:|r kill |cRXP_ENEMY_Lok Orcbane|r (25) in the middle of the camp for his skull. Clear around him first and fight him alone. If you are not 25 yet, keep Betrayal from Within - the next part comes back for him
+    .complete 879,3
+    .mob Lok Orcbane
+    --sim skip
+step
+    .hs >> Hearth to Camp Taurajo
+step
+    .goto 1413,45.1,57.7
+    .target Tatternack Steelforge
+    .turnin 893 >> Turn in Weapons of Choice
+step
+    #optional
+    .goto 1413,44.5,59.3
+    .target Mangletooth
+    .turnin 879 >> Turn in Betrayal from Within
+    .accept 906 >> Accept Betrayal from Within
+    .isQuestComplete 879
+    --sim skip
+step
+    #optional
+    .goto 1413,51.5,30.9
+    .target Thork
+    >>Fly to the Crossroads
+    .turnin 906 >> Turn in Betrayal from Within
+    .isOnQuest 906
+    --sim skip

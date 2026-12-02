@@ -1,0 +1,131 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 01-12 Starting Zones
+#name 1-5 Valley of Trials (Orc/Troll)
+#displayname 1-5 Valley of Trials
+#defaultfor Orc/Troll
+#next 5-9 Durotar South (Orc/Troll)
+
+step
+    #completewith next
+    +Safety-first guide: quests are ordered so the monsters you fight are low level for you. Elite quests are marked optional.
+step
+    .goto 1411,43.3,68.5
+    .target Kaltunk
+    .accept 4641 >> Accept Your Place In The World
+step
+    .goto 1411,42.1,68.3
+    .target Gornek
+    >>Talk to |cRXP_FRIENDLY_Gornek|r inside the Den
+    .turnin 4641 >> Turn in Your Place In The World
+    .accept 788 >> Accept Cutting Teeth
+    .accept 97279 >> Accept Wayward Weapons
+step
+    #completewith Boars
+    >>Pick up |cRXP_PICK_Abandoned Training Weapons|r you pass
+    .complete 97279,1
+step
+    #label Boars
+    .goto 1411,45.0,64.5
+    >>Kill |cRXP_ENEMY_Mottled Boars|r east of the Den
+    .complete 788,1
+    .mob Mottled Boar
+step
+    .goto 1411,43.9,65.8
+    >>Finish the |cRXP_PICK_Abandoned Training Weapons|r
+    .complete 97279,1
+step
+    .goto 1411,42.1,68.3
+    .target Gornek
+    .turnin 788 >> Turn in Cutting Teeth
+    .accept 789 >> Accept Sting of the Scorpid
+step
+    .goto 1411,40.5,68.0
+    .target Kzan Thornslash
+    .turnin 97279 >> Turn in Wayward Weapons
+step
+    .goto 1411,42.7,67.2
+    .target Galgar
+    >>Talk to |cRXP_FRIENDLY_Galgar|r, |cRXP_FRIENDLY_Zureetha Fargaze|r and |cRXP_FRIENDLY_Foreman Thazz'ril|r outside the Den
+    .accept 4402 >> Accept Galgar's Cactus Apple Surprise
+    .accept 792 >> Accept Vile Familiars
+    .target +Zureetha Fargaze
+step
+    #completewith Familiars
+    >>Pick |cRXP_PICK_Cactus Apples|r and kill |cRXP_ENEMY_Scorpid Workers|r for their tails
+    .complete 4402,1
+    .complete 789,1
+step
+    .goto 1411,40.6,62.6
+    .target Hana'zua
+    >>Go north-west to the wounded |cRXP_FRIENDLY_Hana'zua|r
+    .accept 790 >> Accept Sarkoth
+step
+    .goto 1411,40.5,66.8
+    >>Kill |cRXP_ENEMY_Sarkoth|r, the big scorpid to the south
+    .complete 790,1
+    .mob Sarkoth
+step
+    .goto 1411,40.6,62.6
+    .target Hana'zua
+    .turnin 790 >> Turn in Sarkoth
+    .accept 804 >> Accept Sarkoth
+step
+    #label Familiars
+    .goto 1411,45.0,56.0
+    >>Go north. Kill |cRXP_ENEMY_Vile Familiars|r around the cave
+    .complete 792,1
+    .mob Vile Familiar
+step
+    .goto 1411,44.0,62.0
+    >>Finish |cRXP_LOOT_Scorpid Worker Tails|r and |cRXP_PICK_Cactus Apples|r on the way back
+    .complete 789,1
+    .complete 4402,1
+    .mob Scorpid Worker
+step
+    .goto 1411,42.1,68.3
+    .target Gornek
+    .turnin 789 >> Turn in Sting of the Scorpid
+    .turnin 804 >> Turn in Sarkoth
+step
+    .goto 1411,42.7,67.2
+    .target Galgar
+    .turnin 4402 >> Turn in Galgar's Cactus Apple Surprise
+    .target +Zureetha Fargaze
+    .turnin 792 >> Turn in Vile Familiars
+    .accept 794 >> Accept Burning Blade Medallion
+    .target +Foreman Thazz'ril
+    .accept 5441 >> Accept Lazy Peons
+step
+    .goto 1411,44.0,66.0
+    >>Hit sleeping |cRXP_FRIENDLY_Lazy Peons|r around the valley with the |cRXP_LOOT_Foreman's Blackjack|r
+    .complete 5441,1
+step
+    .goto 1411,44.6,68.7
+    .target Foreman Thazz'ril
+    .turnin 5441 >> Turn in Lazy Peons
+    .accept 6394 >> Accept Thazz'ril's Pick
+step
+    .goto 1411,42.7,53.0
+    >>Enter the cave in the north. Loot |cRXP_PICK_Thazz'ril's Pick|r and kill |cRXP_ENEMY_Yarrog Baneshadow|r at the back for the medallion. Pull one at a time
+    .complete 6394,1
+    .complete 794,1
+    .mob Yarrog Baneshadow
+step
+    .goto 1411,42.9,69.2
+    .target Zureetha Fargaze
+    .turnin 794 >> Turn in Burning Blade Medallion
+    .accept 805 >> Accept Report to Sen'jin Village
+    .target +Foreman Thazz'ril
+    .turnin 6394 >> Turn in Thazz'ril's Pick
+step
+    .goto 1411,42.8,69.1
+    >>Pick up the |cRXP_LOOT_Lost Journal|r near the Den
+    .accept 96652 >> Accept The Adventurer
+step
+    .trainer >> Train your class spells in the Den
+step
+    .xp 5 >> Kill boars or scorpids to level 5 if needed

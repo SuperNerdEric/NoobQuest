@@ -1,0 +1,156 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 01-12 Starting Zones
+#name 5-9 Mulgore (Tauren)
+#displayname 5-9 Mulgore (Bloodhoof)
+#next 9-12 Mulgore North (Tauren)
+
+step
+    .goto 1412,46.7,63.4
+    .target Baine Bloodhoof
+    >>Follow the road north to Bloodhoof Village. Talk to |cRXP_FRIENDLY_Baine Bloodhoof|r
+    .turnin 763 >> Turn in Rites of the Earthmother
+    .accept 745 >> Accept Sharing the Land
+    .accept 767 >> Accept Rite of Vision
+step
+    .goto 1412,45.9,64.2
+    .target Innkeeper Kauth
+    .turnin 1656 >> Turn in A Task Unfinished
+    .home >> Set your Hearthstone in Bloodhoof Village
+step
+    .goto 1412,46.1,67.4
+    .target Kaga Wildhoof
+    >>Talk to |cRXP_FRIENDLY_Kaga Wildhoof|r at the campfire south of the village and sit by it
+    .turnin 96659 >> Turn in The Adventurer
+    .accept 96605 >> Accept The Great Outdoors
+    .complete 96605,1
+    .turnin 96605 >> Turn in The Great Outdoors
+    .accept 96661 >> Accept Camping 101: Cooking
+step
+    .goto 1412,44.9,61.7
+    .target Pyall Silentstride
+    .turnin 96661 >> Turn in Camping 101: Cooking
+step
+    .goto 1412,47.5,63.6
+    .target Mull Thunderhorn
+    >>Pick up quests in the village from |cRXP_FRIENDLY_Mull Thunderhorn|r, |cRXP_FRIENDLY_Harken Windtotem|r, |cRXP_FRIENDLY_Zarlman Two-Moons|r, |cRXP_FRIENDLY_Yaw Sharpmane|r, |cRXP_FRIENDLY_Maur Raincaller|r, |cRXP_FRIENDLY_Ahab Wheathoof|r and |cRXP_FRIENDLY_Brave Wildrunner|r
+    .accept 748 >> Accept Poison Water
+    .accept 761 >> Accept Swoop Hunting
+    .turnin 767 >> Turn in Rite of Vision
+    .accept 771 >> Accept Rite of Vision
+    .accept 96130 >> Accept Chakuyak
+    .accept 766 >> Accept Mazzranache
+    .accept 99411 >> Accept Kyle's Gone Missing!
+    .accept 99079 >> Accept Longwalker Malah
+    .target +Harken Windtotem
+    .target +Zarlman Two-Moons
+    .target +Yaw Sharpmane
+    .target +Maur Raincaller
+    .target +Ahab Wheathoof
+    .target +Brave Wildrunner
+step
+    #completewith Gnolls
+    >>Kill |cRXP_ENEMY_Prairie Wolves|r for |cRXP_LOOT_Prairie Wolf Paws|r and a |cRXP_LOOT_Prairie Wolf Heart|r, |cRXP_ENEMY_Plainstriders|r for |cRXP_LOOT_Talons|r and a |cRXP_LOOT_Scale|r, and |cRXP_ENEMY_Wiry Swoops|r for quills. Feed Kyle the Frenzied when you find him
+    .complete 748,1
+    .complete 748,2
+    .complete 766,1
+    .complete 766,3
+    .complete 761,1
+    .complete 99411,1
+step
+    .goto 1412,39.5,66.2
+    >>Kill |cRXP_ENEMY_Chakuyak|r, the wolf west of the village
+    .complete 96130,1
+    .mob Chakuyak
+step
+    .goto 1412,33.1,65.9
+    .target Perith Stormhoof
+    >>Go west to Palemane Rock. Free |cRXP_FRIENDLY_Perith Stormhoof|r and help him escape
+    .accept 98430 >> Accept The Longwalkers
+    .complete 98430,1
+step
+    #label Gnolls
+    .goto 1412,36.0,66.0
+    >>Kill |cRXP_ENEMY_Palemane Tanners|r, |cRXP_ENEMY_Skinners|r and |cRXP_ENEMY_Poachers|r around Palemane Rock. Pull one at a time
+    .complete 745,1
+    .complete 745,2
+    .complete 745,3
+    .mob Palemane Tanner
+    .mob Palemane Skinner
+    .mob Palemane Poacher
+step
+    .goto 1412,40.0,67.0
+    >>Finish the wolf paws, talons and swoop quills
+    .complete 748,1
+    .complete 748,2
+    .complete 761,1
+step
+    .goto 1412,46.7,63.4
+    .target Baine Bloodhoof
+    >>Return to Bloodhoof Village
+    .turnin 745 >> Turn in Sharing the Land
+    .accept 746 >> Accept Dwarven Digging
+    .target +Mull Thunderhorn
+    .turnin 748 >> Turn in Poison Water
+    .accept 754 >> Accept Winterhoof Cleansing
+    .target +Harken Windtotem
+    .turnin 761 >> Turn in Swoop Hunting
+    .target +Yaw Sharpmane
+    .turnin 96130 >> Turn in Chakuyak
+    .target +Ahab Wheathoof
+    .turnin 99411 >> Turn in Kyle's Gone Missing!
+step
+    .goto 1412,51.8,68.4
+    >>Use the totem at the |cRXP_PICK_Winterhoof Water Well|r south-east of the village
+    .complete 754,1
+step
+    .goto 1412,57.6,63.2
+    .target Malah Longwind
+    >>Go east to |cRXP_FRIENDLY_Longwalker Malah Longwind|r near the edge of Mulgore
+    .turnin 99079 >> Turn in Longwalker Malah
+    .accept 99081 >> Accept Grim Tidings
+step
+    .goto 1412,54.8,64.3
+    .target Morin Cloudstalker
+    >>Talk to |cRXP_FRIENDLY_Morin Cloudstalker|r on the road back west
+    .accept 749 >> Accept The Ravaged Caravan
+step
+    .goto 1412,47.5,63.6
+    .target Mull Thunderhorn
+    .turnin 754 >> Turn in Winterhoof Cleansing
+    .accept 756 >> Accept Thunderhorn Totem
+    .target +Brave Wildrunner
+    .turnin 99081 >> Turn in Grim Tidings
+    .accept 99101 >> Accept Our Ancient Enemy
+step
+    .goto 1412,46.7,63.4
+    .target Baine Bloodhoof
+    .turnin 99101 >> Turn in Our Ancient Enemy
+step
+    .goto 1412,47.7,57.9
+    >>Go north. Pick up |cRXP_PICK_Ambercorn|r under the trees and |cRXP_PICK_Well Stones|r around the well further north
+    .complete 771,1
+    .complete 771,2
+step
+    .goto 1412,51.9,53.4
+    >>Check the |cRXP_PICK_Sealed Supply Crate|r at the Ravaged Caravan
+    .turnin 749 >> Turn in The Ravaged Caravan
+    .accept 751 >> Accept The Ravaged Caravan
+step
+    .goto 1412,46.9,61.2
+    .target Zarlman Two-Moons
+    >>Return to Bloodhoof Village
+    .turnin 771 >> Turn in Rite of Vision
+    .accept 772 >> Accept Rite of Vision
+step
+    .goto 1412,54.8,64.3
+    .target Morin Cloudstalker
+    .turnin 751 >> Turn in The Ravaged Caravan
+    .accept 764 >> Accept The Venture Co.
+step
+    .goto 1412,46.9,61.0
+    >>Drink the Water of the Seers at the fire in the village and follow the spirit wolf
+    .complete 772,1

@@ -1,0 +1,308 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 01-12 Starting Zones
+#name 1-7 Zephras Isle (Skyborne)
+#displayname 1-7 Zephras Isle
+#defaultfor Skyborne
+#next 7-12 Zephras Isle (Skyborne)
+#variant Alliance Skyborne | 1-7 Zephras Isle (Skyborne) | 7-12 Zephras Isle (Skyborne)
+#variant Horde Skyborne | 1-7 Zephras Isle (Skyborne H) | 7-12 Zephras Isle (Skyborne H)
+
+step
+    #completewith next
+    +Safety-first guide: quests are ordered so the monsters you fight are low level for you. Elite quests are marked optional.
+step
+    .goto 2521,42.8,23.4
+    .target Ailee Farheart
+    .accept 92460 >> Accept Coming of Age
+step
+    .goto 2521,42.0,23.5
+    .target Rorian the Dayseeker
+    .turnin 92460 >> Turn in Coming of Age
+    .accept 92461 >> Accept Harmony in Balance
+step
+    .goto 2521,43.4,24.8
+    .target Elatrell Featherlight
+    >>Talk to |cRXP_FRIENDLY_Elatrell Featherlight|r
+    .accept 92462 >> Accept Infestation Investigation
+step
+    .goto 2521,44.8,25.9,40,0
+    .goto 2521,46.0,25.3
+    >>Kill |cRXP_ENEMY_Juvenile Vuldren|r and |cRXP_ENEMY_Pesky Cirrusflies|r east of the camp
+    .complete 92461,1
+    .complete 92462,1
+    .mob Juvenile Vuldren
+    .mob Pesky Cirrusfly
+step
+    .goto 2521,43.4,24.8
+    .target Elatrell Featherlight
+    .turnin 92462 >> Turn in Infestation Investigation
+    .accept 92463 >> Accept The Cirrusfly Queen
+step
+    .goto 2521,42.0,23.5
+    .target Rorian the Dayseeker
+    .turnin 92461 >> Turn in Harmony in Balance
+    .accept 92464 >> Accept Elemental Unrest
+step
+    .goto 2521,43.8,24.1
+    .target Halaan Hawk-Eye
+    >>Talk to |cRXP_FRIENDLY_Halaan Hawk-Eye|r and |cRXP_FRIENDLY_Myriaal Mistwake|r. Borrow Halaan's gift and look at the anchor pylon
+    .accept 94414 >> Accept The Anchors of Zephras
+    .complete 94414,1
+    .turnin 94414 >> Turn in The Anchors of Zephras
+    .accept 92474 >> Accept Falling With Style
+    .target +Myriaal Mistwake
+step
+    .goto 2521,43.3,24.9
+    .target Falorne Fallwind
+    >>Talk to |cRXP_FRIENDLY_Falorne Fallwind|r (|cRXP_FRIENDLY_Ventaari Brightwish|r for the Horde) and |cRXP_FRIENDLY_Dalia the Collector|r
+    .accept 92597 >> Accept Reading the Leylines << Alliance
+    .accept 92598 >> Accept The Gift of Skysight << Horde
+    .accept 93552 >> Accept Harvesting Windstones
+    .target +Dalia the Collector
+step << Alliance
+    .goto 2521,42.4,24.2
+    >>Use your Read Leyline ability at the |cRXP_PICK_leyline|r next to camp
+    .complete 92597,1
+step << Alliance
+    .goto 2521,43.3,24.9
+    .target Falorne Fallwind
+    .turnin 92597 >> Turn in Reading the Leylines
+step << Horde
+    .goto 2521,48.3,20.6
+    >>Use your Skysight ability at the |cRXP_PICK_Elemental Convergence|r north-east of camp
+    .complete 92598,1
+step << Horde
+    .goto 2521,42.6,24.4
+    .target Ventaari Brightwish
+    .turnin 92598 >> Turn in The Gift of Skysight
+step
+    .goto 2521,43.0,23.0
+    >>Climb the watchtower, jump off and use Walk on Air to slow your fall
+    .complete 92474,1
+step
+    .goto 2521,42.0,23.5
+    .target Rorian the Dayseeker
+    .turnin 92474 >> Turn in Falling With Style
+step
+    #completewith Queen
+    >>Collect |cRXP_LOOT_Windstone Clusters|r from |cRXP_PICK_Raw Windstones|r you pass
+    .complete 93552,1
+step
+    #label Queen
+    .goto 2521,48.4,28.5
+    >>Kill the |cRXP_ENEMY_Cirrusfly Queen|r south-east of camp
+    .complete 92463,1
+    .mob Cirrusfly Queen
+step
+    .goto 2521,47.2,22.0
+    .target Yala Windwatcher
+    >>Go north to |cRXP_FRIENDLY_Yala Windwatcher|r
+    .turnin 92464 >> Turn in Elemental Unrest
+    .accept 92465 >> Accept Agitators
+step
+    .goto 2521,48.0,20.0
+    >>Kill |cRXP_ENEMY_Roiling Winds|r and |cRXP_ENEMY_Al'Aketh Converts|r around Yala
+    .complete 92465,1
+    .complete 92465,2
+    .mob Roiling Winds
+    .mob Al'Aketh Convert
+step
+    .goto 2521,47.2,22.0
+    .target Yala Windwatcher
+    .turnin 92465 >> Turn in Agitators
+    .accept 92469 >> Accept Return to Rorian
+step
+    .goto 2521,48.0,27.0
+    >>Finish the |cRXP_LOOT_Windstone Clusters|r on the way back
+    .complete 93552,1
+step
+    .goto 2521,43.4,24.8
+    .target Elatrell Featherlight
+    .turnin 92463 >> Turn in The Cirrusfly Queen
+    .target +Dalia the Collector
+    .turnin 93552 >> Turn in Harvesting Windstones
+step
+    .goto 2521,42.0,23.5
+    .target Rorian the Dayseeker
+    .turnin 92469 >> Turn in Return to Rorian
+    .accept 92471 >> Accept Aetheen of the Gales
+step
+    .goto 2521,42.8,23.7
+    .target Aetheen of the Gales
+    .turnin 92471 >> Turn in Aetheen of the Gales
+    .accept 92470 >> Accept Foul Matriarch
+step
+    .goto 2521,42.4,25.2
+    .target Valreaa Valewind
+    .accept 92473 >> Accept Aggressive Encroachment
+step
+    .goto 2521,38.3,30.2
+    .target Hanaa Nightwind
+    >>Go south-west to |cRXP_FRIENDLY_Hanaa Nightwind|r
+    .accept 92544 >> Accept Al'Aketh Thugs
+step
+    .goto 2521,39.0,29.0
+    >>Kill |cRXP_ENEMY_Scrawny Ursera|r for |cRXP_LOOT_Scrawny Ursera Claws|r
+    .complete 92473,1
+    .mob Scrawny Ursera
+step
+    .goto 2521,36.5,25.5
+    >>Kill |cRXP_ENEMY_Ursera Scavengers|r and the den mother |cRXP_ENEMY_Urs'anah|r to the north-west
+    .complete 92470,1
+    .complete 92470,2
+    .mob Ursera Scavenger
+    .mob Urs'anah
+step
+    .goto 2521,36.5,33.0
+    >>Kill |cRXP_ENEMY_Al'Aketh Brutes|r, |cRXP_ENEMY_Neophytes|r and their leader |cRXP_ENEMY_Malduko Cloudcrush|r. Pull Malduko alone
+    .complete 92544,1
+    .complete 92544,2
+    .complete 92544,3
+    .mob Al'Aketh Brute
+    .mob Al'Aketh Neophyte
+    .mob Malduko Cloudcrush
+step
+    .goto 2521,38.3,30.2
+    .target Hanaa Nightwind
+    .turnin 92544 >> Turn in Al'Aketh Thugs
+step
+    .goto 2521,42.4,25.2
+    .target Valreaa Valewind
+    .turnin 92473 >> Turn in Aggressive Encroachment
+step
+    .goto 2521,42.8,23.7
+    .target Aetheen of the Gales
+    .turnin 92470 >> Turn in Foul Matriarch
+    .accept 92472 >> Accept The Next Step
+    .accept 96638 >> Accept The Adventurer
+step
+    .trainer >> Train your class spells at the camp
+step
+    .goto 2521,45.7,45.5
+    .target Constable Aonda
+    >>Follow the path south to Shen'dar Village. Talk to |cRXP_FRIENDLY_Constable Aonda|r
+    .turnin 92472 >> Turn in The Next Step
+    .accept 93461 >> Accept Welcome to Shen'dar Village << Alliance
+    .accept 92514 >> Accept Welcome to Shen'dar Village << Horde
+step << Alliance
+    .goto 2521,45.0,46.4
+    .target Rathiril Sunlance
+    >>Talk to |cRXP_FRIENDLY_Rathiril Sunlance|r (sit down first) and |cRXP_FRIENDLY_Coriella Calmbreeze|r
+    .accept 92596 >> Accept The High Order
+    .complete 92596,1
+    .complete 93461,1
+    .complete 93461,2
+    .turnin 92596 >> Turn in The High Order
+    .accept 94413 >> Accept A Magical Affront
+    .target +Coriella Calmbreeze
+step << Horde
+    .goto 2521,43.5,44.8
+    .target Illaya Amberwind
+    >>Talk to |cRXP_FRIENDLY_Illaya Amberwind|r and |cRXP_FRIENDLY_Coriella Calmbreeze|r
+    .accept 92595 >> Accept The Windshapers
+    .complete 92595,1
+    .complete 92514,1
+    .complete 92514,2
+    .turnin 92595 >> Turn in The Windshapers
+    .accept 94411 >> Accept Meddlesome Mages
+    .target +Coriella Calmbreeze
+step
+    .goto 2521,45.7,45.5
+    .target Constable Aonda
+    .turnin 93461 >> Turn in Welcome to Shen'dar Village << Alliance
+    .turnin 92514 >> Turn in Welcome to Shen'dar Village << Horde
+step
+    .goto 2521,41.7,44.8
+    .target Raan Wildwind
+    >>Talk to |cRXP_FRIENDLY_Raan Wildwind|r at the campfire and sit by it
+    .turnin 96638 >> Turn in The Adventurer
+    .accept 96101 >> Accept The Great Outdoors
+    .complete 96101,1
+    .turnin 96101 >> Turn in The Great Outdoors
+    .accept 96646 >> Accept Camping 101: Cooking
+step
+    .goto 2521,43.9,43.8
+    .target Zerril Softbreeze
+    .turnin 96646 >> Turn in Camping 101: Cooking
+    .accept 92553 >> Accept Restocking the Larders
+step
+    .goto 2521,44.7,44.5
+    .target Indari Sunseam
+    >>Pick up the village quests from |cRXP_FRIENDLY_Indari Sunseam|r, |cRXP_FRIENDLY_Teeri Wellwind|r, |cRXP_FRIENDLY_Taleen Shimmerthread|r and |cRXP_FRIENDLY_Constable Aonda|r
+    .accept 92515 >> Accept The Problem With Prideclaws
+    .accept 92516 >> Accept Hippogryph Harassment
+    .accept 93319 >> Accept Pilfered Windstones
+    .accept 93951 >> Accept A Little Beauty
+    .accept 92517 >> Accept The Criminal Element
+    .target +Teeri Wellwind
+    .target +Taleen Shimmerthread
+    .target +Constable Aonda
+step
+    .goto 2521,44.0,45.0
+    .home >> Set your Hearthstone in Shen'dar Village
+step
+    #completewith Seers
+    >>Kill |cRXP_ENEMY_Prideclaws|r for |cRXP_LOOT_Prideclaw Pelts|r, and gather |cRXP_LOOT_Small Eggs|r and |cRXP_LOOT_Strider Meat|r from highland creatures
+    .complete 92515,1
+    .complete 92553,1
+    .complete 92553,2
+step
+    #label Seers
+    .goto 2521,39.0,47.0 << Alliance
+    .goto 2521,46.1,39.0 << Horde
+    >>Kill |cRXP_ENEMY_Windshaper Novice Seers|r west of the village (Alliance) or |cRXP_ENEMY_High Order Apprentices|r north of it (Horde)
+    .complete 94413,1 << Alliance
+    .complete 94411,1 << Horde
+    .mob Windshaper Novice Seer
+    .mob High Order Apprentice
+step
+    .goto 2521,40.0,42.0
+    >>Finish the |cRXP_LOOT_Prideclaw Pelts|r
+    .complete 92515,1
+    .mob Prideclaw
+step
+    .goto 2521,45.0,46.4
+    .target Rathiril Sunlance
+    .turnin 94413 >> Turn in A Magical Affront << Alliance
+    .target +Illaya Amberwind
+    .turnin 94411 >> Turn in Meddlesome Mages << Horde
+    .target +Indari Sunseam
+    .turnin 92515 >> Turn in The Problem With Prideclaws
+step
+    .goto 2521,38.5,55.5
+    >>Go south-west to the hippogryph nests. Kill |cRXP_ENEMY_Hippogryph Youths|r, |cRXP_ENEMY_Protectors|r and a |cRXP_ENEMY_Matriarch|r and loot |cRXP_PICK_Hippogryph Down|r. |cRXP_WARN_Vulgara the Insatiable (elite) lives just east - avoid her|r
+    .complete 92516,1
+    .complete 92516,2
+    .complete 92516,3
+    .complete 93951,1
+    .mob Hippogryph Youth
+    .mob Hippogryph Protector
+    .mob Hippogryph Matriarch
+step
+    .goto 2521,48.0,38.0
+    >>Go north-east of the village. Kill |cRXP_ENEMY_Highlands Bandits|r for |cRXP_LOOT_Pilfered Windstones|r, then their leader |cRXP_ENEMY_"Badwind" Bennic|r
+    .complete 92517,1
+    .complete 92517,2
+    .complete 93319,1
+    .mob Highlands Bandit
+    .mob "Badwind" Bennic
+step
+    .goto 2521,44.5,45.0
+    .target Teeri Wellwind
+    >>Return to Shen'dar Village
+    .turnin 92516 >> Turn in Hippogryph Harassment
+    .turnin 93319 >> Turn in Pilfered Windstones
+    .target +Taleen Shimmerthread
+    .turnin 93951 >> Turn in A Little Beauty
+    .target +Constable Aonda
+    .turnin 92517 >> Turn in The Criminal Element
+    .accept 93036 >> Accept Infiltrating the Cult
+step
+    .goto 2521,43.9,43.8
+    .target Zerril Softbreeze
+    .turnin 92553 >> Turn in Restocking the Larders
+    .isQuestComplete 92553

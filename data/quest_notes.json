@@ -1,0 +1,82 @@
+{
+  "_about": "Hand-written sub-steps for quests whose data alone gives vague steps. Each step: text (< 20 words), uiMap, x, y (map %), minutes (work at that spot), haveItem (step done once the bags hold it) and/or objName (done when that client objective is finished). 'replaces' = objective names these steps stand in for. Sources noted per quest. Keys are quest IDs (comma-separated) or a label with 'match': {name, objective} - the notes then attach to every quest (both factions, every variant) with that name and objective. Optional: 'turnin' (text added to the turn-in step), 'diesOnPurpose' (completing it means dying: never routed on Hardcore realms; clears the 'unknown objectives' flag the item would otherwise set). Maps without offline bounds (Shen'dralas) are placed in game. Optional per step: target ('A;B' NPC names the clickable verb targets and marks), friendly (true = star instead of skull).",
+  "Khan Hratha": {
+    "source": "Wowhead (Classic) quest 1380/1381 page + comments, pasted by the user 2026-12-01; mouthpiece camp and drop rate from QuestieDB/Wowhead data; Forever version 96222 (Umarak) confirmed on Wowhead Forever: needs the War Horn Mouthpiece and the horn atop the highest peak",
+    "replaces": [
+      "Maraudine Key Fragment",
+      "War Horn Mouthpiece"
+    ],
+    "steps": [
+      {
+        "text": "Kill Maraudine centaurs in the Valley of Spears until a War Horn Mouthpiece drops (~9%).",
+        "uiMap": 1443,
+        "x": 32.9,
+        "y": 54.4,
+        "minutes": 5.5,
+        "haveItem": 6074,
+        "target": "Maraudine Windchaser;Maraudine Mauler;Maraudine Stormer"
+      },
+      {
+        "text": "Take the ramp north of the camp, cross the bridge to the War Horn and use the mouthpiece.",
+        "uiMap": 1443,
+        "x": 29.4,
+        "y": 53.0,
+        "minutes": 1.5
+      },
+      {
+        "text": "Kill 3 waves: 2 guards; 2 guards and an advisor; Khan with guards. Advisors heal - kill them first.",
+        "uiMap": 1443,
+        "x": 29.4,
+        "y": 53.0,
+        "minutes": 8,
+        "target": "Khan Hratha"
+      },
+      {
+        "text": "Loot the Maraudine Key Fragment from Khan Hratha at once - his corpse can vanish.",
+        "uiMap": 1443,
+        "x": 29.4,
+        "y": 53.0,
+        "minutes": 0.5,
+        "objName": "Maraudine Key Fragment",
+        "target": "Khan Hratha"
+      }
+    ],
+    "match": {
+      "name": "Khan Hratha",
+      "objective": "Maraudine Key Fragment"
+    }
+  },
+  "93450": {
+    "source": "Wowhead Forever quest 93450 page + comments (Neoi, Lethander54, Himea, Murre95, Psychotin), pasted by the user 2026-12-01; Vindael 42.0,79.0 Shen'dralas from QuestieDB",
+    "replaces": [
+      "Phantasmal Blade"
+    ],
+    "diesOnPurpose": true,
+    "turnin": "resurrect first, not as a ghost.",
+    "steps": [
+      {
+        "text": "Loot the Unfinished Masterwork Sword from the anvil in front of Vindael - before you jump!",
+        "uiMap": 2652,
+        "x": 42.0,
+        "y": 79.0,
+        "minutes": 0.5,
+        "haveItem": 258734
+      },
+      {
+        "text": "Unequip gear with durability, then jump off the platform beside Vindael to die.",
+        "uiMap": 2652,
+        "x": 42.0,
+        "y": 79.0,
+        "minutes": 1
+      },
+      {
+        "text": "Release spirit - the sword becomes the Phantasmal Blade. Resurrect at your corpse, re-equip gear.",
+        "uiMap": 2652,
+        "x": 42.0,
+        "y": 79.0,
+        "minutes": 3,
+        "objName": "Phantasmal Blade"
+      }
+    ]
+  }
+}

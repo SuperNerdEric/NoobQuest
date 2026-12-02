@@ -1,0 +1,46 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 20-30
+#name 23 Stormwind Deliveries
+#displayname 23 Stormwind deliveries + Dust Devils
+#next 23-25 Ashenvale (Part 2)
+
+step
+    .goto 1437,9.5,59.7
+    .target Shellei Brondir
+    .fly Stormwind >> Fly to Stormwind from Menethil Harbor
+step
+    .goto 1453,80.2,38.4
+    .target Highlord Bolvar Fordragon
+    >>Go to Stormwind Keep. Talk to |cRXP_FRIENDLY_Highlord Bolvar Fordragon|r
+    .turnin 98190 >> Turn in A Friend of the Family
+step
+    .goto 1453,53.0,86.6
+    .target Collin Mauren
+    >>Go to the Mage Quarter. Talk to |cRXP_FRIENDLY_Collin Mauren|r
+    .turnin 1075 >> Turn in A Scroll from Mauren
+    .accept 1076 >> Accept Devils in Westfall
+step
+    .trainer >> Train your class spells. Stormwind gets Might of Stormwind when Rend's head is turned in
+step
+    .goto 1453,71.3,72.2
+    .target Dungar Longdrink
+    .fly Sentinel Hill >> Fly to Sentinel Hill
+step
+    .goto 1436,46.5,49.1
+    >>Kill |cRXP_ENEMY_Dust Devils|r roaming the fields west of Sentinel Hill for |cRXP_LOOT_Dust Devil Debris|r. They are far below you now
+    .complete 1076,1
+    .mob Dust Devil
+step
+    .goto 1436,56.5,52.6
+    .target Thor
+    .fly Stormwind >> Fly back to Stormwind
+step
+    .goto 1453,53.0,86.6
+    .target Collin Mauren
+    .turnin 1076 >> Turn in Devils in Westfall
+    .accept 1077 >> Accept Special Delivery for Gaxim
+    +|cRXP_WARN_Keep Special Delivery for Gaxim - you deliver it in Stonetalon from Ashenvale|r

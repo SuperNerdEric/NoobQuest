@@ -1,0 +1,259 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 12-20
+#name 16-18 Silverpine Forest (Safe)
+#displayname 16-18 Silverpine Forest
+#next 17-19 Stonetalon Mountains (Safe)
+
+step
+    #completewith next
+    .zone Silverpine Forest >> Fly from Ratchet or the Crossroads to Orgrimmar, take the zeppelin to Tirisfal Glades, then follow the road south past the Undercity into Silverpine Forest
+step
+    .goto 1421,45.6,42.6
+    .target Karos Razok
+    >>At the Sepulcher, get the flight path from |cRXP_FRIENDLY_Karos Razok|r
+    .fp Sepulcher >> Get the Sepulcher flight path
+step
+    .goto 1421,43.4,41.7
+    .target Deathguard Podrig
+    >>Pick up quests at the Sepulcher from |cRXP_FRIENDLY_Deathguard Podrig|r, |cRXP_FRIENDLY_High Executor Hadrec|r, |cRXP_FRIENDLY_Dalar Dawnweaver|r, |cRXP_FRIENDLY_Apothecary Renferrel|r and |cRXP_FRIENDLY_Shadow Priest Allister|r
+    .accept 6321 >> Accept Supplying the Sepulcher
+    .accept 428 >> Accept Lost Deathstalkers
+    .accept 437 >> Accept The Dead Fields
+    .accept 421 >> Accept Prove Your Worth
+    .accept 447 >> Accept A Recipe For Death
+    .accept 477 >> Accept Border Crossings
+    .target +High Executor Hadrec
+    .target +Dalar Dawnweaver
+    .target +Apothecary Renferrel
+    .target +Shadow Priest Allister
+step
+    .goto 1421,45.6,42.6
+    .target Karos Razok
+    .turnin 6321 >> Turn in Supplying the Sepulcher
+    .accept 6323 >> Accept Ride to the Undercity
+    +|cRXP_WARN_Keep Ride to the Undercity - you take the bat when you go to the Undercity later|r
+step
+    .goto 1421,43.0,41.5
+    .home >> Set your Hearthstone at the Sepulcher
+step
+    #completewith DeadFields
+    >>Kill |cRXP_ENEMY_Ferocious Grizzled Bears|r and |cRXP_ENEMY_Giant Grizzled Bears|r for |cRXP_LOOT_Grizzled Bear Hearts|r and |cRXP_ENEMY_Moss Stalkers|r and |cRXP_ENEMY_Mist Creepers|r for |cRXP_LOOT_Skittering Blood|r as you go
+    .complete 447,1
+    .complete 447,2
+step
+    .goto 1421,52.8,30.0
+    >>Go north-east. Kill |cRXP_ENEMY_Moonrage Whitescalps|r
+    .complete 421,1
+    .mob Moonrage Whitescalp
+step
+    #label DeadFields
+    .goto 1421,44.7,20.7
+    >>Go north to the Dead Fields. Kill |cRXP_ENEMY_Rot Hide|r gnolls and |cRXP_ENEMY_Nightlash|r
+    .complete 437,1
+    .mob Nightlash
+step
+    .goto 1421,53.5,13.4
+    .target Rane Yorick
+    >>Continue north to the Ivar Patch. Talk to |cRXP_FRIENDLY_Rane Yorick|r and |cRXP_FRIENDLY_Quinn Yorick|r
+    .turnin 428 >> Turn in Lost Deathstalkers
+    .accept 429 >> Accept Wild Hearts
+step
+    .goto 1421,56.2,9.2
+    .target Deathstalker Erland
+    >>Go north-east to |cRXP_FRIENDLY_Deathstalker Erland|r and escort him back to Rane through the wolves
+    .accept 435 >> Accept Escorting Erland
+    .complete 435,1
+step
+    .goto 1421,53.5,13.4
+    .target Rane Yorick
+    .turnin 435 >> Turn in Escorting Erland
+    .accept 449 >> Accept The Deathstalkers' Report
+step
+    .goto 1421,58.0,15.0
+    >>Kill |cRXP_ENEMY_Worgs|r and |cRXP_ENEMY_Mottled Worgs|r for |cRXP_LOOT_Discolored Worg Hearts|r
+    .complete 429,1
+    .mob Worg
+    .mob Mottled Worg
+step
+    .goto 1421,35.3,12.0
+    >>Go west into the woods. Kill |cRXP_ENEMY_Moss Stalkers|r and |cRXP_ENEMY_Mist Creepers|r for |cRXP_LOOT_Skittering Blood|r
+    .complete 447,2
+    .mob Moss Stalker
+    .mob Mist Creeper
+step
+    .goto 1421,48.0,33.0
+    >>Head back south. Finish the |cRXP_LOOT_Grizzled Bear Hearts|r around the river
+    .complete 447,1
+    .mob Ferocious Grizzled Bear
+    .mob Giant Grizzled Bear
+step
+    .goto 1421,43.4,40.9
+    .target High Executor Hadrec
+    >>Return to the Sepulcher
+    .turnin 437 >> Turn in The Dead Fields
+    .accept 438 >> Accept The Decrepit Ferry
+    .turnin 449 >> Turn in The Deathstalkers' Report
+    .accept 3221 >> Accept Speak with Renferrel
+    .target +Dalar Dawnweaver
+    .turnin 421 >> Turn in Prove Your Worth
+    .accept 422 >> Accept Arugal's Folly
+step
+    .goto 1421,42.8,40.9
+    .target Apothecary Renferrel
+    .turnin 3221 >> Turn in Speak with Renferrel
+    .accept 1359 >> Accept Zinge's Delivery
+    .turnin 429 >> Turn in Wild Hearts
+    .accept 430 >> Accept Return to Quinn
+    +|cRXP_WARN_Return to Quinn is a short delivery north - do it if you pass the Ivar Patch again, or abandon it|r
+step
+    .goto 1421,49.0,34.0
+    >>Retrieve the |cRXP_PICK_Remedy of Arugal|r for Dalar (it is at the worgen camp east of the bears)
+    .complete 422,1
+step
+    .goto 1421,58.4,34.9
+    >>Go east to the river and check the |cRXP_PICK_Corpse Laden Boat|r at the Decrepit Ferry
+    .turnin 438 >> Turn in The Decrepit Ferry
+    .accept 439 >> Accept Rot Hide Clues
+step
+    .goto 1421,44.2,39.8
+    .target Dalar Dawnweaver
+    .turnin 422 >> Turn in Arugal's Folly
+    .accept 423 >> Accept Arugal's Folly
+    .target +High Executor Hadrec
+    .turnin 439 >> Turn in Rot Hide Clues
+    .accept 440 >> Accept The Engraved Ring
+    +|cRXP_WARN_Skip Rot Hide Ichor - its gnolls are 16-19 at Fenris Isle|r
+step
+    .goto 1421,48.0,33.0
+    >>Kill |cRXP_ENEMY_Moonrage Gluttons|r and |cRXP_ENEMY_Darksouls|r north of the Sepulcher for their shackles
+    .complete 423,1
+    .complete 423,2
+    .mob Moonrage Glutton
+    .mob Moonrage Darksoul
+step
+    .goto 1421,44.2,39.8
+    .target Dalar Dawnweaver
+    .turnin 423 >> Turn in Arugal's Folly
+    .accept 424 >> Accept Arugal's Folly
+step
+    .goto 1421,58.6,44.9
+    >>Go east to the Shadowfang ruins' outskirts and kill |cRXP_ENEMY_Grimson the Pale|r (15). |cRXP_WARN_Do not go up to Shadowfang Keep|r
+    .complete 424,1
+    .mob Grimson the Pale
+step
+    .goto 1421,49.9,60.3
+    >>Go south to the Dalaran camp. Open a |cRXP_PICK_Dalaran Crate|r. |cRXP_WARN_The Dalaran wizards here are 15-18 - grab the crate and leave|r
+    .turnin 477 >> Turn in Border Crossings
+    .accept 478 >> Accept Maps and Runes
+step
+    #optional
+    .goto 1421,46.5,74.4
+    .target Deathstalker Faerleia
+    >>|cRXP_WARN_Optional, group only: every Pyrewood villager and council member is elite on Forever.|r Talk to |cRXP_FRIENDLY_Deathstalker Faerleia|r south of the Dalaran camp
+    .accept 452 >> Accept Pyrewood Ambush
+    --sim skip
+step
+    #optional
+    .goto 1421,46.5,74.1
+    >>Help Faerleia ambush the Pyrewood Council. Fight next to her
+    .complete 452,1
+    --sim skip
+step
+    #optional
+    .goto 1421,46.5,74.4
+    .target Deathstalker Faerleia
+    .turnin 452 >> Turn in Pyrewood Ambush
+    --sim skip
+step
+    .hs >> Hearth to the Sepulcher
+step
+    .goto 1421,44.0,40.9
+    .target Shadow Priest Allister
+    .turnin 478 >> Turn in Maps and Runes
+    .accept 481 >> Accept Dalar's Analysis
+step
+    .goto 1421,44.2,39.8
+    .target Dalar Dawnweaver
+    .turnin 424 >> Turn in Arugal's Folly
+    .turnin 481 >> Turn in Dalar's Analysis
+    .accept 482 >> Accept Dalaran's Intentions
+step
+    .goto 1421,44.0,40.9
+    .target Shadow Priest Allister
+    .turnin 482 >> Turn in Dalaran's Intentions
+step
+    #optional
+    .goto 1421,45.5,73.2
+    >>|cRXP_WARN_Optional, group only (elite villagers):|r kill |cRXP_ENEMY_Pyrewood|r and |cRXP_ENEMY_Moonrage Watchers|r for |cRXP_LOOT_Pyrewood Shackles|r. After dark the villagers turn into worgen
+    .complete 99,1
+    .mob Pyrewood Watcher
+    .mob Moonrage Watcher
+    --sim skip
+step
+    #optional
+    .goto 1421,44.2,39.8
+    .target Dalar Dawnweaver
+    .turnin 99 >> Turn in Arugal's Folly
+    .accept 98298 >> Accept Arugal's Folly
+    --sim skip
+step
+    #optional
+    .goto 1421,51.8,72.2
+    >>Return to Pyrewood. Kill |cRXP_ENEMY_Moonrage Bloodhowlers|r for |cRXP_LOOT_Worgen Bits|r
+    .complete 98298,1
+    .mob Moonrage Bloodhowler
+    --sim skip
+step
+    #optional
+    .goto 1421,44.2,39.8
+    .target Dalar Dawnweaver
+    .turnin 98298 >> Turn in Arugal's Folly
+    --sim skip
+step
+    .goto 1421,45.6,42.6
+    .target Karos Razok
+    .fly Undercity >> Take the bat to the Undercity
+step
+    .goto 1458,61.5,41.8
+    .target Gordon Wendham
+    >>In the Undercity, talk to |cRXP_FRIENDLY_Gordon Wendham|r, then |cRXP_FRIENDLY_Michael Garrett|r at the bat stand
+    .turnin 6323 >> Turn in Ride to the Undercity
+    .accept 6322 >> Accept Michael Garrett
+step
+    .goto 1458,63.2,48.6
+    .target Michael Garrett
+    .turnin 6322 >> Turn in Michael Garrett
+    .accept 6324 >> Accept Return to Podrig
+step
+    .goto 1458,50.1,68.0
+    .target Apothecary Zinge
+    >>Go to the Apothecarium. Talk to |cRXP_FRIENDLY_Apothecary Zinge|r and |cRXP_FRIENDLY_Master Apothecary Faranell|r
+    .turnin 1359 >> Turn in Zinge's Delivery
+    .target +Master Apothecary Faranell
+    .turnin 447 >> Turn in A Recipe For Death
+    +|cRXP_WARN_Skip the next Recipe For Death part - Berard's journal is inside Pyrewood Village, whose villagers are elite|r
+step
+    .trainer >> Train your class spells in the Undercity
+step
+    .goto 1420,61.3,50.8
+    .target Magistrate Sevren
+    >>Ride to Brill (Tirisfal) and give the ring to |cRXP_FRIENDLY_Magistrate Sevren|r
+    .turnin 440 >> Turn in The Engraved Ring
+    .accept 441 >> Accept Raleigh and the Undercity
+step
+    .goto 1458,62.0,42.8
+    .target Raleigh Andrean
+    >>Back in the Undercity, talk to |cRXP_FRIENDLY_Raleigh Andrean|r
+    .turnin 441 >> Turn in Raleigh and the Undercity
+step
+    .goto 1458,63.2,48.6
+    .target Michael Garrett
+    .fly Sepulcher >> Fly back to the Sepulcher
+step
+    .goto 1421,43.4,41.7
+    .target Deathguard Podrig
+    .turnin 6324 >> Turn in Return to Podrig

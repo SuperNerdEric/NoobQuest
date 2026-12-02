@@ -1,0 +1,309 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 12-20
+#name 17-20 Darkshore (Safe)
+#displayname 17-20 Darkshore
+#next 18-20 Loch Modan (Part 2)
+
+step << !NightElf
+    .goto 1453,21.8,56.8
+    >>Go to Stormwind Harbor on the west side of the city and take the boat to Auberdine
+    .zone Darkshore >> Arrive in Auberdine, Darkshore
+step
+    .goto 1439,36.3,45.6
+    .target Caylais Moonfeather
+    >>Get the Auberdine flight path from |cRXP_FRIENDLY_Caylais Moonfeather|r
+    .fp Auberdine >> Get the Auberdine flight path
+step
+    .goto 1439,37.0,44.1
+    .target Wizbang Cranktoggle
+    >>Walk through Auberdine and pick up quests from |cRXP_FRIENDLY_Wizbang Cranktoggle|r, |cRXP_FRIENDLY_Gwennyth Bly'Leggonde|r, |cRXP_FRIENDLY_Gubber Blump|r, |cRXP_FRIENDLY_Cerellean Whiteclaw|r and the WANTED poster
+    .accept 983 >> Accept Buzzbox 827
+    .accept 3524 >> Accept Washed Ashore
+    .accept 1138 >> Accept Fruit of the Sea
+    .accept 963 >> Accept For Love Eternal
+    .accept 98025 >> Accept WANTED: Jai'vhanel
+    .target +Gwennyth Bly'Leggonde
+    .target +Gubber Blump
+    .target +Cerellean Whiteclaw
+step
+    .goto 1439,37.7,43.4
+    .target Sentinel Glynda Nal'Shea
+    >>Talk to |cRXP_FRIENDLY_Sentinel Glynda Nal'Shea|r, |cRXP_FRIENDLY_Terenthis|r, |cRXP_FRIENDLY_Tharnariun Treetender|r and |cRXP_FRIENDLY_Sentinel Elissa Starbreeze|r
+    .accept 4811 >> Accept The Red Crystal
+    .accept 984 >> Accept How Big a Threat?
+    .accept 2118 >> Accept Plagued Lands
+    .accept 965 >> Accept The Tower of Althalaxx
+    .target +Terenthis
+    .target +Tharnariun Treetender
+    .target +Sentinel Elissa Starbreeze
+step
+    .goto 1439,37.4,40.1
+    .target Thundris Windweaver
+    >>Talk to |cRXP_FRIENDLY_Thundris Windweaver|r and |cRXP_FRIENDLY_Gorbold Steelhand|r at the north end of town
+    .turnin 97926 >> Turn in Making Do
+    .turnin 97894 >> Turn in Business in Auberdine
+    .accept 954 >> Accept Bashal'Aran
+    .accept 958 >> Accept Tools of the Highborne
+    .accept 982 >> Accept Deep Ocean, Vast Sea
+    .target +Gorbold Steelhand
+step
+    .goto 1439,37.2,44.0
+    .home >> Set your Hearthstone at the Auberdine inn
+step
+    #completewith Lockboxes
+    >>Kill |cRXP_ENEMY_Pygmy Tide Crawlers|r and |cRXP_ENEMY_Young Reef Crawlers|r on the beach for Buzzbox 827
+    .complete 983,1
+step
+    .goto 1439,36.4,50.9
+    >>Go south along the beach. Click the |cRXP_PICK_Beached Sea Creature|r
+    .complete 3524,1
+step
+    .goto 1439,37.0,48.0
+    >>Finish the crawler legs for Buzzbox 827, then put them in |cRXP_PICK_Buzzbox 827|r
+    .complete 983,1
+    .turnin 983 >> Turn in Buzzbox 827
+    .accept 1001 >> Accept Buzzbox 411
+step
+    .goto 1439,36.6,45.6
+    .target Gwennyth Bly'Leggonde
+    .turnin 3524 >> Turn in Washed Ashore
+    .accept 4681 >> Accept Washed Ashore
+step
+    .goto 1439,31.8,46.3
+    >>Swim west to the |cRXP_PICK_Skeletal Sea Turtle|r. Kill |cRXP_ENEMY_Darkshore Threshers|r in the water for |cRXP_LOOT_Thresher Eyes|r. |cRXP_WARN_Watch your breath|r
+    .complete 4681,1
+    .complete 1001,1
+    .mob Darkshore Thresher
+step
+    #label Lockboxes
+    .goto 1439,38.2,28.8
+    >>Swim north. Loot |cRXP_PICK_Silver Dawning's Lockbox|r and |cRXP_PICK_Mist Veil's Lockbox|r from the shipwrecks
+    .complete 982,1
+    .complete 982,2
+step
+    .goto 1439,42.0,28.6
+    >>Put the eyes in |cRXP_PICK_Buzzbox 411|r on the shore
+    .turnin 1001 >> Turn in Buzzbox 411
+    .accept 1002 >> Accept Buzzbox 323
+step
+    #completewith Bashal
+    >>Kill |cRXP_ENEMY_Reef Crawlers|r near the shore for |cRXP_LOOT_Fine Crab Chunks|r
+    .complete 1138,1
+    .mob Reef Crawler
+step
+    .goto 1439,44.2,36.3
+    >>Go east to the ruins of Bashal'Aran. Find the blue aura
+    .complete 954,1
+step
+    .goto 1439,44.2,36.3
+    .target Asterion
+    .turnin 954 >> Turn in Bashal'Aran
+    .accept 955 >> Accept Bashal'Aran
+step
+    .goto 1439,46.0,38.0
+    >>Kill |cRXP_ENEMY_Vile Sprites|r and |cRXP_ENEMY_Wild Grells|r around the ruins for |cRXP_LOOT_Grell Earrings|r
+    .complete 955,1
+    .mob Wild Grell
+    .mob Vile Sprite
+step
+    .goto 1439,44.2,36.3
+    .target Asterion
+    .turnin 955 >> Turn in Bashal'Aran
+    .accept 956 >> Accept Bashal'Aran
+step
+    #label Bashal
+    .goto 1439,46.7,37.8
+    >>Kill |cRXP_ENEMY_Deth'ryll Satyrs|r until one drops the |cRXP_LOOT_Ancient Moonstone Seal|r
+    .complete 956,1
+    .mob Deth'ryll Satyr
+step
+    .goto 1439,44.2,36.3
+    .target Asterion
+    .turnin 956 >> Turn in Bashal'Aran
+    .accept 957 >> Accept Bashal'Aran
+step
+    .goto 1439,37.8,44.0
+    >>Walk back to Auberdine
+    .zone Darkshore >> Return to Auberdine
+step
+    .goto 1439,38.1,41.2
+    .target Gorbold Steelhand
+    .turnin 982 >> Turn in Deep Ocean, Vast Sea
+step
+    .goto 1439,36.6,45.6
+    .target Gwennyth Bly'Leggonde
+    .turnin 4681 >> Turn in Washed Ashore
+step
+    .goto 1439,36.1,44.9
+    .target Gubber Blump
+    .turnin 1138 >> Turn in Fruit of the Sea
+    .isQuestComplete 1138
+step
+    #completewith Bears
+    >>Kill |cRXP_ENEMY_Moonstalkers|r for |cRXP_LOOT_Moonstalker Fangs|r. |cRXP_WARN_Avoid the bigger Matriarchs and Sires|r
+    .complete 1002,1
+    .mob Moonstalker
+step
+    .goto 1439,47.3,48.7
+    >>Go east into the hills to the |cRXP_PICK_Mysterious Red Crystal|r
+    .turnin 4811 >> Turn in The Red Crystal
+    .accept 4812 >> Accept As Water Cascades
+step
+    #label Bears
+    .goto 1439,44.1,49.2
+    .use 7586 >>Weaken a |cRXP_ENEMY_Rabid Thistle Bear|r, then use the |cRXP_LOOT_Tharnariun's Hope|r trap to capture it. Kill the others you meet
+    .complete 2118,1
+    .mob Rabid Thistle Bear
+step
+    .goto 1439,39.6,54.4
+    >>Find the Blackwood furbolg camp south of the bears
+    .complete 984,1
+step
+    .goto 1439,44.5,58.4
+    >>Kill |cRXP_ENEMY_Jai'vhanel|r, the black owl, north of Ameth'Aran
+    .complete 98025,1
+    .mob Jai'vhanel
+step
+    .goto 1439,42.4,60.0
+    >>In Ameth'Aran: study the tablets, kill |cRXP_ENEMY_Highborne|r ghosts for |cRXP_LOOT_Highborne Relics|r, and destroy the seal at the ancient flame
+    .accept 953 >> Accept The Fall of Ameth'Aran
+    .complete 953,1
+    .complete 953,2
+    .complete 958,1
+    .complete 957,1
+    .mob Cursed Highborne
+    .mob Writhing Highborne
+    .mob Wailing Highborne
+    .target Sentinel Tysha Moonblade
+step
+    .goto 1439,41.8,60.7
+    >>Free |cRXP_ENEMY_Anaya Dawnrunner|r's spirit (level 16) and loot her pendant
+    .complete 963,1
+    .mob Anaya Dawnrunner
+step
+    .goto 1439,40.3,59.7
+    .target Sentinel Tysha Moonblade
+    .turnin 953 >> Turn in The Fall of Ameth'Aran
+step
+    .goto 1439,44.6,54.0
+    >>Finish |cRXP_LOOT_Moonstalker Fangs|r
+    .complete 1002,1
+    .mob Moonstalker
+step
+    .goto 1439,37.7,43.4
+    .target Sentinel Glynda Nal'Shea
+    >>Back in Auberdine: fill the tube at the moonwell first, then turn in at the sentinels
+    .turnin 98025 >> Turn in WANTED: Jai'vhanel
+    .turnin 984 >> Turn in How Big a Threat?
+    .accept 985 >> Accept How Big a Threat?
+    .turnin 2118 >> Turn in Plagued Lands
+    .accept 2138 >> Accept Cleansing of the Infected
+    .target +Terenthis
+    .target +Tharnariun Treetender
+step
+    .goto 1439,37.4,40.1
+    .target Thundris Windweaver
+    .turnin 958 >> Turn in Tools of the Highborne
+step
+    .goto 1439,35.7,43.7
+    .target Cerellean Whiteclaw
+    .turnin 963 >> Turn in For Love Eternal
+step
+    .goto 1439,37.8,44.0
+    >>Fill the |cRXP_LOOT_Empty Water Tube|r at the Auberdine moonwell
+    .complete 4812,1
+step
+    #completewith Furbolgs
+    >>Kill |cRXP_ENEMY_Rabid Thistle Bears|r on the way
+    .complete 2138,1
+    .mob Rabid Thistle Bear
+step
+    .goto 1439,44.2,36.3
+    .target Asterion
+    >>Return to Asterion at Bashal'Aran
+    .turnin 957 >> Turn in Bashal'Aran
+step
+    .goto 1439,47.3,48.7
+    >>Pour the water on the |cRXP_PICK_Mysterious Red Crystal|r
+    .turnin 4812 >> Turn in As Water Cascades
+    .accept 4813 >> Accept The Fragments Within
+step
+    .goto 1439,42.0,28.6
+    >>Put the fangs in |cRXP_PICK_Buzzbox 323|r (it stands at the river crossing north of the bears)
+    .turnin 1002 >> Turn in Buzzbox 323
+    .accept 1003 >> Accept Buzzbox 525
+step
+    #label Furbolgs
+    .goto 1439,39.6,54.4
+    >>Kill |cRXP_ENEMY_Blackwood Pathfinders|r and |cRXP_ENEMY_Windtalkers|r at the furbolg camp
+    .complete 985,1
+    .complete 985,2
+    .mob Blackwood Pathfinder
+    .mob Blackwood Windtalker
+step
+    .goto 1439,44.1,49.2
+    >>Finish the |cRXP_ENEMY_Rabid Thistle Bears|r
+    .complete 2138,1
+    .mob Rabid Thistle Bear
+step
+    .xp 18 >> Be level 18 before the Grizzled Thistle Bears (16-17) south of Auberdine
+step
+    .goto 1439,39.7,79.5
+    >>Go south and kill |cRXP_ENEMY_Grizzled Thistle Bears|r for |cRXP_LOOT_Grizzled Scalps|r. Put them in |cRXP_PICK_Buzzbox 525|r nearby
+    .complete 1003,1
+    .mob Grizzled Thistle Bear
+    .turnin 1003 >> Turn in Buzzbox 525
+step
+    .hs >> Hearth to Auberdine
+step
+    .goto 1439,37.7,43.4
+    .target Sentinel Glynda Nal'Shea
+    .turnin 4813 >> Turn in The Fragments Within
+    .turnin 985 >> Turn in How Big a Threat?
+    .turnin 2138 >> Turn in Cleansing of the Infected
+    .target +Terenthis
+    .target +Tharnariun Treetender
+step
+    .goto 1439,37.4,40.1
+    .target Thundris Windweaver
+    .accept 4761 >> Accept Thundris Windweaver
+    .turnin 4761 >> Turn in Thundris Windweaver
+    .accept 4762 >> Accept The Cliffspring River
+    .isQuestTurnedIn 984
+step
+    .goto 1439,50.8,25.6
+    >>Fill the sample at the |cRXP_PICK_Cliffspring River Waterfall|r north-east of Bashal'Aran
+    .complete 4762,1
+step
+    .goto 1439,55.0,24.9
+    .target Balthule Shadowstrike
+    >>Go north-east to |cRXP_FRIENDLY_Balthule Shadowstrike|r below the Tower of Althalaxx
+    .turnin 965 >> Turn in The Tower of Althalaxx
+    .accept 966 >> Accept The Tower of Althalaxx
+step
+    .xp 18 >> Be level 18 before the Dark Strand Fanatics (16-17)
+step
+    .goto 1439,56.3,26.7
+    >>Kill |cRXP_ENEMY_Dark Strand Fanatics|r around the tower for |cRXP_LOOT_Worn Parchments|r. Pull one at a time
+    .complete 966,1
+    .mob Dark Strand Fanatic
+step
+    .goto 1439,55.0,24.9
+    .target Balthule Shadowstrike
+    .turnin 966 >> Turn in The Tower of Althalaxx
+    .accept 967 >> Accept The Tower of Althalaxx
+    +|cRXP_WARN_Keep the last Tower of Althalaxx quest only if you will visit Ashenvale (Delgren at Maestra's Post) - otherwise abandon it|r
+step
+    .goto 1439,36.3,45.6
+    .target Caylais Moonfeather
+    >>Return to Auberdine
+    .turnin 4762 >> Turn in The Cliffspring River
+    .target Thundris Windweaver
+step
+    .goto 1439,30.5,40.9
+    >>Take the boat from Auberdine back to Stormwind Harbor
+    .zone Stormwind City >> Arrive in Stormwind

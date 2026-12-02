@@ -1,0 +1,86 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 20-30
+#name 21-24 Ashenvale (Safe)
+#displayname 20-22 Ashenvale (Part 1)
+#next 21-22 Silverpine Forest (Part 2)
+
+step
+    #completewith next
+    +|cRXP_WARN_Horde Ashenvale is a level 23-27 zone on Forever. This part only does the quests whose monsters are 18-22; the rest waits for later. Stay on the main road between hubs.|r
+step
+    #completewith Splintertree
+    .zone Ashenvale >> From the Crossroads, ride north past the Mor'shan watch tower into Ashenvale, then east along the road to Splintertree Post
+step
+    #label Splintertree
+    .goto 1440,73.2,61.6
+    .target Vhulgra
+    >>At Splintertree Post, get the flight path from |cRXP_FRIENDLY_Vhulgra|r and talk to |cRXP_FRIENDLY_Senani Thunderheart|r
+    .fp Splintertree >> Get the Splintertree Post flight path
+    .target +Senani Thunderheart
+    .turnin 6382 >> Turn in The Ashenvale Hunt
+step
+    .goto 1440,40.5,61.4
+    .target Va'xug Firefure
+    >>Ride west along the main road. North-west of Fallen Sky Lake, talk to |cRXP_FRIENDLY_Va'xug Firefure|r
+    .accept 98251 >> Accept Never Coming Back
+step
+    .goto 1440,46.4,58.9
+    >>Kill |cRXP_ENEMY_Ashenvale Bears|r and |cRXP_ENEMY_Shadowhorn Stags|r around Va'xug's camp. Pull one at a time
+    .complete 98251,1
+    .complete 98251,2
+    .mob Ashenvale Bear
+    .mob Shadowhorn Stag
+step
+    .goto 1440,40.5,61.4
+    .target Va'xug Firefure
+    .turnin 98251 >> Turn in Never Coming Back
+    .accept 98252 >> Accept A Void Path
+step
+    .goto 1440,44.4,56.5
+    >>Lead the |cRXP_FRIENDLY_Eye of Kilrogg|r back to the main Ashenvale road
+    .complete 98252,1
+    .turnin 98252 >> Turn in A Void Path
+step
+    #completewith Zoram
+    .zone Ashenvale >> Continue west along the road, then follow the path north-west to the Zoram'gar Outpost on the coast
+step
+    #label Zoram
+    .goto 1440,12.2,33.8
+    .target Andruk
+    >>At Zoram'gar Outpost, get the flight path from |cRXP_FRIENDLY_Andruk|r and talk to |cRXP_FRIENDLY_Marukai|r
+    .fp Zoram'gar >> Get the Zoram'gar Outpost flight path
+    .target +Marukai
+    .accept 6442 >> Accept Naga at the Zoram Strand
+step
+    .goto 1440,12.0,33.5
+    .home >> Set your Hearthstone at Zoram'gar Outpost
+step
+    .goto 1440,14.4,21.6
+    >>Go north along the Zoram Strand. Kill |cRXP_ENEMY_Wrathtail Wave Riders|r, |cRXP_ENEMY_Razortails|r and |cRXP_ENEMY_Sea Witches|r for |cRXP_LOOT_Wrathtail Heads|r. |cRXP_WARN_Myrmidons further north are 20-21; Lady Vespia (rare, 22) patrols the strand|r
+    .complete 6442,1
+    .mob Wrathtail Wave Rider
+    .mob Wrathtail Razortail
+    .mob Wrathtail Sea Witch
+step
+    .goto 1440,11.7,34.9
+    .target Marukai
+    .turnin 6442 >> Turn in Naga at the Zoram Strand
+step
+    #optional
+    .xp <22,1
+    .goto 1440,12.1,34.6
+    .target Muglash
+    >>|cRXP_WARN_Level 22+ only:|r escort |cRXP_FRIENDLY_Muglash|r to the brazier, put it out, and protect him from Vorsha the Lasher (22)
+    .accept 6641 >> Accept Vorsha the Lasher
+    .complete 6641,1
+    --sim skip
+step
+    #optional
+    .goto 1440,12.2,34.2
+    .target Warsong Runner
+    .turnin 6641 >> Turn in Vorsha the Lasher
+    .isQuestComplete 6641

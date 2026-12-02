@@ -1,0 +1,124 @@
+#forever
+#disabledungeons
+#version 1
+<< Alliance
+#group Forever Safe Leveling (A)
+#subgroup 12-20
+#name 14-17 Loch Modan (Safe)
+#displayname 14-16 Loch Modan (Part 1)
+#next 14-16 Westfall (Safe)
+
+step
+    .goto 1432,22.1,73.1
+    .target Mountaineer Cobbleflint
+    >>Follow the road through the pass into Loch Modan. Talk to |cRXP_FRIENDLY_Mountaineer Cobbleflint|r and |cRXP_FRIENDLY_Captain Rugelfuss|r at the southern guard tower
+    .accept 224 >> Accept In Defense of the King's Lands
+    .accept 267 >> Accept The Trogg Threat
+    .target +Captain Rugelfuss
+step
+    .goto 1432,30.0,68.0,40,0
+    .goto 1432,31.5,70.5
+    >>Kill |cRXP_ENEMY_Stonesplinter Troggs|r and |cRXP_ENEMY_Stonesplinter Scouts|r east of the tower. Loot |cRXP_LOOT_Trogg Stone Teeth|r. |cRXP_WARN_Stay west of the Skullthumpers and Bonesnappers deeper in the valley|r
+    .complete 224,1
+    .complete 224,2
+    .complete 267,1
+    .mob Stonesplinter Trogg
+    .mob Stonesplinter Scout
+step
+    .goto 1432,22.1,73.1
+    .target Mountaineer Cobbleflint
+    .turnin 224 >> Turn in In Defense of the King's Lands
+    .turnin 267 >> Turn in The Trogg Threat
+    .target +Captain Rugelfuss
+step
+    .goto 1432,33.9,51.0
+    .target Thorgrum Borrelson
+    >>Follow the road north to Thelsamar. Get the flight path from |cRXP_FRIENDLY_Thorgrum Borrelson|r
+    .fp Thelsamar >> Get the Thelsamar flight path
+step
+    .goto 1432,32.6,49.7
+    .target Mountaineer Kadrell
+    >>Talk to |cRXP_FRIENDLY_Mountaineer Kadrell|r
+    .turnin 414 >> Turn in Stout to Kadrell
+    .accept 416 >> Accept Rat Catching
+    .accept 1339 >> Accept Mountaineer Stormpike's Task
+step
+    .goto 1432,36.5,48.3
+    .target Grenhild Darktalon
+    .accept 86667 >> Accept Snowbound
+step << Dwarf/Gnome
+    .goto 1432,37.0,47.8
+    .target Brock Stoneseeker
+    .accept 6387 >> Accept Honor Students
+step << Dwarf/Gnome
+    .goto 1432,33.9,51.0
+    .target Thorgrum Borrelson
+    .turnin 6387 >> Turn in Honor Students
+    .accept 6391 >> Accept Ride to Ironforge
+step
+    .goto 1432,35.5,48.4
+    .home >> Set your Hearthstone in Thelsamar
+step
+    .goto 1432,24.8,18.4
+    .target Mountaineer Stormpike
+    >>Go north up the west road to the Silver Stream Mine
+    .turnin 1339 >> Turn in Mountaineer Stormpike's Task
+    .accept 307 >> Accept Filthy Paws
+    .accept 1338 >> Accept Stormpike's Order
+step
+    #completewith Mine
+    >>Kill |cRXP_ENEMY_Tunnel Rat Vermin|r and |cRXP_ENEMY_Tunnel Rat Scouts|r for |cRXP_LOOT_Tunnel Rat Ears|r
+    .complete 416,1
+    .mob Tunnel Rat Vermin
+    .mob Tunnel Rat Scout
+step
+    #label Mine
+    .goto 1432,35.5,24.3
+    >>Enter the mine and loot |cRXP_PICK_Miners' League Crates|r. |cRXP_WARN_Geomancers and Diggers deeper inside are level 12-13 - pull them one at a time|r
+    .complete 307,1
+step
+    .goto 1432,30.5,26.0
+    >>Finish |cRXP_LOOT_Tunnel Rat Ears|r outside the mine
+    .complete 416,1
+    .mob Tunnel Rat Vermin
+    .mob Tunnel Rat Scout
+step
+    .goto 1432,24.8,18.4
+    .target Mountaineer Stormpike
+    .turnin 307 >> Turn in Filthy Paws
+step
+    .goto 1432,41.8,19.1
+    .target Norric Lochthane
+    >>Follow the shore east to |cRXP_FRIENDLY_Norric Lochthane|r's house
+    .turnin 86667 >> Turn in Snowbound
+step
+    .hs >> Hearth to Thelsamar
+step
+    .goto 1432,32.6,49.7
+    .target Mountaineer Kadrell
+    .turnin 416 >> Turn in Rat Catching
+step
+    .goto 1432,33.9,51.0
+    .target Thorgrum Borrelson
+    .fly Ironforge >> Fly to Ironforge
+step << Dwarf/Gnome
+    .goto 1455,51.5,26.3
+    .target Golnir Bouldertoe
+    .turnin 6391 >> Turn in Ride to Ironforge
+    .accept 6388 >> Accept Gryth Thurden
+step << Dwarf/Gnome
+    .goto 1455,55.5,47.7
+    .target Gryth Thurden
+    .turnin 6388 >> Turn in Gryth Thurden
+    .accept 6392 >> Accept Return to Brock
+    +|cRXP_WARN_Keep Return to Brock - you hand it in when you come back to Loch Modan later|r
+step
+    .trainer >> Train your class spells in Ironforge
+step
+    #completewith next
+    .zone Stormwind City >> Take the Deeprun Tram to Stormwind
+step
+    .goto 1453,64.6,37.2
+    .target Furen Longbeard
+    >>Talk to |cRXP_FRIENDLY_Furen Longbeard|r in the Dwarven District
+    .turnin 1338 >> Turn in Stormpike's Order

@@ -1,0 +1,103 @@
+#forever
+#disabledungeons
+#version 1
+<< Horde
+#group Forever Safe Leveling (H)
+#subgroup 01-12 Starting Zones
+#name 1-5 Camp Narache (Tauren)
+#displayname 1-5 Camp Narache
+#defaultfor Tauren
+#next 5-9 Mulgore (Tauren)
+
+step
+    #completewith next
+    +Safety-first guide: quests are ordered so the monsters you fight are low level for you. Elite quests are marked optional.
+step
+    .goto 1412,44.5,77.5
+    .target Grull Hawkwind
+    >>Talk to |cRXP_FRIENDLY_Grull Hawkwind|r and |cRXP_FRIENDLY_Chief Hawkwind|r
+    .accept 747 >> Accept The Hunt Begins
+    .accept 752 >> Accept A Humble Task
+    .target +Chief Hawkwind
+step
+    .goto 1412,46.0,82.0
+    >>Kill |cRXP_ENEMY_Plainstriders|r around camp for |cRXP_LOOT_Plainstrider Feathers|r and |cRXP_LOOT_Meat|r
+    .complete 747,1
+    .complete 747,2
+    .mob Plainstrider
+step
+    .goto 1412,48.8,80.9
+    .target Greatmother Hawkwind
+    >>Find |cRXP_FRIENDLY_Greatmother Hawkwind|r by the well south-east of camp
+    .turnin 752 >> Turn in A Humble Task
+    .accept 753 >> Accept A Humble Task
+step
+    .goto 1412,49.0,81.2
+    >>Take a |cRXP_PICK_Water Pitcher|r from the well
+    .complete 753,1
+step
+    .goto 1412,44.5,77.5
+    .target Grull Hawkwind
+    .turnin 747 >> Turn in The Hunt Begins
+    .accept 750 >> Accept The Hunt Continues
+    .target +Chief Hawkwind
+    .turnin 753 >> Turn in A Humble Task
+    .accept 755 >> Accept Rites of the Earthmother
+step
+    .goto 1412,42.5,90.1
+    .target Seer Graytongue
+    >>Go south into the hills to |cRXP_FRIENDLY_Seer Graytongue|r. Kill |cRXP_ENEMY_Mountain Cougars|r on the way
+    .turnin 755 >> Turn in Rites of the Earthmother
+    .accept 757 >> Accept Rite of Strength
+    .accept 95805 >> Accept Grace of An'she and Mu'sha
+step
+    .goto 1412,56.6,88.7
+    >>Carry the incense east to the |cRXP_PICK_Ritual Fire|r at the shrine before the timer ends
+    .complete 95805,1
+step
+    .goto 1412,48.0,88.0
+    >>Finish the |cRXP_LOOT_Mountain Cougar Pelts|r
+    .complete 750,1
+    .mob Mountain Cougar
+step
+    .goto 1412,44.5,77.5
+    .target Grull Hawkwind
+    .turnin 750 >> Turn in The Hunt Continues
+    .accept 780 >> Accept The Battleboars
+step
+    .goto 1412,44.2,77.0
+    .target Brave Windfeather
+    .accept 3376 >> Accept Break Sharptusk!
+step
+    .goto 1412,39.2,81.2
+    .target Antur Fallow
+    >>Talk to |cRXP_FRIENDLY_Antur Fallow|r west of camp
+    .accept 1656 >> Accept A Task Unfinished
+step
+    .goto 1412,54.0,85.0
+    >>Go east. Kill |cRXP_ENEMY_Battleboars|r for |cRXP_LOOT_Battleboar Snouts|r and |cRXP_LOOT_Flanks|r
+    .complete 780,1
+    .complete 780,2
+    .mob Battleboar
+step
+    .goto 1412,59.0,79.0
+    >>Enter Brambleblade Ravine. Kill |cRXP_ENEMY_Bristleback|r quilboars for |cRXP_LOOT_Bristleback Belts|r, then |cRXP_ENEMY_Chief Sharptusk Thornmantle|r at the end. Pull one at a time
+    .complete 757,1
+    .complete 3376,1
+    .mob Bristleback Quilboar
+    .mob Bristleback Shaman
+    .mob Chief Sharptusk Thornmantle
+step
+    .goto 1412,44.5,77.5
+    .target Grull Hawkwind
+    .turnin 780 >> Turn in The Battleboars
+    .target +Brave Windfeather
+    .turnin 3376 >> Turn in Break Sharptusk!
+    .target +Chief Hawkwind
+    .turnin 757 >> Turn in Rite of Strength
+    .accept 763 >> Accept Rites of the Earthmother
+    .accept 96659 >> Accept The Adventurer
+step
+    .trainer >> Train your class spells in Camp Narache
+step
+    .xp 5 >> Kill plainstriders or cougars to level 5 if needed

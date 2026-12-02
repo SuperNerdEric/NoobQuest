@@ -1,0 +1,6651 @@
+{
+"source": "ShortestPathForever Data (client DB2 1.60.1.71139)",
+"zones": {
+"1411": {
+"name": "Durotar",
+"continent": 1,
+"low": 1,
+"high": 10,
+"city": null,
+"inZone": null,
+"bounds": [
+-1717,
+-7250,
+1808,
+-1962
+]
+},
+"1412": {
+"name": "Mulgore",
+"continent": 1,
+"low": 1,
+"high": 10,
+"city": null,
+"inZone": null,
+"bounds": [
+-3835,
+-3675,
+267,
+2479
+]
+},
+"1413": {
+"name": "The Barrens",
+"continent": 1,
+"low": 10,
+"high": 25,
+"city": null,
+"inZone": null,
+"bounds": [
+-5144,
+-7510,
+1612,
+2623
+]
+},
+"1416": {
+"name": "Alterac Mountains",
+"continent": 0,
+"low": 30,
+"high": 40,
+"city": null,
+"inZone": null,
+"bounds": [
+-367,
+-2017,
+1500,
+783
+]
+},
+"1417": {
+"name": "Arathi Highlands",
+"continent": 0,
+"low": 30,
+"high": 40,
+"city": null,
+"inZone": null,
+"bounds": [
+-2533,
+-4467,
+-133,
+-867
+]
+},
+"1418": {
+"name": "Badlands",
+"continent": 0,
+"low": 35,
+"high": 45,
+"city": null,
+"inZone": null,
+"bounds": [
+-7548,
+-4567,
+-5890,
+-2079
+]
+},
+"1419": {
+"name": "Blasted Lands",
+"continent": 0,
+"low": 45,
+"high": 55,
+"city": null,
+"inZone": null,
+"bounds": [
+-12800,
+-4592,
+-10567,
+-1242
+]
+},
+"1420": {
+"name": "Tirisfal Glades",
+"continent": 0,
+"low": 1,
+"high": 10,
+"city": null,
+"inZone": null,
+"bounds": [
+825,
+-1485,
+3837,
+3033
+]
+},
+"1421": {
+"name": "Silverpine Forest",
+"continent": 0,
+"low": 10,
+"high": 20,
+"city": null,
+"inZone": null,
+"bounds": [
+-1133,
+-750,
+1667,
+3450
+]
+},
+"1422": {
+"name": "Western Plaguelands",
+"continent": 0,
+"low": 51,
+"high": 58,
+"city": null,
+"inZone": null,
+"bounds": [
+500,
+-3883,
+3367,
+417
+]
+},
+"1423": {
+"name": "Eastern Plaguelands",
+"continent": 0,
+"low": 53,
+"high": 60,
+"city": null,
+"inZone": null,
+"bounds": [
+825,
+-6558,
+3692,
+-2256
+]
+},
+"1424": {
+"name": "Hillsbrad Foothills",
+"continent": 0,
+"low": 20,
+"high": 30,
+"city": null,
+"inZone": null,
+"bounds": [
+-1733,
+-2133,
+400,
+1067
+]
+},
+"1425": {
+"name": "The Hinterlands",
+"continent": 0,
+"low": 40,
+"high": 50,
+"city": null,
+"inZone": null,
+"bounds": [
+-1100,
+-5425,
+1467,
+-1575
+]
+},
+"1426": {
+"name": "Dun Morogh",
+"continent": 0,
+"low": 1,
+"high": 10,
+"city": null,
+"inZone": null,
+"bounds": [
+-7160,
+-3123,
+-3877,
+1802
+]
+},
+"1427": {
+"name": "Searing Gorge",
+"continent": 0,
+"low": 45,
+"high": 50,
+"city": null,
+"inZone": null,
+"bounds": [
+-7587,
+-2554,
+-6100,
+-323
+]
+},
+"1428": {
+"name": "Burning Steppes",
+"continent": 0,
+"low": 50,
+"high": 58,
+"city": null,
+"inZone": null,
+"bounds": [
+-8983,
+-3196,
+-7031,
+-267
+]
+},
+"1429": {
+"name": "Elwynn Forest",
+"continent": 0,
+"low": 1,
+"high": 10,
+"city": null,
+"inZone": null,
+"bounds": [
+-10254,
+-1935,
+-7940,
+1535
+]
+},
+"1430": {
+"name": "Deadwind Pass",
+"continent": 0,
+"low": 55,
+"high": 60,
+"city": null,
+"inZone": null,
+"bounds": [
+-11533,
+-3333,
+-9867,
+-833
+]
+},
+"1431": {
+"name": "Duskwood",
+"continent": 0,
+"low": 18,
+"high": 30,
+"city": null,
+"inZone": null,
+"bounds": [
+-11517,
+-1867,
+-9717,
+833
+]
+},
+"1432": {
+"name": "Loch Modan",
+"continent": 0,
+"low": 10,
+"high": 20,
+"city": null,
+"inZone": null,
+"bounds": [
+-6327,
+-4752,
+-4488,
+-1994
+]
+},
+"1433": {
+"name": "Redridge Mountains",
+"continent": 0,
+"low": 15,
+"high": 25,
+"city": null,
+"inZone": null,
+"bounds": [
+-10023,
+-3852,
+-8575,
+-1681
+]
+},
+"1434": {
+"name": "Stranglethorn Vale",
+"continent": 0,
+"low": 30,
+"high": 45,
+"city": null,
+"inZone": null,
+"bounds": [
+-15423,
+-4160,
+-11169,
+2221
+]
+},
+"1435": {
+"name": "Swamp of Sorrows",
+"continent": 0,
+"low": 35,
+"high": 45,
+"city": null,
+"inZone": null,
+"bounds": [
+-11150,
+-4517,
+-9621,
+-2223
+]
+},
+"1436": {
+"name": "Westfall",
+"continent": 0,
+"low": 10,
+"high": 20,
+"city": null,
+"inZone": null,
+"bounds": [
+-11733,
+-483,
+-9400,
+3017
+]
+},
+"1437": {
+"name": "Wetlands",
+"continent": 0,
+"low": 20,
+"high": 30,
+"city": null,
+"inZone": null,
+"bounds": [
+-4904,
+-4525,
+-2148,
+-390
+]
+},
+"1438": {
+"name": "Teldrassil",
+"continent": 1,
+"low": 1,
+"high": 10,
+"city": null,
+"inZone": null,
+"bounds": [
+8438,
+-1277,
+11831,
+3815
+]
+},
+"1439": {
+"name": "Darkshore",
+"continent": 1,
+"low": 10,
+"high": 20,
+"city": null,
+"inZone": null,
+"bounds": [
+3967,
+-3608,
+8333,
+2942
+]
+},
+"1440": {
+"name": "Ashenvale",
+"continent": 1,
+"low": 18,
+"high": 30,
+"city": null,
+"inZone": null,
+"bounds": [
+829,
+-4067,
+4673,
+1700
+]
+},
+"1441": {
+"name": "Thousand Needles",
+"continent": 1,
+"low": 25,
+"high": 35,
+"city": null,
+"inZone": null,
+"bounds": [
+-6900,
+-4833,
+-3967,
+-433
+]
+},
+"1442": {
+"name": "Stonetalon Mountains",
+"continent": 1,
+"low": 15,
+"high": 27,
+"city": null,
+"inZone": null,
+"bounds": [
+-340,
+-1637,
+2917,
+3246
+]
+},
+"1443": {
+"name": "Desolace",
+"continent": 1,
+"low": 30,
+"high": 40,
+"city": null,
+"inZone": null,
+"bounds": [
+-2546,
+-262,
+452,
+4233
+]
+},
+"1444": {
+"name": "Feralas",
+"continent": 1,
+"low": 40,
+"high": 50,
+"city": null,
+"inZone": null,
+"bounds": [
+-7000,
+-1508,
+-2367,
+5442
+]
+},
+"1445": {
+"name": "Dustwallow Marsh",
+"continent": 1,
+"low": 35,
+"high": 45,
+"city": null,
+"inZone": null,
+"bounds": [
+-5533,
+-6225,
+-2033,
+-975
+]
+},
+"1446": {
+"name": "Tanaris",
+"continent": 1,
+"low": 40,
+"high": 50,
+"city": null,
+"inZone": null,
+"bounds": [
+-10475,
+-7119,
+-5875,
+-219
+]
+},
+"1447": {
+"name": "Azshara",
+"continent": 1,
+"low": 45,
+"high": 55,
+"city": null,
+"inZone": null,
+"bounds": [
+1960,
+-8348,
+5342,
+-3277
+]
+},
+"1448": {
+"name": "Felwood",
+"continent": 1,
+"low": 48,
+"high": 55,
+"city": null,
+"inZone": null,
+"bounds": [
+3300,
+-4108,
+7133,
+1642
+]
+},
+"1449": {
+"name": "Un'Goro Crater",
+"continent": 1,
+"low": 48,
+"high": 55,
+"city": null,
+"inZone": null,
+"bounds": [
+-8433,
+-3167,
+-5967,
+533
+]
+},
+"1450": {
+"name": "Moonglade",
+"continent": 1,
+"low": 55,
+"high": 60,
+"city": null,
+"inZone": null,
+"bounds": [
+6952,
+-3690,
+8492,
+-1381
+]
+},
+"1451": {
+"name": "Silithus",
+"continent": 1,
+"low": 55,
+"high": 60,
+"city": null,
+"inZone": null,
+"bounds": [
+-8281,
+-946,
+-5958,
+2538
+]
+},
+"1452": {
+"name": "Winterspring",
+"continent": 1,
+"low": 53,
+"high": 60,
+"city": null,
+"inZone": null,
+"bounds": [
+3800,
+-7417,
+8533,
+-317
+]
+},
+"1453": {
+"name": "Stormwind City",
+"continent": 0,
+"low": null,
+"high": null,
+"city": "Alliance",
+"inZone": 1429,
+"bounds": [
+-9154,
+-15,
+-7996,
+1723
+]
+},
+"1454": {
+"name": "Orgrimmar",
+"continent": 1,
+"low": null,
+"high": null,
+"city": "Horde",
+"inZone": 1411,
+"bounds": [
+1338,
+-5083,
+2274,
+-3681
+]
+},
+"1455": {
+"name": "Ironforge",
+"continent": 0,
+"low": null,
+"high": null,
+"city": "Alliance",
+"inZone": 1426,
+"bounds": [
+-5097,
+-1504,
+-4569,
+-714
+]
+},
+"1456": {
+"name": "Thunder Bluff",
+"continent": 1,
+"low": null,
+"high": null,
+"city": "Horde",
+"inZone": 1412,
+"bounds": [
+-1546,
+-527,
+-850,
+517
+]
+},
+"1457": {
+"name": "Darnassus",
+"continent": 1,
+"low": null,
+"high": null,
+"city": "Alliance",
+"inZone": 1438,
+"bounds": [
+9533,
+1880,
+10238,
+2938
+]
+},
+"1458": {
+"name": "Undercity",
+"continent": 0,
+"low": null,
+"high": null,
+"city": "Horde",
+"inZone": 1420,
+"bounds": [
+1238,
+-86,
+1878,
+873
+]
+},
+"2548": {
+"name": "Riverglades",
+"continent": 0,
+"low": 36,
+"high": 44,
+"city": null,
+"inZone": null,
+"bounds": [
+-9700,
+-6742,
+-6467,
+-1892
+]
+},
+"2482": {
+"name": "Mount Hyjal",
+"continent": 1,
+"bounds": [
+3967.3,
+-4380.2,
+6440.7,
+-949.5
+],
+"low": 50,
+"high": 60,
+"calibrated": true
+},
+"2521": {
+"name": "Zephras Isle",
+"continent": 2991,
+"bounds": [
+1247.917,
+-1331.25,
+4956.25,
+4231.25
+],
+"landmass": true
+},
+"2652": {
+"name": "Shen'dralas"
+}
+},
+"borders": [
+{
+"a": 1411,
+"b": 1413,
+"cells": 65,
+"yards": 4160
+},
+{
+"a": 1411,
+"b": 1440,
+"cells": 7,
+"yards": 448
+},
+{
+"a": 1411,
+"b": 1454,
+"cells": 24,
+"yards": 1536
+},
+{
+"a": 1412,
+"b": 1413,
+"cells": 66,
+"yards": 4224
+},
+{
+"a": 1412,
+"b": 1442,
+"cells": 17,
+"yards": 1088
+},
+{
+"a": 1412,
+"b": 1443,
+"cells": 37,
+"yards": 2368
+},
+{
+"a": 1412,
+"b": 1444,
+"cells": 20,
+"yards": 1280
+},
+{
+"a": 1412,
+"b": 1456,
+"cells": 30,
+"yards": 1920
+},
+{
+"a": 1412,
+"b": 2652,
+"cells": 17,
+"yards": 1088
+},
+{
+"a": 1413,
+"b": 1440,
+"cells": 33,
+"yards": 2112
+},
+{
+"a": 1413,
+"b": 1441,
+"cells": 38,
+"yards": 2432
+},
+{
+"a": 1413,
+"b": 1442,
+"cells": 22,
+"yards": 1408
+},
+{
+"a": 1413,
+"b": 1445,
+"cells": 110,
+"yards": 7040
+},
+{
+"a": 1413,
+"b": 1454,
+"cells": 4,
+"yards": 256
+},
+{
+"a": 1416,
+"b": 1420,
+"cells": 8,
+"yards": 512
+},
+{
+"a": 1416,
+"b": 1421,
+"cells": 33,
+"yards": 2112
+},
+{
+"a": 1416,
+"b": 1422,
+"cells": 30,
+"yards": 1920
+},
+{
+"a": 1416,
+"b": 1424,
+"cells": 49,
+"yards": 3136
+},
+{
+"a": 1416,
+"b": 1425,
+"cells": 12,
+"yards": 768
+},
+{
+"a": 1417,
+"b": 1424,
+"cells": 31,
+"yards": 1984
+},
+{
+"a": 1417,
+"b": 1425,
+"cells": 46,
+"yards": 2944
+},
+{
+"a": 1417,
+"b": 1437,
+"cells": 54,
+"yards": 3456
+},
+{
+"a": 1418,
+"b": 1427,
+"cells": 22,
+"yards": 1408
+},
+{
+"a": 1418,
+"b": 1428,
+"cells": 17,
+"yards": 1088
+},
+{
+"a": 1418,
+"b": 1432,
+"cells": 18,
+"yards": 1152
+},
+{
+"a": 1418,
+"b": 2548,
+"cells": 34,
+"yards": 2176
+},
+{
+"a": 1419,
+"b": 1430,
+"cells": 17,
+"yards": 1088
+},
+{
+"a": 1419,
+"b": 1434,
+"cells": 17,
+"yards": 1088
+},
+{
+"a": 1419,
+"b": 1435,
+"cells": 27,
+"yards": 1728
+},
+{
+"a": 1420,
+"b": 1421,
+"cells": 47,
+"yards": 3008
+},
+{
+"a": 1420,
+"b": 1422,
+"cells": 48,
+"yards": 3072
+},
+{
+"a": 1420,
+"b": 1458,
+"cells": 13,
+"yards": 832
+},
+{
+"a": 1421,
+"b": 1424,
+"cells": 18,
+"yards": 1152
+},
+{
+"a": 1421,
+"b": 1458,
+"cells": 6,
+"yards": 384
+},
+{
+"a": 1422,
+"b": 1423,
+"cells": 45,
+"yards": 2880
+},
+{
+"a": 1422,
+"b": 1425,
+"cells": 17,
+"yards": 1088
+},
+{
+"a": 1423,
+"b": 1425,
+"cells": 39,
+"yards": 2496
+},
+{
+"a": 1424,
+"b": 1425,
+"cells": 8,
+"yards": 512
+},
+{
+"a": 1426,
+"b": 1427,
+"cells": 37,
+"yards": 2368
+},
+{
+"a": 1426,
+"b": 1432,
+"cells": 29,
+"yards": 1856
+},
+{
+"a": 1426,
+"b": 1437,
+"cells": 43,
+"yards": 2752
+},
+{
+"a": 1426,
+"b": 1455,
+"cells": 29,
+"yards": 1856
+},
+{
+"a": 1427,
+"b": 1428,
+"cells": 27,
+"yards": 1728
+},
+{
+"a": 1427,
+"b": 1432,
+"cells": 3,
+"yards": 192
+},
+{
+"a": 1428,
+"b": 1429,
+"cells": 37,
+"yards": 2368
+},
+{
+"a": 1428,
+"b": 1433,
+"cells": 13,
+"yards": 832
+},
+{
+"a": 1428,
+"b": 2548,
+"cells": 28,
+"yards": 1792
+},
+{
+"a": 1429,
+"b": 1431,
+"cells": 47,
+"yards": 3008
+},
+{
+"a": 1429,
+"b": 1433,
+"cells": 17,
+"yards": 1088
+},
+{
+"a": 1429,
+"b": 1436,
+"cells": 17,
+"yards": 1088
+},
+{
+"a": 1429,
+"b": 1453,
+"cells": 39,
+"yards": 2496
+},
+{
+"a": 1430,
+"b": 1431,
+"cells": 29,
+"yards": 1856
+},
+{
+"a": 1430,
+"b": 1434,
+"cells": 4,
+"yards": 256
+},
+{
+"a": 1430,
+"b": 1435,
+"cells": 17,
+"yards": 1088
+},
+{
+"a": 1431,
+"b": 1433,
+"cells": 3,
+"yards": 192
+},
+{
+"a": 1431,
+"b": 1434,
+"cells": 33,
+"yards": 2112
+},
+{
+"a": 1431,
+"b": 1436,
+"cells": 21,
+"yards": 1344
+},
+{
+"a": 1432,
+"b": 1437,
+"cells": 25,
+"yards": 1600
+},
+{
+"a": 1433,
+"b": 1435,
+"cells": 9,
+"yards": 576
+},
+{
+"a": 1433,
+"b": 2548,
+"cells": 37,
+"yards": 2368
+},
+{
+"a": 1434,
+"b": 1436,
+"cells": 21,
+"yards": 1344
+},
+{
+"a": 1435,
+"b": 2548,
+"cells": 9,
+"yards": 576
+},
+{
+"a": 1437,
+"b": 1455,
+"cells": 5,
+"yards": 320
+},
+{
+"a": 1438,
+"b": 1457,
+"cells": 34,
+"yards": 2176
+},
+{
+"a": 1439,
+"b": 1440,
+"cells": 36,
+"yards": 2304
+},
+{
+"a": 1439,
+"b": 1448,
+"cells": 71,
+"yards": 4544
+},
+{
+"a": 1439,
+"b": 1450,
+"cells": 25,
+"yards": 1600
+},
+{
+"a": 1440,
+"b": 1442,
+"cells": 65,
+"yards": 4160
+},
+{
+"a": 1440,
+"b": 1447,
+"cells": 29,
+"yards": 1856
+},
+{
+"a": 1440,
+"b": 1448,
+"cells": 33,
+"yards": 2112
+},
+{
+"a": 1441,
+"b": 1444,
+"cells": 8,
+"yards": 512
+},
+{
+"a": 1441,
+"b": 1445,
+"cells": 45,
+"yards": 2880
+},
+{
+"a": 1441,
+"b": 1446,
+"cells": 74,
+"yards": 4736
+},
+{
+"a": 1441,
+"b": 1449,
+"cells": 7,
+"yards": 448
+},
+{
+"a": 1442,
+"b": 1443,
+"cells": 28,
+"yards": 1792
+},
+{
+"a": 1443,
+"b": 2652,
+"cells": 28,
+"yards": 1792
+},
+{
+"a": 1444,
+"b": 1451,
+"cells": 36,
+"yards": 2304
+},
+{
+"a": 1444,
+"b": 2652,
+"cells": 29,
+"yards": 1856
+},
+{
+"a": 1446,
+"b": 1449,
+"cells": 50,
+"yards": 3200
+},
+{
+"a": 1447,
+"b": 1452,
+"cells": 36,
+"yards": 2304
+},
+{
+"a": 1448,
+"b": 1452,
+"cells": 16,
+"yards": 1024
+},
+{
+"a": 1448,
+"b": 2482,
+"cells": 45,
+"yards": 2880
+},
+{
+"a": 1449,
+"b": 1451,
+"cells": 37,
+"yards": 2368
+},
+{
+"a": 1452,
+"b": 2482,
+"cells": 72,
+"yards": 4608
+}
+],
+"taxiNodes": {
+"2": {
+"name": "Stormwind, Elwynn",
+"faction": "Alliance",
+"continent": 0,
+"x": -8832.77,
+"y": 478.623,
+"zone": 1453
+},
+"4": {
+"name": "Sentinel Hill, Westfall",
+"faction": "Alliance",
+"continent": 0,
+"x": -10628.89,
+"y": 1036.68,
+"zone": 1436
+},
+"5": {
+"name": "Lakeshire, Redridge",
+"faction": "Alliance",
+"continent": 0,
+"x": -9429.1,
+"y": -2231.4,
+"zone": 1433
+},
+"6": {
+"name": "Ironforge, Dun Morogh",
+"faction": "Alliance",
+"continent": 0,
+"x": -4821.78,
+"y": -1155.44,
+"zone": 1455
+},
+"7": {
+"name": "Menethil Harbor, Wetlands",
+"faction": "Alliance",
+"continent": 0,
+"x": -3792.26,
+"y": -783.29,
+"zone": 1437
+},
+"8": {
+"name": "Thelsamar, Loch Modan",
+"faction": "Alliance",
+"continent": 0,
+"x": -5421.91,
+"y": -2930.01,
+"zone": 1432
+},
+"10": {
+"name": "The Sepulcher, Silverpine Forest",
+"faction": "Horde",
+"continent": 0,
+"x": 478.86,
+"y": 1536.59,
+"zone": 1421
+},
+"11": {
+"name": "Undercity, Tirisfal",
+"faction": "Horde",
+"continent": 0,
+"x": 1568.62,
+"y": 267.97,
+"zone": 1458
+},
+"12": {
+"name": "Darkshire, Duskwood",
+"faction": "Alliance",
+"continent": 0,
+"x": -10515.46,
+"y": -1261.65,
+"zone": 1431
+},
+"13": {
+"name": "Tarren Mill, Hillsbrad",
+"faction": "Horde",
+"continent": 0,
+"x": -0.06,
+"y": -859.91,
+"zone": 1424
+},
+"14": {
+"name": "Southshore, Hillsbrad",
+"faction": "Alliance",
+"continent": 0,
+"x": -711.48,
+"y": -515.48,
+"zone": 1424
+},
+"16": {
+"name": "Refuge Pointe, Arathi",
+"faction": "Alliance",
+"continent": 0,
+"x": -1240.53,
+"y": -2515.11,
+"zone": 1417
+},
+"17": {
+"name": "Hammerfall, Arathi",
+"faction": "Horde",
+"continent": 0,
+"x": -916.29,
+"y": -3496.89,
+"zone": 1417
+},
+"18": {
+"name": "Booty Bay, Stranglethorn",
+"faction": "Horde",
+"continent": 0,
+"x": -14444.29,
+"y": 509.62,
+"zone": 1434
+},
+"19": {
+"name": "Booty Bay, Stranglethorn",
+"faction": "Alliance",
+"continent": 0,
+"x": -14473.05,
+"y": 464.15,
+"zone": 1434
+},
+"20": {
+"name": "Grom'gol, Stranglethorn",
+"faction": "Horde",
+"continent": 0,
+"x": -12414.18,
+"y": 146.29,
+"zone": 1434
+},
+"21": {
+"name": "Kargath, Badlands",
+"faction": "Horde",
+"continent": 0,
+"x": -6633.99,
+"y": -2180.05,
+"zone": 1418
+},
+"22": {
+"name": "Thunder Bluff, Mulgore",
+"faction": "Horde",
+"continent": 1,
+"x": -1197.21,
+"y": 29.71,
+"zone": 1456
+},
+"23": {
+"name": "Orgrimmar, Durotar",
+"faction": "Horde",
+"continent": 1,
+"x": 1677.59,
+"y": -4315.71,
+"zone": 1454
+},
+"25": {
+"name": "Crossroads, The Barrens",
+"faction": "Horde",
+"continent": 1,
+"x": -441.8,
+"y": -2596.08,
+"zone": 1413
+},
+"26": {
+"name": "Auberdine, Darkshore",
+"faction": "Alliance",
+"continent": 1,
+"x": 6341.38,
+"y": 557.68,
+"zone": 1439
+},
+"27": {
+"name": "Rut'theran Village, Teldrassil",
+"faction": "Alliance",
+"continent": 1,
+"x": 8643.59,
+"y": 841.05,
+"zone": 1438
+},
+"28": {
+"name": "Astranaar, Ashenvale",
+"faction": "Alliance",
+"continent": 1,
+"x": 2827.34,
+"y": -289.24,
+"zone": 1440
+},
+"29": {
+"name": "Sun Rock Retreat, Stonetalon Mountains",
+"faction": "Horde",
+"continent": 1,
+"x": 966.57,
+"y": 1040.32,
+"zone": 1442
+},
+"30": {
+"name": "Freewind Post, Thousand Needles",
+"faction": "Horde",
+"continent": 1,
+"x": -5407.71,
+"y": -2414.3,
+"zone": 1441
+},
+"31": {
+"name": "Thalanaar, Feralas",
+"faction": "Alliance",
+"continent": 1,
+"x": -4491.88,
+"y": -775.89,
+"zone": 1441
+},
+"32": {
+"name": "Theramore, Dustwallow Marsh",
+"faction": "Alliance",
+"continent": 1,
+"x": -3825.37,
+"y": -4516.58,
+"zone": 1445
+},
+"33": {
+"name": "Stonetalon Peak, Stonetalon Mountains",
+"faction": "Alliance",
+"continent": 1,
+"x": 2681.13,
+"y": 1461.68,
+"zone": 1442
+},
+"37": {
+"name": "Nijel's Point, Desolace",
+"faction": "Alliance",
+"continent": 1,
+"x": 139.24,
+"y": 1325.82,
+"zone": 1443
+},
+"38": {
+"name": "Shadowprey Village, Desolace",
+"faction": "Horde",
+"continent": 1,
+"x": -1767.64,
+"y": 3263.89,
+"zone": 1443
+},
+"39": {
+"name": "Gadgetzan, Tanaris",
+"faction": "Alliance",
+"continent": 1,
+"x": -7223.97,
+"y": -3734.59,
+"zone": 1446
+},
+"40": {
+"name": "Gadgetzan, Tanaris",
+"faction": "Horde",
+"continent": 1,
+"x": -7048.89,
+"y": -3780.36,
+"zone": 1446
+},
+"41": {
+"name": "Feathermoon, Feralas",
+"faction": "Alliance",
+"continent": 1,
+"x": -4373.8,
+"y": 3338.65,
+"zone": 1444
+},
+"42": {
+"name": "Camp Mojache, Feralas",
+"faction": "Horde",
+"continent": 1,
+"x": -4419.86,
+"y": 199.31,
+"zone": 1444
+},
+"43": {
+"name": "Aerie Peak, The Hinterlands",
+"faction": "Alliance",
+"continent": 0,
+"x": 283.74,
+"y": -2002.76,
+"zone": 1425
+},
+"44": {
+"name": "Valormok, Azshara",
+"faction": "Horde",
+"continent": 1,
+"x": 3661.52,
+"y": -4390.38,
+"zone": 1447
+},
+"45": {
+"name": "Nethergarde Keep, Blasted Lands",
+"faction": "Alliance",
+"continent": 0,
+"x": -11112.25,
+"y": -3435.74,
+"zone": 1419
+},
+"48": {
+"name": "Bloodvenom Post, Felwood",
+"faction": "Horde",
+"continent": 1,
+"x": 5068.4,
+"y": -337.22,
+"zone": 1448
+},
+"49": {
+"name": "Moonglade",
+"faction": "Alliance",
+"continent": 1,
+"x": 7458.45,
+"y": -2487.21,
+"zone": 1450
+},
+"52": {
+"name": "Everlook, Winterspring",
+"faction": "Alliance",
+"continent": 1,
+"x": 6799.24,
+"y": -4742.44,
+"zone": 1452
+},
+"53": {
+"name": "Everlook, Winterspring",
+"faction": "Horde",
+"continent": 1,
+"x": 6813.06,
+"y": -4611.12,
+"zone": 1452
+},
+"55": {
+"name": "Brackenwall Village, Dustwallow Marsh",
+"faction": "Horde",
+"continent": 1,
+"x": -3147.39,
+"y": -2842.18,
+"zone": 1445
+},
+"56": {
+"name": "Stonard, Swamp of Sorrows",
+"faction": "Horde",
+"continent": 0,
+"x": -10456.97,
+"y": -3279.25,
+"zone": 1435
+},
+"58": {
+"name": "Zoram'gar Outpost, Ashenvale",
+"faction": "Horde",
+"continent": 1,
+"x": 3374.71,
+"y": 996.97,
+"zone": 1440
+},
+"61": {
+"name": "Splintertree Post, Ashenvale",
+"faction": "Horde",
+"continent": 1,
+"x": 2302.39,
+"y": -2524.55,
+"zone": 1440
+},
+"62": {
+"name": "Nighthaven, Moonglade",
+"faction": "Alliance",
+"continent": 1,
+"x": 7793.61,
+"y": -2403.47,
+"zone": 1450
+},
+"63": {
+"name": "Nighthaven, Moonglade",
+"faction": "Horde",
+"continent": 1,
+"x": 7787.72,
+"y": -2404.1,
+"zone": 1450
+},
+"64": {
+"name": "Talrendis Point, Azshara",
+"faction": "Alliance",
+"continent": 1,
+"x": 2721.99,
+"y": -3880.64,
+"zone": 1440
+},
+"65": {
+"name": "Talonbranch Glade, Felwood",
+"faction": "Alliance",
+"continent": 1,
+"x": 6205.88,
+"y": -1949.63,
+"zone": 1448
+},
+"66": {
+"name": "Chillwind Camp, Western Plaguelands",
+"faction": "Alliance",
+"continent": 0,
+"x": 931.32,
+"y": -1430.11,
+"zone": 1422
+},
+"67": {
+"name": "Light's Hope Chapel, Eastern Plaguelands",
+"faction": "Alliance",
+"continent": 0,
+"x": 2271.09,
+"y": -5340.8,
+"zone": 1423
+},
+"68": {
+"name": "Light's Hope Chapel, Eastern Plaguelands",
+"faction": "Horde",
+"continent": 0,
+"x": 2327.41,
+"y": -5286.89,
+"zone": 1423
+},
+"69": {
+"name": "Moonglade",
+"faction": "Horde",
+"continent": 1,
+"x": 7470.39,
+"y": -2123.38,
+"zone": 1450
+},
+"70": {
+"name": "Flame Crest, Burning Steppes",
+"faction": "Horde",
+"continent": 0,
+"x": -7504.03,
+"y": -2187.54,
+"zone": 1428
+},
+"71": {
+"name": "Morgan's Vigil, Burning Steppes",
+"faction": "Alliance",
+"continent": 0,
+"x": -8364.61,
+"y": -2738.35,
+"zone": 1428
+},
+"72": {
+"name": "Cenarion Hold, Silithus",
+"faction": "Horde",
+"continent": 1,
+"x": -6811.39,
+"y": 836.74,
+"zone": 1451
+},
+"73": {
+"name": "Cenarion Hold, Silithus",
+"faction": "Alliance",
+"continent": 1,
+"x": -6761.83,
+"y": 772.03,
+"zone": 1451
+},
+"74": {
+"name": "Thorium Point, Searing Gorge",
+"faction": "Alliance",
+"continent": 0,
+"x": -6552.59,
+"y": -1168.27,
+"zone": 1427
+},
+"75": {
+"name": "Thorium Point, Searing Gorge",
+"faction": "Horde",
+"continent": 0,
+"x": -6554.93,
+"y": -1100.05,
+"zone": 1427
+},
+"76": {
+"name": "Revantusk Village, The Hinterlands",
+"faction": "Horde",
+"continent": 0,
+"x": -635.26,
+"y": -4720.5,
+"zone": 1425
+},
+"77": {
+"name": "Camp Taurajo, The Barrens",
+"faction": "Horde",
+"continent": 1,
+"x": -2380.67,
+"y": -1882.67,
+"zone": 1413
+},
+"79": {
+"name": "Marshal's Refuge, Un'Goro Crater",
+"faction": null,
+"continent": 1,
+"x": -6113.82,
+"y": -1142.7,
+"zone": 1449
+},
+"80": {
+"name": "Ratchet, The Barrens",
+"faction": null,
+"continent": 1,
+"x": -894.59,
+"y": -3773.01,
+"zone": 1413
+},
+"559": {
+"name": "Summit of Eternity, Mount Hyjal",
+"faction": null,
+"continent": 1,
+"x": 5283.19,
+"y": -3306.7,
+"zone": 2482
+},
+"3203": {
+"name": "Rog'mar, Riverglades",
+"faction": "Horde",
+"continent": 0,
+"x": -7923.74,
+"y": -4782.96,
+"zone": 2548
+},
+"3242": {
+"name": "Tainted Foothills, Mount Hyjal",
+"faction": null,
+"continent": 1,
+"x": 4393.52,
+"y": -2836.35,
+"zone": 2482
+},
+"3276": {
+"name": "Farholde Keep, Riverglades",
+"faction": "Alliance",
+"continent": 0,
+"x": -9104.1,
+"y": -4830.47,
+"zone": 2548
+}
+},
+"taxiPaths": [
+{
+"from": 2,
+"to": 4,
+"seconds": 78
+},
+{
+"from": 4,
+"to": 2,
+"seconds": 86
+},
+{
+"from": 5,
+"to": 2,
+"seconds": 113
+},
+{
+"from": 2,
+"to": 5,
+"seconds": 113
+},
+{
+"from": 6,
+"to": 2,
+"seconds": 210
+},
+{
+"from": 2,
+"to": 6,
+"seconds": 259
+},
+{
+"from": 8,
+"to": 6,
+"seconds": 109
+},
+{
+"from": 6,
+"to": 8,
+"seconds": 101
+},
+{
+"from": 7,
+"to": 6,
+"seconds": 89
+},
+{
+"from": 6,
+"to": 7,
+"seconds": 128
+},
+{
+"from": 11,
+"to": 10,
+"seconds": 106
+},
+{
+"from": 10,
+"to": 11,
+"seconds": 112
+},
+{
+"from": 12,
+"to": 2,
+"seconds": 88
+},
+{
+"from": 2,
+"to": 12,
+"seconds": 116
+},
+{
+"from": 13,
+"to": 11,
+"seconds": 139
+},
+{
+"from": 11,
+"to": 13,
+"seconds": 141
+},
+{
+"from": 14,
+"to": 6,
+"seconds": 206
+},
+{
+"from": 6,
+"to": 14,
+"seconds": 265
+},
+{
+"from": 16,
+"to": 6,
+"seconds": 271
+},
+{
+"from": 6,
+"to": 16,
+"seconds": 253
+},
+{
+"from": 17,
+"to": 11,
+"seconds": 259
+},
+{
+"from": 11,
+"to": 17,
+"seconds": 301
+},
+{
+"from": 20,
+"to": 18,
+"seconds": 81
+},
+{
+"from": 18,
+"to": 20,
+"seconds": 102
+},
+{
+"from": 18,
+"to": 21,
+"seconds": 406
+},
+{
+"from": 21,
+"to": 18,
+"seconds": 417
+},
+{
+"from": 21,
+"to": 11,
+"seconds": 497
+},
+{
+"from": 11,
+"to": 21,
+"seconds": 488
+},
+{
+"from": 2,
+"to": 19,
+"seconds": 245
+},
+{
+"from": 19,
+"to": 2,
+"seconds": 220
+},
+{
+"from": 23,
+"to": 22,
+"seconds": 224
+},
+{
+"from": 25,
+"to": 22,
+"seconds": 182
+},
+{
+"from": 25,
+"to": 23,
+"seconds": 142
+},
+{
+"from": 22,
+"to": 25,
+"seconds": 159
+},
+{
+"from": 23,
+"to": 25,
+"seconds": 110
+},
+{
+"from": 28,
+"to": 26,
+"seconds": 148
+},
+{
+"from": 26,
+"to": 28,
+"seconds": 176
+},
+{
+"from": 29,
+"to": 22,
+"seconds": 175
+},
+{
+"from": 22,
+"to": 29,
+"seconds": 182
+},
+{
+"from": 30,
+"to": 22,
+"seconds": 225
+},
+{
+"from": 22,
+"to": 30,
+"seconds": 204
+},
+{
+"from": 32,
+"to": 31,
+"seconds": 162
+},
+{
+"from": 31,
+"to": 32,
+"seconds": 159
+},
+{
+"from": 33,
+"to": 26,
+"seconds": 177
+},
+{
+"from": 26,
+"to": 33,
+"seconds": 181
+},
+{
+"from": 18,
+"to": 56,
+"seconds": 267
+},
+{
+"from": 26,
+"to": 27,
+"seconds": 84
+},
+{
+"from": 27,
+"to": 26,
+"seconds": 86
+},
+{
+"from": 56,
+"to": 18,
+"seconds": 260
+},
+{
+"from": 37,
+"to": 32,
+"seconds": 308
+},
+{
+"from": 38,
+"to": 22,
+"seconds": 178
+},
+{
+"from": 22,
+"to": 38,
+"seconds": 159
+},
+{
+"from": 32,
+"to": 37,
+"seconds": 334
+},
+{
+"from": 26,
+"to": 32,
+"seconds": 675
+},
+{
+"from": 32,
+"to": 26,
+"seconds": 620
+},
+{
+"from": 39,
+"to": 32,
+"seconds": 154
+},
+{
+"from": 32,
+"to": 39,
+"seconds": 157
+},
+{
+"from": 40,
+"to": 23,
+"seconds": 350
+},
+{
+"from": 23,
+"to": 40,
+"seconds": 417
+},
+{
+"from": 41,
+"to": 26,
+"seconds": 468
+},
+{
+"from": 26,
+"to": 41,
+"seconds": 473
+},
+{
+"from": 42,
+"to": 22,
+"seconds": 259
+},
+{
+"from": 22,
+"to": 42,
+"seconds": 252
+},
+{
+"from": 43,
+"to": 14,
+"seconds": 68
+},
+{
+"from": 14,
+"to": 43,
+"seconds": 71
+},
+{
+"from": 44,
+"to": 23,
+"seconds": 121
+},
+{
+"from": 23,
+"to": 44,
+"seconds": 99
+},
+{
+"from": 45,
+"to": 2,
+"seconds": 189
+},
+{
+"from": 2,
+"to": 45,
+"seconds": 176
+},
+{
+"from": 4,
+"to": 5,
+"seconds": 130
+},
+{
+"from": 4,
+"to": 12,
+"seconds": 97
+},
+{
+"from": 12,
+"to": 4,
+"seconds": 93
+},
+{
+"from": 5,
+"to": 4,
+"seconds": 133
+},
+{
+"from": 4,
+"to": 19,
+"seconds": 185
+},
+{
+"from": 19,
+"to": 4,
+"seconds": 181
+},
+{
+"from": 5,
+"to": 12,
+"seconds": 60
+},
+{
+"from": 12,
+"to": 5,
+"seconds": 60
+},
+{
+"from": 12,
+"to": 19,
+"seconds": 171
+},
+{
+"from": 19,
+"to": 12,
+"seconds": 175
+},
+{
+"from": 12,
+"to": 45,
+"seconds": 97
+},
+{
+"from": 45,
+"to": 12,
+"seconds": 91
+},
+{
+"from": 6,
+"to": 43,
+"seconds": 298
+},
+{
+"from": 43,
+"to": 6,
+"seconds": 256
+},
+{
+"from": 8,
+"to": 7,
+"seconds": 153
+},
+{
+"from": 7,
+"to": 8,
+"seconds": 163
+},
+{
+"from": 8,
+"to": 16,
+"seconds": 164
+},
+{
+"from": 16,
+"to": 8,
+"seconds": 171
+},
+{
+"from": 7,
+"to": 16,
+"seconds": 113
+},
+{
+"from": 16,
+"to": 7,
+"seconds": 126
+},
+{
+"from": 7,
+"to": 14,
+"seconds": 107
+},
+{
+"from": 14,
+"to": 7,
+"seconds": 110
+},
+{
+"from": 16,
+"to": 14,
+"seconds": 86
+},
+{
+"from": 14,
+"to": 16,
+"seconds": 74
+},
+{
+"from": 16,
+"to": 43,
+"seconds": 72
+},
+{
+"from": 43,
+"to": 16,
+"seconds": 75
+},
+{
+"from": 25,
+"to": 29,
+"seconds": 150
+},
+{
+"from": 29,
+"to": 25,
+"seconds": 150
+},
+{
+"from": 25,
+"to": 30,
+"seconds": 184
+},
+{
+"from": 30,
+"to": 25,
+"seconds": 194
+},
+{
+"from": 25,
+"to": 44,
+"seconds": 168
+},
+{
+"from": 44,
+"to": 25,
+"seconds": 172
+},
+{
+"from": 48,
+"to": 25,
+"seconds": 241
+},
+{
+"from": 25,
+"to": 48,
+"seconds": 253
+},
+{
+"from": 26,
+"to": 49,
+"seconds": 151
+},
+{
+"from": 22,
+"to": 44,
+"seconds": 269
+},
+{
+"from": 44,
+"to": 22,
+"seconds": 257
+},
+{
+"from": 52,
+"to": 49,
+"seconds": 122
+},
+{
+"from": 55,
+"to": 25,
+"seconds": 162
+},
+{
+"from": 58,
+"to": 25,
+"seconds": 228
+},
+{
+"from": 53,
+"to": 48,
+"seconds": 195
+},
+{
+"from": 48,
+"to": 53,
+"seconds": 190
+},
+{
+"from": 30,
+"to": 40,
+"seconds": 93
+},
+{
+"from": 22,
+"to": 40,
+"seconds": 290
+},
+{
+"from": 40,
+"to": 30,
+"seconds": 87
+},
+{
+"from": 40,
+"to": 22,
+"seconds": 304
+},
+{
+"from": 62,
+"to": 27,
+"seconds": 142.5
+},
+{
+"from": 63,
+"to": 22,
+"seconds": 509.8
+},
+{
+"from": 21,
+"to": 56,
+"seconds": 280
+},
+{
+"from": 56,
+"to": 21,
+"seconds": 285
+},
+{
+"from": 21,
+"to": 17,
+"seconds": 263
+},
+{
+"from": 17,
+"to": 21,
+"seconds": 259
+},
+{
+"from": 17,
+"to": 13,
+"seconds": 117
+},
+{
+"from": 13,
+"to": 17,
+"seconds": 118
+},
+{
+"from": 39,
+"to": 31,
+"seconds": 177
+},
+{
+"from": 31,
+"to": 39,
+"seconds": 171
+},
+{
+"from": 31,
+"to": 41,
+"seconds": 179
+},
+{
+"from": 41,
+"to": 31,
+"seconds": 155
+},
+{
+"from": 61,
+"to": 23,
+"seconds": 96
+},
+{
+"from": 23,
+"to": 61,
+"seconds": 89
+},
+{
+"from": 64,
+"to": 26,
+"seconds": 301
+},
+{
+"from": 26,
+"to": 64,
+"seconds": 301
+},
+{
+"from": 64,
+"to": 65,
+"seconds": 283
+},
+{
+"from": 61,
+"to": 25,
+"seconds": 160
+},
+{
+"from": 25,
+"to": 61,
+"seconds": 162
+},
+{
+"from": 23,
+"to": 55,
+"seconds": 229
+},
+{
+"from": 55,
+"to": 23,
+"seconds": 217
+},
+{
+"from": 23,
+"to": 48,
+"seconds": 252
+},
+{
+"from": 52,
+"to": 65,
+"seconds": 122
+},
+{
+"from": 48,
+"to": 23,
+"seconds": 259
+},
+{
+"from": 56,
+"to": 20,
+"seconds": 189
+},
+{
+"from": 20,
+"to": 56,
+"seconds": 205
+},
+{
+"from": 22,
+"to": 55,
+"seconds": 239
+},
+{
+"from": 66,
+"to": 14,
+"seconds": 85
+},
+{
+"from": 14,
+"to": 66,
+"seconds": 81
+},
+{
+"from": 55,
+"to": 22,
+"seconds": 224
+},
+{
+"from": 43,
+"to": 67,
+"seconds": 164
+},
+{
+"from": 58,
+"to": 61,
+"seconds": 167
+},
+{
+"from": 61,
+"to": 58,
+"seconds": 166
+},
+{
+"from": 67,
+"to": 43,
+"seconds": 163
+},
+{
+"from": 42,
+"to": 25,
+"seconds": 263
+},
+{
+"from": 25,
+"to": 58,
+"seconds": 231
+},
+{
+"from": 25,
+"to": 42,
+"seconds": 252
+},
+{
+"from": 38,
+"to": 29,
+"seconds": 199
+},
+{
+"from": 11,
+"to": 68,
+"seconds": 261
+},
+{
+"from": 29,
+"to": 38,
+"seconds": 143
+},
+{
+"from": 68,
+"to": 11,
+"seconds": 262
+},
+{
+"from": 25,
+"to": 55,
+"seconds": 162
+},
+{
+"from": 20,
+"to": 21,
+"seconds": 327
+},
+{
+"from": 21,
+"to": 20,
+"seconds": 313
+},
+{
+"from": 53,
+"to": 69,
+"seconds": 134
+},
+{
+"from": 69,
+"to": 48,
+"seconds": 157
+},
+{
+"from": 48,
+"to": 69,
+"seconds": 166
+},
+{
+"from": 69,
+"to": 53,
+"seconds": 142
+},
+{
+"from": 49,
+"to": 52,
+"seconds": 131
+},
+{
+"from": 49,
+"to": 26,
+"seconds": 142
+},
+{
+"from": 65,
+"to": 26,
+"seconds": 188
+},
+{
+"from": 65,
+"to": 52,
+"seconds": 121
+},
+{
+"from": 65,
+"to": 64,
+"seconds": 282
+},
+{
+"from": 37,
+"to": 41,
+"seconds": 232
+},
+{
+"from": 41,
+"to": 37,
+"seconds": 227
+},
+{
+"from": 42,
+"to": 38,
+"seconds": 201
+},
+{
+"from": 38,
+"to": 42,
+"seconds": 196
+},
+{
+"from": 70,
+"to": 21,
+"seconds": 99
+},
+{
+"from": 21,
+"to": 70,
+"seconds": 87
+},
+{
+"from": 70,
+"to": 56,
+"seconds": 213
+},
+{
+"from": 56,
+"to": 70,
+"seconds": 197
+},
+{
+"from": 71,
+"to": 45,
+"seconds": 210
+},
+{
+"from": 45,
+"to": 71,
+"seconds": 207
+},
+{
+"from": 37,
+"to": 26,
+"seconds": 282
+},
+{
+"from": 26,
+"to": 37,
+"seconds": 291
+},
+{
+"from": 26,
+"to": 65,
+"seconds": 190
+},
+{
+"from": 22,
+"to": 23,
+"seconds": 207
+},
+{
+"from": 40,
+"to": 55,
+"seconds": 222
+},
+{
+"from": 40,
+"to": 42,
+"seconds": 200
+},
+{
+"from": 55,
+"to": 40,
+"seconds": 222
+},
+{
+"from": 42,
+"to": 40,
+"seconds": 201
+},
+{
+"from": 40,
+"to": 25,
+"seconds": 301
+},
+{
+"from": 25,
+"to": 40,
+"seconds": 303
+},
+{
+"from": 39,
+"to": 73,
+"seconds": 197
+},
+{
+"from": 40,
+"to": 72,
+"seconds": 233
+},
+{
+"from": 53,
+"to": 23,
+"seconds": 304
+},
+{
+"from": 23,
+"to": 53,
+"seconds": 319
+},
+{
+"from": 44,
+"to": 48,
+"seconds": 232
+},
+{
+"from": 48,
+"to": 44,
+"seconds": 241
+},
+{
+"from": 74,
+"to": 6,
+"seconds": 94
+},
+{
+"from": 6,
+"to": 74,
+"seconds": 87
+},
+{
+"from": 21,
+"to": 75,
+"seconds": 56
+},
+{
+"from": 75,
+"to": 21,
+"seconds": 70
+},
+{
+"from": 70,
+"to": 75,
+"seconds": 72
+},
+{
+"from": 75,
+"to": 70,
+"seconds": 77
+},
+{
+"from": 71,
+"to": 74,
+"seconds": 104
+},
+{
+"from": 74,
+"to": 71,
+"seconds": 96
+},
+{
+"from": 76,
+"to": 13,
+"seconds": 159
+},
+{
+"from": 13,
+"to": 76,
+"seconds": 195
+},
+{
+"from": 11,
+"to": 76,
+"seconds": 284
+},
+{
+"from": 76,
+"to": 11,
+"seconds": 284
+},
+{
+"from": 77,
+"to": 25,
+"seconds": 79
+},
+{
+"from": 25,
+"to": 77,
+"seconds": 90
+},
+{
+"from": 22,
+"to": 77,
+"seconds": 87
+},
+{
+"from": 77,
+"to": 22,
+"seconds": 114
+},
+{
+"from": 77,
+"to": 30,
+"seconds": 125
+},
+{
+"from": 30,
+"to": 77,
+"seconds": 137
+},
+{
+"from": 72,
+"to": 40,
+"seconds": 241
+},
+{
+"from": 73,
+"to": 39,
+"seconds": 189
+},
+{
+"from": 71,
+"to": 2,
+"seconds": 151
+},
+{
+"from": 2,
+"to": 71,
+"seconds": 157
+},
+{
+"from": 6,
+"to": 66,
+"seconds": 294
+},
+{
+"from": 66,
+"to": 6,
+"seconds": 261
+},
+{
+"from": 66,
+"to": 67,
+"seconds": 147
+},
+{
+"from": 67,
+"to": 66,
+"seconds": 150
+},
+{
+"from": 67,
+"to": 6,
+"seconds": 369
+},
+{
+"from": 6,
+"to": 67,
+"seconds": 349
+},
+{
+"from": 10,
+"to": 13,
+"seconds": 95
+},
+{
+"from": 13,
+"to": 10,
+"seconds": 99
+},
+{
+"from": 28,
+"to": 33,
+"seconds": 153
+},
+{
+"from": 33,
+"to": 28,
+"seconds": 154
+},
+{
+"from": 32,
+"to": 64,
+"seconds": 235
+},
+{
+"from": 64,
+"to": 32,
+"seconds": 241
+},
+{
+"from": 64,
+"to": 52,
+"seconds": 178
+},
+{
+"from": 52,
+"to": 64,
+"seconds": 176
+},
+{
+"from": 72,
+"to": 42,
+"seconds": 129
+},
+{
+"from": 42,
+"to": 72,
+"seconds": 132
+},
+{
+"from": 73,
+"to": 41,
+"seconds": 175
+},
+{
+"from": 79,
+"to": 39,
+"seconds": 104
+},
+{
+"from": 79,
+"to": 40,
+"seconds": 113
+},
+{
+"from": 79,
+"to": 72,
+"seconds": 100
+},
+{
+"from": 79,
+"to": 73,
+"seconds": 94
+},
+{
+"from": 72,
+"to": 79,
+"seconds": 97
+},
+{
+"from": 73,
+"to": 79,
+"seconds": 92
+},
+{
+"from": 39,
+"to": 79,
+"seconds": 104
+},
+{
+"from": 40,
+"to": 79,
+"seconds": 108
+},
+{
+"from": 80,
+"to": 32,
+"seconds": 106
+},
+{
+"from": 80,
+"to": 25,
+"seconds": 69
+},
+{
+"from": 25,
+"to": 80,
+"seconds": 52
+},
+{
+"from": 32,
+"to": 80,
+"seconds": 115
+},
+{
+"from": 64,
+"to": 80,
+"seconds": 135
+},
+{
+"from": 80,
+"to": 64,
+"seconds": 132
+},
+{
+"from": 28,
+"to": 64,
+"seconds": 150
+},
+{
+"from": 64,
+"to": 28,
+"seconds": 153
+},
+{
+"from": 5,
+"to": 71,
+"seconds": 61
+},
+{
+"from": 71,
+"to": 5,
+"seconds": 64
+},
+{
+"from": 41,
+"to": 73,
+"seconds": 159
+},
+{
+"from": 76,
+"to": 68,
+"seconds": 139
+},
+{
+"from": 68,
+"to": 76,
+"seconds": 141
+},
+{
+"from": 43,
+"to": 66,
+"seconds": 54
+},
+{
+"from": 66,
+"to": 43,
+"seconds": 66
+},
+{
+"from": 37,
+"to": 33,
+"seconds": 120
+},
+{
+"from": 33,
+"to": 37,
+"seconds": 126
+},
+{
+"from": 49,
+"to": 65,
+"seconds": 61
+},
+{
+"from": 65,
+"to": 49,
+"seconds": 67
+},
+{
+"from": 61,
+"to": 44,
+"seconds": 96
+},
+{
+"from": 44,
+"to": 61,
+"seconds": 94
+},
+{
+"from": 17,
+"to": 76,
+"seconds": 91
+},
+{
+"from": 76,
+"to": 17,
+"seconds": 93
+},
+{
+"from": 42,
+"to": 30,
+"seconds": 107
+},
+{
+"from": 30,
+"to": 42,
+"seconds": 124
+},
+{
+"from": 53,
+"to": 44,
+"seconds": 135
+},
+{
+"from": 44,
+"to": 53,
+"seconds": 131
+},
+{
+"from": 559,
+"to": 3242,
+"seconds": 58.3
+},
+{
+"from": 53,
+"to": 3242,
+"seconds": 127.4
+},
+{
+"from": 3242,
+"to": 53,
+"seconds": 124
+},
+{
+"from": 3242,
+"to": 559,
+"seconds": 57.8
+},
+{
+"from": 3242,
+"to": 52,
+"seconds": 117
+},
+{
+"from": 52,
+"to": 3242,
+"seconds": 126.8
+},
+{
+"from": 3203,
+"to": 56,
+"seconds": 144.5
+},
+{
+"from": 56,
+"to": 3203,
+"seconds": 158.9
+},
+{
+"from": 3203,
+"to": 21,
+"seconds": 112.7
+},
+{
+"from": 21,
+"to": 3203,
+"seconds": 119.4
+},
+{
+"from": 3203,
+"to": 70,
+"seconds": 124.8
+},
+{
+"from": 70,
+"to": 3203,
+"seconds": 128.5
+},
+{
+"from": 3203,
+"to": 17,
+"seconds": 307.7
+},
+{
+"from": 17,
+"to": 3203,
+"seconds": 305.2
+},
+{
+"from": 3276,
+"to": 5,
+"seconds": 122.4
+},
+{
+"from": 5,
+"to": 3276,
+"seconds": 123.8
+},
+{
+"from": 3276,
+"to": 71,
+"seconds": 114.9
+},
+{
+"from": 71,
+"to": 3276,
+"seconds": 123
+},
+{
+"from": 3276,
+"to": 8,
+"seconds": 162.3
+},
+{
+"from": 8,
+"to": 3276,
+"seconds": 172.8
+}
+],
+"transports": [
+{
+"route": 241,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 1,
+"x": -1005.6,
+"y": -3841.6,
+"zone": 1413,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 0,
+"x": -14277.7,
+"y": 582.9,
+"zone": 1434,
+"site": null,
+"name": null
+},
+"rideSeconds": 106.9,
+"avgWaitSeconds": 175.4
+},
+{
+"route": 241,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 0,
+"x": -14277.7,
+"y": 582.9,
+"zone": 1434,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 1,
+"x": -1005.6,
+"y": -3841.6,
+"zone": 1413,
+"site": null,
+"name": null
+},
+"rideSeconds": 123.9,
+"avgWaitSeconds": 175.4
+},
+{
+"route": 285,
+"kind": "zeppelin",
+"site": null,
+"faction": null,
+"from": {
+"continent": 0,
+"x": -12464.0,
+"y": 231.6,
+"zone": 1434,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 1,
+"x": 1360.9,
+"y": -4631.3,
+"zone": 1454,
+"site": null,
+"name": null
+},
+"rideSeconds": 105.0,
+"avgWaitSeconds": 151.7
+},
+{
+"route": 285,
+"kind": "zeppelin",
+"site": null,
+"faction": null,
+"from": {
+"continent": 1,
+"x": 1360.9,
+"y": -4631.3,
+"zone": 1454,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 0,
+"x": -12464.0,
+"y": 231.6,
+"zone": 1434,
+"site": null,
+"name": null
+},
+"rideSeconds": 78.4,
+"avgWaitSeconds": 151.7
+},
+{
+"route": 292,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 0,
+"x": -3905.2,
+"y": -585.8,
+"zone": 1437,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 1,
+"x": -4016.4,
+"y": -4740.6,
+"zone": 1445,
+"site": null,
+"name": null
+},
+"rideSeconds": 103.6,
+"avgWaitSeconds": 164.7
+},
+{
+"route": 292,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 1,
+"x": -4016.4,
+"y": -4740.6,
+"zone": 1445,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 0,
+"x": -3905.2,
+"y": -585.8,
+"zone": 1437,
+"site": null,
+"name": null
+},
+"rideSeconds": 105.6,
+"avgWaitSeconds": 164.7
+},
+{
+"route": 293,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 1,
+"x": 8532.0,
+"y": 1023.7,
+"zone": 1438,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 1,
+"x": 6594.4,
+"y": 759.8,
+"zone": 1439,
+"site": null,
+"name": null
+},
+"rideSeconds": 104.3,
+"avgWaitSeconds": 158.1
+},
+{
+"route": 293,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 1,
+"x": 6594.4,
+"y": 759.8,
+"zone": 1439,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 1,
+"x": 8532.0,
+"y": 1023.7,
+"zone": 1438,
+"site": null,
+"name": null
+},
+"rideSeconds": 91.9,
+"avgWaitSeconds": 158.1
+},
+{
+"route": 295,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 0,
+"x": -3709.5,
+"y": -575.1,
+"zone": 1437,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 1,
+"x": 6406.2,
+"y": 823.1,
+"zone": 1439,
+"site": null,
+"name": null
+},
+"rideSeconds": 96.1,
+"avgWaitSeconds": 147.8
+},
+{
+"route": 295,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 1,
+"x": 6406.2,
+"y": 823.1,
+"zone": 1439,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 0,
+"x": -3709.5,
+"y": -575.1,
+"zone": 1437,
+"site": null,
+"name": null
+},
+"rideSeconds": 79.5,
+"avgWaitSeconds": 147.8
+},
+{
+"route": 301,
+"kind": "zeppelin",
+"site": null,
+"faction": null,
+"from": {
+"continent": 0,
+"x": -12406.9,
+"y": 211.8,
+"zone": 1434,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 0,
+"x": 2062.6,
+"y": 235.3,
+"zone": 1420,
+"site": null,
+"name": null
+},
+"rideSeconds": 117.0,
+"avgWaitSeconds": 166.5
+},
+{
+"route": 301,
+"kind": "zeppelin",
+"site": null,
+"faction": null,
+"from": {
+"continent": 0,
+"x": 2062.6,
+"y": 235.3,
+"zone": 1420,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 0,
+"x": -12406.9,
+"y": 211.8,
+"zone": 1434,
+"site": null,
+"name": null
+},
+"rideSeconds": 95.9,
+"avgWaitSeconds": 166.5
+},
+{
+"route": 302,
+"kind": "zeppelin",
+"site": null,
+"faction": null,
+"from": {
+"continent": 1,
+"x": 1318.1,
+"y": -4658.0,
+"zone": 1411,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 0,
+"x": 2062.4,
+"y": 293.0,
+"zone": 1420,
+"site": null,
+"name": null
+},
+"rideSeconds": 130.9,
+"avgWaitSeconds": 178.1
+},
+{
+"route": 302,
+"kind": "zeppelin",
+"site": null,
+"faction": null,
+"from": {
+"continent": 0,
+"x": 2062.4,
+"y": 293.0,
+"zone": 1420,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 1,
+"x": 1318.1,
+"y": -4658.0,
+"zone": 1411,
+"site": null,
+"name": null
+},
+"rideSeconds": 105.3,
+"avgWaitSeconds": 178.1
+},
+{
+"route": 303,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 1,
+"x": -4197.3,
+"y": 3286.6,
+"zone": 1444,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 1,
+"x": -4347.8,
+"y": 2444.4,
+"zone": 1444,
+"site": null,
+"name": null
+},
+"rideSeconds": 60.1,
+"avgWaitSeconds": 158.5
+},
+{
+"route": 303,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 1,
+"x": -4347.8,
+"y": 2444.4,
+"zone": 1444,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 1,
+"x": -4197.3,
+"y": 3286.6,
+"zone": 1444,
+"site": null,
+"name": null
+},
+"rideSeconds": 136.9,
+"avgWaitSeconds": 158.5
+},
+{
+"route": 11167,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 0,
+"x": -3709.5,
+"y": -575.1,
+"zone": 1437,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 0,
+"x": -1102.6,
+"y": -554.7,
+"zone": 1424,
+"site": null,
+"name": null
+},
+"rideSeconds": 142.1,
+"avgWaitSeconds": 243.1
+},
+{
+"route": 11167,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 0,
+"x": -1102.6,
+"y": -554.7,
+"zone": 1424,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 1,
+"x": 6406.2,
+"y": 823.1,
+"zone": 1439,
+"site": null,
+"name": null
+},
+"rideSeconds": 84.6,
+"avgWaitSeconds": 243.1
+},
+{
+"route": 11167,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 1,
+"x": 6406.2,
+"y": 823.1,
+"zone": 1439,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 0,
+"x": -3709.5,
+"y": -575.1,
+"zone": 1437,
+"site": null,
+"name": null
+},
+"rideSeconds": 79.5,
+"avgWaitSeconds": 243.1
+},
+{
+"route": 11391,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 1,
+"x": -6932.6,
+"y": -4950.8,
+"zone": 1446,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 0,
+"x": -8232.3,
+"y": -5800.8,
+"zone": 2548,
+"site": null,
+"name": null
+},
+"rideSeconds": 76.5,
+"avgWaitSeconds": 135.6
+},
+{
+"route": 11391,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 0,
+"x": -8232.3,
+"y": -5800.8,
+"zone": 2548,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 1,
+"x": -6932.6,
+"y": -4950.8,
+"zone": 1446,
+"site": null,
+"name": null
+},
+"rideSeconds": 74.6,
+"avgWaitSeconds": 135.6
+},
+{
+"route": 11398,
+"kind": "zeppelin",
+"site": null,
+"faction": null,
+"from": {
+"continent": 0,
+"x": 544.8,
+"y": 424.2,
+"zone": 1421,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 2991,
+"x": 1848.3,
+"y": 569.1,
+"zone": null,
+"site": null,
+"name": null
+},
+"rideSeconds": 107.5,
+"avgWaitSeconds": 179.3
+},
+{
+"route": 11398,
+"kind": "zeppelin",
+"site": null,
+"faction": null,
+"from": {
+"continent": 2991,
+"x": 1848.3,
+"y": 569.1,
+"zone": null,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 0,
+"x": 544.8,
+"y": 424.2,
+"zone": 1421,
+"site": null,
+"name": null
+},
+"rideSeconds": 131.1,
+"avgWaitSeconds": 179.3
+},
+{
+"route": 11457,
+"kind": "zeppelin",
+"site": null,
+"faction": null,
+"from": {
+"continent": 1,
+"x": -802.0,
+"y": 366.5,
+"zone": 1412,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 2991,
+"x": 1952.1,
+"y": 1017.1,
+"zone": null,
+"site": null,
+"name": null
+},
+"rideSeconds": 83.7,
+"avgWaitSeconds": 176.2
+},
+{
+"route": 11457,
+"kind": "zeppelin",
+"site": null,
+"faction": null,
+"from": {
+"continent": 2991,
+"x": 1952.1,
+"y": 1017.1,
+"zone": null,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 1,
+"x": -802.0,
+"y": 366.5,
+"zone": 1412,
+"site": null,
+"name": null
+},
+"rideSeconds": 148.6,
+"avgWaitSeconds": 176.2
+},
+{
+"route": 11616,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 1,
+"x": 6548.3,
+"y": 942.2,
+"zone": 1439,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 0,
+"x": -8654.5,
+"y": 1344.4,
+"zone": 1453,
+"site": null,
+"name": null
+},
+"rideSeconds": 67.3,
+"avgWaitSeconds": 123.5
+},
+{
+"route": 11616,
+"kind": "boat",
+"site": null,
+"faction": null,
+"from": {
+"continent": 0,
+"x": -8654.5,
+"y": 1344.4,
+"zone": 1453,
+"site": null,
+"name": null
+},
+"to": {
+"continent": 1,
+"x": 6548.3,
+"y": 942.2,
+"zone": 1439,
+"site": null,
+"name": null
+},
+"rideSeconds": 59.8,
+"avgWaitSeconds": 123.5
+},
+{
+"route": 41701,
+"kind": "lift",
+"site": "Thunder Bluff, west lift",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -1297.31,
+"y": 187.505,
+"zone": 1456,
+"site": "Thunder Bluff, west lift",
+"name": "Top"
+},
+"to": {
+"continent": 1,
+"x": -1297.31,
+"y": 187.505,
+"zone": 1456,
+"site": "Thunder Bluff, west lift",
+"name": "Bottom"
+},
+"rideSeconds": 10.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 41701,
+"kind": "lift",
+"site": "Thunder Bluff, west lift",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -1297.31,
+"y": 187.505,
+"zone": 1456,
+"site": "Thunder Bluff, west lift",
+"name": "Bottom"
+},
+"to": {
+"continent": 1,
+"x": -1297.31,
+"y": 187.505,
+"zone": 1456,
+"site": "Thunder Bluff, west lift",
+"name": "Top"
+},
+"rideSeconds": 10.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 41711,
+"kind": "lift",
+"site": "Thunder Bluff, west lift",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -1297.31,
+"y": 187.505,
+"zone": 1456,
+"site": "Thunder Bluff, west lift",
+"name": "Bottom"
+},
+"to": {
+"continent": 1,
+"x": -1297.31,
+"y": 187.505,
+"zone": 1456,
+"site": "Thunder Bluff, west lift",
+"name": "Top"
+},
+"rideSeconds": 10.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 41711,
+"kind": "lift",
+"site": "Thunder Bluff, west lift",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -1297.31,
+"y": 187.505,
+"zone": 1456,
+"site": "Thunder Bluff, west lift",
+"name": "Top"
+},
+"to": {
+"continent": 1,
+"x": -1297.31,
+"y": 187.505,
+"zone": 1456,
+"site": "Thunder Bluff, west lift",
+"name": "Bottom"
+},
+"rideSeconds": 10.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 118981,
+"kind": "lift",
+"site": "Great Lift",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -4668.1,
+"y": -1838.64,
+"zone": 1413,
+"site": "Great Lift",
+"name": "Top"
+},
+"to": {
+"continent": 1,
+"x": -4668.1,
+"y": -1838.64,
+"zone": 1413,
+"site": "Great Lift",
+"name": "Bottom"
+},
+"rideSeconds": 25.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 118981,
+"kind": "lift",
+"site": "Great Lift",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -4668.1,
+"y": -1838.64,
+"zone": 1413,
+"site": "Great Lift",
+"name": "Bottom"
+},
+"to": {
+"continent": 1,
+"x": -4668.1,
+"y": -1838.64,
+"zone": 1413,
+"site": "Great Lift",
+"name": "Top"
+},
+"rideSeconds": 10.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 118981,
+"kind": "lift",
+"site": "Great Lift",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -4668.1,
+"y": -1838.64,
+"zone": 1413,
+"site": "Great Lift",
+"name": "Top"
+},
+"to": {
+"continent": 1,
+"x": -4668.1,
+"y": -1838.64,
+"zone": 1413,
+"site": "Great Lift",
+"name": "Bottom"
+},
+"rideSeconds": 25.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 118981,
+"kind": "lift",
+"site": "Great Lift",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -4668.1,
+"y": -1838.64,
+"zone": 1413,
+"site": "Great Lift",
+"name": "Bottom"
+},
+"to": {
+"continent": 1,
+"x": -4668.1,
+"y": -1838.64,
+"zone": 1413,
+"site": "Great Lift",
+"name": "Top"
+},
+"rideSeconds": 10.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 118982,
+"kind": "lift",
+"site": "Freewind Post",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -5390.845,
+"y": -2497.02,
+"zone": 1441,
+"site": "Freewind Post",
+"name": "Top"
+},
+"to": {
+"continent": 1,
+"x": -5390.845,
+"y": -2497.02,
+"zone": 1441,
+"site": "Freewind Post",
+"name": "Bottom"
+},
+"rideSeconds": 25.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 118982,
+"kind": "lift",
+"site": "Freewind Post",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -5390.845,
+"y": -2497.02,
+"zone": 1441,
+"site": "Freewind Post",
+"name": "Bottom"
+},
+"to": {
+"continent": 1,
+"x": -5390.845,
+"y": -2497.02,
+"zone": 1441,
+"site": "Freewind Post",
+"name": "Top"
+},
+"rideSeconds": 10.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 118982,
+"kind": "lift",
+"site": "Freewind Post",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -5390.845,
+"y": -2497.02,
+"zone": 1441,
+"site": "Freewind Post",
+"name": "Top"
+},
+"to": {
+"continent": 1,
+"x": -5390.845,
+"y": -2497.02,
+"zone": 1441,
+"site": "Freewind Post",
+"name": "Bottom"
+},
+"rideSeconds": 25.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 118982,
+"kind": "lift",
+"site": "Freewind Post",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -5390.845,
+"y": -2497.02,
+"zone": 1441,
+"site": "Freewind Post",
+"name": "Bottom"
+},
+"to": {
+"continent": 1,
+"x": -5390.845,
+"y": -2497.02,
+"zone": 1441,
+"site": "Freewind Post",
+"name": "Top"
+},
+"rideSeconds": 10.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 176080,
+"kind": "tram",
+"site": "Deeprun Tram",
+"faction": null,
+"from": {
+"continent": 369,
+"x": -20.41,
+"y": 2501.64,
+"zone": null,
+"site": "Deeprun Tram",
+"name": "Stormwind"
+},
+"to": {
+"continent": 369,
+"x": -20.41,
+"y": 19,
+"zone": null,
+"site": "Deeprun Tram",
+"name": "Ironforge"
+},
+"rideSeconds": 58.6,
+"avgWaitSeconds": 71.7
+},
+{
+"route": 176080,
+"kind": "tram",
+"site": "Deeprun Tram",
+"faction": null,
+"from": {
+"continent": 369,
+"x": -20.41,
+"y": 19,
+"zone": null,
+"site": "Deeprun Tram",
+"name": "Ironforge"
+},
+"to": {
+"continent": 369,
+"x": -20.41,
+"y": 2501.64,
+"zone": null,
+"site": "Deeprun Tram",
+"name": "Stormwind"
+},
+"rideSeconds": 58.6,
+"avgWaitSeconds": 71.7
+},
+{
+"route": 176082,
+"kind": "tram",
+"site": "Deeprun Tram",
+"faction": null,
+"from": {
+"continent": 369,
+"x": -20.41,
+"y": 19,
+"zone": null,
+"site": "Deeprun Tram",
+"name": "Ironforge"
+},
+"to": {
+"continent": 369,
+"x": -20.41,
+"y": 2501.64,
+"zone": null,
+"site": "Deeprun Tram",
+"name": "Stormwind"
+},
+"rideSeconds": 58.6,
+"avgWaitSeconds": 71.7
+},
+{
+"route": 176082,
+"kind": "tram",
+"site": "Deeprun Tram",
+"faction": null,
+"from": {
+"continent": 369,
+"x": -20.41,
+"y": 2501.64,
+"zone": null,
+"site": "Deeprun Tram",
+"name": "Stormwind"
+},
+"to": {
+"continent": 369,
+"x": -20.41,
+"y": 19,
+"zone": null,
+"site": "Deeprun Tram",
+"name": "Ironforge"
+},
+"rideSeconds": 58.6,
+"avgWaitSeconds": 71.7
+},
+{
+"route": 206491,
+"kind": "lift",
+"site": "Undercity, west lift",
+"faction": "Horde",
+"from": {
+"continent": 0,
+"x": 1596.15,
+"y": 291.8,
+"zone": 1458,
+"site": "Undercity, west lift",
+"name": "Bottom"
+},
+"to": {
+"continent": 0,
+"x": 1596.15,
+"y": 291.8,
+"zone": 1458,
+"site": "Undercity, west lift",
+"name": "Top"
+},
+"rideSeconds": 3.5,
+"avgWaitSeconds": 8.3
+},
+{
+"route": 206491,
+"kind": "lift",
+"site": "Undercity, west lift",
+"faction": "Horde",
+"from": {
+"continent": 0,
+"x": 1596.15,
+"y": 291.8,
+"zone": 1458,
+"site": "Undercity, west lift",
+"name": "Top"
+},
+"to": {
+"continent": 0,
+"x": 1596.15,
+"y": 291.8,
+"zone": 1458,
+"site": "Undercity, west lift",
+"name": "Bottom"
+},
+"rideSeconds": 3.3,
+"avgWaitSeconds": 8.3
+},
+{
+"route": 206521,
+"kind": "lift",
+"site": "Undercity, east lift",
+"faction": "Horde",
+"from": {
+"continent": 0,
+"x": 1595.26,
+"y": 188.644,
+"zone": 1458,
+"site": "Undercity, east lift",
+"name": "Top"
+},
+"to": {
+"continent": 0,
+"x": 1595.26,
+"y": 188.644,
+"zone": 1458,
+"site": "Undercity, east lift",
+"name": "Bottom"
+},
+"rideSeconds": 3.3,
+"avgWaitSeconds": 8.3
+},
+{
+"route": 206521,
+"kind": "lift",
+"site": "Undercity, east lift",
+"faction": "Horde",
+"from": {
+"continent": 0,
+"x": 1595.26,
+"y": 188.644,
+"zone": 1458,
+"site": "Undercity, east lift",
+"name": "Bottom"
+},
+"to": {
+"continent": 0,
+"x": 1595.26,
+"y": 188.644,
+"zone": 1458,
+"site": "Undercity, east lift",
+"name": "Top"
+},
+"rideSeconds": 3.5,
+"avgWaitSeconds": 8.3
+},
+{
+"route": 206551,
+"kind": "lift",
+"site": "Undercity, south lift",
+"faction": "Horde",
+"from": {
+"continent": 0,
+"x": 1544.24,
+"y": 240.773,
+"zone": 1458,
+"site": "Undercity, south lift",
+"name": "Top"
+},
+"to": {
+"continent": 0,
+"x": 1544.24,
+"y": 240.773,
+"zone": 1458,
+"site": "Undercity, south lift",
+"name": "Bottom"
+},
+"rideSeconds": 3.3,
+"avgWaitSeconds": 8.3
+},
+{
+"route": 206551,
+"kind": "lift",
+"site": "Undercity, south lift",
+"faction": "Horde",
+"from": {
+"continent": 0,
+"x": 1544.24,
+"y": 240.773,
+"zone": 1458,
+"site": "Undercity, south lift",
+"name": "Bottom"
+},
+"to": {
+"continent": 0,
+"x": 1544.24,
+"y": 240.773,
+"zone": 1458,
+"site": "Undercity, south lift",
+"name": "Top"
+},
+"rideSeconds": 3.5,
+"avgWaitSeconds": 8.3
+},
+{
+"route": 472961,
+"kind": "lift",
+"site": "Thunder Bluff, north lift",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -1032.655,
+"y": -38.796,
+"zone": 1412,
+"site": "Thunder Bluff, north lift",
+"name": "Bottom"
+},
+"to": {
+"continent": 1,
+"x": -1032.655,
+"y": -38.796,
+"zone": 1412,
+"site": "Thunder Bluff, north lift",
+"name": "Top"
+},
+"rideSeconds": 10.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 472961,
+"kind": "lift",
+"site": "Thunder Bluff, north lift",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -1032.655,
+"y": -38.796,
+"zone": 1412,
+"site": "Thunder Bluff, north lift",
+"name": "Top"
+},
+"to": {
+"continent": 1,
+"x": -1032.655,
+"y": -38.796,
+"zone": 1412,
+"site": "Thunder Bluff, north lift",
+"name": "Bottom"
+},
+"rideSeconds": 10.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 472971,
+"kind": "lift",
+"site": "Thunder Bluff, north lift",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -1032.655,
+"y": -38.796,
+"zone": 1412,
+"site": "Thunder Bluff, north lift",
+"name": "Top"
+},
+"to": {
+"continent": 1,
+"x": -1032.655,
+"y": -38.796,
+"zone": 1412,
+"site": "Thunder Bluff, north lift",
+"name": "Bottom"
+},
+"rideSeconds": 10.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 472971,
+"kind": "lift",
+"site": "Thunder Bluff, north lift",
+"faction": "Horde",
+"from": {
+"continent": 1,
+"x": -1032.655,
+"y": -38.796,
+"zone": 1412,
+"site": "Thunder Bluff, north lift",
+"name": "Bottom"
+},
+"to": {
+"continent": 1,
+"x": -1032.655,
+"y": -38.796,
+"zone": 1412,
+"site": "Thunder Bluff, north lift",
+"name": "Top"
+},
+"rideSeconds": 10.0,
+"avgWaitSeconds": 15.0
+},
+{
+"route": 800231,
+"kind": "lift",
+"site": "Gnomeregan lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -5164.24,
+"y": 650.354,
+"zone": 1426,
+"site": "Gnomeregan lift",
+"name": "Top"
+},
+"to": {
+"continent": 0,
+"x": -5164.24,
+"y": 650.354,
+"zone": 1426,
+"site": "Gnomeregan lift",
+"name": "Bottom"
+},
+"rideSeconds": 5.0,
+"avgWaitSeconds": 13.3
+},
+{
+"route": 800231,
+"kind": "lift",
+"site": "Gnomeregan lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -5164.24,
+"y": 650.354,
+"zone": 1426,
+"site": "Gnomeregan lift",
+"name": "Bottom"
+},
+"to": {
+"continent": 0,
+"x": -5164.24,
+"y": 650.354,
+"zone": 1426,
+"site": "Gnomeregan lift",
+"name": "Top"
+},
+"rideSeconds": 4.9,
+"avgWaitSeconds": 13.3
+},
+{
+"route": 1490451,
+"kind": "lift",
+"site": "Searing Gorge, west scaffold lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -6904.81,
+"y": -1206.78,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Bottom"
+},
+"to": {
+"continent": 0,
+"x": -6904.813,
+"y": -1206.79,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Level 2"
+},
+"rideSeconds": 3.6,
+"avgWaitSeconds": 25.0
+},
+{
+"route": 1490451,
+"kind": "lift",
+"site": "Searing Gorge, west scaffold lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -6904.813,
+"y": -1206.79,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Level 2"
+},
+"to": {
+"continent": 0,
+"x": -6904.81,
+"y": -1206.78,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Level 3"
+},
+"rideSeconds": 4.3,
+"avgWaitSeconds": 25.0
+},
+{
+"route": 1490451,
+"kind": "lift",
+"site": "Searing Gorge, west scaffold lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -6904.81,
+"y": -1206.78,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Level 3"
+},
+"to": {
+"continent": 0,
+"x": -6904.81,
+"y": -1206.78,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Top"
+},
+"rideSeconds": 5.9,
+"avgWaitSeconds": 25.0
+},
+{
+"route": 1490451,
+"kind": "lift",
+"site": "Searing Gorge, west scaffold lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -6904.81,
+"y": -1206.78,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Top"
+},
+"to": {
+"continent": 0,
+"x": -6904.81,
+"y": -1206.78,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Top"
+},
+"rideSeconds": 0.9,
+"avgWaitSeconds": 25.0
+},
+{
+"route": 1490451,
+"kind": "lift",
+"site": "Searing Gorge, west scaffold lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -6904.81,
+"y": -1206.78,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Top"
+},
+"to": {
+"continent": 0,
+"x": -6904.81,
+"y": -1206.78,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Level 3"
+},
+"rideSeconds": 5.4,
+"avgWaitSeconds": 25.0
+},
+{
+"route": 1490451,
+"kind": "lift",
+"site": "Searing Gorge, west scaffold lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -6904.81,
+"y": -1206.78,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Level 3"
+},
+"to": {
+"continent": 0,
+"x": -6904.813,
+"y": -1206.79,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Level 2"
+},
+"rideSeconds": 5.0,
+"avgWaitSeconds": 25.0
+},
+{
+"route": 1490451,
+"kind": "lift",
+"site": "Searing Gorge, west scaffold lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -6904.813,
+"y": -1206.79,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Level 2"
+},
+"to": {
+"continent": 0,
+"x": -6904.81,
+"y": -1206.78,
+"zone": 1427,
+"site": "Searing Gorge, west scaffold lift",
+"name": "Bottom"
+},
+"rideSeconds": 5.0,
+"avgWaitSeconds": 25.0
+},
+{
+"route": 1490461,
+"kind": "lift",
+"site": "Searing Gorge, east scaffold lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -6900.42,
+"y": -1339.33,
+"zone": 1427,
+"site": "Searing Gorge, east scaffold lift",
+"name": "Top"
+},
+"to": {
+"continent": 0,
+"x": -6900.42,
+"y": -1339.33,
+"zone": 1427,
+"site": "Searing Gorge, east scaffold lift",
+"name": "Top"
+},
+"rideSeconds": 1.1,
+"avgWaitSeconds": 25.0
+},
+{
+"route": 1490461,
+"kind": "lift",
+"site": "Searing Gorge, east scaffold lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -6900.42,
+"y": -1339.33,
+"zone": 1427,
+"site": "Searing Gorge, east scaffold lift",
+"name": "Top"
+},
+"to": {
+"continent": 0,
+"x": -6900.42,
+"y": -1339.33,
+"zone": 1427,
+"site": "Searing Gorge, east scaffold lift",
+"name": "Bottom"
+},
+"rideSeconds": 6.5,
+"avgWaitSeconds": 25.0
+},
+{
+"route": 1490461,
+"kind": "lift",
+"site": "Searing Gorge, east scaffold lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -6900.42,
+"y": -1339.33,
+"zone": 1427,
+"site": "Searing Gorge, east scaffold lift",
+"name": "Bottom"
+},
+"to": {
+"continent": 0,
+"x": -6900.42,
+"y": -1339.33,
+"zone": 1427,
+"site": "Searing Gorge, east scaffold lift",
+"name": "Top"
+},
+"rideSeconds": 7.8,
+"avgWaitSeconds": 25.0
+},
+{
+"route": 1490461,
+"kind": "lift",
+"site": "Searing Gorge, east scaffold lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -6900.42,
+"y": -1339.33,
+"zone": 1427,
+"site": "Searing Gorge, east scaffold lift",
+"name": "Top"
+},
+"to": {
+"continent": 0,
+"x": -6900.42,
+"y": -1339.33,
+"zone": 1427,
+"site": "Searing Gorge, east scaffold lift",
+"name": "Bottom"
+},
+"rideSeconds": 7.8,
+"avgWaitSeconds": 25.0
+},
+{
+"route": 1490461,
+"kind": "lift",
+"site": "Searing Gorge, east scaffold lift",
+"faction": null,
+"from": {
+"continent": 0,
+"x": -6900.42,
+"y": -1339.33,
+"zone": 1427,
+"site": "Searing Gorge, east scaffold lift",
+"name": "Bottom"
+},
+"to": {
+"continent": 0,
+"x": -6900.42,
+"y": -1339.33,
+"zone": 1427,
+"site": "Searing Gorge, east scaffold lift",
+"name": "Top"
+},
+"rideSeconds": 7.8,
+"avgWaitSeconds": 25.0
+}
+],
+"portals": [
+{
+"name": "Portal to Rut'theran Village",
+"kind": "portal",
+"seconds": 5,
+"from": {
+"map": 1,
+"x": 9947.48,
+"y": 2630.04,
+"z": 1318.6,
+"zone": 1457
+},
+"to": {
+"map": 1,
+"x": 8785.79,
+"y": 966.983,
+"z": 30.2,
+"zone": 1438
+}
+},
+{
+"name": "Portal to Darnassus",
+"kind": "portal",
+"seconds": 5,
+"from": {
+"map": 1,
+"x": 8799.41,
+"y": 969.787,
+"z": 30.241,
+"zone": 1438
+},
+"to": {
+"map": 1,
+"x": 9946.25,
+"y": 2612.97,
+"z": 1316.49,
+"zone": 1457
+}
+},
+{
+"name": "Passage to Ironforge",
+"kind": "passage",
+"seconds": 5,
+"from": {
+"map": 369,
+"x": 76.027,
+"y": 10.504,
+"z": -4.297,
+"zone": null
+},
+"to": {
+"map": 0,
+"x": -4839.51,
+"y": -1317.74,
+"z": 501.868,
+"zone": 1455
+}
+},
+{
+"name": "Passage to Stormwind",
+"kind": "passage",
+"seconds": 5,
+"from": {
+"map": 369,
+"x": 80.163,
+"y": 2490.88,
+"z": -1.857,
+"zone": null
+},
+"to": {
+"map": 0,
+"x": -8354.23,
+"y": 524.068,
+"z": 91.797,
+"zone": 1453
+}
+},
+{
+"name": "Passage to Deeprun Tram (Stormwind)",
+"kind": "passage",
+"seconds": 5,
+"from": {
+"map": 0,
+"x": -8346.46,
+"y": 514.031,
+"z": 96.599,
+"zone": 1453
+},
+"to": {
+"map": 369,
+"x": 67.761,
+"y": 2490.98,
+"z": -4.296,
+"zone": null
+}
+},
+{
+"name": "Passage to Deeprun Tram (Ironforge)",
+"kind": "passage",
+"seconds": 5,
+"from": {
+"map": 0,
+"x": -4840.26,
+"y": -1330.46,
+"z": 508.172,
+"zone": 1455
+},
+"to": {
+"map": 369,
+"x": 69.228,
+"y": 10.393,
+"z": -4.297,
+"zone": null
+}
+},
+{
+"name": "Portal to Stormwind",
+"kind": "portal",
+"seconds": 5,
+"from": {
+"map": 571,
+"x": 5807.06,
+"y": 506.244,
+"z": 657.576,
+"zone": null
+},
+"to": {
+"map": 0,
+"x": -8842.09,
+"y": 626.358,
+"z": 94.087,
+"zone": 1453
+}
+}
+],
+"entrances": {
+"33": {
+"name": "Shadowfang Keep",
+"map": 0,
+"x": -230.99,
+"y": 1571.57,
+"zones": [
+1421
+]
+},
+"34": {
+"name": "Stormwind Stockade",
+"map": 0,
+"x": -8762.38,
+"y": 848.01,
+"zones": [
+1429,
+1453
+]
+},
+"36": {
+"name": "Deadmines",
+"map": 0,
+"x": -11207.8,
+"y": 1681.15,
+"zones": [
+1434,
+1436
+]
+},
+"43": {
+"name": "Wailing Caverns",
+"map": 1,
+"x": -751.13,
+"y": -2209.24,
+"zones": [
+1411,
+1412,
+1413
+]
+},
+"47": {
+"name": "Razorfen Kraul",
+"map": 1,
+"x": -4459.45,
+"y": -1660.21,
+"zones": [
+1413,
+1441,
+1445
+]
+},
+"48": {
+"name": "Blackfathom Deeps",
+"map": 1,
+"x": 4249.12,
+"y": 748.39,
+"zones": [
+1439,
+1440,
+1448
+]
+},
+"70": {
+"name": "Uldaman",
+"map": 0,
+"x": -6060.18,
+"y": -2955,
+"zones": [
+1418,
+1426,
+1432
+]
+},
+"90": {
+"name": "Gnomeregan",
+"map": 0,
+"x": -5162.66,
+"y": 931.6,
+"zones": [
+1426
+]
+},
+"109": {
+"name": "Sunken Temple",
+"map": 0,
+"x": -10170.1,
+"y": -3995.97,
+"zones": [
+1435
+]
+},
+"129": {
+"name": "Razorfen Downs",
+"map": 1,
+"x": -4662.88,
+"y": -2535.87,
+"zones": [
+1413,
+1441,
+1445
+]
+},
+"189": {
+"name": "Scarlet Monastery",
+"map": 0,
+"x": 2892.24,
+"y": -811.26,
+"zones": [
+1420,
+1422
+]
+},
+"209": {
+"name": "Zul'Farrak",
+"map": 1,
+"x": -6790.58,
+"y": -2891.28,
+"zones": [
+1441,
+1446,
+1449
+]
+},
+"229": {
+"name": "Blackrock Spire",
+"map": 0,
+"x": -7522.53,
+"y": -1233.04,
+"zones": [
+1427,
+1428
+]
+},
+"230": {
+"name": "Blackrock Depths",
+"map": 0,
+"x": -7178.09,
+"y": -928.64,
+"zones": [
+1427,
+1428
+]
+},
+"249": {
+"name": "Onyxia's Lair",
+"map": 1,
+"x": -4753.31,
+"y": -3752.42,
+"zones": [
+1413,
+1441,
+1445
+]
+},
+"289": {
+"name": "Scholomance",
+"map": 0,
+"x": 1274.78,
+"y": -2552.56,
+"zones": [
+1422,
+1423,
+1425
+]
+},
+"309": {
+"name": "Zul'Gurub",
+"map": 0,
+"x": -11916.06,
+"y": -1224.58,
+"zones": [
+1434
+]
+},
+"329": {
+"name": "Stratholme",
+"map": 0,
+"x": 3392.32,
+"y": -3378.48,
+"zones": [
+1423
+]
+},
+"349": {
+"name": "Maraudon",
+"map": 1,
+"x": -1432.7,
+"y": 2924.98,
+"zones": [
+1443
+]
+},
+"389": {
+"name": "Ragefire Chasm",
+"map": 1,
+"x": 1816.76,
+"y": -4423.37,
+"zones": [
+1454
+]
+},
+"409": {
+"name": "Molten Core",
+"map": 0,
+"x": -7510.56,
+"y": -1036.7,
+"zones": [
+1427,
+1428
+]
+},
+"429": {
+"name": "Dire Maul",
+"map": 1,
+"x": -3908.03,
+"y": 1130,
+"zones": [
+1413,
+1444
+]
+},
+"469": {
+"name": "Blackwing Lair",
+"map": 0,
+"x": -7663.41,
+"y": -1218.67,
+"zones": [
+1428
+]
+},
+"509": {
+"name": "Ruins of Ahn'Qiraj",
+"map": 1,
+"x": -8114.46,
+"y": 1526.37,
+"zones": [
+1451
+]
+},
+"531": {
+"name": "Ahn'Qiraj Temple",
+"map": 1,
+"x": -8111.72,
+"y": 1526.79,
+"zones": [
+1451
+]
+},
+"533": {
+"name": "Naxxramas",
+"map": 0,
+"x": 3133.15,
+"y": -3730.29,
+"z": 138.659,
+"zones": [
+1422,
+1423
+]
+},
+"3001": {
+"name": "The Shaper's Terrace",
+"map": 1,
+"x": -2108.45,
+"y": -437.26,
+"z": -7.832,
+"zones": [
+1412,
+1413
+]
+}
+},
+"towns": [
+{
+"area": 108,
+"continent": 0,
+"name": "Sentinel Hill",
+"box": [
+-10733.225999999999,
+933.324,
+-10433.229,
+1266.654
+]
+},
+{
+"area": 150,
+"continent": 0,
+"name": "Menethil Harbor",
+"box": [
+-3933.294,
+-999.99,
+-3499.9649999999997,
+-599.9939999999999
+]
+},
+{
+"area": 144,
+"continent": 0,
+"name": "Thelsamar",
+"box": [
+-5566.611,
+-3166.6349999999998,
+-5233.281,
+-2899.971
+]
+},
+{
+"area": 228,
+"continent": 0,
+"name": "The Sepulcher",
+"box": [
+399.996,
+1499.985,
+633.327,
+1699.983
+]
+},
+{
+"area": 153,
+"continent": 0,
+"name": "Ruins of Lordaeron",
+"box": [
+1299.9869999999999,
+-66.666,
+1999.98,
+533.328
+]
+},
+{
+"area": 42,
+"continent": 0,
+"name": "Darkshire",
+"box": [
+-10866.557999999999,
+-1366.653,
+-10399.895999999999,
+-1033.3229999999999
+]
+},
+{
+"area": 272,
+"continent": 0,
+"name": "Tarren Mill",
+"box": [
+-233.331,
+-1099.989,
+133.332,
+-733.326
+]
+},
+{
+"area": 271,
+"continent": 0,
+"name": "Southshore",
+"box": [
+-1033.3229999999999,
+-699.9929999999999,
+-633.327,
+-366.663
+]
+},
+{
+"area": 320,
+"continent": 0,
+"name": "Refuge Pointe",
+"box": [
+-1433.319,
+-2733.306,
+-1133.322,
+-2366.643
+]
+},
+{
+"area": 321,
+"continent": 0,
+"name": "Hammerfall",
+"box": [
+-1199.9879999999998,
+-3699.9629999999997,
+-699.9929999999999,
+-3433.299
+]
+},
+{
+"area": 35,
+"continent": 0,
+"name": "Booty Bay",
+"box": [
+-14533.188,
+299.99699999999996,
+-14199.858,
+699.9929999999999
+]
+},
+{
+"area": 35,
+"continent": 0,
+"name": "Booty Bay",
+"box": [
+-14533.188,
+299.99699999999996,
+-14199.858,
+699.9929999999999
+]
+},
+{
+"area": 117,
+"continent": 0,
+"name": "Grom'gol Base Camp",
+"box": [
+-12499.875,
+33.333,
+-12299.876999999999,
+333.33
+]
+},
+{
+"area": 340,
+"continent": 0,
+"name": "Kargath",
+"box": [
+-6766.598999999999,
+-2333.31,
+-6533.268,
+-2099.979
+]
+},
+{
+"area": 380,
+"continent": 1,
+"name": "The Crossroads",
+"box": [
+-566.661,
+-2766.6389999999997,
+-299.99699999999996,
+-2499.975
+]
+},
+{
+"area": 442,
+"continent": 1,
+"name": "Auberdine",
+"box": [
+6299.937,
+333.33,
+6633.267,
+666.66
+]
+},
+{
+"area": 702,
+"continent": 1,
+"name": "Rut'theran Village",
+"box": [
+8399.916,
+833.3249999999999,
+8899.911,
+1099.989
+]
+},
+{
+"area": 415,
+"continent": 1,
+"name": "Astranaar",
+"box": [
+2366.643,
+-733.326,
+3033.303,
+-99.999
+]
+},
+{
+"area": 460,
+"continent": 1,
+"name": "Sun Rock Retreat",
+"box": [
+766.659,
+733.326,
+1133.322,
+1133.322
+]
+},
+{
+"area": 484,
+"continent": 1,
+"name": "Freewind Post",
+"box": [
+-5666.61,
+-2566.641,
+-5299.947,
+-2266.644
+]
+},
+{
+"area": 489,
+"continent": 1,
+"name": "Thalanaar",
+"box": [
+-4599.954,
+-799.992,
+-4433.289,
+-733.326
+]
+},
+{
+"area": 513,
+"continent": 1,
+"name": "Theramore Isle",
+"box": [
+-4166.625,
+-4866.6179999999995,
+-3533.298,
+-4233.291
+]
+},
+{
+"area": 467,
+"continent": 1,
+"name": "Stonetalon Peak",
+"box": [
+2066.6459999999997,
+1033.3229999999999,
+2933.304,
+2133.312
+]
+},
+{
+"area": 608,
+"continent": 1,
+"name": "Nijel's Point",
+"box": [
+-66.666,
+1066.656,
+366.663,
+1433.319
+]
+},
+{
+"area": 2408,
+"continent": 1,
+"name": "Shadowprey Village",
+"box": [
+-1799.982,
+2966.6369999999997,
+-1466.652,
+3299.9669999999996
+]
+},
+{
+"area": 976,
+"continent": 1,
+"name": "Gadgetzan",
+"box": [
+-7299.927,
+-4033.2929999999997,
+-6866.598,
+-3599.964
+]
+},
+{
+"area": 976,
+"continent": 1,
+"name": "Gadgetzan",
+"box": [
+-7299.927,
+-4033.2929999999997,
+-6866.598,
+-3599.964
+]
+},
+{
+"area": 1116,
+"continent": 1,
+"name": "Feathermoon Stronghold",
+"box": [
+-4666.62,
+2999.97,
+-4166.625,
+3466.6319999999996
+]
+},
+{
+"area": 1099,
+"continent": 1,
+"name": "Camp Mojache",
+"box": [
+-4566.621,
+0.0,
+-4266.624,
+399.996
+]
+},
+{
+"area": 348,
+"continent": 0,
+"name": "Aerie Peak",
+"box": [
+166.665,
+-2299.977,
+433.32899999999995,
+-1866.648
+]
+},
+{
+"area": 1237,
+"continent": 1,
+"name": "Valormok",
+"box": [
+3499.9649999999997,
+-4533.288,
+3866.6279999999997,
+-4266.624
+]
+},
+{
+"area": 1438,
+"continent": 0,
+"name": "Nethergarde Keep",
+"box": [
+-11166.555,
+-3633.297,
+-10833.225,
+-3033.303
+]
+},
+{
+"area": 1997,
+"continent": 1,
+"name": "Bloodvenom Post",
+"box": [
+4999.95,
+-433.32899999999995,
+5233.281,
+-299.99699999999996
+]
+},
+{
+"area": 2255,
+"continent": 1,
+"name": "Everlook",
+"box": [
+6599.933999999999,
+-4866.6179999999995,
+6933.263999999999,
+-4499.955
+]
+},
+{
+"area": 2255,
+"continent": 1,
+"name": "Everlook",
+"box": [
+6599.933999999999,
+-4866.6179999999995,
+6933.263999999999,
+-4499.955
+]
+},
+{
+"area": 496,
+"continent": 1,
+"name": "Brackenwall Village",
+"box": [
+-3233.301,
+-2999.97,
+-2966.6369999999997,
+-2666.64
+]
+},
+{
+"area": 75,
+"continent": 0,
+"name": "Stonard",
+"box": [
+-10633.226999999999,
+-3399.966,
+-10299.896999999999,
+-3166.6349999999998
+]
+},
+{
+"area": 2897,
+"continent": 1,
+"name": "Zoram'gar Outpost",
+"box": [
+3266.634,
+933.324,
+3433.299,
+1099.989
+]
+},
+{
+"area": 431,
+"continent": 1,
+"name": "Splintertree Post",
+"box": [
+1966.647,
+-2633.307,
+2433.3089999999997,
+-2333.31
+]
+},
+{
+"area": 2361,
+"continent": 1,
+"name": "Nighthaven",
+"box": [
+7733.255999999999,
+-2766.6389999999997,
+8166.585,
+-2333.31
+]
+},
+{
+"area": 2361,
+"continent": 1,
+"name": "Nighthaven",
+"box": [
+7733.255999999999,
+-2766.6389999999997,
+8166.585,
+-2333.31
+]
+},
+{
+"area": 3137,
+"continent": 1,
+"name": "Talrendis Point",
+"box": [
+2633.307,
+-3933.294,
+2766.6389999999997,
+-3799.962
+]
+},
+{
+"area": 1998,
+"continent": 1,
+"name": "Talonbranch Glade",
+"box": [
+5999.94,
+-2199.978,
+6466.602,
+-1733.3159999999998
+]
+},
+{
+"area": 3197,
+"continent": 0,
+"name": "Chillwind Camp",
+"box": [
+866.6579999999999,
+-1566.6509999999998,
+999.99,
+-1366.653
+]
+},
+{
+"area": 2268,
+"continent": 0,
+"name": "Light's Hope Chapel",
+"box": [
+2066.6459999999997,
+-5499.945,
+2466.642,
+-5199.947999999999
+]
+},
+{
+"area": 2268,
+"continent": 0,
+"name": "Light's Hope Chapel",
+"box": [
+2066.6459999999997,
+-5499.945,
+2466.642,
+-5199.947999999999
+]
+},
+{
+"area": 251,
+"continent": 0,
+"name": "Flame Crest",
+"box": [
+-7633.257,
+-2266.644,
+-7466.592,
+-2066.6459999999997
+]
+},
+{
+"area": 2418,
+"continent": 0,
+"name": "Morgan's Vigil",
+"box": [
+-8466.582,
+-2899.971,
+-8199.918,
+-2633.307
+]
+},
+{
+"area": 3425,
+"continent": 1,
+"name": "Cenarion Hold",
+"box": [
+-6933.263999999999,
+566.661,
+-6666.599999999999,
+933.324
+]
+},
+{
+"area": 3425,
+"continent": 1,
+"name": "Cenarion Hold",
+"box": [
+-6933.263999999999,
+566.661,
+-6666.599999999999,
+933.324
+]
+},
+{
+"area": 1446,
+"continent": 0,
+"name": "Thorium Point",
+"box": [
+-6599.933999999999,
+-1233.321,
+-6399.936,
+-1033.3229999999999
+]
+},
+{
+"area": 1446,
+"continent": 0,
+"name": "Thorium Point",
+"box": [
+-6599.933999999999,
+-1233.321,
+-6399.936,
+-1033.3229999999999
+]
+},
+{
+"area": 3317,
+"continent": 0,
+"name": "Revantusk Village",
+"box": [
+-699.9929999999999,
+-4766.619,
+-466.662,
+-4433.289
+]
+},
+{
+"area": 378,
+"continent": 1,
+"name": "Camp Taurajo",
+"box": [
+-2499.975,
+-2099.979,
+-2233.3109999999997,
+-1799.982
+]
+},
+{
+"area": 541,
+"continent": 1,
+"name": "Marshal's Refuge",
+"box": [
+-6299.937,
+-1299.9869999999999,
+-6033.273,
+-999.99
+]
+},
+{
+"area": 392,
+"continent": 1,
+"name": "Ratchet",
+"box": [
+-1133.322,
+-3866.6279999999997,
+-733.326,
+-3433.299
+]
+},
+{
+"area": 16849,
+"continent": 1,
+"name": "Summit of Eternity",
+"box": [
+5033.282999999999,
+-3966.627,
+5866.608,
+-3166.6349999999998
+]
+},
+{
+"area": 16743,
+"continent": 0,
+"name": "Rog'mar",
+"box": [
+-8033.253,
+-4866.6179999999995,
+-7866.588,
+-4633.286999999999
+]
+},
+{
+"area": 16853,
+"continent": 1,
+"name": "Tainted Foothills",
+"box": [
+4333.29,
+-3499.9649999999997,
+4833.285,
+-2733.306
+]
+},
+{
+"area": 16724,
+"continent": 0,
+"name": "Farholde Keep",
+"box": [
+-9399.905999999999,
+-5199.947999999999,
+-8966.577,
+-4733.286
+]
+}
+],
+"inns": [
+{
+"npc": 295,
+"name": "Innkeeper Farley",
+"faction": "A",
+"zone": "Elwynn Forest",
+"uiMap": 1429,
+"x": 43.77,
+"y": 65.8,
+"town": "Goldshire",
+"continent": 0,
+"wx": -9462.6,
+"wy": 16.2
+},
+{
+"npc": 1247,
+"name": "Innkeeper Belm",
+"faction": "A",
+"zone": "Dun Morogh",
+"uiMap": 1426,
+"x": 47.38,
+"y": 52.52,
+"town": "Kharanos",
+"continent": 0,
+"wx": -5601.2,
+"wy": -531.5
+},
+{
+"npc": 1464,
+"name": "Innkeeper Helbrek",
+"faction": "A",
+"zone": "Wetlands",
+"uiMap": 1437,
+"x": 10.7,
+"y": 60.95,
+"town": "Menethil Harbor",
+"continent": 0,
+"wx": -3827.8,
+"wy": -832.4
+},
+{
+"npc": 2352,
+"name": "Innkeeper Anderson",
+"faction": "A",
+"zone": "Hillsbrad Foothills",
+"uiMap": 1424,
+"x": 51.17,
+"y": 58.93,
+"town": "Southshore",
+"continent": 0,
+"wx": -857.0,
+"wy": -570.4
+},
+{
+"npc": 2388,
+"name": "Innkeeper Shay",
+"faction": "H",
+"zone": "Hillsbrad Foothills",
+"uiMap": 1424,
+"x": 62.78,
+"y": 19.03,
+"town": "Tarren Mill",
+"continent": 0,
+"wx": -5.9,
+"wy": -942.0
+},
+{
+"npc": 3621,
+"name": "Kurll",
+"faction": "H",
+"zone": "Azshara",
+"uiMap": 1447,
+"x": 21.82,
+"y": 52.1,
+"town": "Valormok",
+"continent": 1,
+"wx": 3580.0,
+"wy": -4383.5
+},
+{
+"npc": 3934,
+"name": "Innkeeper Boorand Plainswind",
+"faction": "H",
+"zone": "The Barrens",
+"uiMap": 1413,
+"x": 51.99,
+"y": 29.89,
+"town": "The Crossroads",
+"continent": 1,
+"wx": -407.4,
+"wy": -2645.1
+},
+{
+"npc": 5111,
+"name": "Innkeeper Firebrew",
+"faction": "A",
+"zone": "Ironforge",
+"uiMap": 1455,
+"x": 18.15,
+"y": 51.45,
+"town": "Ironforge",
+"continent": 0,
+"wx": -4840.7,
+"wy": -857.4
+},
+{
+"npc": 5688,
+"name": "Innkeeper Renee",
+"faction": "H",
+"zone": "Tirisfal Glades",
+"uiMap": 1420,
+"x": 61.72,
+"y": 52.05,
+"town": "Brill",
+"continent": 0,
+"wx": 2269.3,
+"wy": 244.5
+},
+{
+"npc": 5814,
+"name": "Innkeeper Thulbek",
+"faction": "H",
+"zone": "Stranglethorn Vale",
+"uiMap": 1434,
+"x": 31.49,
+"y": 29.75,
+"town": "Grom'gol Base Camp",
+"continent": 0,
+"wx": -12434.6,
+"wy": 211.6
+},
+{
+"npc": 6272,
+"name": "Innkeeper Janene",
+"faction": "A",
+"zone": "Dustwallow Marsh",
+"uiMap": 1445,
+"x": 66.59,
+"y": 45.22,
+"town": "Theramore Isle",
+"continent": 1,
+"wx": -3615.7,
+"wy": -4471.0
+},
+{
+"npc": 6727,
+"name": "Innkeeper Brianna",
+"faction": "A",
+"zone": "Redridge Mountains",
+"uiMap": 1433,
+"x": 21.92,
+"y": 44.82,
+"town": "Lakeshire",
+"continent": 0,
+"wx": -9224.0,
+"wy": -2156.9
+},
+{
+"npc": 6734,
+"name": "Innkeeper Hearthstove",
+"faction": "A",
+"zone": "Loch Modan",
+"uiMap": 1432,
+"x": 35.53,
+"y": 48.4,
+"town": "Thelsamar",
+"continent": 0,
+"wx": -5378.1,
+"wy": -2973.9
+},
+{
+"npc": 6735,
+"name": "Innkeeper Saelienne",
+"faction": "A",
+"zone": "Darnassus",
+"uiMap": 1457,
+"x": 67.42,
+"y": 15.65,
+"town": "Darnassus",
+"continent": 1,
+"wx": 10127.7,
+"wy": 2224.7
+},
+{
+"npc": 6736,
+"name": "Innkeeper Keldamyr",
+"faction": "A",
+"zone": "Teldrassil",
+"uiMap": 1438,
+"x": 55.62,
+"y": 59.79,
+"town": "Dolanaar",
+"continent": 1,
+"wx": 9802.3,
+"wy": 982.8
+},
+{
+"npc": 6737,
+"name": "Innkeeper Shaussiy",
+"faction": "A",
+"zone": "Darkshore",
+"uiMap": 1439,
+"x": 37.04,
+"y": 44.13,
+"town": "Auberdine",
+"continent": 1,
+"wx": 6406.3,
+"wy": 515.9
+},
+{
+"npc": 6738,
+"name": "Innkeeper Kimlya",
+"faction": "A",
+"zone": "Ashenvale",
+"uiMap": 1440,
+"x": 36.99,
+"y": 49.22,
+"town": "Astranaar",
+"continent": 1,
+"wx": 2781.0,
+"wy": -433.2
+},
+{
+"npc": 6739,
+"name": "Innkeeper Bates",
+"faction": "H",
+"zone": "Silverpine Forest",
+"uiMap": 1421,
+"x": 43.18,
+"y": 41.28,
+"town": "The Sepulcher",
+"continent": 0,
+"wx": 511.2,
+"wy": 1636.4
+},
+{
+"npc": 6740,
+"name": "Innkeeper Allison",
+"faction": "A",
+"zone": "Stormwind City",
+"uiMap": 1453,
+"x": 60.39,
+"y": 75.27,
+"town": "Stormwind City",
+"continent": 0,
+"wx": -8867.6,
+"wy": 673.4
+},
+{
+"npc": 6741,
+"name": "Innkeeper Norman",
+"faction": "H",
+"zone": "Undercity",
+"uiMap": 1458,
+"x": 67.74,
+"y": 37.89,
+"town": "Ruins of Lordaeron",
+"continent": 0,
+"wx": 1635.5,
+"wy": 223.4
+},
+{
+"npc": 6746,
+"name": "Innkeeper Pala",
+"faction": "H",
+"zone": "Thunder Bluff",
+"uiMap": 1456,
+"x": 45.81,
+"y": 64.71,
+"town": "Thunder Bluff",
+"continent": 1,
+"wx": -1300.4,
+"wy": 38.7
+},
+{
+"npc": 6747,
+"name": "Innkeeper Kauth",
+"faction": "H",
+"zone": "Mulgore",
+"uiMap": 1412,
+"x": 45.93,
+"y": 64.16,
+"town": "Bloodhoof Village",
+"continent": 1,
+"wx": -2364.8,
+"wy": -347.5
+},
+{
+"npc": 6790,
+"name": "Innkeeper Trelayne",
+"faction": "A",
+"zone": "Duskwood",
+"uiMap": 1431,
+"x": 73.87,
+"y": 44.41,
+"town": "Darkshire",
+"continent": 0,
+"wx": -10516.4,
+"wy": -1161.5
+},
+{
+"npc": 6791,
+"name": "Innkeeper Wiley",
+"faction": "AH",
+"zone": "The Barrens",
+"uiMap": 1413,
+"x": 62.05,
+"y": 39.41,
+"town": "Ratchet",
+"continent": 1,
+"wx": -1050.5,
+"wy": -3664.5
+},
+{
+"npc": 6807,
+"name": "Innkeeper Skindle",
+"faction": "AH",
+"zone": "Stranglethorn Vale",
+"uiMap": 1434,
+"x": 27.04,
+"y": 77.31,
+"town": "Booty Bay",
+"continent": 0,
+"wx": -14457.8,
+"wy": 495.6
+},
+{
+"npc": 6928,
+"name": "Innkeeper Grosk",
+"faction": "H",
+"zone": "Durotar",
+"uiMap": 1411,
+"x": 51.51,
+"y": 41.64,
+"town": "Razor Hill",
+"continent": 1,
+"wx": 340.2,
+"wy": -4685.8
+},
+{
+"npc": 6929,
+"name": "Innkeeper Gryshka",
+"faction": "H",
+"zone": "Orgrimmar",
+"uiMap": 1454,
+"x": 54.1,
+"y": 68.41,
+"town": "Orgrimmar",
+"continent": 1,
+"wx": 1633.7,
+"wy": -4439.5
+},
+{
+"npc": 6930,
+"name": "Innkeeper Karakul",
+"faction": "H",
+"zone": "Swamp of Sorrows",
+"uiMap": 1435,
+"x": 45.16,
+"y": 56.66,
+"town": "Stonard",
+"continent": 0,
+"wx": -10487.3,
+"wy": -3259.0
+},
+{
+"npc": 7714,
+"name": "Innkeeper Byula",
+"faction": "H",
+"zone": "The Barrens",
+"uiMap": 1413,
+"x": 45.58,
+"y": 59.04,
+"town": "Camp Taurajo",
+"continent": 1,
+"wx": -2376.7,
+"wy": -1995.6
+},
+{
+"npc": 7731,
+"name": "Innkeeper Jayka",
+"faction": "H",
+"zone": "Stonetalon Mountains",
+"uiMap": 1442,
+"x": 47.47,
+"y": 62.13,
+"town": "Sun Rock Retreat",
+"continent": 1,
+"wx": 893.4,
+"wy": 928.0
+},
+{
+"npc": 7733,
+"name": "Innkeeper Fizzgrimble",
+"faction": "AH",
+"zone": "Tanaris",
+"uiMap": 1446,
+"x": 52.51,
+"y": 27.91,
+"town": "Gadgetzan",
+"continent": 1,
+"wx": -7158.9,
+"wy": -3842.2
+},
+{
+"npc": 7736,
+"name": "Innkeeper Shyria",
+"faction": "A",
+"zone": "Feralas",
+"uiMap": 1444,
+"x": 30.97,
+"y": 43.49,
+"town": "Feathermoon Stronghold",
+"continent": 1,
+"wx": -4381.9,
+"wy": 3289.6
+},
+{
+"npc": 7737,
+"name": "Innkeeper Greul",
+"faction": "H",
+"zone": "Feralas",
+"uiMap": 1444,
+"x": 74.8,
+"y": 45.18,
+"town": "Camp Mojache",
+"continent": 1,
+"wx": -4460.2,
+"wy": 243.4
+},
+{
+"npc": 7744,
+"name": "Innkeeper Thulfram",
+"faction": "A",
+"zone": "The Hinterlands",
+"uiMap": 1425,
+"x": 14.15,
+"y": 41.57,
+"town": "Aerie Peak",
+"continent": 0,
+"wx": 399.9,
+"wy": -2119.8
+},
+{
+"npc": 8931,
+"name": "Innkeeper Heather",
+"faction": "A",
+"zone": "Westfall",
+"uiMap": 1436,
+"x": 52.86,
+"y": 53.71,
+"town": "Sentinel Hill",
+"continent": 0,
+"wx": -10653.1,
+"wy": 1166.9
+},
+{
+"npc": 9356,
+"name": "Innkeeper Shul'kar",
+"faction": "H",
+"zone": "Badlands",
+"uiMap": 1418,
+"x": 2.82,
+"y": 45.86,
+"town": "Kargath",
+"continent": 0,
+"wx": -6650.4,
+"wy": -2149.2
+},
+{
+"npc": 9501,
+"name": "Innkeeper Adegwa",
+"faction": "H",
+"zone": "Arathi Highlands",
+"uiMap": 1417,
+"x": 73.84,
+"y": 32.46,
+"town": "Hammerfall",
+"continent": 0,
+"wx": -912.0,
+"wy": -3525.2
+},
+{
+"npc": 11103,
+"name": "Innkeeper Lyshaerya",
+"faction": "A",
+"zone": "Desolace",
+"uiMap": 1443,
+"x": 66.27,
+"y": 6.55,
+"town": "Nijel's Point",
+"continent": 1,
+"wx": 255.6,
+"wy": 1254.2
+},
+{
+"npc": 11106,
+"name": "Innkeeper Sikewa",
+"faction": "H",
+"zone": "Desolace",
+"uiMap": 1443,
+"x": 24.09,
+"y": 68.21,
+"town": "Shadowprey Village",
+"continent": 1,
+"wx": -1592.9,
+"wy": 3150.2
+},
+{
+"npc": 11116,
+"name": "Innkeeper Abeqwa",
+"faction": "H",
+"zone": "Thousand Needles",
+"uiMap": 1441,
+"x": 46.07,
+"y": 51.52,
+"town": "Freewind Post",
+"continent": 1,
+"wx": -5478.1,
+"wy": -2460.1
+},
+{
+"npc": 11118,
+"name": "Innkeeper Vizzie",
+"faction": "AH",
+"zone": "Winterspring",
+"uiMap": 1452,
+"x": 61.36,
+"y": 38.83,
+"town": "Everlook",
+"continent": 1,
+"wx": 6695.2,
+"wy": -4673.6
+},
+{
+"npc": 12196,
+"name": "Innkeeper Kaylisk",
+"faction": "H",
+"zone": "Ashenvale",
+"uiMap": 1440,
+"x": 73.99,
+"y": 60.65,
+"town": "Splintertree Post",
+"continent": 1,
+"wx": 2341.6,
+"wy": -2567.0
+},
+{
+"npc": 14731,
+"name": "Lard",
+"faction": "H",
+"zone": "The Hinterlands",
+"uiMap": 1425,
+"x": 78.14,
+"y": 81.38,
+"town": "Revantusk Village",
+"continent": 0,
+"wx": -622.0,
+"wy": -4583.4
+},
+{
+"npc": 15174,
+"name": "Calandrath",
+"faction": "AH",
+"zone": "Silithus",
+"uiMap": 1451,
+"x": 51.89,
+"y": 39.16,
+"town": "Cenarion Hold",
+"continent": 1,
+"wx": -6867.7,
+"wy": 730.2
+},
+{
+"npc": 16256,
+"name": "Jessica Chambers",
+"faction": "AH",
+"zone": "Eastern Plaguelands",
+"uiMap": 1423,
+"x": 71.8,
+"y": 48.52,
+"town": "Light's Hope Chapel",
+"continent": 0,
+"wx": 2300.9,
+"wy": -5344.8
+},
+{
+"npc": 16458,
+"name": "Innkeeper Faralia",
+"faction": "A",
+"zone": "Stonetalon Mountains",
+"uiMap": 1442,
+"x": 35.79,
+"y": 5.74,
+"town": "Stonetalon Peak",
+"continent": 1,
+"wx": 2730.0,
+"wy": 1498.4
+},
+{
+"npc": 28686,
+"name": "Caliel Brightwillow",
+"faction": "A",
+"zone": "Alterac Mountains",
+"uiMap": 1416,
+"x": 11.3,
+"y": 66.09,
+"town": "Alterac Mountains",
+"continent": 0,
+"wx": 266.1,
+"wy": 466.6
+},
+{
+"npc": 28687,
+"name": "Amisi Azuregaze",
+"faction": "A",
+"zone": "Alterac Mountains",
+"uiMap": 1416,
+"x": 18.22,
+"y": 66.63,
+"town": "Alterac Mountains",
+"continent": 0,
+"wx": 256.0,
+"wy": 272.8
+},
+{
+"npc": 32411,
+"name": "Afsaneh Asrar",
+"faction": "A",
+"zone": "Alterac Mountains",
+"uiMap": 1416,
+"x": 17.79,
+"y": 66.35,
+"town": "Alterac Mountains",
+"continent": 0,
+"wx": 261.2,
+"wy": 284.9
+},
+{
+"npc": 32413,
+"name": "Isirami Fairwind",
+"faction": "A",
+"zone": "Alterac Mountains",
+"uiMap": 1416,
+"x": 12.06,
+"y": 66.36,
+"town": "Alterac Mountains",
+"continent": 0,
+"wx": 261.1,
+"wy": 445.3
+},
+{
+"npc": 240482,
+"name": "Berdun Cliffbrew",
+"faction": "A",
+"zone": "Azshara",
+"uiMap": 1447,
+"x": 12.6,
+"y": 77.36,
+"town": "Talrendis Point",
+"continent": 1,
+"wx": 2725.7,
+"wy": -3915.9
+},
+{
+"npc": 243815,
+"name": "Sebelia",
+"faction": "AH",
+"zone": "Mount Hyjal",
+"uiMap": 2482,
+"x": 70.87,
+"y": 51.55,
+"town": "Summit of Eternity",
+"continent": 1,
+"wx": 5165.7,
+"wy": -3380.8
+},
+{
+"npc": 244512,
+"name": "Ortak Lomgok",
+"faction": "H",
+"zone": "Mount Hyjal",
+"uiMap": 2482,
+"x": 12.93,
+"y": 52.85,
+"town": "Mount Hyjal",
+"continent": 1,
+"wx": 5133.5,
+"wy": -1393.1
+},
+{
+"npc": 252691,
+"name": "Adarien",
+"faction": "AH",
+"zone": "Shen'dralas",
+"uiMap": 2652,
+"x": 42.38,
+"y": 69.74,
+"town": "Shen'dralas",
+"continent": null,
+"wx": null,
+"wy": null,
+"unplaced": true
+},
+{
+"npc": 254089,
+"name": "Coriella Calmbreeze",
+"faction": "AH",
+"zone": "Zephras Isle",
+"uiMap": 2521,
+"x": 43.01,
+"y": 43.23,
+"town": "Zephras Isle",
+"continent": 2991,
+"wx": 3353.1,
+"wy": 1838.8
+},
+{
+"npc": 255894,
+"name": "Innkeeper Zizplink",
+"faction": "AH",
+"zone": "Riverglades",
+"uiMap": 2548,
+"x": 78.77,
+"y": 53.98,
+"town": "Riverglades",
+"continent": 0,
+"wx": -8212.2,
+"wy": -5712.3
+},
+{
+"npc": 255940,
+"name": "Donaal Downbreeze",
+"faction": "AH",
+"zone": "Zephras Isle",
+"uiMap": 2521,
+"x": 62.19,
+"y": 72.61,
+"town": "Zephras Isle",
+"continent": 2991,
+"wx": 2263.6,
+"wy": 771.9
+},
+{
+"npc": 256675,
+"name": "Innkeeper Toka",
+"faction": "H",
+"zone": "Riverglades",
+"uiMap": 2548,
+"x": 58.02,
+"y": 45.11,
+"town": "Rog'mar",
+"continent": 0,
+"wx": -7925.4,
+"wy": -4706.0
+},
+{
+"npc": 257595,
+"name": "Barracks Master Harlan",
+"faction": "A",
+"zone": "Riverglades",
+"uiMap": 2548,
+"x": 64.62,
+"y": 84.14,
+"town": "Farholde Keep",
+"continent": 0,
+"wx": -9187.2,
+"wy": -5026.1
+},
+{
+"npc": 258380,
+"name": "Caitir Flinthew",
+"faction": "A",
+"zone": "Mount Hyjal",
+"uiMap": 2482,
+"x": 15.65,
+"y": 50.45,
+"town": "Mount Hyjal",
+"continent": 1,
+"wx": 5192.9,
+"wy": -1486.4
+},
+{
+"npc": 265348,
+"name": "Agriel Firebrew",
+"faction": "A",
+"zone": "Wetlands",
+"uiMap": 1437,
+"x": 52.99,
+"y": 80.14,
+"town": "Wetlands",
+"continent": 0,
+"wx": -4356.7,
+"wy": -2581.1
+}
+]
+}
