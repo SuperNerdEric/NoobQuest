@@ -449,7 +449,7 @@ local rrows = {}
 local R_W, R_H, R_HEAD, R_PAD = 540, 620, 44, 14
 local R_CONTENT_W = R_W - 2 * R_PAD - 12
 local lastSig, lastBuilt = nil, 0
-local rlist, rstepRow = {}, {}   -- the steps shown, and the row each one sits in
+local rlist, rstepRow, rminutes = {}, {}, nil   -- the steps shown, and the row each one sits in
 local FRESH = 12                 -- lines rewritten in place between full rebuilds
 
 local function stepText(i, s)
@@ -486,7 +486,7 @@ local function duration(min)
 	return math.floor(min / 60) .. " h " .. (min % 60) .. " min"
 end
 
--- refills the list; returns how many steps it shows
+-- refills the list; returns how many steps it shows and the minutes left (nil when the route has no timeline)
 function UI.UpdateRoute(force)
 	if not rpanel or not rpanel:IsShown() then return end
 	local G = EQ.Guide
@@ -496,19 +496,28 @@ function UI.UpdateRoute(force)
 		if GetTime() - lastBuilt < 3 then return end
 		lastBuilt = GetTime()
 		for i = 1, math.min(FRESH, #rlist) do rstepRow[i].txt:SetText(stepText(i, rlist[i])) end
-		return #rlist
+		return #rlist, rminutes
 	end
 	lastSig, lastBuilt = sig, GetTime()
 	local list, seenObj = {}, {}
 	local fly = G.FlightLine and G.FlightLine()
 	if fly then list[1] = fly end
-	local minutes = 0
+	-- time left: the route's own timeline ([23], minutes to the end of each step: the guide builder's simulation for
+	-- the guide route, the planner's for a live plan), from the step before the current one to the last step
+	local firstT, lastT, startT
 	for _, s in ipairs(steps) do
 		local key = objKey(s)
 		if not (key and seenObj[key]) then list[#list + 1] = s end
 		if key then seenObj[key] = true end
-		minutes = minutes + (tonumber(s[11]) or 0)
+		local t = tonumber(s[23])
+		if t then firstT = firstT or t; lastT = t end
 	end
+	if G.mode == "cached" then   -- the guide route: from the end of the step before the current one
+		local prev = EQ.Route[(EQ.char.routeIndex or 1) - 1]
+		startT = prev and tonumber(prev[23])
+	end
+	startT = startT or firstT   -- (live plan: the current step's own time is not counted)
+	local minutes = (lastT and startT) and math.max(0, lastT - startT) or nil
 	local y, n, lastZone = 0, 0, nil
 	for i, s in ipairs(list) do
 		local zone = zoneName(s)
@@ -535,14 +544,15 @@ function UI.UpdateRoute(force)
 		y = y - h
 	end
 	for i = n + 1, #rrows do rrows[i]:Hide() end
-	rlist = list
+	rlist, rminutes = list, minutes
 	rscroll:SetContentHeight(math.max(1, 6 - y))
 	if #list == 0 then
 		rsub:SetText(EQ.Router.Busy() and "Planning your route..." or "No route yet - press Re-route")
 	else
-		rsub:SetText(#list .. " steps  -  about " .. duration(minutes) .. "  -  " .. (G.mode == "cached" and "guide route" or "live route"))
+		rsub:SetText(#list .. " steps  -  " .. (minutes and ("about " .. duration(minutes) .. " left  -  ") or "")
+			.. (G.mode == "cached" and "guide route" or "live route"))
 	end
-	return #list
+	return #list, minutes
 end
 
 local function buildRoute()

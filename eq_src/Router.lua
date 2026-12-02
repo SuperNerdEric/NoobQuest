@@ -1675,7 +1675,8 @@ end
 local KIND = { accept = EQ.STEP.ACCEPT, obj = EQ.STEP.OBJ, turnin = EQ.STEP.TURNIN, buy = EQ.STEP.BUY, dungeon = EQ.STEP.DUNGEON }
 function R.ToSteps(route, state)
 	local steps, viaShown = {}, {}
-	for _, st in ipairs(route) do
+	local clock = R.Play(route, state, R.runQuests)   -- {seconds at the end of the stop, xp}, one per stop
+	for i, st in ipairs(route) do
 		local p = st[3]
 		local via, vk = nil, nil
 		if st[1] == "obj" and st[5] and not st.rep then via, vk = viaFirst(st[2]) end
@@ -1713,6 +1714,7 @@ function R.ToSteps(route, state)
 			row[20], row[21] = ns[11], ns[12]
 		elseif (st[1] == "obj" or st[1] == "buy") and st[5] then row[20], row[21] = st[5][13], st[5][14]
 		end
+		row[23] = clock[i] and clock[i][1] / 60   -- [23] minutes from now to the end of this stop (as planned)
 		steps[#steps + 1] = row
 	end
 	-- flight paths: the first time the route comes within FP_RADIUS yards of an own-faction (or neutral) flight master
