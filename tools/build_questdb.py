@@ -29,7 +29,9 @@ def hostile_to(npc, fac):
     ft = npc.get('factionID')
     f = npc.get('friendlyToFaction') or ''
     if fac in f: return False
-    if ft is None: return not f            # Forever-new NPCs without template: hostile unless marked friendly
+    if ft is None:                         # Forever-new NPCs without template: hostile unless marked friendly
+        if npc.get('questStarts') or npc.get('questEnds'): return False   # or they give / take quests (Korsa, Graal)
+        return not f
     eg = FT.get(ft)
     if eg is None: return not f
     return bool(eg & 1) or bool(eg & (4 if fac == 'H' else 2))
@@ -126,12 +128,41 @@ for nid, n in qdb.N.items():
     for z, x, y in spawns(n): INDEX[(z, int(x // 5), int(y // 5))].append((x, y, nid))
 
 
+def _forever_band_zones():
+    """Forever's own new NPCs share the Season of Discovery id band and have no faction template either: the Azshara
+    rework's Legashi satyrs, Blackmaw furbolgs and Storm Bay naga (ids 235000+). A zone is Forever-new when a quest
+    Questie still offers uses (starts, ends or targets) a band NPC of 235000+ spawning there; every band NPC of 235000+
+    spawning in that zone is then real. Lower band ids stay out: Nightmare Incursion monsters, Harvest Golem V000-A,
+    Dark Rider... (a Season of Discovery mage quest still lists Starkiller Hounds, so quest use alone proves nothing
+    below 235000)."""
+    rt = os.path.join(ROOT, 'data', 'questie_runtime.json')
+    hidden = set((json.load(open(rt, encoding='utf-8')).get('hidden') or {}) if os.path.exists(rt) else {})
+    used = set()
+    for qid, q in qdb.Q.items():
+        if qid in hidden: continue
+        txt = (' '.join(q.get('objectivesText') or []) + ' ' + (q.get('name') or '')).lower()
+        if 'no longer available' in txt or 'nightmare incursion' in txt: continue
+        refs = json.dumps([q.get('startedBy'), q.get('finishedBy'), q.get('objectives')])
+        used.update(m for m in re.findall(r'\b(23[5-9]\d{3})\b', refs))
+    zones = set()
+    for nid in used:
+        n = qdb.N.get(nid)
+        if n and n.get('factionID') is None:
+            zones.update(z for z, _, _ in spawns(n))
+    return zones
+
+
+FOREVER_BAND_ZONES = _forever_band_zones()
+
+
 def present_hostile(nid, n):
     """monsters actually standing in Forever's world: QuestieDB Forever also carries Season of Discovery NPCs (ids
     ~200000-239999, no faction template: Harvest Golem V000-A, Undying Laborer, Dark Rider...) and placeholders
-    ('Unknown', no level, tents and other level-1 objects); those are not there and must not block quests"""
+    ('Unknown', no level, tents and other level-1 objects); those are not there and must not block quests.
+    Forever's own new NPCs in that band (235000+, in a zone where Forever's quests use them) are there."""
     i = int(nid)
-    if 200000 <= i < 240000 and n.get('factionID') is None: return False
+    if 200000 <= i < 240000 and n.get('factionID') is None:
+        if i < 235000 or not any(z in FOREVER_BAND_ZONES for z, _, _ in spawns(n)): return False
     if not n.get('maxLevel') or n['maxLevel'] <= 1 or (n.get('name') or 'Unknown') == 'Unknown': return False
     return True
 
@@ -178,6 +209,11 @@ def approach_danger(pts, fac, exclude, radius_yd=APPROACH_YD):
                     rank = qdb.RANK.get(n.get('rank') or 0)
                     groups[(n['maxLevel'], 1 if rank in ('elite', 'rare-elite', 'boss') else 0)] += 1
     return sorted([[lv, el, c] for (lv, el), c in groups.items()], key=lambda g: (-g[0], -g[1]))[:12]
+
+
+# escorts and breakouts: you fight your way through with an NPC ("Help Graal break out of Legashi Stronghold",
+# "Help Therylune escape"); flags.escort and, when no objective names the monsters, fight levels from the area
+ESCORT_RE = re.compile(r"[Ee]scort|[Pp]rotect|[Dd]efend|[Hh]elp [\w']+ (?:survive|escape|break out|break free)")
 
 
 # ---- helpers
@@ -471,7 +507,7 @@ def build(fac):
         guards = near_hostiles(pts, fac, targets)
         starters = giver(q.get('startedBy'))
         escort_elites = False
-        if re.search(r'[Ee]scort|[Pp]rotect|[Dd]efend|[Hh]elp \w+ survive', txt) and not fight:
+        if ESCORT_RE.search(txt) and not fight:
             # escorts: you fight the local mobs that ambush; use the normal hostiles around the start and end points
             sp = [(s0['areaId'], s0['x'], s0['y']) for st in starters for s0 in (st.get('spawns') or [])[:3]]
             for o in objs:
@@ -504,7 +540,7 @@ def build(fac):
         flags = {
             'repeatable': bool((q.get('specialFlags') or 0) & 1),
             'dungeon': qdb.is_dungeon_quest(q),
-            'escort': bool(re.search(r'[Ee]scort|[Pp]rotect|[Dd]efend|[Hh]elp \w+ survive', txt)),
+            'escort': bool(ESCORT_RE.search(txt)),
             'timed': bool(re.search(r'time limit|within \d+ minutes|before time', txt, re.I)),
             'event': bool(EVENT_RE.search(q.get('name') or '')) or (lvl or 0) >= 60 and (q.get('requiredLevel') or 0) <= 1,
             'itemStarted': bool(starters) and all(s['kind'] == 'item' or s.get('name') == 'Flesh Eater' for s in starters),

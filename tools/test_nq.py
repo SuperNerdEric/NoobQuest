@@ -362,23 +362,38 @@ if not _col.startswith('ok'): sys.exit(1)
 _pend = L.execute('''
 local NQ, STEP = NoobQuest, NoobQuest.STEP
 local G = NQ.Guide
-G.ForceReroute()
-for _ = 1, 400 do if not NQ.Router.Busy() then break end runTimers(1) end
-G.Refresh(); G.Refresh()
-local acc, work = {}, {}
-for _, s in ipairs(G.steps) do
-	if s[1] == STEP.ACCEPT then acc[s[2]] = true
-	elseif s[1] == STEP.OBJ or s[1] == STEP.BUY then work[s[2]] = true end
-end
-local kept, lost = 0, {}
-for id in pairs(acc) do
-	local q = NQ.Q[id]
-	if q and #(q[NQ.F.OBJ] or {}) > 0 then
-		if work[id] then kept = kept + 1 else lost[#lost + 1] = q[NQ.F.NAME] end
+-- a fixed live list built from guide-route rows: a quest not picked up yet, with its accept, objectives and turn-in
+local rows, pick = NQ.Route, nil
+for i, s in ipairs(rows) do
+	local id = s[2]
+	if s[1] == STEP.ACCEPT and not NQ.state.log[id] and not NQ.state.completed[id] and not NQ.char.skipped[id] then
+		local list = { s }
+		for j = i + 1, math.min(#rows, i + 60) do
+			local r = rows[j]
+			if r[2] == id and (r[1] == STEP.OBJ or r[1] == STEP.TURNIN) then list[#list + 1] = r end
+			if r[2] == id and r[1] == STEP.TURNIN then break end
+		end
+		if #list >= 3 and list[2][1] == STEP.OBJ and (list[2][16] or 0) == 0 and type(list[2][17]) ~= "table" then pick = list; break end
 	end
 end
-if kept == 0 and #lost == 0 then return "no planned quest with objectives to check (" .. #G.steps .. " steps)" end
-return (#lost == 0 and "ok" or ("objective steps dropped before the accept: " .. table.concat(lost, ", "))) .. " | " .. kept .. " quests keep theirs"
+if not pick then return "no guide-route quest with accept, objectives and turn-in to check" end
+local id = pick[1][2]
+local function count()
+	local n = 0
+	for _, s in ipairs(G.steps) do if s[1] == STEP.OBJ and s[2] == id then n = n + 1 end end
+	return n
+end
+local fails, want = {}, #pick - 2
+G.mode = "live"; G.steps = { unpack(pick) }
+G.Refresh(); G.Refresh()
+if count() ~= want then fails[#fails + 1] = "dropped before the accept (" .. count() .. "/" .. want .. ")" end
+P.log[id] = "accepted"; NQ.RefreshLog(id); G.Refresh()
+if count() ~= want then fails[#fails + 1] = "dropped after the accept (" .. count() .. "/" .. want .. ")" end
+P.log[id] = nil; NQ.RefreshLog(); G.Refresh()   -- abandoned: its accept is gone, so its objectives go too
+if count() ~= 0 then fails[#fails + 1] = "kept after abandoning" end
+G.ForceReroute()
+for _ = 1, 400 do if not NQ.Router.Busy() then break end runTimers(1) end
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. NQ.Q[id][NQ.F.NAME] .. ", " .. want .. " objective steps"
 ''')
 print('steps before the accept:', _pend)
 if not _pend.startswith('ok'): sys.exit(1)
