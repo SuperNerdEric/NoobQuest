@@ -39,8 +39,8 @@ L["Adventure Guide suggests"] = "Adventure Guide suggère" -- mt
 L["Alert before a boat arrives"] = "Alerte avant l'arrivée d'un bateau" -- mt
 L["Alerts"] = "Alertes" -- mt
 L["Alliance"] = "Alliance" -- mt
-L["Applies when Adventure Guide displays RestedXP steps and Shortest Path provides the directions."] =
-	"S’applique quand Adventure Guide affiche les étapes de RestedXP et que Shortest Path indique le chemin." -- mt
+L["Applies when Adventure Guide displays RestedXP steps and NoobQuest provides the directions."] =
+	"S’applique quand Adventure Guide affiche les étapes de RestedXP et que NoobQuest indique le chemin." -- mt
 L["Arriving at %s in %s"] = "Arrivée à %s dans %s" -- mt
 L["Arrow label"] = "Libellé de la flèche" -- mt
 L["Arrow scale"] = "Taille de la flèche" -- mt
@@ -165,10 +165,10 @@ L["Choose which arrows to show when following a standalone RestedXP guide."] =
 L["RestedXP arrow"] = "Flèche RestedXP" -- mt
 L["RestedXP's arrow"] = "Flèche de RestedXP" -- mt
 L["Route to your map pin"] = "Voyager vers votre repère de carte" -- mt
-L["Shortest Path's arrow"] = "Flèche de Shortest Path" -- mt
-L["Shortest Path pins and route lines on the world map."] =
-	"Repères et tracés de Shortest Path sur la carte du monde." -- mt
-L["Show Shortest Path marks"] = "Afficher les repères de Shortest Path" -- mt
+L["NoobQuest's arrow"] = "Flèche de NoobQuest" -- mt
+L["NoobQuest pins and route lines on the world map."] =
+	"Repères et tracés de NoobQuest sur la carte du monde." -- mt
+L["Show NoobQuest marks"] = "Afficher les repères de NoobQuest" -- mt
 L["Starts a journey when you place the game's map pin. The journey key still works when this is off."] =
 	"Lance un trajet quand vous placez le repère de carte du jeu. La touche de trajet fonctionne aussi lorsque cette option est désactivée." -- mt
 L["The travel action will update after combat."] = "L’action de voyage sera mise à jour après le combat." -- mt
@@ -210,7 +210,7 @@ L["Scales the shared Forever tracker. 100% matches the game's own tracker."] =
 	"Ajuste la taille du suivi Forever partagé. 100 % correspond au suivi du jeu." -- mt
 L["Search services and goods"] = "Rechercher des services et des biens"
 L["Services"] = "Services"
-L["Shortest Path report"] = "Rapport Shortest Path" -- mt
+L["NoobQuest report"] = "Rapport NoobQuest" -- mt
 L["Show boats and zeppelins"] = "Afficher bateaux et zeppelins" -- mt
 L["Show cast prompt"] = "Afficher l'invite de sort" -- mt
 L["Show direction arrow"] = "Afficher la flèche de direction" -- mt
@@ -223,8 +223,8 @@ L["Show portals"] = "Afficher les portails" -- mt
 L["Show routes on the world map"] = "Afficher les routes sur la carte du monde" -- mt
 L["Show the compass"] = "Afficher la boussole" -- mt
 L["Show the flight to take"] = "Afficher le vol à prendre" -- mt
-L["Show Shortest Path's arrow and the game's navigation marker. TomTom's arrow has its own settings."] =
-	"Afficher la flèche de Shortest Path et le marqueur de navigation du jeu. La flèche de TomTom a ses propres réglages." -- mt
+L["Show NoobQuest's arrow and the game's navigation marker. TomTom's arrow has its own settings."] =
+	"Afficher la flèche de NoobQuest et le marqueur de navigation du jeu. La flèche de TomTom a ses propres réglages." -- mt
 L["Show the time left under the compass"] = "Temps restant sous la boussole" -- mt
 L["Show the way to your corpse"] = "Afficher le chemin vers votre cadavre" -- mt
 L["Shows over the nameplate of the NPC a Nearby services journey walks to."] =
@@ -331,10 +331,10 @@ L["You are near the new flight master %s. Discover it before flying."] =
 L["Remind me about new flight masters"] = "Me rappeler les nouveaux maîtres de vol" -- mt
 L["Warns when a journey needs you to discover a flight master, and again when you are close."] =
 	"Prévient quand un trajet exige de découvrir un maître de vol, et de nouveau quand vous êtes proche." -- mt
-L["/path issue - report a bug or request a feature with a ready-made GitHub issue link"] =
-	"/path issue - signale un bug ou demande une fonctionnalité avec un lien de ticket GitHub prêt à l'emploi"
-L["/path report - show a report to copy into a bug report"] =
-	"/path report - affiche un rapport à copier dans un rapport de bug"
+L["/nqnav issue - report a bug or request a feature with a ready-made GitHub issue link"] =
+	"/nqnav issue - signale un bug ou demande une fonctionnalité avec un lien de ticket GitHub prêt à l'emploi"
+L["/nqnav report - show a report to copy into a bug report"] =
+	"/nqnav report - affiche un rapport à copier dans un rapport de bug"
 L["Both"] = "Les deux" -- mt
 L["Local travel journal — approx. %d yd walked; %d journeys; %d transports; %d flights; %d portal legs."] =
 	"Journal de voyage local — env. %d yd parcourus ; %d trajets ; %d transports ; %d vols ; %d trajets par portail."
@@ -356,7 +356,7 @@ L["On by default. Records approximate walking distance, completed journeys and t
 	"Activé par défaut. Conserve la distance approximative parcourue à pied, les voyages terminés et les transports observés pour ce personnage."
 L["World map filter menu test: %s. Type /reload to apply."] =
 	"Test du menu de filtres de la carte du monde : %s. Tapez /reload pour l’appliquer." -- mt
-L["Usage: /path menutest map, nearby, both or off"] = "Utilisation : /path menutest map, nearby, both ou off" -- mt
+L["Usage: /nqnav menutest map, nearby, both or off"] = "Utilisation : /nqnav menutest map, nearby, both ou off" -- mt
 
 L["Ask %s for a portal to %s"] = "Demandez à %s un portail vers %s." -- mt
 L["Ask a mage in my group for portals"] = "Demander des portails à un mage de mon groupe" -- mt
@@ -372,7 +372,7 @@ L["The mage can open a portal here."] = "Le mage peut ouvrir un portail ici." --
 L["Thunder Bluff"] = "Les Pitons du Tonnerre" -- mt
 L["Undercity"] = "Fossoyeuse" -- mt
 
-L["Shortest Path Forever"] = "Shortest Path Forever"
+L["NoobQuest Navigation"] = "NoobQuest Navigation"
 L["Travel to my map pin"] = "Voyager vers mon repère de carte"
 L["Travel to my tracked quest"] = "Voyager vers ma quête suivie"
 L["no map pin is set."] = "aucun repère de carte n'est placé."
@@ -523,7 +523,7 @@ L["A recorded location is outside the walking map. The farming tour has stopped.
 	"Un emplacement enregistré est hors de la carte de marche. Le circuit de récolte s'est arrêté." -- mt
 L["A recorded location could not be reached. The farming tour has stopped."] =
 	"Un emplacement enregistré est inaccessible. Le circuit de récolte s'est arrêté." -- mt
-L["/path farm - choose recorded gathering locations"] = "/path farm - choisir des emplacements de récolte enregistrés" -- mt
+L["/nqnav farm - choose recorded gathering locations"] = "/nqnav farm - choisir des emplacements de récolte enregistrés" -- mt
 L["%d. %s (%.1f, %.1f)"] = "%d. %s (%.1f, %.1f)" -- mt
 L["A journey can have up to 64 stops."] = "Un trajet peut comporter jusqu’à 64 étapes." -- mt
 L["A stop could not be reached. Remove it or choose your own order."] =

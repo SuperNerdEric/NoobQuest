@@ -5,7 +5,7 @@ if ns.broken then
 	return
 end
 
--- With TomTom installed and "Use TomTom's arrow" on, Shortest Path drives TomTom's Crazy Arrow to the current
+-- With TomTom installed and "Use TomTom's arrow" on, NoobQuest drives TomTom's Crazy Arrow to the current
 -- guide step instead of drawing its own arrow or placing Blizzard's navigation marker. Waypoints we add are
 -- tagged by table identity so Core/TomTom.lua's tomtomFollow ignores them and never loops, and foreign waypoints
 -- set by the player or another addon are never overwritten or removed.
@@ -86,7 +86,7 @@ local function TomTomArrowEnabled()
 	return tomtom ~= nil and TomTomCrazyArrowEnabled(tomtom)
 end
 
--- Whether Shortest Path actually owns TomTom's arrow right now. Returns false if projecting or adding the waypoint
+-- Whether NoobQuest actually owns TomTom's arrow right now. Returns false if projecting or adding the waypoint
 -- failed, so UI/Arrow.lua and JourneyGuide.lua fall back to our own arrow and native marker.
 ---@return boolean
 function ns.TomTomArrowActive()
@@ -378,7 +378,7 @@ local function SyncDriven(notifyArrow)
 	adding = true
 	local ok, uid = ns.core.SafeCall("TomTom arrow add", tomtom.AddWaypoint, tomtom, uiMap, x, y, {
 		title = title,
-		from = "ShortestPathForever",
+		from = "NoobQuestNav",
 		persistent = false,
 		minimap = false,
 		world = false,
@@ -501,13 +501,13 @@ ns.Init(function()
 		hooksecurefunc(
 			ns,
 			"PointGuideArrow",
-			function(points, _, stop, goal) -- taint-ok: Shortest Path owns this addon table.
+			function(points, _, stop, goal) -- taint-ok: NoobQuest owns this addon table.
 				ns.SyncTomTomGuide(points, stop, goal)
 			end
 		)
 	end
 	if type(ns.GuideGuidanceChanged) == "function" then
-		hooksecurefunc(ns, "GuideGuidanceChanged", function() -- taint-ok: Shortest Path owns this addon table.
+		hooksecurefunc(ns, "GuideGuidanceChanged", function() -- taint-ok: NoobQuest owns this addon table.
 			if activePoints and ns.GuideState then
 				local _, source = ns.GuideState()
 				if source == activePoints then
@@ -517,14 +517,14 @@ ns.Init(function()
 		end)
 	end
 	if type(ns.ArrowBearingChanged) == "function" then
-		hooksecurefunc(ns, "ArrowBearingChanged", function() -- taint-ok: Shortest Path owns this addon table.
+		hooksecurefunc(ns, "ArrowBearingChanged", function() -- taint-ok: NoobQuest owns this addon table.
 			if not notifyingArrow then
 				SyncDriven(true)
 			end
 		end)
 	end
 	if ns.JourneyGuide and type(ns.JourneyGuide.ArrowChanged) == "function" then
-		hooksecurefunc(ns.JourneyGuide, "ArrowChanged", function() -- taint-ok: Shortest Path owns this addon table.
+		hooksecurefunc(ns.JourneyGuide, "ArrowChanged", function() -- taint-ok: NoobQuest owns this addon table.
 			SyncDriven(true)
 			if ns.SyncTomTomArrow then
 				ns.SyncTomTomArrow()
@@ -532,7 +532,7 @@ ns.Init(function()
 		end)
 	end
 	if type(ns.JourneyChanged) == "function" then
-		hooksecurefunc(ns, "JourneyChanged", function() -- taint-ok: Shortest Path owns this addon table.
+		hooksecurefunc(ns, "JourneyChanged", function() -- taint-ok: NoobQuest owns this addon table.
 			if not (ns.HasJourney and ns.HasJourney()) then
 				activePoints, activeStop, activeGoal = nil, nil, nil
 				ClearDriven()

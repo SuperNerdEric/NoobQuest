@@ -287,8 +287,8 @@ local function Navigate(key, place)
 	if InCombatLockdown() then
 		return ns.PickInCombat(stop)
 	end
-	local api = ShortestPathForever.API
-	local owner = "Shortest Path Forever"
+	local api = NoobQuestNav.API
+	local owner = "NoobQuest Navigation"
 	local started = api.NavigateRoute(owner, { stop })
 	if started then
 		-- A repeated destination can reuse a paused route. Selecting the row asks for directions again.

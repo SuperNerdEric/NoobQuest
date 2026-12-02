@@ -6,7 +6,7 @@ if ns.broken then
 end
 
 -- Boat and zeppelin routes on the world map, drawn by Route.lua's painter and shown while their dock is hovered.
-local TRANSPORT_TEMPLATE = "ShortestPathForeverTransportPinTemplate"
+local TRANSPORT_TEMPLATE = "NoobQuestNavTransportPinTemplate"
 local UNDER_ALPHA = ns.RouteUnderAlpha
 local transportProvider, dockHover, highlightedRoutes
 ---@type SPFCanvasPool

@@ -32,7 +32,7 @@ for kind in pairs(TRANSPORTS) do
 	kinds[kind] = true
 end
 
--- The kind a caller named, when Shortest Path knows it; anything else leaves the stop's plain pin.
+-- The kind a caller named, when NoobQuest knows it; anything else leaves the stop's plain pin.
 ---@param value any
 ---@return SPFAPIStopKind?
 function ns.StopKind(value)

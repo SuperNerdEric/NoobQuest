@@ -225,9 +225,9 @@ function EQ.RefreshAll()
 end
 
 -- flight paths. Our own scan used the zone map, which lists no flight master's nodes on this client, so it never
--- learned any. The navigation addon (standalone ShortestPathForever, or the copy embedded here) scans flight masters
+-- learned any. Our embedded navigation (and the standalone ShortestPathForever, if installed) scans flight masters
 -- slot by slot and saves the known nodes per character in <DB>.taxi: merge every such table into ours.
-local TAXI_DBS = { "ShortestPathForeverCharDB", "NoobQuestNavCharDB", "ForeverSafeNavCharDB" }
+local TAXI_DBS = { "NoobQuestNavCharDB", "ShortestPathForeverCharDB" }   -- read only
 function EQ.SyncTaxi()
 	local known, changed = NoobQuestCharDB.knownTaxi, false
 	for _, name in ipairs(TAXI_DBS) do

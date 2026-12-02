@@ -956,7 +956,7 @@ local function TrackingChanged(event)
 end
 
 ns.Init(function()
-	local journeyDriver = CreateFrame("Frame", "ShortestPathForeverJourneyDriver", UIParent)
+	local journeyDriver = CreateFrame("Frame", "NoobQuestNavJourneyDriver", UIParent)
 	---@cast journeyDriver SPFJourneyDriver
 	driver = journeyDriver
 	driver.elapsed, driver.progressElapsed = 0, 0

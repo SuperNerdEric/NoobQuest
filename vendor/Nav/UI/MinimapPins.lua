@@ -314,7 +314,7 @@ local function AddTracking(_, rootDescription)
 end
 
 ns.Init(function()
-	frame = CreateFrame("Frame", "ShortestPathForeverMinimapPins", Minimap)
+	frame = CreateFrame("Frame", "NoobQuestNavMinimapPins", Minimap)
 	frame:SetAllPoints(Minimap)
 	frame:EnableMouse(false)
 	frame:SetScript("OnHide", Stop)

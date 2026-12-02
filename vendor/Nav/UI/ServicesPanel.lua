@@ -831,7 +831,7 @@ end
 
 local function Attach()
 	local map = QuestMapFrame
-	panel = CreateFrame("Frame", "ShortestPathForeverServicesPanel", map)
+	panel = CreateFrame("Frame", "NoobQuestNavServicesPanel", map)
 	panel:SetPoint("TOPLEFT", map.ContentsAnchor)
 	panel:SetPoint("BOTTOMRIGHT", map.ContentsAnchor, -22, 0)
 	panel:SetFrameLevel(map:GetFrameLevel() + 20)
@@ -864,7 +864,7 @@ local function Attach()
 		end
 	end
 	local tab = ForeverCore.QuestLogTabs.Register("services", {
-		name = "ShortestPathForeverServicesTab",
+		name = "NoobQuestNavServicesTab",
 		tooltip = L["Nearby services"],
 		panel = panel,
 		order = 20,

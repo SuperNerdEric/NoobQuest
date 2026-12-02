@@ -11,7 +11,10 @@ In game: `/noobquest` or `/nq` (also `/noobq`). Try `/nq config`, `/nq reroute`,
 - `eq_src/`: addon Lua sources
 - `tools/`: Python data pipeline (`build_questdb.py`, `build_eq.py`), the guide-route wrapper `build_routes.py` (runs the addon's own Lua router) and the Lua test harness (`test_eq.py`)
 - `data/`: extracted quest, NPC and item data, Forever XP data, and precomputed routes
-- `vendor/`: embedded ShortestPathForever navigation (GPL-3.0-or-later), Bindings.xml, LICENSE
+- `vendor/`: embedded ShortestPathForever navigation (GPL-3.0-or-later), rebranded as NoobQuest Navigation by
+  `tools/vendor_spf.py` (own globals `NoobQuestNav*`, `/nqnav`, own SavedVariables; RestedXP/Guidelime/TomTom
+  followers off) so it runs next to the standalone ShortestPathForever, RestedXP and TomTom without clashing.
+  Its art is NoobQuest's own, drawn by `tools/make_media.py`.
 - `NoobQuest/`: the built addon (git-ignored)
 
 ## Build and develop

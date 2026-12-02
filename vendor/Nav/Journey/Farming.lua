@@ -17,10 +17,10 @@ function Farming.Owns(owner)
 	return owner ~= nil and owners[owner] == true
 end
 
--- The tour drives Shortest Path only through its public API.
+-- The tour drives NoobQuest only through its public API.
 ---@return SPFAPIJourneyState?
 local function State()
-	return (ShortestPathForever.API.JourneyState())
+	return (NoobQuestNav.API.JourneyState())
 end
 
 ---@param state? SPFAPIJourneyState
@@ -102,7 +102,7 @@ end
 function Farming.new()
 	instance = instance + 1
 	local identity = instance
-	local api = ShortestPathForever.API
+	local api = NoobQuestNav.API
 	---@type SPFFarmingDriverBatch?
 	local current
 	---@type {generation: integer, run: fun()}?

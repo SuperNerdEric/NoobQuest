@@ -77,7 +77,7 @@ local function Counter(name)
 	end
 end
 
-local hub = APIKit.Hub("ShortestPathForever", {
+local hub = APIKit.Hub("NoobQuestNav", {
 	started = Counter("started"),
 	changed = Counter("changed"),
 	ended = Counter("ended"),
@@ -610,7 +610,7 @@ local pickGuideWait
 ---@param stop SPFAPIStop
 ---@return boolean
 function ns.PickInCombat(stop)
-	local owner = "Shortest Path Forever"
+	local owner = "NoobQuest Navigation"
 	local accepted = NavigateRoute(owner, { stop }, assert(Input.RouteOptions()))
 	if accepted then
 		ns.PlayerPicked()
@@ -942,7 +942,7 @@ function API.Stats()
 	local rows = {}
 	for index, entry in ipairs(TRAVEL_METRICS) do
 		rows[index] = {
-			addon = "ShortestPathForever",
+			addon = "NoobQuestNav",
 			metric = entry.metric,
 			subject = "all",
 			value = stats[entry.field],
@@ -958,10 +958,10 @@ function API.Active()
 	return ns.IsJourneyGuided() == true
 end
 
-ShortestPathForever = ShortestPathForever or {}
-ShortestPathForever.API = API
+NoobQuestNav = NoobQuestNav or {}
+NoobQuestNav.API = API
 if (ForeverCore.APIKit.minor or 1) >= 2 then
-	ForeverCore.APIKit.Publish("ShortestPathForever", API)
+	ForeverCore.APIKit.Publish("NoobQuestNav", API)
 end
 
 end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end

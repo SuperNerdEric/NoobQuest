@@ -4,7 +4,7 @@ if ns.broken then
 	return
 end
 local L = ns.L
-local WINDOW_NAME = "ShortestPathForeverFarming"
+local WINDOW_NAME = "NoobQuestNavFarming"
 ---@type SPFFarmingWindow
 local window
 ---@type SPFFarmingController

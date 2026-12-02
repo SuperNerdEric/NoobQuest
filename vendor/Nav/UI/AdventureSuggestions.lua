@@ -17,7 +17,7 @@ ns.AdventureSuggestions = Suggestions
 
 -- With Adventure Guide loaded, its top suggestions (AdventureGuideForever.API.Suggestions, API minor 2), each started
 -- as the guide's own Start does. Found by the functions, not a version. An answer other than a list of cards shows
--- nothing; an error shows nothing too, and goes to the error handler and /path report through ns.core.SafeCall.
+-- nothing; an error shows nothing too, and goes to the error handler and /nqnav report through ns.core.SafeCall.
 ---@param root table the menu description being built
 ---@param api SPFAdventureSuggestionsAPI
 local function AddSuggestions(root, api)

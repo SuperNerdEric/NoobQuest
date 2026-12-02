@@ -40,8 +40,8 @@ L["Adventure Guide suggests"] = "Adventure Guide 제안"
 L["Alert before a boat arrives"] = "배 도착 전 알림"
 L["Alerts"] = "알림"
 L["Alliance"] = "얼라이언스"
-L["Applies when Adventure Guide displays RestedXP steps and Shortest Path provides the directions."] =
-	"Adventure Guide가 RestedXP 단계를 표시하고 Shortest Path가 길을 안내할 때 적용됩니다." -- mt
+L["Applies when Adventure Guide displays RestedXP steps and NoobQuest provides the directions."] =
+	"Adventure Guide가 RestedXP 단계를 표시하고 NoobQuest가 길을 안내할 때 적용됩니다." -- mt
 L["Arriving at %s in %s"] = "%s 도착까지 %s"
 L["Arrow label"] = "화살표 라벨" -- mt
 L["Arrow scale"] = "화살표 크기"
@@ -167,10 +167,10 @@ L["Choose which arrows to show when following a standalone RestedXP guide."] =
 L["RestedXP arrow"] = "RestedXP 화살표 설정" -- mt
 L["RestedXP's arrow"] = "RestedXP 화살표" -- mt
 L["Route to your map pin"] = "지도 핀으로 여정 시작"
-L["Shortest Path's arrow"] = "Shortest Path 화살표" -- mt
-L["Shortest Path pins and route lines on the world map."] =
-	"세계 지도에 표시되는 Shortest Path의 핀과 경로선입니다." -- mt
-L["Show Shortest Path marks"] = "Shortest Path 표시 보기" -- mt
+L["NoobQuest's arrow"] = "NoobQuest 화살표" -- mt
+L["NoobQuest pins and route lines on the world map."] =
+	"세계 지도에 표시되는 NoobQuest의 핀과 경로선입니다." -- mt
+L["Show NoobQuest marks"] = "NoobQuest 표시 보기" -- mt
 L["Starts a journey when you place the game's map pin. The journey key still works when this is off."] =
 	"게임의 지도 핀을 놓으면 여정을 시작합니다. 이 옵션을 꺼도 여정 키는 사용할 수 있습니다."
 L["The travel action will update after combat."] = "전투가 끝나면 이동 행동이 갱신됩니다."
@@ -212,7 +212,7 @@ L["Scales the shared Forever tracker. 100% matches the game's own tracker."] =
 	"공유 Forever 추적기의 크기를 조절합니다. 100%는 게임 추적기와 같습니다."
 L["Search services and goods"] = "편의시설 및 물품 검색"
 L["Services"] = "편의시설"
-L["Shortest Path report"] = "Shortest Path 보고서"
+L["NoobQuest report"] = "NoobQuest 보고서"
 L["Show boats and zeppelins"] = "배와 비행선 표시"
 L["Show cast prompt"] = "시전 안내 표시" -- mt
 L["Show direction arrow"] = "방향 화살표 표시"
@@ -225,8 +225,8 @@ L["Show portals"] = "차원문 표시"
 L["Show routes on the world map"] = "세계 지도에 노선 표시"
 L["Show the compass"] = "나침반 표시"
 L["Show the flight to take"] = "탈 비행 경로 표시"
-L["Show Shortest Path's arrow and the game's navigation marker. TomTom's arrow has its own settings."] =
-	"Shortest Path의 화살표와 게임의 길 안내 표시를 보여줍니다. TomTom 화살표는 자체 설정을 따릅니다." -- mt
+L["Show NoobQuest's arrow and the game's navigation marker. TomTom's arrow has its own settings."] =
+	"NoobQuest의 화살표와 게임의 길 안내 표시를 보여줍니다. TomTom 화살표는 자체 설정을 따릅니다." -- mt
 L["Show the time left under the compass"] = "나침반 아래에 남은 시간 표시"
 L["Show the way to your corpse"] = "시체까지 가는 길 표시"
 L["Shows over the nameplate of the NPC a Nearby services journey walks to."] =
@@ -335,10 +335,10 @@ L["You are near the new flight master %s. Discover it before flying."] =
 L["Remind me about new flight masters"] = "새 비행 조련사 알림" -- mt
 L["Warns when a journey needs you to discover a flight master, and again when you are close."] =
 	"여정에 비행 조련사를 찾아야 할 때, 그리고 가까이 있을 때 다시 알려 줍니다." -- mt
-L["/path issue - report a bug or request a feature with a ready-made GitHub issue link"] =
-	"/path issue - 준비된 GitHub 이슈 링크로 버그를 보고하거나 기능을 요청합니다"
-L["/path report - show a report to copy into a bug report"] =
-	"/path report - 버그 보고서에 복사할 보고서를 표시합니다"
+L["/nqnav issue - report a bug or request a feature with a ready-made GitHub issue link"] =
+	"/nqnav issue - 준비된 GitHub 이슈 링크로 버그를 보고하거나 기능을 요청합니다"
+L["/nqnav report - show a report to copy into a bug report"] =
+	"/nqnav report - 버그 보고서에 복사할 보고서를 표시합니다"
 L["Both"] = "둘 다" -- mt
 L["Local travel journal — approx. %d yd walked; %d journeys; %d transports; %d flights; %d portal legs."] =
 	"로컬 이동 일지 — 약 %d야드 이동, 여정 %d회, 교통수단 %d회, 비행 %d회, 차원문 구간 %d회."
@@ -360,7 +360,7 @@ L["On by default. Records approximate walking distance, completed journeys and t
 	"기본적으로 켜집니다. 이 캐릭터의 대략적인 도보 거리, 완료한 여정 및 관찰된 교통수단 이용을 기록합니다."
 L["World map filter menu test: %s. Type /reload to apply."] =
 	"세계 지도 필터 메뉴 테스트: %s. 적용하려면 /reload를 입력하세요." -- mt
-L["Usage: /path menutest map, nearby, both or off"] = "사용법: /path menutest map, nearby, both 또는 off" -- mt
+L["Usage: /nqnav menutest map, nearby, both or off"] = "사용법: /nqnav menutest map, nearby, both 또는 off" -- mt
 
 L["Ask %s for a portal to %s"] = "%s에게 %s(으)로 가는 차원문을 부탁하세요."
 L["Ask a mage in my group for portals"] = "내 그룹의 마법사에게 차원문 부탁하기"
@@ -376,7 +376,7 @@ L["The mage can open a portal here."] = "마법사가 여기에 차원문을 열
 L["Thunder Bluff"] = "썬더 블러프"
 L["Undercity"] = "언더시티"
 
-L["Shortest Path Forever"] = "Shortest Path Forever"
+L["NoobQuest Navigation"] = "NoobQuest Navigation"
 L["Travel to my map pin"] = "내 지도 핀으로 이동"
 L["Travel to my tracked quest"] = "내가 추적 중인 퀘스트로 이동"
 L["no map pin is set."] = "지도 핀이 없습니다."
@@ -526,7 +526,7 @@ L["A recorded location is outside the walking map. The farming tour has stopped.
 	"기록된 위치가 도보 지도 밖에 있어 채집 순회가 중지되었습니다." -- mt
 L["A recorded location could not be reached. The farming tour has stopped."] =
 	"기록된 위치에 도달할 수 없어 채집 순회가 중지되었습니다." -- mt
-L["/path farm - choose recorded gathering locations"] = "/path farm - 기록된 채집 위치 선택" -- mt
+L["/nqnav farm - choose recorded gathering locations"] = "/nqnav farm - 기록된 채집 위치 선택" -- mt
 L["%d. %s (%.1f, %.1f)"] = "%d. %s (%.1f, %.1f)" -- mt
 L["A journey can have up to 64 stops."] = "여정에는 최대 64개의 경유지를 추가할 수 있습니다." -- mt
 L["A stop could not be reached. Remove it or choose your own order."] =

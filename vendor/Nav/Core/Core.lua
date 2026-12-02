@@ -7,7 +7,7 @@ if ns.broken then
 end
 local L = ns.L
 if L then
-	ns.ReportTitle = L["Shortest Path report"]
+	ns.ReportTitle = L["NoobQuest report"]
 end
 
 -- The addon's own ForeverCore services: the error journal, the debug log, the report window and the map canvas. The
@@ -31,7 +31,7 @@ ns.core = ForeverCore.Register(addonName, {
 -- Hands the generated player credits to the shared Thanks page (WFA-31). An older core has no Credits module, and the
 -- addon loads as before.
 if type(ForeverCore.Credits) == "table" then
-	ns.core.SafeCall("credits", ForeverCore.Credits.Register, "Shortest Path Forever", ns.Credits)
+	ns.core.SafeCall("credits", ForeverCore.Credits.Register, "NoobQuest Navigation", ns.Credits)
 end
 
 local Model = ns.Model
@@ -116,14 +116,14 @@ local DEFAULTS = {
 	destinationPinSize = 100,
 	-- Bouncing arrows beside the nameplate of the NPC a Nearby services journey walks to.
 	npcArrows = true,
-	tomtom = true,
+	tomtom = false,   -- NoobQuest: no TomTom shim (it would define a global TomTom)
 	tomtomFollow = false,
 	tomtomArrow = false,
-	restedxp = true,
+	restedxp = false,   -- NoobQuest: never follows another guide
 	-- Adventure Guide's integrated RestedXP display may use our arrow.
 	restedxpArrow = "restedxp",
 	restedxpHideArrow = true,
-	guidelime = true,
+	guidelime = false,
 	-- Dugi Guides is read through an undocumented surface of a viewer it does not publish an API for, so following
 	-- it is opt-in. It never changes Dugi's tables or hides Dugi's arrow.
 	dugi = false,
@@ -247,7 +247,7 @@ end
 
 ---@param message string
 function ns.Print(message)
-	print(NORMAL_FONT_COLOR:WrapTextInColorCode("Shortest Path Forever:") .. " " .. message)
+	print(NORMAL_FONT_COLOR:WrapTextInColorCode("NoobQuest Navigation:") .. " " .. message)
 end
 
 -- Show player notices in the game's yellow on-screen message area.
@@ -256,7 +256,7 @@ function ns.Notice(message)
 	UIErrorsFrame:AddMessage(message, YELLOW_FONT_COLOR:GetRGB())
 end
 
--- Each module starts on its own, so one that fails (reported as usual, and kept for /path report) does not stop
+-- Each module starts on its own, so one that fails (reported as usual, and kept for /nqnav report) does not stop
 -- the rest.
 local function Start(fn)
 	ns.core.SafeCall("module start", fn)
@@ -574,6 +574,14 @@ frame:SetScript("OnEvent", function(self, _, name)
 			ns.db.restedxpArrow = ns.db.restedxpHideArrow == false and "both" or "shortestPath"
 		end
 		ns.db.restedxpArrowMoved = 1
+	end
+	-- NoobQuest: the embedded navigation follows NoobQuest only. Saves from before this turn the guide followers and
+	-- the TomTom shim off once; a player may still turn one back on in the settings.
+	if ns.db.noobQuestOwnGuide == nil then
+		for _, key in ipairs({ "restedxp", "guidelime", "dugi", "zygor", "tomtom", "tomtomFollow", "tomtomArrow" }) do
+			ns.db[key] = false
+		end
+		ns.db.noobQuestOwnGuide = 1
 	end
 	for key, value in pairs(DEFAULTS) do
 		if ns.db[key] == nil then

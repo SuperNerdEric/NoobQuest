@@ -63,7 +63,7 @@ local function Keep(point)
 	end
 	local owner = ns.JourneyOwner()
 	if point and itinerary and owner == itinerary.owner then
-		local index = ShortestPathForever.API.CurrentStop(itinerary.owner)
+		local index = NoobQuestNav.API.CurrentStop(itinerary.owner)
 		if index then
 			local remaining = {}
 			for i = index, #itinerary.stops do

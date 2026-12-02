@@ -2082,7 +2082,7 @@ end
 ---@return number
 function Path.LowerBound(map, from, to)
 	---@type SPFNavData?
-	local D = ShortestPathForeverPathData and ShortestPathForeverPathData[map]
+	local D = NoobQuestNavPathData and NoobQuestNavPathData[map]
 	-- Unloaded maps need no synchronous addon load just to publish an admissible preview.
 	if not D then
 		return 0

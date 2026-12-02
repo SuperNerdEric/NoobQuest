@@ -7,9 +7,9 @@ if ns.broken then
 	return
 end
 
--- Shortest Path's own lines in /path report (ForeverCore's report window; the pattern is
+-- NoobQuest's own lines in /nqnav report (ForeverCore's report window; the pattern is
 -- cjber/adventure-guide-forever docs/report-window.md): the travel settings, the bind point, the ride and, with
--- /path debug on, the last samples of its trace, then the corpse run and the journey with its goal and every step
+-- /nqnav debug on, the last samples of its trace, then the corpse run and the journey with its goal and every step
 -- of its plan. Compact steps precede walk evidence, with the active walk first, so
 -- earlier walks do not crowd the active step out of the report's cap. Read from the journey as it stands,
 -- paused or behind a corpse run:
@@ -110,7 +110,7 @@ local function WalkEvidence(lines, leg, position)
 		Value(leg.walkDeferred),
 		Value(leg.estimated)
 	)
-	local data = ShortestPathForeverPathData and ShortestPathForeverPathData[leg.from.map]
+	local data = NoobQuestNavPathData and NoobQuestNavPathData[leg.from.map]
 	if data then
 		lines[#lines + 1] = (
 			"    Nav map %s: format %s, cells %s, zstep %s, steep %s, climbChecked %s" .. "; revision unknown"
@@ -156,10 +156,10 @@ end
 
 ---@param lines string[]
 local function Trace(lines)
-	-- The raw samples are kept only while /path debug is on: server time, continent, x, y, z, speed, fits.
+	-- The raw samples are kept only while /nqnav debug is on: server time, continent, x, y, z, speed, fits.
 	local trace = ns.db.debug and ns.db.trace
 	if not (trace and trace[1]) then
-		lines[#lines + 1] = "Ride trace: off (/path debug keeps one)"
+		lines[#lines + 1] = "Ride trace: off (/nqnav debug keeps one)"
 		return
 	end
 	-- The last samples taken aboard, which carry the ride's fits: a report taken after getting off still has them.
@@ -186,7 +186,7 @@ local function Trace(lines)
 	end
 end
 
--- The report's Shortest Path lines.
+-- The report's NoobQuest lines.
 ---@return string[]
 function ns.ReportLines()
 	local db = ns.db

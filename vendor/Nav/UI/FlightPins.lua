@@ -7,7 +7,7 @@ end
 local L = ns.L
 
 -- Flight points on the world map: the addon's own pins (UI/Canvas.lua) in the stock flight point's place.
-local FLIGHT_TEMPLATE = "ShortestPathForeverFlightPinTemplate"
+local FLIGHT_TEMPLATE = "NoobQuestNavFlightPinTemplate"
 local PIN_SIZE = 20
 ---@type SPFCanvasPool
 local flightPins

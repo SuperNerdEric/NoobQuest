@@ -4,7 +4,7 @@ local ns = select(2, ...)
 if ns.broken then
 	return
 end
-local API = ShortestPathForever.API
+local API = NoobQuestNav.API
 local OWNER = "Guidelime"
 
 -- Guidelime 6.017 (CurseForge 327139, 2026-11-05) publishes GuidelimeArrow, the frame its arrow draws from, but no
@@ -373,7 +373,7 @@ local function Sync()
 		step, elements, elementCount, arrowOn, running
 	if running then
 		Rename(title)
-		-- Guidelime owns the arrow when Shortest Path is not drawing one of its own.
+		-- Guidelime owns the arrow when NoobQuest is not drawing one of its own.
 		if ns.ArrowLeads() then
 			Suppress()
 		else

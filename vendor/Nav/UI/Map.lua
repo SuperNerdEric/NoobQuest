@@ -7,8 +7,8 @@ end
 local L = ns.L
 
 local MapCanvas = ns.Canvas
-local PIN_TEMPLATE = "ShortestPathForeverDockPinTemplate"
-local PORTAL_TEMPLATE = "ShortestPathForeverPortalPinTemplate"
+local PIN_TEMPLATE = "NoobQuestNavDockPinTemplate"
+local PORTAL_TEMPLATE = "NoobQuestNavPortalPinTemplate"
 -- The ping's own expanding glow ring (Blizzard_PingUI's Ping_SpotGlw_<kit>_Out), a 53 by 53 atlas fitted into
 -- the 50 by 50 ring box.
 local PING_ATLAS = "Ping_SpotGlw_Assist_Out"
@@ -729,7 +729,7 @@ local function AddFilters(_, rootDescription)
 			ns.SetOption(key, not ns.db[key])
 		end)
 	end
-	AddFilter("worldMapMarks", L["Show Shortest Path marks"])
+	AddFilter("worldMapMarks", L["Show NoobQuest marks"])
 	AddFilter("mapFlightMasters", L["Flight Masters"])
 	AddFilter("mapRoutes", L["Boat and Zeppelin Routes"])
 	AddFilter("pins", L["Boats & Zeppelins"])

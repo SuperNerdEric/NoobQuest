@@ -362,8 +362,8 @@ ALLOWED = {
     'C_QuestLog.GetNumQuestLogEntries', 'C_QuestLog.GetInfo', 'C_QuestLog.IsOnQuest', 'C_QuestLog.IsComplete',
     'C_QuestLog.GetQuestObjectives', 'C_QuestLog.GetQuestIDForLogIndex', 'C_Container.GetItemCooldown', 'C_Item.GetItemCount',
     'GetBindLocation', 'GetTime', 'GetMoney', 'CreateFrame', 'C_Timer.After', 'C_Timer.NewTicker', 'canaccessvalue', 'issecretvalue',
-    'InCombatLockdown', 'ShortestPathForever.API.Navigate', 'ShortestPathForever.API.Cancel', 'ShortestPathForever.API.PlanRoute',
-    'ShortestPathForever.API.JourneyState', 'ShortestPathForever.API.Journey', 'ShortestPathForever.API.CurrentStop', 'ShortestPathForever.API.Ended',
+    'InCombatLockdown', 'NoobQuestNav.API.Navigate', 'NoobQuestNav.API.Cancel', 'NoobQuestNav.API.PlanRoute',
+    'NoobQuestNav.API.JourneyState', 'NoobQuestNav.API.Journey', 'NoobQuestNav.API.CurrentStop', 'NoobQuestNav.API.Ended',
     'pairs', 'ipairs', 'type', 'tostring', 'tonumber', 'select', 'next', 'print', 'format', 'pcall', 'error', 'assert', 'unpack',
     'string.format', 'string.lower', 'string.find', 'string.sub', 'string.gsub', 'string.match', 'string.rep', 'string.len',
     'table.insert', 'table.remove', 'table.sort', 'table.concat', 'math.floor', 'math.ceil', 'math.max', 'math.min', 'math.sqrt',
@@ -407,7 +407,11 @@ def main():
             shutil.rmtree(os.path.join(OUT, sub), ignore_errors=True)
     os.makedirs(os.path.join(OUT, 'Data'), exist_ok=True)
     # embedded navigation (vendored ShortestPathForever; SavedVariables and media paths already renamed)
-    shutil.copytree(os.path.join(VENDOR, 'Nav'), os.path.join(OUT, 'Nav'), dirs_exist_ok=True)
+    # (rebranded NoobQuestNav by tools/vendor_spf.py; its art is ours, from tools/make_media.py). The upstream TOC and
+    # docs stay out of the build, and a stale Nav/ from an older build is replaced whole.
+    shutil.rmtree(os.path.join(OUT, 'Nav'), ignore_errors=True)
+    shutil.copytree(os.path.join(VENDOR, 'Nav'), os.path.join(OUT, 'Nav'),
+                    ignore=lambda d, names: [n for n in names if n.endswith(('.toc', '.md')) or n == 'bundle.json'])
     for f in ('Bindings.xml', 'LICENSE'): shutil.copy(os.path.join(VENDOR, f), os.path.join(OUT, f))
     write_world()
     counts = {f: write_quests(f) for f in ('H', 'A')}
@@ -429,7 +433,7 @@ def main():
     open(os.path.join(OUT, 'NoobQuest.toc'), 'w', encoding='utf-8').write('\n'.join(toc) + '\n')
     open(os.path.join(OUT, 'NOTICE.md'), 'w', encoding='utf-8').write(
         '# NoobQuest\n\nEmbeds ShortestPathForever by cjber (https://github.com/cjber/shortest-path-forever), GPL-3.0-or-later, in Nav/ '
-        '(SavedVariables renamed to NoobQuestNavDB/NoobQuestNavCharDB). Quest data derived from QuestieDB (GPL-3.0). '
+        'as NoobQuest Navigation (globals, frames, slash commands and SavedVariables renamed to NoobQuestNav*, its own art). Quest data derived from QuestieDB (GPL-3.0). '
         'The combined addon is distributed under GPL-3.0-or-later (see LICENSE).\n')
     bad = {}
     for f in srcs:

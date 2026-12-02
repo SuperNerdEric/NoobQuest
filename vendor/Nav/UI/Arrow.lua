@@ -1163,7 +1163,7 @@ function ns.ArrowLeads()
 		or (castTarget ~= nil and ns.CastPromptShown())
 end
 
--- ShortestPathForever.API.SetArrowShown (docs/api.md), published by Core/API.lua. The companion's arrow counts as
+-- NoobQuestNav.API.SetArrowShown (docs/api.md), published by Core/API.lua. The companion's arrow counts as
 -- ours for ns.ArrowLeads, so a guide addon's arrow stays down beside it.
 ---@param owner string
 ---@param shown boolean

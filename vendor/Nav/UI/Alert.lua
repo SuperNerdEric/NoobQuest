@@ -136,7 +136,7 @@ ns.Init(function()
 	-- After every file has loaded, so API.lua's ns.JourneyChanged exists to hook.
 	hooksecurefunc(ns, "JourneyChanged", Arrived) -- taint-ok: ns is this addon's own namespace table.
 	-- Another owner asking for the same place takes the journey over without a new one: only "stop" says so.
-	ShortestPathForever.API.Subscribe(function(changes)
+	NoobQuestNav.API.Subscribe(function(changes)
 		if changes.stop then
 			owner = ns.JourneyOwner()
 		end

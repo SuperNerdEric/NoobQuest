@@ -206,7 +206,7 @@ local ICON_SIZE = 12
 -- SPF's own line template (UI/Tracker.xml). The client pools lines by template name, and SPF puts a leg's mark in the
 -- dash column; a line released to the stock pool, or to core's interactive one, could wear that mark in another
 -- section. Its clickable rows are still wired by ForeverCore's TrackerLine, which works on any line.
-local LINE_TEMPLATE = "ShortestPathForeverTrackerLineTemplate"
+local LINE_TEMPLATE = "NoobQuestNavTrackerLineTemplate"
 
 ---@param color ForeverObjectiveTrackerColor|colorRGBA
 ---@param text string
@@ -685,7 +685,7 @@ end
 ns.Init(function()
 	-- The shared column builds the section, mixes this addon in, sets its order and header, and attaches it once the
 	-- world loads. The old tracker table is offered once so the player keeps the scale, lock and position they chose.
-	local tracker = Section.Create("ShortestPathForeverObjectiveTracker", ModuleMixin, {
+	local tracker = Section.Create("NoobQuestNavObjectiveTracker", ModuleMixin, {
 		-- Above quests, SkillUp Forever (-2) and Legacy Forever (0, -1): each needs its own slot.
 		order = -3,
 		contract = { menu = TrackerMenu, click = TrackerClick, clickHint = TrackerClickHint },

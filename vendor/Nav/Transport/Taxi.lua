@@ -192,7 +192,7 @@ function ns.RefreshTaxiRoute()
 	ownsMap = true
 end
 
--- `/path debug`: what the game's taxi queries return, to check how this client reports known flight points.
+-- `/nqnav debug`: what the game's taxi queries return, to check how this client reports known flight points.
 local function Log(key, uiMap, nodes)
 	if not ns.db.debug then
 		return

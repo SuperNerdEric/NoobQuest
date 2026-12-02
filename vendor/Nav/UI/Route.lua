@@ -7,8 +7,8 @@ end
 local L = ns.L
 
 local MapCanvas = ns.Canvas
-local LINE_TEMPLATE = "ShortestPathForeverRoutePinTemplate"
-local GOAL_TEMPLATE = "ShortestPathForeverGoalPinTemplate"
+local LINE_TEMPLATE = "NoobQuestNavRoutePinTemplate"
+local GOAL_TEMPLATE = "NoobQuestNavGoalPinTemplate"
 -- The route's painters: the world map's pin and the minimap's frame copy Strokes.lua's strokes onto pooled lines,
 -- each a core over a dark outline. RouteTransports.lua's pin paints the same way.
 local Strokes = ns.Strokes
@@ -947,7 +947,7 @@ ns.Init(function()
 			end
 		end
 	end)
-	local minimapRoute = CreateFrame("Frame", "ShortestPathForeverMinimapRoute", Minimap)
+	local minimapRoute = CreateFrame("Frame", "NoobQuestNavMinimapRoute", Minimap)
 	---@cast minimapRoute SPFMinimapRoute
 	minimap = minimapRoute
 	minimap:SetAllPoints(Minimap)

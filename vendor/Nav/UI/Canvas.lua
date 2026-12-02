@@ -88,7 +88,7 @@ View.__index = View
 
 ---@type table<SPFMapCanvas, SPFCanvasView>
 local views = {}
--- Owners holding the marks back (ShortestPathForever.API.SuspendMapPins). Memory only, so a reload clears them.
+-- Owners holding the marks back (NoobQuestNav.API.SuspendMapPins). Memory only, so a reload clears them.
 ---@type table<string, true>
 local holds = {}
 ---@type SPFCanvasPin?, SPFCanvasPin?, string?
@@ -446,7 +446,7 @@ local function LetGo(view)
 	end
 end
 
--- The addon's pins on this map: shown, or hidden by the Show Shortest Path marks switch.
+-- The addon's pins on this map: shown, or hidden by the Show NoobQuest marks switch.
 ---@param map SPFMapCanvas
 ---@param shown boolean
 function Canvas.SetShown(map, shown)
@@ -465,7 +465,7 @@ function Canvas.SetShown(map, shown)
 	end
 end
 
--- ShortestPathForever.API.SuspendMapPins and ResumeMapPins (docs/api.md), published by Core/API.lua: every map's marks
+-- NoobQuestNav.API.SuspendMapPins and ResumeMapPins (docs/api.md), published by Core/API.lua: every map's marks
 -- hide while any owner holds them, and the journey's pools stay.
 ---@param held boolean
 ---@return fun(owner: string): boolean?, ForeverCoreAPIInvalid?
@@ -903,7 +903,7 @@ for name, fn in pairs(ForeverMapMarkers or {}) do
 	markers[name] = fn
 end
 ForeverMapMarkers = markers
-markers.ShortestPathForever = function(map)
+markers.NoobQuestNav = function(map)
 	local list, view = {}, views[map]
 	if not (view and view.shown and view.layer:IsShown()) then
 		return list

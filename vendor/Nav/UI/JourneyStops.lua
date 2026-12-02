@@ -107,7 +107,7 @@ local function StartBlocked()
 end
 ---@return SPFPublicAPI
 local api = function()
-	return ShortestPathForever.API
+	return NoobQuestNav.API
 end
 
 ---@param controller SPFJourneyStopsController
@@ -461,7 +461,7 @@ local refresh
 local waypointReceiver
 
 -- Each opening accepts new pins until it closes, including reports held while ownership settles.
----@param owned boolean Shortest Path wrote the pin
+---@param owned boolean NoobQuest wrote the pin
 ---@return (fun(): boolean)?
 function Editor.WaypointReceiver(owned)
 	if not owned and waypointReceiver and C_Map.HasUserWaypoint() and Editor.Current():Editable() then
@@ -500,7 +500,7 @@ local function Button(text, x, y, callback, width)
 end
 local function Build()
 	local controller = Editor.Current()
-	local host = CreateFrame("Frame", "ShortestPathForeverJourneyStops", UIParent, "PortraitFrameTemplate")
+	local host = CreateFrame("Frame", "NoobQuestNavJourneyStops", UIParent, "PortraitFrameTemplate")
 	window = host --[[@as SPFJourneyStopsWindow]]
 	window:SetSize(560, 560)
 	window:SetPoint("CENTER")
@@ -520,7 +520,7 @@ local function Build()
 	if icon then
 		ns.Art.Icon(window:GetPortrait(), icon, 62)
 	end
-	table.insert(UISpecialFrames, "ShortestPathForeverJourneyStops")
+	table.insert(UISpecialFrames, "NoobQuestNavJourneyStops")
 	local help = Text(window, L["Orders the stops by estimated travel time. You can change the order."], -42)
 	help:ClearAllPoints()
 	help:SetPoint("TOPLEFT", 72, -42)

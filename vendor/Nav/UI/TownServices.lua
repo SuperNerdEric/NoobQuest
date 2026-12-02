@@ -16,7 +16,7 @@ local Canvas = ns.Canvas
 -- its tooltip. Each zoom step merges less, the way UI/Map.lua separates the docks of a harbour, and full zoom splits
 -- every NPC into its own pin. A click plans a journey to the NPC. The setting chooses which towns show: none, the
 -- default, the capitals, the capitals and the services worth a detour, or every town.
-local TEMPLATE = "ShortestPathForeverServicePinTemplate"
+local TEMPLATE = "NoobQuestNavServicePinTemplate"
 local PIN_SIZE = 20
 -- The groups that make a town worth showing under "Capitals and important services": every trainer, the profession
 -- supplies (fishing, cooking and first aid included), books and recipes, the bank, the flight master and the inn.

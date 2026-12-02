@@ -68,7 +68,7 @@ end
 
 ---@return SPFDestinationPinFrame
 local function Create()
-	local pin = CreateFrame("Frame", "ShortestPathForeverDestinationPin", UIParent) --[[@as SPFDestinationPinFrame]]
+	local pin = CreateFrame("Frame", "NoobQuestNavDestinationPin", UIParent) --[[@as SPFDestinationPinFrame]]
 	pin:SetSize(PIN_SIZE, PIN_SIZE + 28)
 	pin:SetFrameStrata("MEDIUM")
 	pin:SetAlpha(1)

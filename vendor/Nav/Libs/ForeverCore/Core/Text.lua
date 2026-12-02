@@ -3,7 +3,7 @@ host.ForeverCoreCopy:Define(function(...)
 local _, ns = ...
 
 -- Case- and accent-insensitive text matching for search boxes. Four addons each wrote their own copy -- Hoard's 45-line
--- table, Adventure Guide's three-line byte fold, Shortest Path's whitespace strip -- and they did not agree, so "dun
+-- table, Adventure Guide's three-line byte fold, NoobQuest's whitespace strip -- and they did not agree, so "dun
 -- garok" found "Dûn Garok" in one addon and not in another. One fold and one ranking, here. Nothing else about a search
 -- lives in this file: what a title is, which items are searched and in what order they are shown stay with the addon.
 
