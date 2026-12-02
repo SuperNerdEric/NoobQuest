@@ -29,7 +29,7 @@ function ns.NavVersion()
 	if type(version) == "string" and version ~= "" and not version:find("@", 1, true) then
 		return version
 	end
-	local data = ShortestPathForeverPathData or {}
+	local data = NoobQuestNavPathData or {}
 	local maps = {}
 	for id in pairs(data) do
 		maps[#maps + 1] = id

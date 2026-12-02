@@ -99,9 +99,9 @@ local function Proxy(page, variable, variableType, name, default, getValue, setV
 end
 
 ns.Init(function()
-	category = Settings.RegisterVerticalLayoutCategory("Shortest Path Forever")
+	category = Settings.RegisterVerticalLayoutCategory("NoobQuest Navigation")
 
-	-- Topic → AddOns → Shortest Path Forever: a short index page of buttons, then a stock subpage per group so no
+	-- Topic → AddOns → NoobQuest Navigation: a short index page of buttons, then a stock subpage per group so no
 	-- page grows tall. The index buttons stay out of the settings search (the last argument) so it finds the
 	-- settings themselves.
 	local page
@@ -124,7 +124,7 @@ ns.Init(function()
 	local function Checkbox(key, name, tooltip, onChanged)
 		local setting = Settings.RegisterAddOnSetting(
 			page,
-			"ShortestPathForever_" .. key,
+			"NoobQuestNav_" .. key,
 			key,
 			ns.db,
 			Settings.VarType.Boolean,
@@ -140,7 +140,7 @@ ns.Init(function()
 	local function Scale(key, name, tooltip, refresh, minimum, step, maximum)
 		local setting = Settings.RegisterAddOnSetting(
 			page,
-			"ShortestPathForever_" .. key,
+			"NoobQuestNav_" .. key,
 			key,
 			ns.db,
 			Settings.VarType.Number,
@@ -160,7 +160,7 @@ ns.Init(function()
 	local function Dropdown(key, name, tooltip, choices, onChanged)
 		local setting = Settings.RegisterAddOnSetting(
 			page,
-			"ShortestPathForever_" .. key,
+			"NoobQuestNav_" .. key,
 			key,
 			ns.db,
 			Settings.VarType.String,
@@ -188,7 +188,7 @@ ns.Init(function()
 	local function Saving(key, name, tooltip)
 		local setting = Settings.RegisterAddOnSetting(
 			page,
-			"ShortestPathForever_" .. key,
+			"NoobQuestNav_" .. key,
 			key,
 			ns.db,
 			Settings.VarType.Number,
@@ -228,13 +228,13 @@ ns.Init(function()
 	-- the scale and lock, the other rows that place the shared tracker.
 	local sections = ForeverCore.SettingsSections
 	if sections and sections.RegisterTrackerAttach then
-		sections.RegisterTrackerAttach(page, "ShortestPathForever_trackerAttached")
+		sections.RegisterTrackerAttach(page, "NoobQuestNav_trackerAttached")
 	end
 	-- Lock keeps the detached column where it is: the grip ignores drag while it is on. Off by default, and safe to
 	-- toggle in combat, since it only writes the saved switch.
 	local lock = Proxy(
 		page,
-		"ShortestPathForever_trackerLocked",
+		"NoobQuestNav_trackerLocked",
 		Settings.VarType.Boolean,
 		L["Lock the tracker"],
 		false,
@@ -256,7 +256,7 @@ ns.Init(function()
 	if host and host.GetScale and host.SetScale then
 		local scale = Proxy(
 			page,
-			"ShortestPathForever_trackerScale",
+			"NoobQuestNav_trackerScale",
 			Settings.VarType.Number,
 			L["Tracker scale"],
 			100,
@@ -282,7 +282,7 @@ ns.Init(function()
 	end
 	local trackerHeight = Settings.RegisterAddOnSetting(
 		page,
-		"ShortestPathForever_trackerHeight",
+		"NoobQuestNav_trackerHeight",
 		"trackerHeight",
 		ns.db,
 		Settings.VarType.Number,
@@ -321,7 +321,7 @@ ns.Init(function()
 	)
 	local journeyKey = Settings.RegisterAddOnSetting(
 		page,
-		"ShortestPathForever_journeyKey",
+		"NoobQuestNav_journeyKey",
 		"journeyKey",
 		ns.db,
 		Settings.VarType.String,
@@ -384,7 +384,7 @@ ns.Init(function()
 	)
 	local destinationPinSize = Settings.RegisterAddOnSetting(
 		page,
-		"ShortestPathForever_destinationPinSize",
+		"NoobQuestNav_destinationPinSize",
 		"destinationPinSize",
 		ns.db,
 		Settings.VarType.Number,
@@ -420,7 +420,7 @@ ns.Init(function()
 	local function DistanceSlider(key, name, tooltip, minimum, maximum)
 		local setting = Settings.RegisterAddOnSetting(
 			page,
-			"ShortestPathForever_" .. key,
+			"NoobQuestNav_" .. key,
 			key,
 			ns.db,
 			Settings.VarType.Number,
@@ -494,7 +494,7 @@ ns.Init(function()
 		L["Choose which arrows to show when following a standalone RestedXP guide."],
 		{
 			{ key = "restedxp", label = L["RestedXP's arrow"] },
-			{ key = "shortestPath", label = L["Shortest Path's arrow"] },
+			{ key = "shortestPath", label = L["NoobQuest's arrow"] },
 			{ key = "both", label = L["Both"] },
 		},
 		function()
@@ -505,7 +505,7 @@ ns.Init(function()
 	Checkbox(
 		"restedxpHideArrow",
 		L["Hide RestedXP's arrow"],
-		L["Applies when Adventure Guide displays RestedXP steps and Shortest Path provides the directions."],
+		L["Applies when Adventure Guide displays RestedXP steps and NoobQuest provides the directions."],
 		function()
 			ns.RefreshRestedXP()
 		end
@@ -570,7 +570,7 @@ ns.Init(function()
 	)
 	local roadDetour = Settings.RegisterAddOnSetting(
 		page,
-		"ShortestPathForever_roadDetour",
+		"NoobQuestNav_roadDetour",
 		"roadDetour",
 		ns.db,
 		Settings.VarType.Number,
@@ -595,7 +595,7 @@ ns.Init(function()
 	)
 	local flightAllowance = Settings.RegisterAddOnSetting(
 		page,
-		"ShortestPathForever_flightAllowance",
+		"NoobQuestNav_flightAllowance",
 		"flightAllowance",
 		ns.db,
 		Settings.VarType.Number,
@@ -622,7 +622,7 @@ ns.Init(function()
 		L["Use Water Walking or Levitate when available. When off, routes use swimming times and may still cross water."],
 		ns.TravelPolicyChanged
 	)
-	-- Plain strings and a plain click, as the client's button initializer takes them; /path report lists the entries.
+	-- Plain strings and a plain click, as the client's button initializer takes them; /nqnav report lists the entries.
 	Settings.RegisterInitializer(
 		page,
 		Secure(CreateSettingsButtonInitializer)(
@@ -726,7 +726,7 @@ ns.Init(function()
 	Checkbox(
 		"arrow",
 		L["Show direction arrow"],
-		L["Show Shortest Path's arrow and the game's navigation marker. TomTom's arrow has its own settings."],
+		L["Show NoobQuest's arrow and the game's navigation marker. TomTom's arrow has its own settings."],
 		function()
 			ns.JourneyGuide.ArrowChanged()
 			ns.WakeTravel()
@@ -737,7 +737,7 @@ ns.Init(function()
 		Secure(Settings.CreateCheckboxInitializer)(
 			Proxy(
 				page,
-				"ShortestPathForever_arrowMove",
+				"NoobQuestNav_arrowMove",
 				Settings.VarType.Boolean,
 				L["Move the arrow"],
 				false,
@@ -772,7 +772,7 @@ ns.Init(function()
 	)
 	local arrowLabel = Settings.RegisterAddOnSetting(
 		page,
-		"ShortestPathForever_arrowLabel",
+		"NoobQuestNav_arrowLabel",
 		"arrowLabel",
 		ns.db,
 		Settings.VarType.String,
@@ -826,7 +826,7 @@ ns.Init(function()
 		Secure(Settings.CreateCheckboxInitializer)(
 			Proxy(
 				page,
-				"ShortestPathForever_compassMove",
+				"NoobQuestNav_compassMove",
 				Settings.VarType.Boolean,
 				L["Move the compass"],
 				false,
@@ -839,7 +839,7 @@ ns.Init(function()
 	)
 	local compassScale = Settings.RegisterAddOnSetting(
 		page,
-		"ShortestPathForever_compassScale",
+		"NoobQuestNav_compassScale",
 		"compassScale",
 		ns.db,
 		Settings.VarType.Number,
@@ -866,7 +866,7 @@ ns.Init(function()
 	)
 	local compassBackground = Settings.RegisterAddOnSetting(
 		page,
-		"ShortestPathForever_compassBackground",
+		"NoobQuestNav_compassBackground",
 		"compassBackground",
 		ns.db,
 		Settings.VarType.Number,
@@ -914,9 +914,9 @@ ns.Init(function()
 	)
 
 	Settings.RegisterAddOnCategory(category)
-	SLASH_SHORTESTPATHFOREVER1 = "/path"
-	SLASH_SHORTESTPATHFOREVER2 = "/shortestpath"
-	SlashCmdList.SHORTESTPATHFOREVER = function(message)
+	SLASH_NOOBQUESTNAV1 = "/nqnav"
+	SLASH_NOOBQUESTNAV2 = "/noobquestnav"
+	SlashCmdList.NOOBQUESTNAV = function(message)
 		-- TomTom's /way line, which works whether or not /way itself is free.
 		if ns.core.Report.Command(message) then
 			return
@@ -953,7 +953,7 @@ ns.Init(function()
 			if value and ns.SetMenuTest(value) then
 				ns.Print(L["World map filter menu test: %s. Type /reload to apply."]:format(value))
 			else
-				ns.Print(L["Usage: /path menutest map, nearby, both or off"])
+				ns.Print(L["Usage: /nqnav menutest map, nearby, both or off"])
 			end
 			return
 		elseif message == "perf" then
@@ -977,9 +977,9 @@ ns.Init(function()
 			)
 			return
 		elseif message == "help" then
-			ns.Print(L["/path farm - choose recorded gathering locations"])
-			ns.Print(L["/path report - show a report to copy into a bug report"])
-			ns.Print(L["/path issue - report a bug or request a feature with a ready-made GitHub issue link"])
+			ns.Print(L["/nqnav farm - choose recorded gathering locations"])
+			ns.Print(L["/nqnav report - show a report to copy into a bug report"])
+			ns.Print(L["/nqnav issue - report a bug or request a feature with a ready-made GitHub issue link"])
 			return
 		elseif message == "debug" then
 			ns.db.debug = not ns.db.debug
@@ -990,7 +990,7 @@ ns.Init(function()
 		end
 		ns.OpenSettings()
 	end
-	ShortestPathForever_OnAddonCompartmentClick = function()
+	NoobQuestNav_OnAddonCompartmentClick = function()
 		ns.OpenSettings()
 	end
 end)

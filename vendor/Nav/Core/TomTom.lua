@@ -6,13 +6,13 @@ if ns.broken then
 end
 
 -- Guides such as Questie, Zygor and All The Things set waypoints through TomTom's API. While TomTom is not
--- installed, this shim answers those calls by starting a Shortest Path journey, so a guide's pin plans real
+-- installed, this shim answers those calls by starting a NoobQuest journey, so a guide's pin plans real
 -- travel. It is never defined when TomTom is installed or loads later, and the player can turn it off in
 -- settings. Every waypoint belongs to one owner, so a second one replaces the journey rather than queueing.
 
 -- The journey this shim started, so a guide can remove the waypoint it set.
 local OWNER = "TomTom"
-local API = ShortestPathForever.API
+local API = NoobQuestNav.API
 
 ---@param uid? TomTomWaypoint
 local function WaypointOwner(uid)
@@ -428,7 +428,7 @@ local function PolestarSetting(path)
 	return ok and value or nil
 end
 
--- TomTom loaded, or installed and enabled for this character, so loading after Shortest Path. A TomTom switched off
+-- TomTom loaded, or installed and enabled for this character, so loading after NoobQuest. A TomTom switched off
 -- in the AddOns list never loads.
 ---@return boolean
 function ns.TomTomEnabled()
@@ -475,7 +475,7 @@ function ns.RealTomTom()
 end
 
 -- Whether Polestar would put its stand-in in the global now: it answers waypoints and is not handing its target to
--- Shortest Path, which it does through the API instead.
+-- NoobQuest, which it does through the API instead.
 ---@return boolean
 local function PolestarAnswers()
 	if not PolestarSetting("nav.answerTomTom") then
@@ -581,7 +581,7 @@ local function SyncArrow()
 	end
 	local hijacked = hooked.CrazyArrowIsHijacked and hooked:CrazyArrowIsHijacked()
 	-- TomTom's arrow is muted only while our own arrow draws over its waypoint: with Show direction arrow off, it stays.
-	-- When Shortest Path drives TomTom's own arrow (Use TomTom's arrow), it stays too.
+	-- When NoobQuest drives TomTom's own arrow (Use TomTom's arrow), it stays too.
 	local driveTomTom = ns.TomTomArrowActive and ns.TomTomArrowActive()
 	-- With Use TomTom's arrow on, the bridge pointing TomTom's arrow is the arrow the player chose.
 	local bridged = ns.db.tomtomArrow and ns.TomTomFollowsBridge()
@@ -630,7 +630,7 @@ end
 local function Follow(uid)
 	-- TomTom's corpse arrow is left to the corpse run (Journey/Corpse.lua), which keeps the journey you were on.
 	-- Polestar's own target, which it copies into TomTom (from = "Polestar"), is Polestar's to guide or hand over.
-	-- Waypoints Shortest Path itself added to drive TomTom's arrow are recognised by table identity and ignored.
+	-- Waypoints NoobQuest itself added to drive TomTom's arrow are recognised by table identity and ignored.
 	if type(uid) ~= "table" then
 		return
 	end
@@ -654,7 +654,7 @@ local function Follow(uid)
 	if not (ns.db and ns.db.tomtomFollow and ns.db.journey) then
 		return
 	end
-	-- Polestar following the same arrow with "Hand guiding to Shortest Path Forever" on sends this waypoint here as
+	-- Polestar following the same arrow with "Hand guiding to NoobQuest Navigation" on sends this waypoint here as
 	-- its own journey; following it as well would plan it twice.
 	if PolestarSetting("nav.followTomTom") and PolestarSetting("nav.spfHandoff") then
 		return
@@ -847,7 +847,7 @@ function ns.RefreshTomTomFollow(toggled)
 end
 
 -- A pick, stop or clear by the player is later than anything waiting for combat to end.
-hooksecurefunc(ns, "PlayerRequest", function() -- taint-ok: Shortest Path owns this addon table.
+hooksecurefunc(ns, "PlayerRequest", function() -- taint-ok: NoobQuest owns this addon table.
 	waiting, pickingUp = nil, false
 end)
 
@@ -900,7 +900,7 @@ local function HookQuestie()
 end
 
 ns.Init(function()
-	hooksecurefunc(ns, "PointGuideArrow", function(points) -- taint-ok: Shortest Path owns this addon table.
+	hooksecurefunc(ns, "PointGuideArrow", function(points) -- taint-ok: NoobQuest owns this addon table.
 		guideArrow = points ~= nil and #points > 0
 		SyncArrow()
 	end)

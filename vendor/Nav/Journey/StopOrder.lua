@@ -384,7 +384,7 @@ function Order.Begin(stops, from)
 			self.status, self.reason = "invalid", "invalid"
 			return self.status
 		end
-		local api = ShortestPathForever and ShortestPathForever.API
+		local api = NoobQuestNav and NoobQuestNav.API
 		if not api then
 			self.status, self.reason = "loading", "loading"
 			return self.status

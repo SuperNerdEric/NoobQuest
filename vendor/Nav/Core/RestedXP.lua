@@ -4,7 +4,7 @@ local ns = select(2, ...)
 if ns.broken then
 	return
 end
-local API = ShortestPathForever.API
+local API = NoobQuestNav.API
 local OWNER = "RestedXP"
 ---@type SPFRestedXP?
 local hooked

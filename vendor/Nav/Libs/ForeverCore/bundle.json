@@ -77,9 +77,9 @@
     "Libs/ForeverCore/media/icon-400.png": "b46325fde4d7e24c82934041bc61ead34899575356a2f926d50eac0d009ce8f3",
     "Libs/ForeverCore/media/icon.svg": "5956d96785c2a617e4dae4a3f68b00088f322d370b0f6f103c5466b1c9ae309e"
   },
-  "folder": "ShortestPathForever",
+  "folder": "NoobQuestNav",
   "producer_digest": "78ec009feaf96c46a054bffc3a39a2f0294ec66f1bc6260601d9818f91f4644c",
-  "saved_variable": "ShortestPathForeverDB",
+  "saved_variable": "NoobQuestNavDB",
   "schema": 1,
   "source_digest": "b03729599b086c5b400dcf3aacfdcf8138d41741a0297894039bd5d39acdbf11",
   "source_files": {
@@ -198,7 +198,7 @@
   ],
   "standalone": false,
   "templates": {
-    "ForeverTrackerInteractiveLineTemplate": "ShortestPathForever_ForeverCore_ForeverTrackerInteractiveLineTemplate"
+    "ForeverTrackerInteractiveLineTemplate": "NoobQuestNav_ForeverCore_ForeverTrackerInteractiveLineTemplate"
   },
   "version": "1.17.8",
   "wrapped": [

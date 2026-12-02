@@ -393,7 +393,7 @@ local function ApplyBackground()
 end
 
 local function Create()
-	local compass = CreateFrame("Frame", "ShortestPathForeverCompass", UIParent)
+	local compass = CreateFrame("Frame", "NoobQuestNavCompass", UIParent)
 	---@cast compass SPFCompassFrame
 	frame = compass
 	frame:SetSize(WIDTH, HEIGHT)

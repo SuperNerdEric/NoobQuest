@@ -85,7 +85,7 @@ local function HandOverToWaypointUI(navigation, title, waypoint)
 		mapID = waypoint.uiMapID,
 		x = waypoint.position.x * 100,
 		y = waypoint.position.y * 100,
-		flags = "ShortestPathForever",
+		flags = "NoobQuestNav",
 		suppressAudio = true,
 	})
 	return ok and type(marker) == "table"
@@ -285,7 +285,7 @@ local waypointProviders = {}
 -- Pins the world map's provider recreates on refresh; each one gets the tooltip hook once.
 local hookedPins = setmetatable({}, { __mode = "k" })
 
--- Guide's waypoint is the marker Shortest Path wrote. Our own pin is the one a player should see, so hide the
+-- Guide's waypoint is the marker NoobQuest wrote. Our own pin is the one a player should see, so hide the
 -- native pin wherever Guide owns the waypoint: at the goal the gold pin stands there, and at a bend the route line
 -- and the tracker name it. The player's own waypoint keeps the client's pin.
 local function HideGuideWaypointPin(provider)

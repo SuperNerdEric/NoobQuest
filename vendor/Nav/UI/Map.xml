@@ -2,7 +2,7 @@
 	<!-- The addon's map pins are its own frames on the map canvas (UI/Canvas.lua), so no template here inherits the
 	     map's pin templates or names a mixin: the pools put the mixins on. Each keeps the art of the stock pin it stands
 	     in for (BaseHighlightableMapPoiPinTemplate in SharedMapPoiTemplates.xml): a texture and its added highlight. -->
-	<Frame name="ShortestPathForeverDockPinTemplate" virtual="true">
+	<Frame name="NoobQuestNavDockPinTemplate" virtual="true">
 		<Layers>
 			<Layer level="ARTWORK">
 				<Texture parentKey="Texture">
@@ -20,7 +20,7 @@
 			</Layer>
 		</Layers>
 	</Frame>
-	<Frame name="ShortestPathForeverServicePinTemplate" virtual="true">
+	<Frame name="NoobQuestNavServicePinTemplate" virtual="true">
 		<Layers>
 			<Layer level="ARTWORK">
 				<Texture parentKey="Texture">
@@ -38,7 +38,7 @@
 			</Layer>
 		</Layers>
 	</Frame>
-	<Frame name="ShortestPathForeverPortalPinTemplate" virtual="true">
+	<Frame name="NoobQuestNavPortalPinTemplate" virtual="true">
 		<Layers>
 			<Layer level="ARTWORK">
 				<Texture parentKey="Texture">
@@ -58,7 +58,7 @@
 	</Frame>
 	<!-- The stock flight point's art (FlightPointPinTemplate): the node, its highlight, and the marker it wears while
 	     super-tracked (SuperTrackableMapPinTemplate). -->
-	<Frame name="ShortestPathForeverFlightPinTemplate" virtual="true">
+	<Frame name="NoobQuestNavFlightPinTemplate" virtual="true">
 		<Layers>
 			<Layer level="ARTWORK">
 				<Texture parentKey="Texture">
@@ -85,7 +85,7 @@
 			</Layer>
 		</Layers>
 	</Frame>
-	<Frame name="ShortestPathForeverGoalPinTemplate" virtual="true">
+	<Frame name="NoobQuestNavGoalPinTemplate" virtual="true">
 		<Layers>
 			<!-- A numbered stop of a multi-stop journey wears the addon's own numbered marker (StopPin.lua). Above 25
 			     it is the map's own quest button (POIButtonTemplate in Blizzard_POIButton): its brown disc and gold

@@ -127,7 +127,7 @@ end
 
 -- Compressed terrain is bundled with the main addon; decoded clusters stay lazy.
 local function Data(map)
-	return ShortestPathForeverPathData and ShortestPathForeverPathData[map]
+	return NoobQuestNavPathData and NoobQuestNavPathData[map]
 end
 
 local states = {}

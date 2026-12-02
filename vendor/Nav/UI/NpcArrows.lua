@@ -118,7 +118,7 @@ end
 ---@return SPFNpcArrowsFrame
 local function EnsureArrow()
 	if not arrowFrame then
-		local frame = CreateFrame("Frame", "ShortestPathForeverNpcArrows", UIParent) --[[@as SPFNpcArrowsFrame]]
+		local frame = CreateFrame("Frame", "NoobQuestNavNpcArrows", UIParent) --[[@as SPFNpcArrowsFrame]]
 		frame:SetSize(ARROW_SIZE, ARROW_SIZE)
 		frame:Hide()
 		frame.Left = frame:CreateTexture(nil, "ARTWORK")

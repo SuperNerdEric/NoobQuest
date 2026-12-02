@@ -96,7 +96,7 @@ end
 ---@param refresh fun()
 function OpenMap.WatchPinOwner(refresh)
 	local followed = false
-	ShortestPathForever.API.Subscribe(function(changes)
+	NoobQuestNav.API.Subscribe(function(changes)
 		if changes.stop then
 			local current = ns.JourneyOwner() == OpenMap.PinOwner
 			if current ~= followed then

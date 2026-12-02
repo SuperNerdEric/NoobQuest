@@ -1,6 +1,6 @@
 local _, host = ...
 host.ForeverCoreCopy:Define(function(_, ns)
-ns.TrackerLine.template = "ShortestPathForever_ForeverCore_ForeverTrackerInteractiveLineTemplate"
+ns.TrackerLine.template = "NoobQuestNav_ForeverCore_ForeverTrackerInteractiveLineTemplate"
 end)
 local sealed, reason = host.ForeverCoreCopy:Seal()
 assert(sealed or reason == "late", reason)

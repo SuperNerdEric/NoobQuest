@@ -20,8 +20,8 @@ function MapMarks.Register(rows)
 	rows.Section(L["Map icons"])
 	rows.Checkbox(
 		"worldMapMarks",
-		L["Show Shortest Path marks"],
-		L["Shortest Path pins and route lines on the world map."],
+		L["Show NoobQuest marks"],
+		L["NoobQuest pins and route lines on the world map."],
 		ns.ShowMapPins
 	)
 	rows.Checkbox(

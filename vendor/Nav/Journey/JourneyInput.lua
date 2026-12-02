@@ -92,10 +92,10 @@ end
 
 -- The bindings UI reads these names from the global namespace. They are set here from L so each locale translates
 -- them with the rest of the addon; Bindings.xml lists the hidden buttons they click.
-_G.BINDING_HEADER_SHORTESTPATHFOREVER = L["Shortest Path Forever"]
-_G["BINDING_NAME_CLICK ShortestPathForeverTravelToPinButton:LeftButton"] = L["Travel to my map pin"]
-_G["BINDING_NAME_CLICK ShortestPathForeverTravelToTrackedQuestButton:LeftButton"] = L["Travel to my tracked quest"]
-_G["BINDING_NAME_CLICK ShortestPathForeverClearJourneyButton:LeftButton"] = L["Clear journey"]
+_G.BINDING_HEADER_NOOBQUESTNAV = L["NoobQuest Navigation"]
+_G["BINDING_NAME_CLICK NoobQuestNavTravelToPinButton:LeftButton"] = L["Travel to my map pin"]
+_G["BINDING_NAME_CLICK NoobQuestNavTravelToTrackedQuestButton:LeftButton"] = L["Travel to my tracked quest"]
+_G["BINDING_NAME_CLICK NoobQuestNavClearJourneyButton:LeftButton"] = L["Clear journey"]
 
 -- A place inside a dungeon or raid has no walking map: from outside, a journey there goes to the instance's door
 -- (Data/Portals.lua ns.Entrances) and arrives when you go in. The door keeps the stop it stands for (`stop`), its
@@ -857,9 +857,9 @@ end
 
 ns.Init(function()
 	RememberFocused()
-	Binding("ShortestPathForeverTravelToPinButton", ns.JourneyToUserWaypoint)
-	Binding("ShortestPathForeverTravelToTrackedQuestButton", ns.JourneyToTrackedQuest)
-	Binding("ShortestPathForeverClearJourneyButton", ns.PlayerClear)
+	Binding("NoobQuestNavTravelToPinButton", ns.JourneyToUserWaypoint)
+	Binding("NoobQuestNavTravelToTrackedQuestButton", ns.JourneyToTrackedQuest)
+	Binding("NoobQuestNavClearJourneyButton", ns.PlayerClear)
 	-- Questie owns Shift-click on its icons. While Shift is the journey key, Alt-click over a Questie icon plans
 	-- there through our own event frame, and Alt-click anywhere else is left alone. When Alt is chosen, that one key
 	-- plans everywhere, Questie icons included, and Shift no longer plans a journey. TomTom's map overlay passes

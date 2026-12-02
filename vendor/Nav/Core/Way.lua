@@ -10,7 +10,7 @@ local L = ns.L
 -- zone, the point is on the map you stand on. A decimal comma reads as a point, and a comma or point straight after
 -- x separates it from y, as TomTom reads them. The command plans a journey to that spot, the same way a map click
 -- with the journey key held does. /way is registered only while TomTom has not loaded (nor is enabled to load after
--- Shortest Path) and no other addon has taken it; `/path way` always works.
+-- NoobQuest) and no other addon has taken it; `/nqnav way` always works.
 
 -- Zone names as the client spells them, folded: the suite's one fold from ForeverCore's Core/Text.lua (lower case,
 -- accents gone), then without spaces or punctuation, so "dun garok" finds "Dûn Garok" and "dunmorogh" still finds
@@ -257,7 +257,7 @@ local function ResetWay(text)
 	end
 end
 
--- A /way line, from /way itself or /path way.
+-- A /way line, from /way itself or /nqnav way.
 ---@param message string
 function ns.Way(message)
 	local command, rest = message:match("^%s*(%S+)%s*(.-)%s*$")
@@ -279,11 +279,12 @@ function ns.Way(message)
 	end
 end
 
--- Whether TomTom has /way, or takes it as it loads after Shortest Path, or another addon has a command spelled /way.
+-- Whether TomTom has /way, or takes it as it loads after NoobQuest, or another addon has a command spelled /way.
 -- Slash commands are globals named SLASH_<NAME><n>. By login every addon that loads has loaded.
 ---@param loggedIn boolean
 ---@return boolean
 local function WayTaken(loggedIn)
+	do return true end   -- NoobQuest: /way stays with TomTom or the standalone addon; /nqnav way works
 	if loggedIn and C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("TomTom") then
 		return true
 	end
@@ -294,7 +295,7 @@ local function WayTaken(loggedIn)
 		if
 			type(key) == "string"
 			and type(value) == "string"
-			and key ~= "SLASH_SHORTESTPATHFOREVERWAY1"
+			and key ~= "SLASH_NOOBQUESTNAVWAY1"
 			and key:find("^SLASH_")
 			and value:lower() == "/way"
 		then
@@ -306,11 +307,11 @@ end
 
 ---@param claim boolean
 local function Claim(claim)
-	SLASH_SHORTESTPATHFOREVERWAY1 = claim and "/way" or nil
-	SlashCmdList.SHORTESTPATHFOREVERWAY = claim and ns.Way or nil
+	SLASH_NOOBQUESTNAVWAY1 = claim and "/way" or nil
+	SlashCmdList.NOOBQUESTNAVWAY = claim and ns.Way or nil
 end
 
--- /way is claimed as Shortest Path loads, ahead of addons such as Polestar that claim it at login only while it is
+-- /way is claimed as NoobQuest loads, ahead of addons such as Polestar that claim it at login only while it is
 -- free, and looked at again at login, once every addon has loaded: TomTom, or another addon that took /way without
 -- looking, keeps it.
 ns.Init(function()

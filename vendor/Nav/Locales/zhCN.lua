@@ -37,8 +37,8 @@ L["Adventure Guide suggests"] = "Adventure Guide推荐"
 L["Alert before a boat arrives"] = "船只到达前提醒"
 L["Alerts"] = "提醒"
 L["Alliance"] = "联盟"
-L["Applies when Adventure Guide displays RestedXP steps and Shortest Path provides the directions."] =
-	"当 Adventure Guide 显示 RestedXP 步骤且 Shortest Path 提供导航时生效。" -- mt
+L["Applies when Adventure Guide displays RestedXP steps and NoobQuest provides the directions."] =
+	"当 Adventure Guide 显示 RestedXP 步骤且 NoobQuest 提供导航时生效。" -- mt
 L["Arriving at %s in %s"] = "到达%s还需%s"
 L["Arrow label"] = "箭头标签" -- mt
 L["Arrow scale"] = "箭头大小"
@@ -161,9 +161,9 @@ L["Choose which arrows to show when following a standalone RestedXP guide."] =
 L["RestedXP arrow"] = "RestedXP 箭头设置" -- mt
 L["RestedXP's arrow"] = "RestedXP 的箭头" -- mt
 L["Route to your map pin"] = "前往你的地图标记"
-L["Shortest Path's arrow"] = "Shortest Path 的箭头" -- mt
-L["Shortest Path pins and route lines on the world map."] = "世界地图上的 Shortest Path 图钉和路线。" -- mt
-L["Show Shortest Path marks"] = "显示 Shortest Path 标记" -- mt
+L["NoobQuest's arrow"] = "NoobQuest 的箭头" -- mt
+L["NoobQuest pins and route lines on the world map."] = "世界地图上的 NoobQuest 图钉和路线。" -- mt
+L["Show NoobQuest marks"] = "显示 NoobQuest 标记" -- mt
 L["Starts a journey when you place the game's map pin. The journey key still works when this is off."] =
 	"放置游戏的地图标记时开始旅程。关闭此选项后仍可使用旅程按键。"
 L["The travel action will update after combat."] = "旅行操作将在战斗结束后更新。"
@@ -204,7 +204,7 @@ L["Scales the shared Forever tracker. 100% matches the game's own tracker."] =
 	"调整共享Forever追踪栏的大小。100%与游戏自身的追踪栏一致。"
 L["Search services and goods"] = "搜索服务和物品"
 L["Services"] = "服务"
-L["Shortest Path report"] = "Shortest Path报告"
+L["NoobQuest report"] = "NoobQuest报告"
 L["Show boats and zeppelins"] = "显示船只和飞艇"
 L["Show cast prompt"] = "显示施法提示" -- mt
 L["Show direction arrow"] = "显示方向箭头"
@@ -217,8 +217,8 @@ L["Show portals"] = "显示传送门"
 L["Show routes on the world map"] = "在世界地图上显示航线"
 L["Show the compass"] = "显示指南针"
 L["Show the flight to take"] = "显示要乘坐的航班"
-L["Show Shortest Path's arrow and the game's navigation marker. TomTom's arrow has its own settings."] =
-	"显示 Shortest Path 的箭头和游戏的导航标记。TomTom 的箭头有单独的设置。" -- mt
+L["Show NoobQuest's arrow and the game's navigation marker. TomTom's arrow has its own settings."] =
+	"显示 NoobQuest 的箭头和游戏的导航标记。TomTom 的箭头有单独的设置。" -- mt
 L["Show the time left under the compass"] = "在指南针下显示剩余时间"
 L["Show the way to your corpse"] = "显示前往尸体的路"
 L["Shows over the nameplate of the NPC a Nearby services journey walks to."] =
@@ -325,10 +325,10 @@ L["You are near the new flight master %s. Discover it before flying."] =
 L["Remind me about new flight masters"] = "提醒新的飞行管理员" -- mt
 L["Warns when a journey needs you to discover a flight master, and again when you are close."] =
 	"旅程需要你发现飞行管理员时提醒一次，靠近时再提醒一次。" -- mt
-L["/path issue - report a bug or request a feature with a ready-made GitHub issue link"] =
-	"/path issue - 通过现成的 GitHub 问题链接报告缺陷或请求功能"
-L["/path report - show a report to copy into a bug report"] =
-	"/path report - 显示可复制到缺陷报告中的报告"
+L["/nqnav issue - report a bug or request a feature with a ready-made GitHub issue link"] =
+	"/nqnav issue - 通过现成的 GitHub 问题链接报告缺陷或请求功能"
+L["/nqnav report - show a report to copy into a bug report"] =
+	"/nqnav report - 显示可复制到缺陷报告中的报告"
 L["Both"] = "两者" -- mt
 L["Local travel journal — approx. %d yd walked; %d journeys; %d transports; %d flights; %d portal legs."] =
 	"本地旅行日志 — 步行约%d码；%d次旅程；%d次交通；%d次飞行；%d段传送门。"
@@ -350,7 +350,7 @@ L["On by default. Records approximate walking distance, completed journeys and t
 	"默认开启。记录此角色的大致步行距离、已完成的旅程和观察到的交通工具使用情况。"
 L["World map filter menu test: %s. Type /reload to apply."] =
 	"世界地图过滤菜单测试：%s。输入 /reload 以应用。" -- mt
-L["Usage: /path menutest map, nearby, both or off"] = "用法：/path menutest map、nearby、both 或 off" -- mt
+L["Usage: /nqnav menutest map, nearby, both or off"] = "用法：/nqnav menutest map、nearby、both 或 off" -- mt
 
 L["Ask %s for a portal to %s"] = "请 %s 打开通往 %s 的传送门。"
 L["Ask a mage in my group for portals"] = "向我队伍中的法师请求传送门"
@@ -366,7 +366,7 @@ L["The mage can open a portal here."] = "法师可以在这里打开传送门。
 L["Thunder Bluff"] = "雷霆崖"
 L["Undercity"] = "幽暗城"
 
-L["Shortest Path Forever"] = "Shortest Path Forever"
+L["NoobQuest Navigation"] = "NoobQuest Navigation"
 L["Travel to my map pin"] = "前往我的地图标记"
 L["Travel to my tracked quest"] = "前往我追踪的任务"
 L["no map pin is set."] = "尚未设置地图标记。"
@@ -509,7 +509,7 @@ L["A recorded location is outside the walking map. The farming tour has stopped.
 	"一个已记录的位置位于步行地图之外。采集巡回已停止。" -- mt
 L["A recorded location could not be reached. The farming tour has stopped."] =
 	"无法到达一个已记录的位置。采集巡回已停止。" -- mt
-L["/path farm - choose recorded gathering locations"] = "/path farm - 选择已记录的采集位置" -- mt
+L["/nqnav farm - choose recorded gathering locations"] = "/nqnav farm - 选择已记录的采集位置" -- mt
 L["%d. %s (%.1f, %.1f)"] = "%d. %s (%.1f, %.1f)" -- mt
 L["A journey can have up to 64 stops."] = "一次旅程最多可有64个停靠点。" -- mt
 L["A stop could not be reached. Remove it or choose your own order."] =

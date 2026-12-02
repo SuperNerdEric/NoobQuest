@@ -5,7 +5,7 @@ if ns.broken then
 	return
 end
 
-local API = ShortestPathForever.API
+local API = NoobQuestNav.API
 local OWNER = "Zygor"
 
 -- Zygor's guide state is read only where its tables and values have the expected shape.

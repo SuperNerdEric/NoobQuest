@@ -47,7 +47,7 @@ local driver
 
 local function Driver()
 	if not driver then
-		driver = CreateFrame("Frame", "ShortestPathForeverFollowDriver", UIParent)
+		driver = CreateFrame("Frame", "NoobQuestNavFollowDriver", UIParent)
 		driver:SetScript("OnUpdate", function(_, elapsed)
 			ns.FollowTick(elapsed)
 		end)
