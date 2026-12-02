@@ -6040,5 +6040,21 @@
    }
   ],
   "steps": []
+ },
+ "89013,91608": {
+  "source": "User instruction 2026-12-02: click the wasp nests in the trees to get the Pellet Gun's aiming reticle; spot and time from the quest's Wild Honey objective data",
+  "replaces": [
+   "Wild Honey"
+  ],
+  "steps": [
+   {
+    "text": "Click wasp nests in trees to aim.",
+    "uiMap": 1447,
+    "x": 18.5,
+    "y": 54.0,
+    "minutes": 7.5,
+    "objName": "Wild Honey"
+   }
+  ]
  }
 }
