@@ -489,6 +489,13 @@ local want = last and last[23] and (last[23] - (ri > 1 and R[ri - 1][23] or 0))
 if want and not (cachedMin and math.abs(cachedMin - want) < 1) then
   fails[#fails+1] = "guide route: " .. tostring(cachedMin) .. " min left, want " .. tostring(want)
 end
+-- virtual list: a few dozen row frames however long the route; scrolling puts them on the lines in view
+local frames, lines, shown = UI.RouteRows()
+if frames > 40 or shown > frames then fails[#fails+1] = "virtual list: " .. frames .. " row frames for " .. lines .. " lines" end
+local _, _, shownMid, first, top = UI.RouteRows(20000)
+if not (first and first > 100 and top <= 20000 and shownMid > 10) then fails[#fails+1] = "scrolling: first line " .. tostring(first) .. " at " .. tostring(top) end
+if UI.RouteRows() > 40 then fails[#fails+1] = "scrolling created more row frames" end
+UI.RouteRows(0)
 G.mode = mode
 UI.ToggleRoute()
 if NoobQuestRoute:IsShown() then fails[#fails+1] = "toggle did not hide it" end

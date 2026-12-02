@@ -83,7 +83,10 @@ local function scrollArea(f, top, bottom, viewH, pad)
 	bar:SetThumbTexture(thumb)
 	bar:SetValueStep(1); bar:SetMinMaxValues(0, 0); bar:SetValue(0)
 	local range = 0
-	bar:SetScript("OnValueChanged", function(_, v) scroll:SetVerticalScroll(v) end)
+	bar:SetScript("OnValueChanged", function(_, v)
+		scroll:SetVerticalScroll(v)
+		if scroll.OnScrolled then scroll.OnScrolled(v) end   -- virtual lists move their rows onto the lines in view
+	end)
 	scroll:EnableMouseWheel(true)
 	scroll:SetScript("OnMouseWheel", function(_, delta)
 		bar:SetValue(math.max(0, math.min(range, (bar:GetValue() or 0) - delta * 48)))
@@ -442,15 +445,19 @@ end
 
 -- ------------------------------------------------------------------ full route window
 -- Every step still ahead in the route being followed, numbered, grouped under the zone it happens in, the current
--- step highlighted; quest names are links. The guide route can run to ~2000 steps: the whole list is laid out again
--- only when the route changes; otherwise every few seconds just the first lines are rewritten (objective counts).
-local rpanel, rscroll, rcontent, rsub
-local rrows = {}
+-- step highlighted, level-up markers where the route expects the next level; quest names are links.
+-- The list can run to ~2000 lines, so it is virtual: each line's text and height are worked out once when the route
+-- changes (ritems), and only the few row frames that fit in the window exist; scrolling moves them onto the lines
+-- in view. Between route changes, every few seconds just the first lines' texts are refreshed (objective counts).
+local rpanel, rscroll, rcontent, rsub, rmeasure
+local rrows, ritems = {}, {}
 local R_W, R_H, R_HEAD, R_PAD = 540, 620, 44, 14
 local R_CONTENT_W = R_W - 2 * R_PAD - 12
+local R_VIEW = R_H - R_HEAD - 10
+local R_TXT_W = R_CONTENT_W - 44
 local lastSig, lastBuilt = nil, 0
-local rlist, rstepRow, rminutes, rdings = {}, {}, nil, 0   -- the steps shown, and the row each one sits in
-local FRESH = 12                 -- lines rewritten in place between full rebuilds
+local rlist, rminutes, rdings, roff, rfirst = {}, nil, 0, 0, 1
+local FRESH = 12                 -- lines refreshed in place between full rebuilds
 
 local function stepText(i, s)
 	local verb, rest = EQ.Guide.Parts(s)
@@ -466,7 +473,7 @@ local function routeRow(i)
 	r.bg = r:CreateTexture(nil, "BACKGROUND"); r.bg:SetAllPoints(true)
 	r.num = text(r, "GameFontHighlightSmall", "RIGHT"); r.num:SetPoint("TOPLEFT", 0, -4); r.num:SetWidth(30)
 	r.num:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	r.txt = text(r, "GameFontHighlight"); r.txt:SetPoint("TOPLEFT", 38, -3); r.txt:SetWidth(R_CONTENT_W - 44)
+	r.txt = text(r, "GameFontHighlight"); r.txt:SetPoint("TOPLEFT", 38, -3); r.txt:SetWidth(R_TXT_W)
 	r.zone = text(r, "GameFontNormal"); r.zone:SetPoint("BOTTOMLEFT", 4, 5)
 	r.zone:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
 	r.line = tex(r, "ARTWORK", C.border); r.line:SetHeight(1)
@@ -475,6 +482,48 @@ local function routeRow(i)
 	r.bar:SetPoint("TOPLEFT", 0, 0); r.bar:SetPoint("BOTTOMLEFT", 0, 0); r.bar:Hide()
 	rrows[i] = r
 	return r
+end
+
+-- one line of the list onto a row frame: "zone" heading, "step" (numbered, striped / highlighted) or "ding" marker
+local function fillRow(r, it)
+	r.zone:SetShown(it.kind == "zone"); r.line:SetShown(it.kind == "zone"); r.bar:SetShown(it.kind == "ding")
+	if it.kind == "zone" then
+		r.num:SetText(""); r.txt:SetText(""); r.zone:SetText(it.text); r.bg:SetColorTexture(0, 0, 0, 0)
+		return
+	end
+	r.num:SetText(it.num and (it.num .. ".") or ""); r.txt:SetText(it.text)
+	if it.kind == "ding" then r.bg:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.16)
+	elseif it.num == 1 then r.bg:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.10)
+	elseif it.num % 2 == 0 then r.bg:SetColorTexture(1, 1, 1, 0.025)
+	else r.bg:SetColorTexture(0, 0, 0, 0) end
+end
+
+-- put row frames on the lines between the scroll offset and the bottom of the window
+local function renderRoute()
+	local off = roff or 0
+	local lo, hi = 1, #ritems
+	while lo < hi do   -- first line whose bottom is below the top of the view
+		local mid = math.floor((lo + hi) / 2)
+		local it = ritems[mid]
+		if it.top + it.h <= off then lo = mid + 1 else hi = mid end
+	end
+	local k = 0
+	rfirst = lo
+	for i = lo, #ritems do
+		local it = ritems[i]
+		if it.top >= off + R_VIEW then break end
+		k = k + 1
+		local r = routeRow(k)
+		fillRow(r, it)
+		r:ClearAllPoints(); r:SetPoint("TOPLEFT", rcontent, "TOPLEFT", 0, -it.top); r:SetHeight(it.h); r:Show()
+	end
+	for i = k + 1, #rrows do rrows[i]:Hide() end
+end
+
+-- height of a step line's text (wrapped to the row's width)
+local function textHeight(s)
+	rmeasure:SetText(s)
+	return math.max(rmeasure:GetStringHeight() or 0, 14) + 7
 end
 
 -- level the route expects after a step: the planner's projection on a live plan ([24]), the guide builder's
@@ -494,7 +543,8 @@ local function duration(min)
 	return math.floor(min / 60) .. " h " .. (min % 60) .. " min"
 end
 
--- refills the list; returns how many steps it shows and the minutes left (nil when the route has no timeline)
+-- refills the list; returns how many steps it shows, the minutes left (nil when the route has no timeline) and the
+-- number of level-ups marked
 function UI.UpdateRoute(force)
 	if not rpanel or not rpanel:IsShown() then return end
 	local G = EQ.Guide
@@ -503,7 +553,13 @@ function UI.UpdateRoute(force)
 	if not force and sig == lastSig then
 		if GetTime() - lastBuilt < 3 then return end
 		lastBuilt = GetTime()
-		for i = 1, math.min(FRESH, #rlist) do rstepRow[i].txt:SetText(stepText(i, rlist[i])) end
+		for _, it in ipairs(ritems) do   -- the first lines' texts (objective counts); heights stay
+			if it.num and it.kind == "step" then
+				if it.num > FRESH then break end
+				it.text = stepText(it.num, rlist[it.num])
+			end
+		end
+		renderRoute()
 		return #rlist, rminutes, rdings
 	end
 	lastSig, lastBuilt = sig, GetTime()
@@ -526,67 +582,47 @@ function UI.UpdateRoute(force)
 			if t then listT[#list] = t end
 		end
 	end
-	if G.mode == "cached" then   -- the guide route: from the end of the step before the current one
+	if cached then   -- the guide route: from the end of the step before the current one
 		local prev = EQ.Route[(EQ.char.routeIndex or 1) - 1]
 		startT = prev and tonumber(prev[23])
 	end
 	startT = startT or firstT   -- (live plan: the current step's own time is not counted)
 	local minutes = (lastT and startT) and math.max(0, lastT - startT) or nil
-	local y, n, lastZone = 0, 0, nil
+	local items, y, lastZone = {}, 0, nil
 	local level, dings = EQ.state.level or 1, 0
+	local function add(it) it.top = y; items[#items + 1] = it; y = y + it.h end
 	for i, s in ipairs(list) do
 		local zone = zoneName(s)
 		if zone and zone ~= lastZone then
-			n = n + 1
-			local r = routeRow(n)
-			r:ClearAllPoints(); r:SetPoint("TOPLEFT", 0, y); r:SetHeight(30)
-			r.num:SetText(""); r.txt:SetText(""); r.bg:SetColorTexture(0, 0, 0, 0); r.bar:Hide()
-			r.zone:SetText(zone:upper()); r.zone:Show(); r.line:Show(); r:Show()
-			y = y - 30
+			add({ kind = "zone", text = zone:upper(), h = 30 })
 			lastZone = zone
 		end
-		n = n + 1
-		local r = routeRow(n)
-		rstepRow[i] = r
-		r.zone:Hide(); r.line:Hide(); r.bar:Hide()
-		r.num:SetText(i .. ".")
-		r.txt:SetText(stepText(i, s))
-		if i == 1 then r.bg:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.10)
-		elseif i % 2 == 0 then r.bg:SetColorTexture(1, 1, 1, 0.025)
-		else r.bg:SetColorTexture(0, 0, 0, 0) end
-		local h = math.max(r.txt:GetStringHeight() or 0, 14) + 7
-		r:ClearAllPoints(); r:SetPoint("TOPLEFT", 0, y); r:SetHeight(h); r:Show()
-		y = y - h
+		local txt = stepText(i, s)
+		add({ kind = "step", num = i, text = txt, h = textHeight(txt) })
 		-- level-up marker after the step that should bring the next level
 		local lv = listLv[i]
 		if lv and math.floor(lv) > math.floor(level) then
 			local reached = math.floor(lv)
 			local first = math.floor(level) + 1
-			n = n + 1
-			local m = routeRow(n)
-			m.zone:Hide(); m.line:Hide(); m.num:SetText(""); m.bar:Show()
-			m.bg:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.16)
 			local when = (listT[i] and startT) and ("  |cff8a8c90about " .. duration(math.max(0, listT[i] - startT)) .. " from now|r") or ""
-			m.txt:SetText(ACCENT_HEX .. "Level " .. (reached > first and (first .. "-" .. reached) or reached) .. "|r" .. when)
-			m:ClearAllPoints(); m:SetPoint("TOPLEFT", 0, y); m:SetHeight(24); m:Show()
-			y = y - 24
+			add({ kind = "ding", h = 24,
+				text = ACCENT_HEX .. "Level " .. (reached > first and (first .. "-" .. reached) or reached) .. "|r" .. when })
 			dings = dings + (reached - first + 1)
 			level = lv
 		elseif lv and lv > level then
 			level = lv
 		end
 	end
-	for i = n + 1, #rrows do rrows[i]:Hide() end
-	rlist, rminutes = list, minutes
-	rscroll:SetContentHeight(math.max(1, 6 - y))
+	ritems, rlist, rminutes, rdings = items, list, minutes, dings
+	rscroll:SetContentHeight(math.max(1, y + 6))   -- (clamps the scroll offset, which re-renders)
+	renderRoute()
 	if #list == 0 then
 		rsub:SetText(EQ.Router.Busy() and "Planning your route..." or "No route yet - press Re-route")
 	else
 		rsub:SetText(#list .. " steps  -  " .. (minutes and ("about " .. duration(minutes) .. " left  -  ") or "")
 			.. (dings > 0 and (string.format("level %d at the end", math.floor(level)) .. "  -  ") or "")
-			.. (G.mode == "cached" and "guide route" or "live route"))
+			.. (cached and "guide route" or "live route"))
 	end
-	rdings = dings
 	return #list, minutes, dings
 end
 
@@ -601,9 +637,21 @@ local function buildRoute()
 	title:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r  |cff8a8c90Full route|r")
 	rsub = text(head, "GameFontHighlightSmall"); rsub:SetPoint("TOPLEFT", R_PAD, -26); rsub:SetWidth(R_W - 80)
 	rsub:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	rscroll, rcontent = scrollArea(rpanel, R_HEAD + 1, 8, R_H - R_HEAD - 10, R_PAD)
+	-- invisible twin of a row's text, to measure how tall each line wraps to
+	rmeasure = text(rpanel, "GameFontHighlight"); rmeasure:SetPoint("TOPLEFT", 0, 0); rmeasure:SetWidth(R_TXT_W)
+	rmeasure:SetAlpha(0)
+	rscroll, rcontent = scrollArea(rpanel, R_HEAD + 1, 8, R_VIEW, R_PAD)
 	rcontent:SetWidth(R_CONTENT_W)
+	rscroll.OnScrolled = function(v) roff = v; renderRoute() end
 	rpanel:SetScript("OnShow", function() UI.UpdateRoute(true) end)
+end
+
+-- (for the offline test) row frames in use, lines in the list and the first line in view, after scrolling to off
+function UI.RouteRows(off)
+	if off then roff = off; renderRoute() end
+	local shown = 0
+	for _, r in ipairs(rrows) do if r:IsShown() then shown = shown + 1 end end
+	return #rrows, #ritems, shown, rfirst, ritems[rfirst] and ritems[rfirst].top
 end
 
 function UI.ToggleRoute()
