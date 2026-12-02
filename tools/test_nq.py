@@ -229,6 +229,10 @@ for _, s in ipairs(NQ.Guide.steps or {}) do
       if not NQ.state.logDone[id] then for _, k in ipairs(q[18] or {}) do x = x + k[1] * NQ.MobXP(math.floor(lv), k[2]) end end
       lv = NQ.AddXP(lv, x)
     end
+  elseif t == S.OBJ and type(s[17]) == "table" then   -- reputation farm: its kills' XP (same as the planner's scan)
+    local rp, ml = NQ.Q[id] and NQ.Q[id][26], 0
+    for _, src in ipairs(type(rp) == "table" and rp[3] or {}) do if src[13] == s[17][3] then ml = math.floor((src[3] + src[4]) / 2) end end
+    lv = NQ.AddXP(lv, s[17][4] * NQ.MobXP(math.floor(lv), ml))
   elseif t == S.ABANDON then active[id] = nil
   elseif t == S.DUNGEON then for _, x in ipairs(type(s[12]) == "table" and s[12] or {}) do if NQ.Q[x] and NQ.Q[x][25] == 1 then done[x] = true; active[x] = nil end end end
 end
@@ -278,6 +282,9 @@ _links = L.execute('''
 local G, UI = NoobQuest.Guide, NoobQuest.UI
 local fails = {}
 local s = G.steps[1]
+for _, st in ipairs(G.steps) do   -- the first quest step (the plan may open with a flight path or hearth)
+  if (st[1] == NoobQuest.STEP.ACCEPT or st[1] == NoobQuest.STEP.OBJ or st[1] == NoobQuest.STEP.TURNIN) and NoobQuest.Q[st[2]] then s = st; break end
+end
 local verb, rest = G.Parts(s)
 if not (rest and rest:find("|Hquest:%d+:%-?%d+|h%[")) then fails[#fails+1] = "step text has no quest link: " .. tostring(rest) end
 if G.Plain(G.Describe(s)):find("|H", 1, true) then fails[#fails+1] = "Plain kept the link" end

@@ -192,7 +192,8 @@ local STAND = { -42000, -6000, -3000, 0, 3000, 9000, 21000, 42000, 43000 }
 local KILL_S = 30
 -- For a quest's reputation objective at level L: the cheapest safe way to reach the target standing.
 -- false = no reputation objective; nil = cannot be done (no source reaches it, or its monsters are above us);
--- else {kills, seconds, xp, faction, target, mob, point, sideFaction, sideLoss}. Picks the source with the best XP per second.
+-- else {kills, seconds, xp, faction, target, mob, ml, point, sideFaction, sideLoss} (ml = the monsters' level, for their
+-- XP at a projected level). Picks the source with the best XP per second.
 function R.RepPlan(q, L, above)
 	local rp = q[F.REP]
 	if not rp or rp == 0 then return false end
@@ -210,6 +211,7 @@ function R.RepPlan(q, L, above)
 			local rate = xp / secs
 			if not best or rate > best.rate or (rate == best.rate and secs < best.seconds) then
 				best = { kills = kills, seconds = secs, xp = xp, rate = rate, faction = rp[1], target = rp[2], mob = s[13], perKill = s[1] * mult,
+					ml = floor((s[3] + s[4]) / 2),
 					point = { s[5], s[6], s[7], s[8], s[9], s[10] }, sideFaction = s[11] or 0, sideLoss = (s[12] or 0) * -kills }
 			end
 		end
@@ -408,7 +410,7 @@ local function objStops(id, q, ref, out)
 	if rp and rp.kills > 0 then
 		local p = rp.point
 		out[#out + 1] = { "obj", id, W(p), rp.seconds, { p[1], p[2], p[3], p[4], p[5], p[6], rp.seconds, 0, 0, "", "", "" },
-			rep = { rp.faction, rp.target, rp.mob, rp.kills, rp.perKill } }
+			rep = { rp.faction, rp.target, rp.mob, rp.kills, rp.perKill }, repML = rp.ml }
 	end
 	return out
 end
@@ -574,7 +576,7 @@ local function insertStops(route, stops, pos, lo0, hi0)
 		end
 		if sp.note then st.note = sp.note end
 		if sp.byItem then st.byItem = sp.byItem end
-		if sp.rep then st.rep = sp.rep end
+		if sp.rep then st.rep, st.repML = sp.rep, sp.repML end
 		if sp[1] == "accept" then accAt = bestI end
 		table.insert(r, bestI, st); lo = bestI + 1; add = add + bestC
 		if hi then hi = hi + 1 end
@@ -912,6 +914,8 @@ function R.PlanWindow(state, rules, region, opts)
 					end
 				end
 			elseif st[1] == "accept" then used = used + 1
+			elseif st[1] == "obj" and st.rep then   -- reputation farm: its kills' XP
+				lv = NQ.AddXP(lv, st.rep[4] * NQ.MobXP(floor(lv), st.repML or 0))
 			elseif st[1] == "turnin" then
 				local q = Q[st[2]]
 				-- turn-in XP plus the quest's kill XP (about 40% of all XP: leaving it out made plans think we stay low)
@@ -960,6 +964,7 @@ function R.PlanWindow(state, rules, region, opts)
 		end
 		local rp = R.RepPlan(q, L, rules.above)
 		if rp == nil then return "rep" end           -- no safe way to reach the standing it needs
+		if rp and rp.seconds > (db.repMaxMin or 90) * 60 then return "replong" end   -- hours of one monster: opt-in only
 		if rp and (rp.sideLoss or 0) > 0 and repKeep[rp.sideFaction] and rp.sideFaction ~= rp.faction
 			and NQ.Rep(rp.sideFaction) - rp.sideLoss < repKeep[rp.sideFaction] then
 			return "repconflict"                       -- those kills would cost standing another quest in the log needs
@@ -1265,7 +1270,7 @@ function R.PlanWindow(state, rules, region, opts)
 	for id in pairs(state.log) do
 		if Q[id] and not planned[id] and not skipped[id] then
 			local u = unsafe[id]
-			R.dropped[#R.dropped + 1] = { id, (u == "hardcore" or u == "rep" or u == "repconflict" or u == "repneed") and u
+			R.dropped[#R.dropped + 1] = { id, (u == "hardcore" or u == "rep" or u == "repconflict" or u == "repneed" or u == "replong") and u
 				or u and "unsafe" or unplaceable[id] and "place" or "value" }
 		end
 	end
@@ -1358,7 +1363,9 @@ function R.Play(route, state, runQuests)
 		t = t + leg + st[4] - (1 - R.DANGER_REAL) * (st.danger or 0); pos = st[3]
 		local dxp = 0
 		local q = Q[st[2]]
-		if st[1] == "obj" and q and not st.rep and work[st[2]] then
+		if st[1] == "obj" and st.rep then   -- reputation farm: its kills' XP (the greedy values it the same way)
+			dxp = st.rep[4] * NQ.MobXP(floor(L), st.repML or 0)
+		elseif st[1] == "obj" and q and not st.rep and work[st[2]] then
 			local full = st.full or st[4]
 			dxp = killXP(q, st[2], L) * full / max(work[st[2]], 1) * (st.glued and st[4] / full or 1)
 		elseif st[1] == "turnin" and q then

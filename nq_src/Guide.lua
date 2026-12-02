@@ -527,8 +527,9 @@ function G.Replan()
 				if why == "place" then noplace[#noplace + 1] = questLink(id)
 				elseif why == "unsafe" then unsafe[#unsafe + 1] = questLink(id)
 				elseif why == "hardcore" then hardcore[#hardcore + 1] = questLink(id)
-				elseif why == "rep" or why == "repconflict" or why == "repneed" then
+				elseif why == "rep" or why == "repconflict" or why == "repneed" or why == "replong" then
 					rep[#rep + 1] = questLink(id) .. (why == "repconflict" and " (would cost reputation a quest in your log needs)"
+						or why == "replong" and " (reputation grind longer than your limit - Settings: 'Longest reputation grind')"
 						or why == "repneed" and " (reputation too low to continue)" or " (reputation out of reach safely)")
 				elseif NQ.DungeonChain[id] then dungeon[#dungeon + 1] = questLink(id)
 				else low[#low + 1] = questLink(id) end

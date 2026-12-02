@@ -197,7 +197,7 @@ function S.Build(opts)
 				local plan = R.RepPlan(q, state.level, NQ.db.above)
 				if plan and plan.xp then addXP(plan.xp) end
 				rep[rp[1]] = max(rep[rp[1]] or 0, rp[2])
-				if plan and (plan.sideFaction or 0) ~= 0 then rep[plan.sideFaction] = (rep[plan.sideFaction] or 0) + (plan.sideLoss or 0) end
+				if plan and (plan.sideFaction or 0) ~= 0 then rep[plan.sideFaction] = (rep[plan.sideFaction] or 0) - (plan.sideLoss or 0) end   -- sideLoss: standing lost
 			elseif kind == "buy" then
 				if p and p[8] then bags[p[8]] = (bags[p[8]] or 0) + (p[9] or 1) end
 			else
