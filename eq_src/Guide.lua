@@ -60,6 +60,21 @@ function G.ObjectSpots(s)
 	end
 end
 
+-- item an objective step is done with (a hand-written note step's useItem, or the objective's: tools/build_eq.py
+-- use_item): itemID, itemName - clicking the step's verb uses it
+function G.UseItem(s)
+	if not s or s[1] ~= STEP.OBJ then return nil end
+	local note = s[16] and EQ.Notes[s[2]] and EQ.Notes[s[2]].steps[s[16]]
+	if note then
+		if (note[13] or 0) ~= 0 then return note[13], note[14] end
+		return nil
+	end
+	local q = EQ.Q[s[2]]
+	for _, p in ipairs(q and q[F.OBJ] or {}) do
+		if p[12] == s[15] and (p[16] or 0) ~= 0 then return p[16], p[17] end
+	end
+end
+
 -- point the arrow at the nearest spawn of the step's object
 function G.NavigateNearest(s)
 	local spots, name = G.ObjectSpots(s)
