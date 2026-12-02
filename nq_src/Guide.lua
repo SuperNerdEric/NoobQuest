@@ -122,6 +122,8 @@ function G.Describe(s)
 		elseif q and NQ.HasBit(q[F.FLAGS], NQ.FLAG.escort) and not NQ.db.autoEscort then
 			extra = " |cffff8800- accept it yourself when your party is ready|r"   -- escorts start at once
 		end
+		local note = NQ.Notes[id]
+		if extra == "" and note and note.accept and note.accept ~= "" then extra = " - " .. note.accept end
 		return "Accept " .. questLink(id) .. extra
 	elseif t == STEP.OBJ then
 		local note = s[16] and NQ.Notes[id] and NQ.Notes[id].steps[s[16]]
