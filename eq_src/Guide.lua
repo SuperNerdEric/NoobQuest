@@ -9,6 +9,14 @@ EQ.Guide = G
 local F, STEP = EQ.F, EQ.STEP
 local floor, abs = math.floor, math.abs
 
+-- The navigation that draws the arrow, route lines and map/minimap pins: our embedded copy (NoobQuestNav), or the
+-- standalone ShortestPathForever while that is loaded (the embedded copy stands down then: only one may drive the
+-- game's map waypoint).
+function EQ.NavAPI()
+	local nav = rawget(_G, "NoobQuestNav") or rawget(_G, "ShortestPathForever")
+	return type(nav) == "table" and nav.API or nil
+end
+
 G.mode = "cached"     -- or "live"
 G.steps = {}          -- upcoming steps (index 1 = current)
 local lastNav
@@ -66,7 +74,7 @@ function G.NavigateNearest(s)
 		end
 	end
 	best = best or spots[1]
-	local api = NoobQuestNav and NoobQuestNav.API
+	local api = EQ.NavAPI()
 	if api and api.Navigate and not InCombatLockdown() then
 		pcall(api.Navigate, "NoobQuest", best[1], best[2] / 100, best[3] / 100, tostring(name))
 		EQ.Print("arrow: nearest " .. tostring(name) .. string.format(" (%.0f yd)", math.sqrt(bd or 0)))
@@ -318,7 +326,7 @@ end
 local prefetched
 local function prefetch()
 	local s = G.steps[1]
-	local api = NoobQuestNav and NoobQuestNav.API
+	local api = EQ.NavAPI()
 	if not s or s[3] == 0 or not (api and api.PlanRoute and api.JourneyState) or InCombatLockdown() then return end
 	local nxt
 	for k = 2, #G.steps do
@@ -342,7 +350,7 @@ local function navigate()
 	local s = G.steps[1]
 	if not s or not EQ.db.autoNav or s[3] == 0 then return end
 	local key = s[1] .. ":" .. s[2] .. ":" .. s[3] .. ":" .. s[4] .. ":" .. s[5]
-	local api = NoobQuestNav and NoobQuestNav.API
+	local api = EQ.NavAPI()
 	if key == lastNav then
 		-- ours, but gone for a reason other than arriving (another addon took it, or a failed search): send it again
 		if api and api.CurrentStop and api.Ended and not InCombatLockdown() then
@@ -377,7 +385,7 @@ local function nearestNode(place)
 end
 
 function G.FlightLine()
-	local api = NoobQuestNav and NoobQuestNav.API
+	local api = EQ.NavAPI()
 	if not (api and api.Journey) or not G.steps[1] then return nil end
 	local ok, j = pcall(api.Journey)
 	if not ok or type(j) ~= "table" or j.owner ~= "NoobQuest" then return nil end
