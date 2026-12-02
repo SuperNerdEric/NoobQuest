@@ -328,71 +328,317 @@ function UI.ToggleQuests()
 end
 
 -- ------------------------------------------------------------------ settings window
+-- A flat, nearly opaque window: header (drag to move, X to close), the settings grouped in sections inside a
+-- scrolling area with its own thin scroll bar, and a footer with Apply / Defaults / Close. Built only from plain
+-- colour textures and the game's fonts (no art files).
 local settings
-local SLIDERS = {
-	{ "above", "Monsters may be above me by", 0, 3, 1 },
-	{ "below", "Monsters at most this far below me", 2, 15, 1 },
-	{ "guard", "Count monsters within (yards) of objectives", 0, 40, 5 },
-	{ "preferLo", "Preferred band: from this many below", 0, 6, 1 },
-	{ "preferHi", "Preferred band: to this many below", 0, 8, 1 },
-	{ "lookahead", "Plan ahead (quests)", 20, 300, 10 },
-	{ "horizon", "Plan at most (minutes)", 60, 1440, 60 },
-	{ "minVsGrind", "Skip quests paying under this % of grinding XP/min", 0, 100, 5 },
-	{ "avoidDanger", "Avoid dangerous areas (0 off, 1 light, 2 medium, 3 strong)", 0, 3, 1 },
-	{ "homeUntil", "Stay in safe nearby zones until level", 0, 20, 1 },
-	{ "safeMargin", "Safe zone: minimum level at most mine +", 0, 10, 1 },
-	{ "logcap", "Quest log size (abandon suggestions when full)", 5, 40, 1 },
-	{ "maxSteps", "Steps shown", 3, 10, 1 },
+local WHITE = "Interface\\Buttons\\WHITE8X8"
+local C = {
+	bg = { 0.067, 0.071, 0.078, 0.97 }, header = { 0.094, 0.098, 0.110, 1 }, border = { 0.20, 0.21, 0.23, 1 },
+	row = { 1, 1, 1, 0.035 }, track = { 0.20, 0.21, 0.23, 1 }, knobOff = { 0.55, 0.56, 0.58, 1 },
+	accent = { 1.00, 0.76, 0.25, 1 }, dim = { 0.60, 0.61, 0.64 }, button = { 0.14, 0.145, 0.16, 1 },
 }
-local CHECKS = {
-	{ "loosen", "Loosen rules before grinding" },
-	{ "autoQuests", "Accept and turn in quests automatically (hold Ctrl to pause)" },
-	{ "autoEscort", "Also accept escort quests automatically" },
-	{ "includeElite", "Include elite/group quests (elite targets, elite packs or bosses near objectives)" },
-	{ "includeDungeons", "Include dungeon quests (one run does all of a dungeon's quests; /reload for the guide route)" },
-	{ "useCached", "Follow the precomputed route when it fits" },
-	{ "autoNav", "Point the navigation arrow at the current step" },
+local ACCENT_HEX = "|cffffc240"
+local SET_W, SET_H, HEAD_H, FOOT_H, PAD = 500, 580, 40, 46, 14
+local CONTENT_W = SET_W - 2 * PAD - 12        -- room for the scroll bar on the right
+local VIEW_H = SET_H - HEAD_H - FOOT_H - 2    -- visible height of the scrolling area
+
+local function hours(v) return v % 60 == 0 and (v / 60 .. " h") or (v .. " min") end
+local DANGER = { [0] = "Off", "Light", "Medium", "Strong" }
+-- { key, label, description, min, max, step, format(v) }  /  { key, label, description } for on/off switches
+local SECTIONS = {
+	{ "Monsters", {
+		{ "above", "Highest monster level", "How many levels above you a quest's monsters may be.", 0, 3, 1, function(v) return "+" .. v end },
+		{ "below", "Lowest monster level", "Monsters further below you than this are not worth the trip.", 2, 15, 1, function(v) return "-" .. v end },
+		{ "preferLo", "Favoured band: from", "Prefer quests whose monsters are at least this many levels below you.", 0, 6, 1, function(v) return "-" .. v end },
+		{ "preferHi", "Favoured band: to", "... and at most this many levels below you.", 0, 8, 1, function(v) return "-" .. v end },
+		{ "guard", "Objective radius", "Hostile monsters this close to an objective count as fights.", 0, 40, 5, function(v) return v .. " yd" end },
+		{ "includeElite", "Elite and group quests", "Elite targets, elite packs or bosses near the objectives." },
+		{ "includeDungeons", "Dungeon quests", "One run does all of a dungeon's quests. /reload to load the guide route." },
+	} },
+	{ "Safety", {
+		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of monsters 3+ levels above you and near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
+		{ "homeUntil", "Stay in safe zones until level", "Below this level, quest in nearby low zones first (no zeppelins).", 0, 20, 1, function(v) return v == 0 and "Off" or tostring(v) end },
+		{ "safeMargin", "Safe zone margin", "A zone is safe when its minimum level is at most yours plus this.", 0, 10, 1, function(v) return "+" .. v end },
+	} },
+	{ "Planning", {
+		{ "lookahead", "Plan ahead", "How many quests the plan looks ahead.", 20, 300, 10, function(v) return v .. " quests" end },
+		{ "horizon", "Plan at most", "The plan stops here even with fewer quests.", 60, 1440, 60, hours },
+		{ "minVsGrind", "Minimum quest value", "Skip quests paying under this share of grinding XP per minute.", 0, 100, 5, function(v) return v .. "%" end },
+		{ "logcap", "Quest log size", "Abandon suggestions start when the log is this full.", 5, 40, 1, tostring },
+		{ "loosen", "Loosen rules before grinding", "Widen the level band and radius before falling back to grinding." },
+		{ "useCached", "Follow the precomputed route", "Use the built-in route while it fits; re-route otherwise." },
+	} },
+	{ "Automation", {
+		{ "autoQuests", "Accept and turn in automatically", "Hold Ctrl at the quest giver to pause it." },
+		{ "autoEscort", "Also accept escort quests", "Escorts start at once - only when your party is ready." },
+		{ "autoNav", "Navigation arrow", "Point the navigation arrow at the current step." },
+	} },
+	{ "Display", {
+		{ "maxSteps", "Steps shown", "Steps listed in the NoobQuest window.", 3, 10, 1, tostring },
+	} },
 }
 
-local function buildSettings()
-	settings = panel("NoobQuestSettings", 360, 120 + #SLIDERS * 44 + #CHECKS * 26)
-	if not restorePos(settings) then settings:SetPoint("CENTER") end
-	settings:SetFrameStrata("DIALOG")
-	settings:Hide()   -- new frames start shown; the toggle shows it
-	local t = text(settings, "GameFontNormal"); t:SetPoint("TOPLEFT", 12, -10); t:SetText("NoobQuest settings")
-	local y = -40
-	for _, def in ipairs(SLIDERS) do
-		local key, label, lo, hi, step = def[1], def[2], def[3], def[4], def[5]
-		local fs = text(settings); fs:SetPoint("TOPLEFT", 14, y); fs:SetWidth(330)
-		local s = CreateFrame("Slider", nil, settings, "OptionsSliderTemplate")
-		s:SetPoint("TOPLEFT", 16, y - 16); s:SetWidth(300)
-		s:SetMinMaxValues(lo, hi); s:SetValueStep(step); s:SetObeyStepOnDrag(true)
-		s:SetValue(EQ.db[key])
-		local function label2(v) fs:SetText(label .. ": |cffffff00" .. v .. "|r") end
-		label2(EQ.db[key])
-		s:SetScript("OnValueChanged", function(_, v)
-			v = math.floor(v + 0.5); EQ.db[key] = v; label2(v)
+local function tex(parent, layer, color)
+	local t = parent:CreateTexture(nil, layer or "BACKGROUND")
+	t:SetColorTexture(color[1], color[2], color[3], color[4] or 1)
+	return t
+end
+
+local function flatBackdrop(f, bg, border)
+	f:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
+	f:SetBackdropColor(bg[1], bg[2], bg[3], bg[4] or 1)
+	f:SetBackdropBorderColor(border[1], border[2], border[3], border[4] or 1)
+end
+
+local function flatButton(parent, label, w, primary, onClick)
+	local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+	b:SetSize(w, 26)
+	flatBackdrop(b, primary and C.accent or C.button, primary and C.accent or C.border)
+	local fs = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	fs:SetPoint("CENTER"); fs:SetText(label)
+	if primary then fs:SetTextColor(0.08, 0.08, 0.08) end
+	local hl = b:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(true); hl:SetColorTexture(1, 1, 1, 0.12)
+	b:SetScript("OnClick", onClick)
+	return b
+end
+
+-- on/off switch: grey track with the knob left, accent track with the knob right
+local function switch(parent, onToggle)
+	local s = CreateFrame("Button", nil, parent)
+	s:SetSize(36, 18)
+	s.track = tex(s, "ARTWORK", C.track); s.track:SetAllPoints(true)
+	s.knob = tex(s, "OVERLAY", C.knobOff); s.knob:SetSize(14, 14)
+	function s.Set(_, on)
+		s.on = on and true or false
+		local c = s.on and C.accent or C.track
+		s.track:SetColorTexture(c[1], c[2], c[3], 1)
+		s.knob:ClearAllPoints()
+		if s.on then s.knob:SetPoint("RIGHT", -2, 0); s.knob:SetColorTexture(1, 1, 1, 1)
+		else s.knob:SetPoint("LEFT", 2, 0); s.knob:SetColorTexture(C.knobOff[1], C.knobOff[2], C.knobOff[3], 1) end
+	end
+	s:SetScript("OnClick", function() s:Set(not s.on); onToggle(s.on) end)
+	return s
+end
+
+-- flat horizontal slider: thin track, accent fill up to the thumb, small accent thumb
+local function flatSlider(parent, lo, hi, step, onChange)
+	local s = CreateFrame("Slider", nil, parent)
+	s:SetOrientation("HORIZONTAL"); s:SetSize(150, 16)
+	s:SetMinMaxValues(lo, hi); s:SetValueStep(step); s:SetObeyStepOnDrag(true)
+	local track = tex(s, "BACKGROUND", C.track)
+	track:SetPoint("LEFT", 0, 0); track:SetPoint("RIGHT", 0, 0); track:SetHeight(4)
+	local thumb = tex(s, "OVERLAY", C.accent); thumb:SetSize(8, 16)
+	s:SetThumbTexture(thumb)
+	local fill = tex(s, "ARTWORK", C.accent)
+	fill:SetAlpha(0.55); fill:SetHeight(4)
+	fill:SetPoint("LEFT", track, "LEFT"); fill:SetPoint("RIGHT", thumb, "CENTER")
+	s:SetScript("OnValueChanged", function(_, v) onChange(math.floor(v / step + 0.5) * step) end)
+	return s
+end
+
+-- one setting: label and its control on the first line, a grey description under it; returns the row height
+local function settingRow(content, y, def, controls)
+	local key, label, desc = def[1], def[2], def[3]
+	local row = CreateFrame("Frame", nil, content)
+	row:SetPoint("TOPLEFT", 0, y); row:SetWidth(CONTENT_W)
+	local hl = row:CreateTexture(nil, "BACKGROUND"); hl:SetAllPoints(true); hl:SetColorTexture(C.row[1], C.row[2], C.row[3], C.row[4]); hl:Hide()
+	row:SetScript("OnEnter", function() hl:Show() end); row:SetScript("OnLeave", function() hl:Hide() end)
+	row:EnableMouse(true)
+	local fs = text(row, "GameFontHighlight"); fs:SetPoint("TOPLEFT", 10, -8); fs:SetWidth(def[4] and CONTENT_W - 250 or CONTENT_W - 80); fs:SetText(label)
+	local d = text(row, "GameFontHighlightSmall"); d:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	d:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", 0, -3); d:SetWidth(CONTENT_W - 20); d:SetText(desc)
+	local h = 8 + math.max(fs:GetStringHeight() or 0, 16) + 3 + math.max(d:GetStringHeight() or 0, 11) + 9
+	row:SetHeight(h)
+	if def[4] then
+		local fmt, step = def[7], def[6]
+		local value = text(row, "GameFontHighlight", "RIGHT"); value:SetWidth(70)
+		value:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -8); value:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
+		local s = flatSlider(row, def[4], def[5], step, function(v)
+			EQ.db[key] = v; value:SetText(fmt(v))
 		end)
-		y = y - 44
+		s:SetPoint("RIGHT", value, "LEFT", -10, 0)
+		controls[#controls + 1] = function() s:SetValue(EQ.db[key]); value:SetText(fmt(EQ.db[key])) end
+	else
+		local sw = switch(row, function(on) EQ.db[key] = on end)
+		sw:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -7)
+		row:SetScript("OnMouseUp", function() sw:Click() end)   -- the whole row flips the switch
+		controls[#controls + 1] = function() sw:Set(EQ.db[key]) end
 	end
-	for _, def in ipairs(CHECKS) do
-		local key, label = def[1], def[2]
-		local c = CreateFrame("CheckButton", nil, settings, "UICheckButtonTemplate")
-		c:SetPoint("TOPLEFT", 12, y); c:SetSize(24, 24)
-		c:SetChecked(EQ.db[key])
-		local fs = text(settings); fs:SetPoint("LEFT", c, "RIGHT", 4, 0); fs:SetText(label)
-		c:SetScript("OnClick", function(self) EQ.db[key] = self:GetChecked() and true or false end)
-		y = y - 26
+	return h
+end
+
+local function sectionHeader(content, y, title)
+	local fs = text(content, "GameFontNormal"); fs:SetPoint("TOPLEFT", 4, y - 14)
+	fs:SetText(title:upper()); fs:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
+	local line = tex(content, "ARTWORK", C.border); line:SetHeight(1)
+	line:SetPoint("LEFT", fs, "RIGHT", 8, 0); line:SetPoint("RIGHT", content, "RIGHT", -4, 0)
+	return 34
+end
+
+-- thin vertical scroll bar beside a scroll frame; hidden when everything fits
+local function scrollBar(parent, scroll, contentH)
+	local range = math.max(0, contentH - VIEW_H)
+	local bar = CreateFrame("Slider", nil, parent)
+	bar:SetOrientation("VERTICAL"); bar:SetWidth(6)
+	bar:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -PAD + 4, -(HEAD_H + 8))
+	bar:SetPoint("BOTTOMRIGHT", parent, "BOTTOMRIGHT", -PAD + 4, FOOT_H + 8)
+	local track = tex(bar, "BACKGROUND", C.track); track:SetAllPoints(true); track:SetAlpha(0.6)
+	local thumb = tex(bar, "OVERLAY", C.accent); thumb:SetAlpha(0.8)
+	thumb:SetSize(6, math.max(28, (VIEW_H - 16) * VIEW_H / math.max(contentH, 1)))
+	bar:SetThumbTexture(thumb)
+	bar:SetMinMaxValues(0, range); bar:SetValueStep(1); bar:SetValue(0)
+	bar:SetScript("OnValueChanged", function(_, v) scroll:SetVerticalScroll(v) end)
+	scroll:EnableMouseWheel(true)
+	scroll:SetScript("OnMouseWheel", function(_, delta)
+		bar:SetValue(math.max(0, math.min(range, (bar:GetValue() or 0) - delta * 48)))
+	end)
+	if range <= 0 then bar:Hide() end
+	return bar
+end
+
+local controls = {}
+local function refreshSettings() for _, f in ipairs(controls) do f() end end
+
+local function buildSettings()
+	settings = CreateFrame("Frame", "NoobQuestSettings", UIParent, "BackdropTemplate")
+	settings:SetSize(SET_W, SET_H)
+	flatBackdrop(settings, C.bg, C.border)
+	settings:SetMovable(true); settings:EnableMouse(true); settings:SetClampedToScreen(true)
+	settings:SetFrameStrata("DIALOG")
+	if not restorePos(settings) then settings:SetPoint("CENTER") end
+	settings:Hide()   -- new frames start shown; the toggle shows it
+	if UISpecialFrames then tinsert(UISpecialFrames, "NoobQuestSettings") end   -- Escape closes it
+
+	-- header: drag handle, branded title, close X
+	local head = CreateFrame("Frame", nil, settings)
+	head:SetPoint("TOPLEFT", 1, -1); head:SetPoint("TOPRIGHT", -1, -1); head:SetHeight(HEAD_H)
+	tex(head, "BACKGROUND", C.header):SetAllPoints(true)
+	local sep = tex(head, "ARTWORK", C.accent); sep:SetHeight(1); sep:SetAlpha(0.7)
+	sep:SetPoint("BOTTOMLEFT", 0, 0); sep:SetPoint("BOTTOMRIGHT", 0, 0)
+	head:EnableMouse(true); head:RegisterForDrag("LeftButton")
+	head:SetScript("OnDragStart", function() settings:StartMoving() end)
+	head:SetScript("OnDragStop", function() settings:StopMovingOrSizing(); UI.SavePos(settings) end)
+	local title = text(head, "GameFontNormalLarge"); title:SetPoint("LEFT", PAD, 0)
+	title:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r  |cff8a8c90Settings|r")
+	local x = CreateFrame("Button", nil, head)
+	x:SetSize(HEAD_H - 8, HEAD_H - 8); x:SetPoint("RIGHT", -6, 0)
+	local xs = x:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge"); xs:SetPoint("CENTER"); xs:SetText("x")
+	xs:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	local xhl = x:CreateTexture(nil, "HIGHLIGHT"); xhl:SetAllPoints(true); xhl:SetColorTexture(1, 1, 1, 0.08)
+	x:SetScript("OnEnter", function() xs:SetTextColor(1, 1, 1) end)
+	x:SetScript("OnLeave", function() xs:SetTextColor(C.dim[1], C.dim[2], C.dim[3]) end)
+	x:SetScript("OnClick", function() settings:Hide() end)
+
+	-- scrolling body
+	local scroll = CreateFrame("ScrollFrame", nil, settings)
+	scroll:SetPoint("TOPLEFT", PAD, -(HEAD_H + 1)); scroll:SetPoint("BOTTOMRIGHT", -(PAD + 12), FOOT_H + 1)
+	local content = CreateFrame("Frame", nil, scroll)
+	content:SetWidth(CONTENT_W)
+	scroll:SetScrollChild(content)
+	local y = 0
+	for _, sec in ipairs(SECTIONS) do
+		y = y - sectionHeader(content, y, sec[1])
+		for _, def in ipairs(sec[2]) do y = y - settingRow(content, y, def, controls) end
+		y = y - 6
 	end
-	local apply = button(settings, "Apply and re-route", 140, function() settings:Hide(); EQ.Guide.ForceReroute() end)
-	apply:SetPoint("BOTTOMLEFT", 12, 10)
-	local close = button(settings, "Close", 70, function() settings:Hide() end)
-	close:SetPoint("BOTTOMRIGHT", -12, 10)
+	local contentH = 8 - y
+	content:SetHeight(contentH)
+	scrollBar(settings, scroll, contentH)
+
+	-- footer
+	local foot = CreateFrame("Frame", nil, settings)
+	foot:SetPoint("BOTTOMLEFT", 1, 1); foot:SetPoint("BOTTOMRIGHT", -1, 1); foot:SetHeight(FOOT_H)
+	tex(foot, "BACKGROUND", C.header):SetAllPoints(true)
+	local fsep = tex(foot, "ARTWORK", C.border); fsep:SetHeight(1)
+	fsep:SetPoint("TOPLEFT", 0, 0); fsep:SetPoint("TOPRIGHT", 0, 0)
+	local apply = flatButton(foot, "Apply and re-route", 160, true, function() settings:Hide(); EQ.Guide.ForceReroute() end)
+	apply:SetPoint("LEFT", PAD, 0)
+	local close = flatButton(foot, "Close", 80, false, function() settings:Hide() end)
+	close:SetPoint("RIGHT", -PAD, 0)
+	local defaults = flatButton(foot, "Defaults", 90, false, function()
+		for _, sec in ipairs(SECTIONS) do
+			for _, def in ipairs(sec[2]) do EQ.db[def[1]] = EQ.defaults[def[1]] end
+		end
+		refreshSettings()
+	end)
+	defaults:SetPoint("RIGHT", close, "LEFT", -8, 0)
+
+	settings:SetScript("OnShow", refreshSettings)   -- values may have changed (slash commands, other characters)
+	refreshSettings()
+end
+
+function UI.ShowSettings()
+	if not settings then buildSettings() end
+	settings:Show()
 end
 
 function UI.ToggleSettings()
 	if not settings then buildSettings() end
 	if settings:IsShown() then settings:Hide() else settings:Show() end
+end
+
+-- ------------------------------------------------------------------ Escape menu button
+-- A "NoobQuest" button in the game menu under Options / Shop (under EllesmereUI's buttons when that addon put
+-- some there). Our own button parented to the menu, never one of Blizzard's pooled buttons (those run Logout/Quit
+-- and must stay untainted); after every layout the buttons below ours move down and the menu grows to fit.
+local menuBtn, menuBase, menuSet
+local MENU_EXTRA = 40
+local function layoutMenuButton()
+	local gm = GameMenuFrame
+	if InCombatLockdown() then menuBtn:Hide(); return end
+	local anchor
+	for b in gm.buttonPool:EnumerateActive() do
+		local t = b:GetText()
+		if t == BLIZZARD_STORE then anchor = b; break
+		elseif t == GAMEMENU_OPTIONS then anchor = b end
+	end
+	if not anchor or not anchor.layoutIndex then menuBtn:Hide(); return end
+	local below, gap = anchor, -12
+	for _, name in ipairs({ "EllesmereUI_UnlockMenuButton", "EllesmereUI_GameMenuButton" }) do
+		local e = _G[name]
+		if e and e:IsShown() and e:GetParent() == gm then below, gap = e, -4; break end
+	end
+	menuBtn:SetSize(anchor:GetWidth(), anchor:GetHeight())
+	-- match the look of the menu's own buttons (skinned flat by a UI addon, or Blizzard's red ones)
+	local flat = type(anchor.Left) == "table" and anchor.Left:GetAlpha() == 0
+	for _, k in ipairs({ "Left", "Middle", "Right" }) do if type(menuBtn[k]) == "table" then menuBtn[k]:SetAlpha(flat and 0 or 1) end end
+	if flat then menuBtn.flatBg:Show() else menuBtn.flatBg:Hide() end
+	local afs, ofs = anchor:GetFontString(), menuBtn:GetFontString()
+	if afs and ofs then
+		local font, size, flags = afs:GetFont()
+		if font then ofs:SetFont(font, size, flags or "") end
+	end
+	menuBtn:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r")
+	menuBtn:ClearAllPoints(); menuBtn:SetPoint("TOP", below, "BOTTOM", 0, gap)
+	menuBtn:Show()
+	for b in gm.buttonPool:EnumerateActive() do
+		if b.layoutIndex and b.layoutIndex > anchor.layoutIndex then
+			local p, rel, rp, px, py = b:GetPoint(1)
+			if p then b:ClearAllPoints(); b:SetPoint(p, rel, rp, px, (py or 0) - MENU_EXTRA) end
+		end
+	end
+	-- grow by our row once per layout, whether or not the layout itself reset the height
+	local h = gm:GetHeight()
+	if menuSet and math.abs(h - menuSet) < 0.5 then h = menuBase end
+	menuBase, menuSet = h, h + MENU_EXTRA
+	gm:SetHeight(menuSet)
+end
+
+function UI.AddMenuButton()
+	local gm = GameMenuFrame
+	if menuBtn or not gm or not gm.buttonPool or not gm.Layout then return end
+	menuBtn = CreateFrame("Button", "NoobQuestGameMenuButton", gm, "MainMenuFrameButtonTemplate")
+	menuBtn:SetSize(200, 36)
+	menuBtn.flatBg = menuBtn:CreateTexture(nil, "BACKGROUND")
+	menuBtn.flatBg:SetPoint("TOPLEFT", 2, -2); menuBtn.flatBg:SetPoint("BOTTOMRIGHT", -2, 2)
+	menuBtn.flatBg:SetColorTexture(0.1, 0.1, 0.1, 0.8); menuBtn.flatBg:Hide()
+	menuBtn:SetScript("OnClick", function()
+		HideUIPanel(gm)
+		UI.ShowSettings()
+	end)
+	menuBtn:Hide()
+	hooksecurefunc(gm, "Layout", layoutMenuButton)
 end
 
 -- ------------------------------------------------------------------ slash commands
@@ -423,7 +669,7 @@ local function buildOptionsPage()
 		"(/eq is the game's own shortcut for /equip, so it cannot open NoobQuest.)")
 	local b1 = button(o, "Show / hide the NoobQuest window", 240, function() UI.Toggle() end)
 	b1:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -16)
-	local b2 = button(o, "Open NoobQuest settings", 240, function() UI.ToggleSettings() end)
+	local b2 = button(o, "Open NoobQuest settings", 240, function() UI.ShowSettings() end)
 	b2:SetPoint("TOPLEFT", b1, "BOTTOMLEFT", 0, -8)
 	local b3 = button(o, "Re-route now", 240, function() EQ.Guide.ForceReroute() end)
 	b3:SetPoint("TOPLEFT", b2, "BOTTOMLEFT", 0, -8)
@@ -444,6 +690,7 @@ f:SetScript("OnEvent", function()
 	if not EQ.db then return end
 	if not warned then
 		warned = true
+		C_Timer.After(0, UI.AddMenuButton)   -- after other addons' PLAYER_LOGIN game-menu hooks (EllesmereUI), so ours runs last
 		-- tell the player if a built-in (secure) command shadows one of ours
 		for _, cmd in ipairs(SLASHES) do
 			local ok, taken = pcall(IsSecureCmd, cmd)
