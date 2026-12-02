@@ -688,13 +688,20 @@ local CONTENT_W = SET_W - 2 * PAD - 12        -- room for the scroll bar on the 
 local VIEW_H = SET_H - HEAD_H - FOOT_H - 2    -- visible height of the scrolling area
 
 local DANGER = { [0] = "Off", "Light", "Medium", "Strong" }
--- { key, label, description, min, max, step, format(v) }  /  { key, label, description } for on/off switches
+-- { key, label, description, min, max, step, format(v) }  /  { key, label, description } for on/off switches  /
+-- { key, label, description, range = { min, max, lo = {min, max}, hi = {min, max}, keys, get(db), set(db, lo, hi) } }
+-- for a level range (two thumbs on one track)
 local SECTIONS = {
 	{ "Monsters", {
-		{ "above", "Highest monster level", "The highest a quest's monsters may be, relative to your level (-3 to +3).", -3, 3, 1, function(v) return v >= 0 and "+" .. v or tostring(v) end },
-		{ "below", "Lowest monster level", "Monsters further below you than this are not worth the trip.", 2, 15, 1, function(v) return "-" .. v end },
-		{ "preferLo", "Favoured band: from", "Prefer quests whose monsters are at least this many levels below you.", 0, 6, 1, function(v) return "-" .. v end },
-		{ "preferHi", "Favoured band: to", "... and at most this many levels below you.", 0, 8, 1, function(v) return "-" .. v end },
+		-- level ranges: one track, two thumbs, monster level relative to yours (left = further below you)
+		{ "below", "Allowed monster levels", "Quests whose monsters fall outside this range are skipped.", range = {
+			min = -15, max = 3, lo = { -15, -2 }, hi = { -3, 3 }, keys = { "below", "above" },
+			get = function(db) return -db.below, db.above end,
+			set = function(db, lo, hi) db.below, db.above = -lo, hi end } },
+		{ "preferHi", "Favoured monster levels", "Quests whose monsters fall in this range get a bonus.", range = {
+			min = -8, max = 0, lo = { -8, 0 }, hi = { -6, 0 }, keys = { "preferHi", "preferLo" },
+			get = function(db) return -db.preferHi, -db.preferLo end,
+			set = function(db, lo, hi) db.preferHi, db.preferLo = -lo, -hi end } },
 		{ "guard", "Objective radius", "Hostile monsters this close to an objective count as fights.", 0, 40, 5, function(v) return v .. " yd" end },
 		{ "includeElite", "Elite and group quests", "Elite targets, elite packs or bosses near the objectives." },
 		{ "includeDungeons", "Dungeon quests", "One run does all of a dungeon's quests. /reload to load the guide route." },
@@ -755,6 +762,64 @@ local function flatSlider(parent, lo, hi, step, onChange)
 	return s
 end
 
+-- flat range slider: one track, two thumbs that cannot cross, accent fill between them, a dim tick at 0 (your
+-- level). A press grabs the nearer thumb (on a tie: the one the drag first moves toward) and drags it; each thumb
+-- also keeps to its own limits (r.lo, r.hi). onChange(lo, hi) on every change.
+local RANGE_W, THUMB_W = 200, 8
+local function rangeSlider(parent, r, onChange)
+	local s = CreateFrame("Frame", nil, parent)
+	s:SetSize(RANGE_W, 16); s:EnableMouse(true)
+	local track = tex(s, "BACKGROUND", C.track)
+	track:SetPoint("LEFT", 0, 0); track:SetPoint("RIGHT", 0, 0); track:SetHeight(4)
+	local span, usable = r.max - r.min, RANGE_W - THUMB_W
+	if r.min < 0 and r.max > 0 then   -- 0 inside the track: mark it
+		local tick = tex(s, "BORDER", C.dim); tick:SetSize(1, 10)
+		tick:SetPoint("CENTER", s, "LEFT", THUMB_W / 2 + (0 - r.min) / span * usable, 0)
+	end
+	local thumbs = { tex(s, "OVERLAY", C.accent), tex(s, "OVERLAY", C.accent) }
+	for _, t in ipairs(thumbs) do t:SetSize(THUMB_W, 16) end
+	local fill = tex(s, "ARTWORK", C.accent)
+	fill:SetAlpha(0.55); fill:SetHeight(4)
+	fill:SetPoint("LEFT", thumbs[1], "CENTER"); fill:SetPoint("RIGHT", thumbs[2], "CENTER")
+	local vals = { r.min, r.max }
+	local function place()
+		for i, t in ipairs(thumbs) do
+			t:ClearAllPoints(); t:SetPoint("CENTER", s, "LEFT", THUMB_W / 2 + (vals[i] - r.min) / span * usable, 0)
+		end
+	end
+	function s.Set(_, lo, hi) vals[1], vals[2] = lo, hi; place() end
+	local function cursorValue()
+		local x = GetCursorPosition() / s:GetEffectiveScale() - (s:GetLeft() or 0)
+		local v = r.min + math.floor((x - THUMB_W / 2) / usable * span + 0.5)
+		return math.max(r.min, math.min(r.max, v))
+	end
+	local grab   -- 1 or 2 while dragging; 0 while the two thumbs sit together and the drag has not picked one yet
+	local function move(v)
+		local i = grab
+		if i == 0 then
+			if v == vals[1] then return end
+			i = v < vals[1] and 1 or 2; grab = i
+		end
+		local lim = i == 1 and r.lo or r.hi
+		v = math.max(lim[1], math.min(lim[2], v))
+		if i == 1 then v = math.min(v, vals[2]) else v = math.max(v, vals[1]) end
+		if v ~= vals[i] then vals[i] = v; place(); onChange(vals[1], vals[2]) end
+	end
+	s:SetScript("OnMouseDown", function()
+		local v = cursorValue()
+		local d1, d2 = math.abs(v - vals[1]), math.abs(v - vals[2])
+		grab = d1 < d2 and 1 or d2 < d1 and 2 or (vals[1] == vals[2] and 0 or (v < vals[1] and 1 or 2))
+		move(v)
+		s:SetScript("OnUpdate", function() move(cursorValue()) end)
+	end)
+	s:SetScript("OnMouseUp", function() grab = nil; s:SetScript("OnUpdate", nil) end)
+	s:SetScript("OnHide", function() grab = nil; s:SetScript("OnUpdate", nil) end)
+	return s
+end
+
+local function signed(v) return v > 0 and "+" .. v or tostring(v) end
+local function rangeText(lo, hi) return lo == hi and signed(lo) or signed(lo) .. " to " .. signed(hi) end
+
 -- one setting: label and its control on the first line, a grey description under it; returns the row height
 local function settingRow(content, y, def, controls)
 	local key, label, desc = def[1], def[2], def[3]
@@ -763,12 +828,19 @@ local function settingRow(content, y, def, controls)
 	local hl = row:CreateTexture(nil, "BACKGROUND"); hl:SetAllPoints(true); hl:SetColorTexture(C.row[1], C.row[2], C.row[3], C.row[4]); hl:Hide()
 	row:SetScript("OnEnter", function() hl:Show() end); row:SetScript("OnLeave", function() hl:Hide() end)
 	row:EnableMouse(true)
-	local fs = text(row, "GameFontHighlight"); fs:SetPoint("TOPLEFT", 10, -8); fs:SetWidth(def[4] and CONTENT_W - 300 or CONTENT_W - 80); fs:SetText(label)
+	local fs = text(row, "GameFontHighlight"); fs:SetPoint("TOPLEFT", 10, -8); fs:SetWidth((def[4] or def.range) and CONTENT_W - 310 or CONTENT_W - 80); fs:SetText(label)
 	local d = text(row, "GameFontHighlightSmall"); d:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	d:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", 0, -3); d:SetWidth(CONTENT_W - 20); d:SetText(desc)
 	local h = 8 + math.max(fs:GetStringHeight() or 0, 16) + 3 + math.max(d:GetStringHeight() or 0, 11) + 9
 	row:SetHeight(h)
-	if def[4] then
+	if def.range then
+		local r = def.range
+		local value = text(row, "GameFontHighlight", "RIGHT"); value:SetWidth(80)
+		value:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -8); value:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
+		local s = rangeSlider(row, r, function(lo, hi) r.set(NQ.db, lo, hi); value:SetText(rangeText(lo, hi)) end)
+		s:SetPoint("RIGHT", value, "LEFT", -10, 0)
+		controls[#controls + 1] = function() local lo, hi = r.get(NQ.db); s:Set(lo, hi); value:SetText(rangeText(lo, hi)) end
+	elseif def[4] then
 		local fmt, step = def[7], def[6]
 		local value = text(row, "GameFontHighlight", "RIGHT"); value:SetWidth(70)
 		value:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -8); value:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
@@ -834,7 +906,9 @@ local function buildSettings()
 	close:SetPoint("RIGHT", -PAD, 0)
 	local defaults = flatButton(foot, "Defaults", 90, false, function()
 		for _, sec in ipairs(SECTIONS) do
-			for _, def in ipairs(sec[2]) do NQ.db[def[1]] = NQ.defaults[def[1]] end
+			for _, def in ipairs(sec[2]) do
+				for _, k in ipairs(def.range and def.range.keys or { def[1] }) do NQ.db[k] = NQ.defaults[k] end
+			end
 		end
 		refreshSettings()
 	end)
