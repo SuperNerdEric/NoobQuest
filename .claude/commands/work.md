@@ -53,7 +53,7 @@ Do the merge in the worktree on a detached HEAD at the newest `origin/main`, so 
 
 ```bash
 git -C "$WT" fetch origin
-git -C "$WT" switch --detach origin/main
+git -C "$WT" checkout --detach origin/main
 git -C "$WT" merge --no-ff "$BRANCH" -m "Merge $BRANCH: <one-line summary>"
 ```
 
@@ -79,7 +79,7 @@ Note each conflict for the report: the file, what each side wanted, how you reso
 git -C "$WT" push origin HEAD:main
 ```
 
-If the push is rejected because `main` moved in the meantime, redo the merge: run `git fetch origin`, then `git switch --detach origin/main`, then `git merge --no-ff "$BRANCH"` again with the same conflict rules. Don't rebase. Retry until the push lands. Never force.
+If the push is rejected because `main` moved in the meantime, redo the merge: run `git fetch origin`, then `git checkout --detach origin/main`, then `git merge --no-ff "$BRANCH"` again with the same conflict rules. Don't rebase. Retry until the push lands. Never force.
 
 Then update the remote work branch so it contains the merge: `git -C "$WT" push origin HEAD:"$BRANCH"`. This only fast-forwards, so it's safe.
 
@@ -93,11 +93,11 @@ Keep the branch on origin. If removal fails because of leftover untracked build 
 
 ## 6. Sync the main checkout so the game can `/reload`
 
-Bring the main checkout's `main` up to the new `origin/main`, keep any uncommitted local work, rebuild the addon there and make sure the game's AddOns junction points at it. Git here is 2.20, so there is no `merge --autostash`: stash by hand.
+Bring the main checkout's `main` up to the new `origin/main`, keep any uncommitted local work, rebuild the addon there and make sure the game's AddOns junction points at it. Git here is 2.20: no `git switch`, `branch --show-current` or `merge --autostash`, so use `checkout --detach`, `symbolic-ref` and a manual stash.
 
 ```bash
 git -C "$REPO" fetch origin
-[ "$(git -C "$REPO" branch --show-current)" = main ] || echo "STOP: main checkout is not on main"
+[ "$(git -C "$REPO" symbolic-ref --short -q HEAD)" = main ] || echo "STOP: main checkout is not on main"
 STASHED=0
 if [ -n "$(git -C "$REPO" status --porcelain --untracked-files=no)" ]; then
   git -C "$REPO" stash push -m "work-sync $SLUG" && STASHED=1
