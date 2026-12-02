@@ -11,14 +11,18 @@ local huge, floor, max, min, sqrt = math.huge, math.floor, math.max, math.min, m
 local HasBit = NQ.HasBit
 local yieldEvery = 1500
 local ops = 0
+local ticks = 0   -- all ticks ever (benchmark work counter: NQ.Router.TickCount)
 
 local function tick()
 	ops = ops + 1
+	ticks = ticks + 1
 	if ops >= yieldEvery then
 		ops = 0
 		if coroutine.running and coroutine.running() then coroutine.yield() end
 	end
 end
+
+function R.TickCount() return ticks end
 
 -- static usability for this character (type, race, class, data)
 R.DUNGEON_ABOVE = 2   -- dungeon quests: monsters may be up to this many levels above us (group content)

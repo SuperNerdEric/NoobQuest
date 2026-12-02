@@ -1,0 +1,244 @@
+"""Router benchmark: one fixed scorecard for every planner change (notes/router_plan.md, phase 0).
+
+Plays the addon's own router (nq_src/Simulate.lua -> Router.lua) from a fixed set of mid-game character states and
+records, per state:
+  - hours      closed-loop hours to gain SPAN levels (plan, walk COMMIT turn-ins, plan again: as in game)
+  - score      the first plan's XP 6 h ahead, by a frozen yardstick (Simulate S.RefScore), so plans built under a
+               changed objective are still judged by one rule
+  - cpu        planner CPU seconds (total and worst plan), work ticks, and the longest coroutine slice (the worst
+               frame hitch in game)
+  - rowsHash   fingerprint of every step walked: exact speedups must leave it unchanged
+States come from the guide routes (data/route_*.json): a character who followed the guide to level X, skipping a
+share of its quests (seeded), standing where the guide is, with its flight paths and hearthstone. A few "behind"
+states stand where the guide was 8 levels earlier (off the guide's path).
+
+Runs in CI (.github/workflows/bench.yml); it can also run locally.
+
+Usage:
+  python -I bench_router.py list
+  python -I bench_router.py run --out DIR [--root CHECKOUT] [--sim Simulate.lua] [--shard i/n] [--only ID,ID]
+                                [--runtime lua51|luajit] [--lns N] [--seeds K] [--fresh]
+  python -I bench_router.py summary BASE_DIR HEAD_DIR [--best BEST_DIR] [--out summary.md]
+
+--root is the checkout whose router and data are measured (its NoobQuest/Data must be built: tools/build_nq.py);
+--sim the Simulate.lua to drive it with (default: the one next to this script), so an older router can be measured
+with the current harness. --fresh plans without the guide route (no repair). --lns/--seeds: ruin-and-recreate
+iterations per plan and how many seeds; with several seeds a state keeps its best result (the best-known reference).
+"""
+import hashlib, json, os, random, statistics, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+
+SPAN = 5               # levels each state plays
+MAX_HOURS = 40         # cap per state (a stuck plan must not hang CI)
+RACES = [('H', 'Orc'), ('H', 'Undead'), ('H', 'Tauren'), ('A', 'Human'), ('A', 'NightElf')]
+LEVELS = [1, 8, 15, 22, 30, 38, 45, 52]
+SKIPS = [0.0, 0.15, 0.4]
+DUNGEON_RACES = {'Orc', 'Human'}
+BEHIND = [('H', 'Orc', 22), ('A', 'Human', 30), ('H', 'Undead', 38), ('A', 'NightElf', 15)]
+
+STUBS = r'''
+local function frameObj()
+  local f = {}
+  setmetatable(f, {__index = function() return function() end end})
+  return f
+end
+function CreateFrame() return frameObj() end
+C_Timer = {After = function() end, NewTicker = function() return {Cancel = function() end} end}
+function GetTime() return 0 end
+function debugprofilestop() return os.clock() * 1000 end
+function CreateVector2D(x, y) return {x = x, y = y} end
+C_Map = {GetWorldPosFromMapPos = function(map, v)
+  if map == 2652 then return 1, {GetXY = function() return -2112 - v.y * 1088, 1600 - v.x * 1344 end} end
+end}
+'''
+
+
+def states():
+    """the fixed state list: [{id, fac, race, level, skip, dungeons, behind}]"""
+    out = []
+    for ri, (fac, race) in enumerate(RACES):
+        for li, lv in enumerate(LEVELS):
+            skip = SKIPS[(ri + li) % 3] if lv > 1 else 0.0
+            d = race in DUNGEON_RACES and lv >= 15
+            out.append({'id': f"{race}{'_D' if d else ''}-{lv}-s{int(skip * 100)}", 'fac': fac, 'race': race, 'level': lv,
+                        'skip': skip, 'dungeons': d, 'behind': 0})
+    for fac, race, lv in BEHIND:
+        out.append({'id': f'{race}-{lv}-behind', 'fac': fac, 'race': race, 'level': lv, 'skip': 0.15, 'dungeons': False,
+                    'behind': 8})
+    return out
+
+
+def start_of(st, root):
+    """the character at state st, from the guide route it followed: completed quests, position, flight paths, bind"""
+    if st['level'] <= 1: return None
+    R = json.load(open(os.path.join(root, 'data', f"route_{st['fac']}_{st['race']}{'_D' if st['dungeons'] else ''}.json")))
+    rng = random.Random(f"{st['race']}{st['level']}{st['skip']}")
+    done, taxi, bind, pos, posBehind = [], [], None, None, None
+    for s in R['rows']:   # [1] step (1 accept 3 turn-in 4 fp 5 sethearth), [2] id, [3..5] uiMap x y, [6] level, [7..9] world
+        if s[5] >= st['level']: break
+        if s[0] == 3 and rng.random() >= st['skip']: done.append(s[1])
+        elif s[0] == 4: taxi.append(s[1])
+        elif s[0] == 5: bind = ([s[6], s[7], s[8], s[2], s[3], s[4]], s[1])
+        if s[2] and s[6] is not None and s[6] >= 0:
+            pos = [s[6], s[7], s[8], s[2], s[3], s[4]]
+            if s[5] <= st['level'] - st['behind']: posBehind = pos
+    if st['behind'] and posBehind: pos = posBehind
+    return {'level': float(st['level']), 'completed': done, 'pos': pos, 'taxi': taxi,
+            'bind': bind[0] if bind else None, 'bindInn': bind[1] if bind else None}
+
+
+def sources(root, fac, sim):
+    data = os.path.join(root, 'NoobQuest', 'Data')
+    src = os.path.join(root, 'nq_src')
+    names = ['World.lua', f'Quests_{fac}.lua', 'Notes.lua', 'Walks.lua']
+    out = [open(os.path.join(data, f), encoding='utf-8').read() for f in names if os.path.exists(os.path.join(data, f))]
+    for f in os.listdir(data):   # the guide routes the repair seeds from (Route_<F>_<race>[_D].lua)
+        if f.startswith(f'Route_{fac}_'): out.append(open(os.path.join(data, f), encoding='utf-8').read())
+    out += [open(os.path.join(src, f), encoding='utf-8').read() for f in ('Data.lua', 'Core.lua', 'Travel.lua', 'Router.lua')]
+    return out + [open(sim, encoding='utf-8').read()]
+
+
+def run_state(st, root, sim, runtime, lns, seed, fresh):
+    import lupa
+    rt = getattr(lupa, 'luajit21' if runtime == 'luajit' else 'lua51')
+    L = rt.LuaRuntime(unpack_returned_tuples=True)
+    L.execute(STUBS)
+    for c in sources(root, st['fac'], sim): L.execute(c)
+    plans = []
+
+    def on_plan(info):
+        plans.append({k: info[k] for k in ('window', 'level', 'clock', 'cpu', 'ticks', 'slices', 'maxSlice', 'score')}
+                     | {'keyHash': hashlib.sha1(str(info['key']).encode()).hexdigest()[:12]})
+
+    def lt(v):   # python -> Lua table (lists 1-based)
+        if isinstance(v, dict): return L.table_from({k: lt(x) for k, x in v.items() if x is not None})
+        if isinstance(v, list): return L.table_from([lt(x) for x in v])
+        return v
+    start = start_of(st, root)
+    opts = {'faction': 'Horde' if st['fac'] == 'H' else 'Alliance', 'race': st['race'], 'dungeons': st['dungeons'],
+            'lns': lns, 'seed': seed, 'toLevel': min(60.0, st['level'] + SPAN), 'useCached': not fresh,
+            'maxHours': MAX_HOURS, 'onPlan': on_plan}
+    if start: opts['start'] = lt(start)
+    t0 = time.process_time()
+    rows, summary = L.eval('NoobQuest.Sim.Build')(L.table_from(opts))
+    cpu = time.process_time() - t0
+    walked = [[rows[i][k] for k in range(1, 7)] for i in range(1, len(rows) + 1)]
+    return {
+        'id': st['id'], 'state': st, 'runtime': runtime, 'lns': lns, 'seed': seed, 'fresh': fresh,
+        'hours': summary['hours'], 'levelReached': summary['level'], 'quests': summary['quests'],
+        'windows': summary['windows'], 'grindMinutes': summary['grindMinutes'],
+        'score': plans[0]['score'] if plans else None, 'firstPlanHash': plans[0]['keyHash'] if plans else None,
+        'planCpu': sum(p['cpu'] for p in plans), 'planCpuMax': max((p['cpu'] for p in plans), default=0),
+        'maxSliceMs': 1000 * max((p['maxSlice'] for p in plans), default=0), 'ticks': sum(p['ticks'] for p in plans),
+        'cpu': cpu, 'rowsHash': hashlib.sha1(json.dumps(walked).encode()).hexdigest()[:12], 'plans': plans,
+    }
+
+
+def cmd_run(args):
+    def opt(name, d=None): return args[args.index(name) + 1] if name in args else d
+    out = opt('--out', 'bench_out')
+    root = os.path.abspath(opt('--root', ROOT))
+    sim = os.path.abspath(opt('--sim', os.path.join(ROOT, 'nq_src', 'Simulate.lua')))
+    runtime, lns, seeds, fresh = opt('--runtime', 'lua51'), int(opt('--lns', 0)), int(opt('--seeds', 1)), '--fresh' in args
+    todo = states()
+    if opt('--only'): todo = [s for s in todo if s['id'] in opt('--only').split(',')]
+    if opt('--shard'):
+        i, n = map(int, opt('--shard').split('/'))
+        todo = todo[i::n]
+    os.makedirs(out, exist_ok=True)
+    print(f'{len(todo)} states, {runtime}, lns {lns} x {seeds} seed(s){", fresh" if fresh else ""}, router from {root}', flush=True)
+    for st in todo:
+        best = None
+        for k in range(seeds):
+            try:
+                r = run_state(st, root, sim, runtime, lns, 1 + k * 7919, fresh)
+            except Exception as e:   # a crash is a result too: the summary shows it
+                r = {'id': st['id'], 'state': st, 'error': f'{type(e).__name__}: {e}'[:2000]}
+            if 'error' in r: best = best or r; continue
+            if best is None or 'error' in best: best = r
+            else:   # several seeds: keep the best of each measure (the best-known reference)
+                best['hours'] = min(best['hours'], r['hours'])
+                best['score'] = max(best['score'], r['score'])
+        json.dump(best, open(os.path.join(out, st['id'] + '.json'), 'w'))
+        if 'error' in best: print(f"{st['id']:24s} ERROR {best['error'][:300]}", flush=True)
+        else:
+            print(f"{st['id']:24s} {best['hours']:6.2f} h to {best['levelReached']:.1f}, score {best['score']:9.0f}, "
+                  f"{best['windows']} plans, plan cpu {best['planCpu']:6.1f}s (worst {best['planCpuMax']:.1f}s), "
+                  f"slice {best['maxSliceMs']:.0f} ms", flush=True)
+
+
+def load(d):
+    out = {}
+    for f in sorted(os.listdir(d)) if d and os.path.isdir(d) else []:
+        if f.endswith('.json'):
+            r = json.load(open(os.path.join(d, f)))
+            out[r['id']] = r
+    return out
+
+
+def pct(a, b): return 100.0 * (a - b) / b if b else 0.0
+
+
+def cmd_summary(args):
+    def opt(name, d=None): return args[args.index(name) + 1] if name in args else d
+    pos = [a for i, a in enumerate(args) if not a.startswith('--') and (i == 0 or not args[i - 1].startswith('--'))]
+    base, head, best = load(pos[0]), load(pos[1]), load(opt('--best'))
+    ids = [s['id'] for s in states() if s['id'] in base or s['id'] in head]
+    L = ['## Router benchmark', '',
+         f'{len(ids)} states, each played {SPAN} levels. Hours: closed-loop time to gain the levels (lower is better). '
+         'Score: the first plan\'s XP 6 h ahead by the frozen yardstick (higher is better). '
+         'Rows: whether every walked step is identical (exact speedups must say "same").', '']
+    hd, sd, cr, same, errs, gaps, hgaps, bslice, hslice = [], [], [], 0, [], [], [], [], []
+    rows = ['| state | hours base | hours head | Δ hours | Δ score | plan cpu base → head | worst slice base → head | rows |'
+            + (' gap to best (score / hours) |' if best else ''),
+            '|---|---|---|---|---|---|---|---|' + ('---|' if best else '')]
+    for i in ids:
+        b, h = base.get(i), head.get(i)
+        if not b or not h or 'error' in b or 'error' in h:
+            errs.append(f"- `{i}`: base {'missing' if not b else b.get('error', 'ok')}, head {'missing' if not h else h.get('error', 'ok')}")
+            continue
+        dh, ds = pct(h['hours'], b['hours']), pct(h['score'], b['score'])
+        hd.append(dh); sd.append(ds)
+        if b['planCpu'] > 0: cr.append(h['planCpu'] / b['planCpu'])
+        bslice.append(b['maxSliceMs']); hslice.append(h['maxSliceMs'])
+        eq = h['rowsHash'] == b['rowsHash']
+        same += eq
+        line = (f"| {i} | {b['hours']:.2f} | {h['hours']:.2f} | {dh:+.1f}% | {ds:+.1f}% | {b['planCpu']:.0f}s → {h['planCpu']:.0f}s "
+                f"| {b['maxSliceMs']:.0f} → {h['maxSliceMs']:.0f} ms | {'same' if eq else 'changed'} |")
+        k = best.get(i)
+        if best:
+            if k and 'error' not in k:
+                g, gh = 100 * (1 - h['score'] / k['score']), pct(h['hours'], k['hours'])
+                gaps.append(g); hgaps.append(gh)
+                line += f' {g:+.1f}% / {gh:+.1f}% |'
+            else: line += ' – |'
+        rows.append(line)
+    n = len(hd)
+    if n:
+        geo = statistics.geometric_mean(cr) if cr and all(x > 0 for x in cr) else float('nan')
+        L += [f'**Hours to gain {SPAN} levels:** mean {statistics.mean(hd):+.2f}%, median {statistics.median(hd):+.2f}%; '
+              f'faster in {sum(x < -0.05 for x in hd)}, slower in {sum(x > 0.05 for x in hd)}, about equal in '
+              f'{sum(abs(x) <= 0.05 for x in hd)} of {n}.',
+              f'**First-plan score:** mean {statistics.mean(sd):+.2f}%, median {statistics.median(sd):+.2f}%.',
+              f'**Planner CPU:** head/base {geo:.2f}x (geometric mean). '
+              f'**Worst frame slice:** base {max(bslice):.0f} ms, head {max(hslice):.0f} ms (median {statistics.median(bslice):.0f} → {statistics.median(hslice):.0f} ms).',
+              f'**Walked steps identical:** {same} of {n}.']
+        if gaps:
+            L.append(f'**Gap to best-known:** score {statistics.mean(gaps):.2f}% below on average (worst {max(gaps):.1f}%), '
+                     f'hours {statistics.mean(hgaps):+.2f}% on average (worst {max(hgaps):+.1f}%).')
+    if errs: L += ['', '**Errors:**'] + errs
+    L += ['', '<details><summary>Per state</summary>', ''] + rows + ['', '</details>', '']
+    text = '\n'.join(L)
+    if opt('--out'): open(opt('--out'), 'w', encoding='utf-8').write(text)
+    print(text)
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if not a or a[0] == 'list':
+        for s in states(): print(s['id'])
+    elif a[0] == 'run': cmd_run(a[1:])
+    elif a[0] == 'summary': cmd_summary(a[1:])
+    else: print(__doc__)

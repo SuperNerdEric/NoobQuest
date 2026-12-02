@@ -32,19 +32,58 @@ local function mapPoint(zoneName, x, y)
 	end
 end
 
+-- The benchmark's fixed yardstick: XP 6 h ahead when a plan is played from this state, then grinding at 2.2 kills a
+-- minute of monsters 2 below. A frozen copy of R.Score as it was when the benchmark was made, so plans built under a
+-- changed objective are still judged by one rule (R.Play is the travel and XP model, not the objective).
+local REF_HOURS = 6
+local function refGrindRate(L) L = floor(L); return NQ.MobXP(L, max(1, L - 2)) * 2.2 / 60 end
+local function refGrindXP(L, secs)
+	local x = 0
+	while secs > 0 do
+		local dt = min(600, secs)
+		local g = refGrindRate(L) * dt
+		x, L, secs = x + g, NQ.AddXP(L, g), secs - dt
+	end
+	return x
+end
+function S.RefScore(route, state, runQuests)
+	local T = REF_HOURS * 3600
+	local c = NQ.Router.Play(route, state, runQuests)
+	if #c == 0 then return refGrindXP(state.level, T) end
+	local pt, px, x = 0, 0, nil
+	for _, p in ipairs(c) do
+		if p[1] >= T then x = px + (p[2] - px) * (p[1] > pt and (T - pt) / (p[1] - pt) or 1); break end
+		pt, px = p[1], p[2]
+	end
+	if x then return x end
+	local e = c[#c]
+	return e[2] + refGrindXP(NQ.AddXP(state.level, e[2]), T - e[1])
+end
+
+-- a plan's fingerprint: its stops in order (kind and quest / dungeon id)
+function S.RouteKey(route)
+	local t = {}
+	for i, st in ipairs(route or {}) do t[i] = st[1]:sub(1, 1) .. st[2] end
+	return table.concat(t, " ")
+end
+
 -- opts: {faction = "Horde"|"Alliance", race, class = "WARRIOR", dungeons = bool, toLevel = 60, lns = iterations,
 --        seed = number, log = function(msg)}. Returns rows (NQ.Route format, level at each step), summary.
+-- Benchmark options (tools/bench_router.py): start (a mid-game state, below), useCached (repair the guide route as
+-- in game), db (setting overrides), onPlan(info) (each plan run in a timed coroutine), maxHours (stop after this).
 function S.Build(opts)
 	local R, T = NQ.Router, NQ.Travel
 	local log = opts.log or function() end
 	-- a fresh character: default settings, nothing known, no guide route to repair (this builds it)
 	NQ.db = {}
 	for k, v in pairs(NQ.defaults) do NQ.db[k] = v end
-	NQ.db.includeDungeons, NQ.db.useCached, NQ.db.debugRoute = opts.dungeons and true or false, false, opts.debug or false
+	NQ.db.includeDungeons, NQ.db.useCached, NQ.db.debugRoute = opts.dungeons and true or false, opts.useCached and true or false, opts.debug or false
+	for k, v in pairs(opts.db or {}) do NQ.db[k] = v end   -- setting overrides (tools/bench_router.py)
 	NQ.char = { skipped = {}, keepInLog = {}, noteDone = {}, knownTaxi = {}, routeIndex = 1 }
 	NQ.faction, NQ.race, NQ.class = opts.faction, opts.race, opts.class or "WARRIOR"
 	NQ.LoadData(NQ.faction, NQ.race)
-	NQ.Route = {}
+	-- the builder makes the guide, so it has none to repair; the benchmark plans as in game (useCached: repair it)
+	if not opts.useCached then NQ.Route = {} end
 	T.Dirty()
 	R.LNS.iters = opts.lns or 0
 	R.SeedRandom(opts.seed or 1)
@@ -64,8 +103,21 @@ function S.Build(opts)
 	local state = { level = 1, completed = {}, log = {}, logDone = {}, progress = {}, logCount = 0,
 		pos = mapPoint(st0[1], st0[2], st0[3]), hsReady = true, hsReadyAt = 0 }
 	NQ.state = state
-	local inn = T.NearestInn(state.pos, 3000)
-	if inn then state.bind = { inn[8], inn[9], inn[10], inn[5], inn[6], inn[7] }; NQ.char.bindInn = inn[1] end
+	-- a mid-game start (tools/bench_router.py): opts.start = {level, completed = {ids}, pos = travel point,
+	-- bind = travel point, bindInn = npc, taxi = {node ids}}
+	local start = opts.start
+	if start then
+		state.level = start.level or 1
+		for _, id in ipairs(start.completed or {}) do state.completed[id] = true end
+		if start.pos then state.pos = start.pos end
+		for _, n in ipairs(start.taxi or {}) do NQ.char.knownTaxi[n] = true end
+		if start.bind then state.bind = start.bind; NQ.char.bindInn = start.bindInn end
+		T.Dirty()
+	end
+	if not state.bind then
+		local inn = T.NearestInn(state.pos, 3000)
+		if inn then state.bind = { inn[8], inn[9], inn[10], inn[5], inn[6], inn[7] }; NQ.char.bindInn = inn[1] end
+	end
 
 	local rows, xpTotal, grindS, stats = {}, 0, 0, { quests = 0, windows = 0, hearths = 0 }
 	local objWork = {}             -- quest -> its objective stops' work when picked up (each stop earns its share of kills)
@@ -187,10 +239,31 @@ function S.Build(opts)
 
 	local KIND = { [STEP.ACCEPT] = true, [STEP.OBJ] = true, [STEP.TURNIN] = true, [STEP.BUY] = true, [STEP.DUNGEON] = true }
 	local toLevel, stuck = opts.toLevel or 60, 0
-	while state.level < toLevel do
+	while state.level < toLevel and clock < (opts.maxHours or math.huge) * 3600 do
 		stats.windows = stats.windows + 1
 		hsSync()
-		local steps = R.Plan(state)
+		local steps
+		if opts.onPlan then
+			-- benchmark: plan in a coroutine as the addon does, timing each slice (the longest is the worst frame hitch)
+			local co = coroutine.create(function() return R.Plan(state) end)
+			local tc = R.TickCount or function() return 0 end   -- older routers (benchmarked as the base) lack it
+			local t0, ticks0, slices, maxSlice = os.clock(), tc(), 0, 0
+			while true do
+				local s0 = os.clock()
+				local ok, res = coroutine.resume(co)
+				local dt = os.clock() - s0
+				slices = slices + 1
+				if dt > maxSlice then maxSlice = dt end
+				if not ok then error(res) end
+				if coroutine.status(co) == "dead" then steps = res; break end
+			end
+			opts.onPlan({ window = stats.windows, level = state.level, clock = clock, cpu = os.clock() - t0,
+				ticks = tc() - ticks0, slices = slices, maxSlice = maxSlice,
+				score = R.lastRoute and S.RefScore(R.lastRoute, state, R.runQuests) or S.RefScore({}, state, {}),
+				key = S.RouteKey(R.lastRoute) })
+		else
+			steps = R.Plan(state)
+		end
 		local route = R.lastRoute
 		R.lastRoute = nil
 		local did, turned, si = 0, 0, 1
