@@ -11,8 +11,8 @@ If the task above is empty, ask what to work on and stop. Otherwise go through e
 
 ## Ground rules
 
-- **Never touch the main checkout** at `C:/Users/Eric/Projects/NoobQuest`. It may have uncommitted work and another session may be using it. Don't edit, stash, reset, check out, pull or commit anything there. Use only `git -C <worktree>` or `cd <worktree>`.
-- **Never update the local `main` branch ref.** It's checked out in the main checkout. You merge into `origin/main` only.
+- **Don't touch the main checkout** at `C:/Users/Eric/Projects/NoobQuest` during steps 1–5. It may have uncommitted work and another session may be using it. Don't edit, stash, reset, check out, pull or commit anything there. Use only `git -C <worktree>` or `cd <worktree>`. The one exception is step 6, which fast-forwards it to the new `origin/main` and rebuilds the addon, exactly as written there.
+- **Never move the local `main` branch ref except by the fast-forward in step 6.** You merge into `origin/main` only.
 - Other `/work` sessions may be running at the same time, so every name you create (branch, folder) must be unique.
 - Never force-push to `main`, and never use `--no-verify`.
 
@@ -30,7 +30,7 @@ cd "$WT"
 
 From now on, every file read, edit, build and git command runs inside `$WT`. Use absolute paths under `$WT` with the Read, Edit and Write tools, not paths under the main checkout.
 
-Note: `/NoobQuest/` (the built addon) is gitignored and the game's AddOns junction points at the **main checkout's** copy. A build inside the worktree doesn't change what the game loads, which is intended.
+Note: `/NoobQuest/` (the built addon) is gitignored and the game's AddOns junction points at the **main checkout's** copy. A build inside the worktree doesn't change what the game loads, which is intended. Step 6 updates the main checkout and rebuilds there, so the game sees the change after `/reload`.
 
 ## 2. Do the work
 
@@ -91,11 +91,47 @@ git -C "$REPO" worktree remove "$WT"
 
 Keep the branch on origin. If removal fails because of leftover untracked build output, use `--force`, but only after confirming everything you meant to keep is committed and pushed.
 
-## 6. Report
+## 6. Sync the main checkout so the game can `/reload`
+
+Bring the main checkout's `main` up to the new `origin/main`, keep any uncommitted local work, rebuild the addon there and make sure the game's AddOns junction points at it. Git here is 2.20, so there is no `merge --autostash`: stash by hand.
+
+```bash
+git -C "$REPO" fetch origin
+[ "$(git -C "$REPO" branch --show-current)" = main ] || echo "STOP: main checkout is not on main"
+STASHED=0
+if [ -n "$(git -C "$REPO" status --porcelain --untracked-files=no)" ]; then
+  git -C "$REPO" stash push -m "work-sync $SLUG" && STASHED=1
+fi
+git -C "$REPO" merge --ff-only origin/main
+[ $STASHED = 1 ] && git -C "$REPO" stash pop
+```
+
+- **Not on `main`**: skip the merge and the rebuild, and tell the user.
+- **`--ff-only` fails** (local `main` has commits that aren't on origin): don't merge, rebase or reset. Pop the stash if you made one and tell the user their local `main` has diverged.
+- **`stash pop` conflicts**: the stash is kept (git drops it only on a clean pop). Leave the conflict markers for the user, and report the files and the stash name. Never `stash drop`, `reset` or `checkout --` to get rid of them.
+- Uncommitted changes to generated files (`data/route_*.json` etc.) often conflict on pop. Still don't resolve them for the user: report them.
+
+Then rebuild the addon (`/NoobQuest/` is gitignored build output) and check the junction:
+
+```bash
+cd "$REPO" && python tools/build_eq.py
+WOW="${NOOBQUEST_WOW:-D:\\World of Warcraft\\_forever_}"
+cmd //c dir "$WOW\\Interface\\AddOns" | grep -i "NoobQuest"
+```
+
+The `dir` output should show `<JUNCTION> NoobQuest [C:\Users\Eric\Projects\NoobQuest\NoobQuest]` (case doesn't matter). If it's missing, create it:
+
+```bash
+cmd //c mklink /J "$WOW\\Interface\\AddOns\\NoobQuest" "C:\\Users\\Eric\\Projects\\NoobQuest\\NoobQuest"
+```
+
+If a real folder (not a junction) is in the way, don't delete it: tell the user. If the build fails, report the error: the game still has the old build.
+
+## 7. Report
 
 Tell the user, briefly:
 
 - what was done, plus the branch name and the merge commit SHA now on `origin/main`
 - what was verified (builds/tests run and their results) and what wasn't
 - **merge conflicts**: "none", or one line per file with how it was resolved. Put any **risky** resolution first and explain clearly what could regress and what to check.
-- that their main checkout's local `main` is now behind `origin/main`, and they can run `git pull` there when it's convenient. You did not touch it.
+- **local sync**: whether the main checkout was fast-forwarded and rebuilt (they can `/reload` in game now), whether their uncommitted work was stashed and restored cleanly, and any problem from step 6 (diverged `main`, pop conflicts with the stash name, build failure, junction issue).
