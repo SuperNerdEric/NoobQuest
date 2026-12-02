@@ -59,19 +59,30 @@ def _uimap():
     return out
 
 
-ZONE = _zone_names()
-DUNGEON = _dungeons()
-# Forever-new instances (from RXP dungeon-quest guide list); Blackmaw Hold treated as instance
-# to be safe. Include every sub-area id whose enum name starts with these prefixes.
-_NEW_INST = ('HALL_OF_THANES', 'THE_HALL_OF_THANES', 'RUINS_OF_LORDAERON', 'EXCAVATION_SITE',
-             'CITY_OF_DALARAN', 'THE_DROWNED_CITY', 'DROWNED_CITY', 'KROLDOK', 'KROL',
-             'ALCAZ_PRISON', 'BLACKMAW_HOLD')
-for _m in re.finditer(r'^\s*([A-Z0-9_]+)\s*=\s*(\d+),',
-                      open(os.path.join(QDB, 'src/corrections/enum/zones.lua'), encoding='utf-8').read(), re.M):
-    if _m.group(1).startswith(_NEW_INST):
-        if not _m.group(1).endswith('EXTERIOR'):
-            DUNGEON.setdefault(int(_m.group(2)), _m.group(1).replace('_', ' ').title())
-UIMAP = _uimap()
+# Zone names, dungeon areas and area -> uiMap come from the QuestieDB addon in the client folder. Without a client
+# (CI: .github/workflows/bench.yml) they come from data/qdb_enums.json, a snapshot of the same tables; it is
+# rewritten here whenever the client folder is present, so it follows QuestieDB updates.
+ENUMS = os.path.join(DATA, 'qdb_enums.json')
+if os.path.isdir(QDB):
+    ZONE = _zone_names()
+    DUNGEON = _dungeons()
+    # Forever-new instances (from RXP dungeon-quest guide list); Blackmaw Hold treated as instance
+    # to be safe. Include every sub-area id whose enum name starts with these prefixes.
+    _NEW_INST = ('HALL_OF_THANES', 'THE_HALL_OF_THANES', 'RUINS_OF_LORDAERON', 'EXCAVATION_SITE',
+                 'CITY_OF_DALARAN', 'THE_DROWNED_CITY', 'DROWNED_CITY', 'KROLDOK', 'KROL',
+                 'ALCAZ_PRISON', 'BLACKMAW_HOLD')
+    for _m in re.finditer(r'^\s*([A-Z0-9_]+)\s*=\s*(\d+),',
+                          open(os.path.join(QDB, 'src/corrections/enum/zones.lua'), encoding='utf-8').read(), re.M):
+        if _m.group(1).startswith(_NEW_INST):
+            if not _m.group(1).endswith('EXTERIOR'):
+                DUNGEON.setdefault(int(_m.group(2)), _m.group(1).replace('_', ' ').title())
+    UIMAP = _uimap()
+    _snap = json.dumps({'zone': ZONE, 'dungeon': DUNGEON, 'uimap': UIMAP}, separators=(',', ':'), sort_keys=True)
+    if not os.path.exists(ENUMS) or open(ENUMS, encoding='utf-8').read() != _snap:
+        open(ENUMS, 'w', encoding='utf-8').write(_snap)
+else:
+    _e = json.load(open(ENUMS, encoding='utf-8'))
+    ZONE, DUNGEON, UIMAP = ({int(k): v for k, v in _e[n].items()} for n in ('zone', 'dungeon', 'uimap'))
 
 
 def zname(zid):

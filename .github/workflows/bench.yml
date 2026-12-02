@@ -53,7 +53,10 @@ jobs:
         with: { python-version: '3.11' }
       - run: pip install 'lupa>=2.0'
       - name: Build addon data
-        run: python -I target/tools/build_nq.py > build.log 2>&1 || (tail -50 build.log; exit 1)
+        run: |
+          # refs from before the QuestieDB snapshot (data/qdb_enums.json) need it to build without a WoW client
+          [ -f target/data/qdb_enums.json ] || { cp harness/tools/qdb.py target/tools/qdb.py; cp harness/data/qdb_enums.json target/data/; }
+          python -I target/tools/build_nq.py > build.log 2>&1 || (tail -50 build.log; exit 1)
       - name: Benchmark
         run: >
           python -I harness/tools/bench_router.py run --root target --sim harness/nq_src/Simulate.lua
@@ -78,7 +81,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: pip install 'lupa>=2.0'
-      - run: python -I target/tools/build_nq.py > build.log 2>&1 || (tail -50 build.log; exit 1)
+      - run: |
+          [ -f target/data/qdb_enums.json ] || { cp harness/tools/qdb.py target/tools/qdb.py; cp harness/data/qdb_enums.json target/data/; }
+          python -I target/tools/build_nq.py > build.log 2>&1 || (tail -50 build.log; exit 1)
       - name: Best-known (long ruin-and-recreate)
         run: >
           python -I harness/tools/bench_router.py run --root target --sim harness/nq_src/Simulate.lua
