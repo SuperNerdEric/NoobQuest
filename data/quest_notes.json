@@ -254,6 +254,20 @@
    }
   ]
  },
+ "98059": {
+  "source": "Wowhead Forever quest 98059 comments, pasted by the user 2026-12-02: Hillsbrad town hall inside the stone walls west of the quest giver (not Southshore); use the request from the bags on the fence/lectern in front of Magistrate Burnside, left of the Hillsbrad Proclamation (29.7,41.7); he need not be alive; not in shapeshift form; some placed it on the table in the middle of the room instead",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the Sealed Company Request on the fence before Magistrate Burnside.",
+    "uiMap": 1424,
+    "x": 29.7,
+    "y": 41.7,
+    "minutes": 1.5,
+    "objName": "Sealed Company Request delivered"
+   }
+  ]
+ },
  "98071": {
   "source": "Wowhead Forever quest 98071 comments, pasted by the user 2026-12-02: inside Dun Garok go left, round the back and down to the bottom floor; use the case from the bags by the fireplace (table and chairs); the hops lie between the two staircases down to it (Homebrew Hops object spawns 71.8,81.7 / 72.0,80.4 / 72.6,79.8 / 72.9,80.3). Fireplace spot is estimated from the hops spawns",
   "replaces": [],
