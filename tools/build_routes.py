@@ -3,7 +3,7 @@ route on every core. A thin wrapper: it loads the Lua into LuaJIT (lupa), stubs 
 at load time, calls NoobQuest.Sim.Build and writes data/route_<F>_<race>[_D].json (rows in the addon's EQ.Route
 format). No routing logic lives here. Then python -I build_eq.py packs them into Data/Route_*.lua.
 
-Usage: python -I build_routes.py [--lns 40] [--jobs N] [--only Orc,Human] [--no-dungeons] [--to 60] [--suffix _try]
+Usage: python -I build_routes.py [--lns 30] [--jobs N] [--only Orc,Human] [--no-dungeons] [--to 60] [--suffix _try]
        [--debug]   (--suffix writes experiment files build_eq.py ignores; --debug prints the router's [route] lines)
 """
 import json, os, sys, time
@@ -46,15 +46,19 @@ def to_py(v):
     return v
 
 
+def sources(fac):
+    """the Lua the builder runs, read once up front (a build_eq.py run meanwhile rewrites NoobQuest/Data)"""
+    out = [open(os.path.join(DATA, f), encoding='utf-8').read() for f in ('World.lua', f'Quests_{fac}.lua', 'Notes.lua')]
+    return out + [open(os.path.join(SRC, f), encoding='utf-8').read()
+                  for f in ('Data.lua', 'Core.lua', 'Travel.lua', 'Router.lua', 'Simulate.lua')]
+
+
 def build(job):
-    fac, race, dungeons, lns, to, debug = job
+    fac, race, dungeons, lns, to, debug, code = job
     from lupa import luajit21
     L = luajit21.LuaRuntime(unpack_returned_tuples=True)
     L.execute(STUBS)
-    for f in ('World.lua', f'Quests_{fac}.lua', 'Notes.lua'):
-        L.execute(open(os.path.join(DATA, f), encoding='utf-8').read())
-    for f in ('Data.lua', 'Core.lua', 'Travel.lua', 'Router.lua', 'Simulate.lua'):
-        L.execute(open(os.path.join(SRC, f), encoding='utf-8').read())
+    for c in code: L.execute(c)
     tag = f"{race}{'_D' if dungeons else ''}"
     logs = []
     opts = L.table_from({'faction': 'Horde' if fac == 'H' else 'Alliance', 'race': race, 'dungeons': dungeons, 'lns': lns,
@@ -74,12 +78,13 @@ def build(job):
 def main():
     args = sys.argv[1:]
     def opt(name, d): return args[args.index(name) + 1] if name in args else d
-    lns, jobs_n, to = int(opt('--lns', 40)), int(opt('--jobs', os.cpu_count() or 4)), float(opt('--to', 60))
+    lns, jobs_n, to = int(opt('--lns', 30)), int(opt('--jobs', os.cpu_count() or 4)), float(opt('--to', 60))
     only = [x for x in opt('--only', '').split(',') if x]
     suffix, debug = opt('--suffix', ''), '--debug' in args
     variants = [False] if '--no-dungeons' in args else [False, True]
     # dungeon routes plan two alternatives per window: start them first so they do not finish last
-    jobs = [(f, r, d, lns, to, debug) for d in reversed(variants) for f, r in RACES if not only or r in only]
+    code = {f: sources(f) for f in ('H', 'A')}
+    jobs = [(f, r, d, lns, to, debug, code[f]) for d in reversed(variants) for f, r in RACES if not only or r in only]
     print(f'{len(jobs)} routes, {jobs_n} at a time, ruin-and-recreate {lns} per plan', flush=True)
     t0 = time.time()
     with ProcessPoolExecutor(jobs_n) as ex:

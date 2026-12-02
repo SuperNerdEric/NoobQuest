@@ -1193,3 +1193,19 @@ User: the arrow sometimes never shows until /reload; precompute the next path wh
   (mid-window too, FP/bind detours) and insert_stops (MOUNT_AT from plan_lookahead's scan) use it.
 - Troll to 46 offline: identical to 40, 40->46 in 19.2 h instead of 20.0 h (96.2 -> 95.4 h). Small because offline
   windows already re-planned at mount speed once a window started at 40+. Guide routes not rebuilt yet.
+
+## One router: guide routes built by the addon's own Lua (2026-12-02)
+- tools/router.py and tools/route_dungeons.py are gone. Guide routes come from eq_src/Simulate.lua (not in the .toc):
+  it plays a fresh character from level 1 with R.Plan and walks each plan the way R.Play models it (travel or the
+  hearthstone, real share of danger time, kill XP at objective stops, quest XP at turn-ins, run XP, flight paths and
+  the hearthstone set where ToSteps puts them, log quests the plan drops abandoned), 40 turn-ins per plan. The rows it
+  records are ToSteps rows, i.e. exactly the addon's EQ.Route format.
+- Ruin-and-recreate lives in Router.lua (R.Improve; R.LNS.iters, 0 in game): ruin around a spot / a stretch / a random
+  few of the next 80 turn-ins, refill with PlanWindow opts.seed + opts.noise (Park-Miller RNG, seeded per route),
+  keep if R.Score (XP projected 6 h ahead) is higher. Dungeon quests stay with their run (opts.keepDungeons).
+- tools/build_routes.py is the thin wrapper: LuaJIT (lupa.luajit21), a few load-time stubs, one process per route,
+  writes data/route_*.json {summary, rows, t}. build_eq.py packs rows as they are (old W.pace table and R.Pace removed:
+  nothing read them). check_routes.py and test_repair.py read rows.
+- Speed: a 1-60 route without search 15-25 s (dungeon variants ~60 s); all 20 routes in ~1 min without search.
+  Search (Lua model, hours to 60): 40 iterations per plan faster in 16 of 20 routes, -3.0 h avg (-1.7%); 11.2 min for
+  all 20 on 12 cores, so the default is 30.
