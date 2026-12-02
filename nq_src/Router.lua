@@ -1372,12 +1372,24 @@ end
 -- grinding at the level it ends on. Forward only (static quest/monster XP and travel times, no past pace).
 R.SCORE_HOURS = 6
 R.DANGER_REAL = 0.3   -- share of a danger charge that is real time (detours, extra pulls)
+-- XP from grinding `secs` seconds from level L, levelling up as it goes (10-minute steps): at one fixed rate, a short
+-- plan ending at a low level would be followed by hours of low-level grinding at its rate and could outscore questing
+local function grindXP(L, secs)
+	local x = 0
+	while secs > 0 do
+		local dt = min(600, secs)
+		local g = R.GrindRate(L) * dt
+		x, L, secs = x + g, NQ.AddXP(L, g), secs - dt
+	end
+	return x
+end
+
 function R.Score(route, state, runQuests)
 	local T = R.SCORE_HOURS * 3600
 	local c = R.Play(route, state, runQuests)
-	if #c == 0 then return R.GrindRate(state.level) * T, 0 end
+	if #c == 0 then return grindXP(state.level, T), 0 end
 	local x, e = xpAt(c, T), c[#c]
-	if e[1] < T then x = x + R.GrindRate(NQ.AddXP(state.level, e[2])) * (T - e[1]) end
+	if e[1] < T then x = x + grindXP(NQ.AddXP(state.level, e[2]), T - e[1]) end
 	return x, e[1]
 end
 
