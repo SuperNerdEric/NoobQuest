@@ -228,6 +228,22 @@
    }
   ]
  },
+ "86796": {
+  "source": "Wowhead Forever quest 86796 (objective 'Help Graal break out of Legashi Stronghold'); QuestieDB lists no objective. Graal is held inside the stronghold among ~280 level 53-54 Legashi satyrs and Prince Halanox (55 elite); no comments read, so the breakout time is an estimate",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Free Graal inside Legashi Stronghold and fight your way out.",
+    "uiMap": 1447,
+    "x": 66.6,
+    "y": 14.6,
+    "minutes": 6.0,
+    "objName": "break out of Legashi",
+    "target": "Graal",
+    "friendly": true
+   }
+  ]
+ },
  "92102": {
   "source": "Wowhead Forever comments",
   "replaces": [],
