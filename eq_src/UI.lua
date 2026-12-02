@@ -206,16 +206,12 @@ local function buildMain()
 	lines = {}
 	for i = 1, 10 do lines[i] = lineButton(i) end
 	local foot = footerBand(main, MAIN_FOOT)
-	local reroute = flatButton(foot, "Re-route", 76, true, function() EQ.Guide.ForceReroute() end)
-	reroute:SetPoint("LEFT", 8, 0)
 	local skip = flatButton(foot, "Skip", 50, false, function() EQ.Guide.Skip() end)
-	skip:SetPoint("LEFT", reroute, "RIGHT", 5, 0)
-	local cached = flatButton(foot, "Guide", 54, false, function() EQ.Guide.UseCached() end)
-	cached:SetPoint("LEFT", skip, "RIGHT", 5, 0)
-	local quests = flatButton(foot, "Quests", 62, false, function() UI.ToggleQuests() end)
-	quests:SetPoint("LEFT", cached, "RIGHT", 5, 0)
+	skip:SetPoint("LEFT", 8, 0)
+	local reroute = flatButton(foot, "Re-route", 76, true, function() EQ.Guide.ForceReroute() end)
+	reroute:SetPoint("LEFT", skip, "RIGHT", 5, 0)
 	local opts = flatButton(foot, "Settings", 72, false, function() UI.ToggleSettings() end)
-	opts:SetPoint("LEFT", quests, "RIGHT", 5, 0)
+	opts:SetPoint("LEFT", reroute, "RIGHT", 5, 0)
 end
 
 local function hearthText()
