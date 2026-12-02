@@ -475,8 +475,12 @@ end
 -- cheapest insertion of a quest's stops into a route copy, keeping their order (accept < objectives < turn-in) and
 -- starting no earlier than index lo0. Returns the new route, the added seconds, the index of the first and of the
 -- last inserted stop; nil if a stop cannot be placed.
+-- route index from which the plan being built is projected at level 40+ (mounted travel); set by PlanWindow's scan.
+-- Indices shift as stops go in, so it is a close estimate until the next scan.
+local mountAt = huge
 local function insertStops(route, stops, pos, lo0, hi0)
-	local S = EQ.Travel.Seconds
+	local Seconds = EQ.Travel.Seconds
+	local spd = EQ.Travel.SpeedAt
 	local r = {}
 	for k = 1, #route do r[k] = route[k] end
 	local lo, add, first, hi = lo0 or 1, 0, nil, hi0
@@ -494,7 +498,8 @@ local function insertStops(route, stops, pos, lo0, hi0)
 						local prev = i > 1 and r[i - 1][3] or pos
 						local nxt = r[i] and r[i][3]
 						local w, glued = sharedWork(r, i, sp, tp, names, accAt)
-						local c = S(prev, tp) + w + (nxt and (S(tp, nxt) - S(prev, nxt)) or 0)
+						local v = i >= mountAt and spd(EQ.Travel.MOUNT_LEVEL) or nil
+						local c = Seconds(prev, tp, v) + w + (nxt and (Seconds(tp, nxt, v) - Seconds(prev, nxt, v)) or 0)
 						tick()
 						if not bestC or c < bestC then bestI, bestC, bestP, bestW = i, c, op, glued and w end
 					end
@@ -821,6 +826,7 @@ function R.PlanWindow(state, rules, region, opts)
 	local skipped = EQ.char.skipped
 	local pos, L = state.pos, state.level
 	R.planLevel = L
+	mountAt = huge
 	if not followups then buildFollowups() end
 	local done = state.completed
 	local route, planned, nPlanned = {}, {}, 0
@@ -840,8 +846,10 @@ function R.PlanWindow(state, rules, region, opts)
 		local shared = sharedKillShare(route)
 		local lv, used = L, state.logCount or 0
 		maxOcc = used
+		mountAt = huge
 		for i, st in ipairs(route) do
 			levels[i] = lv
+			if mountAt == huge and lv >= EQ.Travel.MOUNT_LEVEL then mountAt = i end
 			if st[1] == "dungeon" then
 				lv = EQ.AddXP(lv, EQ.DungeonRunXP(st[2], lv))
 				for pid in pairs(planned) do
@@ -1200,6 +1208,7 @@ function R.PlanWindow(state, rules, region, opts)
 	end
 	R.progress = { "Tidying the route", 0.95 }
 	-- the tidy pass may move an accept earlier: still offered there, and not below its required level
+	mountAt = huge
 	return improve(route, pos, function(r) return R.RouteOk(r, done, state.log, planned, L, state.logDone) end)
 end
 
@@ -1269,9 +1278,9 @@ function R.Play(route, state, runQuests)
 	end
 	for _, st in ipairs(route) do
 		tick()
-		local leg = EQ.Travel.Seconds(pos, st[3])
+		local leg = EQ.Travel.SecondsAt(pos, st[3], L)   -- mounted once the projected level reaches 40
 		if bind and t >= hsIn then
-			local h = EQ.Travel.HS_CAST + EQ.Travel.Seconds(bind, st[3])
+			local h = EQ.Travel.HS_CAST + EQ.Travel.SecondsAt(bind, st[3], L)
 			if h + 60 < leg then leg, hsIn = h, t + 3600 end
 		end
 		t = t + leg + st[4] - (1 - R.DANGER_REAL) * (st.danger or 0); pos = st[3]

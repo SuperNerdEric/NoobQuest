@@ -1184,3 +1184,12 @@ User: the arrow sometimes never shows until /reload; precompute the next path wh
   "Fly to <dest> from <node> (talk to <flight master>)", matched to W.nodes within 80 yd; the verb targets + stars him.
 - Checked offline with a stubbed Nav API (refuse -> retry, no resend while alive/after arrival, resend after error,
   fly line text/target, other owner ignored). Not verified in the client yet.
+
+## Mount speed from projected level 40 inside a plan (2026-12-01)
+- Travel.lua keeps one model per speed (foot 7 yd/s, mount 11.2 yd/s; own node table + caches each). T.SecondsAt(a, b,
+  level) uses the mount from 40 on. Used by R.Play (scoring) and by insertStops from the route index the scan projects
+  at 40+ (mountAt). Before, a plan used the speed of the level it was made at for its whole length.
+- router.py: Travel.at(level) (mounted twin, rebuilt with the base when flight paths are learned); play(), execute()
+  (mid-window too, FP/bind detours) and insert_stops (MOUNT_AT from plan_lookahead's scan) use it.
+- Troll to 46 offline: identical to 40, 40->46 in 19.2 h instead of 20.0 h (96.2 -> 95.4 h). Small because offline
+  windows already re-planned at mount speed once a window started at 40+. Guide routes not rebuilt yet.

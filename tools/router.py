@@ -13,7 +13,7 @@ another quest's stop on the same monsters costs only the extra work (see Stop / 
 Usage: python -I router.py H Orc [--to 30] [--lns 60] [--lns-log] [--score-hours 6] [--above 0] [--below 8] [--guard 15]
 All routes at once, on every core: python -I build_routes.py
 """
-import json, math, os, random, re, sys, time
+import copy, json, math, os, random, re, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import qdb, xpmath
@@ -43,6 +43,8 @@ OUT_SUFFIX = opt('--out-suffix', '', str)
 FOREVER_DUNGEON_KILL, PARTY_SHARE = 0.5, 1.4 / 5     # see tools/dungeons.py
 MIN_VS_GRIND = opt('--min-vs-grind', 0.35)   # a quest must beat this share of grinding XP/s (same rate as grind())
 RUN, MOUNT40, PATH = 7.0, 11.2, 1.35      # yd/s run, mount at 40 (Forever), path factor over straight line
+MOUNT_LEVEL = 40
+MOUNT_AT = [math.inf]   # route index from which the plan being built is projected at 40+ (plan_lookahead's scan)
 HS_CD, HS_CAST = 3600.0, 25.0             # hearthstone cooldown and cast+load seconds
 HOME_UNTIL = opt('--home-until', 10.0)    # below this level, stay in the safe region while it has quests (any rule rung)
 SAFE_MARGIN = opt('--safe-margin', 3)     # safe region: zones reachable without crossing a zone whose minimum level > ours + this
@@ -108,6 +110,18 @@ class Travel:
         self.C = np.array([nd[0] for nd in self.nodes]); self.X = np.array([nd[1] for nd in self.nodes]); self.Y = np.array([nd[2] for nd in self.nodes])
         self.known = set(); self.speed = RUN; self.D = None
         self.cache = {}; self.pv = {}
+        self.gen = 0; self.twin = None
+
+    def at(self, level):
+        """the model for a projected level: mounted from MOUNT_LEVEL on (a twin sharing nodes and known flight paths,
+        rebuilt when this one is)"""
+        if level < MOUNT_LEVEL or self.speed == MOUNT40: return self
+        tw = self.twin
+        if tw is None:
+            tw = self.twin = copy.copy(self); tw.twin = None; tw.speed = MOUNT40; tw.gen = -1
+        if tw.gen != self.gen:
+            tw.known = set(self.known); tw.rebuild(); tw.gen = self.gen
+        return tw
 
     def walk_s(self, a, b):
         if a[0] != b[0]: return math.inf
@@ -128,7 +142,7 @@ class Travel:
         for i, j, s in self.legs: D[i, j] = min(D[i, j], s)
         for k in range(n):
             D = np.minimum(D, D[:, k:k + 1] + D[k:k + 1, :])
-        self.D = D; self.cache = {}; self.pv = {}
+        self.D = D; self.cache = {}; self.pv = {}; self.gen = getattr(self, 'gen', 0) + 1
 
     def learn(self, p, radius=350):
         """discover flight paths in the town around p (flight master within `radius` yd: detour to grab it)"""
@@ -580,8 +594,9 @@ def execute(st, QP, tr, route, upto_s, max_turnins=None):
         k, qid, pt, w = stop
         if (st.t - t0 > upto_s or (max_turnins is not None and nturn >= max_turnins)) and k != 'turnin': break
         if st.level >= TO: break          # the target level is reached: the rest of the plan is not walked
+        tm = tr.at(st.level)   # mounted from level 40 on, also partway through a window
         if k == 'dungeon':
-            leg = tr.seconds(st.pos, pt)
+            leg = tm.seconds(st.pos, pt)
             st.t += leg + w; st.pos = pt
             rx = dungeon_run_xp(qid, st.level)
             st.xp_src['dungeon'] = st.xp_src.get('dungeon', 0) + rx; st.add_xp(rx)
@@ -607,8 +622,8 @@ def execute(st, QP, tr, route, upto_s, max_turnins=None):
                               or int(st.level + 1e-9) < qp.rl): continue
         if k in ('obj', 'buy') and st.log.get(qid) != 'accepted': continue
         if k == 'turnin' and st.log.get(qid) not in ('accepted', 'done'): continue
-        leg = tr.seconds(st.pos, pt)
-        hs_leg = (HS_CAST + tr.seconds(st.bind, pt)) if st.t >= st.hs_ready else math.inf
+        leg = tm.seconds(st.pos, pt)
+        hs_leg = (HS_CAST + tm.seconds(st.bind, pt)) if st.t >= st.hs_ready else math.inf
         how = 'travel'
         if hs_leg + 60 < leg:
             leg, how = hs_leg, 'hearth'; st.hs_ready = st.t + HS_CD
@@ -618,12 +633,12 @@ def execute(st, QP, tr, route, upto_s, max_turnins=None):
         w = w - (1 - DANGER_REAL) * DANGER_CHARGED.get((qid, k), 0)   # only the real part of the danger charge is time spent
         st.t += leg + w; st.pos = pt
         for nd in tr.learn(pt):
-            st.t += 2 * math.hypot(nd[1] - pt[1], nd[2] - pt[2]) * PATH / tr.speed
+            st.t += 2 * math.hypot(nd[1] - pt[1], nd[2] - pt[2]) * PATH / tm.speed
             st.steps.append({'type': 'fp', 'name': nd[5], 'id': nd[4], 'level': round(st.level, 2),
                              'at': {'continent': nd[0], 'x': round(nd[1]), 'y': round(nd[2])}})
         wb = st.want_bind
         if wb and wb['continent'] == pt[0] and math.hypot(wb['wx'] - pt[1], wb['wy'] - pt[2]) < 450:
-            st.t += 2 * math.hypot(wb['wx'] - pt[1], wb['wy'] - pt[2]) * PATH / tr.speed + 15
+            st.t += 2 * math.hypot(wb['wx'] - pt[1], wb['wy'] - pt[2]) * PATH / tm.speed + 15
             st.bind, st.bind_npc, st.want_bind = (wb['continent'], wb['wx'], wb['wy']), wb['npc'], None
             st.bound_at = st.t
             st.steps.append({'type': 'sethearth', 'id': wb['npc'], 'name': wb['name'], 'target': wb['name'], 'town': wb['town'], 'level': round(st.level, 2), 't': round(st.t / 60, 1),
@@ -828,7 +843,8 @@ def insert_stops(route, stops, pos0, tr, lo0, hi0=None):
             prev = r[i - 1][2] if i > 0 else pos0
             nxt = r[i][2] if i < len(r) else None
             w, g = shared_work(r, i, sp, acc, tr)
-            c = tr.seconds(prev, sp[2]) + w + ((tr.seconds(sp[2], nxt) - tr.seconds(prev, nxt)) if nxt else 0)
+            tm = tr.at(MOUNT_LEVEL) if i >= MOUNT_AT[0] else tr   # mounted from the projected level-40 stop on
+            c = tm.seconds(prev, sp[2]) + w + ((tm.seconds(sp[2], nxt) - tm.seconds(prev, nxt)) if nxt else 0)
             if c < bc: bi, bc, bw = i, c, (w if g else None)
         if bi is None or bc == math.inf: return None
         if bw is not None: sp = Stop((sp[0], sp[1], sp[2], bw), sp.names, sp[3], True)
@@ -849,6 +865,7 @@ def plan_lookahead(st, QP, tr, R, home=None, no_dungeons=False, rate_at=None, se
     pos0 = st.pos
     route, planned = [], set()
     cap = LOGCAP
+    MOUNT_AT[0] = math.inf
 
     def run_at(did):
         return next((i for i, x in enumerate(route) if x[0] == 'dungeon' and x[1] == did), None)
@@ -930,8 +947,10 @@ def plan_lookahead(st, QP, tr, R, home=None, no_dungeons=False, rate_at=None, se
         L, used = st.level, len(st.log)
         levels, turn_at, mx = [], {}, used
         shared = shared_share(route)
+        MOUNT_AT[0] = math.inf
         for i, (k, qid, pt, w) in enumerate(route):
             levels.append(L)
+            if MOUNT_AT[0] == math.inf and L >= MOUNT_LEVEL: MOUNT_AT[0] = i
             if k == 'dungeon':
                 if L < 60: L = min(60.0, L + dungeon_run_xp(qid, L) / xpmath.XP_TO_NEXT[int(L)])
                 for q2 in planned:
@@ -1193,6 +1212,7 @@ def plan_lookahead(st, QP, tr, R, home=None, no_dungeons=False, rate_at=None, se
         if since >= 10: shortlist = rescore(levels, turn_at); since = 0
     dropped = [q for q in st.log if q not in planned]
     PLANNED.clear(); PLANNED.update(planned)
+    MOUNT_AT[0] = math.inf
     return reglue(improve_head(route, pos0, tr, ok=lambda r: route_ok(r, st.done, st.log, planned)), st.log, tr), dropped
 
 
@@ -1207,9 +1227,10 @@ def play(st, QP, tr, route):
     used = {}
     for stop in route:
         k, qid, pt, w = stop
-        leg = tr.seconds(pos, pt)
+        tm = tr.at(L)   # mounted once the projected level reaches 40
+        leg = tm.seconds(pos, pt)
         if t >= hs_ready:
-            h = HS_CAST + tr.seconds(bind, pt)
+            h = HS_CAST + tm.seconds(bind, pt)
             if h + 60 < leg: leg, hs_ready = h, t + HS_CD
         w = w - (1 - DANGER_REAL) * DANGER_CHARGED.get((qid, k), 0)
         t += leg + w; pos = pt; dxp = 0.0

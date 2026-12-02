@@ -9,24 +9,28 @@ local sqrt, huge, floor = math.sqrt, math.huge, math.floor
 local RUN, MOUNT40, PATH = 7.0, 11.2, 1.35
 T.HS_CAST = 25
 
-local nodes, D, dirty, speed = nil, nil, true, RUN
-local taxiIndex = {}
-local vecCache, vecCount = {}, 0
-local pairCache, pairCount = {}, 0
+T.MOUNT_LEVEL = 40
+-- one model per speed (on foot, mounted), each with its own node-to-node table and caches; nodes are shared
+local nodes, taxiIndex, nodesDirty = nil, {}, true
+local models = {}
+local speed = RUN   -- the default model's speed (the player's level now)
 
 local function dist(ax, ay, bx, by)
 	local dx, dy = ax - bx, ay - by
 	return sqrt(dx * dx + dy * dy)
 end
 
-function T.Dirty() dirty = true end
+function T.Dirty() nodesDirty = true; models = {} end
 
 function T.SetLevel(level)
-	local s = level >= 40 and MOUNT40 or RUN
-	if s ~= speed then speed = s; dirty = true end
+	speed = level >= T.MOUNT_LEVEL and MOUNT40 or RUN
 end
 
-local function build()
+-- the speed for a projected level: plans played forward switch to the mount from level 40 on
+function T.SpeedAt(level) return (level and level >= T.MOUNT_LEVEL) and MOUNT40 or speed end
+
+local legs
+local function buildNodes()
 	local W, fac = EQ.W, EQ.faction
 	nodes, taxiIndex = {}, {}
 	for _, n in ipairs(W.nodes) do -- {id, continent, x, y, name, faction}
@@ -44,20 +48,26 @@ local function build()
 		end
 		return docks[key]
 	end
-	local legs = {}
+	legs = {}
 	for _, l in ipairs(W.legs) do -- {kind, faction, c1, x1, y1, c2, x2, y2, seconds, site}
 		if l[2] == fac or l[2] == "Neutral" then
 			legs[#legs + 1] = { dock(l[3], l[4], l[5], l[10]), dock(l[6], l[7], l[8], l[10]), l[9] }
 		end
 	end
+	nodesDirty = false
+end
+
+local function build(spd)
+	if nodesDirty or not nodes then buildNodes() end
+	local W = EQ.W
 	local n = #nodes
-	D = {}
+	local D = {}
 	for i = 1, n do
 		local row, a = {}, nodes[i]
 		for j = 1, n do
 			local b = nodes[j]
 			if i == j then row[j] = 0
-			elseif a[1] == b[1] then row[j] = dist(a[2], a[3], b[2], b[3]) * PATH / speed
+			elseif a[1] == b[1] then row[j] = dist(a[2], a[3], b[2], b[3]) * PATH / spd
 			else row[j] = huge end
 		end
 		D[i] = row
@@ -86,59 +96,66 @@ local function build()
 			end
 		end
 	end
-	vecCache, vecCount, pairCache, pairCount = {}, 0, {}, 0
-	dirty = false
+	local m = { D = D, speed = spd, vec = {}, vecCount = 0, pair = {}, pairCount = 0 }
+	models[spd] = m
+	return m
 end
+
+local function model(spd) return models[spd] or build(spd) end
 
 local function key(p) return p[1] .. ":" .. floor(p[2]) .. ":" .. floor(p[3]) end
 
 -- best time from point p to every node via the network, and walk time from every node to p
-local function vec(p)
+local function vec(m, p)
 	local k = key(p)
-	local v = vecCache[k]
+	local v = m.vec[k]
 	if v then return v end
 	local n = #nodes
 	local walk, via = {}, {}
 	for i = 1, n do
 		local nd = nodes[i]
-		walk[i] = nd[1] == p[1] and dist(nd[2], nd[3], p[2], p[3]) * PATH / speed or huge
+		walk[i] = nd[1] == p[1] and dist(nd[2], nd[3], p[2], p[3]) * PATH / m.speed or huge
 	end
 	for j = 1, n do
 		local best = huge
 		for i = 1, n do
 			local w = walk[i]
 			if w < best then
-				local t = w + D[i][j]
+				local t = w + m.D[i][j]
 				if t < best then best = t end
 			end
 		end
 		via[j] = best
 	end
 	v = { walk, via }
-	if vecCount > 3000 then vecCache, vecCount = {}, 0 end
-	vecCache[k] = v; vecCount = vecCount + 1
+	if m.vecCount > 3000 then m.vec, m.vecCount = {}, 0 end
+	m.vec[k] = v; m.vecCount = m.vecCount + 1
 	return v
 end
 
--- seconds from point a to point b; points are {continent, worldX, worldY, ...}
-function T.Seconds(a, b)
+-- seconds from point a to point b; points are {continent, worldX, worldY, ...}. spd: a model's speed (T.SpeedAt), else
+-- the player's speed now
+function T.Seconds(a, b, spd)
 	if not a or not b then return 600 end
-	if dirty or not D then build() end
+	local m = model(spd or speed)
 	local k = key(a) .. ">" .. key(b)
-	local c = pairCache[k]
+	local c = m.pair[k]
 	if c then return c end
-	local best = a[1] == b[1] and dist(a[2], a[3], b[2], b[3]) * PATH / speed or huge
+	local best = a[1] == b[1] and dist(a[2], a[3], b[2], b[3]) * PATH / m.speed or huge
 	if best > 90 then
-		local va, vb = vec(a)[2], vec(b)[1]
+		local va, vb = vec(m, a)[2], vec(m, b)[1]
 		for j = 1, #nodes do
 			local t = va[j] + vb[j]
 			if t < best then best = t end
 		end
 	end
-	if pairCount > 60000 then pairCache, pairCount = {}, 0 end
-	pairCache[k] = best; pairCount = pairCount + 1
+	if m.pairCount > 60000 then m.pair, m.pairCount = {}, 0 end
+	m.pair[k] = best; m.pairCount = m.pairCount + 1
 	return best
 end
+
+-- the same at a projected level (mounted from level 40 on)
+function T.SecondsAt(a, b, level) return T.Seconds(a, b, T.SpeedAt(level)) end
 
 -- travel option including the hearthstone (if ready at time `at`, seconds from now)
 function T.Best(a, b, hsReadyIn, bind)
