@@ -1,82 +1,5959 @@
 {
-  "_about": "Hand-written sub-steps for quests whose data alone gives vague steps. Each step: text (< 20 words), uiMap, x, y (map %), minutes (work at that spot), haveItem (step done once the bags hold it) and/or objName (done when that client objective is finished). 'replaces' = objective names these steps stand in for. Sources noted per quest. Keys are quest IDs (comma-separated) or a label with 'match': {name, objective} - the notes then attach to every quest (both factions, every variant) with that name and objective. Optional: 'turnin' (text added to the turn-in step), 'diesOnPurpose' (completing it means dying: never routed on Hardcore realms; clears the 'unknown objectives' flag the item would otherwise set). Maps without offline bounds (Shen'dralas) are placed in game. Optional per step: target ('A;B' NPC names the clickable verb targets and marks), friendly (true = star instead of skull).",
-  "Khan Hratha": {
-    "source": "Wowhead (Classic) quest 1380/1381 page + comments, pasted by the user 2026-12-01; mouthpiece camp and drop rate from QuestieDB/Wowhead data; Forever version 96222 (Umarak) confirmed on Wowhead Forever: needs the War Horn Mouthpiece and the horn atop the highest peak",
-    "replaces": [
-      "Maraudine Key Fragment",
-      "War Horn Mouthpiece"
-    ],
-    "steps": [
-      {
-        "text": "Kill Maraudine centaurs in the Valley of Spears until a War Horn Mouthpiece drops (~9%).",
-        "uiMap": 1443,
-        "x": 32.9,
-        "y": 54.4,
-        "minutes": 5.5,
-        "haveItem": 6074,
-        "target": "Maraudine Windchaser;Maraudine Mauler;Maraudine Stormer"
-      },
-      {
-        "text": "Take the ramp north of the camp, cross the bridge to the War Horn and use the mouthpiece.",
-        "uiMap": 1443,
-        "x": 29.4,
-        "y": 53.0,
-        "minutes": 1.5
-      },
-      {
-        "text": "Kill 3 waves: 2 guards; 2 guards and an advisor; Khan with guards. Advisors heal - kill them first.",
-        "uiMap": 1443,
-        "x": 29.4,
-        "y": 53.0,
-        "minutes": 8,
-        "target": "Khan Hratha"
-      },
-      {
-        "text": "Loot the Maraudine Key Fragment from Khan Hratha at once - his corpse can vanish.",
-        "uiMap": 1443,
-        "x": 29.4,
-        "y": 53.0,
-        "minutes": 0.5,
-        "objName": "Maraudine Key Fragment",
-        "target": "Khan Hratha"
-      }
-    ],
-    "match": {
-      "name": "Khan Hratha",
-      "objective": "Maraudine Key Fragment"
-    }
-  },
-  "93450": {
-    "source": "Wowhead Forever quest 93450 page + comments (Neoi, Lethander54, Himea, Murre95, Psychotin), pasted by the user 2026-12-01; Vindael 42.0,79.0 Shen'dralas from QuestieDB",
-    "replaces": [
-      "Phantasmal Blade"
-    ],
-    "diesOnPurpose": true,
-    "turnin": "resurrect first, not as a ghost.",
-    "steps": [
-      {
-        "text": "Loot the Unfinished Masterwork Sword from the anvil in front of Vindael - before you jump!",
-        "uiMap": 2652,
-        "x": 42.0,
-        "y": 79.0,
-        "minutes": 0.5,
-        "haveItem": 258734
-      },
-      {
-        "text": "Unequip gear with durability, then jump off the platform beside Vindael to die.",
-        "uiMap": 2652,
-        "x": 42.0,
-        "y": 79.0,
-        "minutes": 1
-      },
-      {
-        "text": "Release spirit - the sword becomes the Phantasmal Blade. Resurrect at your corpse, re-equip gear.",
-        "uiMap": 2652,
-        "x": 42.0,
-        "y": 79.0,
-        "minutes": 3,
-        "objName": "Phantasmal Blade"
-      }
-    ]
+ "_about": "Hand-written sub-steps for quests whose data alone gives vague steps. Each step: text (< 20 words), uiMap, x, y (map %), minutes (work at that spot), haveItem (step done once the bags hold it) and/or objName (done when that client objective is finished). 'replaces' = objective names these steps stand in for. Sources noted per quest. Keys are quest IDs (comma-separated) or a label with 'match': {name, objective} - the notes then attach to every quest (both factions, every variant) with that name and objective. Optional: 'turnin' (text added to the turn-in step), 'diesOnPurpose' (completing it means dying: never routed on Hardcore realms; clears the 'unknown objectives' flag the item would otherwise set). Maps without offline bounds (Shen'dralas) are placed in game. Optional per step: target ('A;B' NPC names the clickable verb targets and marks), friendly (true = star instead of skull).",
+ "Khan Hratha": {
+  "source": "Wowhead (Classic) quest 1380/1381 page + comments, pasted by the user 2026-12-01; mouthpiece camp and drop rate from QuestieDB/Wowhead data; Forever version 96222 (Umarak) confirmed on Wowhead Forever: needs the War Horn Mouthpiece and the horn atop the highest peak",
+  "replaces": [
+   "Maraudine Key Fragment",
+   "War Horn Mouthpiece"
+  ],
+  "steps": [
+   {
+    "text": "Kill Maraudine centaurs in the Valley of Spears until a War Horn Mouthpiece drops (~9%).",
+    "uiMap": 1443,
+    "x": 32.9,
+    "y": 54.4,
+    "minutes": 5.5,
+    "haveItem": 6074,
+    "target": "Maraudine Windchaser;Maraudine Mauler;Maraudine Stormer"
+   },
+   {
+    "text": "Take the ramp north of the camp, cross the bridge to the War Horn and use the mouthpiece.",
+    "uiMap": 1443,
+    "x": 29.4,
+    "y": 53.0,
+    "minutes": 1.5
+   },
+   {
+    "text": "Kill 3 waves: 2 guards; 2 guards and an advisor; Khan with guards. Advisors heal - kill them first.",
+    "uiMap": 1443,
+    "x": 29.4,
+    "y": 53.0,
+    "minutes": 8,
+    "target": "Khan Hratha"
+   },
+   {
+    "text": "Loot the Maraudine Key Fragment from Khan Hratha at once - his corpse can vanish.",
+    "uiMap": 1443,
+    "x": 29.4,
+    "y": 53.0,
+    "minutes": 0.5,
+    "objName": "Maraudine Key Fragment",
+    "target": "Khan Hratha"
+   }
+  ],
+  "match": {
+   "name": "Khan Hratha",
+   "objective": "Maraudine Key Fragment"
   }
+ },
+ "93450": {
+  "source": "Wowhead Forever quest 93450 page + comments (Neoi, Lethander54, Himea, Murre95, Psychotin), pasted by the user 2026-12-01; Vindael 42.0,79.0 Shen'dralas from QuestieDB",
+  "replaces": [
+   "Phantasmal Blade"
+  ],
+  "diesOnPurpose": true,
+  "turnin": "resurrect first, not as a ghost.",
+  "steps": [
+   {
+    "text": "Loot the Unfinished Masterwork Sword from the anvil in front of Vindael - before you jump!",
+    "uiMap": 2652,
+    "x": 42.0,
+    "y": 79.0,
+    "minutes": 0.5,
+    "haveItem": 258734
+   },
+   {
+    "text": "Unequip gear with durability, then jump off the platform beside Vindael to die.",
+    "uiMap": 2652,
+    "x": 42.0,
+    "y": 79.0,
+    "minutes": 1
+   },
+   {
+    "text": "Release spirit - the sword becomes the Phantasmal Blade. Resurrect at your corpse, re-equip gear.",
+    "uiMap": 2652,
+    "x": 42.0,
+    "y": 79.0,
+    "minutes": 3,
+    "objName": "Phantasmal Blade"
+   }
+  ]
+ },
+ "93444": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill a Nightsaber Guardian and loot its haunch.",
+    "uiMap": 2482,
+    "x": 70.1,
+    "y": 34.3,
+    "minutes": 3.0,
+    "target": "Nightsaber Guardian"
+   },
+   {
+    "text": "Use the haunch on the Bony Remains on the ridge.",
+    "uiMap": 2482,
+    "x": 69.0,
+    "y": 21.0,
+    "minutes": 1.0
+   },
+   {
+    "text": "Kill Ghansurok (elite) and loot the chimaera heart.",
+    "uiMap": 2482,
+    "x": 69.2,
+    "y": 21.8,
+    "minutes": 5.0,
+    "target": "Ghansurok"
+   }
+  ]
+ },
+ "92329": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Bang the empty drum on the ridge southwest of Kaylaena.",
+    "uiMap": 2482,
+    "x": 59.1,
+    "y": 64.1,
+    "minutes": 1.0
+   },
+   {
+    "text": "Fight Ghansurok near Kaylaena until it flees.",
+    "uiMap": 2482,
+    "x": 59.3,
+    "y": 63.5,
+    "minutes": 5.0,
+    "target": "Ghansurok"
+   }
+  ]
+ },
+ "96558": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take the small path up behind the Veteran.",
+    "uiMap": 2482,
+    "x": 28.0,
+    "y": 52.0,
+    "minutes": 1.0
+   },
+   {
+    "text": "Open the Battle Cache; kill the Spectral Frostwyrm (elite).",
+    "uiMap": 2482,
+    "x": 29.0,
+    "y": 52.6,
+    "minutes": 6.0,
+    "target": "Spectral Frostwyrm"
+   },
+   {
+    "text": "Open the Battle Cache again to finish.",
+    "uiMap": 2482,
+    "x": 29.0,
+    "y": 52.6,
+    "minutes": 0.5
+   }
+  ]
+ },
+ "92959": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the Corrupted Tree to summon Sunderbark.",
+    "uiMap": 2482,
+    "x": 63.2,
+    "y": 74.1,
+    "minutes": 1.0
+   },
+   {
+    "text": "Kill Sunderbark (elite, kiteable).",
+    "uiMap": 2482,
+    "x": 63.2,
+    "y": 74.1,
+    "minutes": 4.0,
+    "target": "Sunderbark"
+   },
+   {
+    "text": "Click Sunderbark's corpse to plant the seed.",
+    "uiMap": 2482,
+    "x": 63.2,
+    "y": 74.1,
+    "minutes": 0.5
+   }
+  ]
+ },
+ "98908,98905,98907,98904,98906,98903": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Queue for Darkspear Islands battleground and win a match.",
+    "uiMap": 1413,
+    "x": 65.0,
+    "y": 34.8,
+    "minutes": 25.0
+   }
+  ]
+ },
+ "98891,98889": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Darkspear Islands Mark of Honor"
+  ],
+  "steps": [
+   {
+    "text": "Earn 3 Darkspear Islands Marks of Honor in battlegrounds.",
+    "uiMap": 1413,
+    "x": 46.6,
+    "y": 8.6,
+    "minutes": 30.0
+   }
+  ]
+ },
+ "98899,98897": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Darkspear Islands Mark of Honor"
+  ],
+  "steps": [
+   {
+    "text": "Earn 3 Darkspear Islands Marks of Honor in battlegrounds.",
+    "uiMap": 1416,
+    "x": 39.4,
+    "y": 82.2,
+    "minutes": 30.0
+   }
+  ]
+ },
+ "92102": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the Embroidered Scabbard at the Broken Cannon.",
+    "uiMap": 2482,
+    "x": 27.6,
+    "y": 50.7,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "93551": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the Embroidered Scabbard at the Broken Cannon.",
+    "uiMap": 2482,
+    "x": 27.5,
+    "y": 51.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "95316": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Throw a pinecone at the Vessel Workstation.",
+    "uiMap": 2482,
+    "x": 49.6,
+    "y": 69.7,
+    "minutes": 1.0
+   },
+   {
+    "text": "Throw a pinecone at the Disease Workstation.",
+    "uiMap": 2482,
+    "x": 46.4,
+    "y": 67.7,
+    "minutes": 1.0
+   },
+   {
+    "text": "Throw a pinecone at the Alchemy Workstation.",
+    "uiMap": 2482,
+    "x": 44.4,
+    "y": 68.5,
+    "minutes": 1.0
+   },
+   {
+    "text": "Throw a pinecone at the Slime Workstation.",
+    "uiMap": 2482,
+    "x": 42.8,
+    "y": 72.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "88812": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill 5 Spitelash Battlemasters and 5 Enchantresses.",
+    "uiMap": 1447,
+    "x": 71.0,
+    "y": 86.0,
+    "minutes": 6.0,
+    "target": "Spitelash Battlemaster;Spitelash Enchantress"
+   },
+   {
+    "text": "Use the Nullifying Ward on the first Power Stone.",
+    "uiMap": 1447,
+    "x": 71.0,
+    "y": 86.0,
+    "minutes": 0.5
+   },
+   {
+    "text": "Use the Nullifying Ward on the second Power Stone.",
+    "uiMap": 1447,
+    "x": 70.6,
+    "y": 81.4,
+    "minutes": 0.5
+   },
+   {
+    "text": "Use the Nullifying Ward on the third Power Stone.",
+    "uiMap": 1447,
+    "x": 66.0,
+    "y": 91.0,
+    "minutes": 0.5
+   }
+  ]
+ },
+ "92100": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the Embroidered Scabbard near Elderwild.",
+    "uiMap": 2482,
+    "x": 8.8,
+    "y": 46.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "95108": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill 2 Deadwood Death Mystics in Deadwood Den.",
+    "uiMap": 2482,
+    "x": 26.5,
+    "y": 59.5,
+    "minutes": 3.0,
+    "target": "Deadwood Death Mystic"
+   },
+   {
+    "text": "Destroy 2 Deadwood Cauldrons inside Deadwood Den.",
+    "uiMap": 2482,
+    "x": 26.5,
+    "y": 59.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "96085": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill Krek the Noxious (elite turtle) below the waterfall.",
+    "uiMap": 2548,
+    "x": 59.4,
+    "y": 29.4,
+    "minutes": 4.0,
+    "target": "Krek the Noxious"
+   }
+  ]
+ },
+ "86804": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the Legashi Cauldron in Legashi Encampment.",
+    "uiMap": 1447,
+    "x": 57.7,
+    "y": 21.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "86812": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Weaken poisoned Coursers/Skystormers to 35%, then use the Tincture.",
+    "uiMap": 1447,
+    "x": 55.0,
+    "y": 20.0,
+    "minutes": 6.0,
+    "target": "Mosshoof Courser;Thunderhead Skystormer"
+   }
+  ]
+ },
+ "93606": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Benevolent Bouquet"
+  ],
+  "steps": [
+   {
+    "text": "Collect 5 Vibrant Flowers in the Forlorn Gardens.",
+    "uiMap": 2652,
+    "x": 67.2,
+    "y": 60.8,
+    "minutes": 4.0
+   },
+   {
+    "text": "Combine the flowers into a Benevolent Bouquet.",
+    "uiMap": 2652,
+    "x": 67.2,
+    "y": 60.8,
+    "minutes": 0.5,
+    "haveItem": 260244
+   }
+  ]
+ },
+ "93062": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click skeleton hands to dispel 8 failed summons, Valley of Bones.",
+    "uiMap": 2652,
+    "x": 45.6,
+    "y": 32.0,
+    "minutes": 6.0
+   }
+  ]
+ },
+ "92847": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Imbued Tears"
+  ],
+  "steps": [
+   {
+    "text": "Loot 3 Petrified Bark from white trees, Valley of Bones.",
+    "uiMap": 2652,
+    "x": 42.6,
+    "y": 28.7,
+    "minutes": 4.0
+   },
+   {
+    "text": "Buy 3 Imbued Tears from Warug for 5 Carved Centaur Totems.",
+    "uiMap": 2652,
+    "x": 75.0,
+    "y": 68.0,
+    "minutes": 1.0,
+    "haveItem": 254840
+   }
+  ]
+ },
+ "96060": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Weaken 8 beasts below 20%, then use the Phantasmal Blade.",
+    "uiMap": 2652,
+    "x": 44.3,
+    "y": 55.0,
+    "minutes": 6.0,
+    "target": "Prowler;Bear;Blind Screecher"
+   }
+  ]
+ },
+ "96303": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the Enchanted Branch on 5 wisps flying above Nordrassil.",
+    "uiMap": 2482,
+    "x": 69.0,
+    "y": 49.8,
+    "minutes": 4.0
+   }
+  ]
+ },
+ "95642": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Enter the cave under Sunnyglade at 50,46.",
+    "uiMap": 2548,
+    "x": 50.0,
+    "y": 46.0,
+    "minutes": 1.0
+   },
+   {
+    "text": "Kill Twilight cultists; use the Crystal Catalyst on corpses.",
+    "uiMap": 2548,
+    "x": 45.2,
+    "y": 51.5,
+    "minutes": 8.0,
+    "target": "Twilight Ritualist;Empowered Brute"
+   },
+   {
+    "text": "Also use the Catalyst on Twilight Ritual Circles.",
+    "uiMap": 2548,
+    "x": 45.2,
+    "y": 51.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "96084": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Filled Freshwater Phial"
+  ],
+  "steps": [
+   {
+    "text": "Fill the phial at the Freshwater Spout in the pond.",
+    "uiMap": 2548,
+    "x": 62.0,
+    "y": 56.2,
+    "minutes": 1.0,
+    "haveItem": 281228
+   }
+  ]
+ },
+ "97663": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill Dustbelcher ogres until Mus'hale's Stolen Supplies drop.",
+    "uiMap": 1418,
+    "x": 27.0,
+    "y": 58.5,
+    "minutes": 8.0,
+    "target": "Dustbelcher Ogre;Dustbelcher Brute"
+   },
+   {
+    "text": "Take a rubbing of the large Etched Stone.",
+    "uiMap": 1418,
+    "x": 29.0,
+    "y": 61.0,
+    "minutes": 0.5
+   },
+   {
+    "text": "Take a rubbing of the small Etched Stone.",
+    "uiMap": 1418,
+    "x": 32.0,
+    "y": 61.0,
+    "minutes": 0.5
+   }
+  ]
+ },
+ "97000": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Mount up, land on the house floor, jump to the Old Wardrobe.",
+    "uiMap": 1458,
+    "x": 33.3,
+    "y": 41.0,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "93828": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Loot 10 dark red Dried Hanging Herbs inside the cave.",
+    "uiMap": 2482,
+    "x": 20.5,
+    "y": 78.8,
+    "minutes": 4.0
+   }
+  ]
+ },
+ "93830": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Filled Hyjal Waterskin"
+  ],
+  "steps": [
+   {
+    "text": "Use the waterskin at the north end of the snowmelt pond.",
+    "uiMap": 2482,
+    "x": 22.96,
+    "y": 65.23,
+    "minutes": 1.0,
+    "haveItem": 263030
+   }
+  ]
+ },
+ "92008": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Nami in Everlook; return the package within 2 hours.",
+    "uiMap": 1452,
+    "x": 61.2,
+    "y": 37.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "93684": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Kum'isha the Collector in the Blasted Lands.",
+    "uiMap": 1419,
+    "x": 51.8,
+    "y": 35.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "92894": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the Necromancy Staff on struggling undead, Valley of Bones.",
+    "uiMap": 2652,
+    "x": 45.6,
+    "y": 32.0,
+    "minutes": 6.0
+   }
+  ]
+ },
+ "95322": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Open the Bloodsail Trunk on the hill outside Booty Bay.",
+    "uiMap": 1434,
+    "x": 29.9,
+    "y": 71.1,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "94829": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill Twilight Raiders for 5 Farmers' Mementos.",
+    "uiMap": 2548,
+    "x": 43.1,
+    "y": 46.2,
+    "minutes": 5.0,
+    "target": "Twilight Raider"
+   },
+   {
+    "text": "Place mementos on Loose Soil at the crypt graveyard west.",
+    "uiMap": 2548,
+    "x": 48.0,
+    "y": 43.0,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "94843": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Plant 5 saplings on Loamy Soil mounds up the hill.",
+    "uiMap": 2548,
+    "x": 38.0,
+    "y": 63.0,
+    "minutes": 4.0
+   }
+  ]
+ },
+ "92818": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Massive Iron Axe"
+  ],
+  "steps": [
+   {
+    "text": "Buy 2 unbound Massive Iron Axes on the Auction House.",
+    "uiMap": 1443,
+    "x": 69.8,
+    "y": 77.8,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "92814": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "White Bandit Mask"
+  ],
+  "steps": [
+   {
+    "text": "Buy an unbound White Bandit Mask on the Auction House; don't equip.",
+    "uiMap": 1443,
+    "x": 35.6,
+    "y": 92.0,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "92817": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Barbaric Harness"
+  ],
+  "steps": [
+   {
+    "text": "Buy an unbound Barbaric Harness on the Auction House.",
+    "uiMap": 1443,
+    "x": 34.5,
+    "y": 87.0,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "96550": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the Embroidered Scabbard here, then talk to the Veteran.",
+    "uiMap": 2482,
+    "x": 8.8,
+    "y": 46.5,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "98887": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Darkspear Islands Mark of Honor"
+  ],
+  "steps": [
+   {
+    "text": "Earn 3 Darkspear Islands Marks of Honor in battlegrounds.",
+    "uiMap": 1413,
+    "x": 46.6,
+    "y": 8.6,
+    "minutes": 30.0
+   }
+  ]
+ },
+ "98895": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Darkspear Islands Mark of Honor"
+  ],
+  "steps": [
+   {
+    "text": "Earn 3 Darkspear Islands Marks of Honor in battlegrounds.",
+    "uiMap": 1416,
+    "x": 39.4,
+    "y": 82.2,
+    "minutes": 30.0
+   }
+  ]
+ },
+ "96979": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take the path up; use the gourd at the bridge stones.",
+    "uiMap": 2482,
+    "x": 41.5,
+    "y": 45.3,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "93464": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Azore Aldamort west of Thunder Axe Fortress.",
+    "uiMap": 1443,
+    "x": 38.8,
+    "y": 27.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "94618": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Feed the Lost Horse by the pond, escort it back.",
+    "uiMap": 2548,
+    "x": 53.0,
+    "y": 66.0,
+    "minutes": 6.0
+   }
+  ]
+ },
+ "93663": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Courier's Shipment"
+  ],
+  "steps": [
+   {
+    "text": "Loot the Courier's Shipment from the Mangled Corpse.",
+    "uiMap": 1435,
+    "x": 30.0,
+    "y": 54.3,
+    "minutes": 1.0,
+    "haveItem": 260452
+   }
+  ]
+ },
+ "91738": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Thunder Applejack"
+  ],
+  "steps": [
+   {
+    "text": "Buy 4 Shiny Red Apples from Tharynn Bouden, Goldshire.",
+    "uiMap": 1429,
+    "x": 41.8,
+    "y": 67.0,
+    "minutes": 1.0
+   },
+   {
+    "text": "Put the apples in the Applejack Still for Thunder Applejack.",
+    "uiMap": 1429,
+    "x": 24.55,
+    "y": 58.04,
+    "minutes": 2.0,
+    "haveItem": 247824
+   }
+  ]
+ },
+ "95320": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Felflick caged just south of the marked cage.",
+    "uiMap": 2482,
+    "x": 49.4,
+    "y": 77.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "92111": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Enter Barkskin Burrow and find Osi Mistpaw.",
+    "uiMap": 2482,
+    "x": 21.1,
+    "y": 80.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "136": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Search the Captain's Footlocker by the anchor on the coast.",
+    "uiMap": 1436,
+    "x": 26.0,
+    "y": 47.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "138": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Search the barrel by the fence, NE of the chimney.",
+    "uiMap": 1436,
+    "x": 40.5,
+    "y": 47.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "139": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Search the blue jug by the log at the windmill.",
+    "uiMap": 1436,
+    "x": 40.6,
+    "y": 17.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "90487": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Head west to Fraxinus at the ancients' outpost.",
+    "uiMap": 2482,
+    "x": 53.4,
+    "y": 84.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "95766": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find the Curious Crow on the corrupted southwest slope.",
+    "uiMap": 2482,
+    "x": 48.2,
+    "y": 85.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "94479": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Bring the Loose Cog to Ketharas at the hermit's cave.",
+    "uiMap": 2482,
+    "x": 73.2,
+    "y": 81.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "97319": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Thark Gorax on Mount Hyjal.",
+    "uiMap": 2482,
+    "x": 80.0,
+    "y": 70.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "92842": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Quintus Wainworth on Mount Hyjal (Alliance only).",
+    "uiMap": 2482,
+    "x": 79.8,
+    "y": 70.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "91882": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Sefira Everbright, Grand Alliance remnants.",
+    "uiMap": 2482,
+    "x": 15.5,
+    "y": 54.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "86791": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Korsa's scouts east of Ursolan.",
+    "uiMap": 1447,
+    "x": 63.0,
+    "y": 21.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "86667": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Jar of Snow"
+  ],
+  "steps": [
+   {
+    "text": "Fill the jar from snow beside the South Gate.",
+    "uiMap": 1432,
+    "x": 19.5,
+    "y": 65.0,
+    "minutes": 1.0,
+    "haveItem": 279379
+   }
+  ]
+ },
+ "95260": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Show the Painted Hide to Argo Brinewhistle at Powderfuse Port.",
+    "uiMap": 2548,
+    "x": 80.0,
+    "y": 52.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "95417": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Enter the cave under Sunnyglade at 50,46.",
+    "uiMap": 2548,
+    "x": 50.0,
+    "y": 46.0,
+    "minutes": 1.0
+   },
+   {
+    "text": "Find the missing Twilight Brutes inside.",
+    "uiMap": 2548,
+    "x": 45.4,
+    "y": 51.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "96339": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Claim the legacy reward from Innkeeper Wiley, Ratchet.",
+    "uiMap": 1413,
+    "x": 62.0,
+    "y": 39.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "96383": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Claim the legacy reward from Innkeeper Wiley, Ratchet.",
+    "uiMap": 1413,
+    "x": 62.0,
+    "y": 39.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8678": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Proudhorn on Elder Rise. (Lunar Festival)",
+    "uiMap": 1456,
+    "x": 73.0,
+    "y": 23.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "92169": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Weaken Blackthorne Pact, use the Staff, then kill 10.",
+    "uiMap": 2482,
+    "x": 68.5,
+    "y": 25.0,
+    "minutes": 8.0,
+    "target": "Blackthorne Priest;Blackthorne Courier"
+   }
+  ]
+ },
+ "4292": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Preserved Pheromone Mixture",
+   "Preserved Threshadon Meat"
+  ],
+  "steps": [
+   {
+    "text": "Open Torwa's Pouch for meat and pheromones.",
+    "uiMap": 1449,
+    "x": 71.5,
+    "y": 76.0,
+    "minutes": 0.5,
+    "haveItem": 11569
+   },
+   {
+    "text": "Put meat, then pheromones, on the flat black rock.",
+    "uiMap": 1449,
+    "x": 79.9,
+    "y": 49.9,
+    "minutes": 1.0
+   },
+   {
+    "text": "Kill Lar'korwi and take his head.",
+    "uiMap": 1449,
+    "x": 79.9,
+    "y": 49.9,
+    "minutes": 3.0,
+    "target": "Lar'korwi"
+   }
+  ]
+ },
+ "3721": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Oglethorpe after all three OOX escorts are done.",
+    "uiMap": 1434,
+    "x": 28.2,
+    "y": 76.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "4513": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Empty Pure Sample Jar"
+  ],
+  "steps": [
+   {
+    "text": "Kill oozes; use the empty jar on each corpse.",
+    "uiMap": 1449,
+    "x": 57.0,
+    "y": 66.0,
+    "minutes": 8.0,
+    "target": "Muculent Ooze;Glutinous Ooze;Primal Ooze"
+   }
+  ]
+ },
+ "4512": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Empty Cursed Ooze Jar",
+   "Empty Tainted Ooze Jar"
+  ],
+  "steps": [
+   {
+    "text": "Kill Cursed Oozes; use the Cursed jar on corpses.",
+    "uiMap": 1448,
+    "x": 41.0,
+    "y": 67.0,
+    "minutes": 5.0,
+    "target": "Cursed Ooze"
+   },
+   {
+    "text": "Kill Tainted Oozes; use the Tainted jar on corpses.",
+    "uiMap": 1448,
+    "x": 40.0,
+    "y": 48.0,
+    "minutes": 5.0,
+    "target": "Tainted Ooze"
+   }
+  ]
+ },
+ "5247": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Crystal Restore"
+  ],
+  "steps": [
+   {
+    "text": "Trade power stones to J.D. Collie for 5 Crystal Restore.",
+    "uiMap": 1449,
+    "x": 41.9,
+    "y": 2.7,
+    "minutes": 3.0,
+    "haveItem": 11562
+   },
+   {
+    "text": "Fill the vial at Eldreth Row's dead end, Dire Maul.",
+    "uiMap": 1444,
+    "x": 58.9,
+    "y": 36.0,
+    "minutes": 3.0
+   }
+  ]
+ },
+ "5202": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Enter Shadow Hold; talk to Arko'narin in her cage.",
+    "uiMap": 1448,
+    "x": 36.2,
+    "y": 55.4,
+    "minutes": 3.0
+   }
+  ]
+ },
+ "3371": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Drop from the crane ledge to the east cave.",
+    "uiMap": 1427,
+    "x": 48.8,
+    "y": 44.1,
+    "minutes": 1.0
+   },
+   {
+    "text": "Find the Dying Archaeologist inside the Cauldron caves.",
+    "uiMap": 1427,
+    "x": 41.2,
+    "y": 25.6,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "4005": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Book of Aquor"
+  ],
+  "steps": [
+   {
+    "text": "Empty the pack; stand in the circle, use the Book.",
+    "uiMap": 1446,
+    "x": 70.0,
+    "y": 49.9,
+    "minutes": 1.0
+   },
+   {
+    "text": "Kill Aquementas; the items become the Silver Totem.",
+    "uiMap": 1446,
+    "x": 70.0,
+    "y": 49.9,
+    "minutes": 3.0,
+    "target": "Aquementas"
+   }
+  ]
+ },
+ "5051": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Good Luck Charm"
+  ],
+  "steps": [
+   {
+    "text": "Kill the green Jabbering Ghoul near the cauldron.",
+    "uiMap": 1422,
+    "x": 38.0,
+    "y": 56.0,
+    "minutes": 6.0,
+    "target": "Jabbering Ghoul"
+   },
+   {
+    "text": "Combine both halves into the Good Luck Charm.",
+    "uiMap": 1422,
+    "x": 38.0,
+    "y": 56.0,
+    "minutes": 0.5,
+    "haveItem": 12723
+   }
+  ]
+ },
+ "4451": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Open the Wooden Outhouse above Grimesilt Dig Site.",
+    "uiMap": 1427,
+    "x": 65.6,
+    "y": 62.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "9272": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Fleet Master Firallon (needs Bloodsail Neutral).",
+    "uiMap": 1434,
+    "x": 30.5,
+    "y": 90.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "4143,4146": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Atal'ai Haze"
+  ],
+  "steps": [
+   {
+    "text": "Inside Sunken Temple, kill oozes/worms downstairs for 5 Atal'ai Haze.",
+    "uiMap": 1435,
+    "x": 69.5,
+    "y": 53.5,
+    "minutes": 30.0,
+    "haveItem": 11318
+   }
+  ]
+ },
+ "3845": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Open A Small Pack in your bags; give items to Linken.",
+    "uiMap": 1449,
+    "x": 44.6,
+    "y": 8.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "98477": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Mote of Unstable Magic"
+  ],
+  "steps": [
+   {
+    "text": "Buy 10 Motes of Unstable Magic on the Auction House.",
+    "uiMap": 1412,
+    "x": 33.4,
+    "y": 22.5,
+    "minutes": 2.0,
+    "haveItem": 274964
+   }
+  ]
+ },
+ "98476": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Mote of Unstable Magic"
+  ],
+  "steps": [
+   {
+    "text": "Buy 5 Motes of Unstable Magic on the Auction House.",
+    "uiMap": 1412,
+    "x": 33.4,
+    "y": 22.5,
+    "minutes": 2.0,
+    "haveItem": 274964
+   }
+  ]
+ },
+ "338": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Green Hills of Stranglethorn - Chapter I",
+   "Green Hills of Stranglethorn - Chapter II",
+   "Green Hills of Stranglethorn - Chapter III",
+   "Green Hills of Stranglethorn - Chapter IV"
+  ],
+  "steps": [
+   {
+    "text": "Loot Green Hills pages from Stranglethorn humanoids and trolls.",
+    "uiMap": 1434,
+    "x": 35.0,
+    "y": 30.0,
+    "minutes": 30.0
+   },
+   {
+    "text": "Combine pages 1, 4, 6, 8 into Chapter I.",
+    "uiMap": 1434,
+    "x": 35.0,
+    "y": 30.0,
+    "minutes": 0.5,
+    "haveItem": 2756
+   },
+   {
+    "text": "Combine pages 10, 11, 14, 16 into Chapter II.",
+    "uiMap": 1434,
+    "x": 35.0,
+    "y": 30.0,
+    "minutes": 0.5,
+    "haveItem": 2757
+   },
+   {
+    "text": "Combine pages 18, 20, 21, 24 into Chapter III.",
+    "uiMap": 1434,
+    "x": 35.0,
+    "y": 30.0,
+    "minutes": 0.5,
+    "haveItem": 2758
+   },
+   {
+    "text": "Combine pages 25, 26, 27 into Chapter IV.",
+    "uiMap": 1434,
+    "x": 35.0,
+    "y": 30.0,
+    "minutes": 0.5,
+    "haveItem": 2759
+   }
+  ]
+ },
+ "3786": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Morrowgrain"
+  ],
+  "steps": [
+   {
+    "text": "Buy 10 Morrowgrain on the Auction House (or grow them).",
+    "uiMap": 1456,
+    "x": 70.4,
+    "y": 33.4,
+    "minutes": 2.0,
+    "haveItem": 11040
+   }
+  ]
+ },
+ "3785": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Morrowgrain"
+  ],
+  "steps": [
+   {
+    "text": "Buy 10 Morrowgrain on the Auction House (or grow them).",
+    "uiMap": 1457,
+    "x": 35.2,
+    "y": 8.0,
+    "minutes": 2.0,
+    "haveItem": 11040
+   }
+  ]
+ },
+ "3791": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Morrowgrain"
+  ],
+  "steps": [
+   {
+    "text": "Buy 10 Morrowgrain on the Auction House (or grow them).",
+    "uiMap": 1444,
+    "x": 32.4,
+    "y": 43.8,
+    "minutes": 2.0,
+    "haveItem": 11040
+   }
+  ]
+ },
+ "2942": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the Stave at the Equinex Monolith for the stone.",
+    "uiMap": 1444,
+    "x": 38.9,
+    "y": 13.2,
+    "minutes": 1.0,
+    "haveItem": 9307
+   }
+  ]
+ },
+ "5084": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the Deadwood Cauldron in the furbolg camp.",
+    "uiMap": 1448,
+    "x": 60.2,
+    "y": 5.9,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8273": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Oran Snakewrithe after finishing Rin'ji's Secret.",
+    "uiMap": 1458,
+    "x": 73.4,
+    "y": 32.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "3843": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Within 1 hour, bring the egg to Agnar, Wildhammer Keep downstairs.",
+    "uiMap": 1425,
+    "x": 14.0,
+    "y": 43.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "654": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Acceptable Basilisk Sample",
+   "Acceptable Hyena Sample",
+   "Acceptable Scorpid Sample"
+  ],
+  "steps": [
+   {
+    "text": "Kill basilisks, hyenas, scorpids; test each sample with the kit.",
+    "uiMap": 1446,
+    "x": 45.0,
+    "y": 30.0,
+    "minutes": 25.0
+   },
+   {
+    "text": "2-hour timer; never delete untested samples (abandons quest).",
+    "uiMap": 1446,
+    "x": 45.0,
+    "y": 30.0,
+    "minutes": 0.5
+   }
+  ]
+ },
+ "84394": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Jennea after delivering 35 library books (level 50+).",
+    "uiMap": 1453,
+    "x": 49.5,
+    "y": 86.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "79242": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the rowboat on the southeast coast to reach Illari.",
+    "uiMap": 1417,
+    "x": 89.5,
+    "y": 78.1,
+    "minutes": 1.0
+   },
+   {
+    "text": "Talk to Illari Duskfeather (fight or side with her).",
+    "uiMap": 1417,
+    "x": 93.8,
+    "y": 71.5,
+    "minutes": 3.0,
+    "target": "Illari Duskfeather"
+   },
+   {
+    "text": "Open Illari's Loot Cache.",
+    "uiMap": 1417,
+    "x": 94.1,
+    "y": 69.3,
+    "minutes": 0.5
+   }
+  ]
+ },
+ "94888": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill Twilight Champions for cage keys.",
+    "uiMap": 2548,
+    "x": 25.5,
+    "y": 42.0,
+    "minutes": 4.0,
+    "target": "Twilight Champion"
+   },
+   {
+    "text": "Free scouts from the cage here; it refills every 60s.",
+    "uiMap": 2548,
+    "x": 29.24,
+    "y": 45.37,
+    "minutes": 5.0
+   }
+  ]
+ },
+ "6504": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Shredder Operating Manual - Chapter 1",
+   "Shredder Operating Manual - Chapter 2",
+   "Shredder Operating Manual - Chapter 3",
+   "Shredder Operating Manual - Page 1",
+   "Shredder Operating Manual - Page 10",
+   "Shredder Operating Manual - Page 12",
+   "Shredder Operating Manual - Page 2",
+   "Shredder Operating Manual - Page 3",
+   "Shredder Operating Manual - Page 4",
+   "Shredder Operating Manual - Page 5",
+   "Shredder Operating Manual - Page 7",
+   "Shredder Operating Manual - Page 8",
+   "Shredder Operating Manual - Page 9"
+  ],
+  "steps": [
+   {
+    "text": "Loot manual pages from Ashenvale mobs, or buy them on the AH.",
+    "uiMap": 1440,
+    "x": 21.0,
+    "y": 42.0,
+    "minutes": 30.0
+   },
+   {
+    "text": "Combine pages 1-4 into Chapter 1.",
+    "uiMap": 1440,
+    "x": 70.0,
+    "y": 71.0,
+    "minutes": 0.5,
+    "haveItem": 16642
+   },
+   {
+    "text": "Combine pages 5-8 into Chapter 2.",
+    "uiMap": 1440,
+    "x": 70.0,
+    "y": 71.0,
+    "minutes": 0.5,
+    "haveItem": 16643
+   },
+   {
+    "text": "Combine pages 9-12 into Chapter 3.",
+    "uiMap": 1440,
+    "x": 70.0,
+    "y": 71.0,
+    "minutes": 0.5,
+    "haveItem": 16644
+   }
+  ]
+ },
+ "8769": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the Ticking Present (Orgrimmar: 52,69). Winter Veil, level 40.",
+    "uiMap": 1455,
+    "x": 33.5,
+    "y": 66.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "96018": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Grab the Mana Sieve on the temple's top floor.",
+    "uiMap": 2652,
+    "x": 46.1,
+    "y": 78.1,
+    "minutes": 2.0
+   },
+   {
+    "text": "Stand in arcane orb blasts for 8 mana crystals.",
+    "uiMap": 2652,
+    "x": 43.0,
+    "y": 40.0,
+    "minutes": 5.0
+   },
+   {
+    "text": "Empower the western pylon.",
+    "uiMap": 2652,
+    "x": 43.0,
+    "y": 35.0,
+    "minutes": 1.0
+   },
+   {
+    "text": "Empower the eastern pylon.",
+    "uiMap": 2652,
+    "x": 73.0,
+    "y": 24.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1203": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Moonsteel Broadsword"
+  ],
+  "steps": [
+   {
+    "text": "Buy a Moonsteel Broadsword on the Auction House.",
+    "uiMap": 1445,
+    "x": 55.4,
+    "y": 26.2,
+    "minutes": 2.0,
+    "haveItem": 3853
+   }
+  ]
+ },
+ "1046": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Dartol's Rod of Transformation"
+  ],
+  "steps": [
+   {
+    "text": "Keep Dartol's Rod from earlier; bring it with the skull.",
+    "uiMap": 1440,
+    "x": 36.5,
+    "y": 49.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "247": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Senani after the Shadumbra, Sharptalon and Ursangous quests.",
+    "uiMap": 1440,
+    "x": 73.6,
+    "y": 61.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "4135": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take the spiral down; enter the southwest cave.",
+    "uiMap": 1444,
+    "x": 73.0,
+    "y": 63.0,
+    "minutes": 2.0
+   },
+   {
+    "text": "Attack the Zukk'ash Pod in the room with three bugs.",
+    "uiMap": 1444,
+    "x": 72.1,
+    "y": 63.8,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "696": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Enchanted Agate"
+  ],
+  "steps": [
+   {
+    "text": "Tower: Phylactery first landing, Agate second, Orb third floor.",
+    "uiMap": 1417,
+    "x": 18.0,
+    "y": 68.0,
+    "minutes": 6.0
+   }
+  ]
+ },
+ "1185": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Umber after finishing Uncovering Past Secrets.",
+    "uiMap": 1450,
+    "x": 44.8,
+    "y": 35.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "594": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Princess Poobah on Jaguero Isle; stealthed cats roam.",
+    "uiMap": 1434,
+    "x": 38.5,
+    "y": 80.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "95951": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Makeshift Stickin' Spear"
+  ],
+  "steps": [
+   {
+    "text": "Loot small Wood Bundles around the lumber mill.",
+    "uiMap": 2548,
+    "x": 41.0,
+    "y": 65.0,
+    "minutes": 4.0
+   },
+   {
+    "text": "Click the bundles to fletch 20 Stickin' Spears.",
+    "uiMap": 2548,
+    "x": 41.0,
+    "y": 65.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "4131": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Search the backpacks on the plateau east of the campfire.",
+    "uiMap": 1444,
+    "x": 73.3,
+    "y": 56.3,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5902,5904": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the crate in the mill, then click the barrel.",
+    "uiMap": 1422,
+    "x": 48.4,
+    "y": 32.0,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "5149": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Pamela's Doll"
+  ],
+  "steps": [
+   {
+    "text": "Combine the head and both sides into Pamela's Doll.",
+    "uiMap": 1423,
+    "x": 33.3,
+    "y": 78.5,
+    "minutes": 0.5,
+    "haveItem": 12885
+   }
+  ]
+ },
+ "93429": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill 10 Lost Ones near the Fallow Sanctuary label.",
+    "uiMap": 1435,
+    "x": 44.4,
+    "y": 34.4,
+    "minutes": 6.0,
+    "target": "Lost One Muckdweller"
+   }
+  ]
+ },
+ "565": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Hillman's Cloak"
+  ],
+  "steps": [
+   {
+    "text": "Buy a Hillman's Cloak on the Auction House.",
+    "uiMap": 1424,
+    "x": 49.5,
+    "y": 55.5,
+    "minutes": 2.0,
+    "haveItem": 3719
+   }
+  ]
+ },
+ "81900": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Bloodmage Lynnore in the Blasted Lands.",
+    "uiMap": 1419,
+    "x": 50.6,
+    "y": 14.3,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "4243": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Bring a Mithril Casing; enter the cave at 63,17.",
+    "uiMap": 1449,
+    "x": 63.0,
+    "y": 17.0,
+    "minutes": 1.0
+   },
+   {
+    "text": "Find A-Me 01 at the back of the cave.",
+    "uiMap": 1449,
+    "x": 67.7,
+    "y": 16.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "79974": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find the Carved Figurine atop the Loch Modan dam.",
+    "uiMap": 1432,
+    "x": 49.4,
+    "y": 12.9,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "716": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Patterned Bronze Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Patterned Bronze Bracers on the Auction House.",
+    "uiMap": 1418,
+    "x": 25.8,
+    "y": 44.5,
+    "minutes": 2.0,
+    "haveItem": 2868
+   }
+  ]
+ },
+ "82208,79536": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Garion Wendell after delivering 25 library books.",
+    "uiMap": 1453,
+    "x": 48.9,
+    "y": 86.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "777": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Give Cog #5 to Lotwil Veriatus beside Lucien.",
+    "uiMap": 1418,
+    "x": 25.9,
+    "y": 44.9,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "4881": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Warn Kanati Greycloud at Whitereach Post.",
+    "uiMap": 1441,
+    "x": 21.2,
+    "y": 32.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "98221": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Destroy the Ironforge attack plan, up the hill path.",
+    "uiMap": 1437,
+    "x": 38.6,
+    "y": 46.2,
+    "minutes": 1.0
+   },
+   {
+    "text": "Destroy the Menethil Harbor attack plan.",
+    "uiMap": 1437,
+    "x": 45.6,
+    "y": 42.8,
+    "minutes": 1.0
+   },
+   {
+    "text": "Destroy the Southshore attack plan.",
+    "uiMap": 1437,
+    "x": 45.5,
+    "y": 45.6,
+    "minutes": 1.0
+   },
+   {
+    "text": "Destroy the Thelsamar attack plan.",
+    "uiMap": 1437,
+    "x": 49.5,
+    "y": 47.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "79495": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Dust Metzen per your note: Searing Gorge 68,34 or Tanaris 73,48.",
+    "uiMap": 1427,
+    "x": 68.5,
+    "y": 34.5,
+    "minutes": 3.0
+   }
+  ]
+ },
+ "1079": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Covert Ops Plans: Alpha & Beta",
+   "NG-5 Explosives (Blue)",
+   "NG-5 Explosives (Red)",
+   "Remote Detonator (Blue)",
+   "Remote Detonator (Red)"
+  ],
+  "steps": [
+   {
+    "text": "Open Gaxim's bag for explosives and detonators.",
+    "uiMap": 1442,
+    "x": 59.5,
+    "y": 67.1,
+    "minutes": 0.5
+   },
+   {
+    "text": "Plant explosives at the wagon; detonate from a distance.",
+    "uiMap": 1442,
+    "x": 65.0,
+    "y": 54.0,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "1080": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Covert Ops Plans: Alpha & Beta",
+   "NG-5 Explosives (Blue)",
+   "NG-5 Explosives (Red)",
+   "Remote Detonator (Blue)",
+   "Remote Detonator (Red)"
+  ],
+  "steps": [
+   {
+    "text": "Open Gaxim's bag for explosives and detonators.",
+    "uiMap": 1442,
+    "x": 59.5,
+    "y": 67.1,
+    "minutes": 0.5
+   },
+   {
+    "text": "Plant explosives at the mine wagon; detonate from a distance.",
+    "uiMap": 1442,
+    "x": 76.0,
+    "y": 57.0,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "95615": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click 3 Memorial Candles outside the chapel onto graves.",
+    "uiMap": 2548,
+    "x": 61.65,
+    "y": 83.45,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "3842": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Elixir of Lesser Fortitude"
+  ],
+  "steps": [
+   {
+    "text": "Buy 2 Elixirs of Lesser Fortitude on the Auction House.",
+    "uiMap": 1441,
+    "x": 78.4,
+    "y": 74.6,
+    "minutes": 2.0,
+    "haveItem": 3825
+   }
+  ]
+ },
+ "8903": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Buy cologne/perfume and Love Tokens at the inn; wear scent.",
+    "uiMap": 1453,
+    "x": 54.5,
+    "y": 65.5,
+    "minutes": 2.0
+   },
+   {
+    "text": "Give a token to a guard with a heart; get his card.",
+    "uiMap": 1453,
+    "x": 54.5,
+    "y": 65.5,
+    "minutes": 4.0
+   }
+  ]
+ },
+ "1016": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Divined Scroll"
+  ],
+  "steps": [
+   {
+    "text": "Use the Divining Scroll once you hold 5 Intact Bracers.",
+    "uiMap": 1440,
+    "x": 47.0,
+    "y": 70.0,
+    "minutes": 0.5,
+    "haveItem": 5455
+   }
+  ]
+ },
+ "1271": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Angus Stern at the Blue Recluse.",
+    "uiMap": 1453,
+    "x": 51.6,
+    "y": 93.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1437": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Search the Malem Chest at the wagon.",
+    "uiMap": 1443,
+    "x": 56.6,
+    "y": 17.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "7541": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Zor Lonetree after the Lost Report chain.",
+    "uiMap": 1454,
+    "x": 39.0,
+    "y": 38.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "465": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click a Dragonmaw Catapult halfway up the camp hill.",
+    "uiMap": 1437,
+    "x": 47.4,
+    "y": 46.9,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "8768": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the Gaily Wrapped Present (Orgrimmar: 52,69). Winter Veil.",
+    "uiMap": 1455,
+    "x": 33.5,
+    "y": 66.3,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "6383": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Senani; hunt Ursangous 41,65, Shadumbra 58,54, Sharptalon 74,68.",
+    "uiMap": 1440,
+    "x": 73.6,
+    "y": 61.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "3924": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Samophlange Manual"
+  ],
+  "steps": [
+   {
+    "text": "Combine the cover and pages into the Samophlange Manual.",
+    "uiMap": 1413,
+    "x": 59.5,
+    "y": 4.0,
+    "minutes": 0.5,
+    "haveItem": 11149
+   }
+  ]
+ },
+ "6543": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Warsong Report"
+  ],
+  "steps": [
+   {
+    "text": "Open the Bundle of Reports in your bags first.",
+    "uiMap": 1413,
+    "x": 48.0,
+    "y": 5.4,
+    "minutes": 0.5,
+    "haveItem": 16746
+   },
+   {
+    "text": "Give a report to the Warsong Scout up the tower.",
+    "uiMap": 1440,
+    "x": 71.0,
+    "y": 68.4,
+    "minutes": 1.0
+   },
+   {
+    "text": "Give a report to the Warsong Outrider on the road.",
+    "uiMap": 1440,
+    "x": 81.8,
+    "y": 53.5,
+    "minutes": 1.0
+   },
+   {
+    "text": "Give a report to the Warsong Runner at Zoram'gar.",
+    "uiMap": 1440,
+    "x": 12.2,
+    "y": 34.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "2902": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Clear the guards; open the Battle Map on the crate.",
+    "uiMap": 1444,
+    "x": 71.6,
+    "y": 55.9,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "1030": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use Dartol's Rod, then talk to Krolg above the waterfall.",
+    "uiMap": 1440,
+    "x": 50.8,
+    "y": 75.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1073": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Elixir of Minor Fortitude"
+  ],
+  "steps": [
+   {
+    "text": "Buy 2 Elixirs of Minor Fortitude on the Auction House.",
+    "uiMap": 1455,
+    "x": 71.2,
+    "y": 51.0,
+    "minutes": 2.0,
+    "haveItem": 2458
+   }
+  ]
+ },
+ "79229": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Bibbly F'utzbuckle at Kodo Graveyard's goblin camp.",
+    "uiMap": 1443,
+    "x": 62.2,
+    "y": 38.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "79235": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Tokal at the Booty Bay inn.",
+    "uiMap": 1434,
+    "x": 27.0,
+    "y": 77.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "991": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Teronis' corpse on the island in Lake Falathim.",
+    "uiMap": 1440,
+    "x": 20.2,
+    "y": 42.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "738": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click Agmond's skeleton east of the Stonevault camp.",
+    "uiMap": 1418,
+    "x": 51.0,
+    "y": 62.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "328": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Enter the Kurzen cave; keep right down the tunnel.",
+    "uiMap": 1434,
+    "x": 45.0,
+    "y": 8.0,
+    "minutes": 1.0
+   },
+   {
+    "text": "Open the locked strongbox among the crates.",
+    "uiMap": 1434,
+    "x": 49.6,
+    "y": 7.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "635": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find the Shards of Myzrael crystal.",
+    "uiMap": 1417,
+    "x": 62.5,
+    "y": 33.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "248": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Climb Stonewatch Tower (elites); put the glyph in the jar.",
+    "uiMap": 1433,
+    "x": 63.0,
+    "y": 50.0,
+    "minutes": 3.0
+   }
+  ]
+ },
+ "95194": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Sully McCleary in the Theramore inn.",
+    "uiMap": 1445,
+    "x": 66.2,
+    "y": 45.1,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "95284": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Sergeant Ulka and the missing Kor'kron.",
+    "uiMap": 1445,
+    "x": 70.3,
+    "y": 18.9,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "95198": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the SI:7 Disguise Kit.",
+    "uiMap": 1445,
+    "x": 66.2,
+    "y": 45.2,
+    "minutes": 1.0
+   },
+   {
+    "text": "Relieve the guard beside Tervosh; listen ~30s.",
+    "uiMap": 1445,
+    "x": 66.4,
+    "y": 49.0,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "949": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the Twilight Tome by the table in camp.",
+    "uiMap": 1439,
+    "x": 38.6,
+    "y": 86.1,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "472": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Longbraid the Grim near Dun Modr.",
+    "uiMap": 1437,
+    "x": 49.8,
+    "y": 18.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "79492": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Dust Metzen per your note: Searing Gorge 68,34 or Tanaris 73,48.",
+    "uiMap": 1427,
+    "x": 68.5,
+    "y": 34.5,
+    "minutes": 3.0
+   }
+  ]
+ },
+ "819": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take the keg to Brewmaster Drohn in Ratchet.",
+    "uiMap": 1413,
+    "x": 62.2,
+    "y": 38.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "453": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Jitters by the well south of Raven Hill.",
+    "uiMap": 1431,
+    "x": 18.4,
+    "y": 56.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "95": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Dig the loose dirt behind the stump, Yorgen Farmstead.",
+    "uiMap": 1431,
+    "x": 49.9,
+    "y": 77.7,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "477": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Open the Dalaran Crate at the mage camp.",
+    "uiMap": 1421,
+    "x": 49.9,
+    "y": 60.3,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "770": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take the cloak to Skorn Whitecloud in Bloodhoof.",
+    "uiMap": 1412,
+    "x": 46.0,
+    "y": 63.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "2459": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Tallonkai's Jewel"
+  ],
+  "steps": [
+   {
+    "text": "Kill Ferocitas; loot the Gnarlpine Necklace.",
+    "uiMap": 1438,
+    "x": 68.4,
+    "y": 53.0,
+    "minutes": 3.0,
+    "target": "Ferocitas the Dream Eater"
+   },
+   {
+    "text": "Open the Necklace in your bags for the jewel.",
+    "uiMap": 1438,
+    "x": 68.4,
+    "y": 53.0,
+    "minutes": 0.5,
+    "haveItem": 8050
+   }
+  ]
+ },
+ "76240": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Fish Chunks"
+  ],
+  "steps": [
+   {
+    "text": "Fish a Raw Brilliant Smallfish in the pond.",
+    "uiMap": 1456,
+    "x": 40.0,
+    "y": 60.0,
+    "minutes": 4.0,
+    "haveItem": 6291
+   },
+   {
+    "text": "Use the Knife Set in front of Boarton.",
+    "uiMap": 1456,
+    "x": 39.4,
+    "y": 65.5,
+    "minutes": 0.5,
+    "haveItem": 206345
+   }
+  ]
+ },
+ "438": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Search the Corpse Laden Boat by the dock.",
+    "uiMap": 1421,
+    "x": 58.5,
+    "y": 35.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "645": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Crypt right of the chapel; kill keepers, click the tomb.",
+    "uiMap": 1417,
+    "x": 28.9,
+    "y": 59.6,
+    "minutes": 5.0
+   }
+  ]
+ },
+ "463": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Rethiel the Greenwarden at 56,40.",
+    "uiMap": 1437,
+    "x": 56.3,
+    "y": 40.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8803": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the Festive Gift (Orgrimmar: 52,69). Winter Veil.",
+    "uiMap": 1455,
+    "x": 33.5,
+    "y": 66.3,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8862": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Trade a Coin of Ancestry (from Elders) to Valadar Starsong.",
+    "uiMap": 1450,
+    "x": 53.5,
+    "y": 35.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "76160": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Pine Salve"
+  ],
+  "steps": [
+   {
+    "text": "Use the Mortar and Pestle on 8 cones for Pine Salve.",
+    "uiMap": 1412,
+    "x": 38.0,
+    "y": 31.0,
+    "minutes": 0.5,
+    "haveItem": 206175
+   }
+  ]
+ },
+ "98248": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Shipping Label"
+  ],
+  "steps": [
+   {
+    "text": "Seal a filled Waylaid Crate; give its label to Dokimi.",
+    "uiMap": 1413,
+    "x": 50.0,
+    "y": 29.3,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "98247": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Shipping Label"
+  ],
+  "steps": [
+   {
+    "text": "Seal a filled Waylaid Crate; give its label to Marcy Baker.",
+    "uiMap": 1433,
+    "x": 9.5,
+    "y": 71.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "96321": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Bring the staff to the Curious Crow, southwest slope.",
+    "uiMap": 2482,
+    "x": 48.2,
+    "y": 85.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5514,5538": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Bring the fragments and 15 gold to Krinkle Goodsteel.",
+    "uiMap": 1446,
+    "x": 51.5,
+    "y": 28.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "321": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Open the Waterlogged Chest on the wreck south of the inn.",
+    "uiMap": 1437,
+    "x": 12.1,
+    "y": 64.1,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "92748": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Sprite Jumpsprocket in the Dwarven District.",
+    "uiMap": 1453,
+    "x": 61.9,
+    "y": 30.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5401": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Officer Pureheart for the commission (level 50).",
+    "uiMap": 1422,
+    "x": 43.0,
+    "y": 83.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5405": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Officer Garush for the commission (level 50).",
+    "uiMap": 1420,
+    "x": 83.2,
+    "y": 68.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5503": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Duke Zverenhoff for the commission (level 50).",
+    "uiMap": 1423,
+    "x": 71.6,
+    "y": 50.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8904": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Buy cologne/perfume and Love Tokens at the inn; wear scent.",
+    "uiMap": 1458,
+    "x": 66.5,
+    "y": 44.6,
+    "minutes": 2.0
+   },
+   {
+    "text": "Give a token to a guardian with a heart; get his card.",
+    "uiMap": 1458,
+    "x": 66.5,
+    "y": 44.6,
+    "minutes": 4.0
+   }
+  ]
+ },
+ "5058": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click Mrs. Dalson's Diary inside the barn.",
+    "uiMap": 1422,
+    "x": 47.8,
+    "y": 50.7,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "281": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Search the Damaged Crate at the first murloc camp.",
+    "uiMap": 1437,
+    "x": 13.5,
+    "y": 41.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "284": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Search the half-buried Sealed Barrel behind the camp.",
+    "uiMap": 1437,
+    "x": 13.6,
+    "y": 38.3,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "88821": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Saria Fairmoon on the Shattered Strand.",
+    "uiMap": 1447,
+    "x": 50.0,
+    "y": 42.3,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "96895": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Hadric Harlson near the Undercity entrance.",
+    "uiMap": 1420,
+    "x": 65.8,
+    "y": 61.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "45": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Rolf's corpse at the north end of the murloc village.",
+    "uiMap": 1429,
+    "x": 79.8,
+    "y": 55.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "419": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find the dwarven corpse up the path northwest.",
+    "uiMap": 1426,
+    "x": 79.7,
+    "y": 36.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "97485": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Prepared Incense"
+  ],
+  "steps": [
+   {
+    "text": "Combine the four bought items into Prepared Incense.",
+    "uiMap": 1456,
+    "x": 38.0,
+    "y": 56.0,
+    "minutes": 0.5,
+    "haveItem": 278078
+   }
+  ]
+ },
+ "9029": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the Fragrant Cauldron (Love is in the Air).",
+    "uiMap": 1416,
+    "x": 89.4,
+    "y": 75.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8744": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the Carefully Wrapped Present (Orgrimmar: 52,69). Winter Veil.",
+    "uiMap": 1455,
+    "x": 33.5,
+    "y": 65.7,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "98372": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find the Night Watch Guard: 66,34 68,69 46,78 17,55 24,33.",
+    "uiMap": 1431,
+    "x": 21.6,
+    "y": 72.5,
+    "minutes": 5.0
+   }
+  ]
+ },
+ "78150": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Garion Wendell (UC: Owen Thadd) after 10 library books.",
+    "uiMap": 1453,
+    "x": 48.9,
+    "y": 86.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "93161": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "When the dragon sleeps, grab the Ancient Hilt (torch needed).",
+    "uiMap": 2521,
+    "x": 58.1,
+    "y": 24.0,
+    "minutes": 2.0
+   },
+   {
+    "text": "Bring the Ancient Hilt to Ealaane Nimbuswalker.",
+    "uiMap": 2521,
+    "x": 65.8,
+    "y": 74.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "99267": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find the Night Watch Guard: 17,55 47,59 66,34 68,69 46,78.",
+    "uiMap": 1431,
+    "x": 17.2,
+    "y": 55.3,
+    "minutes": 5.0
+   }
+  ]
+ },
+ "72": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Search the Sealed Crate right behind Caretaker Folsom.",
+    "uiMap": 1453,
+    "x": 42.47,
+    "y": 72.05,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "37": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Malakai's half-eaten body at the river fork.",
+    "uiMap": 1429,
+    "x": 72.7,
+    "y": 60.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "266": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Ask Tavernkeep Smitts at the Darkshire inn.",
+    "uiMap": 1431,
+    "x": 73.8,
+    "y": 44.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "79980": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Dig up the Mound of Dirt nearby.",
+    "uiMap": 1442,
+    "x": 39.7,
+    "y": 49.9,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "752": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Greatmother Hawkwind at the well southeast of camp.",
+    "uiMap": 1412,
+    "x": 50.0,
+    "y": 81.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "2399": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "After Denalan plants seeds, click a Sprouted Frond.",
+    "uiMap": 1438,
+    "x": 60.8,
+    "y": 68.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "99046": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Sentinel Eralya on the road to Oracle Glade.",
+    "uiMap": 1438,
+    "x": 37.5,
+    "y": 36.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8767,8788": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the Gently Shaken Gift (Orgrimmar: 52,69). Winter Veil.",
+    "uiMap": 1455,
+    "x": 33.5,
+    "y": 65.7,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1517": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take the hidden path south of the Den.",
+    "uiMap": 1411,
+    "x": 41.6,
+    "y": 73.3,
+    "minutes": 1.0
+   },
+   {
+    "text": "Drink the Earth Sapta at the Spirit Rock.",
+    "uiMap": 1411,
+    "x": 44.0,
+    "y": 76.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1520": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Drink the Earth Sapta at Kodo Rock, east of the well.",
+    "uiMap": 1412,
+    "x": 53.8,
+    "y": 80.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "92467": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take the path up the hill past the flies.",
+    "uiMap": 2521,
+    "x": 47.5,
+    "y": 25.3,
+    "minutes": 1.0
+   },
+   {
+    "text": "Drink the Earth Sapta at the Rise of Spirits.",
+    "uiMap": 2521,
+    "x": 49.6,
+    "y": 24.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "94374": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Climb the snowy hill west of the trainers' camp.",
+    "uiMap": 1426,
+    "x": 26.4,
+    "y": 68.0,
+    "minutes": 1.0
+   },
+   {
+    "text": "Drink the Earth Sapta at the Spirit Stone.",
+    "uiMap": 1426,
+    "x": 24.8,
+    "y": 61.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "95771": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Ask Brother Romulus; find the Charred Note in the catacombs.",
+    "uiMap": 1453,
+    "x": 45.2,
+    "y": 43.6,
+    "minutes": 2.0
+   },
+   {
+    "text": "Speak to Ada Gelhardt; give the note's passphrase.",
+    "uiMap": 1431,
+    "x": 4.4,
+    "y": 28.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "6002": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Lunaclaw Spirit"
+  ],
+  "steps": [
+   {
+    "text": "Use the Cenarion Lunardust on the Moonkin Stone.",
+    "uiMap": 1413,
+    "x": 42.0,
+    "y": 61.0,
+    "minutes": 1.0
+   },
+   {
+    "text": "Defeat Lunaclaw, then speak with its spirit.",
+    "uiMap": 1413,
+    "x": 42.0,
+    "y": 61.0,
+    "minutes": 3.0,
+    "target": "Lunaclaw"
+   }
+  ]
+ },
+ "6001": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Lunaclaw Spirit"
+  ],
+  "steps": [
+   {
+    "text": "Use the Cenarion Moondust on the stone in the moonkin cave.",
+    "uiMap": 1439,
+    "x": 43.0,
+    "y": 46.0,
+    "minutes": 1.0
+   },
+   {
+    "text": "Defeat Lunaclaw, then speak with its spirit.",
+    "uiMap": 1439,
+    "x": 43.0,
+    "y": 46.0,
+    "minutes": 3.0,
+    "target": "Lunaclaw"
+   }
+  ]
+ },
+ "5922,94913,5921,94914": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Cast Teleport: Moonglade; talk to Dendrite Starblaze upstairs.",
+    "uiMap": 1450,
+    "x": 56.2,
+    "y": 30.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "2238": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find stealthed Onin MacHammar atop the platform tower.",
+    "uiMap": 1426,
+    "x": 25.2,
+    "y": 44.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1471": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Summoned Voidwalker"
+  ],
+  "steps": [
+   {
+    "text": "Stand on the circle; use the Runes; kill the Voidwalker.",
+    "uiMap": 1458,
+    "x": 86.4,
+    "y": 26.5,
+    "minutes": 3.0,
+    "target": "Summoned Voidwalker"
+   }
+  ]
+ },
+ "1689": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Summoned Voidwalker"
+  ],
+  "steps": [
+   {
+    "text": "Stand on the circle; use the Choker; kill the Voidwalker.",
+    "uiMap": 1453,
+    "x": 39.2,
+    "y": 84.5,
+    "minutes": 3.0,
+    "target": "Summoned Voidwalker"
+   }
+  ]
+ },
+ "1504": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Summoned Voidwalker"
+  ],
+  "steps": [
+   {
+    "text": "Stand on the circle; use the Glyphs; kill the Voidwalker.",
+    "uiMap": 1454,
+    "x": 49.5,
+    "y": 50.0,
+    "minutes": 3.0,
+    "target": "Summoned Voidwalker"
+   }
+  ]
+ },
+ "94438": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Symbol of Life"
+  ],
+  "steps": [
+   {
+    "text": "Use the Symbol of Life on Deathguard Falgan.",
+    "uiMap": 1420,
+    "x": 86.5,
+    "y": 47.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1643": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Stephanie Turner in the Trade District.",
+    "uiMap": 1453,
+    "x": 63.6,
+    "y": 72.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1647": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find John Turner pacing near the city entrance.",
+    "uiMap": 1455,
+    "x": 21.3,
+    "y": 54.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "94817": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to High Priestess Mims to learn Confounding Flash.",
+    "uiMap": 1455,
+    "x": 25.2,
+    "y": 9.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5634": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to High Priest Rohan, Hall of Mysteries.",
+    "uiMap": 1455,
+    "x": 25.2,
+    "y": 9.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "94773": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to High Priestess Laurena to learn Divine Grace.",
+    "uiMap": 1453,
+    "x": 49.5,
+    "y": 44.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5652": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Ur'kyo to learn Hex of Weakness.",
+    "uiMap": 1454,
+    "x": 35.5,
+    "y": 87.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5627": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Priestess Alathea atop the temple.",
+    "uiMap": 1457,
+    "x": 39.2,
+    "y": 81.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1858": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Tazan's Logbook"
+  ],
+  "steps": [
+   {
+    "text": "Pickpocket Tazan's key from Gamon in the inn.",
+    "uiMap": 1454,
+    "x": 54.0,
+    "y": 68.0,
+    "minutes": 2.0,
+    "haveItem": 7208
+   },
+   {
+    "text": "Open Tazan's Satchel with the key for the logbook.",
+    "uiMap": 1454,
+    "x": 54.0,
+    "y": 68.0,
+    "minutes": 0.5,
+    "haveItem": 7295
+   }
+  ]
+ },
+ "1783": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Symbol of Life"
+  ],
+  "steps": [
+   {
+    "text": "Use the Symbol of Life on Narm Faulk's body.",
+    "uiMap": 1426,
+    "x": 78.3,
+    "y": 58.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1786": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Symbol of Life"
+  ],
+  "steps": [
+   {
+    "text": "Use the Symbol of Life on Henze Faulk's body.",
+    "uiMap": 1429,
+    "x": 72.6,
+    "y": 51.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5658": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Aelthalyste to learn Touch of Weakness.",
+    "uiMap": 1458,
+    "x": 49.0,
+    "y": 18.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1941": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Wynne Larson after the Blue Recluse quest.",
+    "uiMap": 1453,
+    "x": 52.0,
+    "y": 83.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1962": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Josef Gregorian after the Alchemist Shop quest.",
+    "uiMap": 1458,
+    "x": 70.4,
+    "y": 30.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1960": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Filled Containment Coffer"
+  ],
+  "steps": [
+   {
+    "text": "Read the Cantation; kill the ghosts one at a time.",
+    "uiMap": 1458,
+    "x": 85.0,
+    "y": 10.0,
+    "minutes": 3.0
+   },
+   {
+    "text": "Use the Coffer chest on each ghost corpse (3).",
+    "uiMap": 1458,
+    "x": 85.0,
+    "y": 10.0,
+    "minutes": 1.0,
+    "haveItem": 7292
+   }
+  ]
+ },
+ "1920": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Filled Containment Coffer"
+  ],
+  "steps": [
+   {
+    "text": "Read the Cantation: basement, kitchen, balcony; kill each spirit.",
+    "uiMap": 1453,
+    "x": 51.6,
+    "y": 93.4,
+    "minutes": 4.0
+   },
+   {
+    "text": "Use the Coffer chest on each spirit corpse (3).",
+    "uiMap": 1453,
+    "x": 51.6,
+    "y": 93.4,
+    "minutes": 1.0,
+    "haveItem": 7292
+   }
+  ]
+ },
+ "5676": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to High Priestess Laurena to learn Feedback.",
+    "uiMap": 1453,
+    "x": 49.5,
+    "y": 44.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "2458": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Fire two flares near the tower; /salute Taskmaster Fizzule.",
+    "uiMap": 1413,
+    "x": 55.4,
+    "y": 5.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1474": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Summoned Succubus"
+  ],
+  "steps": [
+   {
+    "text": "Stand on the circle; use the Pure Hearts; kill the Succubus.",
+    "uiMap": 1458,
+    "x": 84.9,
+    "y": 26.3,
+    "minutes": 3.0,
+    "target": "Summoned Succubus"
+   }
+  ]
+ },
+ "1513": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Summoned Succubus"
+  ],
+  "steps": [
+   {
+    "text": "Stand on the circle; use the Pendant; kill the Succubus.",
+    "uiMap": 1454,
+    "x": 49.5,
+    "y": 50.0,
+    "minutes": 3.0,
+    "target": "Summoned Succubus"
+   }
+  ]
+ },
+ "1739": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Summoned Succubus"
+  ],
+  "steps": [
+   {
+    "text": "Stand on the circle; use the Core; kill the Succubus.",
+    "uiMap": 1453,
+    "x": 39.2,
+    "y": 84.5,
+    "minutes": 3.0,
+    "target": "Summoned Succubus"
+   }
+  ]
+ },
+ "65597": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Lovers' Hearts"
+  ],
+  "steps": [
+   {
+    "text": "Stand on the circle; use the Hearts; kill the Incubus.",
+    "uiMap": 1458,
+    "x": 86.3,
+    "y": 26.3,
+    "minutes": 3.0,
+    "target": "Summoned Incubus"
+   }
+  ]
+ },
+ "65604": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Withered Scarf"
+  ],
+  "steps": [
+   {
+    "text": "Stand on the circle; use the Scarf; kill the Incubus.",
+    "uiMap": 1454,
+    "x": 49.5,
+    "y": 50.0,
+    "minutes": 3.0,
+    "target": "Summoned Incubus"
+   }
+  ]
+ },
+ "65603": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Wooden Figurine"
+  ],
+  "steps": [
+   {
+    "text": "Stand on the circle; use the Figurine; kill the Incubus.",
+    "uiMap": 1453,
+    "x": 39.2,
+    "y": 84.5,
+    "minutes": 3.0,
+    "target": "Summoned Incubus"
+   }
+  ]
+ },
+ "65602": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Burning Torch"
+  ],
+  "steps": [
+   {
+    "text": "Talk to the NPC in the house first.",
+    "uiMap": 1440,
+    "x": 26.6,
+    "y": 22.0,
+    "minutes": 1.0
+   },
+   {
+    "text": "Take the torch from the table; set the cart ablaze.",
+    "uiMap": 1440,
+    "x": 26.8,
+    "y": 22.4,
+    "minutes": 1.0,
+    "haveItem": 190308
+   },
+   {
+    "text": "Loot the Wooden Figurine upstairs.",
+    "uiMap": 1440,
+    "x": 26.6,
+    "y": 22.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "94497": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Full Brown Waterskin"
+  ],
+  "steps": [
+   {
+    "text": "Jump into the water below the cave; fill the Brown Waterskin.",
+    "uiMap": 1437,
+    "x": 65.6,
+    "y": 78.0,
+    "minutes": 1.0,
+    "haveItem": 265734
+   }
+  ]
+ },
+ "94499": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Full Red Waterskin"
+  ],
+  "steps": [
+   {
+    "text": "Fill the Red Waterskin up the river at Stonewatch Falls.",
+    "uiMap": 1433,
+    "x": 68.0,
+    "y": 61.0,
+    "minutes": 2.0,
+    "haveItem": 265748
+   }
+  ]
+ },
+ "94500": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Full Blue Waterskin"
+  ],
+  "steps": [
+   {
+    "text": "Fill the Blue Waterskin in the lake by Astranaar's flightmaster.",
+    "uiMap": 1440,
+    "x": 34.9,
+    "y": 47.6,
+    "minutes": 1.0,
+    "haveItem": 265773
+   }
+  ]
+ },
+ "5641": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to High Priest Rohan to learn Fear Ward.",
+    "uiMap": 1455,
+    "x": 24.7,
+    "y": 8.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "94818": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to High Priestess Mims to learn Contingency Plan.",
+    "uiMap": 1455,
+    "x": 25.2,
+    "y": 9.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5679": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Aelthalyste to learn Dark Sacrifice.",
+    "uiMap": 1458,
+    "x": 49.0,
+    "y": 18.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5672": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Priestess Alathea to learn Elune's Grace.",
+    "uiMap": 1457,
+    "x": 39.2,
+    "y": 81.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5680": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Ur'kyo to learn Shadowguard.",
+    "uiMap": 1454,
+    "x": 35.5,
+    "y": 87.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "2478": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Fizzule's Whistle"
+  ],
+  "steps": [
+   {
+    "text": "Keep Fizzule's Whistle in your bags until turn-in.",
+    "uiMap": 1413,
+    "x": 54.8,
+    "y": 5.6,
+    "minutes": 0.5
+   }
+  ]
+ },
+ "78090": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Ursula Deline in the Slaughtered Lamb basement.",
+    "uiMap": 1453,
+    "x": 40.0,
+    "y": 84.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1942": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Wynne Larson to pick your robe reward.",
+    "uiMap": 1453,
+    "x": 52.0,
+    "y": 83.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1946": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Kil'hala to pick your robe reward.",
+    "uiMap": 1413,
+    "x": 52.2,
+    "y": 31.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "95140": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Moonsilver Blade"
+  ],
+  "steps": [
+   {
+    "text": "Equip the Moonsilver Blade; kill Old Fire-Eye (elite).",
+    "uiMap": 1421,
+    "x": 46.2,
+    "y": 83.4,
+    "minutes": 4.0,
+    "target": "Old Fire-Eye"
+   }
+  ]
+ },
+ "1782": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Furen Longbeard after Fire Hardened Mail.",
+    "uiMap": 1453,
+    "x": 64.5,
+    "y": 37.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1843": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill Bleakheart satyrs for 7 Uncloven Satyr Hooves (rare).",
+    "uiMap": 1440,
+    "x": 81.0,
+    "y": 50.0,
+    "minutes": 12.0,
+    "target": "Bleakheart Satyr;Bleakheart Trickster;Bleakheart Shadowstalker;Bleakheart Hellcaller"
+   }
+  ]
+ },
+ "1845": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill the Chimaera Matriarch in the Charred Vale.",
+    "uiMap": 1442,
+    "x": 34.0,
+    "y": 75.0,
+    "minutes": 3.0,
+    "target": "Chimaera Matriarch"
+   }
+  ]
+ },
+ "1847": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill Dragonmaw orcs for 8 Sturdy Dragonmaw Shinbones (rare).",
+    "uiMap": 1437,
+    "x": 46.0,
+    "y": 46.0,
+    "minutes": 15.0,
+    "target": "Dragonmaw Raider;Dragonmaw Bonewarder;Dragonmaw Swamprunner"
+   }
+  ]
+ },
+ "94789": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Veyric Thunderhame in the Arathi hills.",
+    "uiMap": 1417,
+    "x": 59.8,
+    "y": 27.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1711": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Loot 20 Sunscorched Shells on the ground at Highperch.",
+    "uiMap": 1441,
+    "x": 12.0,
+    "y": 37.0,
+    "minutes": 6.0
+   }
+  ]
+ },
+ "1796": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Robes of Arcana"
+  ],
+  "steps": [
+   {
+    "text": "Buy Robes of Arcana on the Auction House.",
+    "uiMap": 1413,
+    "x": 62.5,
+    "y": 35.4,
+    "minutes": 2.0,
+    "haveItem": 5770
+   }
+  ]
+ },
+ "96784": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Wear the Syndicate Uniform; Syndicate turn friendly.",
+    "uiMap": 1417,
+    "x": 32.3,
+    "y": 26.5,
+    "minutes": 1.0
+   },
+   {
+    "text": "Jump from the house to Anastasia Miller's ledge.",
+    "uiMap": 1417,
+    "x": 26.8,
+    "y": 64.4,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "96449": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the Old Dinghy just south of the docks.",
+    "uiMap": 1437,
+    "x": 9.7,
+    "y": 62.3,
+    "minutes": 1.0
+   },
+   {
+    "text": "Kill the elite; search the Slain Scarlet Crusader.",
+    "uiMap": 1426,
+    "x": 11.45,
+    "y": 75.7,
+    "minutes": 3.0
+   }
+  ]
+ },
+ "1958": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Tabetha after finishing Mana Surges.",
+    "uiMap": 1445,
+    "x": 46.0,
+    "y": 57.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1712": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Essence of the Exile"
+  ],
+  "steps": [
+   {
+    "text": "Combine the three charms into the Essence of the Exile.",
+    "uiMap": 1417,
+    "x": 51.3,
+    "y": 50.8,
+    "minutes": 0.5,
+    "haveItem": 6851
+   }
+  ]
+ },
+ "79939": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill Burning Blade Summoners for the Torn Letter.",
+    "uiMap": 1443,
+    "x": 50.4,
+    "y": 76.8,
+    "minutes": 6.0,
+    "target": "Burning Blade Summoner"
+   }
+  ]
+ },
+ "1792": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Bath'rah to pick your Whirlwind weapon.",
+    "uiMap": 1416,
+    "x": 80.4,
+    "y": 66.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "81764": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Elrick, the mysterious merchant, in Theramore.",
+    "uiMap": 1445,
+    "x": 66.5,
+    "y": 45.3,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "84332": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Open the Mysterious Chest.",
+    "uiMap": 1423,
+    "x": 23.0,
+    "y": 73.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "7623": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Buy Shadowy Potions from Gorzeeki Wildeyes.",
+    "uiMap": 1428,
+    "x": 12.4,
+    "y": 31.5,
+    "minutes": 1.0
+   },
+   {
+    "text": "Drink a potion; walk through Jaedenar into Shadow Hold.",
+    "uiMap": 1448,
+    "x": 35.0,
+    "y": 59.0,
+    "minutes": 3.0
+   },
+   {
+    "text": "Speak with Lord Banehollow at the end of Shadow Hold.",
+    "uiMap": 1448,
+    "x": 36.0,
+    "y": 44.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8913": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Wildheart Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Wildheart Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16714
+   }
+  ]
+ },
+ "8914": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Beaststalker's Bindings"
+  ],
+  "steps": [
+   {
+    "text": "Buy Beaststalker's Bindings on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16681
+   }
+  ]
+ },
+ "8915": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Magister's Bindings"
+  ],
+  "steps": [
+   {
+    "text": "Buy Magister's Bindings on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16683
+   }
+  ]
+ },
+ "8916": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Devout Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Devout Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16697
+   }
+  ]
+ },
+ "8918": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Bindings of Elements"
+  ],
+  "steps": [
+   {
+    "text": "Buy Bindings of Elements on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16671
+   }
+  ]
+ },
+ "8919": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Dreadmist Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Dreadmist Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16703
+   }
+  ]
+ },
+ "8920": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Bracers of Valor"
+  ],
+  "steps": [
+   {
+    "text": "Buy Bracers of Valor on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16735
+   }
+  ]
+ },
+ "8905": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Wildheart Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Wildheart Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16714
+   }
+  ]
+ },
+ "8906": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Beaststalker's Bindings"
+  ],
+  "steps": [
+   {
+    "text": "Buy Beaststalker's Bindings on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16681
+   }
+  ]
+ },
+ "8907": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Magister's Bindings"
+  ],
+  "steps": [
+   {
+    "text": "Buy Magister's Bindings on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16683
+   }
+  ]
+ },
+ "8908": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Lightforge Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Lightforge Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16722
+   }
+  ]
+ },
+ "8909": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Devout Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Devout Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16697
+   }
+  ]
+ },
+ "8911": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Dreadmist Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Dreadmist Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16703
+   }
+  ]
+ },
+ "8912": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Bracers of Valor"
+  ],
+  "steps": [
+   {
+    "text": "Buy Bracers of Valor on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16735
+   }
+  ]
+ },
+ "84147": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Wildheart Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Wildheart Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16714
+   }
+  ]
+ },
+ "84135": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the half-buried Beach Bot's Access Hatch.",
+    "uiMap": 1446,
+    "x": 59.25,
+    "y": 91.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "7637": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Donate 150 gold to High Priest Rohan for his censer.",
+    "uiMap": 1455,
+    "x": 24.7,
+    "y": 8.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "84150": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Lightforge Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Lightforge Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16722
+   }
+  ]
+ },
+ "84149": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Magister's Bindings"
+  ],
+  "steps": [
+   {
+    "text": "Buy Magister's Bindings on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16683
+   }
+  ]
+ },
+ "84153": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Dreadmist Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Dreadmist Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16703
+   }
+  ]
+ },
+ "84154": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Bracers of Valor"
+  ],
+  "steps": [
+   {
+    "text": "Buy Bracers of Valor on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16735
+   }
+  ]
+ },
+ "84213": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the Distant Communication Device here (or Westfall 52,47).",
+    "uiMap": 1420,
+    "x": 53.0,
+    "y": 56.0,
+    "minutes": 1.0
+   },
+   {
+    "text": "Kill Harvest Golem V000-A; interrupt its shield casts.",
+    "uiMap": 1420,
+    "x": 53.0,
+    "y": 56.0,
+    "minutes": 5.0,
+    "target": "Harvest Golem V000-A"
+   },
+   {
+    "text": "Click the Mech Arm.",
+    "uiMap": 1420,
+    "x": 53.2,
+    "y": 57.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "97175": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Donate 150 gold to High Priest Zayus for his censer.",
+    "uiMap": 1454,
+    "x": 35.4,
+    "y": 87.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "3602": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Fel Orb",
+   "Fel Tracker Owner's Manual"
+  ],
+  "steps": [
+   {
+    "text": "Climb the cliffs; use the Fel Orb to sniff out Azsharite.",
+    "uiMap": 1447,
+    "x": 51.0,
+    "y": 71.0,
+    "minutes": 8.0
+   }
+  ]
+ },
+ "5238": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Derrington after all the cauldron quests.",
+    "uiMap": 1420,
+    "x": 83.0,
+    "y": 69.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5237": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Ashlam Valorfist after the four Target cauldron quests.",
+    "uiMap": 1422,
+    "x": 42.8,
+    "y": 84.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "3509": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Swim to the island temple; find Lord Arkkoroc up the ramp.",
+    "uiMap": 1447,
+    "x": 77.2,
+    "y": 42.8,
+    "minutes": 3.0
+   }
+  ]
+ },
+ "6022": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Coagulated Rot"
+  ],
+  "steps": [
+   {
+    "text": "Kill Scourge at Corin's Crossing for 7 Living Rot (10 min).",
+    "uiMap": 1423,
+    "x": 59.0,
+    "y": 69.0,
+    "minutes": 8.0
+   },
+   {
+    "text": "Grind the rot with the Mortar and Pestle.",
+    "uiMap": 1423,
+    "x": 59.0,
+    "y": 69.0,
+    "minutes": 0.5,
+    "haveItem": 15448
+   }
+  ]
+ },
+ "5248": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find the Remorseful Highborne in the Kel'Theril ruins.",
+    "uiMap": 1452,
+    "x": 56.1,
+    "y": 44.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "84151": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Devout Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Devout Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16697
+   }
+  ]
+ },
+ "84148": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Beaststalker's Bindings"
+  ],
+  "steps": [
+   {
+    "text": "Buy Beaststalker's Bindings on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16681
+   }
+  ]
+ },
+ "97447": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Bindings of Elements"
+  ],
+  "steps": [
+   {
+    "text": "Buy Bindings of Elements on the Auction House; bring 20 gold.",
+    "uiMap": 1455,
+    "x": 43.2,
+    "y": 52.6,
+    "minutes": 2.0,
+    "haveItem": 16671
+   }
+  ]
+ },
+ "84155": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Wildheart Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Wildheart Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16714
+   }
+  ]
+ },
+ "84156": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Beaststalker's Bindings"
+  ],
+  "steps": [
+   {
+    "text": "Buy Beaststalker's Bindings on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16681
+   }
+  ]
+ },
+ "84157": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Magister's Bindings"
+  ],
+  "steps": [
+   {
+    "text": "Buy Magister's Bindings on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16683
+   }
+  ]
+ },
+ "84158": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Devout Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Devout Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16697
+   }
+  ]
+ },
+ "84160": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Bindings of Elements"
+  ],
+  "steps": [
+   {
+    "text": "Buy Bindings of Elements on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16671
+   }
+  ]
+ },
+ "84161": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Dreadmist Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Dreadmist Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16703
+   }
+  ]
+ },
+ "84162": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Bracers of Valor"
+  ],
+  "steps": [
+   {
+    "text": "Buy Bracers of Valor on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16735
+   }
+  ]
+ },
+ "4863": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Jaron's wrecked wagon by the road.",
+    "uiMap": 1452,
+    "x": 61.4,
+    "y": 60.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "171": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Hand the whistle to Matron Nightingale (Children's Week).",
+    "uiMap": 1453,
+    "x": 56.2,
+    "y": 54.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5502": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Hand the whistle to Matron Battlewail (Children's Week).",
+    "uiMap": 1454,
+    "x": 70.6,
+    "y": 25.7,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "925": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take your orphan to Cairne Bloodhoof (Children's Week).",
+    "uiMap": 1456,
+    "x": 60.0,
+    "y": 51.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "910": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take your orphan to the Ratchet docks (Children's Week).",
+    "uiMap": 1413,
+    "x": 63.0,
+    "y": 38.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "6601": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Rexxar on Desolace's road; show him the amulet.",
+    "uiMap": 1443,
+    "x": 39.6,
+    "y": 80.0,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "9032,8960": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the Ghost Revealer at the UBRS balcony to find Bodley.",
+    "uiMap": 1428,
+    "x": 32.2,
+    "y": 25.5,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "8371": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Alterac Valley Mark of Honor",
+   "Arathi Basin Mark of Honor",
+   "Warsong Gulch Mark of Honor"
+  ],
+  "steps": [
+   {
+    "text": "Earn 3 marks each in Alterac Valley, Arathi Basin, Warsong Gulch.",
+    "uiMap": 1416,
+    "x": 39.4,
+    "y": 82.2,
+    "minutes": 60.0
+   }
+  ]
+ },
+ "8597": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Swim to the far South Seas island; dig the Freshly Dug Dirt.",
+    "uiMap": 947,
+    "x": 29.99,
+    "y": 89.15,
+    "minutes": 10.0
+   }
+  ]
+ },
+ "8367": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Alterac Valley Mark of Honor",
+   "Arathi Basin Mark of Honor",
+   "Warsong Gulch Mark of Honor"
+  ],
+  "steps": [
+   {
+    "text": "Earn 3 marks each in Alterac Valley, Arathi Basin, Warsong Gulch.",
+    "uiMap": 1413,
+    "x": 46.6,
+    "y": 8.6,
+    "minutes": 60.0
+   }
+  ]
+ },
+ "911": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take your orphan to Mor'shan Rampart (Children's Week).",
+    "uiMap": 1413,
+    "x": 47.5,
+    "y": 5.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8930,8929": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "At Stratholme's gate, use the Ghost Revealer; speak to Anthion.",
+    "uiMap": 1423,
+    "x": 26.0,
+    "y": 11.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "558": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Get Jaina's autograph atop Theramore tower (Children's Week).",
+    "uiMap": 1445,
+    "x": 66.4,
+    "y": 49.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1800": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take your orphan to the Lordaeron Throne Room (Children's Week).",
+    "uiMap": 1458,
+    "x": 66.0,
+    "y": 37.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5206": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Resonating Skull"
+  ],
+  "steps": [
+   {
+    "text": "Kill Scourge Champions; use the Mystic Crystal on Fetid Skulls.",
+    "uiMap": 1423,
+    "x": 71.1,
+    "y": 34.7,
+    "minutes": 15.0,
+    "target": "Scourge Champion"
+   }
+  ]
+ },
+ "84137": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Drink the Buoyancy Accelerant; swim south past the lighthouse.",
+    "uiMap": 1446,
+    "x": 59.25,
+    "y": 91.5,
+    "minutes": 1.0
+   },
+   {
+    "text": "Find Professor Jurgens on the platform between islands.",
+    "uiMap": 1446,
+    "x": 55.29,
+    "y": 95.52,
+    "minutes": 3.0
+   }
+  ]
+ },
+ "8746,8762": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Dust Metzen per your note: Searing Gorge 68,34 or Tanaris 73,48.",
+    "uiMap": 1427,
+    "x": 68.5,
+    "y": 34.5,
+    "minutes": 3.0
+   }
+  ]
+ },
+ "6146": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "The Grand Crusader's Command"
+  ],
+  "steps": [
+   {
+    "text": "Open Nathanos' chest: take the apple, then the Command.",
+    "uiMap": 1423,
+    "x": 22.2,
+    "y": 63.5,
+    "minutes": 0.5,
+    "haveItem": 13852
+   },
+   {
+    "text": "Eat the Rotten Apple at Tyr's Hand gate; ride to Valdelmar.",
+    "uiMap": 1423,
+    "x": 75.2,
+    "y": 71.2,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "5057": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Storm Shadowhoof for the reward.",
+    "uiMap": 1452,
+    "x": 61.8,
+    "y": 38.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8587": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Deliver the 500 Pound Chicken to Narain Soothfancy.",
+    "uiMap": 1446,
+    "x": 65.2,
+    "y": 18.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8446": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Bring the Nightmare Engulfed Object to Keeper Remulos.",
+    "uiMap": 1450,
+    "x": 36.2,
+    "y": 41.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1687": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take your orphan to the Westfall lighthouse (Children's Week).",
+    "uiMap": 1436,
+    "x": 30.0,
+    "y": 86.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8577": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Open the Inconspicuous Crate left of the Greymane Wall gate.",
+    "uiMap": 1421,
+    "x": 46.2,
+    "y": 86.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1479": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take your orphan to the Darnassus bank (Children's Week).",
+    "uiMap": 1457,
+    "x": 40.5,
+    "y": 42.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "6567": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Rexxar walking the Desolace road (Stonetalon to Feralas).",
+    "uiMap": 1443,
+    "x": 39.6,
+    "y": 80.0,
+    "minutes": 3.0
+   }
+  ]
+ },
+ "6501": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Go through Mazthoril; stand on the blue pentagram to reach Haleh.",
+    "uiMap": 1452,
+    "x": 54.5,
+    "y": 51.2,
+    "minutes": 3.0
+   }
+  ]
+ },
+ "5511": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Apothecary Dithers after the Scholomance key chain.",
+    "uiMap": 1420,
+    "x": 83.2,
+    "y": 69.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5505": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Alchemist Arbington after the Scholomance key chain.",
+    "uiMap": 1422,
+    "x": 42.6,
+    "y": 83.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "5281": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Egan inside a house in Terrordale.",
+    "uiMap": 1423,
+    "x": 14.4,
+    "y": 33.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8481": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Essence of Xandivious"
+  ],
+  "steps": [
+   {
+    "text": "Plant the Demon Summoning Torch at High Chief Winterfall's cave.",
+    "uiMap": 1452,
+    "x": 67.2,
+    "y": 35.8,
+    "minutes": 1.0
+   },
+   {
+    "text": "Kill Xandivious; loot the Essence.",
+    "uiMap": 1452,
+    "x": 67.2,
+    "y": 35.8,
+    "minutes": 4.0,
+    "target": "Xandivious"
+   }
+  ]
+ },
+ "1558": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take your orphan to the middle of the dam (Children's Week).",
+    "uiMap": 1432,
+    "x": 48.0,
+    "y": 14.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "915,4822": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Buy Strawberry Ice Cream (Org 52,69 / SW 53,65); give it.",
+    "uiMap": 1454,
+    "x": 52.2,
+    "y": 69.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "97411": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Lightforge Bracers"
+  ],
+  "steps": [
+   {
+    "text": "Buy Lightforge Bracers on the Auction House; bring 20 gold.",
+    "uiMap": 1454,
+    "x": 34.6,
+    "y": 37.8,
+    "minutes": 2.0,
+    "haveItem": 16722
+   }
+  ]
+ },
+ "98893": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Darkspear Islands Mark of Honor"
+  ],
+  "steps": [
+   {
+    "text": "Earn 3 Darkspear Islands Marks of Honor in battlegrounds.",
+    "uiMap": 1413,
+    "x": 46.6,
+    "y": 8.6,
+    "minutes": 30.0
+   }
+  ]
+ },
+ "98901": {
+  "source": "Wowhead Forever comments",
+  "replaces": [
+   "Darkspear Islands Mark of Honor"
+  ],
+  "steps": [
+   {
+    "text": "Earn 3 Darkspear Islands Marks of Honor in battlegrounds.",
+    "uiMap": 1416,
+    "x": 39.4,
+    "y": 82.2,
+    "minutes": 30.0
+   }
+  ]
+ },
+ "96912": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Win 10 duels; any willing low-level player counts.",
+    "uiMap": 1446,
+    "x": 51.8,
+    "y": 27.2,
+    "minutes": 10.0
+   }
+  ]
+ },
+ "8647": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Bellowrage (Lunar Festival).",
+    "uiMap": 1419,
+    "x": 58.4,
+    "y": 51.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8715": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Bladeleaf (Lunar Festival).",
+    "uiMap": 1438,
+    "x": 57.2,
+    "y": 60.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8719": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Bladesing (Lunar Festival).",
+    "uiMap": 1451,
+    "x": 49.0,
+    "y": 37.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8718": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Bladeswift (Lunar Festival).",
+    "uiMap": 1457,
+    "x": 33.4,
+    "y": 14.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8673": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Bloodhoof (Lunar Festival).",
+    "uiMap": 1412,
+    "x": 48.4,
+    "y": 53.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8726": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Brightspear (Lunar Festival).",
+    "uiMap": 1452,
+    "x": 55.4,
+    "y": 43.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8866": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Bronzebeard (Lunar Festival).",
+    "uiMap": 1455,
+    "x": 29.2,
+    "y": 16.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8648": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Darkcore (Lunar Festival).",
+    "uiMap": 1458,
+    "x": 66.4,
+    "y": 37.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8677": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Darkhorn (Lunar Festival).",
+    "uiMap": 1454,
+    "x": 41.2,
+    "y": 33.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8683": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Dawnstrider (Lunar Festival).",
+    "uiMap": 1428,
+    "x": 64.4,
+    "y": 23.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8684": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Dreamseer (Lunar Festival).",
+    "uiMap": 1446,
+    "x": 51.4,
+    "y": 27.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8652": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Graveborn (Lunar Festival).",
+    "uiMap": 1420,
+    "x": 61.8,
+    "y": 53.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8679": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Grimtotem (Lunar Festival).",
+    "uiMap": 1444,
+    "x": 76.6,
+    "y": 37.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8646": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Hammershout (Lunar Festival).",
+    "uiMap": 1453,
+    "x": 20.8,
+    "y": 53.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8686": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder High Mountain (Lunar Festival).",
+    "uiMap": 1413,
+    "x": 45.0,
+    "y": 57.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8717": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Moonwarden (Lunar Festival).",
+    "uiMap": 1413,
+    "x": 51.4,
+    "y": 30.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8724": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Morningdew (Lunar Festival).",
+    "uiMap": 1441,
+    "x": 79.2,
+    "y": 77.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8723": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Nightwind (Lunar Festival).",
+    "uiMap": 1448,
+    "x": 37.6,
+    "y": 53.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8645": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Obsidian (Lunar Festival).",
+    "uiMap": 1421,
+    "x": 45.0,
+    "y": 41.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8654": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Primestone (Lunar Festival).",
+    "uiMap": 1451,
+    "x": 23.0,
+    "y": 11.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8671": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Ragetotem (Lunar Festival).",
+    "uiMap": 1446,
+    "x": 36.2,
+    "y": 80.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8725": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Riversong (Lunar Festival).",
+    "uiMap": 1440,
+    "x": 35.4,
+    "y": 48.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8670": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Runetotem (Lunar Festival).",
+    "uiMap": 1411,
+    "x": 53.2,
+    "y": 43.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8642": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Silvervein (Lunar Festival).",
+    "uiMap": 1432,
+    "x": 33.2,
+    "y": 46.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8675": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Skychaser (Lunar Festival).",
+    "uiMap": 1436,
+    "x": 56.6,
+    "y": 47.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8720": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Skygleam (Lunar Festival).",
+    "uiMap": 1447,
+    "x": 72.4,
+    "y": 85.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8682": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Skyseer (Lunar Festival).",
+    "uiMap": 1441,
+    "x": 45.4,
+    "y": 50.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8650": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Snowcrown (Lunar Festival).",
+    "uiMap": 1423,
+    "x": 81.4,
+    "y": 60.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8721": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Starweave (Lunar Festival).",
+    "uiMap": 1439,
+    "x": 36.8,
+    "y": 46.4,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8672": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Stonespire (Lunar Festival).",
+    "uiMap": 1452,
+    "x": 61.4,
+    "y": 37.8,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8649": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Stormbrow (Lunar Festival).",
+    "uiMap": 1429,
+    "x": 39.4,
+    "y": 63.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8681": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Thunderhorn (Lunar Festival).",
+    "uiMap": 1449,
+    "x": 50.4,
+    "y": 76.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8688": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Windrun (Lunar Festival).",
+    "uiMap": 1423,
+    "x": 39.4,
+    "y": 75.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8680": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Windtotem (Lunar Festival).",
+    "uiMap": 1413,
+    "x": 62.6,
+    "y": 36.6,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8674": {
+  "source": "Wowhead Forever comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Winterhoof (Lunar Festival).",
+    "uiMap": 1434,
+    "x": 27.4,
+    "y": 74.2,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8653": {
+  "source": "warcraft.wiki.gg Lunar Festival Elders",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Goldwell in Kharanos (Lunar Festival).",
+    "uiMap": 1426,
+    "x": 53.0,
+    "y": 49.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8643": {
+  "source": "warcraft.wiki.gg Lunar Festival Elders",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Highpeak at the Creeping Ruin (Lunar Festival).",
+    "uiMap": 1425,
+    "x": 50.0,
+    "y": 48.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8651": {
+  "source": "warcraft.wiki.gg Lunar Festival Elders",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Ironband in Blackchar Cave (Lunar Festival).",
+    "uiMap": 1427,
+    "x": 21.0,
+    "y": 79.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8722": {
+  "source": "warcraft.wiki.gg Lunar Festival Elders",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Meadowrun inside the Weeping Cave (Lunar Festival).",
+    "uiMap": 1422,
+    "x": 63.0,
+    "y": 36.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8636": {
+  "source": "warcraft.wiki.gg Lunar Festival Elders",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Rumblerock at Dreadmaul Rock (Lunar Festival).",
+    "uiMap": 1428,
+    "x": 70.0,
+    "y": 45.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "8685": {
+  "source": "warcraft.wiki.gg Lunar Festival Elders + Wowhead comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak to Elder Mistwalker inside The Maul arena (Lunar Festival).",
+    "uiMap": 1444,
+    "x": 62.0,
+    "y": 31.0,
+    "minutes": 3.0
+   }
+  ]
+ },
+ "8714": {
+  "source": "warcraft.wiki.gg Lunar Festival Elders + Wowhead comments",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Climb the Caer Darrow barracks; Elder Moonstrike is on the roof.",
+    "uiMap": 1422,
+    "x": 69.0,
+    "y": 73.0,
+    "minutes": 2.0
+   }
+  ]
+ },
+ "93925": {
+  "source": "conquestcapped Barkskin Burrow guide",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill Deadwood furbolgs at Deadwood Den for 8 Tribal Beads.",
+    "uiMap": 2482,
+    "x": 26.5,
+    "y": 59.5,
+    "minutes": 8.0,
+    "haveItem": 263439
+   }
+  ]
+ },
+ "96666": {
+  "source": "conquestcapped Barkskin Burrow guide",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Reach Friendly with Barkskin Burrow: their quests and bead turn-ins.",
+    "uiMap": 2482,
+    "x": 21.6,
+    "y": 79.4,
+    "minutes": 30.0
+   }
+  ]
+ },
+ "1682": {
+  "source": "warcraft.wiki.gg Grey Iron Weapons quest chain",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Tormus Deepforge after the Ironband's Compound step.",
+    "uiMap": 1455,
+    "x": 48.5,
+    "y": 43.0,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1693": {
+  "source": "warcraft.wiki.gg Weapons of Elunite quest chain",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Mathiel after bringing the Darkshore wreck items.",
+    "uiMap": 1457,
+    "x": 59.3,
+    "y": 45.5,
+    "minutes": 1.0
+   }
+  ]
+ },
+ "1822": {
+  "source": "Wowhead comment: part of the Dillinger/Agamand chain",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Coleman Farthing after the Agamand chain.",
+    "uiMap": 1420,
+    "x": 61.8,
+    "y": 52.5,
+    "minutes": 1.0
+   }
+  ]
+ }
 }

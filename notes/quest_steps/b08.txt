@@ -1,0 +1,79 @@
+# Batch 08 (class quests start)
+Q 8767,8788
+S @Ironforge 33.5,65.7 1 | Click the Gently Shaken Gift (Orgrimmar: 52,69). Winter Veil.
+
+Q 1517
+S @Durotar 41.6,73.3 1 | Take the hidden path south of the Den.
+S @Durotar 44,76 1 | Drink the Earth Sapta at the Spirit Rock.
+
+Q 1520
+S @Mulgore 53.8,80.4 1 | Drink the Earth Sapta at Kodo Rock, east of the well.
+
+Q 92467
+S @Zephras Isle 47.5,25.3 1 | Take the path up the hill past the flies.
+S @Zephras Isle 49.6,24 1 | Drink the Earth Sapta at the Rise of Spirits.
+
+Q 94374
+S @Dun Morogh 26.4,68 1 | Climb the snowy hill west of the trainers' camp.
+S @Dun Morogh 24.8,61.8 1 | Drink the Earth Sapta at the Spirit Stone.
+
+X 97286 | Research Access (Mage, Owen Thadd): no text, objectives or comments
+
+Q 95771
+S @Stormwind City 45.2,43.6 2 | Ask Brother Romulus; find the Charred Note in the catacombs.
+S @Duskwood 4.4,28.4 1 | Speak to Ada Gelhardt; give the note's passphrase.
+
+Q 6002
+S @The Barrens 42,61 1 | Use the Cenarion Lunardust on the Moonkin Stone.
+S @The Barrens 42,61 3 | Defeat Lunaclaw, then speak with its spirit. | t=Lunaclaw
+
+Q 6001
+S @Darkshore 43,46 1 | Use the Cenarion Moondust on the stone in the moonkin cave.
+S @Darkshore 43,46 3 | Defeat Lunaclaw, then speak with its spirit. | t=Lunaclaw
+
+X 1682 | Grey Iron Weapons (Warrior): no text or comments
+X 1693 | Weapons of Elunite (Warrior): no text; comments unclear
+X 1822 | Heirloom Weapon (Warrior): no text; comments only name the chain
+
+Q 5922,94913,5921,94914
+S @Moonglade 56.2,30.5 1 | Cast Teleport: Moonglade; talk to Dendrite Starblaze upstairs.
+
+Q 2238
+S @Dun Morogh 25.2,44.5 1 | Find stealthed Onin MacHammar atop the platform tower.
+
+Q 1471
+S @Undercity 86.4,26.5 3 | Stand on the circle; use the Runes; kill the Voidwalker. | t=Summoned Voidwalker
+
+Q 1689
+S @Stormwind City 39.2,84.5 3 | Stand on the circle; use the Choker; kill the Voidwalker. | t=Summoned Voidwalker
+
+Q 1504
+S @Orgrimmar 49.5,50 3 | Stand on the circle; use the Glyphs; kill the Voidwalker. | t=Summoned Voidwalker
+
+Q 94438
+S @Tirisfal Glades 86.5,47.6 1 | Use the Symbol of Life on Deathguard Falgan.
+
+Q 1643
+S @Stormwind City 63.6,72.2 1 | Find Stephanie Turner in the Trade District.
+
+Q 1647
+S @Ironforge 21.3,54 1 | Find John Turner pacing near the city entrance.
+
+Q 94817
+S @Ironforge 25.2,9.5 1 | Talk to High Priestess Mims to learn Confounding Flash.
+
+Q 5634
+S @Ironforge 25.2,9.5 1 | Speak to High Priest Rohan, Hall of Mysteries.
+
+Q 94773
+S @Stormwind City 49.5,44.6 1 | Talk to High Priestess Laurena to learn Divine Grace.
+
+Q 5652
+S @Orgrimmar 35.5,87.6 1 | Talk to Ur'kyo to learn Hex of Weakness.
+
+Q 5627
+S @Darnassus 39.2,81 1 | Talk to Priestess Alathea atop the temple.
+
+Q 1858
+S @Orgrimmar 54,68 2 | Pickpocket Tazan's key from Gamon in the inn. | item=7208
+S @Orgrimmar 54,68 0.5 | Open Tazan's Satchel with the key for the logbook. | item=7295

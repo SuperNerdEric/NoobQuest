@@ -1,0 +1,73 @@
+# Batch 02
+Q 3721
+S @Stranglethorn Vale 28.2,76.2 1 | Talk to Oglethorpe after all three OOX escorts are done.
+
+Q 4513
+S @Un'Goro Crater 57,66 8 | Kill oozes; use the empty jar on each corpse. | t=Muculent Ooze;Glutinous Ooze;Primal Ooze
+
+Q 4512
+S @Felwood 41,67 5 | Kill Cursed Oozes; use the Cursed jar on corpses. | t=Cursed Ooze
+S @Felwood 40,48 5 | Kill Tainted Oozes; use the Tainted jar on corpses. | t=Tainted Ooze
+
+Q 5247
+S @Un'Goro Crater 41.9,2.7 3 | Trade power stones to J.D. Collie for 5 Crystal Restore. | item=11562
+S @Feralas 58.9,36 3 | Fill the vial at Eldreth Row's dead end, Dire Maul.
+
+Q 5202
+S @Felwood 36.2,55.4 3 | Enter Shadow Hold; talk to Arko'narin in her cage.
+
+Q 3371
+S @Searing Gorge 48.8,44.1 1 | Drop from the crane ledge to the east cave.
+S @Searing Gorge 41.2,25.6 2 | Find the Dying Archaeologist inside the Cauldron caves.
+
+Q 4005
+S @Tanaris 70,49.9 1 | Empty the pack; stand in the circle, use the Book.
+S @Tanaris 70,49.9 3 | Kill Aquementas; the items become the Silver Totem. | t=Aquementas
+
+Q 5051
+S @Western Plaguelands 38,56 6 | Kill the green Jabbering Ghoul near the cauldron. | t=Jabbering Ghoul
+S @Western Plaguelands 38,56 0.5 | Combine both halves into the Good Luck Charm. | item=12723
+
+Q 4451
+S @Searing Gorge 65.6,62.2 1 | Open the Wooden Outhouse above Grimesilt Dig Site.
+
+Q 9272
+S @Stranglethorn Vale 30.5,90.4 1 | Talk to Fleet Master Firallon (needs Bloodsail Neutral).
+
+Q 4143,4146
+S @Swamp of Sorrows 69.5,53.5 30 | Inside Sunken Temple, kill oozes/worms downstairs for 5 Atal'ai Haze. | item=11318
+
+Q 3845
+S @Un'Goro Crater 44.6,8.2 1 | Open A Small Pack in your bags; give items to Linken.
+
+X 3570 | Seeping Corruption: no objectives or text; comments describe only the ending
+
+Q 98477
+S @Mulgore 33.4,22.5 2 | Buy 10 Motes of Unstable Magic on the Auction House. | item=274964
+
+Q 98476
+S @Mulgore 33.4,22.5 2 | Buy 5 Motes of Unstable Magic on the Auction House. | item=274964
+
+Q 338
+S @Stranglethorn Vale 35,30 30 | Loot Green Hills pages from Stranglethorn humanoids and trolls.
+S @Stranglethorn Vale 35,30 0.5 | Combine pages 1, 4, 6, 8 into Chapter I. | item=2756
+S @Stranglethorn Vale 35,30 0.5 | Combine pages 10, 11, 14, 16 into Chapter II. | item=2757
+S @Stranglethorn Vale 35,30 0.5 | Combine pages 18, 20, 21, 24 into Chapter III. | item=2758
+S @Stranglethorn Vale 35,30 0.5 | Combine pages 25, 26, 27 into Chapter IV. | item=2759
+
+X 81858,81859,81860,81865,81789,81817,81820,81833,81834 | Nightmare Incursion missions: "no longer available" on Forever
+
+Q 3786
+S @Thunder Bluff 70.4,33.4 2 | Buy 10 Morrowgrain on the Auction House (or grow them). | item=11040
+
+Q 3785
+S @Darnassus 35.2,8 2 | Buy 10 Morrowgrain on the Auction House (or grow them). | item=11040
+
+Q 3791
+S @Feralas 32.4,43.8 2 | Buy 10 Morrowgrain on the Auction House (or grow them). | item=11040
+
+Q 2942
+S @Feralas 38.9,13.2 1 | Use the Stave at the Equinex Monolith for the stone. | item=9307
+
+Q 5084
+S @Felwood 60.2,5.9 1 | Click the Deadwood Cauldron in the furbolg camp.

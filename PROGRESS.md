@@ -1121,3 +1121,21 @@ none, including the reporter's character (714 completed, 32 in log, L47.8; no Sm
 Hours 1-60 plain / dungeons: Orc 161.9/157.7, Troll 162.8/158.1, Undead 161.3/164.0, Tauren 161.6/158.3,
 SkyborneH 163.8/163.4, Human 172.3/171.6, Dwarf 167.3/172.2, Gnome 168.5/169.4, NightElf 175.5/175.1,
 SkyborneA 172.3/169.7. Open: Dwarf_D and Undead_D slower than plain (forward comparison picks runs that execute worse).
+
+## Steps for the 633 "undoable" quests from downloaded Wowhead pages (2026-12-01)
+User downloaded the Wowhead Forever pages for notes/wowhead_links.txt (Downloads/wowhead_pages; comments are lv_comments0 JSON).
+- notes/quest_steps/*.txt: compact hand-written steps per quest (Q/S/X lines, format in tools/merge_quest_steps.py),
+  each step ~12 words or fewer with map coords from comments/map pins. tools/merge_quest_steps.py -> data/quest_notes.json
+  ('replaces' = every item/kill/object objective without a location) and notes/unsolved_quests.md.
+- 397 quests got steps (all 633 reviewed); 236 unsolved: dungeon/raid items, BoP dungeon-set upgrades, AQ/Brood rep,
+  profession crafting, removed content (Nightmare Incursions, AQ war effort), ~10 with no info anywhere.
+- Web lookups: Lunar Festival elder coords (warcraft.wiki.gg), Beads for Brerufa / Burrow Bonding (conquestcapped).
+- "Buy on the Auction House" steps for BoE requirements (Moonsteel Broadsword, T0 bracers, motes, Morrowgrain...).
+- build_eq OK (Data/Notes.lua 399 entries), test_eq OK.
+- Dungeon tags (notes/quest_steps/dungeons.txt, `G <ids> | <dungeon> [| <class>]`): 48 of the unsolved quests are
+  done by one 5-player dungeon run but Questie files them under a class/holiday/chain, so they lacked the dungeon flag.
+  merge_quest_steps.py -> data/dungeon_tags.json -> build_questdb.tag_dungeon: dungeon flag + id, unplaced objectives
+  inside, unknownObjectives cleared; optional class fixes the Forever Just Compensation copies (no class in the data).
+  Only these 71 faction rows changed. Raids and multi-dungeon quests (Anthion, Saving the Best, Three Kings...) left out.
+  Check: Troll Mage --dungeons batches A Lesson in Literacy into Zul'Farrak and Shards of the Felvine into Dire Maul.
+  The cached *_D guide routes (Warrior) were not rebuilt; the live router picks the tags up.

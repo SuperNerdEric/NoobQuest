@@ -1,0 +1,90 @@
+# Batch 09
+Q 1783
+S @Dun Morogh 78.3,58 1 | Use the Symbol of Life on Narm Faulk's body.
+
+Q 1786
+S @Elwynn Forest 72.6,51.4 1 | Use the Symbol of Life on Henze Faulk's body.
+
+Q 5658
+S @Undercity 49,18.6 1 | Talk to Aelthalyste to learn Touch of Weakness.
+
+Q 1941
+S @Stormwind City 52,83.5 1 | Talk to Wynne Larson after the Blue Recluse quest.
+
+Q 1962
+S @Undercity 70.4,30.4 1 | Talk to Josef Gregorian after the Alchemist Shop quest.
+
+Q 1960
+S @Undercity 85,10 3 | Read the Cantation; kill the ghosts one at a time.
+S @Undercity 85,10 1 | Use the Coffer chest on each ghost corpse (3). | item=7292
+
+Q 1920
+S @Stormwind City 51.6,93.4 4 | Read the Cantation: basement, kitchen, balcony; kill each spirit.
+S @Stormwind City 51.6,93.4 1 | Use the Coffer chest on each spirit corpse (3). | item=7292
+
+X 95036 | A Moon-Kissed Blade (Paladin): needs items from Deadmines, Shadowfang Keep and outside BFD (dungeons)
+
+Q 5676
+S @Stormwind City 49.5,44.6 1 | Talk to High Priestess Laurena to learn Feedback.
+
+Q 2458
+S @The Barrens 55.4,5.5 1 | Fire two flares near the tower; /salute Taskmaster Fizzule.
+
+Q 1474
+S @Undercity 84.9,26.3 3 | Stand on the circle; use the Pure Hearts; kill the Succubus. | t=Summoned Succubus
+
+Q 1513
+S @Orgrimmar 49.5,50 3 | Stand on the circle; use the Pendant; kill the Succubus. | t=Summoned Succubus
+
+Q 1739
+S @Stormwind City 39.2,84.5 3 | Stand on the circle; use the Core; kill the Succubus. | t=Summoned Succubus
+
+Q 65597
+S @Undercity 86.3,26.3 3 | Stand on the circle; use the Hearts; kill the Incubus. | t=Summoned Incubus
+
+Q 65604
+S @Orgrimmar 49.5,50 3 | Stand on the circle; use the Scarf; kill the Incubus. | t=Summoned Incubus
+
+Q 65603
+S @Stormwind City 39.2,84.5 3 | Stand on the circle; use the Figurine; kill the Incubus. | t=Summoned Incubus
+
+Q 65602
+S @Ashenvale 26.6,22 1 | Talk to the NPC in the house first.
+S @Ashenvale 26.8,22.4 1 | Take the torch from the table; set the cart ablaze. | item=190308
+S @Ashenvale 26.6,22 1 | Loot the Wooden Figurine upstairs.
+
+Q 94497
+S @Wetlands 65.6,78 1 | Jump into the water below the cave; fill the Brown Waterskin. | item=265734
+
+Q 94499
+S @Redridge Mountains 68,61 2 | Fill the Red Waterskin up the river at Stonewatch Falls. | item=265748
+
+Q 94500
+S @Ashenvale 34.9,47.6 1 | Fill the Blue Waterskin in the lake by Astranaar's flightmaster. | item=265773
+
+X 1654 | The Test of Righteousness (Paladin): Whitestone Oak Lumber only drops in Deadmines; Kor Gem needs BFD area
+
+Q 5641
+S @Ironforge 24.7,8.2 1 | Talk to High Priest Rohan to learn Fear Ward.
+
+Q 94818
+S @Ironforge 25.2,9.5 1 | Talk to High Priestess Mims to learn Contingency Plan.
+
+Q 5679
+S @Undercity 49,18.6 1 | Talk to Aelthalyste to learn Dark Sacrifice.
+
+Q 5672
+S @Darnassus 39.2,81 1 | Talk to Priestess Alathea to learn Elune's Grace.
+
+Q 5680
+S @Orgrimmar 35.5,87.6 1 | Talk to Ur'kyo to learn Shadowguard.
+
+X 78261 | The Horn of Xelthos (Rogue): the horn is inside Shadowfang Keep (dungeon, solo)
+
+Q 2478
+S @The Barrens 54.8,5.6 0.5 | Keep Fizzule's Whistle in your bags until turn-in.
+
+Q 78090
+S @Stormwind City 40,84.2 1 | Find Ursula Deline in the Slaughtered Lamb basement.
+
+X 1740 | The Orb of Soran'ruk (Warlock): fragments drop inside Blackfathom Deeps and Shadowfang Keep (dungeons)

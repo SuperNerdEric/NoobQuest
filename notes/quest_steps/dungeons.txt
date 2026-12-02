@@ -1,0 +1,40 @@
+# Dungeon tags: G <ids> | <dungeon name or id from data/dungeons.json>
+# With "Include dungeon quests" on, the router batches these into that dungeon's run:
+# objectives with no map position count as done by the run. 5-player dungeons only.
+# Left untagged: raids, and quests needing two or more dungeons (one run cannot finish them):
+#   Anthion's Parting Words, most Just Compensation, Saving the Best for Last, Three Kings of Flame,
+#   In Demand - Blackrock Legal Records, Orb of Soran'ruk, Test of Righteousness, A Moon-Kissed Blade,
+#   Judgment and Redemption, Materials of Significance, Chromatic Breastplate/Legplates.
+
+# Scarlet Monastery
+G 79946,1951,78676 | Scarlet Monastery
+# Zul'Farrak
+G 82084,80411 | Zul'Farrak
+# Stratholme
+G 84330 | Stratholme
+# Dire Maul
+G 7643,7463,5526,7581,7631,96076 | Dire Maul
+# Razorfen Kraul
+G 79360,96264,1701,1838 | Razorfen Kraul
+# Blackrock Spire
+G 6821,8994 | Blackrock Spire
+# Uldaman
+G 1956 | Uldaman
+# Shadowfang Keep
+G 78261 | Shadowfang Keep
+# Scholomance
+G 8258,97169,7629 | Scholomance
+# Sunken Temple
+G 8232,8236,8253,8257,8413,8418,8422,8425,9053,3374 | The Temple of Atal'Hakkar
+# Blackmaw Hold
+G 99187 | Blackmaw Hold
+# Just Compensation: both pieces from one dungeon (or the other piece placed outside).
+# The Forever copies (841xx, 974xx) have no class in the data: the third field sets it.
+G 8931,8938 | Blackrock Spire
+G 84164,84172 | Blackrock Spire | Hunter
+G 8935,8941 | Blackrock Spire
+G 84168,84175 | Blackrock Spire | Rogue
+G 8942 | Blackrock Spire
+G 84176,97448 | Blackrock Spire | Shaman
+G 8933 | Stratholme
+G 84166,97412 | Stratholme | Paladin

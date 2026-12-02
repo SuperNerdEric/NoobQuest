@@ -677,11 +677,28 @@ def _dmap():
     return _DMAP
 
 
+_DTAGS = None
+
+
+def _dtags():
+    """hand tags from notes/quest_steps/dungeons.txt (tools/merge_quest_steps.py): quests Questie files under a class,
+    holiday or chain although a 5-player dungeon run does their objectives"""
+    global _DTAGS
+    if _DTAGS is None:
+        path = os.path.join(ROOT, 'data', 'dungeon_tags.json')
+        _DTAGS = {int(k): v for k, v in json.load(open(path)).items()} if os.path.exists(path) else {}
+    return _DTAGS
+
+
 def tag_dungeon(o, q):
     dm = _dmap()
-    if (q.get('zoneOrSort') or 0) in dm: o['flags']['dungeon'] = True   # Questie misses some (Shaper's Terrace)
+    tag = _dtags().get(o['id']) or {}
+    tagged = tag.get('dungeon')
+    if tag.get('class'):    # Forever copies of class quests that Questie leaves open to every class
+        o['classes'] = [tag['class']]; o['flags']['classQuest'] = True
+    if (q.get('zoneOrSort') or 0) in dm or tagged: o['flags']['dungeon'] = True   # Questie misses some (Shaper's Terrace)
     if not o['flags'].get('dungeon'): return
-    did = dm.get(q.get('zoneOrSort') or 0)
+    did = tagged or dm.get(q.get('zoneOrSort') or 0)
     inside_zone = lambda z: z is not None and dm.get(z) is not None and (did is None or dm.get(z) == did)
     for ob in o['objectives']:
         zs = [(qdb.N.get(str(m['id'])) or {}).get('zoneID') for m in ob.get('mobs', [])]

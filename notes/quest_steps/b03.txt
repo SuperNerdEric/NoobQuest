@@ -1,0 +1,83 @@
+# Batch 03
+Q 8273
+S @Undercity 73.4,32.5 1 | Talk to Oran Snakewrithe after finishing Rin'ji's Secret.
+
+Q 3843
+S @The Hinterlands 14,43.5 1 | Within 1 hour, bring the egg to Agnar, Wildhammer Keep downstairs.
+
+Q 654
+S @Tanaris 45,30 25 | Kill basilisks, hyenas, scorpids; test each sample with the kit.
+S @Tanaris 45,30 0.5 | 2-hour timer; never delete untested samples (abandons quest).
+
+X 9319 | A Light in Dark Places (Midsummer): needs the bonfires inside BRS, Dire Maul, Scholomance and Stratholme
+X 9339,9365 | A Thief's Reward (Midsummer): no giver data; 9365 reported not in game
+
+Q 84394
+S @Stormwind City 49.5,86 1 | Talk to Jennea after delivering 35 library books (level 50+).
+
+X 98529 | Junkboxes Needed: no objective text and no useful comments
+
+Q 79242
+S @Arathi Highlands 89.5,78.1 1 | Click the rowboat on the southeast coast to reach Illari.
+S @Arathi Highlands 93.8,71.5 3 | Talk to Illari Duskfeather (fight or side with her). | t=Illari Duskfeather
+S @Arathi Highlands 94.1,69.3 0.5 | Open Illari's Loot Cache.
+
+Q 94888
+S 25.5,42 4 | Kill Twilight Champions for cage keys. | t=Twilight Champion
+S 29.24,45.37 5 | Free scouts from the cage here; it refills every 60s.
+
+Q 6504
+S @Ashenvale 21,42 30 | Loot manual pages from Ashenvale mobs, or buy them on the AH.
+S @Ashenvale 70,71 0.5 | Combine pages 1-4 into Chapter 1. | item=16642
+S @Ashenvale 70,71 0.5 | Combine pages 5-8 into Chapter 2. | item=16643
+S @Ashenvale 70,71 0.5 | Combine pages 9-12 into Chapter 3. | item=16644
+
+Q 8769
+S @Ironforge 33.5,66.4 1 | Click the Ticking Present (Orgrimmar: 52,69). Winter Veil, level 40.
+
+Q 96018
+S @2652 46.1,78.1 2 | Grab the Mana Sieve on the temple's top floor.
+S @2652 43,40 5 | Stand in arcane orb blasts for 8 mana crystals.
+S @2652 43,35 1 | Empower the western pylon.
+S @2652 73,24 1 | Empower the eastern pylon.
+
+X 85712,85713,82662 | Blacksmithing specialization quest: needs the crafted items (profession only)
+X 80241 | The Origins of Smithing: needs 6 crafted Golden Scale Bracers (Blacksmithing)
+
+Q 1203
+S @Dustwallow Marsh 55.4,26.2 2 | Buy a Moonsteel Broadsword on the Auction House. | item=3853
+
+Q 1046
+S @Ashenvale 36.5,49.6 1 | Keep Dartol's Rod from earlier; bring it with the skull.
+
+Q 247
+S @Ashenvale 73.6,61.5 1 | Talk to Senani after the Shadumbra, Sharptalon and Ursangous quests.
+
+Q 4135
+S @Feralas 73,63 2 | Take the spiral down; enter the southwest cave.
+S @Feralas 72.1,63.8 2 | Attack the Zukk'ash Pod in the room with three bugs.
+
+Q 696
+S @Arathi Highlands 18,68 6 | Tower: Phylactery first landing, Agate second, Orb third floor.
+
+Q 1185
+S @Moonglade 44.8,35.5 1 | Talk to Umber after finishing Uncovering Past Secrets.
+
+Q 594
+S @Stranglethorn Vale 38.5,80.5 1 | Find Princess Poobah on Jaguero Isle; stealthed cats roam.
+
+Q 95951
+S 41,65 4 | Loot small Wood Bundles around the lumber mill.
+S 41,65 1 | Click the bundles to fletch 20 Stickin' Spears.
+
+Q 4131
+S @Feralas 73.3,56.3 1 | Search the backpacks on the plateau east of the campfire.
+
+Q 5902,5904
+S @Western Plaguelands 48.4,32 2 | Click the crate in the mill, then click the barrel.
+
+Q 5149
+S @Eastern Plaguelands 33.3,78.5 0.5 | Combine the head and both sides into Pamela's Doll. | item=12885
+
+Q 93429
+S 44.4,34.4 6 | Kill 10 Lost Ones near the Fallow Sanctuary label. | t=Lost One Muckdweller
