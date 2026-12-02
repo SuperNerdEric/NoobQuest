@@ -1702,6 +1702,7 @@ function R.ToSteps(route, state)
 	local steps, viaShown = {}, {}
 	local clock = R.Play(route, state, R.runQuests)   -- {seconds, xp, level at the end of the stop}, one per stop
 	for i, st in ipairs(route) do
+		tick()
 		local p = st[3]
 		local via, vk = nil, nil
 		if st[1] == "obj" and st[5] and not st.rep then via, vk = viaFirst(st[2]) end
@@ -1749,6 +1750,7 @@ function R.ToSteps(route, state)
 	local known, fac, taken = NQ.char.knownTaxi or {}, NQ.faction, {}
 	local withFp, inside = {}, {}
 	for _, s in ipairs(steps) do
+		tick()
 		-- past a quest's cave-entrance steps we are inside: no flight path detour between them and the objective
 		if s[1] == NQ.STEP.GO then inside[s[2]] = true end
 		local skip = s[1] == NQ.STEP.OBJ and inside[s[2]]
@@ -1770,6 +1772,7 @@ function R.ToSteps(route, state)
 	-- set the hearthstone where the plan keeps returning (>= 4 stops near one inn that is not our bind)
 	local counts, inns = {}, {}
 	for _, st in ipairs(route) do
+		tick()
 		local inn = NQ.Travel.NearestInn(st[3])
 		if inn then counts[inn[1]] = (counts[inn[1]] or 0) + 1; inns[inn[1]] = inn end
 	end
