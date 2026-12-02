@@ -48,3 +48,9 @@ ALLOWED_CALLS (build fails otherwise).
 | GetBindLocation, GetTime, GetMoney, PLAYER_ENTERING_WORLD, ZONE_CHANGED_NEW_AREA, SlashCmdList, UIParent, BackdropTemplate, UIPanelButtonTemplate, UIPanelScrollFrameTemplate | not in the generated docs | used by working Forever addons (RXPGuides, SPF, Questie) | |
 
 Not found: GetXPExhaustion (don't use).
+
+## Settings window / Escape menu (2026-12-02)
+| API | Notes |
+|---|---|
+| hooksecurefunc(GameMenuFrame, "Layout", fn), HideUIPanel(GameMenuFrame), GameMenuFrame.buttonPool:EnumerateActive(), MainMenuFrameButtonTemplate | Blizzard_GameMenu (forever branch); used the same way by EllesmereUI on Forever. Our button is our own frame, never a pooled one (Logout/Quit stay untainted). |
+| Slider:SetOrientation / SetThumbTexture(texture), ScrollFrame:SetVerticalScroll / EnableMouseWheel, FontString:GetStringHeight | plain widget methods |

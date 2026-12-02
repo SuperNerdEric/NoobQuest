@@ -306,3 +306,44 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
 print('window positions:', _pos)
 if not _pos.startswith('ok'): sys.exit(1)
+
+# Escape menu: our button goes under Options/Shop, the buttons below it move down and the menu grows by one row
+# per layout (a second layout must not grow it again)
+_menu = L.execute('''
+local UI = NoobQuest.UI
+local fails = {}
+local hooks = {}
+function hooksecurefunc(t, k, fn) hooks[#hooks+1] = fn end
+function HideUIPanel(f) f.shown = false end
+BLIZZARD_STORE, GAMEMENU_OPTIONS = "Shop", "Options"
+local function btn(text, idx, y)
+  local b = CreateFrame("Button"); b.text = text; b.layoutIndex = idx; b:SetPoint("TOP", nil, "TOP", 0, y)
+  b.GetText = function(self) return self.text end; b.GetWidth = function() return 200 end; b.GetHeight = function() return 36 end
+  return b
+end
+local pool = { btn("Options", 1, -48), btn("Shop", 2, -84), btn("Macros", 3, -140), btn("Log Out", 4, -196) }
+local h = 300
+GameMenuFrame = CreateFrame("Frame")
+GameMenuFrame.buttonPool = { EnumerateActive = function() local i = 0; return function() i = i + 1; return pool[i] end end }
+GameMenuFrame.Layout = function() end
+GameMenuFrame.GetHeight = function() return h end
+GameMenuFrame.SetHeight = function(_, v) h = v end
+UI.AddMenuButton()
+local mb = NoobQuestGameMenuButton
+if not mb or #hooks ~= 1 then return "button not added" end
+hooks[1]()
+local p = mb.pt
+if not (p and p[2] == pool[2] and p[5] == -12) then fails[#fails+1] = "not anchored under Shop" end
+if select(5, pool[3]:GetPoint()) ~= -180 then fails[#fails+1] = "Macros not moved down" end
+if select(5, pool[1]:GetPoint()) ~= -48 then fails[#fails+1] = "Options moved" end
+if h ~= 340 then fails[#fails+1] = "height " .. h end
+pool[3]:SetPoint("TOP", nil, "TOP", 0, -140); pool[4]:SetPoint("TOP", nil, "TOP", 0, -196)   -- the next layout re-anchors
+hooks[1]()
+if h ~= 340 then fails[#fails+1] = "height grew again: " .. h end
+GameMenuFrame.shown = true
+mb.scripts.OnClick(mb)
+if GameMenuFrame.shown or not NoobQuestSettings:IsShown() then fails[#fails+1] = "click did not open settings" end
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('escape menu button:', _menu)
+if not _menu.startswith('ok'): sys.exit(1)
