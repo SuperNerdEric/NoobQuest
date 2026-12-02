@@ -264,6 +264,25 @@ local function hearthText()
 	return "Hearth: " .. name .. " (" .. math.max(0, math.ceil(left / 60)) .. " min)"
 end
 
+-- zone name of a uiMap, from our zone table; a map we do not list (a city district, a cave) takes its parent's
+local function mapZoneName(map)
+	if not map then return nil end
+	local z = EQ.W.zones and EQ.W.zones[map]
+	if not z and C_Map and C_Map.GetMapInfo then
+		local info = C_Map.GetMapInfo(map)
+		z = info and EQ.W.zones and EQ.W.zones[info.parentMapID]
+	end
+	return z and z[6]
+end
+
+-- " (Zone)" after a step that happens in another zone than the one we stand in
+local function zoneSuffix(s)
+	local pos = EQ.state.pos
+	local here, there = mapZoneName(pos and pos[4]), mapZoneName(s and s[3])
+	if not here or not there or here == there then return "" end
+	return " |cff999999(" .. there .. ")|r"
+end
+
 function UI.Update()
 	if UI.UpdateQuests then UI.UpdateQuests() end
 	if UI.UpdateRoute then UI.UpdateRoute() end
@@ -297,7 +316,7 @@ function UI.Update()
 		if s then
 			local verb, rest = G.Parts(s)
 			local who, hostile = G.Target(s)
-			UI.SetLine(i, s, rest, verb, who, hostile)
+			UI.SetLine(i, s, (rest or "") .. zoneSuffix(s), verb, who, hostile)
 		else
 			UI.SetLine(i, nil, nil)
 		end
