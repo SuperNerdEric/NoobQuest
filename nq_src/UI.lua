@@ -397,7 +397,8 @@ end
 local qpanel, qrows, qtitle
 local QROW_H, QWIDTH = 15, 300
 local WHY = { value = "not worth it now", unsafe = "unsafe for you", place = "no known location",
-	hardcore = "means dying", rep = "reputation", repconflict = "reputation conflict", repneed = "needs reputation" }
+	hardcore = "means dying", rep = "reputation", repconflict = "reputation conflict", repneed = "needs reputation",
+	replong = "reputation grind too long" }
 
 local function buildQuests()
 	qpanel = panel("NoobQuestQuests", QWIDTH + 20, 60)
@@ -714,6 +715,7 @@ local SECTIONS = {
 	{ "Planning", {
 		{ "lookahead", "Plan ahead", "The plan holds this many quests, unless fewer are left to do.", 20, 300, 10, function(v) return v .. " quests" end },
 		{ "minVsGrind", "Minimum quest value", "Skip quests paying under this share of grinding XP per minute.", 0, 100, 5, function(v) return v .. "%" end },
+		{ "repMaxMin", "Longest reputation grind", "Skip quests whose reputation objective takes longer than this.", 0, 600, 15, function(v) return v == 0 and "None" or v < 60 and v .. " min" or string.format("%g h", v / 60) end },
 		{ "loosen", "Loosen rules before grinding", "Widen the level band and radius before falling back to grinding." },
 		{ "useCached", "Follow the precomputed route", "Use the built-in route while it fits; re-route otherwise." },
 	} },

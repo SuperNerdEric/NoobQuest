@@ -277,6 +277,9 @@ _links = L.execute('''
 local G, UI = NoobQuest.Guide, NoobQuest.UI
 local fails = {}
 local s = G.steps[1]
+for _, st in ipairs(G.steps) do   -- the first quest step (the plan may open with a flight path or hearth)
+  if (st[1] == NoobQuest.STEP.ACCEPT or st[1] == NoobQuest.STEP.OBJ or st[1] == NoobQuest.STEP.TURNIN) and NoobQuest.Q[st[2]] then s = st; break end
+end
 local verb, rest = G.Parts(s)
 if not (rest and rest:find("|Hquest:%d+:%-?%d+|h%[")) then fails[#fails+1] = "step text has no quest link: " .. tostring(rest) end
 if G.Plain(G.Describe(s)):find("|H", 1, true) then fails[#fails+1] = "Plain kept the link" end
