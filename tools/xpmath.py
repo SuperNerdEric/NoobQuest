@@ -1,6 +1,6 @@
 """XP math for WoW Forever (classic curve + Forever low-level-mob change).
 
-Sources / assumptions (see PROGRESS.md "Research findings"):
+Sources / assumptions:
 - Level curve identical to Classic (sum 1->60 = 4,084,700).
 - Quest XP: Questie traced values (data/questxp.json) are full-value XP; classic level
   penalty applies when player level > quest level + 5.
