@@ -1,5 +1,5 @@
 ---
-description: Do a task in its own worktree off the latest main, push it to a branch, and merge it into main (conflicts resolved automatically)
+description: Do a task in its own worktree off the latest main, push it to a branch, merge it into main (conflicts resolved automatically) and sync the local checkout; full guide rebuilds run afterwards in the background
 argument-hint: <what you want done>
 ---
 
@@ -41,6 +41,8 @@ Do the task as you normally would, following the repo's conventions and your mem
 
 Commit in logical commits with clear messages (and the attribution trailer the session tells you to use). If you can't verify something, say so in the final report. Don't hide it.
 
+**Get the fix to the user first; full guide rebuilds come last.** Don't run `python tools/build_routes.py` (the ~50 min rebuild of all 20 `data/route_*.json` guides) in this step, even when the change affects routing (questdb, `quest_notes.json`, router or travel code, walk costs). Commit the source and the quick generated files (`build_questdb.py` output, the addon build), leave the route files as they are on main, and go straight through steps 3–7 so the user can `/reload` and test. The in-game live route re-plans from the new data, so stale guides are fine for testing. `check_routes.py` may report guide steps that break new rules until the rebuild; note the count and move on. Step 8 does the rebuild afterwards.
+
 ## 3. Push the branch
 
 ```bash
@@ -66,7 +68,7 @@ For each conflicted file (`git diff --name-only --diff-filter=U`):
 1. Read both sides and find out **why** each one changed. Use `git log -p origin/main --not "$BRANCH" -- <file>` for main's side and `git log -p "$BRANCH" --not origin/main -- <file>` for yours.
 2. **Keep the goal of both sides.** Combine them so both behaviors survive: keep both additions, apply both fixes, rename consistently, and so on. This is the default.
 3. **Only when the two truly can't coexist**, prefer the work branch (`theirs`), the more recent change being merged in. Write down what main's side lost.
-4. **Generated files** (for example `data/route_*.json` and other build outputs): don't merge them line by line. Resolve the sources, then rerun the generator (`python tools/build_routes.py` or `python tools/build_nq.py`, whichever produces that file) and stage its output. If the generator can't run, take `theirs` and flag it.
+4. **Generated files**: don't merge them line by line. Resolve the sources, then rerun the quick generators (`python tools/build_questdb.py`, `python tools/build_nq.py`) and stage their output. **Route files** (`data/route_*.json`) are the exception: take main's version (`git checkout --ours -- data/route_*.json`) and let step 8 rebuild them, so the merge doesn't wait ~50 min. If any other generator can't run, take `theirs` and flag it.
 5. Make sure no conflict markers remain (`git grep -nE '^(<<<<<<<|=======|>>>>>>>)'` on the touched files), then `git add` the files.
 
 After resolving, run the same builds/tests as in step 2 on the merged result. If they fail because of the merge, fix the problem on this merge (amend the merge commit, or add a follow-up commit on the detached HEAD). Then finish with `git commit --no-edit` (or `git merge --continue`).
@@ -135,3 +137,17 @@ Tell the user, briefly:
 - what was verified (builds/tests run and their results) and what wasn't
 - **merge conflicts**: "none", or one line per file with how it was resolved. Put any **risky** resolution first and explain clearly what could regress and what to check.
 - **local sync**: whether the main checkout was fast-forwarded and rebuilt (they can `/reload` in game now), whether their uncommitted work was stashed and restored cleanly, and any problem from step 6 (diverged `main`, pop conflicts with the stash name, build failure, junction issue).
+- **guides**: whether step 8's route rebuild was started (it runs in the background), or "not needed".
+
+## 8. Rebuild the guides in the background (when routing inputs changed)
+
+Only after step 7's report, and only if the change affects what the router plans (questdb, `quest_notes.json`, `nq_src/Router.lua`/`Travel.lua`/`Data.lua`, walk costs). Use a fresh worktree off the new `origin/main` with its own unique branch, `work/<slug>-routes`:
+
+```bash
+git -C "$REPO" fetch origin
+RWT=C:/Users/Eric/Projects/NoobQuest-worktrees/$SLUG-routes
+git -C "$REPO" worktree add -b "work/$SLUG-routes" "$RWT" origin/main
+cd "$RWT" && python tools/build_nq.py && python tools/build_routes.py   # run in the background
+```
+
+Don't wait in the foreground, and don't block the user: answer their other requests while it runs. When it finishes, check every guide reaches its level, run `test_nq.py` and `check_routes.py`, commit the routes ("Guide routes rebuilt: <why>"), and then run steps 3–6 for that branch. If main changed routing inputs again in the meantime, rerun the rebuild on the merged result rather than taking either side's routes. Then report in a line or two: hours per guide, quests added or dropped, and the merge SHA.
