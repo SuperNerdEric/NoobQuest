@@ -307,6 +307,28 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('window positions:', _pos)
 if not _pos.startswith('ok'): sys.exit(1)
 
+# use-item steps: clicking the verb of a step done with an item uses that item (after targeting the step's NPC)
+_use = L.execute('''
+local G, UI, STEP = NoobQuest.Guide, NoobQuest.UI, NoobQuest.STEP
+local fails = {}
+local note = { STEP.OBJ, 92872 }; note[16] = 1          -- Dutiful Steps: throw the Pouch of Tomb Dust (hand-written note)
+local id = G.UseItem(note)
+if id ~= 278543 then fails[#fails+1] = "note step item " .. tostring(id) end
+UI.SetLine(1, note, "the Pouch", "Use", nil, false)
+local a = NoobQuestStepButton1.attr or {}
+if a.type ~= "macro" or a.macrotext ~= "/use item:278543" then fails[#fails+1] = "note click: " .. tostring(a.macrotext) end
+local obj = { STEP.OBJ, 9051 }; obj[15] = "Devilsaur"   -- Toxic Test: stab a Devilsaur with the Devilsaur Barb
+UI.SetLine(1, obj, "Devilsaur", "Kill", "Devilsaur", true)
+a = NoobQuestStepButton1.attr or {}
+if not (a.macrotext or ""):find("/targetexact Devilsaur\\n/tm !8\\n/use item:22432", 1, true) then
+	fails[#fails+1] = "objective click: " .. tostring(a.macrotext) end
+local plain = { STEP.OBJ, 92102 }; plain[16] = nil; plain[15] = "nothing"
+if G.UseItem(plain) then fails[#fails+1] = "item on a step without one" end
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('use-item steps:', _use)
+if not _use.startswith('ok'): sys.exit(1)
+
 # Escape menu: our button goes under Options/Shop, the buttons below it move down and the menu grows by one row
 # per layout (a second layout must not grow it again)
 _menu = L.execute('''

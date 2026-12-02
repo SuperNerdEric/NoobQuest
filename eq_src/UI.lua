@@ -208,7 +208,8 @@ local LINK, PLAIN = "|cff66bbff", "|cffffffff"
 function UI.SetLine(i, s, rest, verb, who, hostile)
 	local b = lines[i]
 	local prefix = (i == 1 and "> " or "")
-	local clickable = who or (s and s[1] == EQ.STEP.ACCEPT and s[22] and s[22] ~= 0) or (s and EQ.Guide.ObjectSpots(s))
+	local useID, useName = EQ.Guide.UseItem(s)
+	local clickable = who or useID or (s and s[1] == EQ.STEP.ACCEPT and s[22] and s[22] ~= 0) or (s and EQ.Guide.ObjectSpots(s))
 	b.verb:SetText(verb and (prefix .. (clickable and LINK or PLAIN) .. verb .. "|r") or prefix)
 	b.rest:SetText(rest or "")
 	if InCombatLockdown() then layoutPending = true; return end   -- secure button: size and macro after combat
@@ -220,8 +221,22 @@ function UI.SetLine(i, s, rest, verb, who, hostile)
 	b.who, b.tip, b.objStep = who, nil, nil
 	local item = s and s[1] == EQ.STEP.ACCEPT and s[22] and s[22] ~= 0 and s[22]
 	local spots, oname = nil, nil
-	if s and not who and not item then spots, oname = EQ.Guide.ObjectSpots(s) end
-	if item then
+	if s and not who and not item and not useID then spots, oname = EQ.Guide.ObjectSpots(s) end
+	if useID then
+		-- the step is done by using an item (throw the pouch, drink the sapta): the click uses it, after targeting
+		-- the step's NPC when it has one (use it on that target)
+		local macro = ""
+		if who then
+			macro = "/cleartarget"
+			for name in who:gmatch("[^;]+") do macro = macro .. "\n/targetexact " .. name end
+			macro = macro .. "\n/tm !" .. (hostile and 8 or 1) .. "\n"
+		end
+		b:SetAttribute("type", "macro")
+		b:SetAttribute("macrotext", macro .. "/use item:" .. useID)
+		b.tip = (who and ("Target " .. who:gsub(";", " / ") .. " and use ") or "Use ") .. (useName ~= "" and useName or "the quest item")
+		b.who = b.who or "item"
+		b:EnableMouse(true)
+	elseif item then
 		-- quest started by an item in the bags: the click uses it (the quest window opens, auto-accept takes it)
 		b:SetAttribute("type", "item")
 		b:SetAttribute("item", "item:" .. item)

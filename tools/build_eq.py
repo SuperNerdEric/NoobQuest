@@ -73,6 +73,30 @@ def class_mask(classes):
 
 NOTES = {}
 
+# ------------------------------------------------------------------ items used by a step
+# A step whose work is using an item (throw the pouch, drink the sapta, use the staff on a corpse) gets that item, so
+# clicking the step's verb uses it (UI.SetLine). Hand-written notes set it with 'useItem' (0 = none); otherwise it is the
+# quest's provided item when the text names it right after a use-verb ("Use the Pouch of Tomb Dust ...").
+ITEMS = None
+USE_VERB = r'\b(use|using|with|throw|throwing|drink|open|read|plant|place|wear|light|ring|blow|pour)\b[^.;]*?'
+
+
+def item_name(iid):
+    global ITEMS
+    if ITEMS is None: ITEMS = json.load(open(os.path.join(ROOT, 'data', 'items.json'), encoding='utf-8'))
+    return (ITEMS.get(str(iid)) or {}).get('name') or ''
+
+
+def use_item(text, q, explicit=None):
+    """[itemID, itemName] the step uses, or [0, '']"""
+    if explicit is not None:
+        return [int(explicit), item_name(explicit)] if explicit else [0, '']
+    pid = (q or {}).get('items', {}).get('provided') or 0
+    name = item_name(pid) if pid else ''
+    if name and re.search(USE_VERB + re.escape(name.lower()), (text or '').lower()):
+        return [int(pid), name]
+    return [0, '']
+
 
 def giver_name(givers):
     """name of the giver whose spawn the row uses (the first with spawns); '' for objects/items"""
@@ -124,6 +148,12 @@ def quest_rows(fac):
                 p += [o.get('name') or '', tgt, hostile]
                 if not b and o.get('objects') and not o.get('mobs'):
                     p.append([pt(c) for c in (o.get('locations') or [])[:10] if pt(c) and pt(c)[3] >= 0])
+                # [16], [17]: item the objective is done with (explore/object/kill credit: "Using the Bamboo Cage Key,
+                # free ...", "Stab a Devilsaur with the Devilsaur Barb") - the verb click uses it
+                ui = use_item(q['objectivesText'], q) if not b and o['kind'] in ('explore', 'object', 'killcredit') else [0, '']
+                if ui[0]:
+                    if len(p) < 15: p.append(0)
+                    p += ui
                 objs.append(p)
         kills = [list(k) for o in q['objectives'] if not (did and o.get('inDungeon')) for k in (o.get('kills') or [])]
         # unique named monsters (<= 2 spawns) count like an elite patrol: one is fine, two block the spot
@@ -284,21 +314,35 @@ def note_world(st):
     return {'continent': -1}, 0, 0   # no offline map rectangle (Shen'dralas): the addon asks the client
 
 
+def note_ids_of(key, n, qdb_all):
+    """quest ids a note entry covers: its key's ids, or every quest with the 'match' name and objective (both factions:
+    Forever adds variants, e.g. 96222)"""
+    if not n.get('match'): return {int(x) for x in key.split(',')}
+    return {int(qid) for qid, q in qdb_all.items()
+            if q['name'] == n['match']['name'] and any(o.get('name') == n['match']['objective'] for o in q['objectives'])}
+
+
 def write_notes():
     """data/quest_notes.json -> Data/Notes.lua: N[questID] = {replaces = {objective names}, steps = {{text, uiMap, x, y,
     continent, worldX, worldY, workSeconds, haveItem, objName}, ...}}"""
     src = os.path.join(ROOT, 'data', 'quest_notes.json')
     notes = json.load(open(src, encoding='utf-8')) if os.path.exists(src) else {}
     out = {}
+    QDB = {}
+    for fac in ('H', 'A'): QDB.update(json.load(open(os.path.join(ROOT, 'data', f'questdb_{fac}.json'))))
     for key, n in notes.items():
         if key.startswith('_'): continue
+        q = next((QDB[str(i)] for i in (note_ids_of(key, n, QDB)) if str(i) in QDB), None)
         steps = []
         for st in n.get('steps') or []:
             z, wx, wy = note_world(st)
             assert len(st['text'].split()) < 20, ('note step text must stay under 20 words', st['text'])
+            ui = use_item(st['text'], q, st.get('useItem'))
+            assert not st.get('useItem') or ui[1], ('useItem not in data/items.json', key, st['useItem'])
             steps.append([st['text'], st['uiMap'], st['x'], st['y'], z['continent'], round(wx), round(wy),
                           round(st.get('minutes', 1) * 60), st.get('haveItem') or 0, st.get('objName') or '',
-                          st.get('target') or '', 0 if st.get('friendly') else 1])   # [11] NPC(s) to target, [12] hostile
+                          st.get('target') or '', 0 if st.get('friendly') else 1,   # [11] NPC(s) to target, [12] hostile
+                          *ui])   # [13], [14]: item the step uses (the verb click uses it), its name
         # 'via': waypoints walked to, in order, before the quest's objectives (cave entrances the arrow would miss):
         # {text, uiMap, x, y, continent, worldX, worldY}; each is done once the player stands within a few yards of it
         via = []
@@ -306,15 +350,8 @@ def write_notes():
             z, wx, wy = note_world(w)
             assert len(w['text'].split()) <= 12, ('via text must stay at 12 words or fewer', w['text'])
             via.append([w['text'], w['uiMap'], w['x'], w['y'], z['continent'], round(wx), round(wy)])
-        ids = set()
-        if n.get('match'):   # every quest with this name and objective, both factions (Forever adds variants, e.g. 96222)
-            for fac in ('H', 'A'):
-                for qid, q in json.load(open(os.path.join(ROOT, 'data', f'questdb_{fac}.json'))).items():
-                    if q['name'] == n['match']['name'] and any(o.get('name') == n['match']['objective'] for o in q['objectives']):
-                        ids.add(int(qid))
-            assert ids, ('note matches no quest', key)
-        else:
-            ids = {int(x) for x in key.split(',')}
+        ids = note_ids_of(key, n, QDB)
+        assert ids, ('note matches no quest', key)
         for qid in ids:
             out[qid] = {'replaces': n.get('replaces') or [], 'steps': steps, 'turnin': n.get('turnin') or ''}
             if via: out[qid]['via'] = via
