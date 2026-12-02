@@ -194,7 +194,11 @@ local function walkSeconds(a, b, spd, direct)
 	return y / spd + ((spd > RUN and y > 30) and T.MOUNT_UP or 0), weak
 end
 
-function T.Dirty() nodesDirty = true; models = {} end
+local generation = 0   -- bumped by T.Dirty: a model build that yielded meanwhile starts over
+function T.Dirty() nodesDirty = true; models = {}; generation = generation + 1 end
+
+-- let a planning coroutine yield here if its frame slice is used up (NQ.Router.MaybeYield; nothing outside one)
+local function maybeYield() local y = NQ.Router and NQ.Router.MaybeYield; if y then y() end end
 
 function T.SetLevel(level)
 	speed = level >= T.MOUNT_LEVEL and MOUNT40 or RUN
@@ -231,8 +235,11 @@ local function buildNodes()
 	nodesDirty = false
 end
 
-local function build(spd)
+-- the network model at speed spd: all-pairs seconds between nodes. Yields between rows when planning (the biggest
+-- single piece of work in a plan); if the network changed meanwhile (T.Dirty), it starts over.
+local function buildOnce(spd)
 	if nodesDirty or not nodes then buildNodes() end
+	local gen = generation
 	local W = NQ.W
 	local n = #nodes
 	local D = {}
@@ -245,6 +252,8 @@ local function build(spd)
 			else row[j] = huge end
 		end
 		D[i] = row
+		maybeYield()
+		if gen ~= generation then return nil end
 	end
 	local known = NQ.char and NQ.char.knownTaxi or {}
 	for _, p in ipairs(W.paths) do -- {from, to, seconds}
@@ -269,11 +278,19 @@ local function build(spd)
 				end
 			end
 		end
+		maybeYield()
+		if gen ~= generation then return nil end
 	end
 	local m = { D = D, speed = spd, vec = {}, vecCount = 0, pair = {}, pairCount = 0,
 		idPair = setmetatable({}, WEAK), idCount = 0 }
 	models[spd] = m
 	return m
+end
+local function build(spd)
+	while true do
+		local m = buildOnce(spd)
+		if m then return m end
+	end
 end
 
 local function model(spd) return models[spd] or build(spd) end

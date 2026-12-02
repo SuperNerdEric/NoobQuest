@@ -29,6 +29,10 @@ end
 
 -- start a slice's clock (call right before each coroutine.resume of a planning coroutine)
 function R.BeginSlice() sliceStart = now() end
+-- yield now if the slice is used up (for long loops elsewhere, such as the travel model's build)
+function R.MaybeYield()
+	if coroutine.running and coroutine.running() and now() - sliceStart >= R.SLICE_MS then coroutine.yield() end
+end
 
 function R.TickCount() return ticks end
 
