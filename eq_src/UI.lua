@@ -339,7 +339,7 @@ local C = {
 	accent = { 1.00, 0.76, 0.25, 1 }, dim = { 0.60, 0.61, 0.64 }, button = { 0.14, 0.145, 0.16, 1 },
 }
 local ACCENT_HEX = "|cffffc240"
-local SET_W, SET_H, HEAD_H, FOOT_H, PAD = 500, 580, 40, 46, 14
+local SET_W, SET_H, HEAD_H, FOOT_H, PAD = 600, 740, 40, 46, 14
 local CONTENT_W = SET_W - 2 * PAD - 12        -- room for the scroll bar on the right
 local VIEW_H = SET_H - HEAD_H - FOOT_H - 2    -- visible height of the scrolling area
 
@@ -424,7 +424,7 @@ end
 -- flat horizontal slider: thin track, accent fill up to the thumb, small accent thumb
 local function flatSlider(parent, lo, hi, step, onChange)
 	local s = CreateFrame("Slider", nil, parent)
-	s:SetOrientation("HORIZONTAL"); s:SetSize(150, 16)
+	s:SetOrientation("HORIZONTAL"); s:SetSize(200, 16)
 	s:SetMinMaxValues(lo, hi); s:SetValueStep(step); s:SetObeyStepOnDrag(true)
 	local track = tex(s, "BACKGROUND", C.track)
 	track:SetPoint("LEFT", 0, 0); track:SetPoint("RIGHT", 0, 0); track:SetHeight(4)
@@ -445,7 +445,7 @@ local function settingRow(content, y, def, controls)
 	local hl = row:CreateTexture(nil, "BACKGROUND"); hl:SetAllPoints(true); hl:SetColorTexture(C.row[1], C.row[2], C.row[3], C.row[4]); hl:Hide()
 	row:SetScript("OnEnter", function() hl:Show() end); row:SetScript("OnLeave", function() hl:Hide() end)
 	row:EnableMouse(true)
-	local fs = text(row, "GameFontHighlight"); fs:SetPoint("TOPLEFT", 10, -8); fs:SetWidth(def[4] and CONTENT_W - 250 or CONTENT_W - 80); fs:SetText(label)
+	local fs = text(row, "GameFontHighlight"); fs:SetPoint("TOPLEFT", 10, -8); fs:SetWidth(def[4] and CONTENT_W - 300 or CONTENT_W - 80); fs:SetText(label)
 	local d = text(row, "GameFontHighlightSmall"); d:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	d:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", 0, -3); d:SetWidth(CONTENT_W - 20); d:SetText(desc)
 	local h = 8 + math.max(fs:GetStringHeight() or 0, 16) + 3 + math.max(d:GetStringHeight() or 0, 11) + 9
