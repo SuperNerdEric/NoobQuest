@@ -1,5 +1,5 @@
 -- NoobQuest travel model: walking (run speed x path factor), known flight paths, boats/zeppelins/lifts (average wait
--- + ride) and the hearthstone. Same model as _guide_project/tools/router.py so cached and live routes agree.
+-- + ride) and the hearthstone. The guide builder (Simulate.lua) uses this same model, so cached and live routes agree.
 -- The node-to-node table is rebuilt (Floyd-Warshall, ~100 nodes) only when known flight paths change.
 local EQ = NoobQuest
 local T = {}

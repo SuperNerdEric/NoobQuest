@@ -35,7 +35,11 @@ def check(path):
     if fac not in DB: DB[fac] = {int(k): v for k, v in json.load(open(os.path.join(ROOT, 'data', f'questdb_{fac}.json'))).items()}
     Q = DB[fac]
     done, active, bad = set(), set(), []
-    for s in r['steps']:
+    # rows in the addon's EQ.Route format (eq_src/Simulate.lua): [1] step code, [2] quest, [6] level, [12] run's quests
+    CODE = {1: 'accept', 3: 'turnin', 9: 'abandon', 10: 'dungeon'}
+    steps = [{'type': CODE.get(x[0]), 'quest': x[1], 'level': x[5],
+              'questIds': x[11] if x[0] == 10 and len(x) > 11 and isinstance(x[11], list) else []} for x in r['rows']]
+    for s in steps:
         t = s['type']
         if t == 'accept':
             q = Q.get(s['quest'])
@@ -61,7 +65,7 @@ def main():
     for f in files:
         r, bad = check(f)
         total += len(bad)
-        print(f"{os.path.basename(f)}: {r['hours']} h, {len(bad)} accepts not offered")
+        print(f"{os.path.basename(f)}: {r['hours']:.1f} h, {len(bad)} accepts not offered")
         for qid, name, lv, p in bad[:8]: print(f'   {qid} {name} @L{lv}: ' + '; '.join(p))
     print('total', total)
 

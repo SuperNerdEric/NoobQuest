@@ -20,10 +20,10 @@ def scenario(fac, race, X, skip):
     R = json.load(open(os.path.join(ROOT, 'data', f'route_{fac}_{race}.json')))
     rng = random.Random(f'{race}{X}{skip}')
     done, last = [], None
-    for s in R['steps']:
-        if s.get('level', 0) >= X: break
-        if s['type'] == 'turnin' and rng.random() >= skip: done.append(s['quest'])
-        if (s.get('map') or {}).get('uiMap'): last = s['map']
+    for s in R['rows']:   # EQ.Route rows: [1] step code (3 = turn-in), [2] quest, [3..5] uiMap x y, [6] level
+        if s[5] >= X: break
+        if s[0] == 3 and rng.random() >= skip: done.append(s[1])
+        if s[2]: last = {'uiMap': s[2], 'x': s[3], 'y': s[4]}
     with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as fh:
         fh.write(' '.join(map(str, done)))
     try:

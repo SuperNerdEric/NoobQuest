@@ -1,7 +1,7 @@
 """Package the NoobQuest addon: Interface/AddOns/NoobQuest/
   - Data/World.lua     zones (bounds), flight nodes/paths, transport legs, inns
   - Data/Quests_<F>.lua  compact quest table per faction, wrapped in a loader function (only the player's faction is built)
-  - Data/Route_<F>_<Race>.lua  cached routes (from data/route_*.json, produced by tools/router.py)
+  - Data/Route_<F>_<Race>.lua  cached routes (from data/route_*.json, built by tools/build_routes.py with the addon's router)
   - Lua sources from eq_src/, Nav/ (embedded ShortestPathForever, SavedVariables renamed), Bindings.xml
 Runs the API audit on every non-Nav Lua file (allowlist below); the build fails on unknown calls.
 """
@@ -241,7 +241,7 @@ def write_world():
         a, b = t.get('from'), t.get('to')
         if not a or not b or a.get('x') is None or b.get('x') is None: continue
         legs.append([t.get('kind'), t.get('faction') or 'Neutral', a['continent'], round(a['x']), round(a['y']), b['continent'], round(b['x']), round(b['y']),
-                     round((t.get('avgWaitSeconds') or 60) + (t.get('rideSeconds') or 60) + 120), t.get('site') or a.get('site') or ''])   # +120 s: dock walk, loading, missed departures (router.py TRANSPORT_EXTRA)
+                     round((t.get('avgWaitSeconds') or 60) + (t.get('rideSeconds') or 60) + 120), t.get('site') or a.get('site') or ''])   # +120 s: dock walk, loading, missed departures (the travel model's transport cost)
     inns = [[i['npc'], i['name'], i['town'], i['faction'] or '', i['uiMap'] or 0, round(i['x'], 1), round(i['y'], 1),
              -1 if i['continent'] is None else i['continent'], round(i['wx'] or 0), round(i['wy'] or 0)] for i in ZG['inns']]   # continent -1: placed in game
     with open(os.path.join(OUT, 'Data', 'World.lua'), 'w', encoding='utf-8') as fh:
@@ -267,28 +267,11 @@ def write_world():
                        [[round(((m['minLevel'] or m['maxLevel']) + m['maxLevel']) / 2), 1 if m['elite'] else 0] for m in d['mobs']]]
               for k, d in DUNGEONS.items()}
         fh.write('W.dungeons=' + lua(dz) + '\n')
-        # leveling pace of each race's precomputed (no-dungeon) route, XP per second at each level 1-59: the opportunity
-        # cost a dungeon run must beat (router.py uses the recent executed pace, which this mirrors)
-        import xpmath
-        pace = {}
-        for path in glob.glob(os.path.join(ROOT, 'data', 'route_*_*.json')):
-            Rr = json.load(open(path))
-            if Rr.get('dungeons') or '_exp' in path or '_greedy' in path: continue
-            first_t = {}
-            for st_ in Rr['steps']:
-                if 't' in st_: first_t.setdefault(int(st_['level']), st_['t'])
-            row = []
-            for l in range(1, 60):
-                a, b = first_t.get(l), first_t.get(l + 1)
-                row.append(round(xpmath.XP_TO_NEXT[l] / ((b - a) * 60), 3) if a is not None and b is not None and b > a else 0)
-            pace[Rr['faction'] + '_' + Rr['race']] = row
-        fh.write('W.pace=' + lua(pace) + '\n')
         import xpmath
         fh.write('W.xpToNext=' + lua([xpmath.XP_TO_NEXT[l] for l in range(1, 60)]) + '\n')
         fh.write('end\n')
 
 
-STEP_CODE = {'accept': 1, 'obj': 2, 'turnin': 3, 'fp': 4, 'sethearth': 5, 'hearth': 6, 'grind': 7, 'buy': 8, 'abandon': 9, 'dungeon': 10}
 DUNGEONS = json.load(open(os.path.join(ROOT, 'data', 'dungeons.json'))) if os.path.exists(os.path.join(ROOT, 'data', 'dungeons.json')) else {}
 
 
@@ -344,57 +327,22 @@ def write_notes():
     return len(out)
 
 
-FM = {}
-
-
-def derive_target(s, T):
-    """routes written before router.py recorded targets: fill the step's NPC from the quest table (no re-routing)"""
-    q = T.get(str(s.get('quest')))
-    t = s['type']
-    if t == 'sethearth': s['target'] = s.get('name'); return
-    if t == 'fp': s['target'] = FM.get(int(s.get('id') or 0)) or None; return
-    if not q: return
-    if t in ('accept', 'turnin'):
-        s['target'] = giver_name(q['start'] if t == 'accept' else q['end']) or None
-    elif t == 'buy' and (s.get('vendor') or '').startswith('from '):
-        s['target'] = s['vendor'][5:]
-    elif t == 'obj':
-        o = next((o for o in q['objectives'] if o.get('name') == s.get('objName')), None)
-        if o and o.get('mobs'):
-            ms = sorted(o['mobs'], key=lambda m: -(m.get('dropRate') or 0))
-            s['target'], s['hostile'] = ';'.join(list(dict.fromkeys(m['name'] for m in ms if m.get('name')))[:3]), 1
-        elif o and o.get('talkTo'):
-            s['target'] = ';'.join([x['name'] for x in o['talkTo'] if x.get('name')][:3])
-
-
 def write_routes():
-    global FM
-    FM = flight_masters()
+    """data/route_<F>_<race>[_D].json (rows in the addon's EQ.Route format, built by tools/build_routes.py with the
+    addon's own router) -> Data/Route_<F>_<race>[_D].lua"""
     n = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'data', 'route_*_*.json'))):
-        # only real routes: route_<H|A>_<race>.json and route_<H|A>_<race>_D.json. Experiments written with
-        # router.py --out-suffix (e.g. _D_try) sorted after the real file and overwrote it in the addon.
+        # only real routes: route_<H|A>_<race>.json and route_<H|A>_<race>_D.json (build_routes.py --suffix writes
+        # experiments that would otherwise sort after the real file and replace it in the addon)
         if not re.match(r'route_[HA]_[A-Za-z]+(_D)?\.json$', os.path.basename(path)): continue
         R = json.load(open(path))
+        if 'rows' not in R:   # an old-format file: leave it out of the addon rather than stop the whole build
+            print(f'warning: {os.path.basename(path)} is in the old format - rebuild it with tools/build_routes.py'); continue
         fac, race = R['faction'], R['race'] + ('_D' if R.get('dungeons') else '')
-        T = json.load(open(os.path.join(ROOT, 'data', f'questdb_{R["faction"]}.json')))
-        rows = []
-        for s in R['steps']:
-            m = s.get('map') or {}
-            at = s.get('at') or {}
-            rows.append([STEP_CODE[s['type']], s.get('quest') or s.get('id') or 0, m.get('uiMap') or 0, round(m.get('x') or 0, 1),
-                         round(m.get('y') or 0, 1), round(s.get('level') or 0, 2), at.get('continent', -1), at.get('x', 0), at.get('y', 0),
-                         (s.get('vendor') or '') if s['type'] == 'buy' else (s.get('town') or s.get('name') or ''), s.get('minutes') or 0]
-                        + ([s.get('item') or 0, s.get('count') or 1, s.get('itemName') or ''] if s['type'] == 'buy' else
-                           [0, 0, '', s.get('objName') or ''] if s['type'] == 'obj' else
-                           [s.get('questIds') or []] if s['type'] == 'dungeon' else []))
-            if not s.get('target'): derive_target(s, T)
-            if s.get('target'):   # [20] NPC(s) to target ("A;B"), [21] 1 = hostile (the window's clickable verb)
-                row = rows[-1]
-                while len(row) < 19: row.append(0)
-                row += [s['target'], 1 if s.get('hostile') else 0]
+        rows = R['rows']
         with open(os.path.join(OUT, 'Data', f'Route_{fac}_{race}.lua'), 'w', encoding='utf-8') as fh:
-            fh.write(f'-- Generated by tools/build_eq.py from {os.path.basename(path)} (tools/router.py, rules {R["rules"]})\n')
+            fh.write(f'-- Generated by tools/build_eq.py from {os.path.basename(path)} (tools/build_routes.py: eq_src/Simulate.lua, '
+                     f'{R["hours"]:.1f} h to {R["level"]:.0f})\n')
             fh.write(f'NoobQuestDataLoaders = NoobQuestDataLoaders or {{}}\nNoobQuestDataLoaders["Route_{fac}_{race}"] = function(R)\n')
             for i in range(0, len(rows), 200):
                 fh.write('R[#R+1]=' + lua(rows[i:i + 200]) + '\n')

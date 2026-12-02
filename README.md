@@ -9,7 +9,7 @@ In game: `/noobquest` or `/nq` (also `/noobq`). Try `/nq config`, `/nq reroute`,
 ## Layout
 
 - `eq_src/`: addon Lua sources
-- `tools/`: Python data pipeline (`build_questdb.py`, `router.py`, `build_eq.py`) and the Lua test harness (`test_eq.py`)
+- `tools/`: Python data pipeline (`build_questdb.py`, `build_eq.py`), the guide-route wrapper `build_routes.py` (runs the addon's own Lua router) and the Lua test harness (`test_eq.py`)
 - `data/`: extracted quest, NPC and item data, Forever XP data, and precomputed routes
 - `vendor/`: embedded ShortestPathForever navigation (GPL-3.0-or-later), Bindings.xml, LICENSE
 - `NoobQuest/`: the built addon (git-ignored)

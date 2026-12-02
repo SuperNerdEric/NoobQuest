@@ -1,48 +1,101 @@
-"""Rebuild every cached guide route (data/route_<F>_<race>[_D].json) with tools/router.py, one process per route, on
-all CPU cores. Each route runs ruin-and-recreate (--lns N iterations per planning window) on top of the greedy plan.
+"""Build the cached guide routes with the addon's own Lua router (eq_src/Simulate.lua -> Router.lua), one process per
+route on every core. A thin wrapper: it loads the Lua into LuaJIT (lupa), stubs the few WoW calls the router touches
+at load time, calls NoobQuest.Sim.Build and writes data/route_<F>_<race>[_D].json (rows in the addon's EQ.Route
+format). No routing logic lives here. Then python -I build_eq.py packs them into Data/Route_*.lua.
 
-Usage: python -I build_routes.py [--lns 60] [--jobs N] [--only Orc,Human] [--no-dungeons] [--suffix _try] [-- extra router args]
-Then: python -I build_eq.py (writes Data/Route_*.lua into the addon). --suffix writes experiment files that
-build_eq.py ignores, so they can be compared before replacing the real routes.
+Usage: python -I build_routes.py [--lns 40] [--jobs N] [--only Orc,Human] [--no-dungeons] [--to 60] [--suffix _try]
+       [--debug]   (--suffix writes experiment files build_eq.py ignores; --debug prints the router's [route] lines)
 """
-import os, subprocess, sys, time
-from concurrent.futures import ThreadPoolExecutor
+import json, os, sys, time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SRC = os.path.join(ROOT, 'eq_src')
+DATA = os.path.join(ROOT, 'NoobQuest', 'Data')    # quest / world tables built by build_eq.py
 RACES = [('H', 'Orc'), ('H', 'Troll'), ('H', 'Undead'), ('H', 'Tauren'), ('H', 'SkyborneH'),
          ('A', 'Human'), ('A', 'Dwarf'), ('A', 'Gnome'), ('A', 'NightElf'), ('A', 'SkyborneA')]
 
-args = sys.argv[1:]
-extra = []
-if '--' in args:
-    extra = args[args.index('--') + 1:]; args = args[:args.index('--')]
-def opt(name, d):
-    return args[args.index(name) + 1] if name in args else d
-LNS = opt('--lns', '60')
-JOBS = int(opt('--jobs', os.cpu_count() or 4))
-ONLY = [x for x in opt('--only', '').split(',') if x]
-SUFFIX = opt('--suffix', '')
-VARIANTS = [False] if '--no-dungeons' in args else [False, True]
+STUBS = r'''
+local function frameObj()
+  local f = {}
+  setmetatable(f, {__index = function() return function() end end})
+  return f
+end
+function CreateFrame() return frameObj() end
+C_Timer = {After = function() end, NewTicker = function() return {Cancel = function() end} end}
+function GetTime() return 0 end
+-- the client's map -> world call, for the one map our data has no bounds for: Shen'dralas (2652), approximated from
+-- the nav addon's zone box (x -3200..-2112, y 256..1600) as tools/test_eq.py does
+function CreateVector2D(x, y) return {x = x, y = y} end
+C_Map = {GetWorldPosFromMapPos = function(map, v)
+  if map == 2652 then return 1, {GetXY = function() return -2112 - v.y * 1088, 1600 - v.x * 1344 end} end
+end}
+'''
 
-jobs = [(f, r, d) for f, r in RACES for d in VARIANTS if not ONLY or r in ONLY]
+
+def to_py(v):
+    """a Lua row -> list (holes as 0, nested tables as lists)"""
+    if hasattr(v, 'keys'):
+        keys = list(v.keys())
+        if keys and all(isinstance(k, int) for k in keys):
+            out = [0] * max(keys)
+            for k in keys: out[k - 1] = to_py(v[k])
+            return out
+        return {str(k): to_py(v[k]) for k in keys}
+    return v
 
 
-def run(job):
-    f, r, d = job
-    cmd = [sys.executable, '-I', os.path.join(HERE, 'router.py'), f, r, '--to', '60', '--lns', LNS] + (['--dungeons'] if d else [])
-    if SUFFIX: cmd += ['--out-suffix', SUFFIX]
+def build(job):
+    fac, race, dungeons, lns, to, debug = job
+    from lupa import luajit21
+    L = luajit21.LuaRuntime(unpack_returned_tuples=True)
+    L.execute(STUBS)
+    for f in ('World.lua', f'Quests_{fac}.lua', 'Notes.lua'):
+        L.execute(open(os.path.join(DATA, f), encoding='utf-8').read())
+    for f in ('Data.lua', 'Core.lua', 'Travel.lua', 'Router.lua', 'Simulate.lua'):
+        L.execute(open(os.path.join(SRC, f), encoding='utf-8').read())
+    tag = f"{race}{'_D' if dungeons else ''}"
+    logs = []
+    opts = L.table_from({'faction': 'Horde' if fac == 'H' else 'Alliance', 'race': race, 'dungeons': dungeons, 'lns': lns,
+                         'toLevel': to, 'seed': sum(map(ord, tag)), 'debug': debug,
+                         'log': lambda m: logs.append(m)})
+    if debug: L.globals().print = lambda *a: print(tag, *a, flush=True)
     t0 = time.time()
-    p = subprocess.run(cmd + extra, capture_output=True, text=True, cwd=HERE)
-    lines = [l for l in p.stdout.splitlines() if l.startswith(('reached', 'ruin-and-recreate'))]
-    tag = f"{r}{'_D' if d else ''}"
-    if p.returncode:
-        return f'{tag:12s} FAILED ({p.returncode}): {p.stderr.strip().splitlines()[-1] if p.stderr.strip() else ""}'
-    return f'{tag:12s} {time.time() - t0:5.0f}s  ' + ' | '.join(lines)
+    rows, summary = L.eval('NoobQuest.Sim.Build')(opts)
+    times = L.eval('NoobQuest.Sim.times')
+    rows = [to_py(rows[i]) for i in range(1, len(rows) + 1)]
+    out = {'faction': fac, 'race': race, 'class': 'Warrior', 'dungeons': dungeons, 'toLevel': to, 'builder': 'eq_src/Simulate.lua',
+           **{k: to_py(summary[k]) for k in summary.keys()}, 'cpu': round(time.time() - t0, 1),
+           'rows': rows, 't': [round(times[i] / 60, 1) for i in range(1, len(rows) + 1)]}
+    return tag, out
 
 
-print(f'{len(jobs)} routes, {JOBS} at a time, ruin-and-recreate {LNS} iterations per window', flush=True)
-t0 = time.time()
-with ThreadPoolExecutor(JOBS) as ex:
-    for line in ex.map(run, jobs):
-        print(line, flush=True)
-print(f'done in {(time.time() - t0) / 60:.1f} min')
+def main():
+    args = sys.argv[1:]
+    def opt(name, d): return args[args.index(name) + 1] if name in args else d
+    lns, jobs_n, to = int(opt('--lns', 40)), int(opt('--jobs', os.cpu_count() or 4)), float(opt('--to', 60))
+    only = [x for x in opt('--only', '').split(',') if x]
+    suffix, debug = opt('--suffix', ''), '--debug' in args
+    variants = [False] if '--no-dungeons' in args else [False, True]
+    # dungeon routes plan two alternatives per window: start them first so they do not finish last
+    jobs = [(f, r, d, lns, to, debug) for d in reversed(variants) for f, r in RACES if not only or r in only]
+    print(f'{len(jobs)} routes, {jobs_n} at a time, ruin-and-recreate {lns} per plan', flush=True)
+    t0 = time.time()
+    with ProcessPoolExecutor(jobs_n) as ex:
+        futs = {ex.submit(build, j): j for j in jobs}
+        for fu in as_completed(futs):
+            j = futs[fu]
+            try:
+                tag, out = fu.result()
+            except Exception as e:
+                print(f'{j[1]}{"_D" if j[2] else ""}: FAILED {e}', flush=True); continue
+            path = os.path.join(ROOT, 'data', f"route_{j[0]}_{tag}{suffix}.json")
+            json.dump(out, open(path, 'w'), separators=(',', ':'))
+            print(f"{tag:12s} level {out['level']:.2f} in {out['hours']:.1f} h, {out['quests']} quests, grind {out['grindMinutes']:.0f} min, "
+                  f"{out['windows']} plans, ruin-and-recreate kept {out['lnsKept']} of {out['lnsTried']}, cpu {out['cpu']:.0f}s", flush=True)
+    print(f'done in {(time.time() - t0) / 60:.1f} min')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,4 +1,4 @@
--- NoobQuest live router: the in-game port of _guide_project/tools/router.py.
+-- NoobQuest router: the one planner. Plans live in game and, through Simulate.lua, builds the cached guide routes.
 -- Rolling-horizon cheapest insertion with precedence (accept < objectives < turn-in), projected level for eligibility,
 -- quest-log cap, rule ladder (guard -> below -> +1) before grinding, preferred 2-3-below band, chains (prereqs).
 -- Runs as a coroutine in small slices (EQ.Router.Run) so planning never stalls a frame.
@@ -7,7 +7,7 @@ local R = {}
 EQ.Router = R
 
 local F, FLAG = EQ.F, EQ.FLAG
-local huge, floor, max, min = math.huge, math.floor, math.max, math.min
+local huge, floor, max, min, sqrt = math.huge, math.floor, math.max, math.min, math.sqrt
 local HasBit = EQ.HasBit
 local yieldEvery = 1500
 local ops = 0
@@ -226,13 +226,6 @@ function R.QuestsOfDungeon(did)
 	return byDungeon[did] or {}
 end
 
--- leveling pace (XP/s) at level L from this race's precomputed route (W.pace): what a dungeon run must beat
-function R.Pace(L)
-	local p = EQ.W.pace and EQ.W.pace[(EQ.faction == "Horde" and "H" or "A") .. "_" .. tostring(EQ.race)]
-	if not p then return 0 end
-	return p[max(1, min(59, floor(L)))] or 0
-end
-
 -- low-level safe region: zones (uiMaps) reachable on foot from `map` without entering a zone whose minimum level
 -- is above level + margin (cities always safe). Returns a set {uiMap = true}, or nil when the map is unknown.
 function R.SafeRegion(map, level, margin)
@@ -302,6 +295,51 @@ function R.NoteStepDone(id, k, st)
 	return false
 end
 
+-- a quest with Data/Notes.lua 'via' waypoints (a cave entrance far from the spot above the objective): its objective
+-- stops are travelled to at the first waypoint not yet reached, and the walk from there through the others to the
+-- objective and back out is added to the work. ToSteps shows each waypoint as its own "go" step.
+local VIA_RUN, VIA_PATH = 7.0, 1.35   -- yd/s on foot inside, path factor over straight line (as Travel.lua)
+-- reached go-step waypoints, shared by every quest through the same point (EQ.char.goSeen["uiMap:x:y"]; the guide
+-- marks and resets them: Guide.ViaAt / checkVia)
+function R.ViaSeen() EQ.char.goSeen = EQ.char.goSeen or {}; return EQ.char.goSeen end
+function R.ViaKey(w) return w[2] .. ":" .. w[3] .. ":" .. w[4] end
+-- how many of quest id's waypoints are reached in a row
+function R.ViaDone(id)
+	local via = EQ.Notes[id] and EQ.Notes[id].via
+	if not via then return 0 end
+	local at, seen = 0, R.ViaSeen()
+	while via[at + 1] and seen[R.ViaKey(via[at + 1])] do at = at + 1 end
+	return at
+end
+-- mark quest id's waypoints 1..k reached (Skip on a go step; the cached-route builder walking one)
+function R.ViaMark(id, k)
+	local via, seen = EQ.Notes[id] and EQ.Notes[id].via, R.ViaSeen()
+	for i = 1, min(k, via and #via or 0) do seen[R.ViaKey(via[i])] = true end
+end
+local function viaFirst(id)
+	local via = EQ.Notes[id] and EQ.Notes[id].via
+	if not via then return nil end
+	local at = R.ViaDone(id)   -- waypoints reached in a row (shared by quests through the same entrance)
+	if at >= #via then return nil end
+	return via, at + 1
+end
+local function viaStop(id, p, work)
+	local via, k = viaFirst(id)
+	local wp = W(p)
+	if not via or not wp then return wp, work end
+	local yd, a = 0, nil
+	for j = k, #via do
+		local w = via[j]
+		if a and a[5] == w[5] then yd = yd + sqrt((a[6] - w[6]) ^ 2 + (a[7] - w[7]) ^ 2) end
+		a = w
+	end
+	if a[5] == wp[1] then yd = yd + sqrt((a[6] - wp[2]) ^ 2 + (a[7] - wp[3]) ^ 2) end
+	local e = via[k]
+	via.pts = via.pts or {}
+	via.pts[k] = via.pts[k] or W({ e[2], e[3], e[4], e[5], e[6], e[7] })
+	return via.pts[k], work + 2 * yd * VIA_PATH / VIA_RUN
+end
+
 local function objStops(id, q, ref, out)
 	local objs = q[F.OBJ] or {}
 	local per = (q[F.WORK] or 60) / max(1, #objs)
@@ -318,7 +356,8 @@ local function objStops(id, q, ref, out)
 		for k, st in ipairs(note.steps) do
 			if not EQ.char.noteDone[id .. ":" .. k] then
 				local p = { st[2], st[3], st[4], st[5], st[6], st[7], st[8], 0, 0, "", "", st[10] }
-				out[#out + 1] = { "obj", id, W(p), st[8], p, note = k }
+				local tp, work = viaStop(id, p, st[8])
+				out[#out + 1] = { "obj", id, tp, work, p, note = k }
 			end
 		end
 	end
@@ -337,7 +376,8 @@ local function objStops(id, q, ref, out)
 			if not finished then
 				-- elite/group objectives (waves, an elite boss, finding help) take far longer than the kill count says
 				local slow = HasBit(q[F.FLAGS], FLAG.eliteTarget) and 3 or 1
-				out[#out + 1] = { "obj", id, W(p), max(15, (p[7] or per) * slow * (1 - (frac or 0))), p }
+				local tp, work = viaStop(id, p, max(15, (p[7] or per) * slow * (1 - (frac or 0))))
+				out[#out + 1] = { "obj", id, tp, work, p }
 			end
 		end
 		end
@@ -822,6 +862,7 @@ end
 -- dungeon run must beat (forward-looking: from this state, no past pace)
 function R.PlanWindow(state, rules, region, opts)
 	opts = opts or {}
+	local noise = opts.noise or 0   -- ruin-and-recreate: each pick by ratio x (1 + noise x random)
 	local db, Q = EQ.db, EQ.Q
 	local skipped = EQ.char.skipped
 	local pos, L = state.pos, state.level
@@ -1016,7 +1057,7 @@ function R.PlanWindow(state, rules, region, opts)
 			end
 			for id, i0 in pairs(first) do
 				local q = Q[id]
-				local why = (not q or done[id] or skipped[id]) and "done" or (R.DungeonOf(q) and "dungeon") or nil
+				local why = (not q or done[id] or skipped[id]) and "done" or (R.DungeonOf(q) and not opts.keepDungeons and "dungeon") or nil
 				if not why then
 					-- a guide quest fits when any rung of the rule ladder allows it there (the guide was built with that
 					-- ladder; cached mode follows it by the same rule: Guide.lua fits())
@@ -1073,6 +1114,22 @@ function R.PlanWindow(state, rules, region, opts)
 		end
 		for _, st in ipairs(route) do
 			if st[1] ~= "dungeon" and not planned[st[2]] then planned[st[2]] = true; nPlanned = nPlanned + 1 end
+		end
+		-- runs left without a quest go; dungeon quests done wholly inside a run (no stop of their own) ride along
+		local runs, alive = {}, {}
+		for id in pairs(planned) do local d = R.DungeonOf(Q[id]); if d then alive[d] = true end end
+		for id in pairs(opts.seedPlanned or {}) do
+			local d = Q[id] and R.DungeonOf(Q[id])
+			if d then alive[d] = alive[d] or false end
+		end
+		local r2 = {}
+		for _, st in ipairs(route) do
+			if st[1] ~= "dungeon" or alive[st[2]] ~= nil then r2[#r2 + 1] = st; if st[1] == "dungeon" then runs[st[2]] = true end end
+		end
+		route = r2
+		for id in pairs(opts.seedPlanned or {}) do
+			local d = Q[id] and R.DungeonOf(Q[id])
+			if d and runs[d] and not planned[id] and not done[id] then planned[id] = true; nPlanned = nPlanned + 1 end
 		end
 		R.seedKept = nPlanned
 		base = routeCostFrom(pos, route)
@@ -1139,7 +1196,8 @@ function R.PlanWindow(state, rules, region, opts)
 					local ratio = v / max(add, 30)
 					-- a run is a big block of time: it must beat the pace we level at by questing (opportunity cost)
 					if runAdded and ratio < (opts.rate or 0) then ratio = -1 end
-					if ratio >= minRatio(at) and (not best or ratio > best[1]) then best = { ratio, { id }, r, add } end
+					local rk = noise > 0 and ratio * (1 + noise * opts.rng()) or ratio
+					if ratio >= minRatio(at) and (not best or rk > best[5]) then best = { ratio, { id }, r, add, rk } end
 				end
 			end
 		end
@@ -1171,8 +1229,9 @@ function R.PlanWindow(state, rules, region, opts)
 				end
 				if #got > 0 then
 					local ratio = valT / max(addT, 30)
-					if ratio >= minRatio(firstAt) and ratio >= (opts.rate or 0) and (not best or ratio > best[1]) then
-						best = { ratio, got, rt, addT }
+					local rk = noise > 0 and ratio * (1 + noise * opts.rng()) or ratio
+					if ratio >= minRatio(firstAt) and ratio >= (opts.rate or 0) and (not best or rk > best[5]) then
+						best = { ratio, got, rt, addT, rk }
 					end
 				end
 			end
@@ -1251,7 +1310,7 @@ function R.Ladder()
 	return ladder
 end
 
--- grinding XP/s at level L (2.2 kills a minute of monsters 2 levels below: the same model as the offline router)
+-- grinding XP/s at level L (2.2 kills a minute of monsters 2 levels below: the same model the guide builder plays)
 function R.GrindRate(L)
 	L = floor(L)
 	return EQ.MobXP(L, max(1, L - 2)) * 2.2 / 60
@@ -1318,7 +1377,7 @@ end
 -- projected XP SCORE_HOURS ahead when a plan is played from this state; a plan that ends sooner is followed by
 -- grinding at the level it ends on. Forward only (static quest/monster XP and travel times, no past pace).
 R.SCORE_HOURS = 6
-R.DANGER_REAL = 0.3   -- share of a danger charge that is real time (detours, extra pulls); same as tools/router.py
+R.DANGER_REAL = 0.3   -- share of a danger charge that is real time (detours, extra pulls)
 function R.Score(route, state, runQuests)
 	local T = R.SCORE_HOURS * 3600
 	local c = R.Play(route, state, runQuests)
@@ -1332,6 +1391,7 @@ end
 -- the alternative's XP/s), then play both forward and keep the one with more XP by the time the shorter one ends (a run
 -- displaces the rest of the plan). No questing alternative: the plan with runs must beat grinding.
 function R.PlanPair(state, rules, region)
+	R.lastOpts = {}   -- how the returned plan was built: ruin-and-recreate rebuilds it the same way
 	if not EQ.db.includeDungeons then return R.PlanWindow(state, rules, region) end
 	local base = R.PlanWindow(state, rules, region, { noDungeons = true })
 	local bDrop, bRun, bBlocked = R.dropped, R.runQuests, R.blocked
@@ -1339,6 +1399,7 @@ function R.PlanPair(state, rules, region)
 	local rate = (#bc > 0 and bc[#bc][1] > 0) and bc[#bc][2] / bc[#bc][1] or R.GrindRate(state.level)
 	R.stage = (R.stage or "") .. ", with dungeon runs"
 	local with = R.PlanWindow(state, rules, region, { rate = rate })
+	R.lastOpts = { rate = rate }
 	local hasRun = false
 	for _, st in ipairs(with) do if st[1] == "dungeon" then hasRun = true; break end end
 	if not hasRun then return with end
@@ -1352,6 +1413,7 @@ function R.PlanPair(state, rules, region)
 	end
 	if keep then return with end
 	R.dropped, R.runQuests, R.blocked = bDrop, bRun, bBlocked
+	R.lastOpts = { noDungeons = true }
 	return base
 end
 
@@ -1467,6 +1529,100 @@ local function withRepaired(fresh, state, rules, region)
 	return fresh
 end
 
+-- ------------------------------------------------------------------ ruin and recreate
+-- Greedy insertion commits early and never takes a choice back. Ruin-and-recreate does: take a related group of quests
+-- out of the plan (around one spot, one stretch, or a random few - from the part about to be walked), let a randomized
+-- greedy fill the gap again from that seed (PlanWindow opts.seed / opts.noise), and keep the result only if it projects
+-- more XP R.SCORE_HOURS ahead (R.Score: forward only). Off in game by default (R.LNS.iters = 0); the guide builder
+-- (Simulate.lua) turns it on.
+R.LNS = { iters = 0, head = 80, kept = 0, tried = 0, gain = 0, windows = 0 }
+local rngState = 1
+local function rnd()   -- Park-Miller: deterministic, exact in doubles, the same in every Lua
+	rngState = (rngState * 16807) % 2147483647
+	return rngState / 2147483647
+end
+function R.SeedRandom(n) rngState = (floor(n) % 2147483646) + 1 end
+local function rint(a, b) return a + floor(rnd() * (b - a + 1)) end
+R.QuestStops = function(...) return questStops(...) end
+
+-- the quests to take out: all from the head (stops up to the R.LNS.head-th turn-in); dungeon quests stay (their run
+-- binds them). Returns a set.
+local function ruinPick(route)
+	local head, nt = #route, 0
+	for i, st in ipairs(route) do
+		if st[1] == "turnin" then nt = nt + 1; if nt >= R.LNS.head then head = i; break end end
+	end
+	head = max(min(head, #route), min(#route, 20))
+	if head == 0 then return {} end
+	local function movable(st) return st[1] ~= "dungeon" and EQ.Q[st[2]] and not R.DungeonOf(EQ.Q[st[2]]) end
+	local out, n = {}, 0
+	local i0, mode = rint(1, head), rnd()
+	if mode < 0.4 then   -- around one spot
+		local c = route[i0][3]
+		local rad = ({ 250, 500, 900 })[rint(1, 3)]
+		local near = {}
+		for i = 1, head do
+			local st = route[i]
+			if movable(st) and st[3][1] == c[1] then
+				local dx, dy = st[3][2] - c[2], st[3][3] - c[3]
+				local d = dx * dx + dy * dy
+				if d <= rad * rad then near[#near + 1] = { d, st[2] } end
+			end
+		end
+		table.sort(near, function(a, b) return a[1] < b[1] end)
+		local cap = rint(4, 20)
+		for _, x in ipairs(near) do
+			if not out[x[2]] then out[x[2]] = true; n = n + 1; if n >= cap then break end end
+		end
+	elseif mode < 0.75 then   -- one stretch
+		for i = i0, min(#route, i0 + rint(6, 30) - 1) do
+			if movable(route[i]) then out[route[i][2]] = true end
+		end
+	else                      -- a random few
+		local qs, seen = {}, {}
+		for i = 1, head do
+			local st = route[i]
+			if movable(st) and not seen[st[2]] then seen[st[2]] = true; qs[#qs + 1] = st[2] end
+		end
+		for _ = 1, min(#qs, rint(3, 12)) do
+			local k = rint(1, #qs)
+			out[qs[k]] = true; qs[k] = qs[#qs]; qs[#qs] = nil
+		end
+	end
+	return out
+end
+
+local NOISE = { 0, 0.05, 0.15, 0.3 }
+function R.Improve(route, state, rules, region)
+	local L = R.LNS
+	local base = R.lastOpts or {}
+	local best, bestS = route, R.Score(route, state, R.runQuests)
+	local s0, kept = bestS, 0
+	local keep = { R.dropped, R.runQuests, R.blocked }
+	for _ = 1, L.iters do
+		local out = ruinPick(best)
+		if next(out) then
+			local seed, sp = {}, {}
+			for _, st in ipairs(best) do
+				if st[1] == "dungeon" or not out[st[2]] then seed[#seed + 1] = st end
+			end
+			for _, ids in pairs(R.runQuests or {}) do for _, id in ipairs(ids) do sp[id] = true end end
+			local r = R.PlanWindow(state, rules, region, { seed = seed, seedPlanned = sp, keepDungeons = true,
+				noise = NOISE[rint(1, #NOISE)], rng = rnd, noDungeons = base.noDungeons, rate = base.rate })
+			local sc = R.Score(r, state, R.runQuests)
+			if sc > bestS + 1e-6 then
+				best, bestS, kept = r, sc, kept + 1
+				keep = { R.dropped, R.runQuests, R.blocked }
+			end
+		end
+	end
+	R.dropped, R.runQuests, R.blocked = keep[1], keep[2], keep[3]
+	L.windows, L.tried, L.kept, L.gain = L.windows + 1, L.tried + L.iters, L.kept + kept, L.gain + (bestS - s0)
+	dbg("ruin-and-recreate: %.0f -> %.0f XP projected in %d h (%+.2f%%), %d of %d kept",
+		s0, bestS, R.SCORE_HOURS, 100 * (bestS - s0) / max(s0, 1), kept, L.iters)
+	return best
+end
+
 function R.Plan(state)
 	local ladder = R.Ladder()
 	EQ.Travel.SetLevel(state.level)
@@ -1499,6 +1655,7 @@ function R.Plan(state)
 			if #route > 0 and not (abandon and #abandon > 0) then
 				dbg("planning at level %.2f (%s)", state.level, R.stage or "")
 				route = withRepaired(route, state, rules, region or nil)
+				if (R.LNS.iters or 0) > 0 then route = R.Improve(route, state, rules, region or nil) end
 			end
 			if #route > 0 then
 				R.lastRoute = route   -- the stops behind the steps (tests check the shared-kill pairs on it)
@@ -1517,9 +1674,23 @@ end
 
 local KIND = { accept = EQ.STEP.ACCEPT, obj = EQ.STEP.OBJ, turnin = EQ.STEP.TURNIN, buy = EQ.STEP.BUY, dungeon = EQ.STEP.DUNGEON }
 function R.ToSteps(route, state)
-	local steps = {}
+	local steps, viaShown = {}, {}
 	for _, st in ipairs(route) do
 		local p = st[3]
+		local via, vk = nil, nil
+		if st[1] == "obj" and st[5] and not st.rep then via, vk = viaFirst(st[2]) end
+		if via then
+			-- travelled to at the cave entrance: show each waypoint as its own step, then the objective where it is
+			if not viaShown[st[2]] then
+				viaShown[st[2]] = true
+				for k = vk, #via do
+					local w = via[k]
+					steps[#steps + 1] = { EQ.STEP.GO, st[2], w[2], w[3], w[4], state.level, w[5], w[6], w[7], w[1], 0, k }
+				end
+			end
+			local op = st[5]
+			p = { op[4], op[5], op[6], op[1], op[2], op[3] }
+		end
 		local row = { KIND[st[1]], st[2], p[4], p[5], p[6], state.level, p[1], p[2], p[3], "", 0 }
 		if st[1] == "obj" and st[5] then row[12], row[13], row[14], row[15] = 0, 0, "", st[5][12] or "" end
 		if st.note then row[16] = st.note end   -- sub-step number (Data/Notes.lua)
@@ -1545,12 +1716,15 @@ function R.ToSteps(route, state)
 		steps[#steps + 1] = row
 	end
 	-- flight paths: the first time the route comes within FP_RADIUS yards of an own-faction (or neutral) flight master
-	-- we do not know, pick it up there (the router.py cached routes do the same)
+	-- we do not know, pick it up there (the guide builder walks these too)
 	local FP_RADIUS = 350
 	local known, fac, taken = EQ.char.knownTaxi or {}, EQ.faction, {}
-	local withFp = {}
+	local withFp, inside = {}, {}
 	for _, s in ipairs(steps) do
-		for _, n in ipairs(EQ.W.nodes or {}) do -- {id, continent, x, y, name, faction}
+		-- past a quest's cave-entrance steps we are inside: no flight path detour between them and the objective
+		if s[1] == EQ.STEP.GO then inside[s[2]] = true end
+		local skip = s[1] == EQ.STEP.OBJ and inside[s[2]]
+		for _, n in ipairs(skip and {} or EQ.W.nodes or {}) do -- {id, continent, x, y, name, faction}
 			local id = n[1]
 			if not known[id] and not taken[id] and (n[6] == fac or n[6] == "Neutral") and n[2] == s[7] then
 				local dx, dy = n[3] - s[8], n[4] - s[9]

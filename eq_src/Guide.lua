@@ -114,12 +114,11 @@ function G.Describe(s)
 		local text = q and q[F.TEXT] or ""
 		local _, _, o = EQ.ObjProgress(id, s[15])
 		if o then text = o.text end   -- the client's own line, e.g. "Mottled Boar slain: 3/10"
-		local w = G.Via(s)
-		if w then text = "|cff80c0ff" .. w[1] .. string.format(" (%.1f, %.1f)", w[3], w[4]) .. "|r first - " .. text end
 		return "Do " .. questLink(id) .. (text ~= "" and (": " .. text) or "")
 	elseif t == STEP.TURNIN then
 		local note = EQ.Notes[id]
 		return "Turn in " .. questLink(id) .. ((note and note.turnin ~= "") and (" - " .. note.turnin) or "")
+	elseif t == STEP.GO then return tostring(s[10]) .. string.format(" (%.1f, %.1f) - for ", s[4], s[5]) .. questLink(id)
 	elseif t == STEP.FP then return "Get the flight path: " .. tostring(s[10])
 	elseif t == STEP.FLY then
 		return "Fly to |cff00ff00" .. tostring(s[10]) .. "|r" .. (s[19] and (" from " .. s[19]) or "")
@@ -161,6 +160,9 @@ local function satisfied(s)
 		return (EQ.ObjProgress(id, s[15])) and true or false   -- this objective done, others may remain
 	end
 	if t == STEP.TURNIN then return st.completed[id] or EQ.char.skipped[id] end
+	if t == STEP.GO then   -- reached, or nothing left to walk in for
+		return st.completed[id] or st.logDone[id] or EQ.char.skipped[id] or not st.log[id] or G.ViaAt(id) >= (s[12] or 1)
+	end
 	if t == STEP.ABANDON then return not st.log[id] or EQ.char.keepInLog[id] end
 	if t == STEP.DUNGEON then
 		-- done when every quest the run serves is finished (objectives complete, or turned in inside), or skipped
@@ -194,7 +196,7 @@ local function fits(s)
 	if not q or not EQ.Router.Usable(q) then return false end
 	if not EQ.Router.PrereqsMet(q, EQ.state.completed) then return false end
 	local L = EQ.state.level
-	for _, rules in ipairs(EQ.Router.Ladder()) do   -- same ladder the planner (and the offline router) uses
+	for _, rules in ipairs(EQ.Router.Ladder()) do   -- same ladder the planner (and the guide builder) uses
 		local lo, hi = EQ.Router.Window(q, rules)
 		if lo and L >= lo - 0.25 and L <= hi then return true end
 	end
@@ -227,26 +229,87 @@ local function plain(text)
 end
 G.Plain = plain
 
--- waypoints walked to before a quest's objectives (Data/Notes.lua 'via': cave entrances the straight arrow would
--- miss, e.g. the Slag Pit under the Cauldron). G.viaDone[questID] = how many are reached; a waypoint counts once
--- the player stands within VIA_YARDS of it, and reaching a later one counts the earlier ones too.
-local VIA_YARDS = 15
-G.viaDone = {}
-function G.Via(s)
-	if not s or s[1] ~= STEP.OBJ then return nil end
-	local note = EQ.Notes[s[2]]
-	local via = note and note.via
-	if not via then return nil end
-	local done, pos = G.viaDone[s[2]] or 0, EQ.state.pos
-	if pos then
-		for k = #via, done + 1, -1 do
-			local w = via[k]
-			local dx, dy = pos[2] - w[6], pos[3] - w[7]
-			if w[5] == pos[1] and dx * dx + dy * dy < VIA_YARDS * VIA_YARDS then done = k; break end
+-- "go" steps (Data/Notes.lua 'via': a cave entrance or path the straight arrow would miss, e.g. the Slag Pit under
+-- the Cauldron) are checkpoints, not quest progress. EQ.char.goSeen["uiMap:x:y"] = a waypoint we have reached. On a
+-- quest's path a waypoint counts once we stand within VIA_YARDS of it after reaching the one before it (so walking
+-- the rim above a cave mouth does not count as entering it). Reached waypoints are shared: quests going in through
+-- the same entrance all see it, and other quests can be done in between. Get more than VIA_LEASH yards away from
+-- every path through a waypoint (its waypoints, then the objective) and it resets, so the go steps come back.
+-- Kept per character, so a /reload inside the cave does not send you back out.
+local VIA_YARDS, VIA_LEASH = 15, 80
+local function seen() return EQ.Router.ViaSeen() end
+local function viaKey(w) return EQ.Router.ViaKey(w) end
+
+-- a quest's path in world points {continent, x, y}: its waypoints, then the objective spot nearest the last one
+local paths = {}
+local function viaPath(id, via)
+	if paths[id] then return paths[id] end
+	local path = {}
+	for _, w in ipairs(via) do path[#path + 1] = { w[5], w[6], w[7] } end
+	local last, best, bd = path[#path], nil, nil
+	for _, p in ipairs((EQ.Q[id] and EQ.Q[id][F.OBJ]) or {}) do
+		if p[4] == last[1] then
+			local d = (p[5] - last[2]) ^ 2 + (p[6] - last[3]) ^ 2
+			if not bd or d < bd then best, bd = p, d end
 		end
-		G.viaDone[s[2]] = done
 	end
-	return via[done + 1], done + 1
+	if best then path[#path + 1] = { best[4], best[5], best[6] } end
+	paths[id] = path
+	return path
+end
+
+-- squared distance from (x, y) to the path's nearest segment (huge on another continent)
+local function offPath2(path, c, x, y)
+	local best = math.huge
+	for i = 1, #path do
+		local a, b = path[i], path[i + 1] or path[i]
+		if a[1] == c and b[1] == c then
+			local dx, dy = b[2] - a[2], b[3] - a[3]
+			local len2 = dx * dx + dy * dy
+			local t = len2 > 0 and math.max(0, math.min(1, ((x - a[2]) * dx + (y - a[3]) * dy) / len2)) or 0
+			local ex, ey = a[2] + t * dx - x, a[3] + t * dy - y
+			best = math.min(best, ex * ex + ey * ey)
+		end
+	end
+	return best
+end
+
+G.ViaDone = function(id) return EQ.Router.ViaDone(id) end   -- shared with the cached-route builder (Router.lua)
+G.ViaMark = function(id, k) return EQ.Router.ViaMark(id, k) end
+
+-- standing at quest id's next waypoint: it is reached. Returns how many are reached in a row.
+function G.ViaAt(id)
+	local at, pos = G.ViaDone(id), EQ.state.pos
+	local w = pos and EQ.Notes[id].via[at + 1]
+	if w and w[5] == pos[1] and (pos[2] - w[6]) ^ 2 + (pos[3] - w[7]) ^ 2 < VIA_YARDS * VIA_YARDS then
+		seen()[viaKey(w)] = true
+		at = G.ViaDone(id)
+	end
+	return at
+end
+
+-- forget reached waypoints we are now far from (farther than VIA_LEASH from every quest path through them).
+-- true when one was forgotten: its go steps are due again (G.Refresh)
+local function checkVia()
+	local pos, any = EQ.state.pos, false
+	if not pos or not next(seen()) then return false end
+	local near = {}
+	for id, n in pairs(EQ.Notes) do
+		if n.via then
+			local path
+			for _, w in ipairs(n.via) do
+				local key = viaKey(w)
+				if seen()[key] and not near[key] then
+					path = path or viaPath(id, n.via)
+					if offPath2(path, pos[1], pos[2], pos[3]) <= VIA_LEASH * VIA_LEASH then near[key] = true end
+				end
+			end
+		end
+	end
+	for key in pairs(seen()) do
+		if not near[key] then seen()[key] = nil; any = true end
+	end
+	return any
 end
 
 -- warm the nav library for the step after this one while it has nothing else to do: a route from this step's place
@@ -278,8 +341,7 @@ end
 local function navigate()
 	local s = G.steps[1]
 	if not s or not EQ.db.autoNav or s[3] == 0 then return end
-	local w, k = G.Via(s)
-	local key = s[1] .. ":" .. s[2] .. ":" .. s[3] .. ":" .. (w and k or 0)
+	local key = s[1] .. ":" .. s[2] .. ":" .. s[3] .. ":" .. s[4] .. ":" .. s[5]
 	local api = ShortestPathForever and ShortestPathForever.API
 	if key == lastNav then
 		-- ours, but gone for a reason other than arriving (another addon took it, or a failed search): send it again
@@ -294,8 +356,7 @@ local function navigate()
 	end
 	if not (api and api.Navigate) or InCombatLockdown() then return end
 	local ok, accepted
-	if w then ok, accepted = pcall(api.Navigate, "NoobQuest", w[2], w[3] / 100, w[4] / 100, w[1])
-	else ok, accepted = pcall(api.Navigate, "NoobQuest", s[3], s[4] / 100, s[5] / 100, plain(G.Describe(s))) end
+	ok, accepted = pcall(api.Navigate, "NoobQuest", s[3], s[4] / 100, s[5] / 100, plain(G.Describe(s)))
 	if ok and accepted then lastNav = key end
 end
 
@@ -351,6 +412,19 @@ end
 
 function G.Refresh()
 	if dropUnoffered(G.steps) and G.mode == "live" then G.steps = {} end
+	if checkVia() then
+		-- strayed off a cave path we had started on: its go steps are due again
+		if G.mode == "cached" then   -- step the guide pointer back onto them (they sit right before the objective)
+			local R, i = EQ.Route, EQ.char.routeIndex or 1
+			for k = i - 1, math.max(1, i - 12), -1 do
+				local s = R[k]
+				if s and s[1] == STEP.GO and G.ViaDone(s[2]) < (s[12] or 1) then i = k end
+			end
+			EQ.char.routeIndex = i
+		elseif not EQ.Router.Busy() then
+			G.steps = {}   -- live: plan again (the planner adds the go steps back)
+		end
+	end
 	if G.mode == "cached" and (not EQ.db.useCached or #EQ.Route == 0) then
 		G.mode = "live"   -- nothing to follow (no guide route for this character yet): plan from where you are
 	end
@@ -433,6 +507,8 @@ function G.Skip()
 	elseif s[1] == STEP.ABANDON then
 		EQ.char.keepInLog[s[2]] = true   -- the player keeps it: never suggest abandoning it again
 		EQ.Print("keeping " .. questLink(s[2]) .. " - it will not be suggested for abandoning again")
+	elseif s[1] == STEP.GO then   -- already past it (or found another way in): the quest stays
+		G.ViaMark(s[2], s[12] or 1)
 	elseif s[1] == STEP.ACCEPT or s[1] == STEP.OBJ or s[1] == STEP.TURNIN then
 		EQ.char.skipped[s[2]] = true
 		EQ.Print("skipped " .. questLink(s[2]))
