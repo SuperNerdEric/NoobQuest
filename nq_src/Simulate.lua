@@ -248,6 +248,18 @@ function S.Build(opts)
 			local co = coroutine.create(function() return R.Plan(state) end)
 			local tc = R.TickCount or function() return 0 end   -- older routers (benchmarked as the base) lack it
 			local t0, ticks0, slices, maxSlice = os.clock(), tc(), 0, 0
+			-- sample the running function every 20000 VM instructions; samples from slices over 15 ms are kept, so
+			-- the benchmark can name the code that runs too long without reaching a tick()
+			local cur, slow = {}, {}
+			if debug and debug.sethook then
+				debug.sethook(co, function()
+					local i = debug.getinfo(2, "Sn")
+					if i then
+						local k = (i.short_src or "?"):match("[^/\\]*$") .. ":" .. (i.linedefined or 0) .. " " .. (i.name or "?")
+						cur[k] = (cur[k] or 0) + 1
+					end
+				end, "", 20000)
+			end
 			while true do
 				local s0 = os.clock()
 				if R.BeginSlice then R.BeginSlice() end
@@ -255,13 +267,17 @@ function S.Build(opts)
 				local dt = os.clock() - s0
 				slices = slices + 1
 				if dt > maxSlice then maxSlice = dt end
+				if dt > 0.015 then   -- a long slice: keep where its samples landed
+					for k, n in pairs(cur) do slow[k] = (slow[k] or 0) + n end
+				end
+				for k in pairs(cur) do cur[k] = nil end
 				if not ok then error(res) end
 				if coroutine.status(co) == "dead" then steps = res; break end
 			end
 			opts.onPlan({ window = stats.windows, level = state.level, clock = clock, cpu = os.clock() - t0,
 				ticks = tc() - ticks0, slices = slices, maxSlice = maxSlice,
 				score = R.lastRoute and S.RefScore(R.lastRoute, state, R.runQuests) or S.RefScore({}, state, {}),
-				key = S.RouteKey(R.lastRoute) })
+				key = S.RouteKey(R.lastRoute), slow = slow })
 		else
 			steps = R.Plan(state)
 		end

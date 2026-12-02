@@ -16,13 +16,14 @@ Runs in CI (.github/workflows/bench.yml); it can also run locally.
 
 Usage:
   python -I bench_router.py list
-  python -I bench_router.py run --out DIR [--root CHECKOUT] [--sim Simulate.lua] [--shard i/n] [--only ID,ID]
-                                [--runtime lua51|luajit] [--lns N] [--seeds K] [--fresh]
+  python -I bench_router.py run --out DIR [--root CHECKOUT] [--pair BASE_CHECKOUT] [--sim Simulate.lua] [--shard i/n]
+                                [--only ID,ID] [--runtime lua51|luajit] [--lns N] [--seeds K] [--fresh]
   python -I bench_router.py summary BASE_DIR HEAD_DIR [--best BEST_DIR] [--out summary.md]
 
 --root is the checkout whose router and data are measured (its NoobQuest/Data must be built: tools/build_nq.py);
 --sim the Simulate.lua to drive it with (default: the one next to this script), so an older router can be measured
-with the current harness. --fresh plans without the guide route (no repair). --lns/--seeds: ruin-and-recreate
+with the current harness. --pair measures BASE_CHECKOUT too, alternating with --root state by state on the same
+machine (results in DIR/base and DIR/head), so CPU comparisons are not runner noise. --fresh plans without the guide route (no repair). --lns/--seeds: ruin-and-recreate
 iterations per plan and how many seeds; with several seeds a state keeps its best result (the best-known reference).
 """
 import hashlib, json, os, random, statistics, sys, time
@@ -106,11 +107,13 @@ def run_state(st, root, sim, runtime, lns, seed, fresh):
     L = rt.LuaRuntime(unpack_returned_tuples=True)
     L.execute(STUBS)
     for c in sources(root, st['fac'], sim): L.execute(c)
-    plans = []
+    plans, slow = [], {}
 
     def on_plan(info):
         plans.append({k: info[k] for k in ('window', 'level', 'clock', 'cpu', 'ticks', 'slices', 'maxSlice', 'score')}
                      | {'keyHash': hashlib.sha1(str(info['key']).encode()).hexdigest()[:12]})
+        sl = info['slow']
+        for k in (sl.keys() if sl else []): slow[k] = slow.get(k, 0) + sl[k]
 
     def lt(v):   # python -> Lua table (lists 1-based)
         if isinstance(v, dict): return L.table_from({k: lt(x) for k, x in v.items() if x is not None})
@@ -133,6 +136,7 @@ def run_state(st, root, sim, runtime, lns, seed, fresh):
         'planCpu': sum(p['cpu'] for p in plans), 'planCpuMax': max((p['cpu'] for p in plans), default=0),
         'maxSliceMs': 1000 * max((p['maxSlice'] for p in plans), default=0), 'ticks': sum(p['ticks'] for p in plans),
         'cpu': cpu, 'rowsHash': hashlib.sha1(json.dumps(walked).encode()).hexdigest()[:12], 'plans': plans,
+        'slowSpots': dict(sorted(slow.items(), key=lambda kv: -kv[1])[:20]),
     }
 
 
@@ -140,6 +144,7 @@ def cmd_run(args):
     def opt(name, d=None): return args[args.index(name) + 1] if name in args else d
     out = opt('--out', 'bench_out')
     root = os.path.abspath(opt('--root', ROOT))
+    pair = os.path.abspath(opt('--pair')) if opt('--pair') else None   # also measure this checkout, as the base
     sim = os.path.abspath(opt('--sim', os.path.join(ROOT, 'nq_src', 'Simulate.lua')))
     runtime, lns, seeds, fresh = opt('--runtime', 'lua51'), int(opt('--lns', 0)), int(opt('--seeds', 1)), '--fresh' in args
     todo = states()
@@ -147,26 +152,33 @@ def cmd_run(args):
     if opt('--shard'):
         i, n = map(int, opt('--shard').split('/'))
         todo = todo[i::n]
-    os.makedirs(out, exist_ok=True)
-    print(f'{len(todo)} states, {runtime}, lns {lns} x {seeds} seed(s){", fresh" if fresh else ""}, router from {root}', flush=True)
+    sides = [('base', pair), ('head', root)] if pair else [('', root)]
+    for side, _ in sides: os.makedirs(os.path.join(out, side), exist_ok=True)
+    print(f'{len(todo)} states, {runtime}, lns {lns} x {seeds} seed(s){", fresh" if fresh else ""}, router from '
+          + ', '.join(f'{n or "this run"} {r}' for n, r in sides), flush=True)
     for st in todo:
-        best = None
-        for k in range(seeds):
-            try:
-                r = run_state(st, root, sim, runtime, lns, 1 + k * 7919, fresh)
-            except Exception as e:   # a crash is a result too: the summary shows it
-                r = {'id': st['id'], 'state': st, 'error': f'{type(e).__name__}: {e}'[:2000]}
-            if 'error' in r: best = best or r; continue
-            if best is None or 'error' in best: best = r
-            else:   # several seeds: keep the best of each measure (the best-known reference)
-                best['hours'] = min(best['hours'], r['hours'])
-                best['score'] = max(best['score'], r['score'])
-        json.dump(best, open(os.path.join(out, st['id'] + '.json'), 'w'))
-        if 'error' in best: print(f"{st['id']:24s} ERROR {best['error'][:300]}", flush=True)
-        else:
-            print(f"{st['id']:24s} {best['hours']:6.2f} h to {best['levelReached']:.1f}, score {best['score']:9.0f}, "
-                  f"{best['windows']} plans, plan cpu {best['planCpu']:6.1f}s (worst {best['planCpuMax']:.1f}s), "
-                  f"slice {best['maxSliceMs']:.0f} ms", flush=True)
+        for side, rt_root in sides:   # base then head on the same machine, state by state: runner noise cancels
+            run_one(st, side, rt_root, sim, runtime, lns, seeds, fresh, out)
+
+
+def run_one(st, side, root, sim, runtime, lns, seeds, fresh, out):
+    best = None
+    for k in range(seeds):
+        try:
+            r = run_state(st, root, sim, runtime, lns, 1 + k * 7919, fresh)
+        except Exception as e:   # a crash is a result too: the summary shows it
+            r = {'id': st['id'], 'state': st, 'error': f'{type(e).__name__}: {e}'[:2000]}
+        if 'error' in r: best = best or r; continue
+        if best is None or 'error' in best: best = r
+        else:   # several seeds: keep the best of each measure (the best-known reference)
+            best['hours'] = min(best['hours'], r['hours'])
+            best['score'] = max(best['score'], r['score'])
+    json.dump(best, open(os.path.join(out, side, st['id'] + '.json'), 'w'))
+    if 'error' in best: print(f"{side:4s} {st['id']:24s} ERROR {best['error'][:300]}", flush=True)
+    else:
+        print(f"{side:4s} {st['id']:24s} {best['hours']:6.2f} h to {best['levelReached']:.1f}, score {best['score']:9.0f}, "
+              f"{best['windows']} plans, plan cpu {best['planCpu']:6.1f}s (worst {best['planCpuMax']:.1f}s), "
+              f"slice {best['maxSliceMs']:.0f} ms", flush=True)
 
 
 def load(d):
@@ -228,6 +240,13 @@ def cmd_summary(args):
         if gaps:
             L.append(f'**Gap to best-known:** score {statistics.mean(gaps):.2f}% below on average (worst {max(gaps):.1f}%), '
                      f'hours {statistics.mean(hgaps):+.2f}% on average (worst {max(hgaps):+.1f}%).')
+    spots = {}
+    for i in ids:
+        for k, v in (head.get(i) or {}).get('slowSpots', {}).items(): spots[k] = spots.get(k, 0) + v
+    if spots:
+        tot = sum(spots.values())
+        L += ['', '**Code running in slices over 15 ms (head, share of samples):** ' + ', '.join(
+            f'`{k}` {100 * v / tot:.0f}%' for k, v in sorted(spots.items(), key=lambda kv: -kv[1])[:10])]
     if errs: L += ['', '**Errors:**'] + errs
     L += ['', '<details><summary>Per state</summary>', ''] + rows + ['', '</details>', '']
     text = '\n'.join(L)

@@ -472,7 +472,7 @@ ALLOWED = {
     'math.abs', 'math.huge', 'coroutine.create', 'coroutine.resume', 'coroutine.status', 'coroutine.yield', 'time', 'date', 'wipe',
     'setmetatable', 'rawget', 'tinsert', 'tremove', 'coroutine.running', 'debugprofilestop',
     'C_QuestLog.GetTitleForQuestID', 'ChatEdit_InsertLink', 'IsModifiedClick',
-    'os.clock', 'hooksecurefunc', 'HideUIPanel', 'TooltipDataProcessor.AddTooltipPostCall', 'GetCursorPosition',
+    'hooksecurefunc', 'HideUIPanel', 'TooltipDataProcessor.AddTooltipPostCall', 'GetCursorPosition',
 }
 METHODS = {'lower', 'upper', 'HookScript', 'sub', 'match', 'gmatch', 'SetOwner', 'RegisterForClicks', 'SetAttribute', 'SetMaxLines', 'GetStringWidth', 'SetColorTexture', 'RegisterEvent', 'UnregisterEvent', 'SetScript', 'SetSize', 'SetPoint', 'SetMovable', 'EnableMouse', 'RegisterForDrag',
            'StartMoving', 'StopMovingOrSizing', 'CreateFontString', 'SetText', 'Show', 'Hide', 'SetBackdrop', 'SetBackdropColor',
@@ -553,6 +553,7 @@ def main():
         'The combined addon is distributed under GPL-3.0-or-later (see LICENSE).\n')
     bad = {}
     for f in srcs:
+        if os.path.basename(f) not in order: continue   # only what the game loads (not Simulate.lua: offline tools)
         b = audit(f)
         if b: bad[os.path.basename(f)] = sorted(b)
     print(f'NoobQuest {VERSION}: quests H={counts["H"]} A={counts["A"]}, routes={nroutes}, baked walks={nwalks}, sources={len(srcs)}')
