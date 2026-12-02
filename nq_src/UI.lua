@@ -691,7 +691,7 @@ local DANGER = { [0] = "Off", "Light", "Medium", "Strong" }
 -- { key, label, description, min, max, step, format(v) }  /  { key, label, description } for on/off switches
 local SECTIONS = {
 	{ "Monsters", {
-		{ "above", "Highest monster level", "How many levels above you a quest's monsters may be.", 0, 3, 1, function(v) return "+" .. v end },
+		{ "above", "Highest monster level", "The highest a quest's monsters may be, relative to your level (-3 to +3).", -3, 3, 1, function(v) return v >= 0 and "+" .. v or tostring(v) end },
 		{ "below", "Lowest monster level", "Monsters further below you than this are not worth the trip.", 2, 15, 1, function(v) return "-" .. v end },
 		{ "preferLo", "Favoured band: from", "Prefer quests whose monsters are at least this many levels below you.", 0, 6, 1, function(v) return "-" .. v end },
 		{ "preferHi", "Favoured band: to", "... and at most this many levels below you.", 0, 8, 1, function(v) return "-" .. v end },
