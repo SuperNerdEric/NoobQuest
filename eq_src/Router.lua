@@ -1360,7 +1360,7 @@ function R.Play(route, state, runQuests)
 		end
 		xp = xp + dxp
 		if dxp > 0 then L = EQ.AddXP(L, dxp) end
-		out[#out + 1] = { t, xp }
+		out[#out + 1] = { t, xp, L }   -- seconds, XP and projected level at the end of the stop
 	end
 	return out
 end
@@ -1675,7 +1675,7 @@ end
 local KIND = { accept = EQ.STEP.ACCEPT, obj = EQ.STEP.OBJ, turnin = EQ.STEP.TURNIN, buy = EQ.STEP.BUY, dungeon = EQ.STEP.DUNGEON }
 function R.ToSteps(route, state)
 	local steps, viaShown = {}, {}
-	local clock = R.Play(route, state, R.runQuests)   -- {seconds at the end of the stop, xp}, one per stop
+	local clock = R.Play(route, state, R.runQuests)   -- {seconds, xp, level at the end of the stop}, one per stop
 	for i, st in ipairs(route) do
 		local p = st[3]
 		local via, vk = nil, nil
@@ -1715,6 +1715,7 @@ function R.ToSteps(route, state)
 		elseif (st[1] == "obj" or st[1] == "buy") and st[5] then row[20], row[21] = st[5][13], st[5][14]
 		end
 		row[23] = clock[i] and clock[i][1] / 60   -- [23] minutes from now to the end of this stop (as planned)
+		row[24] = clock[i] and clock[i][3]        -- [24] projected level after this stop
 		steps[#steps + 1] = row
 	end
 	-- flight paths: the first time the route comes within FP_RADIUS yards of an own-faction (or neutral) flight master

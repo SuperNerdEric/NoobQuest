@@ -449,7 +449,7 @@ local rrows = {}
 local R_W, R_H, R_HEAD, R_PAD = 540, 620, 44, 14
 local R_CONTENT_W = R_W - 2 * R_PAD - 12
 local lastSig, lastBuilt = nil, 0
-local rlist, rstepRow, rminutes = {}, {}, nil   -- the steps shown, and the row each one sits in
+local rlist, rstepRow, rminutes, rdings = {}, {}, nil, 0   -- the steps shown, and the row each one sits in
 local FRESH = 12                 -- lines rewritten in place between full rebuilds
 
 local function stepText(i, s)
@@ -471,8 +471,16 @@ local function routeRow(i)
 	r.zone:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
 	r.line = tex(r, "ARTWORK", C.border); r.line:SetHeight(1)
 	r.line:SetPoint("LEFT", r.zone, "RIGHT", 8, 0); r.line:SetPoint("RIGHT", r, "RIGHT", -4, 0)
+	r.bar = tex(r, "ARTWORK", C.accent); r.bar:SetWidth(3)
+	r.bar:SetPoint("TOPLEFT", 0, 0); r.bar:SetPoint("BOTTOMLEFT", 0, 0); r.bar:Hide()
 	rrows[i] = r
 	return r
+end
+
+-- level the route expects after a step: the planner's projection on a live plan ([24]), the guide builder's
+-- simulated level on the guide route ([6])
+local function stepLevel(s, cached)
+	return tonumber(s[24]) or (cached and tonumber(s[6])) or nil
 end
 
 local function zoneName(s)
@@ -496,10 +504,11 @@ function UI.UpdateRoute(force)
 		if GetTime() - lastBuilt < 3 then return end
 		lastBuilt = GetTime()
 		for i = 1, math.min(FRESH, #rlist) do rstepRow[i].txt:SetText(stepText(i, rlist[i])) end
-		return #rlist, rminutes
+		return #rlist, rminutes, rdings
 	end
 	lastSig, lastBuilt = sig, GetTime()
-	local list, seenObj = {}, {}
+	local list, seenObj, listLv, listT = {}, {}, {}, {}
+	local cached = G.mode == "cached"
 	local fly = G.FlightLine and G.FlightLine()
 	if fly then list[1] = fly end
 	-- time left: the route's own timeline ([23], minutes to the end of each step: the guide builder's simulation for
@@ -511,6 +520,11 @@ function UI.UpdateRoute(force)
 		if key then seenObj[key] = true end
 		local t = tonumber(s[23])
 		if t then firstT = firstT or t; lastT = t end
+		local lv = stepLevel(s, cached)
+		if #list > 0 then
+			if lv then listLv[#list] = math.max(listLv[#list] or 0, lv) end
+			if t then listT[#list] = t end
+		end
 	end
 	if G.mode == "cached" then   -- the guide route: from the end of the step before the current one
 		local prev = EQ.Route[(EQ.char.routeIndex or 1) - 1]
@@ -519,13 +533,14 @@ function UI.UpdateRoute(force)
 	startT = startT or firstT   -- (live plan: the current step's own time is not counted)
 	local minutes = (lastT and startT) and math.max(0, lastT - startT) or nil
 	local y, n, lastZone = 0, 0, nil
+	local level, dings = EQ.state.level or 1, 0
 	for i, s in ipairs(list) do
 		local zone = zoneName(s)
 		if zone and zone ~= lastZone then
 			n = n + 1
 			local r = routeRow(n)
 			r:ClearAllPoints(); r:SetPoint("TOPLEFT", 0, y); r:SetHeight(30)
-			r.num:SetText(""); r.txt:SetText(""); r.bg:SetColorTexture(0, 0, 0, 0)
+			r.num:SetText(""); r.txt:SetText(""); r.bg:SetColorTexture(0, 0, 0, 0); r.bar:Hide()
 			r.zone:SetText(zone:upper()); r.zone:Show(); r.line:Show(); r:Show()
 			y = y - 30
 			lastZone = zone
@@ -533,7 +548,7 @@ function UI.UpdateRoute(force)
 		n = n + 1
 		local r = routeRow(n)
 		rstepRow[i] = r
-		r.zone:Hide(); r.line:Hide()
+		r.zone:Hide(); r.line:Hide(); r.bar:Hide()
 		r.num:SetText(i .. ".")
 		r.txt:SetText(stepText(i, s))
 		if i == 1 then r.bg:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.10)
@@ -542,6 +557,24 @@ function UI.UpdateRoute(force)
 		local h = math.max(r.txt:GetStringHeight() or 0, 14) + 7
 		r:ClearAllPoints(); r:SetPoint("TOPLEFT", 0, y); r:SetHeight(h); r:Show()
 		y = y - h
+		-- level-up marker after the step that should bring the next level
+		local lv = listLv[i]
+		if lv and math.floor(lv) > math.floor(level) then
+			local reached = math.floor(lv)
+			local first = math.floor(level) + 1
+			n = n + 1
+			local m = routeRow(n)
+			m.zone:Hide(); m.line:Hide(); m.num:SetText(""); m.bar:Show()
+			m.bg:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.16)
+			local when = (listT[i] and startT) and ("  |cff8a8c90about " .. duration(math.max(0, listT[i] - startT)) .. " from now|r") or ""
+			m.txt:SetText(ACCENT_HEX .. "Level " .. (reached > first and (first .. "-" .. reached) or reached) .. "|r" .. when)
+			m:ClearAllPoints(); m:SetPoint("TOPLEFT", 0, y); m:SetHeight(24); m:Show()
+			y = y - 24
+			dings = dings + (reached - first + 1)
+			level = lv
+		elseif lv and lv > level then
+			level = lv
+		end
 	end
 	for i = n + 1, #rrows do rrows[i]:Hide() end
 	rlist, rminutes = list, minutes
@@ -550,9 +583,11 @@ function UI.UpdateRoute(force)
 		rsub:SetText(EQ.Router.Busy() and "Planning your route..." or "No route yet - press Re-route")
 	else
 		rsub:SetText(#list .. " steps  -  " .. (minutes and ("about " .. duration(minutes) .. " left  -  ") or "")
+			.. (dings > 0 and (string.format("level %d at the end", math.floor(level)) .. "  -  ") or "")
 			.. (G.mode == "cached" and "guide route" or "live route"))
 	end
-	return #list, minutes
+	rdings = dings
+	return #list, minutes, dings
 end
 
 local function buildRoute()
