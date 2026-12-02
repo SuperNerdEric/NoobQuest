@@ -15,6 +15,7 @@ local HasBit = NQ.HasBit
 -- that share of the plan's own projected XP/s; pilot: N plans each opening with one of the top hubs; warm: re-plan
 -- from the previous plan too; tailOwn / smooth: score variants; lnsWorst / lnsHub: extra ruin moves.
 R.X = {}
+R.picks = {}   -- what the greedy loop took, by kind (single / dungeon / hub / pilotHub): counts for the benchmark
 -- Time-budgeted slices: a planning coroutine yields once its slice has run SLICE_MS (checked every CHECK ticks), and
 -- R.Run resumes it every frame, so a frame never carries more than about SLICE_MS of planning.
 R.SLICE_MS = 5
@@ -832,6 +833,28 @@ end
 -- value of a quest at level L: XP (+ kills), with half the XP of the follow-ups it opens (chains)
 local function chainValue(id, q, L, fl, db, done)
 	local v = R.Value(q, L, fl, db)
+	local X = R.X
+	if X.chainOwn or (X.chainSkip and X.chainSkip[id]) then return v end   -- experiment: no chain bonus
+	if X.chainDecay then   -- experiment: the whole chain ahead, each step down by chainDecay
+		local seen, front, w = { [id] = true }, { id }, 1
+		for _ = 1, 30 do
+			w = w * X.chainDecay
+			local nxt = {}
+			for _, c in ipairs(front) do
+				for _, f in ipairs(followups[c] or {}) do
+					local fq = NQ.Q[f]
+					if fq and not seen[f] and not done[f] and R.Usable(fq) then
+						seen[f] = true; nxt[#nxt + 1] = f
+						local ql = fq[F.QL] > 0 and fq[F.QL] or floor(L)
+						v = v + w * NQ.QuestXP(max(floor(L), ql), ql, fq[F.XP], db.restBonus)
+					end
+				end
+			end
+			if #nxt == 0 then break end
+			front = nxt
+		end
+		return v
+	end
 	for _, f in ipairs(followups[id] or {}) do
 		local fq = NQ.Q[f]
 		if fq and not done[f] and R.Usable(fq) then
@@ -1066,13 +1089,17 @@ function R.PlanWindow(state, rules, region, opts)
 				if f and f[1] and f[1] >= 0 and f[2] then
 					local key = f[1] .. ":" .. floor(f[2] / G) .. ":" .. floor(f[3] / G)
 					local h = cells[key]
-					if not h then h = { ids = {}, v = 0, est = 0, near = huge }; cells[key] = h; list[#list + 1] = h end
+					if not h then h = { ids = {}, v = 0, est = 0, near = huge, n = 0, vall = 0 }; cells[key] = h; list[#list + 1] = h end
+					h.n, h.vall = h.n + 1, h.vall + c[5]
 					if #h.ids < per then
 						h.ids[#h.ids + 1] = c[1]; h.v = h.v + c[5]; h.est = h.est + c[6]; h.near = min(h.near, c[7])
 					end
 				end
 			end
-			for _, h in ipairs(list) do h.r = h.v / max(h.near + h.est, 30) end
+			for _, h in ipairs(list) do
+				-- ranked by value over time (default), by how many quests it has, or by all its quests' XP
+				h.r = X.hubRank == "count" and h.n + h.vall * 1e-9 or X.hubRank == "xp" and h.vall or h.v / max(h.near + h.est, 30)
+			end
 			table.sort(list, function(a, b) return a.r > b.r end)
 			hubs = {}
 			local want = max(X.hubs or 0, opts.forceHub or 0)
@@ -1269,7 +1296,7 @@ function R.PlanWindow(state, rules, region, opts)
 			local h = hubs and hubs[opts.forceHub]
 			local b = h and bundle(h)
 			if not b then R.forceMissing = true; break end
-			best = { b[1], b[2], b[3], b[4], b[1] }
+			best = { b[1], b[2], b[3], b[4], b[1], kind = "pilotHub" }
 			forced = true
 		end
 		for _, id in ipairs(forced and {} or shortlist) do
@@ -1295,7 +1322,7 @@ function R.PlanWindow(state, rules, region, opts)
 			if b then
 				local rk = rankOf(b[1], b[6], b[4], b[5], nil)
 				rk = noise > 0 and rk * (1 + noise * opts.rng()) or rk
-				if b[1] >= minRatio(b[5]) and (not best or rk > best[5]) then best = { b[1], b[2], b[3], b[4], rk } end
+				if b[1] >= minRatio(b[5]) and (not best or rk > best[5]) then best = { b[1], b[2], b[3], b[4], rk, kind = "hub" } end
 			end
 		end
 		for did in pairs((db.includeDungeons and not opts.noDungeons and not forced) and NQ.W.dungeons or {}) do
@@ -1325,7 +1352,7 @@ function R.PlanWindow(state, rules, region, opts)
 					local rk = rankOf(ratio, valT, addT, firstAt, nil)
 					rk = noise > 0 and rk * (1 + noise * opts.rng()) or rk
 					if ratio >= minRatio(firstAt) and ratio >= (opts.rate or 0) and (not best or rk > best[5]) then
-						best = { ratio, got, rt, addT, rk }
+						best = { ratio, got, rt, addT, rk, kind = "dungeon" }
 					end
 				end
 			end
@@ -1335,6 +1362,9 @@ function R.PlanWindow(state, rules, region, opts)
 			rescore(); sinceRescore = 0          -- the shortlist ran dry: look again from the plan's end state
 		else
 			route = best[3]
+			local kind = best.kind or "single"
+			R.picks[kind] = (R.picks[kind] or 0) + 1
+			R.picks[kind .. "Quests"] = (R.picks[kind .. "Quests"] or 0) + #best[2]
 			for _, pid in ipairs(best[2]) do planned[pid] = true; nPlanned = nPlanned + 1 end
 			scan()
 			sinceRescore = sinceRescore + 1

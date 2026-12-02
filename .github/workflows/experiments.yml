@@ -80,5 +80,20 @@ jobs:
         run: |
           python -I tools/bench_router.py leaderboard res --best best --out leaderboard.md --json leaderboard.json
           cat leaderboard.md >> "$GITHUB_STEP_SUMMARY"
+      # the quest chain study (tools/chain_study.py): static data, joined with what the base journeys did
+      - run: pip install 'lupa>=2.0'
+      - name: Chain study
+        continue-on-error: true
+        run: |
+          python -I tools/build_nq.py > build.log 2>&1 || { tail -50 build.log; exit 1; }
+          python -I tools/chain_study.py --root . --journeys res/base --out chains.md --json chain_verdicts.json --all chains_all.json
+          cat chains.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        with: { name: leaderboard, path: 'leaderboard.*' }
+        if: ${{ always() }}
+        with:
+          name: leaderboard
+          path: |
+            leaderboard.*
+            chains.md
+            chain_verdicts.json
+            chains_all.json

@@ -62,14 +62,23 @@ VARIANTS = {
     'pilot3': {'x': {'pilot': 3}}, 'warm': {'x': {'warm': True}},
     'lns10': {'lns': 10}, 'lns30': {'lns': 30},
     'lns10worst': {'lns': 10, 'x': {'lnsWorst': 0.3}}, 'lns10hub': {'lns': 10, 'x': {'lnsHub': 0.3}},
+    # hubs ranked by how many quests they have / by all their quests' XP, against greedy (bundles compete with
+    # single picks) and as pilots (plans that open with one of the top 3 hubs, kept when they project more XP)
+    'hubCount4': {'x': {'hubs': 4, 'hubRank': 'count'}}, 'hubXP4': {'x': {'hubs': 4, 'hubRank': 'xp'}},
+    'pilotCount3': {'x': {'pilot': 3, 'hubRank': 'count'}}, 'pilotXP3': {'x': {'pilot': 3, 'hubRank': 'xp'}},
+    # chain value: none (each quest on its own), the whole chain ahead with a decay per step, or no chain bonus for
+    # the chains the chain study says skip (data/chain_verdicts.json, tools/chain_study.py)
+    'chainOwn': {'x': {'chainOwn': True}}, 'chainDeep0.5': {'x': {'chainDecay': 0.5}},
+    'chainDeep0.8': {'x': {'chainDecay': 0.8}}, 'chainSkip': {'chainSkip': True},
 }
 
 
 def variant(name):
     """a variant by name; '+' combines several (later ones win on the same setting)"""
-    out = {'lua': [], 'db': {}, 'x': {}, 'lns': 0}
+    out = {'lua': [], 'db': {}, 'x': {}, 'lns': 0, 'chainSkip': False}
     for part in name.split('+'):
         v = VARIANTS[part]
+        out['chainSkip'] = out['chainSkip'] or v.get('chainSkip', False)
         if v.get('lua'): out['lua'].append(v['lua'])
         out['db'].update(v.get('db', {})); out['x'].update(v.get('x', {}))
         out['lns'] = max(out['lns'], v.get('lns', 0))
@@ -156,6 +165,9 @@ def run_state(st, root, sim, runtime, lns, seed, fresh, var=None):
     var = var or variant('base')
     for code in var['lua']: L.execute(code)
     for k, v in var['x'].items(): L.eval('NoobQuest.Router.X')[k] = v
+    if var['chainSkip']:   # the chain study's skip list for this faction (in the harness checkout)
+        skip = json.load(open(os.path.join(ROOT, 'data', 'chain_verdicts.json')))[st['fac']]['skip']
+        L.eval('NoobQuest.Router.X')['chainSkip'] = L.table_from({i: True for i in skip})
     lns = max(lns, var['lns'])
     plans, slow = [], {}
 
@@ -188,6 +200,9 @@ def run_state(st, root, sim, runtime, lns, seed, fresh, var=None):
         'maxSliceMs': 1000 * max((p['maxSlice'] for p in plans), default=0), 'ticks': sum(p['ticks'] for p in plans),
         'cpu': cpu, 'rowsHash': hashlib.sha1(json.dumps(walked).encode()).hexdigest()[:12], 'plans': plans,
         'slowSpots': dict(sorted(slow.items(), key=lambda kv: -kv[1])[:20]),
+        # what the greedy loop took (single quests, dungeon runs, hub bundles) and, on whole journeys, each turn-in
+        'picks': {k: v for k, v in L.eval('NoobQuest.Router.picks').items()},
+        'turnins': [[w[1], w[5]] for w in walked if w[0] == 3] if st.get('to') else None,
     }
 
 
@@ -313,7 +328,7 @@ def cmd_matrix(args):
     names = list(VARIANTS) if want in ('', 'all') else [v.strip() for v in want.split(',') if v.strip()]
     if 'base' not in names: names = ['base'] + names
     for n in names: variant(n)   # an unknown name fails here, before any job starts
-    ns, nl = int(opt('--short', 2)), int(opt('--long', 6))
+    ns, nl = int(opt('--short', 2)), int(opt('--long', 4))
     parts = [(f's{i}', f'--shard {i}/{ns}') for i in range(ns)] + [(f'j{i}', f'--journeys --shard {i}/{nl}') for i in range(nl)]
     print(json.dumps({'include': [{'variant': n, 'part': p, 'args': a} for n in names for p, a in parts]}))
 
@@ -350,6 +365,8 @@ def cmd_leaderboard(args):
                 'cpu': statistics.geometric_mean(cpu) if cpu else nan,
                 'worstPlan': max((d[i]['planCpuMax'] for i in d if ok(d[i])), default=0),
                 'errors': sum(1 for i in d if not ok(d[i])), 'gap': statistics.mean(gap) if gap else nan,
+                'picks': {k: sum((d[i].get('picks') or {}).get(k, 0) for i in d if ok(d[i]))
+                          for k in ('single', 'dungeon', 'hub', 'pilotHub', 'hubQuests', 'pilotHubQuests')},
                 'perJourney': {i: d[i]['hours'] for i in jids if ok(d.get(i))}}
     key = lambda r: (r['long'] if r['long'] == r['long'] else 999, r['short'] if r['short'] == r['short'] else 999)
     rows = sorted((row(n) for n in names), key=key)
@@ -358,12 +375,14 @@ def cmd_leaderboard(args):
          f'many journeys the variant was faster / slower. **5 levels**: {len(sids)} mid-game states, hours to gain {SPAN} '
          'levels against base (mean / median). **Score**: first plan, frozen 6 h yardstick. **CPU**: planner time against '
          'base (geometric mean, different runners: ±15% is noise). **Worst plan**: the longest single plan (s).', '',
-         '| variant | 1-60 hours Δ | 1-60 faster / slower (worst) | 5-level Δ mean / median | faster / slower | score Δ | 5-level gap to best-known | CPU × | worst plan s | errors |',
-         '|---|---|---|---|---|---|---|---|---|---|']
+         '| variant | 1-60 hours Δ | 1-60 faster / slower (worst) | 5-level Δ mean / median | faster / slower | score Δ | 5-level gap to best-known | CPU × | worst plan s | picks: single / dungeon / hub (quests) | errors |',
+         '|---|---|---|---|---|---|---|---|---|---|---|']
     for r in rows:
         L.append(f"| {r['name']} | {r['long']:+.2f}% ({r['longH']:.0f} h, {r['nLong']}) | {r['longWins']} / {r['longLosses']} "
                  f"({r['longWorst']:+.1f}%) | {r['short']:+.2f}% / {r['shortMed']:+.2f}% | {r['wins']} / {r['losses']} of "
-                 f"{r['nShort']} | {r['score']:+.2f}% | {r['gap']:+.2f}% | {r['cpu']:.2f} | {r['worstPlan']:.1f} | {r['errors']} |")
+                 f"{r['nShort']} | {r['score']:+.2f}% | {r['gap']:+.2f}% | {r['cpu']:.2f} | {r['worstPlan']:.1f} "
+                 f"| {r['picks']['single']} / {r['picks']['dungeon']} / {r['picks']['hub'] + r['picks']['pilotHub']} "
+                 f"({r['picks']['hubQuests'] + r['picks']['pilotHubQuests']}) | {r['errors']} |")
     if base:
         L += ['', '<details><summary>1-60 hours per journey</summary>', '',
               '| variant | ' + ' | '.join(jids) + ' |', '|---|' + '---|' * len(jids)]
