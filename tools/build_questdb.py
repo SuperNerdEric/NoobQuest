@@ -277,13 +277,18 @@ def is_shop(n, fac):
     return bool(n) and bool((n.get('npcFlags') or 0) & VENDOR_FLAG) and not hostile_to(n, fac) and bool(spawns(n))
 
 
+def on_map(x):
+    """a dropper we can find on the map and plan around: has spawns and is not a rare"""
+    return x.get('rank') != 'rare' and bool(spawns(qdb.N.get(str(x['id']))))
+
+
 def practical_droppers(mobs):
     """the droppers you would actually farm: hostile, good drop rate (>= 40% of the best known), normal rank if any normal
     dropper exists, and the lowest-level group (within 4 levels of the lowest). Rarer/higher droppers are ignored."""
     # (Questie marks neutral beasts friendlyToFaction 'AH', so friendliness cannot tell what is attackable)
     # only droppers we can find on the map. A rare is never one: if only rares are on the map (Twisted Evils' Cursed
     # Centaur), the droppers inside the dungeon (no map spawns) are the real ones, so keep the whole list
-    m = [x for x in mobs if x.get('rank') != 'rare' and spawns(qdb.N.get(str(x['id'])))] or mobs
+    m = [x for x in mobs if on_map(x)] or mobs
     rated = [x for x in m if x.get('dropRate')]
     if rated:
         best = max(x['dropRate'] for x in rated)
@@ -382,7 +387,12 @@ def objectives(q, fac):
             it = qdb.I.get(str(o[0])) or {}
             cnt = 1 if o[0] in extra else count_for(it.get('name'), text, 1)
             rates = DROPS.get(int(o[0])) or DROPS.get(str(o[0])) or {}
-            allm = [dict(mobinfo(n), dropRate=rates.get(n) or rates.get(str(n))) for n in (it.get('npcDrops') or [])[:15]]
+            dm = lambda ids: [dict(mobinfo(n), dropRate=rates.get(n) or rates.get(str(n))) for n in ids]
+            allm = dm((it.get('npcDrops') or [])[:15])
+            if any(spawns(qdb.N.get(str(x['id']))) for x in allm) and not any(on_map(x) for x in allm):
+                # only rares of the first 15 are in the open world: a farmable one may be further down the list
+                # (Twisted Evils' Cursed Centaur is first, the Nameless Prophet 32nd)
+                allm = dm(it.get('npcDrops') or [])
             mobs = practical_droppers(allm)
             best = max([m['dropRate'] for m in mobs if m.get('dropRate')] or [None]) if mobs else None
             vend = it.get('vendors') or []
