@@ -374,8 +374,8 @@ def note_ids_of(key, n, qdb_all):
             if q['name'] == n['match']['name'] and any(o.get('name') == n['match']['objective'] for o in q['objectives'])}
 
 
-ICONS = ('Accept', 'TurnIn', 'Kill', 'Loot', 'Gather', 'Talk', 'Use', 'Explore', 'Escort', 'Cave', 'Corpse', 'Flight', 'Inn',
-         'Buy', 'Travel')   # the navigation arrow's objective icons (tools/make_media.py draws Nav/media/Markers/<name>)
+ICONS = ('Accept', 'TurnIn', 'Kill', 'Loot', 'Gather', 'Talk', 'Use', 'Escort', 'Cave', 'Corpse', 'Flight', 'Buy',
+         'Travel')   # the navigation arrow's objective icons (tools/make_media.py draws Nav/media/Markers/<name>)
 
 
 def write_icons():

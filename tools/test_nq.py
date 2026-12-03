@@ -1185,8 +1185,8 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. table.con
 # catalog (data/objective_icons.json), not the fallback for quests it does not know
 _icons = L.execute('''
 local G, STEP, NQ = NoobQuest.Guide, NoobQuest.STEP, NoobQuest
-local ok = { Accept=1, TurnIn=1, Kill=1, Loot=1, Gather=1, Talk=1, Use=1, Explore=1, Escort=1, Cave=1, Corpse=1,
-  Flight=1, Inn=1, Buy=1, Travel=1 }
+local ok = { Accept=1, TurnIn=1, Kill=1, Loot=1, Gather=1, Talk=1, Use=1, Escort=1, Cave=1, Corpse=1,
+  Flight=1, Buy=1, Travel=1 }
 local n, miss, count = 0, {}, {}
 local rows = {}
 for _, s in ipairs(NQ.Route) do rows[#rows+1] = s end
