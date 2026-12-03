@@ -70,6 +70,10 @@ VARIANTS = {
     # the chains the chain study says skip (data/chain_verdicts.json, tools/chain_study.py)
     'chainOwn': {'x': {'chainOwn': True}}, 'chainDeep0.5': {'x': {'chainDecay': 0.5}},
     'chainDeep0.8': {'x': {'chainDecay': 0.8}}, 'chainSkip': {'chainSkip': True},
+    'minVs57': {'db': {'minVsGrind': 57}}, 'minVs72': {'db': {'minVsGrind': 72}},
+    # the simulated world grinds at 60% of the planner's grind model (combine with others: is a gain real or does it
+    # lean on optimistic grinding?)
+    'g60': {'lua': 'NoobQuest.Sim.GRIND_REAL = 0.6'},
 }
 
 
