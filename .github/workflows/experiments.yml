@@ -2,7 +2,7 @@
 # (44 mid-game states, 5 levels each) and the long track (whole 1-60 journeys), ranked against the router as shipped.
 # Run it: gh workflow run experiments.yml -f variants=all            (or a comma list; '+' combines, e.g. hubs4+H9)
 #         -f ref=<branch> to measure another router; -f best_run=<bench.yml run id> for the gap to the best-known plans
-name: Planner experiments
+name: "Planner experiments: try strategy variants"
 
 on:
   workflow_dispatch:
@@ -28,6 +28,7 @@ permissions:
 
 jobs:
   setup:
+    name: List the jobs to run
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
@@ -38,7 +39,7 @@ jobs:
 
   run:
     needs: setup
-    name: ${{ matrix.variant }} ${{ matrix.part }}
+    name: ${{ matrix.label }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -64,6 +65,7 @@ jobs:
         with: { name: 'exp-${{ matrix.variant }}-${{ matrix.part }}', path: out }
 
   leaderboard:
+    name: Rank variants and study chains
     needs: run
     if: ${{ always() }}
     runs-on: ubuntu-latest

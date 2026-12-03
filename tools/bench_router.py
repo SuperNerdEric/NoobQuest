@@ -270,6 +270,7 @@ def cmd_summary(args):
          'Score: the first plan\'s XP 6 h ahead by the frozen yardstick (higher is better). '
          'Rows: whether every walked step is identical (exact speedups must say "same").', '']
     hd, sd, cr, same, errs, gaps, hgaps, bslice, hslice = [], [], [], 0, [], [], [], [], []
+    jset, jb, jh = {s['id'] for s in journeys()}, [], []
     rows = ['| state | hours base | hours head | Δ hours | Δ score | plan cpu base → head | worst slice base → head | rows |'
             + (' gap to best (score / hours) |' if best else ''),
             '|---|---|---|---|---|---|---|---|' + ('---|' if best else '')]
@@ -279,7 +280,8 @@ def cmd_summary(args):
             errs.append(f"- `{i}`: base {'missing' if not b else b.get('error', 'ok')}, head {'missing' if not h else h.get('error', 'ok')}")
             continue
         dh, ds = pct(h['hours'], b['hours']), pct(h['score'], b['score'])
-        hd.append(dh); sd.append(ds)
+        if i in jset: jb.append(b['hours']); jh.append(h['hours'])   # whole journeys: their own line
+        else: hd.append(dh); sd.append(ds)
         if b['planCpu'] > 0: cr.append(h['planCpu'] / b['planCpu'])
         bslice.append(b['maxSliceMs']); hslice.append(h['maxSliceMs'])
         eq = h['rowsHash'] == b['rowsHash']
@@ -295,6 +297,9 @@ def cmd_summary(args):
             else: line += ' – |'
         rows.append(line)
     n = len(hd)
+    if jb:
+        L.append(f'**Whole 1-60 journeys:** {sum(jb):.1f} h → {sum(jh):.1f} h in all ({pct(sum(jh), sum(jb)):+.2f}%), '
+                 f'faster in {sum(h < b - 0.05 for b, h in zip(jb, jh))}, slower in {sum(h > b + 0.05 for b, h in zip(jb, jh))} of {len(jb)}.')
     if n:
         geo = statistics.geometric_mean(cr) if cr and all(x > 0 for x in cr) else float('nan')
         L += [f'**Hours to gain {SPAN} levels:** mean {statistics.mean(hd):+.2f}%, median {statistics.median(hd):+.2f}%; '
@@ -321,6 +326,27 @@ def cmd_summary(args):
     print(text)
 
 
+def cmd_history_row(args):
+    """one line of the daily history table (bench-history branch, HISTORY.md) for one run's results"""
+    def opt(name, d=None): return args[args.index(name) + 1] if name in args else d
+    if '--header' in args:
+        print('| date | main at | 1-60 journeys, total hours | 5-level states, total hours | first-plan score, total '
+              '| planner CPU s | errors | compared with the run before |')
+        print('|---|---|---|---|---|---|---|---|')
+        return
+    d = load(args[0])
+    ok = [r for r in d.values() if 'error' not in r]
+    jids = {s['id'] for s in journeys()}
+    jt = sum(r['hours'] for r in ok if r['id'] in jids)
+    st = sum(r['hours'] for r in ok if r['id'] not in jids)
+    sc = sum(r['score'] or 0 for r in ok if r['id'] not in jids)
+    cpu = sum(r['planCpu'] for r in ok)
+    sha = opt('--sha', '')
+    print(f"| {opt('--date', '')} | [{sha[:7]}](../../commit/{sha}) | {jt:.1f} ({sum(r['id'] in jids for r in ok)}) "
+          f"| {st:.2f} ({sum(r['id'] not in jids for r in ok)}) | {sc:.0f} | {cpu:.0f} | {len(d) - len(ok)} "
+          f"| [summary]({opt('--link', '')}) |")
+
+
 def cmd_matrix(args):
     """the experiment job matrix (JSON for GitHub Actions): every variant x (short-track shards + journey shards)"""
     def opt(name, d=None): return args[args.index(name) + 1] if name in args else d
@@ -329,8 +355,10 @@ def cmd_matrix(args):
     if 'base' not in names: names = ['base'] + names
     for n in names: variant(n)   # an unknown name fails here, before any job starts
     ns, nl = int(opt('--short', 2)), int(opt('--long', 4))
-    parts = [(f's{i}', f'--shard {i}/{ns}') for i in range(ns)] + [(f'j{i}', f'--journeys --shard {i}/{nl}') for i in range(nl)]
-    print(json.dumps({'include': [{'variant': n, 'part': p, 'args': a} for n in names for p, a in parts]}))
+    parts = ([(f's{i}', f'--shard {i}/{ns}', f'mid-game states (part {i + 1} of {ns})') for i in range(ns)]
+             + [(f'j{i}', f'--journeys --shard {i}/{nl}', f'1-60 journeys (part {i + 1} of {nl})') for i in range(nl)])
+    print(json.dumps({'include': [{'variant': n, 'part': p, 'args': a, 'label': f'{n}: {d}'}
+                                  for n in names for p, a, d in parts]}))
 
 
 def cmd_leaderboard(args):
@@ -405,5 +433,6 @@ if __name__ == '__main__':
     elif a[0] == 'run': cmd_run(a[1:])
     elif a[0] == 'summary': cmd_summary(a[1:])
     elif a[0] == 'matrix': cmd_matrix(a[1:])
+    elif a[0] == 'history-row': cmd_history_row(a[1:])
     elif a[0] == 'leaderboard': cmd_leaderboard(a[1:])
     else: print(__doc__)

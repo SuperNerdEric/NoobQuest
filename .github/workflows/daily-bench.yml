@@ -1,0 +1,134 @@
+# Daily benchmark of main (tools/bench_router.py): once a day, and only when code or data changed since the last
+# benchmarked commit. Every run's results are kept for good on the bench-history branch (run artifacts expire):
+#   HISTORY.md                     one line per run (journey and state totals), newest last
+#   history/<date>_<sha>/          that run's per-state results (JSON) and summary.md: the comparison with the run before,
+#                                  with the commits in between
+# A bug fix that moves the numbers shows up as a step in HISTORY.md. Run it by hand: gh workflow run daily-bench.yml
+# (-f force=true runs even when nothing changed).
+name: "Daily benchmark: main over time"
+
+on:
+  schedule:
+    - cron: '23 9 * * *'   # 09:23 UTC
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Run even when nothing changed since the last run
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # results go to the bench-history branch
+  actions: read
+
+concurrency: { group: daily-bench, cancel-in-progress: false }
+
+jobs:
+  check:
+    name: Check for code changes since the last run
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.c.outputs.run }}
+      sha: ${{ steps.c.outputs.sha }}
+      last: ${{ steps.c.outputs.last }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - id: c
+        run: |
+          sha=$(git rev-parse HEAD)
+          last=$(git show origin/bench-history:latest.txt 2>/dev/null | head -1 || true)
+          if [ "${{ inputs.force }}" = "true" ]; then run=true; why="asked to run"
+          elif [ -z "$last" ] || ! git cat-file -e "$last^{commit}" 2>/dev/null; then run=true; why="no earlier run"
+          elif [ -n "$(git diff --name-only "$last" "$sha" -- nq_src data tools)" ]; then run=true; why="code or data changed"
+          else run=false; why="nothing changed in nq_src, data or tools"; fi
+          { echo "sha=$sha"; echo "last=$last"; echo "run=$run"; } >> "$GITHUB_OUTPUT"
+          echo "main at \`${sha:0:7}\`, last benchmarked \`${last:0:7}\`: **$([ $run = true ] && echo run || echo skip)** ($why)" >> "$GITHUB_STEP_SUMMARY"
+
+  bench:
+    needs: check
+    if: needs.check.outputs.run == 'true'
+    name: ${{ matrix.label }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 10   # leaves runners for other workflows
+      matrix:
+        include:
+          - { label: 'Mid-game states (part 1 of 4)', args: '--shard 0/4', runtime: lua51 }
+          - { label: 'Mid-game states (part 2 of 4)', args: '--shard 1/4', runtime: lua51 }
+          - { label: 'Mid-game states (part 3 of 4)', args: '--shard 2/4', runtime: lua51 }
+          - { label: 'Mid-game states (part 4 of 4)', args: '--shard 3/4', runtime: lua51 }
+          - { label: '1-60 journeys (part 1 of 6)', args: '--journeys --shard 0/6', runtime: luajit }
+          - { label: '1-60 journeys (part 2 of 6)', args: '--journeys --shard 1/6', runtime: luajit }
+          - { label: '1-60 journeys (part 3 of 6)', args: '--journeys --shard 2/6', runtime: luajit }
+          - { label: '1-60 journeys (part 4 of 6)', args: '--journeys --shard 3/6', runtime: luajit }
+          - { label: '1-60 journeys (part 5 of 6)', args: '--journeys --shard 4/6', runtime: luajit }
+          - { label: '1-60 journeys (part 6 of 6)', args: '--journeys --shard 5/6', runtime: luajit }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.check.outputs.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install 'lupa>=2.0'
+      - name: Build the addon data
+        run: python -I tools/build_nq.py > build.log 2>&1 || { tail -50 build.log; exit 1; }
+      - name: Play
+        run: python -I tools/bench_router.py run ${{ matrix.args }} --out out --runtime ${{ matrix.runtime }}
+      - uses: actions/upload-artifact@v4
+        with: { name: 'daily-${{ strategy.job-index }}', path: out }
+
+  save:
+    needs: [check, bench]
+    if: ${{ always() && needs.check.outputs.run == 'true' }}
+    name: Save results and compare with the last run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.check.outputs.sha }}', path: code, fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'daily-*', path: today, merge-multiple: true }
+      - name: Get the history branch
+        env: { REPO_URL: 'https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git' }
+        run: |
+          git clone -q --branch bench-history --single-branch "$REPO_URL" hist 2>/dev/null || {
+            mkdir hist && cd hist && git init -q -b bench-history && git remote add origin "$REPO_URL"; }
+      - name: Compare with the last run and save
+        env:
+          SHA: ${{ needs.check.outputs.sha }}
+          LAST: ${{ needs.check.outputs.last }}
+        run: |
+          d="$(date -u +%Y-%m-%d)_${SHA:0:7}"
+          dir="hist/history/$d"
+          mkdir -p "$dir" && cp today/*.json "$dir/"
+          prev="$(cat hist/latest-dir.txt 2>/dev/null || true)"
+          {
+            echo "# Benchmark of main at ${SHA:0:7} ($(date -u +%Y-%m-%d))"
+            echo
+            if [ -n "$prev" ] && [ -d "hist/history/$prev" ]; then
+              echo "Compared with the run before: \`$prev\` (base) → this run (head)."
+              echo
+              echo "**Commits since then that touch code or data:**"
+              echo
+              git -C code log --format='- [`%h`](../../../../commit/%H) %s' "$LAST..$SHA" -- nq_src data tools 2>/dev/null | head -60 || true
+              echo
+              python -I code/tools/bench_router.py summary "hist/history/$prev" "$dir"
+            else
+              echo "First run: nothing to compare with yet."
+            fi
+          } > "$dir/summary.md"
+          [ -f hist/HISTORY.md ] || {
+            printf '# Daily benchmark history (main)\n\nOne line per run, oldest first. A jump between two lines is a change in the code or data between those commits: open that run'"'"'s summary.\n\n' > hist/HISTORY.md
+            python -I code/tools/bench_router.py history-row --header >> hist/HISTORY.md; }
+          python -I code/tools/bench_router.py history-row "$dir" --date "$(date -u +%Y-%m-%d)" --sha "$SHA" --link "history/$d/summary.md" >> hist/HISTORY.md
+          echo "$SHA" > hist/latest.txt
+          echo "$d" > hist/latest-dir.txt
+          cat "$dir/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          cd hist
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898341+github-actions[bot]@users.noreply.github.com' \
+            commit -qm "Benchmark of main at ${SHA:0:7} ($d)"
+          git push -q origin HEAD:bench-history
