@@ -1,6 +1,6 @@
-local ForeverCoreHostChunk = function(...) local addonName = ...
+local NoobQuestNavCoreHostChunk = function(...) local addonName = ...
 ---@class SPFNamespace
----@field Credits ForeverCreditsData the player credits Data/Credits.lua generates for the shared Thanks page
+---@field Credits NoobQuestNavCreditsData the player credits Data/Credits.lua generates for the shared Thanks page
 local ns = select(2, ...)
 if ns.broken then
 	return
@@ -10,9 +10,9 @@ if L then
 	ns.ReportTitle = L["NoobQuest report"]
 end
 
--- The addon's own ForeverCore services: the error journal, the debug log, the report window and the map canvas. The
+-- The addon's own NoobQuestNavCore services: the error journal, the debug log, the report window and the map canvas. The
 -- callbacks resolve the report and journey when requested, after their modules have loaded.
-ns.core = ForeverCore.Register(addonName, {
+ns.core = NoobQuestNavCore.Register(addonName, {
 	title = ns.ReportTitle,
 	lines = function()
 		return ns.ReportLines()
@@ -30,8 +30,8 @@ ns.core = ForeverCore.Register(addonName, {
 
 -- Hands the generated player credits to the shared Thanks page (WFA-31). An older core has no Credits module, and the
 -- addon loads as before.
-if type(ForeverCore.Credits) == "table" then
-	ns.core.SafeCall("credits", ForeverCore.Credits.Register, "NoobQuest Navigation", ns.Credits)
+if type(NoobQuestNavCore.Credits) == "table" then
+	ns.core.SafeCall("credits", NoobQuestNavCore.Credits.Register, "NoobQuest Navigation", ns.Credits)
 end
 
 local Model = ns.Model
@@ -152,7 +152,7 @@ local DEFAULTS = {
 	stats = true,
 	guideStops = true,
 	journeyTracker = true,
-	-- The Journey section's scroll viewport, applied by ForeverCore when its setter is available.
+	-- The Journey section's scroll viewport, applied by NoobQuestNavCore when its setter is available.
 	trackerHeight = 200,
 	arrow = true,
 	-- The cast prompt for a teleport step (UI/Arrow.lua). Off hides only the prompt: journeys still plan the Hearthstone
@@ -211,14 +211,14 @@ end
 -- Shows the world map on uiMap (or where you are) and returns whether it is up there. Under the gamepad interface
 -- the addon neither opens nor turns it (#158): the map's own handler runs the map's pins and the gamepad focus in
 -- this addon's call. In combat the call is protected (#444), so it is left to the player the same way. Otherwise the
--- shared secure opener (ForeverCore.OpenMap) runs the client's own C_Map.OpenWorldMap, which refuses a direct call
+-- shared secure opener (NoobQuestNavCore.OpenMap) runs the client's own C_Map.OpenWorldMap, which refuses a direct call
 -- from addon code (cjber/forever-core#333). A map the player already has on uiMap (or any map, with no uiMap) is used
 -- as it is; otherwise return false and the localized hint for the caller to report.
 ---@param uiMap? number
 ---@param hint? string
 ---@return boolean, string?
 function ns.TryOpenWorldMap(uiMap, hint)
-	if not ns.GamepadUI() and not InCombatLockdown() and ForeverCore.OpenMap(uiMap) then
+	if not ns.GamepadUI() and not InCombatLockdown() and NoobQuestNavCore.OpenMap(uiMap) then
 		return true
 	end
 	local map = WorldMapFrame
@@ -597,7 +597,7 @@ frame:SetScript("OnEvent", function(self, _, name)
 	-- Departure-time sharing is retired, and no other player's sighting can reach this save now. Clear the switch
 	-- once so an old save carries no dead setting.
 	rawset(ns.db, "share", nil)
-	-- ForeverCore keeps the shared error journal under `errors` and the debug log under `log` in this saved table, so
+	-- NoobQuestNavCore keeps the shared error journal under `errors` and the debug log under `log` in this saved table, so
 	-- the report lists earlier sessions' errors and the lines that led to them after a /reload. Attach also merges
 	-- what the shared files saw before the saved variables arrived.
 	ns.core.Attach(ns.db)
@@ -678,4 +678,4 @@ ns.Init(function()
 	end)
 end)
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

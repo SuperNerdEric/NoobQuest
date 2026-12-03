@@ -1,12 +1,12 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 local coreName, ns = ...
 
 -- Shared error capture for the report window. SafeCall runs a callback as pcall does and keeps the last few errors;
 -- the journal beneath it also records an addon's unwrapped errors, blocked and forbidden actions and Lua warnings, so
--- a report can include them after a reload. One copy of this file loads, in ForeverCore, so it installs one global
+-- a report can include them after a reload. One copy of this file loads, in NoobQuestNavCore, so it installs one global
 -- error handler for every addon that registers. An error belongs to an addon when its message or stack names that
--- addon's folder, "AddOns/<addonName>/"; ForeverCore's own files are registered like any addon.
+-- addon's folder, "AddOns/<addonName>/"; NoobQuestNavCore's own files are registered like any addon.
 
 local MAX_ERRORS = 5
 local MAX_MESSAGE = 300
@@ -14,7 +14,7 @@ local STACK_LINES = 4
 local MAX_SIGNATURES = 50
 local MAX_ADDONS = 60
 
----@class ForeverCaughtError
+---@class NoobQuestNavCaughtError
 ---@field label? string where it was caught, e.g. "route listener"
 ---@field kind string error, blocked, forbidden or warning
 ---@field message string the error, cut to 300 characters
@@ -152,9 +152,9 @@ local function LoadedAddons(name)
 	return ok and names or nil
 end
 
----@param list ForeverCaughtError[]
+---@param list NoobQuestNavCaughtError[]
 ---@param signature string
----@return ForeverCaughtError?, integer?
+---@return NoobQuestNavCaughtError?, integer?
 local function Find(list, signature)
 	for index, entry in ipairs(list) do
 		if entry.signature == signature then
@@ -164,7 +164,7 @@ local function Find(list, signature)
 end
 
 -- Keep at most MAX_SIGNATURES, dropping the least recently seen.
----@param list ForeverCaughtError[]
+---@param list NoobQuestNavCaughtError[]
 local function Trim(list)
 	while #list > MAX_SIGNATURES do
 		local dropIndex = 1
@@ -195,8 +195,8 @@ local function Sanitize(list)
 	end
 end
 
----@param entry ForeverCaughtError
----@return ForeverCaughtError
+---@param entry NoobQuestNavCaughtError
+---@return NoobQuestNavCaughtError
 local function Copy(entry)
 	local addons
 	if type(entry.addons) == "table" then
@@ -223,8 +223,8 @@ local function Copy(entry)
 end
 
 -- Fold one entry into another list, summing counts and keeping the first sight metadata.
----@param into ForeverCaughtError[]
----@param entry ForeverCaughtError
+---@param into NoobQuestNavCaughtError[]
+---@param entry NoobQuestNavCaughtError
 local function Merge(into, entry)
 	local existing = Find(into, entry.signature)
 	if not existing then
@@ -264,18 +264,18 @@ local function Merge(into, entry)
 end
 
 -- One addon's journal, caught list and session set.
----@class ForeverSafeCallContext
+---@class NoobQuestNavSafeCallContext
 ---@field name string
 ---@field own string this addon's folder as it appears in a stack, "AddOns/<name>/"
 ---@field core? string core's folder when it lives inside this addon's, "AddOns/<name>/Libs/ForeverCore/"
----@field caught ForeverCaughtError[]
+---@field caught NoobQuestNavCaughtError[]
 ---@field session table<string, boolean>
----@field journal ForeverCaughtError[]
+---@field journal NoobQuestNavCaughtError[]
 local Context = {}
 Context.__index = Context
 
 ---@param name string
----@return ForeverSafeCallContext
+---@return NoobQuestNavSafeCallContext
 local function NewContext(name)
 	name = tostring(name)
 	local coreOwn = ns.root and ((ns.root:gsub("\\", "/"):match("AddOns/.+")) .. "/")
@@ -415,7 +415,7 @@ end
 
 -- This session's errors first, then earlier sessions' from the journal, each marked with whether it is from this
 -- session, as copies.
----@return ForeverCaughtError[]
+---@return NoobQuestNavCaughtError[]
 function Context:CaughtErrors()
 	local copies = {}
 	for _, entry in ipairs(self.caught) do
@@ -470,7 +470,7 @@ function Context:Attach(store)
 end
 
 -- The labels of the SafeCalls under way, innermost last, with the context each belongs to.
----@type { ctx: ForeverSafeCallContext, label: string }[]
+---@type { ctx: NoobQuestNavSafeCallContext, label: string }[]
 local labels = {}
 
 local previousHandler
@@ -478,12 +478,12 @@ local inHandler = false
 -- Set while a caught error is handed to the game's handler, so that handler does not record it a second time.
 local delivering = false
 
----@type table<string, ForeverSafeCallContext>
+---@type table<string, NoobQuestNavSafeCallContext>
 local registered = {}
 
 -- The context for `name`, made on first use and always the same table afterwards.
 ---@param name string
----@return ForeverSafeCallContext
+---@return NoobQuestNavSafeCallContext
 function ns.SafeCallFor(name)
 	name = tostring(name or "?")
 	local context = registered[name]
@@ -574,7 +574,7 @@ end
 ---@param message any
 local function Trace(message)
 	-- The addon that wrapped the call owns its failure. The stack always passes through this file, so matching
-	-- folders would also file every wrapped error under ForeverCore.
+	-- folders would also file every wrapped error under NoobQuestNavCore.
 	local entry = labels[#labels]
 	local stack = debugstack and debugstack(2) or debug.traceback()
 	if entry then
@@ -655,8 +655,8 @@ ns.AtStart(function()
 	end
 end)
 
--- Core's own context: errors in ForeverCore's files are recorded under ForeverCore.
-local core = ns.SafeCallFor(coreName or "ForeverCore")
+-- Core's own context: errors in NoobQuestNavCore's files are recorded under NoobQuestNavCore.
+local core = ns.SafeCallFor(coreName or "NoobQuestNavCore")
 ns.SafeCall = function(...)
 	return core:SafeCall(...)
 end

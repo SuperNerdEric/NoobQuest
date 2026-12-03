@@ -1,6 +1,6 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
----@type string, ForeverTrackerNamespace
+host.NoobQuestNavCoreCopy:Define(function(...)
+---@type string, NoobQuestNavTrackerNamespace
 local _, ns = ...
 
 -- Addon drawings on the world map, on frames of its own, with nothing written into the map.
@@ -34,9 +34,9 @@ local _, ns = ...
 -- the buttons ShouldMouseButtonBePassthrough does not pass; a pin that takes no clicks lets every press through.
 -- Under the gamepad interface the nearest pin shows its tooltip.
 
----@alias ForeverCanvasMap WorldMapFrame
+---@alias NoobQuestNavCanvasMap WorldMapFrame
 
----@class ForeverMapCanvas
+---@class NoobQuestNavMapCanvas
 local MapCanvas = {}
 
 -- How near the gamepad's map cursor comes to a pin to point at it, in UI units (the map's MIN_PIN_DISTANCE_SQUARED).
@@ -44,8 +44,8 @@ local CURSOR_REACH = 12
 -- Two pins closer than this share of their size overlap.
 local OVERLAP = 0.8
 
----@class ForeverCanvasView
----@field map ForeverCanvasMap
+---@class NoobQuestNavCanvasView
+---@field map NoobQuestNavCanvasMap
 ---@field canvas Frame
 ---@field host Frame
 ---@field layer Frame
@@ -57,19 +57,19 @@ local OVERLAP = 0.8
 ---@field zoom number
 ---@field pinScale number
 ---@field ownerShown table<string, boolean> each addon's own SetShown state
----@field listeners { fn: fun(view: ForeverCanvasView, what: string), safe: table }[]
----@field pools ForeverCanvasPool[]
+---@field listeners { fn: fun(view: NoobQuestNavCanvasView, what: string), safe: table }[]
+---@field pools NoobQuestNavCanvasPool[]
 local View = {}
 View.__index = View
 
----@type table<ForeverCanvasMap, ForeverCanvasView>
+---@type table<NoobQuestNavCanvasMap, NoobQuestNavCanvasView>
 local views = {}
 -- Core's own error capture, for a pool or listener registered without an owner. SafeCall.lua loads first.
----@return ForeverSafeCallContext
+---@return NoobQuestNavSafeCallContext
 local function Safe()
-	return ns.SafeCallFor("ForeverCore")
+	return ns.SafeCallFor("NoobQuestNavCore")
 end
----@type ForeverCanvasPin?, ForeverCanvasPin?, string?
+---@type NoobQuestNavCanvasPin?, NoobQuestNavCanvasPin?, string?
 local hovered, pressed, pressedButton
 -- Whether the gamepad's map cursor, not the mouse, hovered the pin.
 local hoveredByCursor = false
@@ -91,7 +91,7 @@ function View:Level(levelType)
 	return self.map:GetPinFrameLevelsManager():GetValidFrameLevel(levelType or "PIN_FRAME_LEVEL_AREA_POI")
 end
 
----@param view ForeverCanvasView
+---@param view NoobQuestNavCanvasView
 ---@param what string
 local function Fire(view, what)
 	if what ~= "hide" then
@@ -107,7 +107,7 @@ local function Fire(view, what)
 	end
 end
 
----@param pin ForeverCanvasPin?
+---@param pin NoobQuestNavCanvasPin?
 local function SetHovered(pin)
 	if hovered == pin then
 		return
@@ -123,8 +123,8 @@ local function SetHovered(pin)
 end
 
 -- The pin nearest the gamepad's map cursor and within reach, among those that take the mouse.
----@param view ForeverCanvasView
----@return ForeverCanvasPin?
+---@param view NoobQuestNavCanvasView
+---@return NoobQuestNavCanvasPin?
 local function PinAtCursor(view)
 	local cursor = SoftCursor
 	if not (cursor and cursor:IsShown()) then
@@ -156,7 +156,7 @@ local function PinAtCursor(view)
 	return best
 end
 
----@param view ForeverCanvasView
+---@param view NoobQuestNavCanvasView
 local function Update(view)
 	local map, canvas = view.map, view.canvas
 	if not map:IsVisible() then
@@ -200,7 +200,7 @@ local function Update(view)
 	end
 end
 
----@param view ForeverCanvasView
+---@param view NoobQuestNavCanvasView
 local function Hide(view)
 	if hovered and hovered.view == view then
 		SetHovered(nil)
@@ -255,10 +255,10 @@ function MapCanvas.FrameUnder(frameType, parent, template)
 end
 
 -- The view of `map`, made the first time it is asked for; `listener`, when given through `safe`, hears what changes.
----@param map ForeverCanvasMap
----@param listener? fun(view: ForeverCanvasView, what: string)
+---@param map NoobQuestNavCanvasMap
+---@param listener? fun(view: NoobQuestNavCanvasView, what: string)
 ---@param safe? table the SafeCall context the listener runs in
----@return ForeverCanvasView
+---@return NoobQuestNavCanvasView
 function MapCanvas.Watch(map, listener, safe)
 	local view = views[map]
 	if not view then
@@ -296,7 +296,7 @@ function MapCanvas.Watch(map, listener, safe)
 end
 
 -- Whether `owner`'s pins show. An owner that never called SetShown is shown, as before the per-owner switch existed.
----@param view ForeverCanvasView
+---@param view NoobQuestNavCanvasView
 ---@param owner? string
 ---@return boolean
 local function OwnerShown(view, owner)
@@ -305,7 +305,7 @@ end
 
 -- Shows or hides only `owner`'s pins on `map`: combat and one addon hiding its markers leave every other addon's
 -- drawing alone. The shared layer hides only once no owner is shown.
----@param map ForeverCanvasMap
+---@param map NoobQuestNavCanvasMap
 ---@param shown boolean
 ---@param owner? string
 function MapCanvas.SetShown(map, shown, owner)
@@ -349,8 +349,8 @@ end
 -- The base of every pin: placed at map fractions, and a constant size on screen between startScale zoomed out and
 -- endScale zoomed in, times the map's pin scale unless it ignores it, as the map's own pins (MapCanvasPinMixin).
 -- A pin with no limits that ignores the pin scale grows with the terrain.
----@class ForeverCanvasPin : Frame
----@field view ForeverCanvasView
+---@class NoobQuestNavCanvasPin : Frame
+---@field view NoobQuestNavCanvasView
 ---@field safe table the SafeCall context its click action runs in
 ---@field mapX? number
 ---@field mapY? number
@@ -361,7 +361,7 @@ end
 ---@field levelType? string
 ---@field takesMouse? boolean
 ---@field clicks? boolean whether clicks act on this pin
----@field OnMouseClickAction? fun(self: ForeverCanvasPin, button: string)
+---@field OnMouseClickAction? fun(self: NoobQuestNavCanvasPin, button: string)
 local Pin = {}
 MapCanvas.PinMixin = Pin
 
@@ -379,7 +379,7 @@ function Pin.ShouldMouseButtonBePassthrough(_, button)
 	return button ~= "LeftButton"
 end
 
----@return ForeverCanvasMap
+---@return NoobQuestNavCanvasMap
 function Pin:GetMap()
 	return self.view.map
 end
@@ -454,15 +454,15 @@ end
 
 --[[ Pools ]]
 
----@class ForeverCanvasPool
----@field view ForeverCanvasView
+---@class NoobQuestNavCanvasPool
+---@field view NoobQuestNavCanvasView
 ---@field mixin table
 ---@field template? string
 ---@field marker? string
 ---@field owner? string the addon whose markers this pool lists
 ---@field safe table the SafeCall context its click actions run in
----@field active ForeverCanvasPin[]
----@field free ForeverCanvasPin[]
+---@field active NoobQuestNavCanvasPin[]
+---@field free NoobQuestNavCanvasPin[]
 local Pool = {}
 Pool.__index = Pool
 
@@ -477,11 +477,11 @@ local function OnLeave(pin)
 	end
 end
 
----@return ForeverCanvasPin
+---@return NoobQuestNavCanvasPin
 function Pool:Acquire(...)
 	local pin = table.remove(self.free)
 	if not pin then
-		pin = MapCanvas.FrameUnder("Frame", self.view.layer, self.template) --[[@as ForeverCanvasPin]]
+		pin = MapCanvas.FrameUnder("Frame", self.view.layer, self.template) --[[@as NoobQuestNavCanvasPin]]
 		Mixin(pin, self.mixin)
 		pin.view = self.view
 		pin.safe = self.safe
@@ -502,7 +502,7 @@ function Pool:Acquire(...)
 	return pin
 end
 
----@return ForeverCanvasPin[]
+---@return NoobQuestNavCanvasPin[]
 -- The live list: finish iterating before acquiring or releasing pins.
 function Pool:Active()
 	return self.active
@@ -528,10 +528,10 @@ end
 
 -- A pool of pins on `map`'s view: frames from `template` wearing `mixin`, which builds on MapCanvas.PinMixin. A pool
 -- with a `marker` kind lists its shown pins for the other Forever addons under `options.owner`.
----@param map ForeverCanvasMap
+---@param map NoobQuestNavCanvasMap
 ---@param mixin table
 ---@param options? {template?: string, marker?: string, owner?: string, safe?: table}
----@return ForeverCanvasPool
+---@return NoobQuestNavCanvasPool
 function MapCanvas.Pool(map, mixin, options)
 	local view = MapCanvas.Watch(map)
 	options = options or {}
@@ -555,7 +555,7 @@ end
 -- Groups the points whose pins, `size` screen units across, would overlap on `map` at its current zoom, so each group
 -- can share one pin. Overlap chains: a point joins a group by overlapping any of its members. Each group lists its
 -- points in their given order, and the groups are ordered by their first point. Ask for a map that is showing.
----@param map ForeverCanvasMap
+---@param map NoobQuestNavCanvasMap
 ---@param points { x: number, y: number }[] map fractions
 ---@param size number
 ---@return table[][]
@@ -594,7 +594,7 @@ end
 
 --[[ Clicks ]]
 
----@param pin ForeverCanvasPin
+---@param pin NoobQuestNavCanvasPin
 ---@param button string
 local function Click(pin, button)
 	if pin.clicks and not pin:ShouldMouseButtonBePassthrough(button) and pin.OnMouseClickAction then
@@ -628,7 +628,7 @@ end)
 --   MapCanvas.Markers(addonName, map) -> { { x = number, y = number, kind = string }... }
 -- x and y are fractions on map:GetMapID(), in a fresh table; it never errors.
 ---@param owner string
----@param map ForeverCanvasMap
+---@param map NoobQuestNavCanvasMap
 ---@return { x: number, y: number, kind: string }[]
 local function MarkersFor(owner, map)
 	local markers, view = {}, views[map]
@@ -653,18 +653,18 @@ local function MarkersFor(owner, map)
 end
 
 -- One addon's view of the canvas: its own pools, and the markers they draw, nothing else's.
----@class ForeverCanvasAPI
----@field Pool fun(map: ForeverCanvasMap, mixin: table, options?: { template?: string, marker?: string }): ForeverCanvasPool
----@field Watch fun(map: ForeverCanvasMap, listener?: fun(view: ForeverCanvasView, what: string)): ForeverCanvasView
----@field Markers fun(map: ForeverCanvasMap): { x: number, y: number, kind: string }[]
+---@class NoobQuestNavCanvasAPI
+---@field Pool fun(map: NoobQuestNavCanvasMap, mixin: table, options?: { template?: string, marker?: string }): NoobQuestNavCanvasPool
+---@field Watch fun(map: NoobQuestNavCanvasMap, listener?: fun(view: NoobQuestNavCanvasView, what: string)): NoobQuestNavCanvasView
+---@field Markers fun(map: NoobQuestNavCanvasMap): { x: number, y: number, kind: string }[]
 ---@field PinMixin table
----@field SetShown fun(map: ForeverCanvasMap, shown: boolean)
+---@field SetShown fun(map: NoobQuestNavCanvasMap, shown: boolean)
 ---@field FrameUnder fun(frameType: string, parent: Frame, template?: string): Frame
 ---@field Gamepad fun(): boolean
----@field OverlapGroups fun(map: ForeverCanvasMap, points: { x: number, y: number }[], size: number): table[][]
+---@field OverlapGroups fun(map: NoobQuestNavCanvasMap, points: { x: number, y: number }[], size: number): table[][]
 
 ---@param owner string
----@return ForeverCanvasAPI
+---@return NoobQuestNavCanvasAPI
 function ns.MapCanvasFor(owner)
 	owner = tostring(owner or "?")
 	local safe = ns.SafeCallFor(owner)

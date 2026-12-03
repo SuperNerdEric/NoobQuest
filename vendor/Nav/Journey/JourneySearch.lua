@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) -- rule-ignore: file-size-no-growth - the journey search, its leg policy and the zone exemptions it builds stay together
+local NoobQuestNavCoreHostChunk = function(...) -- rule-ignore: file-size-no-growth - the journey search, its leg policy and the zone exemptions it builds stay together
 ---@class SPFNamespace
 local ns = select(2, ...)
 
@@ -1394,4 +1394,4 @@ function Search.Status()
 	return pendingCosts + Walks.Pending(), settleRound, costError, search ~= nil and search.initial
 end
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

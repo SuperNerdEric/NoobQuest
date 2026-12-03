@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) -- Machine translated (2026-10-16); corrections welcome: https://github.com/cjber/shortest-path-forever/issues/new?template=translation.yml
+local NoobQuestNavCoreHostChunk = function(...) -- Machine translated (2026-10-16); corrections welcome: https://github.com/cjber/shortest-path-forever/issues/new?template=translation.yml
 local _, ns = ...
 if GetLocale() ~= "zhCN" then
 	return
@@ -13,7 +13,7 @@ L["%s (new flight path)"] = "%s（新飞行路线）"
 L["%s (turn in)"] = "%s（交任务）"
 L["%s could be %s."] = "%s可能是%s。"
 L["%s could not start. Reinstall %s to fix this."] = "%s 无法启动。请重新安装 %s 以解决此问题。" -- mt
-L["%s needs ForeverCore. Install it from CurseForge, or choose Reinstall on ForeverCore in the CurseForge app."] =
+L["%s needs NoobQuestNavCore. Install it from CurseForge, or choose Reinstall on NoobQuestNavCore in the CurseForge app."] =
 	"%s需要ForeverCore。请从CurseForge安装，或在CurseForge应用中为ForeverCore选择重新安装。" -- mt
 L["%s landing"] = "%s平台"
 L["%s pier"] = "%s码头"
@@ -25,9 +25,9 @@ L["%s, %s"] = "%s，%s"
 L["%s, then %s"] = "%s，然后%s"
 L["%s: %s are out of date. Update them to fix this."] = "%s：%s 已过期。请更新它们以解决此问题。" -- mt
 L["%s: %s is out of date. Update it to fix this."] = "%s：%s 已过期。请更新它以解决此问题。" -- mt
-L["%s: ForeverCore is turned off. Enable it in the AddOns list to fix this."] =
-	"%s：ForeverCore已禁用。请在插件列表中启用它以解决此问题。" -- mt
-L["%s: the installed ForeverCore is another addon (%s). Remove it and install ForeverCore from CurseForge."] =
+L["%s: NoobQuestNavCore is turned off. Enable it in the AddOns list to fix this."] =
+	"%s：NoobQuestNavCore已禁用。请在插件列表中启用它以解决此问题。" -- mt
+L["%s: the installed NoobQuestNavCore is another addon (%s). Remove it and install NoobQuestNavCore from CurseForge."] =
 	"%s：已安装的ForeverCore是另一个插件（%s）。请将其移除，并从CurseForge安装ForeverCore。" -- mt
 L["/way [zone] x y [title], with x and y from 0 to 100."] = "/way [地区] x y [标题]，x和y为0到100。"
 L["/way reset all, away, <zone> or not <zone>"] = "/way reset all, away, <地区> 或 not <地区>"
@@ -653,4 +653,4 @@ L["Plan journeys to Mountbound's current guide step."] = "规划前往 Mountboun
 L["Mountbound"] = "Mountbound" -- mt
 L["The Shaper's Terrace."] = "The Shaper's Terrace." -- mt
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

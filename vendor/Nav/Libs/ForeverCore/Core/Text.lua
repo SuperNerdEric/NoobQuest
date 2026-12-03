@@ -1,5 +1,5 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 local _, ns = ...
 
 -- Case- and accent-insensitive text matching for search boxes. Four addons each wrote their own copy -- Hoard's 45-line

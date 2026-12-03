@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 
 if ns.broken then
@@ -439,7 +439,7 @@ local function OpenEnds(pin, button)
 	if #ends == 1 then
 		ShowEnd(ends[1])
 	elseif #ends > 1 then
-		ForeverCore.ContextMenu(pin, function(_, root)
+		NoobQuestNavCore.ContextMenu(pin, function(_, root)
 			root:SetScrollMode(ENDS_EXTENT)
 			for _, target in ipairs(ends) do
 				root:CreateButton(string.format(TO[target.kind], target.zone), function()
@@ -806,4 +806,4 @@ ns.Init(function()
 	ns.RefreshMap()
 end)
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

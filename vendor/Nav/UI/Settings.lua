@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) local addonName = ...
+local NoobQuestNavCoreHostChunk = function(...) local addonName = ...
 ---@class SPFNamespace
 local ns = select(2, ...)
 
@@ -49,9 +49,9 @@ function ns.SetOption(key, value)
 end
 local category
 
--- The settings category is opened through ForeverCore's secure opener.
+-- The settings category is opened through NoobQuestNavCore's secure opener.
 function ns.OpenSettings()
-	ForeverCore.OpenSettingsPanel(category:GetID())
+	NoobQuestNavCore.OpenSettingsPanel(category:GetID())
 end
 local function Perf()
 	local profiler, metrics = C_AddOnProfiler, Enum.AddOnProfilerMetric
@@ -111,12 +111,12 @@ ns.Init(function()
 		Settings.RegisterInitializer(
 			category,
 			Secure(CreateSettingsButtonInitializer)(name, L["Open"], function()
-				ForeverCore.OpenSettingsPanel(subcategory:GetID())
+				NoobQuestNavCore.OpenSettingsPanel(subcategory:GetID())
 			end, nil, false)
 		)
 	end
 	local function Section(name)
-		local sections = ForeverCore and ForeverCore.SettingsSections
+		local sections = NoobQuestNavCore and NoobQuestNavCore.SettingsSections
 		if sections and sections.Register then
 			sections.Register(page, name)
 		end
@@ -223,10 +223,10 @@ ns.Init(function()
 		L["In the tracker while you are near a dock, lift or tram."],
 		ns.RefreshTracker
 	)
-	local host = ForeverCore.TrackerHost --[[@as ForeverTrackerHostAPI]]
+	local host = NoobQuestNavCore.TrackerHost --[[@as NoobQuestNavTrackerHostAPI]]
 	-- The shared column's attach choice, the same row and words in every Forever addon (forever-core#910). It sits by
 	-- the scale and lock, the other rows that place the shared tracker.
-	local sections = ForeverCore.SettingsSections
+	local sections = NoobQuestNavCore.SettingsSections
 	if sections and sections.RegisterTrackerAttach then
 		sections.RegisterTrackerAttach(page, "NoobQuestNav_trackerAttached")
 	end
@@ -995,4 +995,4 @@ ns.Init(function()
 	end
 end)
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

@@ -1,23 +1,23 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 local _, ns = ...
 
--- The settings page every Forever addon draws, and only the page. This file loads once, in ForeverCore: a panel with
+-- The settings page every Forever addon draws, and only the page. This file loads once, in NoobQuestNavCore: a panel with
 -- a title, rows that stack down it, and the category registration. It holds no addon's options -- which rows exist,
 -- what they read and write, and every phrase are the addon's, passed in here. Register takes the caller's L, and
 -- every label and tooltip on that page reads through it.
 
----@class ForeverSettingsPanel : Frame
+---@class NoobQuestNavSettingsPanel : Frame
 ---@field name? string
 ---@field foreverL? table<string, string>
----@field foreverSafeCall? ForeverSafeCall|false
+---@field foreverSafeCall? NoobQuestNavSafeCall|false
 ---@field settingsRowY? number
 ---@field settingsRows? table[]
 ---@field title? FontString
 ---@field category? table
 ---@field foreverAttach? CheckButton the shared tracker's attach tick box, once added
 
----@class ForeverSettingsPage
+---@class NoobQuestNavSettingsPage
 local Page = {}
 -- Raised with each member the module adds. AddTrackerAttach arrived in minor 1.
 Page.minor = 1
@@ -27,7 +27,7 @@ ns.TRACKER_ATTACH_TOOLTIP = "The shared Forever tracker sits under the quest tra
 	.. "and left of it when it is off. Every Forever addon shows this same setting."
 
 -- A row's callback runs in the registering addon's SafeCall, so a failure lands in that addon's journal.
----@param panel ForeverSettingsPanel
+---@param panel NoobQuestNavSettingsPanel
 ---@param label string
 ---@param fn function
 ---@return boolean ok, any ...
@@ -44,7 +44,7 @@ end
 
 -- A phrase through the page's own L, English when that L has no translation for it. `panel.foreverL` is the L the
 -- page was registered with.
----@param panel ForeverSettingsPanel
+---@param panel NoobQuestNavSettingsPanel
 ---@param phrase string
 ---@return string
 local function Text(panel, phrase)
@@ -58,7 +58,7 @@ end
 local TITLE = 16
 local CHECK, SLIDER, BUTTON = 28, 56, 36
 
----@param panel ForeverSettingsPanel
+---@param panel NoobQuestNavSettingsPanel
 ---@param height number
 ---@return number
 local function Next(panel, height)
@@ -69,7 +69,7 @@ local function Next(panel, height)
 end
 
 -- Keep canvas rows in order so a width change can remeasure wrapped headings and move every later row together.
----@param panel ForeverSettingsPanel
+---@param panel NoobQuestNavSettingsPanel
 local function Layout(panel)
 	panel.settingsRowY = nil
 	for _, row in ipairs(panel.settingsRows or {}) do
@@ -85,7 +85,7 @@ local function Layout(panel)
 	end
 end
 
----@param panel ForeverSettingsPanel
+---@param panel NoobQuestNavSettingsPanel
 ---@param widget Region
 ---@param x number
 ---@param height number
@@ -103,13 +103,13 @@ end
 ---@param name string
 ---@param build fun(panel: Frame, page: table)
 ---@param L? table<string, string> the calling addon's phrases, used for this page's labels and tooltips
----@param safeCall? ForeverSafeCall the addon's SafeCall for its own rows
+---@param safeCall? NoobQuestNavSafeCall the addon's SafeCall for its own rows
 ---@return table?, Frame?
 function Page.Register(name, build, L, safeCall)
 	if not Settings or not Settings.RegisterCanvasLayoutCategory then
 		return nil
 	end
-	local panel = CreateFrame("Frame") --[[@as ForeverSettingsPanel]]
+	local panel = CreateFrame("Frame") --[[@as NoobQuestNavSettingsPanel]]
 	panel.foreverL = L
 	panel.foreverSafeCall = type(safeCall) == "function" and safeCall or false
 	panel.name = Text(panel, name)
@@ -148,16 +148,16 @@ end
 
 -- The native settings heading is 45 units tall with a 16-unit top inset. Keep that rhythm, expanding for wrapped
 -- consumer phrases so the next row always clears the title. The template owns its font, tooltip and narration.
----@class ForeverSettingsHeader : Frame
+---@class NoobQuestNavSettingsHeader : Frame
 ---@field Title FontString
----@field Init fun(self: ForeverSettingsHeader, initializer: table)
+---@field Init fun(self: NoobQuestNavSettingsHeader, initializer: table)
 
----@param panel ForeverSettingsPanel
+---@param panel NoobQuestNavSettingsPanel
 ---@param label string a phrase, read through the page's L
 ---@param tooltip? string a phrase, read through the page's L
----@return ForeverSettingsHeader
+---@return NoobQuestNavSettingsHeader
 function Page.AddHeader(panel, label, tooltip)
-	local header = CreateFrame("Frame", nil, panel, "SettingsListSectionHeaderTemplate") --[[@as ForeverSettingsHeader]]
+	local header = CreateFrame("Frame", nil, panel, "SettingsListSectionHeaderTemplate") --[[@as NoobQuestNavSettingsHeader]]
 	Place(panel, header, 9, 45, true)
 	header:Init(CreateSettingsListSectionHeaderInitializer(Text(panel, label), tooltip and Text(panel, tooltip)))
 	header.Title:SetPoint("TOPRIGHT", header, "TOPRIGHT", 0, -16)
@@ -167,7 +167,7 @@ end
 
 -- A tick box that reads `get()` when it is drawn and writes `set(checked)` when the player changes it. The setter is
 -- where an addon refreshes whatever the setting affects; this file never calls back into the addon.
----@param panel ForeverSettingsPanel
+---@param panel NoobQuestNavSettingsPanel
 ---@param label string a phrase, read through the page's L
 ---@param get fun(): boolean?
 ---@param set fun(checked: boolean)
@@ -191,7 +191,7 @@ function Page.AddCheck(panel, label, get, set, tooltip)
 end
 
 -- A slider with its own label above it; `get()` is the saved value, `set(value)` writes it.
----@param panel ForeverSettingsPanel
+---@param panel NoobQuestNavSettingsPanel
 ---@param label string a phrase, read through the page's L
 ---@param get fun(): number?
 ---@param set fun(value: number)
@@ -222,7 +222,7 @@ function Page.AddSlider(panel, label, get, set, minimum, maximum, step, tooltip)
 end
 
 -- A button that runs `callback`; the addon does whatever it does behind it.
----@param panel ForeverSettingsPanel
+---@param panel NoobQuestNavSettingsPanel
 ---@param label string a phrase, read through the page's L
 ---@param callback fun()
 ---@param tooltip? string a phrase, read through the page's L
@@ -245,7 +245,7 @@ end
 -- SettingsSections.RegisterTrackerAttach puts in a native list (#910). It ticks itself again when a drag or another
 -- addon's row changes the choice.
 -- Like the native row, it shows nothing while an older adopted tracker is drawing, and a panel gets one tick box.
----@param panel ForeverSettingsPanel
+---@param panel NoobQuestNavSettingsPanel
 ---@return CheckButton?
 function Page.AddTrackerAttach(panel)
 	local host = ns.TrackerHost

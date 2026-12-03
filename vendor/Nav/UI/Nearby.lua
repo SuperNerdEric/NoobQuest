@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@type string, SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@type string, SPFNamespace
 local _, ns = ...
 
 if ns.broken then
@@ -54,7 +54,7 @@ local function Notify()
 end
 
 -- Case-folded matching for the panel's search box: plain substring, never a keyword list.
-local Fold = ForeverCore.Text.Fold
+local Fold = NoobQuestNavCore.Text.Fold
 
 local function Contains(folded, query)
 	return query == "" or folded:find(query, 1, true) ~= nil
@@ -671,7 +671,7 @@ local function OpenServices()
 		return
 	end
 	if ns.OpenWorldMap() then
-		ForeverCore.QuestLogTabs.Select("services")
+		NoobQuestNavCore.QuestLogTabs.Select("services")
 	end
 end
 
@@ -910,6 +910,7 @@ end
 ROLES.OnTeachableChanged = RefreshClass
 
 ns.Init(function()
+	do return end   -- NoobQuest: no Nearby services menu entry or slash word
 	ns.ModifyMenu("MENU_WORLD_MAP_TRACKING", "nearby", AddTrackingEntry)
 	ns.ModifyMenu("MENU_MINIMAP_TRACKING", "nearby", AddTrackingEntry)
 	SLASH_SPFNEAR1 = "/spfnear"
@@ -929,4 +930,4 @@ ns.Init(function()
 	end
 end)
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

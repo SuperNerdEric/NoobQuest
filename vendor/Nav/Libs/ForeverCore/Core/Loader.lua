@@ -1,4 +1,4 @@
--- ForeverCoreLoader, schema 1: the one registry every embedded ForeverCore copy in a client shares. A consumer's
+-- NoobQuestNavCoreLoader, schema 1: the one registry every embedded NoobQuestNavCore copy in a client shares. A consumer's
 -- Begin.lua calls Begin(folder, build, digest, chunks), its wrapped files call copy:Define(function(...) ... end), and
 -- its End.lua calls copy:Seal(). Registration and definition run no runtime code. At PLAYER_LOGIN the loader elects the
 -- highest sealed build, including standalone, and runs only that copy's chunks into a fresh namespace, and publishes
@@ -7,10 +7,10 @@
 -- activation reached in combat lockdown waits for PLAYER_REGEN_ENABLED. Trace() records which path ran.
 --
 -- Schema 1 is immutable: its methods and their meaning never change. A later schema is a new global name
--- (ForeverCoreLoader2), never an upgrade of this table. The first copy to load owns the registry for the session; a
+-- (NoobQuestNavCoreLoader2), never an upgrade of this table. The first copy to load owns the registry for the session; a
 -- newer revision of this file that loads second supervises an older one from outside (Supervise below).
 local SCHEMA = 1
--- Revision 1 (ForeverCore 1.15.0) activated only at PLAYER_LOGIN and had no Trace, Seen or WorldEntry.
+-- Revision 1 (NoobQuestNavCore 1.15.0) activated only at PLAYER_LOGIN and had no Trace, Seen or WorldEntry.
 local REVISION = 2
 local TRACE_LIMIT = 200
 
@@ -29,7 +29,7 @@ end
 local function InstalledVersion()
 	local addons = rawget(_G, "C_AddOns")
 	if type(addons) == "table" and type(addons.GetAddOnMetadata) == "function" then
-		local ok, version = pcall(addons.GetAddOnMetadata, "ForeverCore", "Version")
+		local ok, version = pcall(addons.GetAddOnMetadata, "NoobQuestNavCore", "Version")
 		if ok and type(version) == "string" then
 			return version
 		end
@@ -39,26 +39,26 @@ end
 -- The notice in every shipped locale (WFA-34). The loader runs before any runtime's Locales, so it carries its own
 -- line. The first %s is the installed standalone's version, the second the newest embedded one.
 local OUTDATED = {
-	enUS = "ForeverCore %s is older than the ForeverCore %s your addons include. Update ForeverCore, or delete the "
-		.. "ForeverCore folder in Interface/AddOns: your addons carry their own copy.",
-	deDE = "ForeverCore %s ist älter als das ForeverCore %s, das deine Addons enthalten. Aktualisiere ForeverCore "
-		.. "oder lösche den Ordner ForeverCore in Interface/AddOns: deine Addons bringen ihre eigene Kopie mit.", -- mt
-	esES = "ForeverCore %s es más antiguo que el ForeverCore %s que incluyen tus addons. Actualiza ForeverCore o "
-		.. "borra la carpeta ForeverCore de Interface/AddOns: tus addons llevan su propia copia.", -- mt
-	esMX = "ForeverCore %s es más antiguo que el ForeverCore %s que incluyen tus addons. Actualiza ForeverCore o "
-		.. "borra la carpeta ForeverCore de Interface/AddOns: tus addons traen su propia copia.", -- mt
-	frFR = "ForeverCore %s est plus ancien que le ForeverCore %s inclus dans vos addons. Mettez à jour ForeverCore "
-		.. "ou supprimez le dossier ForeverCore dans Interface/AddOns : vos addons ont leur propre copie.", -- mt
-	koKR = "ForeverCore %s 버전이 애드온에 포함된 ForeverCore %s보다 오래되었습니다. ForeverCore를 업데이트하거나 "
-		.. "Interface/AddOns 폴더 안의 ForeverCore 폴더를 삭제하세요. 애드온에 자체 사본이 들어 있습니다.", -- mt
-	ptBR = "O ForeverCore %s é mais antigo que o ForeverCore %s incluído nos seus addons. Atualize o ForeverCore "
-		.. "ou apague a pasta ForeverCore em Interface/AddOns: seus addons trazem a própria cópia.", -- mt
-	ruRU = "ForeverCore %s старее, чем ForeverCore %s в ваших аддонах. Обновите ForeverCore или удалите папку "
-		.. "ForeverCore в Interface/AddOns: в ваших аддонах есть своя копия.", -- mt
-	zhCN = "ForeverCore %s 比你的插件所含的 ForeverCore %s 旧。请更新 ForeverCore，"
-		.. "或删除 Interface/AddOns 中的 ForeverCore 文件夹：你的插件自带一份副本。", -- mt
-	zhTW = "ForeverCore %s 比你的插件所含的 ForeverCore %s 舊。請更新 ForeverCore，"
-		.. "或刪除 Interface/AddOns 中的 ForeverCore 資料夾：你的插件自帶一份副本。", -- mt
+	enUS = "NoobQuestNavCore %s is older than the NoobQuestNavCore %s your addons include. Update NoobQuestNavCore, or delete the "
+		.. "NoobQuestNavCore folder in Interface/AddOns: your addons carry their own copy.",
+	deDE = "NoobQuestNavCore %s ist älter als das NoobQuestNavCore %s, das deine Addons enthalten. Aktualisiere NoobQuestNavCore "
+		.. "oder lösche den Ordner NoobQuestNavCore in Interface/AddOns: deine Addons bringen ihre eigene Kopie mit.", -- mt
+	esES = "NoobQuestNavCore %s es más antiguo que el NoobQuestNavCore %s que incluyen tus addons. Actualiza NoobQuestNavCore o "
+		.. "borra la carpeta NoobQuestNavCore de Interface/AddOns: tus addons llevan su propia copia.", -- mt
+	esMX = "NoobQuestNavCore %s es más antiguo que el NoobQuestNavCore %s que incluyen tus addons. Actualiza NoobQuestNavCore o "
+		.. "borra la carpeta NoobQuestNavCore de Interface/AddOns: tus addons traen su propia copia.", -- mt
+	frFR = "NoobQuestNavCore %s est plus ancien que le NoobQuestNavCore %s inclus dans vos addons. Mettez à jour NoobQuestNavCore "
+		.. "ou supprimez le dossier NoobQuestNavCore dans Interface/AddOns : vos addons ont leur propre copie.", -- mt
+	koKR = "NoobQuestNavCore %s 버전이 애드온에 포함된 NoobQuestNavCore %s보다 오래되었습니다. NoobQuestNavCore를 업데이트하거나 "
+		.. "Interface/AddOns 폴더 안의 NoobQuestNavCore 폴더를 삭제하세요. 애드온에 자체 사본이 들어 있습니다.", -- mt
+	ptBR = "O NoobQuestNavCore %s é mais antigo que o NoobQuestNavCore %s incluído nos seus addons. Atualize o NoobQuestNavCore "
+		.. "ou apague a pasta NoobQuestNavCore em Interface/AddOns: seus addons trazem a própria cópia.", -- mt
+	ruRU = "NoobQuestNavCore %s старее, чем NoobQuestNavCore %s в ваших аддонах. Обновите NoobQuestNavCore или удалите папку "
+		.. "NoobQuestNavCore в Interface/AddOns: в ваших аддонах есть своя копия.", -- mt
+	zhCN = "NoobQuestNavCore %s 比你的插件所含的 NoobQuestNavCore %s 旧。请更新 NoobQuestNavCore，"
+		.. "或删除 Interface/AddOns 中的 NoobQuestNavCore 文件夹：你的插件自带一份副本。", -- mt
+	zhTW = "NoobQuestNavCore %s 比你的插件所含的 NoobQuestNavCore %s 舊。請更新 NoobQuestNavCore，"
+		.. "或刪除 Interface/AddOns 中的 NoobQuestNavCore 資料夾：你的插件自帶一份副本。", -- mt
 }
 
 local function OutdatedText(version, newest)
@@ -119,11 +119,11 @@ local function ShowNotice(text)
 end
 
 -- A player may keep an older standalone on purpose, so the notice shows once per installed standalone version. The
--- version it was shown for is kept in that standalone's own saved table (ForeverCoreDB, loaded before the world
+-- version it was shown for is kept in that standalone's own saved table (NoobQuestNavCoreDB, loaded before the world
 -- entry), which exists whenever this notice can apply. Loader.Warning and the startup report keep the line.
 local NOTICE_KEY = "outdatedNoticeVersion"
 local function NoticeOnce(version, text)
-	local db = rawget(_G, "ForeverCoreDB")
+	local db = rawget(_G, "NoobQuestNavCoreDB")
 	local key = tostring(version or "?")
 	if type(db) == "table" then
 		if db[NOTICE_KEY] == key then
@@ -230,7 +230,7 @@ local function Supervise(old)
 	end
 end
 
-local existing = rawget(_G, "ForeverCoreLoader")
+local existing = rawget(_G, "NoobQuestNavCoreLoader")
 if existing ~= nil then
 	if type(existing) == "table" and existing.schema == SCHEMA and (existing.revision or 1) < REVISION then
 		Supervise(existing)
@@ -239,7 +239,7 @@ if existing ~= nil then
 end
 
 local Loader = { schema = SCHEMA, revision = REVISION }
-_G.ForeverCoreLoader = Loader
+_G.NoobQuestNavCoreLoader = Loader
 
 local state = {
 	activated = false,
@@ -290,7 +290,7 @@ end
 -- An embedded copy lives under the consumer's Libs folder. The standalone participant keeps the top-level addon
 -- layout its TOC and media already use, so its root is the addon folder itself.
 local function Root(folder)
-	if folder == "ForeverCore" then
+	if folder == "NoobQuestNavCore" then
 		return "Interface\\AddOns\\ForeverCore"
 	end
 	return "Interface\\AddOns\\" .. folder .. "\\Libs\\ForeverCore"
@@ -330,7 +330,7 @@ local function NextFrame(callback)
 	end
 end
 
--- A session that cannot run ForeverCore says why once, through the client's error handler (BugSack, the script error
+-- A session that cannot run NoobQuestNavCore says why once, through the client's error handler (BugSack, the script error
 -- display), so each consumer's own ready step can stay quiet instead of repeating a generic failure.
 local function ReportFailure()
 	if state.failureReported or state.error == nil then
@@ -339,7 +339,7 @@ local function ReportFailure()
 	state.failureReported = true
 	local handler = type(geterrorhandler) == "function" and geterrorhandler() or nil
 	if type(handler) == "function" then
-		pcall(handler, "ForeverCore: " .. state.error)
+		pcall(handler, "NoobQuestNavCore: " .. state.error)
 	end
 end
 
@@ -353,7 +353,7 @@ local function CallLogin()
 	local login = state.namespace.Login
 	if type(login) ~= "function" then
 		state.loginError = state.loginError
-			or ("ForeverCore copy " .. state.namespace.folder .. " published no namespace Login")
+			or ("NoobQuestNavCore copy " .. state.namespace.folder .. " published no namespace Login")
 		return false, state.loginError
 	end
 	return Protected("loginError", login)
@@ -370,7 +370,7 @@ local function ShowWarning()
 	end
 	state.warningShown = true
 	local shown = NoticeOnce(state.selection and state.selection.version, state.warning)
-	Trace("notice", "ForeverCore", shown and "shown" or "already shown for this version")
+	Trace("notice", "NoobQuestNavCore", shown and "shown" or "already shown for this version")
 end
 
 -- Logged in means PLAYER_LOGIN has fired in this session, whether this loader saw it or the client says so. A copy
@@ -600,10 +600,10 @@ local function Rejected(folder, reason, build, digest)
 	}, { __index = methods })
 end
 
--- A legacy table is any ForeverCore that predates this loader schema. It is adopted as it is, never neutralised:
+-- A legacy table is any NoobQuestNavCore that predates this loader schema. It is adopted as it is, never neutralised:
 -- its hooks and named frames cannot be undone, so a second runtime must not start beside it.
 local function LegacyCore()
-	local core = rawget(_G, "ForeverCore")
+	local core = rawget(_G, "NoobQuestNavCore")
 	if type(core) == "table" and core.loaderSchema ~= SCHEMA then
 		return core
 	end
@@ -631,7 +631,7 @@ function CheckLegacyAge()
 	end
 	selection.newest = newest
 	state.warning = OutdatedText(selection.version, newest)
-	Trace("legacy", "ForeverCore", "older than embedded " .. BuildVersion(newest))
+	Trace("legacy", "NoobQuestNavCore", "older than embedded " .. BuildVersion(newest))
 	ShowWarning()
 end
 
@@ -673,7 +673,7 @@ local function RunReady()
 end
 
 -- Runs the winner's chunks into one fresh namespace. Only this function may set the global facade, and only once.
--- Each wrapped file is called with the same varargs the standalone main chunk sees: the fixed identity "ForeverCore",
+-- Each wrapped file is called with the same varargs the standalone main chunk sees: the fixed identity "NoobQuestNavCore",
 -- then the namespace. The namespace carries its mode before the first chunk and the runtime's explicit Start runs
 -- before anything is published, so a failed Start leaves no facade. Defining the runtime creates no frame, event or
 -- hook (tests/embedded_loader_spec.lua checks every core file), so a copy refused here leaves the client untouched.
@@ -681,46 +681,46 @@ local function Boot(copy)
 	local namespace = { folder = copy.folder, root = copy.root, copy = copy }
 	namespace.mode = copy.standalone and "standalone" or "elected"
 	for index = 1, #copy.chunks do
-		copy.chunks[index]("ForeverCore", namespace)
+		copy.chunks[index]("NoobQuestNavCore", namespace)
 	end
 	local start = namespace.Start
 	if type(start) ~= "function" then
-		error("ForeverCore copy " .. copy.folder .. " published no namespace Start", 0)
+		error("NoobQuestNavCore copy " .. copy.folder .. " published no namespace Start", 0)
 	end
 	if type(namespace.Login) ~= "function" then
-		error("ForeverCore copy " .. copy.folder .. " published no namespace Login", 0)
+		error("NoobQuestNavCore copy " .. copy.folder .. " published no namespace Login", 0)
 	end
-	local facade = namespace.ForeverCore
+	local facade = namespace.NoobQuestNavCore
 	if type(facade) ~= "table" then
-		error("ForeverCore copy " .. copy.folder .. " published no namespace facade", 0)
+		error("NoobQuestNavCore copy " .. copy.folder .. " published no namespace facade", 0)
 	end
 	if not ServesConsumers(facade) then
-		error("ForeverCore copy " .. copy.folder .. " published a facade the consumers cannot use", 0)
+		error("NoobQuestNavCore copy " .. copy.folder .. " published a facade the consumers cannot use", 0)
 	end
 	-- The copy's End.lua names its own tracker line template, which every consumer's ready step draws with.
 	if type(facade.TrackerLine.template) ~= "string" then
-		error("ForeverCore copy " .. copy.folder .. " published no tracker line template", 0)
+		error("NoobQuestNavCore copy " .. copy.folder .. " published no tracker line template", 0)
 	end
 	if facade.loaderSchema ~= nil and facade.loaderSchema ~= SCHEMA then
-		error("ForeverCore copy " .. copy.folder .. " published an incompatible loader schema", 0)
+		error("NoobQuestNavCore copy " .. copy.folder .. " published an incompatible loader schema", 0)
 	end
 	if facade.build ~= nil and facade.build ~= copy.build then
-		error("ForeverCore copy " .. copy.folder .. " published a build that is not the sealed build", 0)
+		error("NoobQuestNavCore copy " .. copy.folder .. " published a build that is not the sealed build", 0)
 	end
-	local published = rawget(_G, "ForeverCore")
+	local published = rawget(_G, "NoobQuestNavCore")
 	if published ~= nil and published ~= facade then
-		error("ForeverCore copy " .. copy.folder .. " found another ForeverCore already published", 0)
+		error("NoobQuestNavCore copy " .. copy.folder .. " found another NoobQuestNavCore already published", 0)
 	end
 	start()
-	if namespace.ForeverCore ~= facade then
-		error("ForeverCore copy " .. copy.folder .. " replaced its facade during Start", 0)
+	if namespace.NoobQuestNavCore ~= facade then
+		error("NoobQuestNavCore copy " .. copy.folder .. " replaced its facade during Start", 0)
 	end
-	published = rawget(_G, "ForeverCore")
+	published = rawget(_G, "NoobQuestNavCore")
 	if published ~= nil and published ~= facade then
-		error("ForeverCore copy " .. copy.folder .. " found another ForeverCore already published", 0)
+		error("NoobQuestNavCore copy " .. copy.folder .. " found another NoobQuestNavCore already published", 0)
 	end
 	if published == nil then
-		_G.ForeverCore = facade
+		_G.NoobQuestNavCore = facade
 	end
 	if facade.loaderSchema == nil then
 		facade.loaderSchema = SCHEMA
@@ -790,17 +790,17 @@ function Loader.Activate()
 		state.legacy = legacy
 		local version = InstalledVersion()
 		if not ServesConsumers(legacy) then
-			state.error = "the installed ForeverCore "
+			state.error = "the installed NoobQuestNavCore "
 				.. tostring(version or "standalone")
 				.. " is too old for the embedded copies; update or disable it"
-			Trace("legacy", "ForeverCore", "incompatible " .. tostring(version))
+			Trace("legacy", "NoobQuestNavCore", "incompatible " .. tostring(version))
 			ReportFailure()
 			RunReady()
 			return nil
 		end
 		state.facade = legacy
 		state.selection = { mode = "legacy", core = legacy, version = version, build = VersionBuild(version) }
-		Trace("legacy", "ForeverCore", version)
+		Trace("legacy", "NoobQuestNavCore", version)
 		CheckLegacyAge()
 		RunReady()
 		return legacy
@@ -817,13 +817,13 @@ function Loader.Activate()
 	if chosen == nil then
 		if state.conflict ~= nil then
 			state.activated = true
-			state.error = "conflicting ForeverCore copies at build " .. state.conflict
+			state.error = "conflicting NoobQuestNavCore copies at build " .. state.conflict
 			Trace("boot", nil, state.error)
 			ReportFailure()
 			RunReady()
 			return nil
 		end
-		state.error = "no sealed ForeverCore copy"
+		state.error = "no sealed NoobQuestNavCore copy"
 		Trace("boot", nil, state.error .. "; waiting for a sealed copy")
 		return nil
 	end
@@ -889,7 +889,7 @@ function Loader.Begin(folder, build, digest, chunks)
 		root = Root(folder),
 		chunks = {},
 		sealed = false,
-		standalone = folder == "ForeverCore",
+		standalone = folder == "NoobQuestNavCore",
 	}, { __index = methods })
 	state.byFolder[folder] = copy
 	state.candidates[#state.candidates + 1] = copy
@@ -903,7 +903,7 @@ end
 -- the callbacks already waiting. One callback's error is reported and recorded without stopping the next.
 function Loader.OnReady(callback)
 	if type(callback) ~= "function" then
-		error("ForeverCoreLoader.OnReady: function expected", 2)
+		error("NoobQuestNavCoreLoader.OnReady: function expected", 2)
 	end
 	if state.activated and not state.booting and not state.readyRunning then
 		return CallReady(callback)

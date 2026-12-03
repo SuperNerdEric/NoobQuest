@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) -- Machine translated (2026-10-16); corrections welcome: https://github.com/cjber/shortest-path-forever/issues/new?template=translation.yml
+local NoobQuestNavCoreHostChunk = function(...) -- Machine translated (2026-10-16); corrections welcome: https://github.com/cjber/shortest-path-forever/issues/new?template=translation.yml
 local _, ns = ...
 if GetLocale() ~= "ptBR" then
 	return
@@ -13,8 +13,8 @@ L["%s (new flight path)"] = "%s (nova rota de voo)"
 L["%s (turn in)"] = "%s (entregar)"
 L["%s could be %s."] = "%s pode ser %s."
 L["%s could not start. Reinstall %s to fix this."] = "%s não pôde iniciar. Reinstale %s para corrigir isto." -- mt
-L["%s needs ForeverCore. Install it from CurseForge, or choose Reinstall on ForeverCore in the CurseForge app."] =
-	"%s precisa do ForeverCore. Instale-o pelo CurseForge ou escolha Reinstalar no ForeverCore no aplicativo CurseForge." -- mt
+L["%s needs NoobQuestNavCore. Install it from CurseForge, or choose Reinstall on NoobQuestNavCore in the CurseForge app."] =
+	"%s precisa do NoobQuestNavCore. Instale-o pelo CurseForge ou escolha Reinstalar no NoobQuestNavCore no aplicativo CurseForge." -- mt
 L["%s landing"] = "plataforma %s"
 L["%s pier"] = "cais %s"
 L["%s station"] = "estação %s"
@@ -25,10 +25,10 @@ L["%s, %s"] = "%s, %s"
 L["%s, then %s"] = "%s, depois %s"
 L["%s: %s are out of date. Update them to fix this."] = "%s: %s estão desatualizados. Atualize-os para corrigir isto." -- mt
 L["%s: %s is out of date. Update it to fix this."] = "%s: %s está desatualizado. Atualize-o para corrigir isto." -- mt
-L["%s: ForeverCore is turned off. Enable it in the AddOns list to fix this."] =
-	"%s: o ForeverCore está desativado. Ative-o na lista de AddOns para corrigir isso." -- mt
-L["%s: the installed ForeverCore is another addon (%s). Remove it and install ForeverCore from CurseForge."] =
-	"%s: o ForeverCore instalado é outro AddOn (%s). Remova-o e instale o ForeverCore pelo CurseForge." -- mt
+L["%s: NoobQuestNavCore is turned off. Enable it in the AddOns list to fix this."] =
+	"%s: o NoobQuestNavCore está desativado. Ative-o na lista de AddOns para corrigir isso." -- mt
+L["%s: the installed NoobQuestNavCore is another addon (%s). Remove it and install NoobQuestNavCore from CurseForge."] =
+	"%s: o NoobQuestNavCore instalado é outro AddOn (%s). Remova-o e instale o NoobQuestNavCore pelo CurseForge." -- mt
 L["/way [zone] x y [title], with x and y from 0 to 100."] = "/way [zona] x y [título], com x e y de 0 a 100."
 L["/way reset all, away, <zone> or not <zone>"] = "/way reset all, away, <zona> ou not <zona>"
 L["Adventure Guide couldn't start that just now. Choose it again from its guide."] =
@@ -664,4 +664,4 @@ L["Plan journeys to Mountbound's current guide step."] = "Planeja viagens até a
 L["Mountbound"] = "Mountbound" -- mt
 L["The Shaper's Terrace."] = "The Shaper's Terrace." -- mt
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

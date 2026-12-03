@@ -1,6 +1,6 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(_, ns)
+host.NoobQuestNavCoreCopy:Define(function(_, ns)
 ns.TrackerLine.template = "NoobQuestNav_ForeverCore_ForeverTrackerInteractiveLineTemplate"
 end)
-local sealed, reason = host.ForeverCoreCopy:Seal()
+local sealed, reason = host.NoobQuestNavCoreCopy:Seal()
 assert(sealed or reason == "late", reason)

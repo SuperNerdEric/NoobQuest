@@ -1,6 +1,6 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
----@type string, ForeverTrackerNamespace
+host.NoobQuestNavCoreCopy:Define(function(...)
+---@type string, NoobQuestNavTrackerNamespace
 local _, ns = ...
 
 -- Section order for the shared objective-tracker column. A section with a uiOrder keeps that order; a companion addon's
@@ -12,7 +12,7 @@ local attached = 0
 local TrackerOrder = {}
 
 ---Orders `modules` in place for the layout pass.
----@param modules ForeverTrackerModule[]
+---@param modules NoobQuestNavTrackerModule[]
 function TrackerOrder.Sort(modules)
 	for _, module in ipairs(modules) do
 		if not ranks[module] then
@@ -32,6 +32,6 @@ function TrackerOrder.Sort(modules)
 	end)
 end
 
-ns.TrackerOrder = TrackerOrder --[[@as ForeverTrackerOrderAPI]]
+ns.TrackerOrder = TrackerOrder --[[@as NoobQuestNavTrackerOrderAPI]]
 
 end)

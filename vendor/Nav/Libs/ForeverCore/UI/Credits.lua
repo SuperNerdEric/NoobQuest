@@ -1,6 +1,6 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
----@type string, ForeverCreditsNamespace
+host.NoobQuestNavCoreCopy:Define(function(...)
+---@type string, NoobQuestNavCreditsNamespace
 local _, ns = ...
 
 -- The players behind the Forever addons, in one place in the game. Each addon ships a `Data/Credits.lua`, generated
@@ -9,68 +9,68 @@ local _, ns = ...
 -- Nothing here is protected, hooks Blizzard code or runs in combat: a credit is a string, and the window is made of
 -- the client's own templates. The addon's author is never listed (WFA-33).
 
----@class ForeverCreditEntry
+---@class NoobQuestNavCreditEntry
 ---@field name string
 ---@field what string what the player did, in one line
 
----@class ForeverCreditsData
----@field players? ForeverCreditEntry[]
----@field inspired? ForeverCreditEntry[]
+---@class NoobQuestNavCreditsData
+---@field players? NoobQuestNavCreditEntry[]
+---@field inspired? NoobQuestNavCreditEntry[]
 
----@class ForeverCreditHelped
+---@class NoobQuestNavCreditHelped
 ---@field addon string the addon's title
 ---@field what string what the player did for that addon, in one line
 
----@class ForeverCreditRow
+---@class NoobQuestNavCreditRow
 ---@field name string
----@field helped ForeverCreditHelped[] every contribution, in registration order
+---@field helped NoobQuestNavCreditHelped[] every contribution, in registration order
 ---@field count integer how many rows carry this name across the shown addons
 
----@class ForeverCreditsRecord
+---@class NoobQuestNavCreditsRecord
 ---@field title string
----@field players ForeverCreditEntry[]
----@field inspired ForeverCreditEntry[]
+---@field players NoobQuestNavCreditEntry[]
+---@field inspired NoobQuestNavCreditEntry[]
 
----@alias ForeverCreditsMenuGenerator fun(owner: Region, root: ForeverMenuDescription)
+---@alias NoobQuestNavCreditsMenuGenerator fun(owner: Region, root: NoobQuestNavMenuDescription)
 
----@class ForeverCreditsNamespace
+---@class NoobQuestNavCreditsNamespace
 ---@field L? table<string, string>
----@field SafeCall? ForeverSafeCall
----@field ContextMenu? fun(owner: Region, generator: ForeverCreditsMenuGenerator): ForeverMenuDescription?
----@field CreditsPage? ForeverCreditsAPI
+---@field SafeCall? NoobQuestNavSafeCall
+---@field ContextMenu? fun(owner: Region, generator: NoobQuestNavCreditsMenuGenerator): NoobQuestNavMenuDescription?
+---@field CreditsPage? NoobQuestNavCreditsAPI
 
----@class ForeverCreditsRowWidget
+---@class NoobQuestNavCreditsRowWidget
 ---@field holder Frame
 ---@field name FontString
 ---@field count FontString
 ---@field detail FontString
----@field row? ForeverCreditRow
+---@field row? NoobQuestNavCreditRow
 
----@class ForeverCreditsDropdown : Button
----@field OpenMenu fun(self: ForeverCreditsDropdown)
+---@class NoobQuestNavCreditsDropdown : Button
+---@field OpenMenu fun(self: NoobQuestNavCreditsDropdown)
 
----@class ForeverCreditsWindow : Frame
----@field SetTitle fun(self: ForeverCreditsWindow, title: string)
----@field GetPortrait fun(self: ForeverCreditsWindow): Texture
+---@class NoobQuestNavCreditsWindow : Frame
+---@field SetTitle fun(self: NoobQuestNavCreditsWindow, title: string)
+---@field GetPortrait fun(self: NoobQuestNavCreditsWindow): Texture
 ---@field contents Frame
 ---@field subtitle FontString
 ---@field inset Frame
 ---@field headers FontString[]
----@field rows ForeverCreditsRowWidget[]
----@field filterDropdown ForeverCreditsDropdown
+---@field rows NoobQuestNavCreditsRowWidget[]
+---@field filterDropdown NoobQuestNavCreditsDropdown
 ---@field emptyText? FontString
 ---@field rendered? boolean
 
----@class ForeverCreditsAPI
+---@class NoobQuestNavCreditsAPI
 ---@field minor integer raised with each member the module adds
----@field Register fun(addonTitle: string, data: ForeverCreditsData?): boolean
+---@field Register fun(addonTitle: string, data: NoobQuestNavCreditsData?): boolean
 ---@field Line fun(addonTitle: string): string?
----@field Players fun(): ForeverCreditRow[]
----@field Inspired fun(): ForeverCreditRow[]
+---@field Players fun(): NoobQuestNavCreditRow[]
+---@field Inspired fun(): NoobQuestNavCreditRow[]
 ---@field Open fun(addonTitle?: string): boolean
 ---@field Toggle fun()
 ---@field IsShown fun(): boolean
----@field window? ForeverCreditsWindow the Thanks window once it is built
+---@field window? NoobQuestNavCreditsWindow the Thanks window once it is built
 local credits = { minor = 1 }
 local Build, Refresh, SetFilter
 
@@ -113,11 +113,11 @@ local DROPDOWN_TOP = 74
 local MENU_EXTENT = 400
 local DROPDOWN_TEMPLATE = "WowStyle1DropdownTemplate"
 local ICON = "Interface\\Icons\\INV_Misc_Note_01"
-local FRAME_NAME = "ForeverCreditsFrame"
+local FRAME_NAME = "NoobQuestNavCreditsFrame"
 
----@type ForeverCreditsRecord[]
+---@type NoobQuestNavCreditsRecord[]
 local records = {}
----@type table<string, ForeverCreditsRecord>
+---@type table<string, NoobQuestNavCreditsRecord>
 local byTitle = {}
 -- The addon whose rows the page shows, in registration order; nil is every addon.
 ---@type string?
@@ -138,7 +138,7 @@ end
 
 -- One generated list, as core keeps it: a name and what the player did, with anything malformed left out.
 ---@param list any
----@return ForeverCreditEntry[]
+---@return NoobQuestNavCreditEntry[]
 local function Entries(list)
 	local entries = {}
 	if type(list) ~= "table" then
@@ -159,7 +159,7 @@ end
 -- Read one addon's table without letting a broken one reach its caller. A table that is not there is no credits.
 ---@param title string
 ---@param data any
----@return ForeverCreditsRecord?
+---@return NoobQuestNavCreditsRecord?
 local function Record(title, data)
 	local ok, players, inspired = pcall(function()
 		return Entries(data and data.players), Entries(data and data.inspired)
@@ -173,7 +173,7 @@ end
 -- Add one addon's credits. The title is the addon's own name, as its players see it; the same title replaces its
 -- earlier list rather than appearing twice. Returns false for a title that is not a non-empty string.
 ---@param addonTitle string
----@param data ForeverCreditsData?
+---@param data NoobQuestNavCreditsData?
 ---@return boolean
 function credits.Register(addonTitle, data)
 	local title = Text(addonTitle)
@@ -208,7 +208,7 @@ function credits.Register(addonTitle, data)
 end
 
 -- Players rank by how many contributions they gave, then by name; an exact-name tie cannot leave a list unstable.
----@param rows ForeverCreditRow[]
+---@param rows NoobQuestNavCreditRow[]
 local function SortPlayers(rows)
 	table.sort(rows, function(left, right)
 		if left.count ~= right.count then
@@ -223,7 +223,7 @@ local function SortPlayers(rows)
 end
 
 -- Inspired projects stay alphabetical, as a project has no contributions to rank.
----@param rows ForeverCreditRow[]
+---@param rows NoobQuestNavCreditRow[]
 local function SortNames(rows)
 	table.sort(rows, function(left, right)
 		local a, b = left.name:lower(), right.name:lower()
@@ -237,7 +237,7 @@ end
 -- Merge the named list across every registered addon, one row per exact player name. Every row the tables carry is
 -- one contribution, so a player credited five times keeps five lines and a count of five.
 ---@param field "players"|"inspired"
----@return ForeverCreditRow[]
+---@return NoobQuestNavCreditRow[]
 local function Merge(field)
 	local rows, index = {}, {}
 	for _, record in ipairs(records) do
@@ -261,13 +261,13 @@ local function Merge(field)
 end
 
 -- Every player once, with the addons they helped.
----@return ForeverCreditRow[]
+---@return NoobQuestNavCreditRow[]
 function credits.Players()
 	return Merge("players")
 end
 
 -- Every inspired project once, with the addons that credit it.
----@return ForeverCreditRow[]
+---@return NoobQuestNavCreditRow[]
 function credits.Inspired()
 	return Merge("inspired")
 end
@@ -315,7 +315,7 @@ function credits.Line(addonTitle)
 end
 
 -- The addons a row credits, in registration order, or only one when the page is filtered to it.
----@param row ForeverCreditRow
+---@param row NoobQuestNavCreditRow
 ---@return string
 local function AddonList(row)
 	local L = Strings()
@@ -330,7 +330,7 @@ local function AddonList(row)
 end
 
 -- What a row says after the player's name: the addon list, or that addon's own lines when the page is filtered.
----@param row ForeverCreditRow
+---@param row NoobQuestNavCreditRow
 ---@return string
 local function Detail(row)
 	if filterTitle then
@@ -348,7 +348,7 @@ end
 
 -- A player's contributions grouped by the exact words they gave, in registration order: one sentence is one line
 -- however many addons wrote it, and an addon is named once per sentence rather than once per contribution.
----@param helped ForeverCreditHelped[]
+---@param helped NoobQuestNavCreditHelped[]
 ---@return { addons: string[], what: string }[]
 local function GroupedLines(helped)
 	local groups, byWhat, seen = {}, {}, {}
@@ -369,9 +369,9 @@ local function GroupedLines(helped)
 end
 
 -- Only the rows that credit `title`, each carrying just that addon's line.
----@param rows ForeverCreditRow[]
+---@param rows NoobQuestNavCreditRow[]
 ---@param title string
----@return ForeverCreditRow[]
+---@return NoobQuestNavCreditRow[]
 local function View(rows, title)
 	local kept = {}
 	for _, row in ipairs(rows) do
@@ -389,7 +389,7 @@ local function View(rows, title)
 end
 
 -- A row's tooltip title: the player, then how many contributions they gave when there is more than one.
----@param row ForeverCreditRow
+---@param row NoobQuestNavCreditRow
 ---@return string
 local function Title(row)
 	if row.count > 1 then
@@ -412,13 +412,13 @@ SetFilter = function(title)
 end
 
 -- The Thanks window: one scrollable page, players first, then a short Inspired by group.
----@return ForeverCreditsWindow
+---@return NoobQuestNavCreditsWindow
 Build = function()
 	if credits.window then
 		return credits.window
 	end
 	local L = Strings()
-	local frame = CreateFrame("Frame", FRAME_NAME, UIParent, "PortraitFrameTemplate") --[[@as ForeverCreditsWindow]]
+	local frame = CreateFrame("Frame", FRAME_NAME, UIParent, "PortraitFrameTemplate") --[[@as NoobQuestNavCreditsWindow]]
 	if not tContains(UISpecialFrames, FRAME_NAME) then
 		-- Escape closes it like any panel (an addon-owned frame).
 		table.insert(UISpecialFrames, FRAME_NAME)
@@ -449,7 +449,7 @@ Build = function()
 
 	-- The addon filter: the client's own dropdown, so it is drawn and pressed as every other dropdown in the client.
 	-- Its press opens the suite's context menu, which scrolls past a long suite (WFA-36), instead of Blizzard's menu.
-	local dropdown = CreateFrame("DropdownButton", nil, frame, DROPDOWN_TEMPLATE) --[[@as ForeverCreditsDropdown]]
+	local dropdown = CreateFrame("DropdownButton", nil, frame, DROPDOWN_TEMPLATE) --[[@as NoobQuestNavCreditsDropdown]]
 	dropdown:SetSize(DROPDOWN_WIDTH, DROPDOWN_HEIGHT)
 	dropdown:SetPoint("TOPRIGHT", -DROPDOWN_RIGHT, -DROPDOWN_TOP)
 	dropdown:SetText(filterTitle or L["All addons"])
@@ -504,7 +504,7 @@ Build = function()
 end
 
 -- Lay the current credits out again, reusing the page's rows and hiding the ones it does not need.
----@param frame ForeverCreditsWindow
+---@param frame NoobQuestNavCreditsWindow
 local function Render(frame)
 	local L = Strings()
 	local content = frame.contents
@@ -528,7 +528,7 @@ local function Render(frame)
 		y = y - SECTION_HEIGHT
 	end
 
-	---@param row ForeverCreditRow
+	---@param row NoobQuestNavCreditRow
 	local function Row(row)
 		usedRows = usedRows + 1
 		local item = rows[usedRows]

@@ -1,10 +1,10 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 local _, ns = ...
 
 -- Native settings lists own their layout and gamepad focus state. Register through Blizzard's public Settings API;
 -- never reach into a category's layout and call AddInitializer from addon code.
----@class ForeverSettingsSectionsAPI
+---@class NoobQuestNavSettingsSectionsAPI
 local Sections = {}
 -- Raised with each member the module adds. RegisterTrackerAttach arrived in minor 1.
 Sections.minor = 1

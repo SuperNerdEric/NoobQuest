@@ -1,5 +1,5 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 -- The key a Forever addon files one character's saved data under. A Forever realm has no name: the client answers ""
 -- for GetRealmName and GetNormalizedRealmName and 0 for GetRealmID, and UnitName's second return is the character's
 -- surname, not a realm. One account can hold several characters with the same first name on one server, so the key

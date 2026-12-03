@@ -1,15 +1,15 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 local _, ns = ...
 
 -- The little art core's own windows need. A file icon is square as every one is, drawn whole: a texture that held an
 -- atlas before keeps that atlas's crop until it is reset, so the crop is reset here too.
 
----@class ForeverCooldownArt
+---@class NoobQuestNavCooldownArt
 ---@field mask MaskTexture
 ---@field overlay Texture
 
----@class ForeverArt
+---@class NoobQuestNavArt
 ---@field minor integer raised with each member the module adds
 local Art = { minor = 2 }
 ns.Art = Art
@@ -25,7 +25,7 @@ local MAX_MARKER = 25
 
 -- The mask and overlay the Cooldown Manager's icon carries, one pair per icon texture. They are weak-keyed so an icon
 -- the client drops takes its pair with it, and they stay off the Blizzard object itself.
----@type table<Texture, ForeverCooldownArt>
+---@type table<Texture, NoobQuestNavCooldownArt>
 local cooldownArt = setmetatable({}, { __mode = "k" })
 
 -- A file icon, square, `size` across and whole.

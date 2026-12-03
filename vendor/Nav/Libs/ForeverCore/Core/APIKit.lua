@@ -1,5 +1,5 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 -- The shared shape of an addon's own public API (docs/api-conventions.md): a hub that tells callers the frame after a
 -- change, the not-ready answer a read gives while there is nothing to answer, the error answer a read gives for a wrong
 -- argument, and the one list of every addon's published API. Each addon publishes its own table and builds its hub
@@ -14,9 +14,9 @@ APIKit.minor = 3
 -- A hub for `addonName`. `channels` maps a change name to a function returning a comparable key, and the optional
 -- `ready` returns false while the addon is still working, so no key is read until it settles.
 ---@param addonName string
----@param channels ForeverCoreAPIChannels
+---@param channels NoobQuestNavCoreAPIChannels
 ---@param ready? fun(): boolean
----@return ForeverCoreAPIHub
+---@return NoobQuestNavCoreAPIHub
 function APIKit.Hub(addonName, channels, ready)
 	addonName = tostring(addonName or "?")
 	local names = {}
@@ -28,7 +28,7 @@ function APIKit.Hub(addonName, channels, ready)
 	-- What the last dispatch saw of each channel; false is the answer of a channel still waiting for its baseline.
 	---@type table<string, string|number|boolean>
 	local last = {}
-	---@type { callback: fun(changes: ForeverCoreAPIChanges)? }[]
+	---@type { callback: fun(changes: NoobQuestNavCoreAPIChanges)? }[]
 	local subscriptions = {}
 	local pending = false
 
@@ -58,7 +58,7 @@ function APIKit.Hub(addonName, channels, ready)
 		if ready ~= nil and not ready() then
 			return
 		end
-		---@type ForeverCoreAPIChanges?
+		---@type NoobQuestNavCoreAPIChanges?
 		local changed
 		for _, name in ipairs(names) do
 			local key = channels[name]() or false
@@ -100,7 +100,7 @@ function APIKit.Hub(addonName, channels, ready)
 
 	-- Calls `callback(changes)` the frame after what the channels read changes, at most once per burst (docs/api.md).
 	-- Returns a function that unsubscribes, safe to call twice.
-	---@param callback fun(changes: ForeverCoreAPIChanges)
+	---@param callback fun(changes: NoobQuestNavCoreAPIChanges)
 	---@return fun()
 	local function Subscribe(callback)
 		if type(callback) ~= "function" then
@@ -109,7 +109,7 @@ function APIKit.Hub(addonName, channels, ready)
 		if not subscriptions[1] then
 			Baseline()
 		end
-		---@type { callback: fun(changes: ForeverCoreAPIChanges)? }
+		---@type { callback: fun(changes: NoobQuestNavCoreAPIChanges)? }
 		local subscription = { callback = callback }
 		subscriptions[#subscriptions + 1] = subscription
 		return function()
@@ -130,8 +130,8 @@ end
 -- nothing to ask about". The reasons are "loading" (the data is not built yet), "disabled" (the player turned the
 -- feature off), "none" (nothing to answer, for example no journey is chosen), "combat" (the game refuses it in combat,
 -- so ask again after) and "unreachable" (no way there with what the character knows).
----@param reason ForeverCoreAPIReason
----@return nil, ForeverCoreAPIReason
+---@param reason NoobQuestNavCoreAPIReason
+---@return nil, NoobQuestNavCoreAPIReason
 function APIKit.NotReady(reason)
 	return nil, reason
 end
@@ -139,7 +139,7 @@ end
 -- A read that refuses its argument returns `nil, "invalid"`. The argument is wrong, not missing: asking again with it
 -- cannot help, so this is an error answer rather than a not-ready one. It is separate from the not-ready reasons so
 -- NotReady keeps taking only those.
----@return nil, ForeverCoreAPIInvalid
+---@return nil, NoobQuestNavCoreAPIInvalid
 function APIKit.Invalid()
 	return nil, "invalid"
 end
@@ -162,13 +162,13 @@ end
 ---@param api table
 function APIKit.Publish(addonName, api)
 	if type(addonName) ~= "string" or addonName == "" then
-		error("ForeverCore.APIKit.Publish: addonName must be a non-empty string", 2)
+		error("NoobQuestNavCore.APIKit.Publish: addonName must be a non-empty string", 2)
 	end
 	if type(api) ~= "table" then
-		error("ForeverCore.APIKit.Publish: api must be a table", 2)
+		error("NoobQuestNavCore.APIKit.Publish: api must be a table", 2)
 	end
 	if not IsInteger(api.version) then
-		error("ForeverCore.APIKit.Publish: api.version must be an integer", 2)
+		error("NoobQuestNavCore.APIKit.Publish: api.version must be an integer", 2)
 	end
 	published[addonName] = api
 end
@@ -176,14 +176,14 @@ end
 -- Every published addon, sorted by name, with `version` and `minor` read from its api table now (minor 0 when it has
 -- none) and `api` the addon's own table, not a copy: it is the callable API. The list is fresh on every call, so a
 -- caller may keep or change it.
----@return ForeverCoreAPIEntry[]
+---@return NoobQuestNavCoreAPIEntry[]
 function APIKit.Addons()
 	local names = {}
 	for name in pairs(published) do
 		names[#names + 1] = name
 	end
 	table.sort(names)
-	---@type ForeverCoreAPIEntry[]
+	---@type NoobQuestNavCoreAPIEntry[]
 	local entries = {}
 	for index, name in ipairs(names) do
 		local api = published[name]
@@ -203,10 +203,10 @@ local markerReaders = {}
 ---@param read fun(map: table): table
 function APIKit.RegisterMapMarkers(addonName, read)
 	if type(addonName) ~= "string" or addonName == "" then
-		error("ForeverCore.APIKit.RegisterMapMarkers: addonName must be a non-empty string", 2)
+		error("NoobQuestNavCore.APIKit.RegisterMapMarkers: addonName must be a non-empty string", 2)
 	end
 	if type(read) ~= "function" then
-		error("ForeverCore.APIKit.RegisterMapMarkers: read must be a function", 2)
+		error("NoobQuestNavCore.APIKit.RegisterMapMarkers: read must be a function", 2)
 	end
 	markerReaders[addonName] = read
 end
@@ -220,7 +220,7 @@ local reading = false
 
 ---@param map table
 ---@param except? string
----@return ForeverCoreMapMarker[]
+---@return NoobQuestNavCoreMapMarker[]
 function APIKit.MapMarkers(map, except)
 	if reading then
 		return {}
@@ -233,7 +233,7 @@ function APIKit.MapMarkers(map, except)
 		end
 	end
 	table.sort(names)
-	---@type ForeverCoreMapMarker[]
+	---@type NoobQuestNavCoreMapMarker[]
 	local all = {}
 	for _, name in ipairs(names) do
 		local ok, list = pcall(markerReaders[name], map)

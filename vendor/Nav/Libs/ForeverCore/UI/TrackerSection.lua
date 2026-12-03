@@ -1,12 +1,12 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
----@type string, ForeverTrackerNamespace
+host.NoobQuestNavCoreCopy:Define(function(...)
+---@type string, NoobQuestNavTrackerNamespace
 local _, ns = ...
 
 -- The section plumbing every Forever addon's tracker repeats: the game's module template, its mixin, the header, the
 -- column's order and line template, the attach after saved variables, and the optional show switch and legacy table.
 -- An addon keeps only its own rows; this file owns how a section joins the column.
----@class ForeverTrackerSectionAPI
+---@class NoobQuestNavTrackerSectionAPI
 local TrackerSection = {}
 ns.TrackerSection = TrackerSection
 
@@ -43,8 +43,8 @@ end
 -- Builds a section from ObjectiveTrackerModuleTemplate and attaches it to core's column after the world loads.
 ---@param name string the section frame's global name
 ---@param mixin? table the addon's module mixin
----@param opts? ForeverTrackerSectionOptions
----@return ForeverTrackerModule?
+---@param opts? NoobQuestNavTrackerSectionOptions
+---@return NoobQuestNavTrackerModule?
 function TrackerSection.Create(name, mixin, opts)
 	opts = opts or {}
 	if not ObjectiveTrackerFrame then
@@ -56,7 +56,7 @@ function TrackerSection.Create(name, mixin, opts)
 		Unavailable(name, "the shared tracker host is not available")
 		return nil
 	end
-	local module = CreateFrame("Frame", name, UIParent, "ObjectiveTrackerModuleTemplate") --[[@as ForeverTrackerModule]]
+	local module = CreateFrame("Frame", name, UIParent, "ObjectiveTrackerModuleTemplate") --[[@as NoobQuestNavTrackerModule]]
 	if type(mixin) == "table" then
 		Mixin(module, mixin)
 	end
@@ -114,8 +114,8 @@ end
 
 -- Rewrites the text a layout already built, without another layout, so a countdown or a distance can tick. An entry is
 -- `{ key, title, rows }`, each row `{ key, text, color }`, matching the blocks a section keeps for its own refresh.
----@param module ForeverTrackerModule
----@param blocks ForeverTrackerTextBlock[]
+---@param module NoobQuestNavTrackerModule
+---@param blocks NoobQuestNavTrackerTextBlock[]
 ---@return boolean resized whether a line's height changed, so the section lays out again
 function TrackerSection.UpdateText(module, blocks)
 	local resized = false
@@ -147,7 +147,7 @@ function TrackerSection.UpdateText(module, blocks)
 end
 
 -- The room a block laid out next still has in the section, as Blizzard's CanFitBlock measures it.
----@param module ForeverTrackerModule
+---@param module NoobQuestNavTrackerModule
 ---@param block any
 ---@return number
 function TrackerSection.Room(module, block)
@@ -169,15 +169,15 @@ end
 
 -- UI/TrackerSection.xml's line: a stock objective line that takes the mouse, kept in a template of its own so its
 -- scripts never follow a pooled line back to Blizzard's or another section's rows.
----@class ForeverTrackerLineAPI
+---@class NoobQuestNavTrackerLineAPI
 local TrackerLine = {}
 ns.TrackerLine = TrackerLine
 -- The line template's name, the one name a section passes to AddObjective. Each embedded copy declares the template
 -- under its own name and its End.lua replaces this one, so the name is read from here, never written out.
-TrackerLine.template = "ForeverTrackerInteractiveLineTemplate"
+TrackerLine.template = "NoobQuestNavTrackerInteractiveLineTemplate"
 
 ---@param line Frame
----@param spec ForeverTrackerInteractiveSpec
+---@param spec NoobQuestNavTrackerInteractiveSpec
 function TrackerLine.SetInteractive(line, spec)
 	line:EnableMouse(true)
 	line:SetScript("OnMouseUp", function(self, button)
@@ -210,8 +210,8 @@ end
 
 -- A block header's hover, the pattern Adventure Guide uses: a title and one or more normal lines. `tip` may be a
 -- function of the block, so a section names the block the pointer is over without a second mixin method.
----@param module ForeverTrackerModule
----@param tip ForeverTrackerHeaderTooltip|fun(block: any): ForeverTrackerHeaderTooltip?
+---@param module NoobQuestNavTrackerModule
+---@param tip NoobQuestNavTrackerHeaderTooltip|fun(block: any): NoobQuestNavTrackerHeaderTooltip?
 function TrackerLine.SetHeaderTooltip(module, tip)
 	local previousEnter = module.OnBlockHeaderEnter
 	local previousLeave = module.OnBlockHeaderLeave

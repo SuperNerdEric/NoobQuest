@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@type string
+local NoobQuestNavCoreHostChunk = function(...) ---@type string
 local addonName = ...
 ---@class SPFNamespace
 local ns = select(2, ...)
@@ -7,7 +7,7 @@ if ns.broken then
 	return
 end
 
--- NoobQuest's own lines in /nqnav report (ForeverCore's report window; the pattern is
+-- NoobQuest's own lines in /nqnav report (NoobQuestNavCore's report window; the pattern is
 -- cjber/adventure-guide-forever docs/report-window.md): the travel settings, the bind point, the ride and, with
 -- /nqnav debug on, the last samples of its trace, then the corpse run and the journey with its goal and every step
 -- of its plan. Compact steps precede walk evidence, with the active walk first, so
@@ -273,4 +273,4 @@ function ns.ReportLines()
 	return lines
 end
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

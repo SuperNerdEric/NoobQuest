@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 
 if ns.broken then
@@ -193,7 +193,7 @@ function Mover.Attach(frame, placed)
 	end)
 end
 
--- The game's quest tracker and ForeverCore's column, which stands left of it or wherever the player dragged it. A
+-- The game's quest tracker and NoobQuestNavCore's column, which stands left of it or wherever the player dragged it. A
 -- frame at its stock place keeps clear of both, read from where they are now, so the column's place and size and an
 -- Edit Mode move of the tracker are all followed.
 local GAP = 8
@@ -226,7 +226,7 @@ end
 local function Fits(x, y, half, depth, width)
 	return x - half >= 0
 		and x + half <= width
-		and not Meets(_G.ForeverTrackerCompanion, x, y, half, depth)
+		and not Meets(_G.NoobQuestNavTrackerCompanion, x, y, half, depth)
 		and not Meets(_G.ObjectiveTrackerFrame, x, y, half, depth)
 end
 
@@ -274,7 +274,7 @@ function Mover.Stock(frame, top, parts, force)
 	-- Centred when it fits, else the nearest place beside the column or the tracker that is clear of both. With none,
 	-- it stays centred: the screen is too narrow for anything else.
 	if not Fits(x, y, half, depth, width) then
-		local best = Beside(_G.ForeverTrackerCompanion, nil, y, half, depth, width)
+		local best = Beside(_G.NoobQuestNavTrackerCompanion, nil, y, half, depth, width)
 		x = Beside(_G.ObjectiveTrackerFrame, best, y, half, depth, width) or x
 	end
 	local offset = (x - width / 2) / scale
@@ -285,4 +285,4 @@ function Mover.Stock(frame, top, parts, force)
 	end
 end
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

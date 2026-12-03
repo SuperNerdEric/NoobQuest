@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 if ns.broken then
 	return
@@ -79,7 +79,7 @@ local function Draw(mapID)
 	end
 end
 
----@param entry ForeverMenuDescription
+---@param entry NoobQuestNavMenuDescription
 ---@param text string
 local function Explain(entry, text)
 	entry:SetTooltip(function(tooltip)
@@ -95,7 +95,7 @@ end
 function ns.OpenMapReportMenu(map, mapID, x, y)
 	local world = mapID and ns.WorldPoint(mapID, x, y)
 	local marks = ns.charDB.mapReportMarks
-	ForeverCore.ContextMenu(map, function(_, root)
+	NoobQuestNavCore.ContextMenu(map, function(_, root)
 		for _, kind in ipairs({ "road", "wall" }) do
 			local entry = root:CreateButton(LABEL[kind], function()
 				if not (mapID and world) then
@@ -150,4 +150,4 @@ ns.Init(function()
 	end)
 end)
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

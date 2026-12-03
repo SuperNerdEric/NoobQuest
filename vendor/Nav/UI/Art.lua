@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 
 if ns.broken then
@@ -18,7 +18,7 @@ ns.PIN_INACTIVE_FILE = "Interface\\AddOns\\NoobQuest\\Nav\\media\\PinInactive"
 local Art = {}
 ns.Art = Art
 
--- The addon's own zeppelin art (media/Zeppelin.tga): no client zeppelin icon (ForeverCore docs/asset-registry.md).
+-- The addon's own zeppelin art (media/Zeppelin.tga): no client zeppelin icon (NoobQuestNavCore docs/asset-registry.md).
 Art.ZEPPELIN_FILE = "Interface\\AddOns\\NoobQuest\\Nav\\media\\Zeppelin"
 
 -- The addon's own town services group pin (media/TownGroup.tga): a market stall for the pin that stands for more than
@@ -70,7 +70,7 @@ function Art.ModeAtlas(mode, nodeFaction)
 	return MODE_ATLAS[mode]
 end
 
--- The step's numbered marker, ForeverCore's own art (ForeverCore.Art.Marker): gold notched rings with the numeral
+-- The step's numbered marker, NoobQuestNavCore's own art (NoobQuestNavCore.Art.Marker): gold notched rings with the numeral
 -- painted in, the same step art every Forever addon draws. Stops and turns above 25, or an impossible number, keep
 -- the font.
 ---@param number integer?
@@ -292,4 +292,4 @@ function ns.GoalPinFile(active)
 	return ns.NoobQuestMarker(nil, ns.JourneyGoal and ns.JourneyGoal())   -- NoobQuest: the objective icon
 end
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

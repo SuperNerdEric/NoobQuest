@@ -1,6 +1,6 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
----@type string, ForeverTrackerNamespace
+host.NoobQuestNavCoreCopy:Define(function(...)
+---@type string, NoobQuestNavTrackerNamespace
 local _, ns = ...
 
 -- Forever 70009 can assert in Blizzard_Menu.AcquireMenu, so the suite draws its context menus in frames of its own.
@@ -9,11 +9,11 @@ local _, ns = ...
 local Description = {}
 Description.__index = Description
 
----@param kind ForeverMenuEntryKind
+---@param kind NoobQuestNavMenuEntryKind
 ---@param text? string
----@return ForeverMenuDescription
+---@return NoobQuestNavMenuDescription
 local function New(kind, text)
-	return setmetatable({ kind = kind, text = text, entries = {} }, Description) --[[@as ForeverMenuDescription]]
+	return setmetatable({ kind = kind, text = text, entries = {} }, Description) --[[@as NoobQuestNavMenuDescription]]
 end
 
 -- Shared description construction lets tracker slots remain detached until their order is final.
@@ -21,7 +21,7 @@ ns.NewMenuDescription = New
 
 ---@param text string
 ---@param action? fun()
----@return ForeverMenuDescription
+---@return NoobQuestNavMenuDescription
 function Description:CreateButton(text, action)
 	local entry = New("button", text)
 	entry.onClick = action
@@ -52,7 +52,7 @@ end
 ---@param selected fun(data: any): boolean
 ---@param action fun(data: any)
 ---@param data? any
----@return ForeverMenuDescription
+---@return NoobQuestNavMenuDescription
 function Description:CreateRadio(text, selected, action, data)
 	local entry = self:CreateCheckbox(text, function()
 		return selected(data)
@@ -103,7 +103,7 @@ local ARROW = "Interface\\ChatFrame\\ChatFrameExpandArrow"
 local DIVIDER = "Interface\\Common\\UI-TooltipDivider-Transparent"
 local HIGHLIGHT = "Interface\\QuestFrame\\UI-QuestTitleHighlight"
 
----@class ForeverContextMenuRow : Button
+---@class NoobQuestNavContextMenuRow : Button
 ---@field indicator Texture
 ---@field tick Texture
 ---@field arrow Texture
@@ -111,21 +111,21 @@ local HIGHLIGHT = "Interface\\QuestFrame\\UI-QuestTitleHighlight"
 ---@field highlight Texture
 ---@field label FontString
 
----@class ForeverMenuScrollFrame : ScrollFrame
+---@class NoobQuestNavMenuScrollFrame : ScrollFrame
 ---@field ScrollBar Frame
 
----@class ForeverContextPopup : Frame
----@field rows ForeverContextMenuRow[]
+---@class NoobQuestNavContextPopup : Frame
+---@field rows NoobQuestNavContextMenuRow[]
 ---@field owner? Region
 ---@field body Frame
----@field scroll ForeverMenuScrollFrame
+---@field scroll NoobQuestNavMenuScrollFrame
 ---@field background Texture
 ---@field depth integer
----@field description? ForeverMenuDescription
----@field opener? ForeverContextMenuRow
+---@field description? NoobQuestNavMenuDescription
+---@field opener? NoobQuestNavContextMenuRow
 
 -- One frame per open level: levels[1] is the root, each deeper level a submenu cascading beside its parent's row.
----@type ForeverContextPopup[]
+---@type NoobQuestNavContextPopup[]
 local levels = {}
 local Draw
 ---@type table<Frame, boolean>
@@ -221,14 +221,14 @@ local function OverMenu()
 end
 
 ---@param depth integer
----@return ForeverContextPopup
+---@return NoobQuestNavContextPopup
 local function Ensure(depth)
 	if levels[depth] then
 		return levels[depth]
 	end
 	local frame =
-		CreateFrame("Frame", depth == 1 and "ForeverCoreContextMenu" or "ForeverCoreContextMenu" .. depth, UIParent)
-	local popup = frame --[[@as ForeverContextPopup]]
+		CreateFrame("Frame", depth == 1 and "NoobQuestNavCoreContextMenu" or "NoobQuestNavCoreContextMenu" .. depth, UIParent)
+	local popup = frame --[[@as NoobQuestNavContextPopup]]
 	popup.rows, popup.depth = {}, depth
 	popup:SetFrameStrata("FULLSCREEN_DIALOG")
 	popup:SetClampedToScreen(true)
@@ -249,7 +249,7 @@ local function Ensure(depth)
 	background:SetPoint("BOTTOMRIGHT", BACKGROUND_X, -BACKGROUND_Y)
 	background:SetAlpha(BACKGROUND_ALPHA)
 	popup.background = background
-	local scroll = CreateFrame("ScrollFrame", nil, popup, "ScrollFrameTemplate") --[[@as ForeverMenuScrollFrame]]
+	local scroll = CreateFrame("ScrollFrame", nil, popup, "ScrollFrameTemplate") --[[@as NoobQuestNavMenuScrollFrame]]
 	local body = CreateFrame("Frame", nil, scroll)
 	scroll:SetScrollChild(body)
 	popup.body, popup.scroll = body, scroll
@@ -262,7 +262,7 @@ local function Ensure(depth)
 				self:Hide()
 			end
 		end)
-		table.insert(UISpecialFrames, "ForeverCoreContextMenu")
+		table.insert(UISpecialFrames, "NoobQuestNavCoreContextMenu")
 	end
 	-- A level closes every level past it, and gives back its parent row's held highlight.
 	popup:SetScript("OnHide", function(self)
@@ -290,8 +290,8 @@ end
 -- Blizzard_Menu's GenerateSubmenuInternal: with a mouse the submenu's top-left corner meets the row's top-right one and
 -- flips to the row's left when it would leave the screen; under the gamepad interface every level opens toward the
 -- screen's middle from the root owner's quadrant, inset by the menu's own margins.
----@param frame ForeverContextPopup
----@param row ForeverContextMenuRow
+---@param frame NoobQuestNavContextPopup
+---@param row NoobQuestNavContextMenuRow
 local function PlaceSubmenu(frame, row)
 	frame:ClearAllPoints()
 	if InputUtil.IsGamepadUIEnabled() then
@@ -321,8 +321,8 @@ end
 -- Blizzard_Menu's CheckForSubmenu: resting on a row closes the levels below it unless they are this row's own, and a
 -- row with entries opens them as the next level beside it; the parent stays open.
 ---@param depth integer
----@param row ForeverContextMenuRow
----@param entry ForeverMenuDescription
+---@param row NoobQuestNavContextMenuRow
+---@param entry NoobQuestNavMenuDescription
 local function CheckForSubmenu(depth, row, entry)
 	local child = levels[depth + 1]
 	if child and child:IsShown() and child.description == entry then
@@ -366,8 +366,8 @@ function RestartPointerTimer()
 	end)
 end
 
----@param frame ForeverContextPopup
----@param root ForeverMenuDescription
+---@param frame NoobQuestNavContextPopup
+---@param root NoobQuestNavMenuDescription
 function Draw(frame, root)
 	frame.description = root
 	local depth = frame.depth
@@ -376,7 +376,7 @@ function Draw(frame, root)
 	for index, entry in ipairs(entries) do
 		local row = frame.rows[index]
 		if not row then
-			row = CreateFrame("Button", nil, frame.body) --[[@as ForeverContextMenuRow]]
+			row = CreateFrame("Button", nil, frame.body) --[[@as NoobQuestNavContextMenuRow]]
 			local text = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 			text:SetJustifyH("LEFT")
 			text:SetJustifyV("MIDDLE")
@@ -519,8 +519,8 @@ end
 -- The suite's one context menu: `generator` fills the root just as it would for MenuUtil.CreateContextMenu. It is
 -- drawn in our own frames, so unlike Blizzard's menu it does not taint the gamepad interface's focus.
 ---@param owner Region
----@param generator fun(owner: Region, root: ForeverMenuDescription)
----@return ForeverMenuDescription
+---@param generator fun(owner: Region, root: NoobQuestNavMenuDescription)
+---@return NoobQuestNavMenuDescription
 function ns.ContextMenu(owner, generator)
 	local root = New("root")
 	generator(owner, root)

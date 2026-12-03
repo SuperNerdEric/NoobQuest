@@ -4,9 +4,12 @@
     python tools/vendor_spf.py --rebrand  only rebrand vendor/ in place (idempotent)
 
 The embedded copy shares nothing with the standalone ShortestPathForever, RestedXP or TomTom, so all of them can be
-installed next to NoobQuest:
+installed next to NoobQuest, each as if the other did not exist:
  - every global it defines is renamed: the API table, frame and template names, Settings variables, key bindings,
    slash words (/nqnav, /noobquestnav), the path-data table and the SavedVariables (NoobQuestNavDB / NoobQuestNavCharDB)
+ - its ForeverCore is private: every Forever* global (the library facade, its loader registry, ForeverCoreDB, frame
+   and font names) is NoobQuestNav*, and the TOC tags are X-NoobQuestNav*, so it never joins the standalone's library
+   election, shares its quest log tabs or settings, or shows up as a Forever addon; no OptionalDeps on either
  - media paths point at NoobQuest\\Nav\\media, whose art is NoobQuest's own (tools/make_media.py draws it)
  - the user-facing name is "NoobQuest Navigation" (the credits keep their original wording)
  - it never follows another guide: the RestedXP, Guidelime, Dugi and Zygor followers and the TomTom shim start off
@@ -16,7 +19,7 @@ installed next to NoobQuest:
    other's waypoint for a player pin and stops its guide
  - it only ever guides NoobQuest's steps: no journey from a shift-click on the map, a map pin, a focused quest, a
    quest menu, the Nearby services or /way; no "Shift-click to plan a journey" hints; no Journey section in the
-   quest tracker and no Nearby tab in the quest log column. With the standalone installed, those are its own.
+   quest tracker and no Nearby services (tab, tracking-menu entry, /spfnear). With the standalone installed, those are its own.
 """
 import os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -182,6 +185,13 @@ PATCHES = [
      '\tGameTooltip_AddNormalLine(GameTooltip, L["Right-click to clear"])   -- NoobQuest: no journey tracker\n'),
     ('UI/DestinationPin.lua', '\tpin.Distance:SetPoint("TOP", pin, "TOP", 0, -PIN_SIZE + 4)\n',
      '\tpin.Distance:SetPoint("TOP", pin, "TOP", 0, -PIN_SIZE - 1)   -- NoobQuest: under the round icon\n'),
+    # NoobQuest: no Nearby services anywhere: no quest log tab (the standalone registers the same tab), no submenu in
+    # the map and minimap tracking menus, no /spfnear (the standalone's own slash word).
+    ('UI/ServicesPanel.lua', '\tEventUtil.ContinueOnAddOnLoaded("Blizzard_WorldMap", Attach)\n',
+     '\t-- NoobQuest: no Nearby services tab in the quest log (Attach is never run)\n'),
+    ('UI/Nearby.lua', 'ns.Init(function()\n\tns.ModifyMenu("MENU_WORLD_MAP_TRACKING", "nearby", AddTrackingEntry)\n',
+     'ns.Init(function()\n\tdo return end   -- NoobQuest: no Nearby services menu entry or slash word\n'
+     '\tns.ModifyMenu("MENU_WORLD_MAP_TRACKING", "nearby", AddTrackingEntry)\n'),
 ]
 
 
@@ -195,6 +205,12 @@ def rewrite(text, rel):
     if rel not in KEEP_NAME:
         t = t.replace('Shortest Path Forever', 'NoobQuest Navigation').replace('Shortest Path', 'NoobQuest')
     t = OLD_GUARD.sub('', t)
+    # A private ForeverCore: every Forever* global (the ForeverCore facade, its loader registry, ForeverCoreDB, frame
+    # and font names such as ForeverTrackerCompanion) becomes NoobQuestNav*, so the embedded library never joins the
+    # standalone's election or shares its state. File and folder names (Libs\ForeverCore\, ForeverCoreHost.lua) stay.
+    t = re.sub(r'(?<![\w\\/])Forever(?=[A-Z])(?![A-Za-z0-9_]*\.(?:lua|xml|toc)\b)', 'NoobQuestNav', t)
+    # The suite's TOC tags (X-Forever-Core etc.), which Forever addons read off every installed addon.
+    t = t.replace('X-Forever', 'X-NoobQuestNav')
     return t
 
 
@@ -212,6 +228,7 @@ def rebrand():
                 n_rw += 1
                 open(p, 'w', encoding='utf-8', errors='surrogateescape', newline='').write(t)
     for rel, old, new in PATCHES:
+        old, new = rewrite(old, rel), rewrite(new, rel)   # patches are written against upstream names
         p = os.path.join(DST, rel)
         s = open(p, encoding='utf-8').read()
         if new in s:
@@ -223,11 +240,10 @@ def rebrand():
     for p in (os.path.join(VENDOR, 'Bindings.xml'), os.path.join(VENDOR, 'nav_toc.txt')):
         s = open(p, encoding='utf-8-sig').read()
         t = rewrite(s, '')
-        if p.endswith('nav_toc.txt'):   # the standalone loads first, so the guard sees it; RXP need not
+        if p.endswith('nav_toc.txt'):   # loads after nothing of the standalone's: not it, not ForeverCore, not RXP
             t = re.sub(r'(## OptionalDeps: )([^\n]*)', lambda m: m.group(1) + ', '.join(
-                'ShortestPathForever' if d == 'NoobQuestNav' else d for d in m.group(2).split(', ') if d != 'RXPGuides'), t)
-            if 'ShortestPathForever' not in t:
-                t = t.replace('## OptionalDeps: ', '## OptionalDeps: ShortestPathForever, ', 1)
+                d for d in m.group(2).split(', ')
+                if d not in ('NoobQuestNav', 'ShortestPathForever', 'NoobQuestNavCore', 'ForeverCore', 'RXPGuides')), t)
         if t != s:
             n_rw += 1
             open(p, 'w', encoding='utf-8', newline='').write(t)

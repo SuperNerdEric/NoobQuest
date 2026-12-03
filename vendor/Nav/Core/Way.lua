@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 
 if ns.broken then
@@ -12,13 +12,13 @@ local L = ns.L
 -- with the journey key held does. /way is registered only while TomTom has not loaded (nor is enabled to load after
 -- NoobQuest) and no other addon has taken it; `/nqnav way` always works.
 
--- Zone names as the client spells them, folded: the suite's one fold from ForeverCore's Core/Text.lua (lower case,
+-- Zone names as the client spells them, folded: the suite's one fold from NoobQuestNavCore's Core/Text.lua (lower case,
 -- accents gone), then without spaces or punctuation, so "dun garok" finds "Dûn Garok" and "dunmorogh" still finds
 -- "Dun Morogh". Dungeon and raid names fold the same way, but mean the outdoor zone holding their entrance.
 ---@param name string
 ---@return string
 local function Fold(name)
-	return (ForeverCore.Text.Fold(name):gsub("[%s%p]", ""))
+	return (NoobQuestNavCore.Text.Fold(name):gsub("[%s%p]", ""))
 end
 
 -- Every map under the world the player stands in, by folded name: zones apart from dungeons and raids, so a dungeon
@@ -324,4 +324,4 @@ ns.Init(function()
 	end)
 end)
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

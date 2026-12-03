@@ -253,9 +253,9 @@ function NQ.RefreshAll()
 end
 
 -- flight paths. Our own scan used the zone map, which lists no flight master's nodes on this client, so it never
--- learned any. Our embedded navigation (and the standalone ShortestPathForever, if installed) scans flight masters
--- slot by slot and saves the known nodes per character in <DB>.taxi: merge every such table into ours.
-local TAXI_DBS = { "NoobQuestNavCharDB", "ShortestPathForeverCharDB" }   -- read only
+-- learned any. Our embedded navigation scans flight masters slot by slot and saves the known nodes per character in
+-- NoobQuestNavCharDB.taxi: merge it into ours. (Never another addon's save: NoobQuest works as if no other existed.)
+local TAXI_DBS = { "NoobQuestNavCharDB" }   -- read only
 function NQ.SyncTaxi()
 	local known, changed = NoobQuestCharDB.knownTaxi, false
 	for _, name in ipairs(TAXI_DBS) do

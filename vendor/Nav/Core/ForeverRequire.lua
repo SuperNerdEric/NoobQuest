@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) local addonName, ns = ...
+local NoobQuestNavCoreHostChunk = function(...) local addonName, ns = ...
 local function safe(name, ...)
 	local ok, value = pcall(C_AddOns and C_AddOns[name], ...)
 	return ok and value or nil
@@ -25,7 +25,7 @@ local function enabled(index)
 	local state = safe("GetAddOnEnableState", index, _G.UnitGUID and _G.UnitGUID("player"))
 	return safe("IsAddOnLoaded", index) or (type(state) == "number" and state > 0)
 end
--- The index of an installed folder named ForeverCore, false when no such folder is installed at all, and nil when
+-- The index of an installed folder named NoobQuestNavCore, false when no such folder is installed at all, and nil when
 -- the client will not say. A disabled addon is still installed, which is a different problem from having none.
 local function installed()
 	local total = safe("GetNumAddOns")
@@ -40,7 +40,7 @@ local function installed()
 	end
 	return false
 end
--- Whether `getter` names ForeverCore among an addon's dependencies.
+-- Whether `getter` names NoobQuestNavCore among an addon's dependencies.
 local function declares(getter, index)
 	local result = { pcall(getter, index) }
 	for position = 2, result[1] and #result or 0 do
@@ -50,7 +50,7 @@ local function declares(getter, index)
 		end
 	end
 end
--- A loaded addon naming ForeverCore in either dependency list: consumers moved it to `## OptionalDeps` so they load
+-- A loaded addon naming NoobQuestNavCore in either dependency list: consumers moved it to `## OptionalDeps` so they load
 -- and can say what is missing, and an older release still names it in `## Dependencies`.
 local function candidate(index)
 	if not enabled(index) then
@@ -60,7 +60,7 @@ local function candidate(index)
 		or declares(C_AddOns and C_AddOns.GetAddOnOptionalDependencies, index)
 end
 local function culprits()
-	local own = safe("GetAddOnMetadata", addonName, "X-Forever-Core")
+	local own = safe("GetAddOnMetadata", addonName, "X-NoobQuestNav-Core")
 	local a, b, c
 	if type(own) == "string" then
 		a, b, c = own:match("^v(%d+)%.(%d+)%.(%d+)$")
@@ -75,7 +75,7 @@ local function culprits()
 		local name = safe("GetAddOnInfo", index)
 		local lower = type(name) == "string" and name:lower()
 		local skip = lower == addonName:lower() or lower == "forevercore"
-		local tag = safe("GetAddOnMetadata", index, "X-Forever-Core")
+		local tag = safe("GetAddOnMetadata", index, "X-NoobQuestNav-Core")
 		if lower and not skip and candidate(index) and outdated(tag, mine) then
 			found[#found + 1] = title(index, name)
 		end
@@ -86,7 +86,7 @@ local function phrase(key, ...)
 	local text = (ns.L or {})[key]
 	return string.format(type(text) == "string" and text or key, ...)
 end
--- Our ForeverCore's identity, from its TOC. Another addon can install a folder named ForeverCore, so the project ID
+-- Our NoobQuestNavCore's identity, from its TOC. Another addon can install a folder named NoobQuestNavCore, so the project ID
 -- it publishes is what tells our shared code from someone else's: nothing about a title or a version is compared.
 local CORE_PROJECT = "1796337"
 local CORE_WEBSITE = "https://github.com/cjber/forever-core"
@@ -105,7 +105,7 @@ local function ours(index)
 		return website == CORE_WEBSITE
 	end
 end
--- The title of an installed ForeverCore folder that is another addon's, or nil when ours, absent or unidentifiable.
+-- The title of an installed NoobQuestNavCore folder that is another addon's, or nil when ours, absent or unidentifiable.
 local function foreign()
 	local total = safe("GetNumAddOns")
 	if type(total) ~= "number" then
@@ -146,11 +146,11 @@ local function answer(text, slash)
 		_G.SlashCmdList[slash.key] = repeatLine
 	end
 end
--- An addon that carries its own ForeverCore (Libs/ForeverCore) needs no separate install: its copy registered with the
--- loader. When it could not start, an older standalone ForeverCore that the loader would not adopt is the one install
+-- An addon that carries its own NoobQuestNavCore (Libs/ForeverCore) needs no separate install: its copy registered with the
+-- loader. When it could not start, an older standalone NoobQuestNavCore that the loader would not adopt is the one install
 -- to fix; anything else is a broken package, which reinstalling the addon fixes. Nil when the addon carries no copy.
 local function embeddedFailure(own)
-	local loader = rawget(_G, "ForeverCoreLoader")
+	local loader = rawget(_G, "NoobQuestNavCoreLoader")
 	if type(loader) ~= "table" or type(loader.Candidates) ~= "function" then
 		return nil
 	end
@@ -161,16 +161,16 @@ local function embeddedFailure(own)
 	if not carried then
 		return nil
 	end
-	local published = rawget(_G, "ForeverCore")
+	local published = rawget(_G, "NoobQuestNavCore")
 	if type(published) == "table" and published.loaderSchema ~= 1 and installed() then
-		return phrase("%s: %s is out of date. Update it to fix this.", own, "ForeverCore")
+		return phrase("%s: %s is out of date. Update it to fix this.", own, "NoobQuestNavCore")
 	end
 	return phrase("%s could not start. Reinstall %s to fix this.", own, own)
 end
--- Whether the ForeverCore at `index` is older than the version this addon's TOC asks for. A TOC that names no
+-- Whether the NoobQuestNavCore at `index` is older than the version this addon's TOC asks for. A TOC that names no
 -- requirement, or a core whose Version the client will not report, is not evidence of an old core.
 local function behindCore(index)
-	local required = trimmed(safe("GetAddOnMetadata", addonName, "X-Forever-Core"))
+	local required = trimmed(safe("GetAddOnMetadata", addonName, "X-NoobQuestNav-Core"))
 	local served = trimmed(safe("GetAddOnMetadata", index, "Version"))
 	local a, b, c
 	if type(required) == "string" then
@@ -181,21 +181,21 @@ local function behindCore(index)
 	end
 	return outdated("v" .. served:gsub("^v", ""), { tonumber(a), tonumber(b), tonumber(c) }) == true
 end
--- The line for an addon that relies on a separately installed ForeverCore.
+-- The line for an addon that relies on a separately installed NoobQuestNavCore.
 local function standaloneFailure(own)
 	local core = installed()
 	local other = foreign()
 	local text
 	if core == false then
 		text = phrase(
-			"%s needs ForeverCore. Install it from CurseForge, or choose Reinstall on ForeverCore in the CurseForge app.",
+			"%s needs NoobQuestNavCore. Install it from CurseForge, or choose Reinstall on NoobQuestNavCore in the CurseForge app.",
 			own
 		)
 	elseif core and not enabled(core) then
-		text = phrase("%s: ForeverCore is turned off. Enable it in the AddOns list to fix this.", own)
+		text = phrase("%s: NoobQuestNavCore is turned off. Enable it in the AddOns list to fix this.", own)
 	elseif other then
 		text = phrase(
-			"%s: the installed ForeverCore is another addon (%s). Remove it and install ForeverCore from CurseForge.",
+			"%s: the installed NoobQuestNavCore is another addon (%s). Remove it and install NoobQuestNavCore from CurseForge.",
 			own,
 			other
 		)
@@ -209,9 +209,9 @@ local function standaloneFailure(own)
 			text = phrase("%s: %s are out of date. Update them to fix this.", own, joined)
 		elseif behindCore(core) then
 			-- The installed core is genuinely older than the version this build asks for in its TOC, so updating
-			-- ForeverCore is the only fix: telling the player to reinstall this addon reinstalls the same build and the
+			-- NoobQuestNavCore is the only fix: telling the player to reinstall this addon reinstalls the same build and the
 			-- same warning (cjber/skillup-forever#953).
-			text = phrase("%s: %s is out of date. Update it to fix this.", own, "ForeverCore")
+			text = phrase("%s: %s is out of date. Update it to fix this.", own, "NoobQuestNavCore")
 		else
 			text = phrase("%s could not start. Reinstall %s to fix this.", own, own)
 		end
@@ -219,12 +219,12 @@ local function standaloneFailure(own)
 	return text
 end
 -- Calls back once every file of this addon has run and its saved variables are loaded. A file uses this, never
--- EventUtil.ContinueOnAddOnLoaded on its own addon's name: in a package that carries ForeverCore the files can run
+-- EventUtil.ContinueOnAddOnLoaded on its own addon's name: in a package that carries NoobQuestNavCore the files can run
 -- at login, after the client counts the addon as loaded, and that call would run the callback inside the file that
 -- asked, before the files after it (cjber/adventure-guide-forever#886). The package's runner sets the queue then.
 ---@param callback fun()
 function ns.OnFilesLoaded(callback)
-	local queue = ns.ForeverCoreHostAfter
+	local queue = ns.NoobQuestNavCoreHostAfter
 	if type(queue) == "table" then
 		queue[#queue + 1] = callback
 		return
@@ -236,13 +236,13 @@ end
 -- dispatched; the loader records the other two as it sees them.
 local function fired(event)
 	if event == "PLAYER_LOGIN" then
-		return ns.ForeverCoreHostDeferred == true or (type(_G.IsLoggedIn) == "function" and _G.IsLoggedIn() == true)
+		return ns.NoobQuestNavCoreHostDeferred == true or (type(_G.IsLoggedIn) == "function" and _G.IsLoggedIn() == true)
 	end
-	local loader = rawget(_G, "ForeverCoreLoader")
+	local loader = rawget(_G, "NoobQuestNavCoreLoader")
 	return type(loader) == "table" and type(loader.Seen) == "function" and loader.Seen(event) == true
 end
 -- Calls back once every named event has fired this session, waiting only for the ones still to come. A file uses
--- this, never EventUtil.ContinueAfterAllEvents: in a package that carries ForeverCore the files run at login or
+-- this, never EventUtil.ContinueAfterAllEvents: in a package that carries NoobQuestNavCore the files run at login or
 -- later, after PLAYER_LOGIN and perhaps VARIABLES_LOADED or the world entry, and the client's wait never calls back
 -- for an event that fired before it was asked (cjber/forever-core#980). Asked while the runner runs the files, the
 -- wait starts after the last file, so a callback with nothing left to wait for never runs inside the file that asked.
@@ -263,7 +263,7 @@ function ns.AfterEvents(callback, ...)
 			_G.EventUtil.ContinueAfterAllEvents(callback, unpack(pending))
 		end
 	end
-	local queue = ns.ForeverCoreHostAfter
+	local queue = ns.NoobQuestNavCoreHostAfter
 	if type(queue) == "table" then
 		queue[#queue + 1] = wait
 		return
@@ -272,9 +272,9 @@ function ns.AfterEvents(callback, ...)
 end
 ---@param ready boolean
 ---@param slash? { key: string, [integer]: string } the addon's slash words and their SlashCmdList key
-function ns.ForeverRequire(ready, slash)
+function ns.NoobQuestNavRequire(ready, slash)
 	-- The package's runner found a file of this addon the client did not load: the rest cannot run without it.
-	if ready and not ns.ForeverCoreHostIncomplete then
+	if ready and not ns.NoobQuestNavCoreHostIncomplete then
 		return true
 	end
 	ns.broken = true
@@ -297,4 +297,4 @@ function ns.ForeverRequire(ready, slash)
 	return false
 end
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end
