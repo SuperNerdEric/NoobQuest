@@ -674,7 +674,8 @@ def finalize_xp(out):
     dm = {}
     for qid, w in WH.items():
         o = out.get(qid)
-        if o and o.get('dungeon') and (w.get('mult') or 1) > 1: dm.setdefault(o['dungeon'], []).append(w['mult'])
+        d = o and (o.get('dungeon') or o.get('nearDungeon'))
+        if d and (w.get('mult') or 1) > 1: dm.setdefault(d, []).append(w['mult'])
     dmult = {d: statistics.median(v) for d, v in dm.items()}
     gmult = statistics.median([m for v in dm.values() for m in v]) if dm else 2.2
     by_level = {}
@@ -689,8 +690,8 @@ def finalize_xp(out):
             lvl = lvl or w.get('level')
         if w and w.get('mult'):
             mult = w['mult']
-        elif o.get('dungeon'):
-            mult, src = dmult.get(o['dungeon'], gmult), (src or '') + '+dungeon-mult-estimate'
+        elif o.get('dungeon') or o.get('nearDungeon'):
+            mult, src = dmult.get(o.get('dungeon') or o['nearDungeon'], gmult), (src or '') + '+dungeon-mult-estimate'
         if not base and not (lvl and lvl > 0):
             # no level either (Forever-new quests): its monsters' level, else required level + 3
             fl = o.get('fightLevels')
@@ -737,6 +738,20 @@ def _dtags():
     return _DTAGS
 
 
+_ENTRANCES = None
+
+
+def _at_entrance(l):
+    """a location with no position (inside an instance) or within 2 map units of a dungeon entrance on its map"""
+    global _ENTRANCES
+    if _ENTRANCES is None:
+        path = os.path.join(ROOT, 'data', 'dungeons.json')
+        D = json.load(open(path)) if os.path.exists(path) else {}
+        _ENTRANCES = [e for d in D.values() for e in d.get('entrances') or []]
+    if (l.get('x') if l.get('x') is not None else -1) < 0: return True
+    return any(e.get('uiMap') == l.get('uiMap') and abs(e['x'] - l['x']) < 2 and abs(e['y'] - l['y']) < 2 for e in _ENTRANCES)
+
+
 def tag_dungeon(o, q):
     dm = _dmap()
     tag = _dtags().get(o['id']) or {}
@@ -754,11 +769,26 @@ def tag_dungeon(o, q):
             did = next((dm[z] for z in zs if z in dm), None)
         if ob['kind'] in ('item', 'kill', 'killcredit', 'object') and (any(inside_zone(z) for z in zs) or not ob.get('locations')):
             ob['inDungeon'] = True
+        # an area to explore inside: Questie gives it no position, or puts it at the entrance (Zul'Farrak's Tablet of
+        # Theka)
+        if ob['kind'] == 'explore' and (not ob.get('locations') or any(_at_entrance(l) for l in ob['locations'])):
+            ob['inDungeon'] = True
     if did is None: return
-    o['dungeon'] = did
     giver_inside = lambda gl: bool(gl) and all(not g.get('spawns') or inside_zone((qdb.N.get(str(g.get('id'))) or {}).get('zoneID')) for g in gl)
-    o['startInDungeon'] = giver_inside(o['start'])
-    o['endInDungeon'] = giver_inside(o['end'])
+    sin, ein = giver_inside(o['start']), giver_inside(o['end'])
+    if not tagged and not sin and not ein and not any(ob.get('inDungeon') for ob in o['objectives']):
+        # filed under the dungeon but nothing of it is inside: monsters in the open-world caves and tunnels in front of
+        # the portal (the Deadmines' Moonbrook tunnel, the Wailing Caverns' outer cave, Uldaman's dig site) or a talk /
+        # delivery step of its chain. Linked to its dungeon as nearDungeon: an ordinary quest (no dungeon setting
+        # needed, its own level window) that checked dungeons and "right now" take along; one with elite monsters goes
+        # with the run's group while dungeon quests are on, else it is an ordinary elite quest (nq_src/Router.lua
+        # DungeonOf)
+        o['flags']['dungeon'] = False
+        o['nearDungeon'] = did
+        return
+    o['dungeon'] = did
+    o['startInDungeon'] = sin
+    o['endInDungeon'] = ein
     # only objectives outside the dungeon can make it undoable now
     o['flags']['unknownObjectives'] = any(ob['kind'] in ('item', 'kill', 'killcredit', 'object') and not ob.get('locations')
                                           and not ob.get('inDungeon') for ob in o['objectives'])
