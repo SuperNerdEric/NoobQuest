@@ -397,6 +397,23 @@ def write_notes():
                     ('along fallback spot must lie outside the town radius', key)
                 row.append([al['uses'], al['cooldown'], al['awayFrom']['uiMap'], az['continent'], round(ax), round(ay),
                             al['yards'], al.get('place') or ''])
+            # [16] pinned line: shown on top of the window while the quest is open and this step not done (its click
+            # does the step's action: use its item, target its NPC(s); progress from objName). 'along' steps pin by
+            # default (in their zone, greyed in town). {zone uiMap (0 = anywhere), awayContinent, awayX, awayY,
+            # awayYards (0 = none: greyed "leave town first" within), nearContinent, nearX, nearY, nearYards (0 = none:
+            # only shown within), text ('' = item + place, or the step text), place}
+            pin = st.get('pin')
+            if pin is None and al:
+                pin = {'zone': al['awayFrom']['uiMap'], 'awayFrom': dict(al['awayFrom'], yards=al['yards']), 'place': al.get('place') or ''}
+            if pin:
+                def where(w):
+                    if not w: return [0, 0, 0, 0]
+                    wz, x, y = note_world(w)
+                    assert wz['continent'] >= 0, ('pin point needs offline map bounds', key)
+                    return [wz['continent'], round(x), round(y), w['yards']]
+                if not al: row.append(0)   # [15] not done along the way
+                row.append([pin.get('zone') or 0, *where(pin.get('awayFrom')), *where(pin.get('near')),
+                            pin.get('text') or '', pin.get('place') or ''])
             steps.append(row)
         # 'via': waypoints walked to, in order, before the quest's objectives (cave entrances the arrow would miss):
         # {text, uiMap, x, y, continent, worldX, worldY}; each is done once the player stands within a few yards of it

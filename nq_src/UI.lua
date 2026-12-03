@@ -309,13 +309,15 @@ function UI.Update()
 		UI.SetLine(1, nil, string.format("|cffffd100%s - recalculating... %d%%|r", G.replanWhy or "Updating the route",
 			math.floor(((P and P[2]) or 0) * 100)) .. (NQ.Router.stage and ("  [" .. NQ.Router.stage .. "]") or ""))
 	end
-	-- pinned: items to use along the way (crates to drop out of town ...) while their quest is open; the click uses the
-	-- item, greyed with the reason while it cannot be used. The steps below (and the arrow) keep to the route.
-	for _, a in ipairs(G.AlongLines and G.AlongLines() or {}) do
+	-- pinned lines (Guide.PinnedLines: crates to drop out of town, an NPC to watch for ...) while their quest is open;
+	-- the click does the step's action, greyed with the reason while it cannot. The steps below (and the arrow) keep
+	-- to the route.
+	for _, a in ipairs(G.PinnedLines and G.PinnedLines() or {}) do
 		if top >= #lines - 1 then break end
 		top = top + 1
-		UI.SetLine(top, a.step, a.ready and a.text or ("|cff888888" .. G.Plain(a.text) .. " - " .. a.why .. "|r"),
-			"Use", nil, false, not a.ready)
+		-- no action (a text-only pin): no step either, so the click never turns into "point the arrow"
+		UI.SetLine(top, a.verb and a.step or nil, a.ready and a.text or ("|cff888888" .. G.Plain(a.text) .. " - " .. a.why .. "|r"),
+			a.verb, a.who, a.hostile, not a.ready)
 	end
 	UI.firstStep = top + 1
 	local n = math.min(#lines, NQ.db.maxSteps) - top

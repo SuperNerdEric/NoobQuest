@@ -79,39 +79,52 @@ function G.UseItem(s)
 	end
 end
 
--- note steps done along the way (Data/Notes.lua step[15]: use an item N times, a cooldown apart, out in an area): one
--- pinned line each while its quest is in the log, the step is not done and the player is in that zone. The route does
--- not stop for it (Router: stop.alongAt), so the line never takes the arrow. Each entry:
--- {step = a pseudo step for the window (UseItem finds the item), text, ready (true / false), why}
-function G.AlongLines()
+-- pinned lines (Data/Notes.lua step[16]): a note step shown on top of the window while its quest is in the log and
+-- the step is not done - things to do on the side while the route goes on (crates to drop out of town, an NPC to
+-- watch for). The steps below and the arrow keep to the route. pin = {zone (0 = anywhere), awayContinent, awayX,
+-- awayY, awayYards, nearContinent, nearX, nearY, nearYards, text, place}: shown only in that zone and within
+-- nearYards of the near point (when set); greyed "leave town first" within awayYards of the away point and "ready in
+-- N s" while the step's item is on cooldown. Its click: use the step's item and / or target its NPC(s).
+-- 'along' steps (step[15], done along the way: Router stop.alongAt) pin by default. Each entry:
+-- {step = a pseudo step for the window (UseItem finds the item), text, verb, who, hostile, ready, why}
+local function dist(pos, c, x, y) return pos[1] == c and math.sqrt((pos[2] - x) ^ 2 + (pos[3] - y) ^ 2) or math.huge end
+function G.PinnedLines()
 	local out, st, pos = {}, NQ.state, NQ.state.pos
 	for id in pairs(st.log or {}) do
 		local note = NQ.Notes[id]
 		if note and not st.logDone[id] and not st.completed[id] then
 			for k, ns in ipairs(note.steps) do
-				local a = ns[15]
-				if a and not NQ.Router.NoteStepDone(id, k, ns) and pos and pos[4] == a[3] then
+				local p = type(ns[16]) == "table" and ns[16]
+				local shown = p and not NQ.Router.NoteStepDone(id, k, ns)
+					and (p[1] == 0 or (pos and pos[4] == p[1]))
+					and (p[9] == 0 or (pos and dist(pos, p[6], p[7], p[8]) <= p[9]))
+				if shown then
+					local item, who = ns[13] or 0, ns[11] ~= "" and ns[11] or nil
+					-- progress: the client's objective count, else (an along step not started) 0 of its uses
 					local _, _, o = NQ.ObjProgress(id, ns[10])
-					local have = o and o.have or 0
-					local text = "|cffffff00" .. (ns[14] ~= "" and ns[14] or "the quest item") .. "|r " .. a[8]
-						.. " (" .. have .. "/" .. a[1] .. ")"
+					local along = type(ns[15]) == "table" and ns[15]
+					local need = (o and o.need and o.need > 0 and o.need) or (along and along[1]) or 0
+					local prog = need > 0 and (" (" .. (o and o.have or 0) .. "/" .. need .. ")") or ""
+					local text = p[10] ~= "" and p[10]
+						or item ~= 0 and ("|cffffff00" .. (ns[14] ~= "" and ns[14] or "the quest item") .. "|r" .. (p[11] ~= "" and (" " .. p[11]) or ""))
+						or ns[1]
 					local why
-					if pos[1] == a[4] and math.sqrt((pos[2] - a[5]) ^ 2 + (pos[3] - a[6]) ^ 2) < a[7] then
+					if p[5] > 0 and pos and dist(pos, p[2], p[3], p[4]) < p[5] then
 						why = "leave town first"
-					else
-						local start, dur = 0, 0
-						if C_Container and C_Container.GetItemCooldown then start, dur = C_Container.GetItemCooldown(ns[13]) end
+					elseif item ~= 0 and C_Container and C_Container.GetItemCooldown then
+						local start, dur = C_Container.GetItemCooldown(item)
 						local left = (start or 0) > 0 and (dur or 0) > 0 and (start + dur - GetTime()) or 0
 						if left > 0.5 then why = "ready in " .. math.ceil(left) .. " s" end
 					end
 					local s = { STEP.OBJ, id, ns[2], ns[3], ns[4], st.level, ns[5], ns[6], ns[7], "", 0, 0, 0, "", ns[10] }
 					s[16] = k
-					out[#out + 1] = { step = s, text = text, ready = not why, why = why }
+					out[#out + 1] = { step = s, text = text .. prog, verb = item ~= 0 and "Use" or who and "Target" or nil,
+						who = who, hostile = ns[12] == 1, ready = not why, why = why }
 				end
 			end
 		end
 	end
-	table.sort(out, function(x, y) return x.step[2] < y.step[2] end)
+	table.sort(out, function(x, y) return x.step[2] < y.step[2] or (x.step[2] == y.step[2] and x.step[16] < y.step[16]) end)
 	return out
 end
 

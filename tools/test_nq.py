@@ -420,10 +420,10 @@ btn, txt = line()
 if not txt:find("ready in 20 s", 1, true) then fails[#fails+1] = "cooldown: " .. txt end
 C_Container.GetItemCooldown = saved[2]
 st.pos = { 1, -7191, -4600, 1440, 50, 50 }   -- another zone: no line
-if #G.AlongLines() ~= 0 then fails[#fails+1] = "line outside the zone" end
+if #G.PinnedLines() ~= 0 then fails[#fails+1] = "line outside the zone" end
 st.pos = out
 st.progress[97536][1].have, st.progress[97536][1].finished = 5, true
-if #G.AlongLines() ~= 0 then fails[#fails+1] = "line after 5/5" end
+if #G.PinnedLines() ~= 0 then fails[#fails+1] = "line after 5/5" end
 st.log[97536], st.progress[97536], st.pos = nil, nil, saved[1]
 NQ.char.noteDone["97536:1"] = nil
 UI.Update()
@@ -431,6 +431,47 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | 
 ''')
 print('along-the-way items:', _along)
 if not _along.startswith('ok'): sys.exit(1)
+
+# pinned lines in general (note step 'pin'): a target-only pin shown near its point (the click targets and marks the
+# NPC), a text-only pin shown in its zone (no click), both gone once done / out of place
+_pin = L.execute('''
+local NQ = NoobQuest
+local G, UI = NQ.Guide, NQ.UI
+local fails, st = {}, NQ.state
+local nl = string.char(10)
+NQ.Notes[990001] = { replaces = {}, turnin = "", accept = "", steps = {
+	{ "Watch for Marin Noggenfogger.", 1446, 51, 28, 1, -7150, -3800, 60, 0, "Marin found", "Marin Noggenfogger", 0, 0, "", 0,
+	  { 0, 0, 0, 0, 0, 1, -7150, -3800, 300, "", "" } },
+	{ "Mind the patrol on the road.", 1446, 51, 28, 1, -7150, -3800, 60, 0, "", "", 1, 0, "", 0,
+	  { 1446, 0, 0, 0, 0, 0, 0, 0, 0, "Mind the patrol on the road", "" } } } }
+local saved = st.pos
+st.log[990001] = true
+st.pos = { 1, -7150, -3850, 1446, 51, 29 }   -- 50 yd from the point: both
+local lines = G.PinnedLines()
+if #lines ~= 2 then fails[#fails+1] = "near: " .. #lines .. " lines" end
+UI.Update()
+local b1, b2 = NoobQuestStepButton1, NoobQuestStepButton2
+if (b1.attr or {}).macrotext ~= "/cleartarget" .. nl .. "/targetexact Marin Noggenfogger" .. nl .. "/tm !1" then
+	fails[#fails+1] = "target click: " .. tostring((b1.attr or {}).macrotext) end
+if not (b1.verb.text or ""):find("Target", 1, true) then fails[#fails+1] = "target verb: " .. tostring(b1.verb.text) end
+if (b2.rest.text or "") ~= "Mind the patrol on the road" then fails[#fails+1] = "text pin: " .. tostring(b2.rest.text) end
+if (b2.attr or {}).type ~= nil then fails[#fails+1] = "text pin clickable" end
+st.pos = { 1, -7150, -4400, 1446, 60, 29 }   -- 600 yd away, same zone: the text pin only
+lines = G.PinnedLines()
+if not (#lines == 1 and lines[1].step[16] == 2) then fails[#fails+1] = "far: " .. #lines .. " lines" end
+st.pos = { 1, -7150, -3850, 1440, 51, 29 }   -- another zone (the target pin's point still near): the target pin only
+lines = G.PinnedLines()
+if not (#lines == 1 and lines[1].step[16] == 1) then fails[#fails+1] = "other zone: " .. #lines .. " lines" end
+NQ.char.noteDone["990001:1"] = true          -- Marin found
+st.pos = { 1, -7150, -3850, 1446, 51, 29 }
+lines = G.PinnedLines()
+if not (#lines == 1 and lines[1].step[16] == 2) then fails[#fails+1] = "after done: " .. #lines .. " lines" end
+st.log[990001], NQ.Notes[990001], NQ.char.noteDone["990001:1"], st.pos = nil, nil, nil, saved
+UI.Update()
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('pinned lines:', _pin)
+if not _pin.startswith('ok'): sys.exit(1)
 
 # collapsed quest log header: its quests are missing from the listing but still in the log - their objectives
 # must not count as done (Skulk Rock Clean-up showed only "Turn in" while the kills were 0/10)
