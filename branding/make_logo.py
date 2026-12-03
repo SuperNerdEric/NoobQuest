@@ -75,17 +75,11 @@ def highlight(canvas, m, dx, dy, strength=0.6, color=(255, 255, 235, 255)):
     fill(canvas, color, hl.point(lambda v: int(v * strength)))
 
 
-def skew(m, cx, cy, lean):
-    """Lean a mask to the right by `lean` (x shift per unit of height above cy)."""
-    return m.transform((S, S), Image.AFFINE, (1, lean, -lean * cy, 0, 1, 0), Image.BICUBIC)
-
-
-def bang_masks(cx, top, bottom, wt, dot_cy, dot_r, lean):
+def bang_masks(cx, top, bottom, wt, dot_cy, dot_r):
     """Quest '!' : a fat bar rounded on top, tapering to a rounded point, and a round dot."""
     wb = wt * 0.32
 
     def bar(d):
-        d.ellipse([cx - wt, top, cx + wt, top + wt * 1.5])
         d.ellipse([cx - wt, top, cx + wt, top + wt * 1.5], fill=255)
         d.polygon([(cx - wt, top + wt * 0.75), (cx + wt, top + wt * 0.75), (cx + wb, bottom), (cx - wb, bottom)],
                   fill=255)
@@ -94,7 +88,7 @@ def bang_masks(cx, top, bottom, wt, dot_cy, dot_r, lean):
     def dot(d):
         d.ellipse([cx - dot_r, dot_cy - dot_r, cx + dot_r, dot_cy + dot_r], fill=255)
 
-    return skew(mask(bar), cx, dot_cy, lean), mask(dot)
+    return mask(bar), mask(dot)
 
 
 def main():
@@ -116,10 +110,10 @@ def main():
     OL = S * 0.022  # outline width
 
     # Quest '!' antenna geometry: the dot is the knob on top of the head.
-    head_top, head_bot = S * 0.50, S * 0.86
+    head_top, head_bot = S * 0.45, S * 0.87
     dot_r = S * 0.055
     dot_cy = head_top - dot_r * 0.55
-    bar_m, dot_m = bang_masks(cx, S * 0.075, dot_cy - dot_r - S * 0.045, S * 0.095, dot_cy, dot_r, 0.07)
+    bar_m, dot_m = bang_masks(cx, S * 0.065, dot_cy - dot_r - S * 0.04, S * 0.09, dot_cy, dot_r)
 
     # Glow behind the '!'.
     glow = Image.new("RGBA", (S, S), (255, 200, 70, 0))
@@ -128,12 +122,13 @@ def main():
     canvas = Image.alpha_composite(canvas, glow)
 
     # Robot head.
-    hw = S * 0.29
+    hw = S * 0.25
     head_m = mask(lambda d: d.rounded_rectangle([cx - hw, head_top, cx + hw, head_bot], S * 0.09, fill=255))
+    mid = (head_top + head_bot) / 2
     ear = lambda sx: mask(lambda d: d.rounded_rectangle(
-        [sx - S * 0.035, S * 0.6, sx + S * 0.035, S * 0.76], S * 0.025, fill=255))
+        [sx - S * 0.035, mid - S * 0.08, sx + S * 0.035, mid + S * 0.08], S * 0.025, fill=255))
     steel = vgrad([(0, (236, 242, 252)), (0.55, (176, 190, 214)), (1, (104, 116, 146))], head_top / S, head_bot / S)
-    dark_steel = vgrad([(0, (150, 162, 190)), (1, (70, 80, 108))], 0.6, 0.76)
+    dark_steel = vgrad([(0, (150, 162, 190)), (1, (70, 80, 108))], mid / S - 0.08, mid / S + 0.08)
     for sx in (cx - hw - S * 0.02, cx + hw + S * 0.02):
         outlined(canvas, dark_steel, ear(sx), OL)
     shadow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
@@ -143,7 +138,8 @@ def main():
     highlight(canvas, head_m, S * 0.02, S * 0.02, 0.55)
 
     # Visor with two glowing eyes and a smile.
-    vy0, vy1, vw = S * 0.575, S * 0.745, S * 0.22
+    vy0, vw = head_top + S * 0.08, S * 0.19
+    vy1 = vy0 + S * 0.18
     visor_m = mask(lambda d: d.rounded_rectangle([cx - vw, vy0, cx + vw, vy1], S * 0.07, fill=255))
     fill(canvas, OUTLINE, grow(visor_m, OL * 0.8))
     fill(canvas, vgrad([(0, (20, 34, 72)), (1, (8, 14, 34))], vy0 / S, vy1 / S), visor_m)
@@ -173,7 +169,7 @@ def main():
 
     # The '!' (drawn last so the knob sits over the head's top edge).
     stops = [(0, (255, 246, 160)), (0.3, (255, 214, 50)), (0.7, (244, 150, 14)), (1, (196, 96, 6))]
-    outlined(canvas, vgrad(stops, 0.075, (dot_cy - dot_r) / S - 0.03), bar_m, OL * 1.15)
+    outlined(canvas, vgrad(stops, 0.065, (dot_cy - dot_r) / S - 0.03), bar_m, OL * 1.15)
     outlined(canvas, vgrad(stops, (dot_cy - dot_r) / S, (dot_cy + dot_r) / S + 0.01), dot_m, OL * 1.15)
     for m in (bar_m, dot_m):
         highlight(canvas, m, S * 0.026, S * 0.012, 0.75)
