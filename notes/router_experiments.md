@@ -135,6 +135,32 @@ unchanged planner in the same world (1-60 journey hours Δ over 12 journeys; `.`
   point behind the same bar with it.
 - **Lookahead 100:** within ±0.6% everywhere.
 
+### Round 4: filling the gaps (runs 47024106976, 47024112106, 47024116919, 47024121612, 47024126133, 47024130101)
+
+The bar settings with warm start in every world (1-60 journey hours Δ against base in the same world):
+
+| variant | 1.0 | g80 | g60 | g45 | k130 | k170 | worst | mean |
+|---|---|---|---|---|---|---|---|---|
+| `warm+minVs50` | −7.8% | −7.2% | −6.4% | −5.2% | −6.5% | −5.4% | −5.2% | −6.4% |
+| `warm+minVs54` | −10.2% | −8.5% | −7.6% | −5.9% | −8.3% | −7.1% | −5.9% | −7.9% |
+| `warm+minVs57` | −11.0% | −9.6% | −7.9% | −5.5% | −9.1% | −7.4% | −5.5% | −8.4% |
+| `warm+minVs60` | −12.6% | −10.9% | −8.0% | −4.0% | −10.2% | −8.5% | −4.0% | −9.0% |
+| `warm+minVs65` | −14.5% | −11.4% | −6.6% | −1.1% | −11.5% | −9.0% | −1.1% | −9.0% |
+| `warm+minVs72` | −16.9% | −12.2% | −4.7% | +5.4% | −12.6% | −8.6% | +5.4% | −8.3% |
+| `warm+minVs80` | −18.6% | −11.4% | +0.3% | +15.1% | −12.7% | −7.2% | +15.1% | −5.8% |
+| `warm+minVs80+chainOwn` | −19.3% | −7.6% | +12.5% | . | −10.7% | −2.0% | +12.5% | −5.4% |
+| `warm+minVs57+chainSkip` | −12.8% | −10.3% | −7.1% | −2.6% | −10.1% | −7.5% | −2.6% | −8.4% |
+| `warm+minVs65+chainSkip` | −16.0% | −12.2% | −6.3% | +1.8% | −12.2% | −8.6% | +1.8% | −8.9% |
+
+- **The bar is a clean trade between upside and safety.** Each step up gains more when the model is right and loses
+  more when grinding is weak. 54–57 has the best worst case (−5.5 to −5.9%); 60–65 has the best mean (−9.0%);
+  80 is best only when the model is right.
+- **When the model is right, the gain levels off at 80–90:** `warm+minVs90` −19.4%, `warm+minVs90+chainOwn` −18.6%,
+  `warm+minVs100+chainOwn` −17.2%.
+- **Kill speed (k worlds) changes little.** What decides the bar is how well grinding pays compared with questing.
+- **chainSkip and chainOwn add upside but cut the worst case at every bar.** Without measured paces, plain
+  `warm+minVsN` is the safer family.
+
 ### The kill-time model is the next thing to measure
 
 Every planner decision rests on one flat guess: 30 s per quest kill (`tools/build_questdb.py`, `w += n * 0.5`),
@@ -152,7 +178,7 @@ maybe per class) is worth more than any search change tested here.
    is feasible: the study already produces one.
 4. Search effort (hubs, pilots, runtime ruin-and-recreate) gives about nothing over whole journeys. Which quests are
    worth doing at all matters more than the order.
-5. Round 3: warm start with a bar of 50–57 helps in every world tested (−5 to −11%). Bars 65–80 gain more when the
+5. Rounds 3–4: warm start with a bar of 50–57 helps in every world tested (−5 to −11%). Bars 65–80 gain more when the
    model is right (−15 to −19%) and can lose when grinding is weaker than modelled. Choosing between them needs the
    real grind-vs-quest pace (see 7).
 6. Untested: errors in travel time, several seeds, a kill-time model that scales with level / class, and a bar set
