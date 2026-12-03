@@ -734,6 +734,8 @@ local SECTIONS = {
 		{ "includeElite", "Elite and group quests", "Elite targets, elite packs or bosses near the objectives." },
 		{ "includeDungeons", "Allow dungeon quests", "One run does all of a dungeon's quests. /reload to load the guide route." },
 		{ "prioritizeDungeons", "Prioritize dungeon quests", "Gather most of a dungeon's quests and chains before its run." },
+		{ "prioritizeSpecific", "Prioritize specific dungeons", "Plan every quest of the dungeons you check.",
+			parent = "prioritizeDungeons", choose = function() UI.ShowDungeonList() end },
 	} },
 	{ "Safety", {
 		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of monsters 3+ levels above you and near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
@@ -859,9 +861,14 @@ local function settingRow(content, y, def, controls)
 	local hl = row:CreateTexture(nil, "BACKGROUND"); hl:SetAllPoints(true); hl:SetColorTexture(C.row[1], C.row[2], C.row[3], C.row[4]); hl:Hide()
 	row:SetScript("OnEnter", function() hl:Show() end); row:SetScript("OnLeave", function() hl:Hide() end)
 	row:EnableMouse(true)
-	local fs = text(row, "GameFontHighlight"); fs:SetPoint("TOPLEFT", 10, -8); fs:SetWidth((def[4] or def.range) and CONTENT_W - 310 or CONTENT_W - 80); fs:SetText(label)
+	local indent = def.parent and 28 or 0   -- a sub-option sits under its parent, indented
+	local fs = text(row, "GameFontHighlight"); fs:SetPoint("TOPLEFT", 10 + indent, -8)
+	fs:SetWidth(((def[4] or def.range) and CONTENT_W - 310 or def.choose and CONTENT_W - 180 or CONTENT_W - 80) - indent); fs:SetText(label)
 	local d = text(row, "GameFontHighlightSmall"); d:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	d:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", 0, -3); d:SetWidth(CONTENT_W - 20); d:SetText(desc)
+	d:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", 0, -3); d:SetWidth(CONTENT_W - 20 - indent); d:SetText(desc)
+	if def.parent then   -- a thin accent bar ties it to the option above
+		local bar = tex(row, "ARTWORK", C.accent); bar:SetSize(2, 26); bar:SetAlpha(0.5); bar:SetPoint("TOPLEFT", 16, -8)
+	end
 	local h = 8 + math.max(fs:GetStringHeight() or 0, 16) + 3 + math.max(d:GetStringHeight() or 0, 11) + 9
 	row:SetHeight(h)
 	if def.range then
@@ -881,10 +888,26 @@ local function settingRow(content, y, def, controls)
 		s:SetPoint("RIGHT", value, "LEFT", -10, 0)
 		controls[#controls + 1] = function() s:SetValue(NQ.db[key]); value:SetText(fmt(NQ.db[key])) end
 	else
-		local sw = switch(row, function(on) NQ.db[key] = on; if UI.CheckBagGlow then UI.CheckBagGlow() end end)
+		local sw = switch(row, function(on)
+			NQ.db[key] = on
+			if UI.CheckBagGlow then UI.CheckBagGlow() end
+			for _, f in ipairs(controls) do f() end   -- sub-options follow their parent at once
+			if on and def.choose then def.choose() end   -- turned on: pick what it applies to
+		end)
 		sw:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -7)
-		row:SetScript("OnMouseUp", function() sw:Click() end)   -- the whole row flips the switch
-		controls[#controls + 1] = function() sw:Set(NQ.db[key]) end
+		local enabled = true
+		row:SetScript("OnMouseUp", function() if enabled then sw:Click() end end)   -- the whole row flips the switch
+		local choose
+		if def.choose then
+			choose = flatButton(row, "Choose...", 84, false, function() if enabled then def.choose() end end)
+			choose:SetHeight(22); choose:SetPoint("RIGHT", sw, "LEFT", -10, 0)
+		end
+		controls[#controls + 1] = function()
+			sw:Set(NQ.db[key])
+			enabled = not def.parent or NQ.db[def.parent] and true or false   -- greyed out while the parent is off
+			row:SetAlpha(enabled and 1 or 0.4); sw:EnableMouse(enabled)
+			if choose then choose:EnableMouse(enabled and NQ.db[key] and true or false); choose:SetAlpha(NQ.db[key] and 1 or 0.5) end
+		end
 	end
 	return h
 end
@@ -957,6 +980,79 @@ end
 function UI.ToggleSettings()
 	if not settings then buildSettings() end
 	if settings:IsShown() then settings:Hide() else settings:Show() end
+end
+
+-- ------------------------------------------------------------------ dungeon list ("Prioritize specific dungeons")
+-- Every dungeon with a quest this character could ever do (NQ.Router.DungeonList), its level range, how many of its
+-- quests that is (and how many are done), and a check box; the checked ones are saved per character
+-- (NoobQuestCharDB.mustDungeons) and the planner treats them as a must (Router.lua "dungeon priority").
+local dlist, dcontent, dscroll, drows = nil, nil, nil, {}
+local DL_W, DL_H, DL_ROW = 460, 520, 30
+
+local function checkBox(parent, onToggle)
+	local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+	b:SetSize(16, 16)
+	flatBackdrop(b, C.track, C.border)
+	b.mark = tex(b, "OVERLAY", C.accent); b.mark:SetPoint("TOPLEFT", 3, -3); b.mark:SetPoint("BOTTOMRIGHT", -3, 3)
+	function b.Set(_, on) b.on = on and true or false; if b.on then b.mark:Show() else b.mark:Hide() end end
+	b:SetScript("OnClick", function() b:Set(not b.on); onToggle(b.on) end)
+	return b
+end
+
+local function fillDungeonList()
+	local list = NQ.Router.DungeonList()
+	local must = NQ.char.mustDungeons
+	for i, e in ipairs(list) do
+		local r = drows[i]
+		if not r then
+			r = CreateFrame("Button", nil, dcontent)
+			r:SetSize(DL_W - 2 * PAD - 12, DL_ROW)
+			local hl = r:CreateTexture(nil, "BACKGROUND"); hl:SetAllPoints(true); hl:SetColorTexture(C.row[1], C.row[2], C.row[3], C.row[4]); hl:Hide()
+			r:SetScript("OnEnter", function() hl:Show() end); r:SetScript("OnLeave", function() hl:Hide() end)
+			r.box = checkBox(r, function(on) NQ.char.mustDungeons[r.did] = on or nil end)
+			r.box:SetPoint("LEFT", 8, 0)
+			r:SetScript("OnClick", function() r.box:Click() end)   -- the whole row toggles it
+			r.name = text(r, "GameFontHighlight"); r.name:SetPoint("LEFT", r.box, "RIGHT", 10, 0)
+			r.info = text(r, "GameFontHighlightSmall", "RIGHT"); r.info:SetPoint("RIGHT", -8, 0)
+			r.info:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+			drows[i] = r
+		end
+		r:SetPoint("TOPLEFT", 0, -(i - 1) * DL_ROW)
+		r.did = e[1]
+		r.name:SetText(e[2] .. "  |cff8a8c90" .. e[3] .. "-" .. e[4] .. "|r")
+		r.info:SetText("up to " .. e[5] .. (e[5] == 1 and " quest" or " quests") .. (e[6] > 0 and (" (" .. e[6] .. " done)") or ""))
+		r.box:Set(must[e[1]])
+		r:Show()
+	end
+	for i = #list + 1, #drows do drows[i]:Hide() end
+	dscroll:SetContentHeight(#list * DL_ROW + 4)
+	return #list
+end
+
+local function buildDungeonList()
+	dlist = panel("NoobQuestDungeons", DL_W, DL_H)
+	if not restorePos(dlist) then dlist:SetPoint("CENTER", 40, -20) end
+	dlist:SetFrameStrata("FULLSCREEN_DIALOG")   -- above the settings window it opens from
+	dlist:Hide()
+	if UISpecialFrames then tinsert(UISpecialFrames, "NoobQuestDungeons") end
+	local head = headerBand(dlist, HEAD_H, function() dlist:Hide() end)
+	local title = text(head, "GameFontNormalLarge"); title:SetPoint("LEFT", PAD, 0)
+	title:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r  |cff8a8c90Prioritize specific dungeons|r")
+	local sub = text(dlist, "GameFontHighlightSmall"); sub:SetPoint("TOPLEFT", PAD, -(HEAD_H + 8)); sub:SetWidth(DL_W - 2 * PAD)
+	sub:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	sub:SetText("Checked dungeons get every quest that fits your level planned before their run.")
+	dscroll, dcontent = scrollArea(dlist, HEAD_H + 30, FOOT_H + 1, DL_H - HEAD_H - FOOT_H - 31, PAD)
+	dcontent:SetWidth(DL_W - 2 * PAD - 12)
+	local foot = footerBand(dlist, FOOT_H)
+	local done = flatButton(foot, "Done", 90, true, function() dlist:Hide() end)
+	done:SetPoint("RIGHT", -PAD, 0)
+	dlist:SetScript("OnShow", fillDungeonList)   -- counts follow quests done since
+end
+
+function UI.ShowDungeonList()
+	if not dlist then buildDungeonList() end
+	dlist:Show()
+	return fillDungeonList()
 end
 
 -- ------------------------------------------------------------------ Escape menu button

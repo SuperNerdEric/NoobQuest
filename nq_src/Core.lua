@@ -16,6 +16,7 @@ NQ.defaults = {
 	autoEscort = false, -- also auto-accept escort quests (off: they start at once - accept when your party is ready)
 	includeElite = false, -- route elite/group quests too (elite targets, elite packs or bosses at objectives)
 	includeDungeons = false, -- route dungeon quests: one run per dungeon does all its quests (run time x1.5, group XP)
+	prioritizeSpecific = false, -- ... and the dungeons checked in its list (NoobQuestCharDB.mustDungeons) are a must
 	prioritizeDungeons = false, -- gather each dungeon's quests (and their chains) for one run, before it goes grey (Router.lua "dungeon priority")
 	homeUntil = 10,     -- below this level: quests in the safe region first (no zeppelins, no walking through high zones)
 	safeMargin = 3,     -- safe region: zones whose minimum level is at most ours + this (cities always)
@@ -334,6 +335,7 @@ function handlers.ADDON_LOADED(name)
 	local c = NoobQuestCharDB
 	c.skipped = c.skipped or {}
 	c.keepInLog = c.keepInLog or {}
+	c.mustDungeons = c.mustDungeons or {}   -- "Prioritize specific dungeons": {[dungeonID] = true}
 	c.logSeen = c.logSeen or {}       -- quests seen in the log or accepted (found again under a collapsed header)
 	c.noteDone = c.noteDone or {}     -- quest sub-steps already done ("questID:step"), e.g. the mouthpiece was found   -- quests the player chose to keep when NoobQuest suggested abandoning them
 	c.knownTaxi = c.knownTaxi or {}

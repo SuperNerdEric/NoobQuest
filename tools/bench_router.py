@@ -76,6 +76,9 @@ VARIANTS = {
     'g60': {'lua': 'NoobQuest.Sim.GRIND_REAL = 0.6'},
     # "Prioritize dungeon quests" (Router.lua dungeon priority): changes only the dungeon states and journeys (_D)
     'dprio': {'db': {'prioritizeDungeons': True}},
+    # dungeon quests picked up only once the run's level is reached (as before the pickup / run split), not up to
+    # R.DUNGEON_EARLY levels ahead
+    'early0': {'lua': 'NoobQuest.Router.DUNGEON_EARLY = 0'},
 }
 
 
