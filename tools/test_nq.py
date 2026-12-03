@@ -24,6 +24,25 @@ pos = (sys.argv[3], float(sys.argv[4]), float(sys.argv[5])) if len(sys.argv) > 5
 
 L = lua51.LuaRuntime(unpack_returned_tuples=True)
 STUBS = r'''
+-- WoW's string.format refuses an integer conversion of inf/nan ("integer overflow attempting to store inf");
+-- stock Lua 5.1 prints garbage instead, so check it here the way the client does
+do
+  local fmt = string.format
+  string.format = function(f, ...)
+    local args, n = {...}, 0
+    for flags, conv in tostring(f):gmatch("%%([-+ #0%d%.]*)(.)") do
+      if conv ~= "%" then
+        n = n + 1
+        local v = args[n]
+        if (conv == "d" or conv == "i" or conv == "x" or conv == "X" or conv == "c" or conv == "o" or conv == "u")
+          and type(v) == "number" and (v ~= v or v == math.huge or v == -math.huge) then
+          error("bad argument #" .. (n + 1) .. " to 'format' (integer overflow attempting to store " .. tostring(v) .. ")", 2)
+        end
+      end
+    end
+    return fmt(f, ...)
+  end
+end
 local clock = 1000
 function GetTime() return clock end
 function debugprofilestop() return os.clock() * 1000 end
