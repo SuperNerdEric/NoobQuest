@@ -133,6 +133,7 @@ def quest_rows(fac):
     for qid, q in T.items():
         fl = q['flags']
         did = q.get('dungeon') if str(q.get('dungeon')) in DUNGEONS else None
+        near = q.get('nearDungeon') or 0
         if (fl['dungeon'] and not did) or fl['event'] or fl['profession'] or fl['repeatable'] or fl.get('removed') or not q['xp']['base']: continue
         ent = pt(DUNGEONS[str(did)]['entrances'][0]) if did else None
         s = ent if did and q.get('startInDungeon') else next((pt(sp) for g in q['start'] for sp in (g.get('spawns') or [])), None)
@@ -224,7 +225,8 @@ def quest_rows(fac):
                                 giver_name(q['start']), giver_name(q['end']),   # 29, 30: quest giver / turn-in NPC (targeting)
                                 int(sitem['id']) if sitem else 0, (sitem or {}).get('name') or '',   # 31, 32: start item
                                 gate_row(q.get('gate')),   # 33: when Questie offers it (see nq_src/Data.lua GATE)
-                                quest_items(q)]))   # 34: items the quest uses (bag tooltips)
+                                quest_items(q),   # 34: items the quest uses (bag tooltips)
+                                near if str(near) in DUNGEONS else 0]))   # 35: dungeon it is filed under, done outside
     return rows
 
 
@@ -262,7 +264,7 @@ def write_quests(fac):
         fh.write('end\n')
         # quests the player may keep for dungeon runs: dungeon quests and every quest whose chain leads to one
         T = json.load(open(os.path.join(ROOT, 'data', f'questdb_{fac}.json')))
-        chain = {int(k) for k, q in T.items() if q['flags'].get('dungeon')}
+        chain = {int(k) for k, q in T.items() if q['flags'].get('dungeon') or q.get('nearDungeon')}
         todo = list(chain)
         while todo:
             q = T.get(str(todo.pop()))

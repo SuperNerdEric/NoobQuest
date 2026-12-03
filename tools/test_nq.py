@@ -163,7 +163,7 @@ n = 0
 while L.eval('NoobQuest.Router.Busy()') and n < 20000:
     L.execute('runTimers(1)'); n += 1
 print(f'live plan: {n} timer slices, {time.time() - t0:.2f}s CPU (lupa), steps', L.eval('#NoobQuest.Guide.steps'), 'mode', L.eval('NoobQuest.Guide.mode'))
-for i in range(1, 9):
+for i in range(1, int(os.environ.get('NQ_STEPS') or 8) + 1):   # NQ_STEPS: how many steps to list
     d = desc(i)
     if d: print('  ', i, d)
 zones = L.eval('function() local t = {} for i, s in ipairs(NoobQuest.Guide.steps) do local z = NoobQuest.W.zones[s[3]]; t[#t+1] = z and z[6] or tostring(s[3]) end return table.concat(t, ", ") end')()
