@@ -2,14 +2,15 @@
 
     python tools/make_media.py [out_root]   (default: vendor/Nav)
 
-Every image is drawn here from shapes (8x supersampled, then reduced), so the addon ships no art copied from another
-addon. Map pins are gold and bronze, with a market stall, a zeppelin, a white route dot and two dark gold-framed
-icons; the arrow is a notched yellow arrowhead and its centre wears an objective icon (white, gold and black: what
+Every image is drawn from shapes (8x supersampled, then reduced): here, and the Flight icon's winged boot in
+tools/flight_art.py. So the addon ships no art copied from another addon. Map pins are gold and bronze, with a
+market stall, a zeppelin, a white route dot and two dark gold-framed icons; the arrow is a notched yellow arrowhead and its centre wears an objective icon (white, gold and black: what
 you do where it leads), not ShortestPathForever's notched rings or the client's arrow. Glyphs use DejaVu Serif Bold
 and Sans Bold (free licences, bundled with matplotlib). Output: uncompressed 32-bit TGA, the sizes the Lua code expects.
 """
 import math, os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import flight_art
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SS = 8   # supersampling
@@ -568,49 +569,12 @@ def corpse():
     return finish(im, 64)
 
 
-def bez(p0, p1, p2, n=10):
-    return [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0],
-             (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]) for t in (i / n for i in range(n + 1))]
-
-
-def outlined(d, pts, fill, w):
-    poly(d, pts, BLACK)
-    d.line([S(*p) for p in pts + [pts[0]]], fill=BLACK, width=int(w * SS), joint='curve')
-    poly(d, pts, fill)
-
-
 def flight():
-    """A winged boot, as the game's flight points show: white boot, gold wing sweeping back from the ankle."""
+    """A winged boot after the game's flight-point icon, in our gold (tools/flight_art.py draws it)."""
     im = badge_base()
-    d = ImageDraw.Draw(im)
-    # boot, toe to the right: shaft, curved instep, rounded toe, flat sole, heel
-    boot = ([(29, 15), (41, 15), (41, 32)] + bez((41, 32), (42, 37), (47, 39)) + bez((47, 39), (52, 41), (51, 46))[1:]
-            + [(50, 48), (28, 48)] + bez((28, 48), (26, 44), (28, 38))[1:] + [(29, 15)])
-    outlined(d, boot, WHITE, 3.0)
-    shade = [(36, 15), (41, 15), (41, 32)] + bez((41, 32), (42, 37), (47, 39)) + bez((47, 39), (52, 41), (51, 46))[1:] + [(50, 48), (37, 48)]
-    poly(d, shade, SHADE)
-    d.rectangle(S(29.2, 15.4, 40.8, 19.6), fill=GOLD['mid'])            # cuff
-    d.line([S(29.2, 19.9), S(40.8, 19.9)], fill=BLACK, width=int(1.0 * SS))
-    d.rectangle(S(27.8, 45.4, 50.4, 47.6), fill=GOLD['lo'])             # sole
-    d.line([S(27.8, 45.1), S(50.6, 45.1)], fill=BLACK, width=int(0.9 * SS))
-    # wing in front of the ankle: three feathers fanning up and back, longest on top
-    root = (33, 32)
-    tips = [((17, 15), 3.9), ((13, 23), 3.7), ((14, 31), 3.4)]
-    shapes = []
-    for (tx, ty), w in tips:
-        dx, dy = tx - root[0], ty - root[1]
-        n = math.hypot(dx, dy); px, py = -dy / n, dx / n
-        mid = (root[0] + dx * 0.55, root[1] + dy * 0.55)
-        shapes.append([(root[0] + px * 1.5, root[1] + py * 1.5), (mid[0] + px * w, mid[1] + py * w),
-                       (tx + px * w * 0.55, ty + py * w * 0.55), (tx - dx / n * 1.5, ty - dy / n * 1.5),
-                       (tx - px * w * 0.55, ty - py * w * 0.55), (mid[0] - px * w, mid[1] - py * w),
-                       (root[0] - px * 1.5, root[1] - py * 1.5)])
-    for s in reversed(shapes):
-        outlined(d, s, BLACK, 2.6)
-    for s, col in zip(reversed(shapes), (GOLD['lo'], GOLD['mid'], GOLD['hi'])):
-        outlined(d, s, col, 2.4)
-    disc(d, root[0], root[1], 3.6, BLACK)
-    disc(d, root[0], root[1], 2.4, GOLD['mid'])
+    k, cx, cy = 1.30, 16.6, 15.6   # the boot's 32 px frame, scaled up about its middle (cx, cy) onto the badge's centre
+    im.alpha_composite(flight_art.winged_boot(64 * SS, k * SS, (32 - k * cx) * SS, (32 - k * cy) * SS,
+                                              GOLD, BLACK, WHITE))
     return finish(im, 64)
 
 
