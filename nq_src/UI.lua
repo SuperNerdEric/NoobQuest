@@ -490,6 +490,53 @@ function UI.ToggleQuests()
 	if qpanel:IsShown() then qpanel:Hide() else qpanel:Show(); UI.UpdateQuests() end
 end
 
+-- ------------------------------------------------------------------ search row
+-- The search row of the full route and settings windows (one look for both): a full-width box under the header at
+-- top px, a dim hint while empty, filters as you type (onChange(text)). Enter, Escape or a click elsewhere leaves it
+-- (the search stays; Escape again closes the window as usual); its Clear (a word, not an x: the window's close x sits
+-- just above) empties the search. A border-coloured line under the row parts it from the list.
+local SEARCH_H = 40
+local function searchBox(parent, top, pad, hintText, onChange)
+	local box = CreateFrame("EditBox", nil, parent, "BackdropTemplate")
+	box:SetHeight(SEARCH_H - 10)
+	box:SetPoint("TOPLEFT", parent, "TOPLEFT", pad, -(top + 7))
+	box:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -pad, -(top + 7))
+	flatBackdrop(box, C.button, C.border)
+	box:SetFontObject(GameFontHighlight); box:SetTextInsets(10, 60, 0, 0)
+	box:SetAutoFocus(false); box:SetMaxLetters(60)
+	local hint = text(box, "GameFontHighlight"); hint:SetPoint("LEFT", 10, 0)
+	hint:SetText(hintText)
+	hint:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	local clear = CreateFrame("Button", nil, box)
+	clear:SetSize(52, SEARCH_H - 14); clear:SetPoint("RIGHT", -3, 0)
+	local cx = clear:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); cx:SetPoint("CENTER"); cx:SetText("Clear")
+	cx:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	clear:SetScript("OnEnter", function() cx:SetTextColor(1, 1, 1) end)
+	clear:SetScript("OnLeave", function() cx:SetTextColor(C.dim[1], C.dim[2], C.dim[3]) end)
+	clear:SetScript("OnClick", function() box:SetText(""); box:ClearFocus() end)
+	clear:Hide()
+	local function refreshBox()
+		local focus, empty = box:HasFocus(), (box:GetText() or "") == ""
+		hint:SetShown(not focus and empty); clear:SetShown(not empty)
+		local b = focus and C.accent or C.border   -- accent outline while typing
+		box:SetBackdropBorderColor(b[1], b[2], b[3], b[4] or 1)
+	end
+	box:SetScript("OnTextChanged", function(self) onChange(self:GetText()); refreshBox() end)
+	box:SetScript("OnEditFocusGained", refreshBox)
+	box:SetScript("OnEditFocusLost", refreshBox)
+	box:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
+	box:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+	local sep = tex(parent, "ARTWORK", C.border); sep:SetHeight(1)
+	sep:SetPoint("TOPLEFT", 1, -(top + SEARCH_H)); sep:SetPoint("TOPRIGHT", -1, -(top + SEARCH_H))
+	return box
+end
+
+-- a search as typed, ready to match: lower case, trimmed; "" below 2 letters (too short to filter)
+local function searchQuery(q)
+	q = (q or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
+	return #q < 2 and "" or q
+end
+
 -- ------------------------------------------------------------------ full route window
 -- Every step still ahead in the route being followed, numbered, grouped under the zone it happens in, the current
 -- step highlighted, level-up markers where the route expects the next level; quest names are links.
@@ -503,9 +550,8 @@ local rpanel, rscroll, rcontent, rsub, rmeasure, rbox
 local rrows, ritems, rall, rallH = {}, {}, {}, 0
 local rquery, rsubText = "", ""
 local R_W, R_H, R_HEAD, R_PAD = 540, 660, 44, 14
-local R_SEARCH = 40              -- the search row under the header
 local R_CONTENT_W = R_W - 2 * R_PAD - 12
-local R_VIEW = R_H - R_HEAD - R_SEARCH - 10
+local R_VIEW = R_H - R_HEAD - SEARCH_H - 10
 local R_TXT_W = R_CONTENT_W - 44
 local lastSig, lastBuilt = nil, 0
 local rlist, rminutes, rdings, roff, rfirst = {}, nil, 0, 0, 1
@@ -579,9 +625,9 @@ local function placed(it, top) return setmetatable({ top = top }, { __index = it
 
 -- shows rall, or the steps matching the search (2+ letters), and the subtitle; resetScroll: back to the top
 local function applyFilter(resetScroll)
-	local q = rquery:lower():gsub("^%s+", ""):gsub("%s+$", "")
+	local q = searchQuery(rquery)
 	local h, nMatch
-	if #q < 2 then
+	if q == "" then
 		ritems, h = rall, rallH
 	else
 		local out, y, zoneIt, shownZone, steps = {}, 0, nil, nil, 0
@@ -734,46 +780,13 @@ local function buildRoute()
 	title:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r  |cff8a8c90Full route|r")
 	rsub = text(head, "GameFontHighlightSmall"); rsub:SetPoint("TOPLEFT", R_PAD, -26); rsub:SetWidth(R_W - 80)
 	rsub:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	-- search box, a full-width row under the header: filters as you type. Enter, Escape or a click elsewhere leaves
-	-- it (the search stays; Escape again closes the window as usual); its Clear (a word, not an x: the window's close
-	-- x sits just above) empties the search
-	rbox = CreateFrame("EditBox", nil, rpanel, "BackdropTemplate")
-	rbox:SetHeight(R_SEARCH - 10)
-	rbox:SetPoint("TOPLEFT", rpanel, "TOPLEFT", R_PAD, -(R_HEAD + 7))
-	rbox:SetPoint("TOPRIGHT", rpanel, "TOPRIGHT", -R_PAD, -(R_HEAD + 7))
-	flatBackdrop(rbox, C.button, C.border)
-	rbox:SetFontObject(GameFontHighlight); rbox:SetTextInsets(10, 60, 0, 0)
-	rbox:SetAutoFocus(false); rbox:SetMaxLetters(60)
-	local hint = text(rbox, "GameFontHighlight"); hint:SetPoint("LEFT", 10, 0)
-	hint:SetText("Search steps, quests or zones...")
-	hint:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	local clear = CreateFrame("Button", nil, rbox)
-	clear:SetSize(52, R_SEARCH - 14); clear:SetPoint("RIGHT", -3, 0)
-	local cx = clear:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); cx:SetPoint("CENTER"); cx:SetText("Clear")
-	cx:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	clear:SetScript("OnEnter", function() cx:SetTextColor(1, 1, 1) end)
-	clear:SetScript("OnLeave", function() cx:SetTextColor(C.dim[1], C.dim[2], C.dim[3]) end)
-	clear:SetScript("OnClick", function() rbox:SetText(""); rbox:ClearFocus() end)
-	clear:Hide()
-	local function refreshBox()
-		local focus, empty = rbox:HasFocus(), (rbox:GetText() or "") == ""
-		hint:SetShown(not focus and empty); clear:SetShown(not empty)
-		local b = focus and C.accent or C.border   -- accent outline while typing
-		rbox:SetBackdropBorderColor(b[1], b[2], b[3], b[4] or 1)
-	end
-	rbox:SetScript("OnTextChanged", function(self) setQuery(self:GetText()); refreshBox() end)
-	rbox:SetScript("OnEditFocusGained", refreshBox)
-	rbox:SetScript("OnEditFocusLost", refreshBox)
-	rbox:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
-	rbox:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+	rbox = searchBox(rpanel, R_HEAD, R_PAD, "Search steps, quests or zones...", setQuery)
 	rpanel:SetScript("OnMouseDown", function() rbox:ClearFocus() end)
 	rpanel:SetScript("OnHide", function() rbox:ClearFocus() end)
 	-- invisible twin of a row's text, to measure how tall each line wraps to
 	rmeasure = text(rpanel, "GameFontHighlight"); rmeasure:SetPoint("TOPLEFT", 0, 0); rmeasure:SetWidth(R_TXT_W)
 	rmeasure:SetAlpha(0)
-	rscroll, rcontent = scrollArea(rpanel, R_HEAD + R_SEARCH + 1, 8, R_VIEW, R_PAD)
-	local sep = tex(rpanel, "ARTWORK", C.border); sep:SetHeight(1)   -- line between the search row and the list
-	sep:SetPoint("TOPLEFT", 1, -(R_HEAD + R_SEARCH)); sep:SetPoint("TOPRIGHT", -1, -(R_HEAD + R_SEARCH))
+	rscroll, rcontent = scrollArea(rpanel, R_HEAD + SEARCH_H + 1, 8, R_VIEW, R_PAD)
 	rcontent:SetWidth(R_CONTENT_W)
 	rscroll.OnScrolled = function(v) roff = v; renderRoute() end
 	rpanel:SetScript("OnShow", function() UI.UpdateRoute(true) end)
@@ -963,6 +976,10 @@ end
 local function signed(v) return v > 0 and "+" .. v or tostring(v) end
 local function rangeText(lo, hi) return lo == hi and signed(lo) or signed(lo) .. " to " .. signed(hi) end
 
+local sbox, squery = nil, ""   -- the settings search box (main page) and what is typed in it
+local sentries, sinfo, sfill   -- main page: its lines (headers and setting rows), the match count line, its layout
+local setSettingsQuery
+
 -- one setting: label and its control on the first line, a grey description under it; returns the row height
 local function settingRow(content, y, def, controls)
 	local key, label, desc = def[1], def[2], def[3]
@@ -971,6 +988,7 @@ local function settingRow(content, y, def, controls)
 	local hl = row:CreateTexture(nil, "BACKGROUND"); hl:SetAllPoints(true); hl:SetColorTexture(C.row[1], C.row[2], C.row[3], C.row[4]); hl:Hide()
 	row:SetScript("OnEnter", function() hl:Show() end); row:SetScript("OnLeave", function() hl:Hide() end)
 	row:EnableMouse(true)
+	row:SetScript("OnMouseDown", function() if sbox then sbox:ClearFocus() end end)   -- a click in the list leaves the search box
 	local depth = 0   -- a sub-option sits under its parent, indented one step per level
 	do local p = def._up; while p do depth = depth + 1; p = p._up end end
 	local indent = 28 * depth
@@ -1044,15 +1062,18 @@ local function settingRow(content, y, def, controls)
 			end
 		end
 	end
-	return h
+	return h, row
 end
 
+local SECTION_H = 34
 local function sectionHeader(content, y, title)
-	local fs = text(content, "GameFontNormal"); fs:SetPoint("TOPLEFT", 4, y - 14)
+	local f = CreateFrame("Frame", nil, content)
+	f:SetPoint("TOPLEFT", 0, y); f:SetSize(CONTENT_W, SECTION_H)
+	local fs = text(f, "GameFontNormal"); fs:SetPoint("TOPLEFT", 4, -14)
 	fs:SetText(title:upper()); fs:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
-	local line = tex(content, "ARTWORK", C.border); line:SetHeight(1)
-	line:SetPoint("LEFT", fs, "RIGHT", 8, 0); line:SetPoint("RIGHT", content, "RIGHT", -4, 0)
-	return 34
+	local line = tex(f, "ARTWORK", C.border); line:SetHeight(1)
+	line:SetPoint("LEFT", fs, "RIGHT", 8, 0); line:SetPoint("RIGHT", f, "RIGHT", -4, 0)
+	return SECTION_H, f
 end
 
 local controls = {}
@@ -1075,18 +1096,78 @@ local function escapeCloses(name, on)
 	if on then tinsert(UISpecialFrames, name) end
 end
 
-PAGES.main = { "Settings", function(content)
+-- The main page has the same search row as the full route window: typing 2+ letters shows only the settings whose
+-- label, description or section name holds the text, under their section headings (a sub-option brings the options
+-- it hangs from along, since they switch it on), with a count line on top. The search stays on when the window closes.
+PAGES.main = { "Settings", search = true, function(content, _, holder, scroll)
 	local byKey = {}
 	for _, sec in ipairs(SECTIONS) do
 		for _, def in ipairs(sec[2]) do byKey[def[1]] = def; def._up = def.parent and byKey[def.parent] or nil end
 	end
-	local y = 0
+	local plain = NQ.Guide and NQ.Guide.Plain or function(t) return t end
+	sentries = {}
+	local nSettings = 0
 	for _, sec in ipairs(SECTIONS) do
-		y = y - sectionHeader(content, y, sec[1])
-		for _, def in ipairs(sec[2]) do y = y - settingRow(content, y, def, controls) end
-		y = y - 6
+		local h, f = sectionHeader(content, 0, sec[1])
+		local head = { kind = "section", frame = f, h = h }
+		sentries[#sentries + 1] = head
+		for _, def in ipairs(sec[2]) do
+			local rh, row = settingRow(content, 0, def, controls)
+			nSettings = nSettings + 1
+			sentries[#sentries + 1] = { kind = "row", frame = row, h = rh, def = def, head = head,
+				find = (plain(def[2]) .. "\n" .. plain(def[3]) .. "\n" .. sec[1]):lower() }
+		end
 	end
-	return function() return 8 - y end
+	sinfo = text(content, "GameFontHighlightSmall"); sinfo:SetPoint("TOPLEFT", 4, -8); sinfo:SetWidth(CONTENT_W - 8)
+	sinfo:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	setSettingsQuery = function(q)
+		q = q or ""
+		if q == squery then return end
+		squery = q
+		if current == "main" then scroll:SetContentHeight(sfill()); scroll.ScrollToTop() end
+	end
+	sbox = searchBox(holder, HEAD_H, PAD, "Search settings...", setSettingsQuery)
+	-- lays the page out for the search; returns its content height
+	sfill = function()
+		local q = searchQuery(squery)
+		local show = {}
+		local nMatch = 0
+		if q ~= "" then
+			for _, e in ipairs(sentries) do
+				if e.kind == "row" and e.find:find(q, 1, true) then
+					nMatch = nMatch + 1
+					show[e] = true; show[e.head] = true
+					local p = e.def._up   -- the options it hangs from
+					while p do
+						for _, o in ipairs(sentries) do if o.def == p then show[o] = true end end
+						p = p._up
+					end
+				end
+			end
+		end
+		local y = 0
+		if q ~= "" then
+			sinfo:SetText(nMatch .. " of " .. nSettings .. " settings match"
+				.. (nMatch == 0 and "  -  |cff8a8c90Clear shows every setting|r" or ""))
+			sinfo:Show()
+			y = -26
+		else
+			sinfo:Hide()
+		end
+		local any = false
+		for _, e in ipairs(sentries) do
+			if q == "" or show[e] then
+				if e.kind == "section" and any then y = y - 6 end   -- a gap before each section after the first
+				any = true
+				e.frame:ClearAllPoints(); e.frame:SetPoint("TOPLEFT", content, "TOPLEFT", 0, y); e.frame:Show()
+				y = y - e.h
+			else
+				e.frame:Hide()
+			end
+		end
+		return 8 - y + (any and 6 or 0)
+	end
+	return sfill
 end }
 
 -- a page's leave() (PAGES[name].leave) runs when another page opens or the window closes
@@ -1099,13 +1180,15 @@ local function openPage(name)
 	local def = PAGES[name]
 	if not def then return end
 	if current ~= name then leavePage() end
+	if sbox then sbox:ClearFocus() end
 	local p = pages[name]
 	if not p then
 		local holder = CreateFrame("Frame", nil, settings); holder:SetAllPoints(true)   -- (hiding it hides its scroll bar too)
-		local scroll, content = scrollArea(holder, HEAD_H + 1, FOOT_H + 1, VIEW_H, PAD)
+		local top = HEAD_H + (def.search and SEARCH_H or 0)   -- (def.search: the page has a search row under the header)
+		local scroll, content = scrollArea(holder, top + 1, FOOT_H + 1, VIEW_H - (top - HEAD_H), PAD)
 		content:SetWidth(CONTENT_W)
 		p = { holder = holder, scroll = scroll }
-		p.fill = def[2](content, CONTENT_W)
+		p.fill = def[2](content, CONTENT_W, holder, scroll)
 		pages[name] = p
 	end
 	current = name
@@ -1191,7 +1274,8 @@ local function buildSettings()
 	openPage("main")
 	-- reopened: back on the main page; values may have changed (slash commands, other characters)
 	settings:SetScript("OnShow", function() openPage("main"); refreshSettings() end)
-	settings:SetScript("OnHide", function() escBack:Hide(); leavePage() end)
+	settings:SetScript("OnHide", function() escBack:Hide(); leavePage(); if sbox then sbox:ClearFocus() end end)
+	settings:SetScript("OnMouseDown", function() if sbox then sbox:ClearFocus() end end)   -- a click elsewhere leaves the search box
 	refreshSettings()
 end
 
@@ -1203,6 +1287,17 @@ end
 function UI.ToggleSettings()
 	if not settings then buildSettings() end
 	if settings:IsShown() then settings:Hide() else settings:Show() end
+end
+
+-- (for the offline test) types q in the settings search box; returns the keys of the settings shown, in order, and
+-- the match count line (nil while not searching)
+function UI.SettingsSearch(q)
+	UI.ShowSettings(); openPage("main")
+	sbox:SetText(q)
+	setSettingsQuery(q)
+	local keys = {}
+	for _, e in ipairs(sentries) do if e.kind == "row" and e.frame:IsShown() then keys[#keys + 1] = e.def[1] end end
+	return keys, sinfo:IsShown() and sinfo:GetText() or nil
 end
 
 -- the settings window, open on a drill-down page (PAGES[name])
