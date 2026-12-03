@@ -292,6 +292,24 @@ def zeppelin():
     return im.resize((32, 32), Image.LANCZOS)
 
 
+def back_arrow():
+    """Settings window back button: a white left arrow (shaft and open head, round ends), tinted in Lua."""
+    im = canvas(64)
+    d = ImageDraw.Draw(im)
+    w, white = 7, (255, 255, 255, 255)
+    tip = (15, 32)
+    for a, b in ((tip, (50, 32)), (tip, (31, 16)), (tip, (31, 48))):
+        d.line([S(*a), S(*b)], fill=white, width=w * SS)
+        for x, y in (a, b):
+            disc(d, x, y, w / 2, white)
+    return finish(im, 64)
+
+
+def ui_media():
+    """NoobQuest's own window art (nq_src/media, copied to <addon>/media by build_nq.py)."""
+    save(back_arrow(), os.path.join(ROOT, 'nq_src', 'media', 'Back.tga'))
+
+
 def main(out=None):
     out = out or os.path.join(ROOT, 'vendor', 'Nav')
     media, core = os.path.join(out, 'media'), os.path.join(out, 'Libs', 'ForeverCore', 'media')
@@ -310,7 +328,8 @@ def main(out=None):
         p = os.path.join(core, stale)
         if os.path.exists(p):
             os.remove(p)
-    print(f'drew NoobQuest media into {out}')
+    ui_media()
+    print(f'drew NoobQuest media into {out} and nq_src/media')
 
 
 if __name__ == '__main__':

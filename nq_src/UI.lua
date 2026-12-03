@@ -716,7 +716,8 @@ local VIEW_H = SET_H - HEAD_H - FOOT_H - 2    -- visible height of the scrolling
 local DANGER = { [0] = "Off", "Light", "Medium", "Strong" }
 -- { key, label, description, min, max, step, format(v) }  /  { key, label, description } for on/off switches  /
 -- { key, label, description, range = { min, max, lo = {min, max}, hi = {min, max}, keys, get(db), set(db, lo, hi) } }
--- for a level range (two thumbs on one track)
+-- for a level range (two thumbs on one track). Extras: parent = key (a sub-option, greyed out while that switch is
+-- off), page = name (a switch with a drill-down page, PAGES[name], opened when it is turned on or from its button)
 local SECTIONS = {
 	{ "Monsters", {
 		-- level ranges: one track, two thumbs, monster level relative to yours (left = further below you)
@@ -735,7 +736,7 @@ local SECTIONS = {
 		{ "includeDungeons", "Allow dungeon quests", "One run does all of a dungeon's quests. /reload to load the guide route." },
 		{ "prioritizeDungeons", "Prioritize dungeon quests", "Gather most of a dungeon's quests and chains before its run." },
 		{ "prioritizeSpecific", "Prioritize specific dungeons", "Plan every quest of the dungeons you check.",
-			parent = "prioritizeDungeons", choose = function() UI.ShowDungeonList() end },
+			parent = "prioritizeDungeons", page = "dungeons" },
 	} },
 	{ "Safety", {
 		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of monsters 3+ levels above you and near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
@@ -863,7 +864,7 @@ local function settingRow(content, y, def, controls)
 	row:EnableMouse(true)
 	local indent = def.parent and 28 or 0   -- a sub-option sits under its parent, indented
 	local fs = text(row, "GameFontHighlight"); fs:SetPoint("TOPLEFT", 10 + indent, -8)
-	fs:SetWidth(((def[4] or def.range) and CONTENT_W - 310 or def.choose and CONTENT_W - 180 or CONTENT_W - 80) - indent); fs:SetText(label)
+	fs:SetWidth(((def[4] or def.range) and CONTENT_W - 310 or def.page and CONTENT_W - 180 or CONTENT_W - 80) - indent); fs:SetText(label)
 	local d = text(row, "GameFontHighlightSmall"); d:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	d:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", 0, -3); d:SetWidth(CONTENT_W - 20 - indent); d:SetText(desc)
 	if def.parent then   -- a thin accent bar ties it to the option above
@@ -892,14 +893,14 @@ local function settingRow(content, y, def, controls)
 			NQ.db[key] = on
 			if UI.CheckBagGlow then UI.CheckBagGlow() end
 			for _, f in ipairs(controls) do f() end   -- sub-options follow their parent at once
-			if on and def.choose then def.choose() end   -- turned on: pick what it applies to
+			if on and def.page then UI.OpenSettingsPage(def.page) end   -- turned on: pick what it applies to
 		end)
 		sw:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -7)
 		local enabled = true
 		row:SetScript("OnMouseUp", function() if enabled then sw:Click() end end)   -- the whole row flips the switch
 		local choose
-		if def.choose then
-			choose = flatButton(row, "Choose...", 84, false, function() if enabled then def.choose() end end)
+		if def.page then   -- drills into its page
+			choose = flatButton(row, "Choose  >", 84, false, function() if enabled then UI.OpenSettingsPage(def.page) end end)
 			choose:SetHeight(22); choose:SetPoint("RIGHT", sw, "LEFT", -10, 0)
 		end
 		controls[#controls + 1] = function()
@@ -923,6 +924,78 @@ end
 local controls = {}
 local function refreshSettings() for _, f in ipairs(controls) do f() end end
 
+-- Pages: the settings window shows one page at a time in its scrolling body. "main" is the list of SECTIONS; a
+-- setting with page = name drills into PAGES[name]: the header shows a back arrow and the page's title after
+-- "Settings /", the footer only an OK button (back too), and Escape goes back instead of closing the window.
+-- PAGES[name] = { title, build(content, width) -> fill } where fill() (run each time the page opens) lays the page
+-- out and returns its content height. A page is built the first time it opens.
+local PAGES = {}
+local pages, current = {}, nil   -- built pages: name -> {holder, scroll, fill}; the page shown
+local titleFs, backBtn, mainButtons, okBtn, escBack
+local BACK_ART = "Interface\\AddOns\\NoobQuest\\media\\Back"   -- tools/make_media.py
+
+-- a frame named in UISpecialFrames is hidden by Escape; listed or not
+local function escapeCloses(name, on)
+	if not UISpecialFrames then return end
+	for i = #UISpecialFrames, 1, -1 do if UISpecialFrames[i] == name then tremove(UISpecialFrames, i) end end
+	if on then tinsert(UISpecialFrames, name) end
+end
+
+PAGES.main = { "Settings", function(content)
+	local y = 0
+	for _, sec in ipairs(SECTIONS) do
+		y = y - sectionHeader(content, y, sec[1])
+		for _, def in ipairs(sec[2]) do y = y - settingRow(content, y, def, controls) end
+		y = y - 6
+	end
+	return function() return 8 - y end
+end }
+
+local function openPage(name)
+	local def = PAGES[name]
+	if not def then return end
+	local p = pages[name]
+	if not p then
+		local holder = CreateFrame("Frame", nil, settings); holder:SetAllPoints(true)   -- (hiding it hides its scroll bar too)
+		local scroll, content = scrollArea(holder, HEAD_H + 1, FOOT_H + 1, VIEW_H, PAD)
+		content:SetWidth(CONTENT_W)
+		p = { holder = holder, scroll = scroll }
+		p.fill = def[2](content, CONTENT_W)
+		pages[name] = p
+	end
+	current = name
+	for n, o in pairs(pages) do if n ~= name then o.holder:Hide() end end
+	p.holder:Show()
+	p.scroll:SetContentHeight(p.fill())
+	local main = name == "main"
+	titleFs:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r  |cff8a8c90Settings"
+		.. (main and "|r" or " /|r  |cffffffff" .. def[1] .. "|r"))
+	titleFs:ClearAllPoints()
+	for _, b in ipairs(mainButtons) do if main then b:Show() else b:Hide() end end
+	if main then
+		backBtn:Hide(); okBtn:Hide(); titleFs:SetPoint("LEFT", PAD, 0)
+	else
+		backBtn:Show(); okBtn:Show(); titleFs:SetPoint("LEFT", backBtn, "RIGHT", 8, 0)
+	end
+	-- Escape: on the main page it closes the window; on a drill-down page it hides escBack instead, which goes back
+	escapeCloses("NoobQuestSettings", main)
+	if main then escBack:Hide() else escBack:Show() end
+end
+local function goBack() openPage("main"); refreshSettings() end
+
+-- back arrow: our white arrow art, dim until hovered (like the close X)
+local function backArrow(parent, onClick)
+	local b = CreateFrame("Button", nil, parent)
+	b:SetSize(28, 28)
+	local hl = b:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(true); hl:SetColorTexture(1, 1, 1, 0.08)
+	local a = b:CreateTexture(nil, "ARTWORK"); a:SetTexture(BACK_ART); a:SetSize(18, 18); a:SetPoint("CENTER")
+	a:SetVertexColor(C.dim[1], C.dim[2], C.dim[3])
+	b:SetScript("OnEnter", function() a:SetVertexColor(C.accent[1], C.accent[2], C.accent[3]) end)
+	b:SetScript("OnLeave", function() a:SetVertexColor(C.dim[1], C.dim[2], C.dim[3]) end)
+	b:SetScript("OnClick", onClick)
+	return b
+end
+
 local function buildSettings()
 	settings = CreateFrame("Frame", "NoobQuestSettings", UIParent, "BackdropTemplate")
 	settings:SetSize(SET_W, SET_H)
@@ -931,26 +1004,23 @@ local function buildSettings()
 	settings:SetFrameStrata("DIALOG")
 	if not restorePos(settings) then settings:SetPoint("CENTER") end
 	settings:Hide()   -- new frames start shown; the toggle shows it
-	if UISpecialFrames then tinsert(UISpecialFrames, "NoobQuestSettings") end   -- Escape closes it
+	-- Escape closes it (openPage keeps it in UISpecialFrames on the main page); on a drill-down page Escape hides
+	-- this stand-in instead, and that goes back to the main page
+	escBack = CreateFrame("Frame", "NoobQuestSettingsBack", UIParent); escBack:Hide()
+	escapeCloses("NoobQuestSettingsBack", true)
+	-- (next frame: going back puts the window into UISpecialFrames again, which the game's Escape loop is still walking)
+	escBack:SetScript("OnHide", function()
+		if settings:IsShown() and current ~= "main" then C_Timer.After(0, function() if current ~= "main" then goBack() end end) end
+	end)
 
-	-- header: drag handle, branded title, close X
+	-- header: drag handle, a back button (on a drill-down page), branded title with the page, close X
 	local head = headerBand(settings, HEAD_H, function() settings:Hide() end)
 	head:EnableMouse(true); head:RegisterForDrag("LeftButton")
 	head:SetScript("OnDragStart", function() settings:StartMoving() end)
 	head:SetScript("OnDragStop", function() settings:StopMovingOrSizing(); UI.SavePos(settings) end)
-	local title = text(head, "GameFontNormalLarge"); title:SetPoint("LEFT", PAD, 0)
-	title:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r  |cff8a8c90Settings|r")
-
-	-- scrolling body
-	local scroll, content = scrollArea(settings, HEAD_H + 1, FOOT_H + 1, VIEW_H, PAD)
-	content:SetWidth(CONTENT_W)
-	local y = 0
-	for _, sec in ipairs(SECTIONS) do
-		y = y - sectionHeader(content, y, sec[1])
-		for _, def in ipairs(sec[2]) do y = y - settingRow(content, y, def, controls) end
-		y = y - 6
-	end
-	scroll:SetContentHeight(8 - y)
+	backBtn = backArrow(head, goBack)
+	backBtn:SetPoint("LEFT", PAD - 6, 0)
+	titleFs = text(head, "GameFontNormalLarge")
 
 	-- footer
 	local foot = footerBand(settings, FOOT_H)
@@ -967,8 +1037,14 @@ local function buildSettings()
 		refreshSettings()
 	end)
 	defaults:SetPoint("RIGHT", close, "LEFT", -8, 0)
+	mainButtons = { apply, close, defaults }   -- (a drill-down page has only OK)
+	okBtn = flatButton(foot, "OK", 80, true, goBack)
+	okBtn:SetPoint("RIGHT", -PAD, 0)
 
-	settings:SetScript("OnShow", refreshSettings)   -- values may have changed (slash commands, other characters)
+	openPage("main")
+	-- reopened: back on the main page; values may have changed (slash commands, other characters)
+	settings:SetScript("OnShow", function() openPage("main"); refreshSettings() end)
+	settings:SetScript("OnHide", function() escBack:Hide() end)
 	refreshSettings()
 end
 
@@ -982,12 +1058,18 @@ function UI.ToggleSettings()
 	if settings:IsShown() then settings:Hide() else settings:Show() end
 end
 
--- ------------------------------------------------------------------ dungeon list ("Prioritize specific dungeons")
+-- the settings window, open on a drill-down page (PAGES[name])
+function UI.OpenSettingsPage(name)
+	UI.ShowSettings()
+	openPage(name)
+end
+
+-- ------------------------------------------------------------------ page: dungeon list ("Prioritize specific dungeons")
 -- Every dungeon with a quest this character could ever do (NQ.Router.DungeonList), its level range, how many of its
 -- quests that is (and how many are done), and a check box; the checked ones are saved per character
 -- (NoobQuestCharDB.mustDungeons) and the planner treats them as a must (Router.lua "dungeon priority").
-local dlist, dcontent, dscroll, drows = nil, nil, nil, {}
-local DL_W, DL_H, DL_ROW = 460, 520, 30
+local DL_ROW, DL_TOP = 30, 30
+local dungeonCount = 0
 
 local function checkBox(parent, onToggle)
 	local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
@@ -999,60 +1081,46 @@ local function checkBox(parent, onToggle)
 	return b
 end
 
-local function fillDungeonList()
-	local list = NQ.Router.DungeonList()
-	local must = NQ.char.mustDungeons
-	for i, e in ipairs(list) do
-		local r = drows[i]
-		if not r then
-			r = CreateFrame("Button", nil, dcontent)
-			r:SetSize(DL_W - 2 * PAD - 12, DL_ROW)
-			local hl = r:CreateTexture(nil, "BACKGROUND"); hl:SetAllPoints(true); hl:SetColorTexture(C.row[1], C.row[2], C.row[3], C.row[4]); hl:Hide()
-			r:SetScript("OnEnter", function() hl:Show() end); r:SetScript("OnLeave", function() hl:Hide() end)
-			r.box = checkBox(r, function(on) NQ.char.mustDungeons[r.did] = on or nil end)
-			r.box:SetPoint("LEFT", 8, 0)
-			r:SetScript("OnClick", function() r.box:Click() end)   -- the whole row toggles it
-			r.name = text(r, "GameFontHighlight"); r.name:SetPoint("LEFT", r.box, "RIGHT", 10, 0)
-			r.info = text(r, "GameFontHighlightSmall", "RIGHT"); r.info:SetPoint("RIGHT", -8, 0)
-			r.info:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-			drows[i] = r
+PAGES.dungeons = { "Prioritize specific dungeons", function(content, width)
+	local intro = text(content, "GameFontHighlightSmall"); intro:SetPoint("TOPLEFT", 4, -8); intro:SetWidth(width - 8)
+	intro:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	intro:SetText("Checked dungeons get every quest that fits your level planned before their run.")
+	local rows = {}
+	return function()   -- (counts follow quests done since the page last opened)
+		local list = NQ.Router.DungeonList()
+		local must = NQ.char.mustDungeons
+		for i, e in ipairs(list) do
+			local r = rows[i]
+			if not r then
+				r = CreateFrame("Button", nil, content)
+				r:SetSize(width, DL_ROW)
+				local hl = r:CreateTexture(nil, "BACKGROUND"); hl:SetAllPoints(true); hl:SetColorTexture(C.row[1], C.row[2], C.row[3], C.row[4]); hl:Hide()
+				r:SetScript("OnEnter", function() hl:Show() end); r:SetScript("OnLeave", function() hl:Hide() end)
+				r.box = checkBox(r, function(on) NQ.char.mustDungeons[r.did] = on or nil end)
+				r.box:SetPoint("LEFT", 8, 0)
+				r:SetScript("OnClick", function() r.box:Click() end)   -- the whole row toggles it
+				r.name = text(r, "GameFontHighlight"); r.name:SetPoint("LEFT", r.box, "RIGHT", 10, 0)
+				r.info = text(r, "GameFontHighlightSmall", "RIGHT"); r.info:SetPoint("RIGHT", -8, 0)
+				r.info:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+				rows[i] = r
+			end
+			r:SetPoint("TOPLEFT", 0, -(DL_TOP + (i - 1) * DL_ROW))
+			r.did = e[1]
+			r.name:SetText(e[2] .. "  |cff8a8c90" .. e[3] .. "-" .. e[4] .. "|r")
+			r.info:SetText("up to " .. e[5] .. (e[5] == 1 and " quest" or " quests") .. (e[6] > 0 and (" (" .. e[6] .. " done)") or ""))
+			r.box:Set(must[e[1]])
+			r:Show()
 		end
-		r:SetPoint("TOPLEFT", 0, -(i - 1) * DL_ROW)
-		r.did = e[1]
-		r.name:SetText(e[2] .. "  |cff8a8c90" .. e[3] .. "-" .. e[4] .. "|r")
-		r.info:SetText("up to " .. e[5] .. (e[5] == 1 and " quest" or " quests") .. (e[6] > 0 and (" (" .. e[6] .. " done)") or ""))
-		r.box:Set(must[e[1]])
-		r:Show()
+		for i = #list + 1, #rows do rows[i]:Hide() end
+		dungeonCount = #list
+		return DL_TOP + #list * DL_ROW + 4
 	end
-	for i = #list + 1, #drows do drows[i]:Hide() end
-	dscroll:SetContentHeight(#list * DL_ROW + 4)
-	return #list
-end
+end }
 
-local function buildDungeonList()
-	dlist = panel("NoobQuestDungeons", DL_W, DL_H)
-	if not restorePos(dlist) then dlist:SetPoint("CENTER", 40, -20) end
-	dlist:SetFrameStrata("FULLSCREEN_DIALOG")   -- above the settings window it opens from
-	dlist:Hide()
-	if UISpecialFrames then tinsert(UISpecialFrames, "NoobQuestDungeons") end
-	local head = headerBand(dlist, HEAD_H, function() dlist:Hide() end)
-	local title = text(head, "GameFontNormalLarge"); title:SetPoint("LEFT", PAD, 0)
-	title:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r  |cff8a8c90Prioritize specific dungeons|r")
-	local sub = text(dlist, "GameFontHighlightSmall"); sub:SetPoint("TOPLEFT", PAD, -(HEAD_H + 8)); sub:SetWidth(DL_W - 2 * PAD)
-	sub:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	sub:SetText("Checked dungeons get every quest that fits your level planned before their run.")
-	dscroll, dcontent = scrollArea(dlist, HEAD_H + 30, FOOT_H + 1, DL_H - HEAD_H - FOOT_H - 31, PAD)
-	dcontent:SetWidth(DL_W - 2 * PAD - 12)
-	local foot = footerBand(dlist, FOOT_H)
-	local done = flatButton(foot, "Done", 90, true, function() dlist:Hide() end)
-	done:SetPoint("RIGHT", -PAD, 0)
-	dlist:SetScript("OnShow", fillDungeonList)   -- counts follow quests done since
-end
-
+-- the dungeon list page; returns how many dungeons it lists
 function UI.ShowDungeonList()
-	if not dlist then buildDungeonList() end
-	dlist:Show()
-	return fillDungeonList()
+	UI.OpenSettingsPage("dungeons")
+	return dungeonCount
 end
 
 -- ------------------------------------------------------------------ Escape menu button

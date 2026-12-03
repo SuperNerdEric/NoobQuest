@@ -586,6 +586,8 @@ def main():
     shutil.copytree(os.path.join(VENDOR, 'Nav', 'Libs', 'ForeverCore', 'media'), os.path.join(OUT, 'Libs', 'ForeverCore', 'media'))
     os.makedirs(os.path.join(OUT, 'media'), exist_ok=True)
     shutil.copy(os.path.join(VENDOR, 'Nav', 'media', 'Icon.tga'), os.path.join(OUT, 'media', 'Icon.tga'))
+    for f in glob.glob(os.path.join(SRC, 'media', '*.tga')):   # our window art (tools/make_media.py)
+        shutil.copy(f, os.path.join(OUT, 'media', os.path.basename(f)))
     write_world()
     counts = {f: write_quests(f) for f in ('H', 'A')}
     nroutes = write_routes()
