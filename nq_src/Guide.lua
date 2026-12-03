@@ -517,7 +517,7 @@ end
 -- navigation's own (vendor patch in tools/vendor_spf.py).
 local STEP_ICON = {
 	[STEP.ACCEPT] = "Accept", [STEP.TURNIN] = "TurnIn", [STEP.FP] = "Flight", [STEP.FLY] = "Flight",
-	[STEP.SETHEARTH] = "Inn", [STEP.HEARTH] = "Inn", [STEP.GRIND] = "Kill", [STEP.BUY] = "Buy",
+	[STEP.SETHEARTH] = "Travel", [STEP.HEARTH] = "Travel", [STEP.GRIND] = "Kill", [STEP.BUY] = "Buy",
 	[STEP.DUNGEON] = "Cave", [STEP.GO] = "Cave",
 }
 function G.IconFor(s)

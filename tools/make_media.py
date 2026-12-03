@@ -496,8 +496,8 @@ def use():
     return finish(im, 64)
 
 
-def explore():
-    """A flag on a pole: white pole, gold pennant."""
+def travel():
+    """The generic target, a flag on a pole: white pole, gold pennant (going somewhere, exploring, hearth/inn)."""
     im = badge_base()
     d = ImageDraw.Draw(im)
     flag = [(25, 15), (46, 20.5), (25, 27.5)]
@@ -591,21 +591,6 @@ def flight():
     return finish(im, 64)
 
 
-def inn():
-    """A house: white walls under a gold roof, black door."""
-    im = badge_base()
-    d = ImageDraw.Draw(im)
-    poly(d, [(32, 12), (51, 29), (13, 29)], BLACK)
-    d.rectangle(S(17.5, 26, 46.5, 48), fill=BLACK)
-    d.rectangle(S(19.5, 27, 44.5, 46.2), fill=WHITE)
-    d.rectangle(S(33, 27, 44.5, 46.2), fill=SHADE)
-    poly(d, [(32, 15), (47, 28), (17, 28)], GOLD['mid'])
-    poly(d, [(32, 15), (47, 28), (32, 28)], GOLD['lo'])
-    d.rounded_rectangle(S(27.5, 34, 36.5, 46.5), radius=3 * SS, fill=BLACK)
-    disc(d, 34.4, 40.5, 0.9, GOLD['mid'])
-    return finish(im, 64)
-
-
 def buy():
     """A gold coin with a white sheen and a black-edged rim."""
     im = badge_base()
@@ -625,24 +610,8 @@ def buy():
     return finish(im, 64)
 
 
-def travel():
-    """The generic target: a white four-point star."""
-    im = badge_base()
-    d = ImageDraw.Draw(im)
-    c, R, r = 32, 15, 5
-    for grow, col in ((1.8, BLACK), (0, WHITE)):
-        pts = []
-        for i in range(8):
-            a = math.radians(-90 + 45 * i)
-            rad = (R if i % 2 == 0 else r) + grow
-            pts.append((c + rad * math.cos(a), c + rad * math.sin(a)))
-        poly(d, pts, col)
-    return finish(im, 64)
-
-
 OBJECTIVE_ICONS = {'Accept': accept, 'TurnIn': turnin, 'Kill': kill, 'Loot': loot, 'Gather': gather, 'Talk': talk, 'Use': use,
-         'Explore': explore, 'Escort': escort, 'Cave': cave, 'Corpse': corpse, 'Flight': flight, 'Inn': inn,
-         'Buy': buy, 'Travel': travel}
+         'Escort': escort, 'Cave': cave, 'Corpse': corpse, 'Flight': flight, 'Buy': buy, 'Travel': travel}
 
 
 def nav_arrow():
