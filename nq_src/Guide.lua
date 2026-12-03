@@ -19,6 +19,9 @@ end
 
 G.mode = "cached"     -- or "live"
 G.steps = {}          -- upcoming steps (index 1 = current)
+G.planLevel = nil     -- live plan: projected level at the start of the current step (drift check)
+G.replanWhy = nil     -- why a background re-plan runs while the current steps stay shown (the window's top line)
+local checkDrift
 local lastNav
 
 local function questName(id)
@@ -446,6 +449,29 @@ local function dropUnoffered(steps)
 	return any
 end
 
+-- A live plan projects your level at every stop ([24]). Re-plan only when the real level leaves the band the plan
+-- expects for the current step (from the level after the last done stop to the level after this one) by more than
+-- DRIFT levels: quests turn grey or stay out of reach, so the plan's choices no longer hold. The current steps stay
+-- on screen while the new plan is worked out in the background.
+local DRIFT, DRIFT_SECONDS = 1, 4
+function checkDrift()
+	local lo, hi = G.planLevel, nil
+	for _, s in ipairs(G.steps) do if s[24] then hi = s[24]; break end end
+	lo = lo or hi; hi = hi or lo
+	if not lo then return end
+	local lv = NQ.state.level
+	local expect = lv < lo and lo or lv > hi and hi or nil
+	if not expect or math.abs(lv - expect) <= DRIFT then G.driftSince = nil; return end
+	-- a turn-in drops its step (raising the expected level) before its XP arrives: only a drift that lasts counts
+	local now = GetTime()
+	G.driftSince = G.driftSince or now
+	if now - G.driftSince < DRIFT_SECONDS then return end
+	G.driftSince = nil
+	G.replanWhy = string.format("Level %.1f has drifted from the plan (%.1f)", lv, expect)
+	NQ.Print(string.format("you are level %.1f, the plan expected %.1f here - recalculating the route in the background", lv, expect))
+	G.Replan()
+end
+
 function G.Refresh()
 	-- events and the 2 s ticker fire before PLAYER_ENTERING_WORLD, while the state still holds its defaults (level 1,
 	-- nothing completed): a level-48 character then "fit" the start of the guide route (Dwarven Outfitters) and kept
@@ -495,10 +521,14 @@ function G.Refresh()
 			local t = s[1]
 			if not satisfied(s) or (pending[s[2]] and (t == STEP.OBJ or t == STEP.GO or t == STEP.BUY)) then
 				keep[#keep + 1] = s
+			elseif s[24] then
+				G.planLevel = s[24]   -- projected level once this (done) stop is behind us
 			end
 		end
 		G.steps = keep
-		if #keep == 0 and not NQ.Router.Busy() then G.Replan() end
+		if not NQ.Router.Busy() then
+			if #keep == 0 then G.Replan() else checkDrift() end
+		end
 	end
 	navigate()
 	if NQ.UI then NQ.UI.Update() end
@@ -506,12 +536,14 @@ end
 
 function G.Replan()
 	if not NQ.state.pos then NQ.RefreshPosition() end
-	if not NQ.state.pos then return end
+	if not NQ.state.pos then G.replanWhy = nil; return end
+	local startLevel = NQ.state.level
 	NQ.Router.Run({ pos = NQ.state.pos, level = NQ.state.level, completed = NQ.state.completed,
 		log = NQ.state.log, logDone = NQ.state.logDone, logCount = NQ.state.logCount }, function(steps, rung)
 		G.steps = steps or {}
 		G.rung = rung
-		G.turnins = 0
+		G.planLevel = startLevel   -- the plan starts at the level it was planned from
+		G.replanWhy, G.driftSince = nil, nil
 		pcall(NQ.Dump, "plan")   -- snapshot for debugging (NoobQuestCharDB.dump, saved on /reload or logout)
 		if rung and rung > 1 then NQ.Print("rules loosened (step " .. rung .. " of the ladder) to find quests") end
 		-- quests in the log that are not worth their time now (e.g. all-grey monsters): say so once per quest
@@ -655,13 +687,6 @@ function G.UseCached()
 end
 
 function G.Start() G.started = true; G.Refresh() end
-function G.OnQuest(kind)
-	G.Refresh()
-	-- a long plan drifts as you level: re-plan in the background every few turn-ins (current steps stay until ready)
-	if kind == "turnin" and G.mode == "live" then
-		G.turnins = (G.turnins or 0) + 1
-		if G.turnins >= (NQ.db.replanEvery or 5) and not NQ.Router.Busy() then G.turnins = 0; G.Replan() end
-	end
-end
+function G.OnQuest(kind) G.Refresh() end   -- (a drifting level re-plans from G.Refresh: checkDrift)
 function G.OnLevel() G.Refresh() end
 function G.OnMove() G.Refresh() end

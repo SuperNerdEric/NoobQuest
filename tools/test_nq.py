@@ -552,6 +552,35 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. tostring(
 ''')
 print('full route window:', _route)
 if not _route.startswith('ok'): sys.exit(1)
+
+# level drift: the live plan re-plans only when the real level leaves the plan's projection by over a level for a
+# few seconds (a turn-in's XP lands after its step drops), in the background: the steps stay, one line on top says why
+_drift = L.execute('''
+local G, R, UI = NoobQuest.Guide, NoobQuest.Router, NoobQuest.UI
+local fails = {}
+G.mode = "live"; NoobQuest.db.hidden = false
+if not G.steps[1] then return "no live steps" end
+local lv = NoobQuest.state.level
+NoobQuest.state.level = lv + 3
+G.Refresh()
+if R.Busy() then fails[#fails+1] = "re-planned on a drift that had not lasted" end
+advance(5); G.Refresh()
+if not R.Busy() then fails[#fails+1] = "no re-plan after a lasting drift" end
+if not G.steps[1] then fails[#fails+1] = "steps wiped during the re-plan" end
+local top = rawget(NoobQuestStepButton1.rest, "text") or ""
+if not top:find("drifted") then fails[#fails+1] = "top line: " .. top end
+local v2 = rawget(NoobQuestStepButton2.verb, "text") or ""
+if not v2:find("^> ") then fails[#fails+1] = "current step not marked below the banner: " .. v2 end
+local n = 0
+while R.Busy() and n < 20000 do runTimers(1); n = n + 1 end
+if G.replanWhy then fails[#fails+1] = "reason kept after the re-plan" end
+if (rawget(NoobQuestStepButton1.rest, "text") or ""):find("drifted") then fails[#fails+1] = "banner kept after the re-plan" end
+G.Refresh()
+if R.Busy() then fails[#fails+1] = "re-planned again right after a fresh plan" end
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('level drift re-plan:', _drift)
+if _drift != 'ok': sys.exit(1)
 _w = NQ.Travel.stats
 _n = sum(_w[k] for k in ('exact', 'anchors', 'snapped', 'network', 'formula')) or 1
 print('baked walks: ' + ', '.join(f"{k} {100 * _w[k] / _n:.0f}%" for k in ('exact', 'anchors', 'snapped', 'network', 'formula'))
