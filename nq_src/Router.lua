@@ -9,6 +9,13 @@ NQ.Router = R
 local F, FLAG = NQ.F, NQ.FLAG
 local huge, floor, max, min, sqrt = math.huge, math.floor, math.max, math.min, math.sqrt
 local HasBit = NQ.HasBit
+-- Experiment switches (tools/bench_router.py variants, notes/router_plan.md): all off in game, and off means the planner
+-- behaves exactly as without them. short: shortlist size; hubs: hub bundles judged together (top N grid cells);
+-- urgency: rank boost for quests about to leave their window; bar / profit: re-plan with a bar or a profit pick at
+-- that share of the plan's own projected XP/s; pilot: N plans each opening with one of the top hubs; warm: re-plan
+-- from the previous plan too; tailOwn / smooth: score variants; lnsWorst / lnsHub: extra ruin moves.
+R.X = {}
+R.picks = {}   -- what the greedy loop took, by kind (single / dungeon / hub / pilotHub): counts for the benchmark
 -- Time-budgeted slices: a planning coroutine yields once its slice has run SLICE_MS (checked every CHECK ticks), and
 -- R.Run resumes it every frame, so a frame never carries more than about SLICE_MS of planning.
 R.SLICE_MS = 5
@@ -828,6 +835,28 @@ end
 -- value of a quest at level L: XP (+ kills), with half the XP of the follow-ups it opens (chains)
 local function chainValue(id, q, L, fl, db, done)
 	local v = R.Value(q, L, fl, db)
+	local X = R.X
+	if X.chainOwn or (X.chainSkip and X.chainSkip[id]) then return v end   -- experiment: no chain bonus
+	if X.chainDecay then   -- experiment: the whole chain ahead, each step down by chainDecay
+		local seen, front, w = { [id] = true }, { id }, 1
+		for _ = 1, 30 do
+			w = w * X.chainDecay
+			local nxt = {}
+			for _, c in ipairs(front) do
+				for _, f in ipairs(followups[c] or {}) do
+					local fq = NQ.Q[f]
+					if fq and not seen[f] and not done[f] and R.Usable(fq) then
+						seen[f] = true; nxt[#nxt + 1] = f
+						local ql = fq[F.QL] > 0 and fq[F.QL] or floor(L)
+						v = v + w * NQ.QuestXP(max(floor(L), ql), ql, fq[F.XP], db.restBonus)
+					end
+				end
+			end
+			if #nxt == 0 then break end
+			front = nxt
+		end
+		return v
+	end
 	for _, f in ipairs(followups[id] or {}) do
 		local fq = NQ.Q[f]
 		if fq and not done[f] and R.Usable(fq) then
@@ -888,9 +917,19 @@ function R.PlanWindow(state, rules, region, opts)
 	local lookahead = db.lookahead or 200
 	local cap = NQ.LOG_CAP
 	-- a quest must beat this share of grinding XP per second at the level it is done (else grinding is better)
+	local X = R.X
 	local function minRatio(lv)
 		lv = floor(lv)
-		return (db.minVsGrind or 35) / 100 * NQ.MobXP(lv, max(1, lv - 2)) * 2.2 / 60
+		local r = (db.minVsGrind or 35) / 100 * NQ.MobXP(lv, max(1, lv - 2)) * 2.2 / 60
+		if opts.bar and opts.bar > r then r = opts.bar end
+		return r
+	end
+	-- the rank a pick competes by (ratio unless an experiment switch says otherwise)
+	local function rankOf(ratio, v, add, at, hi)
+		local rk = ratio
+		if opts.lambda then rk = v - opts.lambda * max(add, 30) end
+		if X.urgency and hi and hi < 90 then rk = rk * (1 + X.urgency * max(0, 1 - (hi - at) / 4)) end
+		return rk
 	end
 
 	-- per-round route facts: projected level at each stop, turn-in index per quest, log occupancy
@@ -1001,7 +1040,7 @@ function R.PlanWindow(state, rules, region, opts)
 		if not lo then return nil end
 		return lo, hi, fl
 	end
-	local cand, shortlist
+	local cand, shortlist, hubs
 	local function rescore()
 		cand = {}
 		local anchors = { pos }
@@ -1033,15 +1072,45 @@ function R.PlanWindow(state, rules, region, opts)
 					local near = huge
 					if first then for _, a in ipairs(anchors) do near = min(near, NQ.Travel.Seconds(a, first)) end end
 					local v = inLog and logValue(id, q, L, db, state.logDone[id], done) or chainValue(id, q, Lnow, fl, db, done)
-					cand[#cand + 1] = { id, v / max(near + est, 30), inLog }
+					cand[#cand + 1] = { id, v / max(near + est, 30), inLog, first, v, est, near }
 				end
 			end
 		end
 		table.sort(cand, function(a, b) return a[2] > b[2] end)
 		-- the best 60 by that estimate, plus every quest in the log (at most 40): those always get the full evaluation
 		shortlist = {}
+		local nShort = X.short or 60
 		for k = 1, #cand do
-			if k <= 60 or cand[k][3] then shortlist[#shortlist + 1] = cand[k][1] end
+			if k <= nShort or cand[k][3] then shortlist[#shortlist + 1] = cand[k][1] end
+		end
+		-- hubs (experiment): grid cells of quest starts; each its best few quests, ranked by their value over the
+		-- travel to the cell once plus their own work
+		hubs = nil
+		if X.hubs or opts.forceHub then
+			local G, per = X.hubCell or 1200, X.hubMax or 8
+			local cells, list = {}, {}
+			for _, c in ipairs(cand) do
+				local f = c[4]
+				if f and f[1] and f[1] >= 0 and f[2] then
+					local key = f[1] .. ":" .. floor(f[2] / G) .. ":" .. floor(f[3] / G)
+					local h = cells[key]
+					if not h then h = { ids = {}, v = 0, est = 0, near = huge, n = 0, vall = 0 }; cells[key] = h; list[#list + 1] = h end
+					h.n, h.vall = h.n + 1, h.vall + c[5]
+					if #h.ids < per then
+						h.ids[#h.ids + 1] = c[1]; h.v = h.v + c[5]; h.est = h.est + c[6]; h.near = min(h.near, c[7])
+					end
+				end
+			end
+			for _, h in ipairs(list) do
+				-- ranked by value over time (default), by how many quests it has, or by all its quests' XP
+				h.r = X.hubRank == "count" and h.n + h.vall * 1e-9 or X.hubRank == "xp" and h.vall or h.v / max(h.near + h.est, 30)
+			end
+			table.sort(list, function(a, b) return a.r > b.r end)
+			hubs = {}
+			local want = max(X.hubs or 0, opts.forceHub or 0)
+			for _, h in ipairs(list) do
+				if #h.ids >= 2 then hubs[#hubs + 1] = h; if #hubs >= want then break end end
+			end
 		end
 	end
 
@@ -1204,16 +1273,46 @@ function R.PlanWindow(state, rules, region, opts)
 				if inLog then kills = kills * leftShare(id, q, state.logDone[id]) end
 				v = v - kills * saved / max(work, 1)
 			end
-			return r, add, v, at, runAdded
+			return r, add, v, at, runAdded, hi
 		end
-		for _, id in ipairs(shortlist) do
+		-- a hub's quests inserted one after another (best first): the prefix with the best combined ratio (2+ quests)
+		local function bundle(h)
+			local rt, addT, valT, got, firstAt, bestK = route, 0, 0, {}, nil, nil
+			for _, qid in ipairs(h.ids) do
+				if not planned[qid] then
+					local r, add, v, at, runAdded = try(qid, rt)
+					if r and not runAdded then
+						rt, addT, valT = r, addT + add, valT + v
+						got[#got + 1] = qid; firstAt = firstAt or at
+						local ratio = valT / max(addT, 30)
+						if #got >= 2 and (not bestK or ratio > bestK[1]) and logFits(rt) then
+							local ids = {}
+							for k = 1, #got do ids[k] = got[k] end
+							bestK = { ratio, ids, rt, addT, firstAt, valT }
+						end
+					end
+				end
+			end
+			return bestK
+		end
+		local forced = false
+		if opts.forceHub and not opts.forcedDone then   -- pilot: this plan opens with that hub, whatever its ratio
+			opts.forcedDone = true
+			local h = hubs and hubs[opts.forceHub]
+			local b = h and bundle(h)
+			if not b then R.forceMissing = true; break end
+			best = { b[1], b[2], b[3], b[4], b[1], kind = "pilotHub" }
+			forced = true
+		end
+		for _, id in ipairs(forced and {} or shortlist) do
 			if not planned[id] then
-				local r, add, v, at, runAdded = try(id, route)
+				local r, add, v, at, runAdded, hi = try(id, route)
 				if r then
 					local ratio = v / max(add, 30)
 					-- a run is a big block of time: it must beat the pace we level at by questing (opportunity cost)
 					if runAdded and ratio < (opts.rate or 0) then ratio = -1 end
-					local rk = noise > 0 and ratio * (1 + noise * opts.rng()) or ratio
+					local rk = rankOf(ratio, v, add, at, hi)
+					rk = noise > 0 and rk * (1 + noise * opts.rng()) or rk
 					if ratio >= minRatio(at) and (not best or rk > best[5]) then best = { ratio, { id }, r, add, rk } end
 				end
 			end
@@ -1223,7 +1322,15 @@ function R.PlanWindow(state, rules, region, opts)
 		local runIn = {}
 		for _, st in ipairs(route) do if st[1] == "dungeon" then runIn[st[2]] = true end end
 		-- every dungeon with a quest that fits the plan's level span (distant quest givers rarely reach the shortlist)
-		for did in pairs((db.includeDungeons and not opts.noDungeons) and NQ.W.dungeons or {}) do
+		for _, h in ipairs((X.hubs and not forced and hubs) or {}) do
+			local b = bundle(h)
+			if b then
+				local rk = rankOf(b[1], b[6], b[4], b[5], nil)
+				rk = noise > 0 and rk * (1 + noise * opts.rng()) or rk
+				if b[1] >= minRatio(b[5]) and (not best or rk > best[5]) then best = { b[1], b[2], b[3], b[4], rk, kind = "hub" } end
+			end
+		end
+		for did in pairs((db.includeDungeons and not opts.noDungeons and not forced) and NQ.W.dungeons or {}) do
 			local fits = false
 			if not runIn[did] then
 				tick()
@@ -1247,9 +1354,10 @@ function R.PlanWindow(state, rules, region, opts)
 				end
 				if #got > 0 then
 					local ratio = valT / max(addT, 30)
-					local rk = noise > 0 and ratio * (1 + noise * opts.rng()) or ratio
+					local rk = rankOf(ratio, valT, addT, firstAt, nil)
+					rk = noise > 0 and rk * (1 + noise * opts.rng()) or rk
 					if ratio >= minRatio(firstAt) and ratio >= (opts.rate or 0) and (not best or rk > best[5]) then
-						best = { ratio, got, rt, addT, rk }
+						best = { ratio, got, rt, addT, rk, kind = "dungeon" }
 					end
 				end
 			end
@@ -1259,6 +1367,9 @@ function R.PlanWindow(state, rules, region, opts)
 			rescore(); sinceRescore = 0          -- the shortlist ran dry: look again from the plan's end state
 		else
 			route = best[3]
+			local kind = best.kind or "single"
+			R.picks[kind] = (R.picks[kind] or 0) + 1
+			R.picks[kind .. "Quests"] = (R.picks[kind .. "Quests"] or 0) + #best[2]
 			for _, pid in ipairs(best[2]) do planned[pid] = true; nPlanned = nPlanned + 1 end
 			scan()
 			sinceRescore = sinceRescore + 1
@@ -1410,13 +1521,26 @@ local function grindXP(L, secs)
 	return x
 end
 
+local function scoreAt(c, state, T)
+	if #c == 0 then return grindXP(state.level, T) end
+	local x, e = xpAt(c, T), c[#c]
+	if e[1] < T then
+		local g = grindXP(NQ.AddXP(state.level, e[2]), T - e[1])
+		-- experiment: the plan's own pace carries on past its end (when better than grinding)
+		if R.X.tailOwn and e[1] > 0 then g = max(g, R.X.tailOwn * e[2] / e[1] * (T - e[1])) end
+		x = x + g
+	end
+	return x
+end
+
 function R.Score(route, state, runQuests)
 	local T = R.SCORE_HOURS * 3600
 	local c = R.Play(route, state, runQuests)
-	if #c == 0 then return grindXP(state.level, T), 0 end
-	local x, e = xpAt(c, T), c[#c]
-	if e[1] < T then x = x + grindXP(NQ.AddXP(state.level, e[2]), T - e[1]) end
-	return x, e[1]
+	local x = scoreAt(c, state, T)
+	if R.X.smooth then   -- experiment: the mean of three horizons, each scaled to T
+		x = (x + scoreAt(c, state, T / 2) * 2 + scoreAt(c, state, T * 2) / 2) / 3
+	end
+	return x, #c > 0 and c[#c][1] or 0
 end
 
 -- With dungeons on: plan the questing-only alternative from this state, plan again with runs allowed (a run must beat
@@ -1561,6 +1685,70 @@ local function withRepaired(fresh, state, rules, region)
 	return fresh
 end
 
+-- Experiment: the previous plan as a seed (each quest's stops rebuilt from this state, in the old plan's order)
+local function warmSeed(prev, state)
+	local info, order = {}, {}
+	for i, st in ipairs(prev) do
+		if st[1] ~= "dungeon" then
+			local id = st[2]
+			local e = info[id]
+			if not e then e = { obj = {} }; info[id] = e; order[#order + 1] = id end
+			if st[1] == "accept" then e.acc = e.acc or i
+			elseif st[1] == "turnin" then e.turn = e.turn or i
+			else e.obj[#e.obj + 1] = i end
+		end
+	end
+	local seed = {}
+	for _, id in ipairs(order) do
+		local q, e = NQ.Q[id], info[id]
+		local inLog = state.log[id]
+		if q and e.turn and (inLog or e.acc) and not state.completed[id] and not NQ.char.skipped[id] and not R.DungeonOf(q) then
+			local k, oi = 0, 0
+			for _, st in ipairs(questStops(id, q, inLog, state.logDone[id], state.pos)) do
+				local at
+				if st[1] == "accept" then at = e.acc
+				elseif st[1] == "turnin" then at = e.turn
+				else oi = oi + 1; at = e.obj[oi] or (e.turn - 0.5) end
+				k = k + 1
+				seed[#seed + 1] = { at, k, st }
+			end
+		end
+	end
+	table.sort(seed, function(a, b) if a[1] ~= b[1] then return a[1] < b[1] end return a[2] < b[2] end)
+	local out = {}
+	for i, x in ipairs(seed) do out[i] = x[3] end
+	return out
+end
+
+-- Experiment switches that re-plan (R.X bar / profit / pilot / warm): each alternative is played forward and kept only
+-- when it projects more XP (R.Score), so these never pick a plan worse by that projection.
+function R.Variants(route, state, rules, region, prev)
+	local X = R.X
+	if not (X.bar or X.profit or X.pilot or X.warm) then return route end
+	local best, bestS = route, R.Score(route, state, R.runQuests)
+	local keep = { R.dropped, R.runQuests, R.blocked }
+	local base = R.lastOpts or {}
+	local function alt(extra)
+		local o = { noDungeons = base.noDungeons, rate = base.rate }
+		for k, v in pairs(extra) do o[k] = v end
+		R.forceMissing = nil
+		local r = R.PlanWindow(state, rules, region, o)
+		if R.forceMissing or #r == 0 then return end
+		local sc = R.Score(r, state, R.runQuests)
+		if sc > bestS + 1e-6 then best, bestS = r, sc; keep = { R.dropped, R.runQuests, R.blocked } end
+	end
+	local rate = bestS / (R.SCORE_HOURS * 3600)   -- this plan's projected XP/s: the bar alternatives are judged by
+	if X.bar then alt({ bar = X.bar * rate }) end
+	if X.profit then alt({ lambda = X.profit * rate }) end
+	for k = 1, X.pilot or 0 do alt({ forceHub = k }) end
+	if X.warm and prev and #prev > 0 then
+		local seed = warmSeed(prev, state)
+		if #seed > 0 then alt({ seed = seed }) end
+	end
+	R.dropped, R.runQuests, R.blocked = keep[1], keep[2], keep[3]
+	return best
+end
+
 -- ------------------------------------------------------------------ ruin and recreate
 -- Greedy insertion commits early and never takes a choice back. Ruin-and-recreate does: take a related group of quests
 -- out of the plan (around one spot, one stretch, or a random few - from the part about to be walked), let a randomized
@@ -1588,6 +1776,32 @@ local function ruinPick(route)
 	if head == 0 then return {} end
 	local function movable(st) return st[1] ~= "dungeon" and NQ.Q[st[2]] and not R.DungeonOf(NQ.Q[st[2]]) end
 	local out, n = {}, 0
+	if R.X.lnsWorst and rnd() < R.X.lnsWorst then
+		-- experiment: the quests that pay least for their time (value over the time their stops cost, a little noise)
+		local cost, order = {}, {}
+		for i = 1, head do
+			local st = route[i]
+			if movable(st) then
+				local p, nx = route[i - 1] and route[i - 1][3], route[i + 1] and route[i + 1][3]
+				local c = st[4]
+				if p then c = c + NQ.Travel.Seconds(p, st[3]) end
+				if nx then c = c + NQ.Travel.Seconds(st[3], nx) end
+				if p and nx then c = c - NQ.Travel.Seconds(p, nx) end
+				if not cost[st[2]] then cost[st[2]] = 0; order[#order + 1] = st[2] end
+				cost[st[2]] = cost[st[2]] + c
+			end
+		end
+		local L, rk = floor(R.curLevel or 1), {}
+		for _, id in ipairs(order) do
+			local q = NQ.Q[id]
+			local v = NQ.QuestXP(L, q[F.QL] > 0 and q[F.QL] or L, q[F.XP], NQ.db.restBonus)
+			for _, k in ipairs(q[F.KILLS] or {}) do v = v + k[1] * NQ.MobXP(L, k[2]) end
+			rk[#rk + 1] = { v / max(cost[id], 30) * (1 + 0.3 * rnd()), id }
+		end
+		table.sort(rk, function(a, b) return a[1] < b[1] end)
+		for k = 1, min(#rk, rint(3, 10)) do out[rk[k][2]] = true end
+		return out
+	end
 	local i0, mode = rint(1, head), rnd()
 	if mode < 0.4 then   -- around one spot
 		local c = route[i0][3]
@@ -1639,8 +1853,12 @@ function R.Improve(route, state, rules, region)
 				if st[1] == "dungeon" or not out[st[2]] then seed[#seed + 1] = st end
 			end
 			for _, ids in pairs(R.runQuests or {}) do for _, id in ipairs(ids) do sp[id] = true end end
-			local r = R.PlanWindow(state, rules, region, { seed = seed, seedPlanned = sp, keepDungeons = true,
-				noise = NOISE[rint(1, #NOISE)], rng = rnd, noDungeons = base.noDungeons, rate = base.rate })
+			local o = { seed = seed, seedPlanned = sp, keepDungeons = true,
+				noise = NOISE[rint(1, #NOISE)], rng = rnd, noDungeons = base.noDungeons, rate = base.rate }
+			if R.X.lnsHub and rnd() < R.X.lnsHub then o.forceHub = rint(1, 4) end   -- experiment: refill opens at a hub
+			R.forceMissing = nil
+			local r = R.PlanWindow(state, rules, region, o)
+			if R.forceMissing then r = best end
 			local sc = R.Score(r, state, R.runQuests)
 			if sc > bestS + 1e-6 then
 				best, bestS, kept = r, sc, kept + 1
@@ -1656,6 +1874,7 @@ function R.Improve(route, state, rules, region)
 end
 
 function R.Plan(state)
+	local prev = R.warmPrev   -- the previous plan (experiment R.X.warm)
 	local ladder = R.Ladder()
 	NQ.Travel.SetLevel(state.level)
 	-- below homeUntil the whole ladder runs inside the safe region first, then the whole world
@@ -1687,10 +1906,12 @@ function R.Plan(state)
 			if #route > 0 and not (abandon and #abandon > 0) then
 				dbg("planning at level %.2f (%s)", state.level, R.stage or "")
 				route = withRepaired(route, state, rules, region or nil)
+				route = R.Variants(route, state, rules, region or nil, prev)
 				if (R.LNS.iters or 0) > 0 then route = R.Improve(route, state, rules, region or nil) end
 			end
 			if #route > 0 then
 				R.lastRoute = route   -- the stops behind the steps (tests check the shared-kill pairs on it)
+				if R.X.warm then R.warmPrev = route end
 				local steps = R.ToSteps(route, state)
 				for k = #(abandon or {}), 1, -1 do
 					local a = abandon[k]
