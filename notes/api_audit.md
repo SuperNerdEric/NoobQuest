@@ -56,7 +56,7 @@ Not found: GetXPExhaustion (don't use).
 | Slider:SetOrientation / SetThumbTexture(texture), ScrollFrame:SetVerticalScroll / EnableMouseWheel, FontString:GetStringHeight | plain widget methods |
 
 ## Bag glow (2026-12-02)
-Frame/texture/animation widget methods only (CreateAnimationGroup, Alpha animation, SetBlendMode, SetTexture,
-SetVertexColor, IsVisible), item buttons' GetBagID/GetID, C_Container.GetContainerItemID (pcall), hooksecurefunc on
+Frame/texture widget methods only (SetTexture with the client's TEXTURE_ITEM_QUEST_BORDER / _BANG; the first version also
+used CreateAnimationGroup, SetBlendMode, SetVertexColor, IsVisible), item buttons' GetBagID/GetID, C_Container.GetContainerItemID (pcall), hooksecurefunc on
 container frames' UpdateItems, and EllesmereUIBags' public EUI_Bags.RegisterItemOverlayIcon. No restricted APIs; the
 glows are our own child frames, nothing is written onto the secure item buttons.
