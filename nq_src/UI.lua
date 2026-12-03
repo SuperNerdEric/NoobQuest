@@ -12,6 +12,7 @@ local C = {
 	accent = { 1.00, 0.76, 0.25, 1 }, dim = { 0.60, 0.61, 0.64 }, button = { 0.14, 0.145, 0.16, 1 },
 }
 local ACCENT_HEX = "|cffffc240"
+local WARN_ART = "Interface\\AddOns\\NoobQuest\\media\\Warning"   -- tools/make_media.py
 
 local function tex(parent, layer, color)
 	local t = parent:CreateTexture(nil, layer or "BACKGROUND")
@@ -717,7 +718,8 @@ local DANGER = { [0] = "Off", "Light", "Medium", "Strong" }
 -- { key, label, description, min, max, step, format(v) }  /  { key, label, description } for on/off switches  /
 -- { key, label, description, range = { min, max, lo = {min, max}, hi = {min, max}, keys, get(db), set(db, lo, hi) } }
 -- for a level range (two thumbs on one track). Extras: parent = key (a sub-option, greyed out while that switch is
--- off), page = name (a switch with a drill-down page, PAGES[name], opened when it is turned on or from its button)
+-- off), page = name (a switch with a drill-down page, PAGES[name], opened from its "Choose" button), summary = fn
+-- (beside that button: fn() -> text, empty; empty with the switch on is shown as a warning)
 local SECTIONS = {
 	{ "Monsters", {
 		-- level ranges: one track, two thumbs, monster level relative to yours (left = further below you)
@@ -736,7 +738,11 @@ local SECTIONS = {
 		{ "includeDungeons", "Allow dungeon quests", "One run does all of a dungeon's quests. /reload to load the guide route." },
 		{ "prioritizeDungeons", "Prioritize dungeon quests", "Gather most of a dungeon's quests and chains before its run." },
 		{ "prioritizeSpecific", "Prioritize specific dungeons", "Plan every quest of the dungeons you check.",
-			parent = "prioritizeDungeons", page = "dungeons" },
+			parent = "prioritizeDungeons", page = "dungeons", summary = function()
+				local n = 0
+				for did in pairs(NQ.char and NQ.char.mustDungeons or {}) do if NQ.W.dungeons[did] then n = n + 1 end end
+				return n == 0 and "No dungeons checked" or n .. (n == 1 and " dungeon" or " dungeons") .. " checked", n == 0
+			end },
 	} },
 	{ "Safety", {
 		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of monsters 3+ levels above you and near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
@@ -864,7 +870,7 @@ local function settingRow(content, y, def, controls)
 	row:EnableMouse(true)
 	local indent = def.parent and 28 or 0   -- a sub-option sits under its parent, indented
 	local fs = text(row, "GameFontHighlight"); fs:SetPoint("TOPLEFT", 10 + indent, -8)
-	fs:SetWidth(((def[4] or def.range) and CONTENT_W - 310 or def.page and CONTENT_W - 180 or CONTENT_W - 80) - indent); fs:SetText(label)
+	fs:SetWidth(((def[4] or def.range) and CONTENT_W - 310 or def.page and CONTENT_W - 330 or CONTENT_W - 80) - indent); fs:SetText(label)
 	local d = text(row, "GameFontHighlightSmall"); d:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	d:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", 0, -3); d:SetWidth(CONTENT_W - 20 - indent); d:SetText(desc)
 	if def.parent then   -- a thin accent bar ties it to the option above
@@ -893,21 +899,36 @@ local function settingRow(content, y, def, controls)
 			NQ.db[key] = on
 			if UI.CheckBagGlow then UI.CheckBagGlow() end
 			for _, f in ipairs(controls) do f() end   -- sub-options follow their parent at once
-			if on and def.page then UI.OpenSettingsPage(def.page) end   -- turned on: pick what it applies to
 		end)
 		sw:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -7)
 		local enabled = true
 		row:SetScript("OnMouseUp", function() if enabled then sw:Click() end end)   -- the whole row flips the switch
 		local choose
 		if def.page then   -- drills into its page
+			-- (always takes the click while the row is usable, so a click on it never falls through to the row's switch)
 			choose = flatButton(row, "Choose  >", 84, false, function() if enabled then UI.OpenSettingsPage(def.page) end end)
 			choose:SetHeight(22); choose:SetPoint("RIGHT", sw, "LEFT", -10, 0)
+		end
+		local sumFs, warnIcon
+		if def.summary then   -- e.g. how many dungeons are checked; red with a warning sign when on with none
+			sumFs = text(row, "GameFontHighlightSmall", "RIGHT"); sumFs:SetWidth(140)
+			sumFs:SetPoint("RIGHT", choose or sw, "LEFT", -10, 0)
+			warnIcon = row:CreateTexture(nil, "ARTWORK"); warnIcon:SetTexture(WARN_ART); warnIcon:SetSize(14, 14)
+			warnIcon:SetVertexColor(1, 0.3, 0.3)
 		end
 		controls[#controls + 1] = function()
 			sw:Set(NQ.db[key])
 			enabled = not def.parent or NQ.db[def.parent] and true or false   -- greyed out while the parent is off
 			row:SetAlpha(enabled and 1 or 0.4); sw:EnableMouse(enabled)
-			if choose then choose:EnableMouse(enabled and NQ.db[key] and true or false); choose:SetAlpha(NQ.db[key] and 1 or 0.5) end
+			if choose then choose:EnableMouse(enabled) end
+			if sumFs then
+				local t, empty = def.summary()
+				local warn = empty and NQ.db[key] and enabled
+				sumFs:SetText(t)
+				if warn then sumFs:SetTextColor(1, 0.3, 0.3) else sumFs:SetTextColor(C.dim[1], C.dim[2], C.dim[3]) end
+				warnIcon:ClearAllPoints(); warnIcon:SetPoint("RIGHT", sumFs, "RIGHT", -(sumFs:GetStringWidth() or 0) - 5, 0)
+				if warn then warnIcon:Show() else warnIcon:Hide() end
+			end
 		end
 	end
 	return h
