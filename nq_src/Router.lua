@@ -903,11 +903,13 @@ end
 -- ------------------------------------------------------------------ dungeon priority
 -- "Prioritize dungeon quests" (db.prioritizeDungeons; it also allows dungeon quests). Instead of each dungeon having
 -- to beat questing on its own, the plan gathers as many of a dungeon's quests as it can - the chains that lead to them
--- included - before one run, at most R.PRIORITY_OPEN dungeons at a time, and keeps the run where most of the
--- dungeon's monsters still give XP (R.DungeonCap): quests that would push us past that are not put in front of the
--- run. When the quest log would overflow, ordinary quests picked up latest in the plan make room (a few per dungeon).
--- The guide route is not followed in this mode (it was not built this way): R.UseGuide.
--- PlanWindow calls R.PriorityBundle from its dungeon loop and R.CapOk from try(); its scan() keeps R.RunSlack.
+-- included - before one run, at most R.PRIORITY_OPEN dungeons at a time. A dungeon is taken on once the plan reaches
+-- the level where its quests open (and not below R.DungeonFloor), and its run stays where most of its monsters still
+-- give XP (R.DungeonCap): quests that would push us past that are not put in front of the run. Runs come only with
+-- their bundle (a single pick never adds one). When the quest log would overflow, ordinary quests picked up latest in
+-- the plan make room (a few per dungeon). The guide route is not followed in this mode (it was not built this way):
+-- R.UseGuide. Nothing here is a fixed list: it all comes from the quest and dungeon data at plan time.
+-- PlanWindow calls R.PriorityBundle from its dungeon loop and R.CapOk from try(); scan() keeps R.RunSlack.
 R.PRIORITY_OPEN = 2     -- dungeons whose quests are gathered at the same time
 R.PRIORITY_BOOST = 3    -- a dungeon's bundle ranks this many times its XP per second against ordinary picks
 R.PRIORITY_STICKY = 1.5 -- ... and this much more once one of its quests is in the log (no switching dungeons)
