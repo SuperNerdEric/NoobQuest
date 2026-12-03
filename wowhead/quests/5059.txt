@@ -1,0 +1,74 @@
+# Quest 5059: Locked Away
+https://www.wowhead.com/forever/quest=5059
+Quick facts: Level: 55 | Requires level 52 | Side: Both | Start: Outhouse | End: Outhouse | Repeatable | Sharable | Difficulty: 52 53 58 66 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+## Progress
+The door to the outhouse has begun to splinter at the edges of the frame as though it has been repeatedly and incessantly tried to be forced open. It is currently locked up tight from the outside of the outhouse.
+As you rattle the door, you hear a guttural moaning come from inside! Whatever is inside there, it certainly does not sound friendly.
+Dalson Outhouse Key (1)
+
+## Map pins (wowhead)
+- Western Plaguelands [28]: start object 175925 "Outhouse" at 48.2,49.6 (2 spawns)
+- Western Plaguelands [28]: end object 175925 "Outhouse" at 48.2,49.6 (2 spawns)
+- Western Plaguelands [28]: sourcerequirement npc 10816 "Wandering Skeleton" at 48,49.8 (15 spawns)
+
+## Completion
+Using the key found on the skeleton of the former Mrs. Dalson, you unlock the door to the outhouse. A bloodthirsty ghoul leaps from the outhouse, having been trapped inside for who knows how long.
+It is clear by the bloodcurdling scream of the ghoul at your presence that the former Farmer Dalson is now beyond saving.
+ See if you've already completed this by typing:
+ <pre class="tip
+
+XP data: {"name": "Locked Away", "level": 55, "reqlevel": 52}
+
+## Comments (15)
+[+11] 2007-02-24 11940: Mob spawns when you open outhouse
+  Continues
+  https://www.wowhead.com/forever/quest=5060
+[-9] 2005-06-08 Allakhazam: Famer Dalson will bite you with a poison that lasts 3 min. total damage to you 8622.
+[+1] 2005-05-12 Allakhazam: [quest=5058]
+[+14] 2005-03-25 Allakhazam: I believe that the key is not on just any skeleton, but the "wandering skeleton" (the former Mrs. Dalson).
+  
+  Edited, Fri Mar 25 18:01:42 2005
+    > [+2] 2005-08-12 Allakhazam: So do I, except that she never spawned :(
+[+12] 2006-09-17 Allakhazam: I have the key but I cannot open the outhouse to get Farmer Dalson to spawn.  Started with the diary, killed the wandering skeleton and looted the key.  Checked both outhouses that are nearby but no luck.
+  Any ideas?
+    > [+1] 2019-09-23 emmaworld: The bug never fixed even in Classic.
+    > [+1] 2019-10-24 flydian: Worked fine for me today in Classic.
+[+25] 2005-02-20 Allakhazam: Just finished this quest at level 54. Need to locate Mrs. Dalson's Diary it's on the floor in the barn. This enable's the quest and a skeleton will drop the Outhouse key. Only had to kill 2 of em to get the key. Open the Outhouse (the one behind the barn). Farmer Dalson level 56 enraged will come out. Not too hard to kill.  Take the key from his corpse. That key opens the cabinet upstairs in the farmhouse. Lots of level 54 and 55 skely's in the house. Open cabinet accept the quest. You receive Farmer Dalson's Shotgun and family ring.
+[+7] 2019-09-16 2010033: Had trouble with this quest in WoW Classic (EU Golemagg). 
+  Seemed bugged when I tried to do it yesterday (Sept. 15th), the key dropped from the Wandering Skeleton, but the outhouse was not clickable.
+  Logged in again today (Sept.16th) and at first as I was approaching the outhouse location it wasn't spawned in. It loaded/appeared as I was nearing it, about 40yards away, and this time it was clickable - cursor changed to the small cogwheel and I was able to continue with the quest.
+  
+  So it is either randomly bugged, or the bug was resolved today.
+    > [+2] 2019-09-27 noob0len: Golemagg 28.09.2019. Still the bug persists. Can't click on the outhouse!
+    > [+0] 2019-10-13 141745: I was able to complete this thanks to a reply in the comments of the other Locked Away quest that suggested the bug has to do with Layering. I was able to switch layers and re-invite my party member. I still couldn't click the outhouse but they could now and we both got the required kill.
+    > [-1] 2020-02-03 Victori0uz: There is no more layering, so how does one resolve the issue then?
+[+43] 2019-09-18 Sankir: Quest is currently bugged and the outhouse isn't intractable on some layers. Until Blizzard fixes it only way to interact with is to switch to a different layer and hope it works on that one.
+    > [+5] 2019-09-19 MonsterDarkness7: swapped layer after i saw this and it worked
+    > [+2] 2019-09-26 Clutch17: Tried swapping layers but it still did not fix it for me. :(
+    > [+3] 2019-09-29 Aeliren: can confirm, the quest is bugged and layering doesn't work for it
+    > [+2] 2019-10-02 rdyson: After Tuesday server reset this now worked for me (with the same key).
+    > [+2] 2019-10-12 Cycore21955: still bugged, swapping layers DID work for me!
+[+5] 2019-10-21 2027656: still bugged 21/10/2019
+[+2] 2019-11-28 woofpuppy: Still bugged 11/28/2019
+[+2] 2019-12-25 kgbuller: How is this quest 'Repeatable' as marked after finishing the quest for the first time?
+    > [+0] 2020-01-27 Rhynchelma: It's one of those quests that are relatable while on the parent quest.
+[+6] 2020-02-03 Victori0uz: Still bugged 03.02.2020 -_-
+[+4] 2021-07-08 GhostGhost: Currently bugged still in TBC classic,
+  
+  My server only has 1 layer so I cant go to 1 where its fixed.
+  
+  Blizzard really is pathetic.
+[+1] 2026-11-22 Hele9us: NOT BUGGED
+  
+  You have to kill the random ghouls and skeletons around the house, you will then get the key to the outhouse. Which summons Farmed Dalson
+[+5] 2026-11-24 Mike21daisu: The order matters!
+  
+  [ol]
+  [li]Interact with [object=175926] and complete [quest=5058].[/li]
+  [li]Kill [npc=10816] until you get [item=12738].[/li]
+  [li]Interact with [object=175925] and hand in [quest=5059]. This will summon [npc=10836].[/li]
+  [li]Kill [npc=10836] and loot [item=12739].[/li]
+  [li]Interact with [object=175924] and complete [quest=5060].[/li]
+  [/ol]

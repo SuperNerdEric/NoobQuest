@@ -1,0 +1,60 @@
+# Quest 94672: Encroaching Twilight
+https://www.wowhead.com/forever/quest=94672
+Quick facts: Level: 41 | Requires level 36 | Side: Horde | Start: Tran'gul | End: Tran'gul | Sharable | Difficulty: 36 37 39 44 51 | Added in patch 1.60.1
+
+## Quest text
+Defeat 8 Twilight Raiders and 8 Twilight Neophytes within Sunnyglade for Tran'gul in Rog'mar.
+Twilight Raider slain (8)
+Twilight Shadowmancer slain (8)
+Twilight Neophyte slain (8)
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 256710 "Tran'gul" at 59.4,44 (2 spawns)
+- Riverglades [16591]: end npc 256710 "Tran'gul" at 59.4,44 (2 spawns)
+- Riverglades [16591]: requirement npc 254560 "Twilight Shadowmancer" at 47.9,50 (35 spawns)
+- Riverglades [16591]: requirement npc 256798 "Twilight Neophyte" at 47.9,50 (44 spawns)
+- Riverglades [16591]: requirement npc 256952 "Twilight Raider" at 44,47 (73 spawns)
+
+## Description
+Humans are not our only adversary within the Riverglades, <name>, nor are they our most dire.
+A cult known as the Twilight's Hammer has begun a campaign against those they deem heretics in the eyes of their twisted gods. The ravaged remains of a human settlement to the west are but the first to fall to their conquest. No doubt Rog'mar will be next.
+We cannot afford to let them establish a foothold so close to our doorstep. Go to this so-called Sunnyglade and thin their numbers.
+## Completion
+Excellent work, <name>. With their numbers diminished, we can seek the source of the Twilight Hammer's unprecedented expansion.
+## Rewards
+You will receive:
+55
+## Gains
+Upon completion of this quest you will gain:
+3,300 experience
+
+XP data: {"name": "Encroaching Twilight", "level": 41, "reqlevel": 36, "xp": 3300, "mult": 1, "xpAtLevel": [41, 3300], "gain": 3300}
+
+## Comments (2)
+[+1] 2026-11-15 lifted: PRE-Required quest: [url=https://www.wowhead.com/forever/quest=94483/show-them-how-its-done]Show them how its done[/url]
+[+3] 2026-11-16 Latil: There are 4 quests for dungeon [zone=16842]: [quest=94975], [quest=94968], [quest=94972], and  [quest=94974].
+  
+  To get [quest=94974]: first you need to loot [item=267137] from [npc=259256]. This gives you: [quest=94973] which leads to [quest=94974]. To get to  [npc=259256], you need to follow the road to notheast from boss [npc=259281]. Write /tar Tunk and you will see him.
+  To complete [quest=94974], you need 4x[item=4304] and 12x[item=3575] in your inventory beforehand.
+  
+  Other 3 quests needs a quest chain:
+  [i][small](I experienced them as a one big single questline)[/small][/i]
+  
+  [ol]
+  [li] [quest=93786] and [quest=93787][/li]
+  [li] [quest=94483][/li]
+  [li] [quest=94672] and [quest=94680][/li]
+  [li] [quest=94727][/li]
+  [li] [quest=95417] and [quest=95602][/li]
+  [li]  [quest=95427][/li]
+  [li]  [quest=95420][/li]
+  [li] [quest=95425] and [quest=95424][/li]
+  [li] [quest=95428][/li]
+  
+  [li]  [quest=94744][/li]
+  [li] [quest=94745], [quest=94748], and [quest=95431] (no need for [quest=95432])[/li]
+  [li] [quest=94768][/li]
+  [li] Accept [quest=94975] (dungeon quest), and [quest=95278][/li]
+  
+  [li]Turn in [quest=95278] to get dungeon quests [quest=94968] from the same NPC, and  [quest=94972] from [npc=256710] (NPC inside the building)[/li]
+  [/ol]

@@ -1,0 +1,72 @@
+# Quest 3721: An OOX of Your Own
+https://www.wowhead.com/forever/quest=3721
+Quick facts: Level: 50 | Requires level 40 | Side: Both | Start: Oglethorpe Obnoticus | End: Oglethorpe Obnoticus | Sharable | Difficulty: 40 46 48 53 61 | Added in patch 1.13.2 "Classic"
+Requires: Rescue OOX-09/HL! Rescue OOX-17/TN! Rescue OOX-22/FE!
+
+## Quest text
+## Completion
+You've recovered three of my OOX homing robots! You've gone above and beyond what you needed to, so I will give you something special for all your help. It is a miniature version of the very same robot that you have come to know and love, the OOX!
+I normally wouldn't let anyone have such a potentially lethal device, but you've been a real help. Besides - the combat mechanisms and the homing logic on this one have been disabled.
+Other than that, it's an OOX by golly!
+
+## Map pins (wowhead)
+- Stranglethorn Vale [33]: start npc 7406 "Oglethorpe Obnoticus" at 28.2,76.2 (1 spawn)
+- Stranglethorn Vale [33]: end npc 7406 "Oglethorpe Obnoticus" at 28.2,76.2 (1 spawn)
+
+## Rewards
+You will receive:
+Mechanical Chicken
+## Gains
+Upon completion of this quest you will gain:
+7,100 experience
+
+200 reputation with Booty Bay
+-1,000 reputation with Bloodsail Buccaneers
+
+XP data: {"name": "An OOX of Your Own", "level": 50, "reqlevel": 40, "xp": 7100, "mult": 1, "xpAtLevel": [50, 7100], "gain": 7100}
+
+## Comments (13)
+[+129] 2006-11-08 osuracnaes: In order to get this quest, you must have completed all the OOX escort quests in Tanaris ([quest=351] -> [quest=648]), Hinterlands ([quest=485] -> [quest=836]), and Feralas ([quest=25475] -> [quest=25476]).
+    > [-2] 2019-12-07 SarahAdam: https://youtu.be/lI3xDsOUHCg
+[+3] 2006-11-09 Swallow: Devalue this comment once someone responds but, can we get a picture of the pet? I want to know if it's worth the time to me. Thanks.
+    > [+1] 2007-02-19 15031: It looks like the chicken you have to escort for the quests but its the same size as the other two chicken minipets.
+[+29] 2006-12-13 8825: For those that are not aware, if you do all 3 of the OOX quests from the random "eggs" dropped in Feralas, Tanaris, and the Hinterlands, this quest will open up after turning in the last one. 
+  
+  There is nothing to do really, just click the NPC, take the quest, and earn your mechanical chicken!
+[+24] 2007-03-21 27948: I highly recommend this quest for everyone who is interested in gaining a lot of XP for pretty much nothing. The actual escort quests are quite a fun and a nice challenge. I've had a lot of fun earning my metal chicken and I'm sure you will too :D
+    > [-12] 2020-07-04 YaroWoW: That's bllocks. Gl getting all the three rare drops. Might as well say grind your way to 60
+[-1] 2005-09-11 Allakhazam: What is the chicken good for?  Is it just a pet that follows you around for show, or what?
+  
+  I did the ones in the hinterlands and in tanaris, but I never got the beacon to drop in Feralas.  It might be worth farming for if this chicken is good for anything.
+    > [+0] 2005-10-16 Allakhazam: It's just for show.
+[+1] 2006-05-22 Allakhazam: The 3 quests leading to this where pretty fun actually, done them all on the same night, got help for 2 and aggroded everyone on my mount for the last one. The XP for doing all 3 and then the final 1 was great, but the rewards where a bit crap for a lvl 52 mage, and the chicken, well I am selling that as I got a real chicken from that special quest in Westfall.
+[+0] 2005-01-28 Allakhazam: for those that are not aware, if you do all 3 of the OOX quests from the random "eggs" dropped in Feralas, Tanaris, and the Hinterlands, this quest will open up after turning in the last one.   
+  
+  There is nothing to do really, just click the NPC, take the quest, and earn your mechanical chicken!
+[+21] 2005-03-26 Allakhazam: I completed this at level 52 and got 7100 XP and my reputation with Booty Bay greatly increased.
+[+2] 2005-02-24 Allakhazam: Does it tell you which npc to click pls?
+  
+  Why does it say (1) on the icon?  One time use?
+[+1] 2007-03-07 Allakhazam: Did this at 50, Got the reputation not sure about the EXP though didn't really check. Still got the chicken =)
+[+3] 2006-01-10 Allakhazam: Is it only engineers who can do the final quest for getting the mechanical chicken, or is it avaliable to everyone?
+    > [+1] 2006-02-05 Allakhazam: Nope, It is avaliable to everyone.. Only you must done the Robo-chicken quest series (Rescue OOX-09/HL! Rescue OOX-17/TN! Rescue OOX-22/FE!) in Hinterlands, Tanaris and Feralas.
+[+12] 2019-10-02 Dissectional: WoW Classic macro to tell you which quests you have/have not completed in the chain to get the [item=10398].
+  
+  [code]/run local z={"Tanaris","Hinterlands","Feralas"}for k,v in pairs({{351,648},{485,836},{2766,2767}})do print(z[k])for i,q in pairs(v)do print(" #"..i,"\124Hquest:"..q.."\124h["..q.."]\124h" ,IsQuestFlaggedCompleted(q)and COMPLETE or INCOMPLETE)end end[/code]
+  
+  [table border=0 cellspacing=2 cellpadding=2 width=500px]
+  [th][tr][td]Zone[/td][td]First quest[/td][td]Second quest[/td][/tr][/th]
+  [tr][td]Tanaris[/td][td][quest=351][/td][td][quest=648][/td][/tr]
+  [tr][td]Hinterlands[/td][td][quest=485][/td][td][quest=836][/td][/tr]
+  [tr][td]Feralas[/td][td][quest=2766][/td][td][quest=2767][/td][/tr]
+  [/table]
+  [br]
+  Final quest in the chain is [quest=3721], started and completed in Booty Bay.
+  Run this to see if you've completed it:
+  [code]/dump IsQuestFlaggedCompleted(3721)[/code]
+    > [+0] 2020-09-11 Bullcorn1542: Works in retail, too. I usually google my quests and end up on Classic Wowhead nowadays. Even though the maps look different, the spots where to find the chicken are still the same. Even the script works. Perfect. Thank you! :)
+    > [+0] 2020-09-12 Dissectional: Somewhat true... In Retail two of the quests were deprecated and replaced so the IDs are different. This is the Retail macro: /run local z={"Tanaris","Hinterlands","Feralas"}for k,v in pairs({{351,648},{485,836},{25475,25476}})do print(z[k])for i,q in pairs(v)do print(" #"..i,"\124Hquest:"..q.."\124h["..q.."]\124h" ,IsQuestFlaggedCompleted(q)and COMPLETE or INCOMPLETE)end end
+[+1] 2026-11-23 Agmaran: /run z,c={"Tanaris","Hinterlands","Feralas"},C_QuestLog.IsQuestFlaggedCompleted for k,v in ipairs{{351,648},{485,836},{2766,2767}}do print(z[k])for _,q in ipairs(v)do print(" \124Hquest:"..q.."\124h["..q.."]\124h",c(q)and COMPLETE or INCOMPLETE)end end
+  
+  
+  To check completion status in wow forever

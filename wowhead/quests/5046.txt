@@ -1,0 +1,90 @@
+# Quest 5046: Razorhide
+https://www.wowhead.com/forever/quest=5046
+Quick facts: Level: 20 | Requires level 14 | Side: Horde | Start: Mangletooth | End: Mangletooth | Repeatable | Sharable | Difficulty: 14 16 18 23 27 | Added in patch 1.13.2 "Classic"
+Requires: Blood Shards of Agamaggan
+
+## Quest text
+## Progress
+All those who <snort> enter battle have need of protection. Their bones must be strong. Their skin tough. <snort> My tribe knows this as well, and to add to the natural protection our quills and hide give us, <snort> we often call upon Agamaggan to protect us from harm before we go to war.
+Bring me 4 blood shards <snort> and I will grant you the same protection.
+4
+Blood Shard (4)
+
+## Map pins (wowhead)
+- The Barrens [17]: start npc 3430 "Mangletooth" at 44.6,59.2 (2 spawns)
+- The Barrens [17]: end npc 3430 "Mangletooth" at 44.6,59.2 (2 spawns)
+- The Barrens [17]: sourcerequirement npc 3258 "Bristleback Hunter" at 43.4,52.2 (32 spawns)
+- The Barrens [17]: sourcerequirement npc 3260 "Bristleback Water Seeker" at 47.7,52.6 (20 spawns)
+- The Barrens [17]: sourcerequirement npc 3261 "Bristleback Thornweaver" at 44.8,51.6 (21 spawns)
+- The Barrens [17]: sourcerequirement npc 3263 "Bristleback Geomancer" at 52.4,53 (19 spawns)
+
+## Completion
+Go to war, <race>.
+## Rewards
+You will learn:
+Razorhide
+ See if you've already completed this by typing:
+ <pre class="tip
+
+XP data: {"name": "Razorhide", "level": 20, "reqlevel": 14}
+
+## Comments (4)
+[+0] 2004-12-24 Allakhazam: Casts Razorhide for 10 minutes.  Increases armor and deals damage to enemies who attack you.
+[+0] 2005-01-30 Allakhazam: It's not a quest, but a buff/enhancement for the price of 4 blood shards. In the list of quests in the barrens I don't see the spell Spirit of the Wind, which is a speed spell for 5 or 10 minutes, costs 10 (TEN) blood shards... this spell is not listed in the spell list either, who gets it? Druid, Mage, Shaman? Would like to know.. is really nice.
+  
+  Mintaka - have wolf form so... speed spell not really needed for myself, but handy for a party. Please, Alla, add it to the spell list. Thanks!
+[+12] 2020-12-11 AzureShadow42: The buff from this quest provides 25% bonus armor for 10 minutes, which is a really solid amount of damage reduction. It has some endgame applications if you can set up summoners for it, such as buffing your tank for Loatheb and Patchwerk, as well as hateful strike soakers.
+[+1] 2026-11-22 Goldhat: After finishing [quest=878] and the follow-up[quest=5052] you can turn in the following repeatable quests:
+  
+  [table border=1]
+    [tr]
+      [td][b]Quest[/b][/td]
+      [td][b]Reward buff[/b][/td]
+      [td][b]Cost[/b][/td]
+      [td][b]Duration[/b][/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5046][/td]
+      [td]+25% Armor and 3% chance to return 8 dmg[/td]
+      [td][item=5075] x4[/td]
+      [td]10 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5045][/td]
+      [td]+25 Spirit[/td]
+      [td][item=5075] x4[/td]
+      [td]30 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5044][/td]
+      [td]+10 Intellect[/td]
+      [td][item=5075] x4[/td]
+      [td]30 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5043][/td]
+      [td]+10 Agility[/td]
+      [td][item=5075] x4[/td]
+      [td]30 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5042][/td]
+      [td]+10 Strength[/td]
+      [td][item=5075] x4[/td]
+      [td]30 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=889][/td]
+      [td]+30% run speed[/td]
+      [td][item=5075] x10[/td]
+      [td]5 min[/td]
+    [/tr]
+  
+  
+  [/table]

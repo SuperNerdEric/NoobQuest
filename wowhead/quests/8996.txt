@@ -1,0 +1,129 @@
+# Quest 8996: Return to Bodley
+https://www.wowhead.com/forever/quest=8996
+Quick facts: Level: 60 | Requires level 58 | Side: Both | Start: Spirit of Lord Valthalak | End: Bodley | Sharable | Difficulty: 58 63 72 | Added in patch 1.13.5 "The Gates of Ahn'Qiraj"
+Series: 1. More Components of Importance More Components of Importance More Components of Importance More Components of Importance 2. The Right Piece of Lord Valthalak's Amulet The Right Piece of Lord Valthalak's Amulet The Right Piece of Lord Valthalak's Amulet The Right Piece of Lord Valthalak's Amulet 3. Final Preparations 4. Mea Culpa, Lord Valthalak 5. Return to Bodley
+
+## Quest text
+Return to Bodley inside Blackrock Mountain and give him the Brazier of Beckoning.
+Brazier of Beckoning (1)
+
+## Map pins (wowhead)
+- Blackrock Spire [1583]: start npc 16073 "Spirit of Lord Valthalak" at 0,0 (1 spawn)
+- Burning Steppes [46]: end npc 16033 "Bodley" at 32.2,25.6 (2 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+I will ignore your impertinence this time, <class>, because you have done a noble thing today; returning the rest of my stolen spirit to me. Despite your obviously weak nature, <race>, you have shown courage where those that stole from me did not, and probably never could!
+Return to them, before I change my mind and slay you where you stand. Go back and tell them that they are safe... for now.
+## Progress
+<name>, you're back and still alive! Well, at least that makes one of us.
+You're going to have to tell me all about it!
+## Completion
+He really said all of that? Wow, I can't believe he's going to call off the spectral assassins and stalkers, even if he did hint at causing my living companions further harm in the future.
+This is a great day, <name>! You've accomplished what few ever could, and absolved us, at least in part, of some of our past sins.
+Thank you! As a sign of appreciation, I'd like to give you this. You can use it to summon forth spirits at the same haunted locations that you already have, and a few others, too.
+## Rewards
+You will receive:
+Brazier of Invocation
+Brazier of Invocation: User's Manual
+## Gains
+Upon completion of this quest you will gain:
+660 experience
+
+XP data: {"name": "Return to Bodley", "level": 60, "reqlevel": 58, "xp": 660, "mult": 1, "xpAtLevel": [60, 660], "gain": 660}
+
+## Comments (9)
+[+7] 2006-10-17 4615: Leads to the "Saving the Best for Last" quest appropriate to your class:
+  https://www.wowhead.com/forever/search=saving+the+best+for+last
+[+6] 2006-12-13 8825: For the Alliance the next step is: Back to the Beginning
+[+20] 2007-05-21 Rastafa: Leads to
+  
+  Alliance:
+  
+  Druid - https://www.wowhead.com/forever/quest=8999
+  Hunter - https://www.wowhead.com/forever/quest=9000
+  Mage - https://www.wowhead.com/forever/quest=9001
+  Paladin - https://www.wowhead.com/forever/quest=9002
+  Priest - https://www.wowhead.com/forever/quest=9003
+  Rogue - https://www.wowhead.com/forever/quest=9004
+  Warlock - https://www.wowhead.com/forever/quest=9005
+  Warrior - https://www.wowhead.com/forever/quest=9006
+  
+  Horde:
+  
+  Druid - https://www.wowhead.com/forever/quest=9007
+  Priest - https://www.wowhead.com/forever/quest=9009
+  Rogue - https://www.wowhead.com/forever/quest=9010
+  Shaman - https://www.wowhead.com/forever/quest=9011
+[-1] 2006-07-29 Thottbot: what's the next quest in the chain?
+[+3] 2006-12-22 Thottbot: [url=https://www.wowhead.com/forever/quest=8998]https://www.wowhead.com/forever/quest=8998/back-to-the-beginning[/url]
+  
+  and then that leads to:
+  [url=https://www.wowhead.com/forever/quest=9013/]"Saving the best for last"[/url]
+[-1] 2006-05-10 Allakhazam: For horde, the next step is:
+  [quest=8998]
+[+14] 2006-04-05 Allakhazam: Afaik, this should net you the Brazier of Invocation, which will let you summon any of the ghosts - which means you can help your guildmates get their class-specific idols/totems/librams.
+[-1] 2006-05-17 Allakhazam: For the Alliance the next step is:  [url=/quest=8997]Back to the Beginning[/url]
+[+8] 2020-08-26 Rothia: The [b]Dungeon Set 2[/b] also called [b]Tier 0.5[/b] is aquired through a fairly lengthy, somewhat difficult and expensive quest chain through which you upgrade [b]Dungeon Set 1[/b] pieces.
+  After completing [quest=8996] which is one part of the chain, you will recieve [item=22344] and [item=22057].
+  The manual describes where the brazier can be used to summon a variety of bonus bosses with rare loot in the following dungeons:
+  
+  [b]BRAZIER OF INVOCATION: USER'S MANUAL - Where to find Haunted Loci[/b]
+  
+  [zone=2557] East | [npc=16097]
+  [i]"The open-aired chamber where [npc=11492] resides is one of these haunted loci."[/i]
+  [small][item=22050][/small]
+  [ul]
+  [li][item=22472][/li]
+  [li][item=22315][/li]
+  [li][item=22314][/li]
+  [li][item=22304][/li]
+  [li][item=22401][/li]
+  [li][item=22345][/li]
+  [/ul]
+  
+  Lower [zone=1583] | [npc=16080]
+  [i]"Should you seek to raise the echo of Mor Grayhoof's spirit, [npc=9237]'s chamber is a haunted location."[/i]
+  [small][item=22049][/small]
+  [ul]
+  [li][item=22325][/li]
+  [li][item=22398][/li]
+  [li][item=22306][/li]
+  [li][item=22322][/li]
+  [li][item=22319][/li]
+  [/ul]
+  
+  Live [zone=2017] | [object=181083] appears after defeating [npc=16102] and [npc=16101]
+  [i]"Thus it is that another of these haunted loci is The Crimson Throne ([npc=10813]'s room) inside The Scarlet Bastion at Stratholme."[/i]
+  [small][item=22051][/small]
+  [ul]
+  [li][item=22327][/li]
+  [li][item=22334][/li]
+  [li][item=22301][/li]
+  [li][item=22328][/li]
+  [li][item=22329][/li]
+  [/ul]
+  
+  [zone=2057] | [npc=16118]
+  [i]"This makes [npc=10508]'s chamber one of the haunted locations where the brazier can be successfully utilized."[/i]
+  [small][item=22052][/small]
+  [ul]
+  [li][item=22326][/li]
+  [li][item=22331][/li]
+  [li][item=22332][/li]
+  [li][item=22303][/li]
+  [/ul]
+  
+  Upper [zone=1583] | [npc=16042]
+  [i]"As you must know, this makes Lord Valthalak's abode, what is now [npc=10430]'s chamber in Blackrock Spire, the last of the haunted locations."[/i]
+  [small][item=22056][/small]
+  [ul]
+  [li][item=22336][/li]
+  [li][item=22343][/li]
+  [li][item=22302][/li]
+  [li][item=22342][/li]
+  [li][item=22335][/li]
+  [li][item=22340][/li]
+  [li][item=22339][/li]
+  [li][item=22337][/li]
+  [/ul]

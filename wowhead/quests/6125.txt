@@ -1,0 +1,57 @@
+# Quest 6125: Power over Poison
+https://www.wowhead.com/forever/quest=6125
+Quick facts: Level: 14 | Requires level 14 | Side: Alliance | Races: Night Elf, High Order Skyborne | Class: Druid | Start: Dendrite Starblaze | End: Mathrengyl Bearwalker | Sharable | Difficulty: 14 17 21 | Added in patch 1.13.2 "Classic"
+Series: 1. Lessons Anew 2. The Principal Source 3. Gathering the Cure 4. Curing the Sick 5. Power over Poison
+
+## Quest text
+Return to Mathrengyl Bearwalker in the Cenarion Enclave, Darnassus.
+
+## Map pins (wowhead)
+- Moonglade [493]: start npc 11802 "Dendrite Starblaze" at 56.2,30.4 (2 spawns)
+- Darnassus [1657]: end npc 4217 "Mathrengyl Bearwalker" at 35.2,8 (3 spawns)
+
+## Description
+You've learned what it means to cure poison without the benefit of spiritual aid. Remember what others must endure in fighting poisonous afflictions as you soon embrace your newfound power over poison.
+You should now return to Mathrengyl Bearwalker in Darnassus, <name>. He, no doubt, has a very important spell to teach you now that the student understands the lesson given unto <him/her>.
+Farewell, young druid. We shall speak again.
+## Completion
+Welcome back - I've been following your progress on this lesson since you left, and I must admit I was surprised to learn about the situation in Auberdine. This does bear some further investigation, as the introduction of such poisons into the environment is most upsetting to the balance.
+You handled yourself with grace under pressure. For that, I can find no better way to reward you than with permanent power over poison. Use it well, <name>... use it well.
+## Rewards
+You will learn:
+Cure Poison
+## Gains
+Upon completion of this quest you will gain:
+980 experience
+
+100 reputation with Cenarion Circle
+
+XP data: {"name": "Power over Poison", "level": 14, "reqlevel": 14, "xp": 980, "mult": 1, "xpAtLevel": [14, 980], "gain": 980}
+
+## Comments (7)
+[+16] 2006-11-10 5969: Mathrengyl Bearwalker is located in the central building upstairs at 35, 8 in Darnassus in Cenarion Circle. He will also give you the Cure Posion spell upon completion.
+[+2] 2005-09-24 Thottbot: When you equip an item with a usable ability, it seems that it has a short cooldown before you can use it. I would say that the ability itself is still a 30min cooldown, and the cooldown you saw was just the equiping cooldown.
+[-1] 2004-12-01 Allakhazam: Did you try to attack a PC earlier?  If so I THINK it makes the NPCs hostile towards you.  All I can think of - otherwise /bug it.
+[+1] 2006-01-26 Allakhazam: ive already got abolish poison on my druid at around lvl 20 and i didnt do this quest. does it give the same skill?
+    > [+5] 2006-09-15 Allakhazam: the + 50 mana is the sweet part
+[-1] 2004-11-29 Allakhazam: When I Try To Talk To The NPC in Moonglade i only seem to be able to attack and get killed why cant i talk? anyone know?
+    > [+0] 2007-04-25 Allakhazam: at the time you receive this quest, you're probably still Neutral.
+    >   while neutral, guards don't talk to you and you can still choose to attack.
+    >   
+    >   just speak to those you need to speak; the quest NPC's, vendors and trainers and ignore the others.
+    >   more options will follow when you have higher rep
+    >   
+    >   
+    >   ____________________________________________________
+    >   TVC - <Dark Well>
+    >   [url=http://www.rpgoutfitter.com/WoW-GM/char.cfm?char=Krullthor@EU-The%20Venture%20Co]Krullthor[/url] / [url=http://www.rpgoutfitter.com/WoW-GM/char.cfm?char=Stripfiguur@EU-The%20Venture%20Co]Stripfiguur[/url] / [url=http://www.rpgou
+[+18] 2026-09-22 theoy: [b]EDIT: Confirmed Fixed![/b]
+  
+  As of 1.60.1.70170, Skyborne Druids can now pick up this quest ([quest=6125]).
+  __________________
+  [b]Original:[/b]
+  
+  Tested Alliance Skyborne Druid, on v1.60.1.69913 — this quest was not offered even though I completed [quest=6124]. This is currently preventing me from learning [spell=8946].
+[+6] 2026-09-25 Ideon: As of beta version 1.60.1.70009, if you are a Sky Elf this quest still does not appear after completing the prerequisites. Might be coded for just Night Elves. So, still no way to get the Cure Poison spell in beta for Sky Elves.
+  
+  Edit: Fixed in beta version 1.60.1.70170. Sky Elves can now cleanse :)

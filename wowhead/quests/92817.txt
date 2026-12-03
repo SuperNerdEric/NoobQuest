@@ -1,0 +1,48 @@
+# Quest 92817: Leather Technique
+https://www.wowhead.com/forever/quest=92817
+Quick facts: Level: 35 | Requires level 30 | Side: Both | Start: Talra | End: Talra | Sharable | Difficulty: 30 31 33 38 44 | Added in patch 1.60.1
+
+## Quest text
+Maintain your reputation with the Gelkis, and bring a Barbaric Harness to Talra in the Gelkis Village in Desolace.
+Barbaric Harness (1)
+Gelkis Clan Centaur (Friendly)
+
+## Map pins (wowhead)
+- Desolace [405]: start npc 253166 "Talra" at 34.6,87 (2 spawns)
+- Desolace [405]: end npc 253166 "Talra" at 34.6,87 (2 spawns)
+- (wowhead: 2 objective(s) not mapped)
+
+## Description
+Convincing my Gelkis clanmates to put on armor is nigh impossible, despite the numerous losses we have suffered with blades or bolts through the chest.
+I have been tasked with designing a vest that offers some reasonable protection, without the supposed 'itchiness' that they complain about. Supplies are scarce, so I dare not waste precious leather on junk.
+Outsider, would you bring me a harness fit to a brutish centaur? I would like to learn from your technique.
+## Progress
+You may have all the time in the world, outsider, but my kind is in the midst of war. If you intend to help, do hurry.
+## Completion
+Hm. I suppose I was not specific enough in my request. Maybe there is still some knowledge to be gained here by studying this.
+Regardless, you continue to provide assistance to the Gelkis, so I will inform the others of your help.
+## Rewards
+You will be able to choose one of these rewards:
+Pattern: Mystic Thick Armor Kit
+Pattern: Blue Suede Armor
+You will also receive:
+18
+## Gains
+Upon completion of this quest you will gain:
+2,050 experience
+
+1,000 reputation with Gelkis Clan Centaur
+
+XP data: {"name": "Leather Technique", "level": 35, "reqlevel": 30, "xp": 2050, "mult": 1, "xpAtLevel": [35, 2050], "gain": 2050}
+
+## Comments (3)
+[+2] 2026-11-12 Vihis: Requires completion of [url=https://www.wowhead.com/forever/quest=1370/stealing-supplies]Stealing Supplies[/url] before this quest becomes available.
+[+1] 2026-11-23 TAP3AH: It's bugged. If you are getting "You don't meet the requirements for that quest" message when you try to turn this in, you probably have [quest=96222] in your log. Turn it in first.
+[+1] 2026-11-29 MrRye: Ok I am fairly sure this is not bugged
+  If you are experiencing the quest saying 0/1 Barbaric Harness even when you have it in your inventory, Make sure it is NOT soulbound.
+  My first attempt I accidentally sold it and bought it back which soulbound it and removed my 1/1 from the quest, so I made another one and the new one that was not soulbound was accepted by the quest.
+  
+  And just to make 100% sure, I went ahead and equipped the 2nd one I made (Soulbinding it) and the instant I did so, the credit on the quest turned to 0/1 and did not return once I put the harness back in my inventory
+  And the moment I created a third Harness I got Credit again to 1/1
+  
+  TLDR: The quest does not accept a Barbaric Harness that is soulbound to you.

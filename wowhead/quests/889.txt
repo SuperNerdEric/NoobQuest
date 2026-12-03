@@ -1,0 +1,98 @@
+# Quest 889: Spirit of the Wind
+https://www.wowhead.com/forever/quest=889
+Quick facts: Level: 20 | Requires level 14 | Side: Horde | Start: Mangletooth | End: Mangletooth | Repeatable | Sharable | Difficulty: 14 16 18 23 27 | Added in patch 1.13.2 "Classic"
+Requires: Blood Shards of Agamaggan
+
+## Quest text
+## Progress
+Bring Mangletooth 10 blood shards and I will bless you with great speed. You will run with zhevra and the wind will be jealous of you.
+It will not last long, but it should be enough to help you travel throughout the Barrens.
+10
+Blood Shard (10)
+
+## Map pins (wowhead)
+- The Barrens [17]: start npc 3430 "Mangletooth" at 44.6,59.2 (2 spawns)
+- The Barrens [17]: end npc 3430 "Mangletooth" at 44.6,59.2 (2 spawns)
+- The Barrens [17]: sourcerequirement npc 3258 "Bristleback Hunter" at 43.4,52.2 (32 spawns)
+- The Barrens [17]: sourcerequirement npc 3260 "Bristleback Water Seeker" at 47.7,52.6 (20 spawns)
+- The Barrens [17]: sourcerequirement npc 3261 "Bristleback Thornweaver" at 44.8,51.6 (21 spawns)
+- The Barrens [17]: sourcerequirement npc 3263 "Bristleback Geomancer" at 52.4,53 (19 spawns)
+
+## Completion
+Good. Go with Agamaggan's spirit as your guide, <race>. Return to me if you desire more of Agamaggan's magics.
+## Rewards
+You will learn:
+Spirit of the Wind
+ See if you've already completed this by typing:
+ <pre class="tip
+
+XP data: {"name": "Spirit of the Wind", "level": 20, "reqlevel": 14}
+
+## Comments (11)
+[+2] 2006-12-13 8346: This is a repeatable quest from the gnoll that is locked in the cage in Camp Taurajo. You turn in 10 Blood Shards which you can loot from the Quillbores in the area.
+  
+  This is a very useful quest to keep getting, because extra run speed is always good when you are trying to level faster.
+[+13] 2007-04-08 21020: I believe this gives a 30% speed boost.
+[+0] 2007-04-21 4238: He's not taking the shards when he gives the buff. Not that I mind, but he did so in the past.
+  Edit: This might be because I had Aspect of the Cheetah. This buff still replaced Aspect of the Cheetah though
+[+4] 2007-04-28 37500: Note that this doesn't stack with the druid feral talent Feral Swiftness. There was no change from having this buff in cat form to not having the buff. It grants approximately the same speed, as I was running at about the same speed in regular form as I was in cat.
+[-1] 2005-02-03 Allakhazam: interesting. it makes you fast, and is called Spirit of Wind, or SoW for short. nice easter egg!
+[-7] 2005-02-03 Allakhazam: interested. it makes you fast, and is called Spirit of Wind, or SoW for short. nice easter egg!
+[+1] 2006-06-30 Allakhazam: Had the shards taking up space, so I decided to test this out. Appears to be same speed increase as Aspect of the Cheetah (30%), but doesn't stack with AotC. I can only assume it doesn't stack with Ghost Wolf and Travel Form either. Not sure if it stacks with Swiftness pots though. It lasts for 5min, instead of 4min mentioned below.
+[+3] 2005-12-12 Allakhazam: whats the speed % boost?
+[+0] 2006-01-10 Allakhazam: is there any similar buff like this for the Alliance players?
+[-7] 2006-05-22 Allakhazam: Does this stack with ghost wolf?
+[+1] 2026-11-22 Goldhat: After finishing [quest=878] and the follow-up[quest=5052] you can turn in the following repeatable quests:
+  
+  [table border=1]
+    [tr]
+      [td][b]Quest[/b][/td]
+      [td][b]Reward buff[/b][/td]
+      [td][b]Cost[/b][/td]
+      [td][b]Duration[/b][/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5046][/td]
+      [td]+25% Armor and 3% chance to return 8 dmg[/td]
+      [td][item=5075] x4[/td]
+      [td]10 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5045][/td]
+      [td]+25 Spirit[/td]
+      [td][item=5075] x4[/td]
+      [td]30 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5044][/td]
+      [td]+10 Intellect[/td]
+      [td][item=5075] x4[/td]
+      [td]30 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5043][/td]
+      [td]+10 Agility[/td]
+      [td][item=5075] x4[/td]
+      [td]30 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5042][/td]
+      [td]+10 Strength[/td]
+      [td][item=5075] x4[/td]
+      [td]30 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=889][/td]
+      [td]+30% run speed[/td]
+      [td][item=5075] x10[/td]
+      [td]5 min[/td]
+    [/tr]
+  
+  
+  [/table]

@@ -1,0 +1,44 @@
+# Quest 96438: Battle at the Mannoroc Coven
+https://www.wowhead.com/forever/quest=96438
+Quick facts: Level: 40 | Requires level 35 | Side: Alliance | Race: Dwarf | Class: Paladin | Start: Katherine the Pure | End: Broken Warhammer | Not sharable | Difficulty: 35 36 38 43 49 | Added in patch 1.60.1
+Series: 1. Battle at the Mannoroc Coven 2. The Broken Hammer 3. A Lost Brother
+
+## Quest text
+Investigate the battle at the Mannoroc Coven in Desolace.
+
+## Map pins (wowhead)
+- Stormwind City [1519]: start npc 5492 "Katherine the Pure" at 48.6,49.2 (3 spawns)
+- Desolace [405]: end object 423703 "Broken Warhammer" at 52.7,84.8 (1 spawn)
+
+## Description
+<name>, I need your aid. One of our brothers passing through Nigel's Point in Desolace overheard details of a battle that took place at the Mannoroc Coven. It was reported that one side brought powerful holy magic to bear in the battle against the warlocks there. Wielders of the light were certainly involved.
+I'd like to learn more of who was involved in this skirmish. If one of our people was involved--or fell there... I want to know about it.
+## Completion
+<A Broken Warhammer lies before you surrounded by Scarlet Crusade and Burning Blade Corpses.>
+## Gains
+Upon completion of this quest you will gain:
+2,350 experience
+
+XP data: {"name": "Battle at the Mannoroc Coven", "level": 40, "reqlevel": 35, "xp": 2350, "mult": 1, "xpAtLevel": [40, 2350], "gain": 2350}
+
+## Comments (2)
+[+6] 2026-11-11 Dudude: you need to finish the orb quest 1st for her to make the quest available from her. its the sod divine storm quest but  now u get nice cloak with the same name.
+    > [+3] 2026-11-12 jiraya: what orb qust ?
+    > [+0] 2026-11-12 SmilingJack65: They probably mean the orb quest where there's an orb in a level 30 mob tower in northern Darkshore that you have to bring to her.
+    > [+2] 2026-11-13 Dudude: Darkshore. Tower of Athalaxx,(56.25) top floor, orb on a table. Forgive me for not being specific.
+    > [+0] 2026-11-13 shipwreck: Does the quest start from the orb or is there a pre-requisite or optional breadcrumb? What is the name of the orb or the quest?
+    > [+0] 2026-11-13 Dudude: orb is and item that gives quest, just need to loot and click it.
+[+9] 2026-11-13 shipwreck: Answered my own question:
+  
+  The pre-requisite for this quest starts from [object=409289] in northern Darkshore at the Tower of Althalaxx. The quest is [quest=78088]. You have to finish the whole chain of quests that follows after that one to be able to obtain the quest on this page.
+  
+  Edit: If people are having issues completing this quest, you need to be level 35 or above, and you need to have completed [quest=78093].
+  
+  You can copy and paste this into chat to see if you've completed the immediate pre-requisite quest:
+  /run print(C_QuestLog.IsQuestFlaggedCompleted(78093))
+  
+  If it comes back with "true" and you're level 35 or higher and still can't pick up the quest on this page, you should submit it as a bug. If it comes back as false, then you have [i]not[/i] completed the whole chain of quests that starts from the orb.
+    > [+2] 2026-11-13 jiraya: thanks bro i do for it
+    > [+0] 2026-11-15 zesilo: This doesnt seem right. I have the quest chain done and level 40 but can not pick up the quest
+    > [+0] 2026-11-23 reyndeer: Same here as zeliso, can't pick up the quest still after doing that previous quest chain. I think some people are just simply locked out of it. I'll do it when I'm level 60.
+    > [+0] 2026-11-24 EwaKopacz: There's another chain, which is directly connected to "A Strange Artifact". Try completing this one too: https://www.wowhead.com/forever/quest=78091/earning-your-salt

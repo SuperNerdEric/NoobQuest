@@ -1,0 +1,37 @@
+# Quest 96607: The Great Outdoors
+https://www.wowhead.com/forever/quest=96607
+Quick facts: Level: 6 | Requires level 4 | Side: Horde | Race: Undead | Start: Eleanor Shackleton | End: Eleanor Shackleton | Sharable | Difficulty: 4 9 12 | Added in patch 1.60.1
+
+## Quest text
+Sit near Eleanor's Basic Campfire and wait until you receive the Boosted Rest buff.
+Sit near the campfire (1)
+Gain the Boosted Rest buff (1)
+
+## Map pins (wowhead)
+- Tirisfal Glades [85]: start npc 265812 "Eleanor Shackleton" at 57.2,55.4 (2 spawns)
+- Tirisfal Glades [85]: end npc 265812 "Eleanor Shackleton" at 57.2,55.4 (2 spawns)
+
+## Description
+Greetings, <class>. I can see you've got the look of an adventurer about you. This is good. The world needs more of us restless souls, seeking fortune and glory.
+You'll need to learn to thrive in the wilds to be successful in this line of work. Not sure how your outdoor skills are but I can probably teach you a thing or two, if you'd be apt to learn.
+Have a seat near the fire and get comfortable. I'll walk you through it.
+## Progress
+Having the skills needed to survive the outdoors are critical. A well-rested and well-prepared adventurer has a much higher chance of surviving this lifestyle.
+## Completion
+So now that we've learned the basics, why don't you go and learn a tradeskill from the trainers in the village nearby. They will also teach you how to create a camp fixture suitable to your new profession.
+## Gains
+Upon completion of this quest you will gain:
+410 experience
+
+XP data: {"name": "The Great Outdoors", "level": 6, "reqlevel": 4, "xp": 405, "mult": 1, "xpAtLevel": [6, 405], "gain": 410}
+
+## Comments (2)
+[+5] 2026-09-20 Takana: This quest bugged for me (reported it). No matter how long I sat next to the fire with the Welcoming Campfire buff, it just keeps ticking down from 59 secs over and over and I don't get the Boosted Rest buff. [Edit] After three re-logs, the buff worked.
+    > [+0] 2026-09-21 DKPKS: can confirm its bugged tired the following /reload,relog,abandon retake, final tried going to a different fire to get bane nope bugged can confirm
+    > [+6] 2026-09-22 Mooshu: Had the same issue, but resolved it by: 1.) Abandoning the quest and removing all my buffs 2.) Re-logging and there were other players around the campfire the second time
+    > [+0] 2026-09-23 kssamurai: This also worked for me.
+    > [+0] 2026-09-28 thysiastery: removing my other buffs allowed me to finish the quest
+    > [+0] 2026-10-04 4ecthok: i guess point to use command /seat instead of pressing X. Worked for me.
+[+3] 2026-11-08 OCDplayer: For completionist/OCD players, a simple warning not about this quest but about the following, which is tied to the professions you will take on your character : do NOT level up your professions past 20 and do NOT learn the first available camping recipe of your professions because these are respectively the objective and the reward for these camping quests.
+  
+  Each profession has a specific camping quest so you can go crazy and do all of them for the sake of Yogg-Saron if you want. If you realize too late (like me) you leveled up past 20, you will have to give up on your profession to unlock the corresponding camping quest.

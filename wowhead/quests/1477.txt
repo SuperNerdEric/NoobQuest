@@ -1,0 +1,56 @@
+# Quest 1477: Vital Supplies
+https://www.wowhead.com/forever/quest=1477
+Quick facts: Level: 45 | Requires level 40 | Side: Alliance | Start: High Sorcerer Andromath | End: Watchmaster Sorigal | Sharable | Difficulty: 40 41 43 48 55 | Added in patch 1.13.2 "Classic"
+Series: 1. Vital Supplies 2. Supplies for Nethergarde
+
+## Quest text
+Speak with Watchmaster Sorigal.
+
+## Map pins (wowhead)
+- Stormwind City [1519]: start npc 5694 "High Sorcerer Andromath" at 48.8,87.6 (2 spawns)
+- Duskwood [10]: end npc 5464 "Watchmaster Sorigal" at 75.8,46.2 (3 spawns)
+
+## Description
+Our mages are conducting research at Nethergarde Keep in the Blasted Lands, research vital to our understanding of the Dark Portals. They require nearly constant supplies, but our supply line to Nethergarde is tenuous.
+You must help ensure the supplies make it to Nethergard. Report to Watchmaster Sorigal in Darkshire, and do as he asks. This task will take you into hostile lands, <name>. Prepare yourself.
+## Completion
+Andromath sent you? Very good. I have an important task for you...
+## Gains
+Upon completion of this quest you will gain:
+970 experience
+
+25 reputation with Stormwind
+
+XP data: {"name": "Vital Supplies", "level": 45, "reqlevel": 40, "xp": 970, "mult": 1, "xpAtLevel": [45, 970], "gain": 970}
+
+## Comments (16)
+[+2] 2006-12-12 9167: You get a 60 minute timer to take supplies to Nethergarde Keep.  This quest sends you to the follow up in Duskwood.
+    > [+2] 2007-04-08 SaintStryfe: What confuses me is this quest did not seem to be required - I was able to get the Supplies for Nethergarde quest without doing this first. I went to visit Andromath after I did Supplies for Nethergarde and he was not giving any quests, so if you want the full EXP out of it, you may wish to stop here first.
+[+5] 2006-06-02 Thottbot: what did i have to do, to aquaire this q?
+  coz this npc is not giving it and even u cant talk to him..
+[+3] 2006-07-08 Thottbot: He give you a time limit to take the supplies to Nethergarde Keep.&nbsp; He gives you 60 Minutes to get there. If you cant talk to him abandon the quest and he will give you a fresh 60 min. He even tells you how to get there.
+[+21] 2006-08-14 Thottbot: This quest sends you to the followup in Duskwood.&nbsp; He will not give you the quest if you already completed it from the guy in Duskwood.&nbsp; You do not need this one to get it.
+[+2] 2006-12-01 Thottbot: To get the quest go in SW in the mage quarter.U must go inside were the mages are teached portals.In front(beside) first portal in a castel there will be the guy from were u can take the q.Donno really the coords.
+[+2] 2007-04-26 Thottbot: where is the guy you have to take the things to in 60 minutes
+[+4] 2007-04-26 Thottbot: The guy is in the keep in blasted lands, from darkshire head east into swamp of sorrows. The entry into blasted lands is to the south.&nbsp; When you get into blasted lands go left over the hill and you are there, much quicker than following the roads and less danderous
+[+1] 2006-12-26 Allakhazam: Any1 know cord ?
+    > [+0] 2007-01-04 Allakhazam: He's in Darkshire, and is standing next to the path that leads through deadwind path, and into the Swamp of Sorrows.
+    >   
+    >   Coords 76,46
+    > [+0] 2007-01-04 Allakhazam: 76,46 darkshire
+[-5] 2006-01-17 Allakhazam: Weird, I remember doing this on my paladin, but it won't let me do it on my hunter.  he's level 49 too.
+    > [-1] 2006-07-26 Allakhazam: I think I may know why it doesn't work. (it doesn't work for me either)
+    >   
+    >   The follow up for this quest is in Duskwood, but I've already done that one without doing this one. (so I guess it's not really a follow-up)
+[+1] 2006-10-14 Allakhazam: Umm, anyone know the coords for this badboy? :P
+[+1] 2006-11-20 Allakhazam: I couldn't get it either.
+[+1] 2007-01-04 Allakhazam: He's in Darkshire, and is standing next to the path that leads through deadwind path, and into the Swamp of Sorrows.
+[+1] 2005-08-30 Allakhazam: Did as 41 mage--try to avoid flagging youself going through the swamp, and then stay away from the lvl ? dragon just south of the keep.  2900xp and a new flightpath :)
+[+1] 2019-09-15 1144760: Cant get this quest. Does anyone know what the pre requisites are? I already completed the supplies for nethergarde. You can check if you completed this quest by typing /script print(IsQuestFlaggedCompleted(1395))  into chat, If it comes back as false, you have not completed this quest.
+    > [+4] 2019-10-30 Crieve: I'm fairly sure this quest is made unobtainable if you do the [quest=1395] first. This quest is a Breadcrumb.
+[+1] 2026-11-13 Caelari: Breadcrumb quest which becomes available at level 40.
+[+1] 2026-11-30 Slazek: This quest is unavailable if you have already completed [quest=1395]
+  
+  You can verify with:
+  [code]
+  /run print(C_QuestLog.IsQuestFlaggedCompleted(1395))[/code]

@@ -1,0 +1,42 @@
+# Quest 92462: Infestation Investigation
+https://www.wowhead.com/forever/quest=92462
+Quick facts: Level: 2 | Requires level 1 | Side: Both | Race: High Order Skyborne | Start: Elatrell Featherlight | End: Elatrell Featherlight | Sharable | Difficulty: 1 5 7 | Added in patch 1.60.1
+
+## Quest text
+Slay 8 Pesky Cirrusflies in Thendal Grove.
+Pesky Cirrusfly slain (8)
+
+## Map pins (wowhead)
+- Zephras Isle [16593]: start npc 251368 "Elatrell Featherlight" at 43.4,24.8 (1 spawn)
+- Zephras Isle [16593]: end npc 251368 "Elatrell Featherlight" at 43.4,24.8 (1 spawn)
+- Zephras Isle [16593]: requirement npc 251169 "Pesky Cirrusfly" at 45.4,28 (19 spawns)
+
+## Description
+One of our rangers recently reported an infestation of cirrusflies here in Thendal Grove. 
+Cirrusflies can be dangerous if the swarm is allowed to grow too large, so please head to the eastern end of the Grove and exterminate as many as you can.
+## Progress
+Such pests cannot be allowed to find root in our peaceful grove. An infestation can quickly grow dangerous if left unchecked.
+## Completion
+Judging by the amount of bug entrails covering you, this must be quite the infestation.
+## Rewards
+You will receive:
+35
+## Gains
+Upon completion of this quest you will gain:
+170 experience
+
+50 reputation with Windshapers
+50 reputation with High Order
+
+XP data: {"name": "Infestation Investigation", "level": 2, "reqlevel": 1, "xp": 170, "mult": 1, "xpAtLevel": [2, 170], "gain": 170}
+
+## Comments (2)
+[+3] 2026-09-21 Ashkir: Don't kill the  Cirrusfly Queens yet. The follow-up quest will be [quest=92463]
+[+1] 2026-11-07 TheWoWExp: [ul]
+  [li][b]Starts:[/b] [npc=251368] (43.4,24.7)[/li]
+  [li][b]Ends:[/b] [npc=251368] (43.4,24.7)[/li]
+  [/ul]
+  
+  The [npc=251169] aren't nearly as dense as the vuldrens are, and they're basically gathered in a small area, coords being 46,26.
+  
+  After killing 8 of them, return to Elatrell.

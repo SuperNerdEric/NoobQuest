@@ -1,0 +1,60 @@
+# Quest 98221: From the Ashes
+https://www.wowhead.com/forever/quest=98221
+Quick facts: Level: 28 | Requires level 23 | Side: Alliance | Start: Captain Stoutfist | End: Captain Stoutfist | Sharable | Difficulty: 23 24 26 31 36 | Added in patch 1.60.1
+Series: 1. Report to Captain Stoutfist 2. War Banners From the Ashes 3. Nek'rosh's Gambit 4. Defeat Nek'rosh
+
+## Quest text
+Captain Stoutfist in Menethil Keep wants you to destroy the 4 sets of Attack Plans in the Angerfang Encampment.
+Attack Plan: Menethil Harbor destroyed (1)
+Attack Plan: Thelsamar destroyed (1)
+Attack Plan: Southshore destroyed (1)
+Attack Plan: Ironforge destroyed (1)
+
+## Map pins (wowhead)
+- Wetlands [11]: start npc 2104 "Captain Stoutfist" at 9.8,57.4 (1 spawn)
+- Wetlands [11]: end npc 2104 "Captain Stoutfist" at 9.8,57.4 (1 spawn)
+- Wetlands [11]: requirement object 671481 "Attack Plan: Menethil Harbor" at 45.5,42.7 (3 spawns)
+- Wetlands [11]: requirement object 671483 "Attack Plan: Southshore" at 45.5,45.6 (4 spawns)
+- Wetlands [11]: requirement object 671486 "Attack Plan: Thelsamar" at 49.3,46.8 (4 spawns)
+- Wetlands [11]: requirement object 671487 "Attack Plan: Ironforge" at 38.6,46.2 (1 spawn)
+
+## Description
+In the Second War the Dragonmaw built a fleet where we now stand, intending to take Hillsbrad. They nearly succeeded!
+They were routed by the red dragons, left to mere stragglers deep in the mountains. However, there has been a surge in activity in their encampment northeast of Menethil.
+Dun Algaz is proof that they intend to march to war once again and retake this land. Find their attack plans, take note of any critical information, and destroy them. We need to know where they will strike next!
+## Progress
+Wars are won--and lost--on information. You would do well to remember that.
+## Completion
+Ironforge as well? Nek'rosh certainly has his father's ambition!
+What he lacks, of course, is the enslaved army of red drakes that proved so devastating in the war. He's made a gambit, alright--one he will pay for dearly.
+## Gains
+Upon completion of this quest you will gain:
+2,300 experience
+
+100 reputation with Ironforge
+
+XP data: {"name": "From the Ashes", "level": 28, "reqlevel": 23, "xp": 2300, "mult": 1, "xpAtLevel": [28, 2300], "gain": 2300}
+
+## Comments (3)
+[+3] 2026-11-10 Veebe: Ironforge one is tough to find, location : 39 , 46 (Entrance of hill near 42, 44)
+[+12] 2026-11-10 Tiwuno: /way #1437 38.6 46.2 Attack Plan: Ironforge
+  /way #1437 45.6 42.8 Attack Plan: Menethil Harbor
+  /way #1437 45.5 45.6 Attack Plan: Southshore
+  /way #1437 49.5 47.0 Attack Plan: Thelsamar
+[+1] 2026-11-27 Mypciscraze: Hi all
+  
+  I present You small Quest chain in [zone=11] starts from [npc=2104] /way #1437 9.89 57.41, in the fortress. i did not had quest [quest=473].
+  
+  See My Video if need it - https://youtu.be/j3cFaa1Rhr8
+  
+  1A - [quest=464] - You need to collect from mobs Orcs 8 [item=3337] - Drop % is very low ......
+  1B - [quest=98221] - You need to destroy the 4 sets of Attack Plans located:
+  /way #1437 38.49 45.99
+  /way #1437 45.36 45.64
+  /way #1437 45.53 42.61
+  /way #1437 49.42 46.86
+  If Did not count You just press one more time on plan.
+  3 - [quest=465] - Destroy the [object=630696] - just interact /way #1437 47.34 46.72,
+  4 - [quest=474] - Kill [npc=2091] and loot from him [item=3625], He is located /way #1437 54.11 54.33, He is Elite mob lvl 32 better go in team especially you can accidentally pull other mobs that are around him.
+  
+  Hope That help You :)

@@ -1,0 +1,52 @@
+# Quest 91736: Applejack Still
+https://www.wowhead.com/forever/quest=91736
+Quick facts: Required level: ?? | Side: Alliance | Start: Applejack Still | End: Applejack Still | Not sharable | Added in patch 1.60.1
+
+## Quest text
+## Progress
+A strong scent of apples burns your nose as you inspect the device.
+4
+Shiny Red Apple (4)
+
+## Map pins (wowhead)
+- Elwynn Forest [12]: start object 562131 "Applejack Still" at 24.5,58.2 (4 spawns)
+- Elwynn Forest [12]: end object 562131 "Applejack Still" at 24.5,58.2 (4 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 6 "Kobold Vermin" at 49.8,36.2 (18 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 38 "Defias Thug" at 55,49 (51 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 40 "Kobold Miner" at 39.8,78.8 (38 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 60 "Ruklar the Trapper" at 63.6,55.1 (8 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 79 "Narg the Taskmaster" at 40.9,77.7 (10 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 80 "Kobold Laborer" at 48.4,29.8 (15 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 116 "Defias Bandit" at 71.1,80.2 (48 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 257 "Kobold Worker" at 47.8,31.6 (29 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 327 "Goldtooth" at 41.6,78.4 (7 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 474 "Defias Rogue Wizard" at 74.1,50.9 (33 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 475 "Kobold Tunneler" at 39,80.6 (38 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 476 "Kobold Geomancer" at 61.2,51.6 (24 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 248362 "Shinyfinder Narf" at 49.2,27.9 (2 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 248464 "Nimsy" at 41.6,79.8 (12 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 248474 "Geosculptor Yip" at 61.3,48.9 (6 spawns)
+- Elwynn Forest [12]: sourcerequirement object 2843 "Battered Chest" at 50,26.6 (18 spawns)
+- Elwynn Forest [12]: sourcerequirement object 3719 "Food Crate" at 25.9,86.6 (42 spawns)
+- Elwynn Forest [12]: sourcerequirement object 106318 "Battered Chest" at 38.2,82 (62 spawns)
+
+## Completion
+The machine dispenses a clear liquid into a bottle...
+## Rewards
+You will receive:
+Thunder Applejack
+ See if you've already completed this by typing:
+ <pre class="tip
+
+XP data: {"name": "Applejack Still", "level": null, "reqlevel": null}
+
+## Comments (3)
+[+13] 2026-09-20 sixfootgiant: You have to do a little bit of climbing to get to the Applejack Still, path starts at 28, 59. Turn in 4 [item=4536] and you get [item=247824]. Hold onto the item, take it to Sergeant De Vries (enter the building and turn left) at Westbrook Garrison to start [quest=91738].
+[+7] 2026-09-26 123user: The closest apple vendor is [npc=66] in Goldshire, or alternatively [npc=894] in Stonefield Farm. Kobolds also drop them a whole lot.
+  
+  [b]You can access the jack from behind the house[/b], avoiding a lot of fighting. Otherwise using the jack may require you to fight 2-3 [url=https://www.wowhead.com/forever/npc=116/defias-bandit#map]Defias Bandits[/url] at the same time. They use [spell=15618] to stun you making casting difficult at times. They flee at low health, and there's a pack of 3 more of them on the pier next to the house, so approach with some care.
+    > [+0] 2026-09-27 alpha17x: You can use class abilities; Polymorph and Frost Nova, for example, to make this easier. and then retreat to the water to cheese the challenge.
+[+3] 2026-10-19 darknesscalls: It gave me 90 XP upon turn-in, decided to do it again to see if it would give another 90 XP and... it did
+  
+  Pretty sure not intended and highly exploitable to give XP beyond first completion, especially since these apples cost practically nothing.
+    > [+2] 2026-10-19 Noverias: already hotfixed

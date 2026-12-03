@@ -1,0 +1,79 @@
+# Quest 97185: Justice and Retribution
+https://www.wowhead.com/forever/quest=97185
+Quick facts: Level: 60 | Requires level 60 | Type: Dungeon | Side: Horde | Class: Paladin | Start: Danitha Morr | Not sharable | Difficulty: 60 63 72 | Added in patch 1.60.1
+Series: 1. Blessed Arcanite Barding 2. The Divination Scryer 3. Justice and Retribution
+
+## Quest text
+Use the Divination Scryer in the heart of the Great Ossuary's basement in the Scholomance. Doing so will bring forth the spirits you must judge. Defeating these spirits will summon forth Death Knight Darkreaver. Defeat him and reclaim the lost soul of the fallen charger.
+Give the Spirit of Retribution and the Blessed Enchanted Barding to Darkreaver's Fallen Charger.
+Spirit of Retribution (1)
+Blessed Arcanite Barding (1)
+Charger's Lost Soul (1)
+Divination Scryer (1)
+Provided item: 
+Danitha's Satchel (1)
+
+## Map pins (wowhead)
+- Tirisfal Glades [85]: start npc 246378 "Danitha Morr" at 22,44.6 (1 spawn)
+- Scholomance [2057]: sourcerequirement npc 14516 "Death Knight Darkreaver" at ?,? (0 spawns)
+- Eastern Plaguelands [139]: sourcerequirement npc 16133 "Mataus the Wrathcaster" at 81.4,58.2 (1 spawn)
+- (wowhead: 2 objective(s) not mapped)
+
+## Description
+In this satchel you will find the items you will need for your trial. Use the divination scryer in the heart of the Great Ossuary's basement to bring forth accursed spirits to face justice. The power of your judgements will be extremely valuable in this battle, so use them wisely.
+Once you have dispersed these spirits, Darkreaver will appear. Defeat him and claim the lost soul of the charger. Show it the path of justice and retribution that you walk and with luck, it will take its place at your side.
+## Rewards
+You will learn:
+Summon Forsaken Charger
+You will also receive:
+2 98 50
+## Gains
+Upon completion of this quest you will gain:
+19,900 experience
+200 reputation with Undercity
+
+XP data: {"name": "Justice and Retribution", "level": 60, "reqlevel": 60, "xp": 9950, "mult": 2, "xpAtLevel": [60, 9950], "gain": 19900}
+
+## Comments (3)
+[+10] 2026-11-20 Lezu: If you're in a group with several Paladins on this quest, you only have to do the event once and everybody can use Chargers Lost Soul on the charger to turn in the quest. 
+  Same goes for shamans on their class quest [url=https://www.wowhead.com/forever/quest=8258/the-darkreaver-menace]The Darkreaver Menace[/url], they're also able to loot and complete their quest, even if a paladin started the event.
+[+11] 2026-11-23 awllee: Phase 1 (Battle Spirits): Use Seal of Wisdom. When you cast your Judgment, it will stun the target and nearby spirits while dealing significant damage
+  
+  Phase 2 (Malicious Spirits): Switch to Seal of Justice and continue the same combat tactics as the first phase
+  
+  Phase 3 (Corrupted Spirits): Use Seal of Righteousness. It is also highly recommended to use Shadow Resistance Aura during this phase to mitigate heavy corruption damage cast by these spirits
+  
+  Phase 4 (Shadowed Spirits): Use Seal of Light to defeat these spirits
+    > [+0] 2026-11-28 zet4: Phase 1, 2, and 4 are really easy. Phase 3 is the only one that gave us any trouble. Just stay in a corner the entire time (especially before phase 3) and pull them slowly.
+[+1] 2026-11-30 Mike21daisu: You'll need a bit of guidance for this quest. It's very difficult if everyone doesn't know what's going on.
+  
+  [ul]
+  [li][b]A Few Notes[/b]:[/li]
+  [/ul]
+  If you fail it, or want to get another [item=18746], abandon the quest, go to [npc=246378] and accept it once again. [b]However[/b], [u]it does NOT matter who starts the event or who uses [item=18746]. If you have [quest=97185] in your quest log, you can still loot the quest item from the boss and complete the quest. It does NOT matter if you lost your [item=18746][/u].
+  
+  [b]The Setup[/b]: It can be done with a single [class=2], but I recommend at least 2 or 3. All of the mobs in this encounter are [b]Undead[/b], so spells like [spell=10314], [spell=10318], etc are really useful.
+  
+  The quest takes place in [zone=2057], specifically in the [npc=11622] room. [u]You gotta clear the whole room[/u].
+  
+  [ul]
+  [li][b]The Encounter[/b]: Place down [item=18746] in the middle of the room to start it.[/li]
+  [/ul]
+  
+  [b]IMPORTANT![/b] Using your [spell=20271] with the right Seal will stun the target(s) and do a significant amount of damage. Use your [spell=20271] wisely.
+  
+  
+  [ul]
+  [li][b]Wave 1[/b] [spell=20357]: [npc=14514]s will spawn around the room and slowly aggro you. Dispel [spell=8140]. Once you kill all of them, [npc=14518] will spawn. Once you kill it, you'll move on to Wave 2.[/li]
+  [li][b]Wave 2[/b] [spell=20164]: [npc=14513]s will spawn around the room. Nothing special. Once you kill all of them, [npc=14520] will spawn. Keep it slow here and get ready for the most difficult wave that can wipe the whole group. Make sure you're topped off, full of mana, and have all the major cooldowns ready. Once [npc=14520] dies, Wave 3 will start.[/li]
+  [li][b]Wave 3[/b] [spell=20293]: Multiple [npc=14512]s will spawn in the room and aggro you instantly. Get them together, chain your [spell=20271]s to keep them stunned and help with any kind of additional stun and silence you can. All major cooldowns are recommended here. These mobs will put [spell=23244] & [spell=18376] on people that need to be dispelled. If you survive this, [npc=14519] will spawn in the end. Kill it and prepare for Wave 4.[/li]
+  [li][b]Wave 4[/b] [spell=20349]: If you made it this far, good job. Now you can calm down. [npc=14511]s will spawn in the room one at a time. This will be slow and easy. Once all of them are dead, [npc=14521] will spawn. Kill it, and prepare for the Boss Wave.[/li]
+  [li][b]Boss Wave[/b]: [npc=14516] will spawn in the middle of the room. The most notable spell here is [spell=429688]. This is the main thing you have to pay attention to. It has a 20 yard range. Avoid getting Mind Controlled as a healer. Keep the MCed player CCed. If you have a way to break [spell=429688], do it. Kill the boss, loot [item=276784] and use it on [npc=14568]. Once you do that, you'll get your [item=276783] and you'll be able to hand in [quest=97185].[/li]
+  [/ul]
+  
+  Grats! You have learned [spell=1296534].
+  
+  [ul]
+  [li][b]Bonus[/b]:[/li]
+  [/ul]
+  Accept [quest=99208] from [npc=4773] in [b]Brill[/b]. Since you learned [spell=33392] from your paladin quest, this quest will be completed, so you just have to hand it in. Then accept [quest=99211] from [npc=4731] and get yourself a free mount of your choice :)

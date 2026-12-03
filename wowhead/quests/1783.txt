@@ -1,0 +1,66 @@
+# Quest 1783: The Tome of Divinity
+https://www.wowhead.com/forever/quest=1783
+Quick facts: Level: 13 | Requires level 12 | Side: Alliance | Race: Dwarf | Class: Paladin | Start: Muiredon Battleforge | End: Narm Faulk | Sharable | Difficulty: 12 16 19 | Added in patch 1.13.2 "Classic"
+Series: 1. The Tome of Divinity 2. The Tome of Divinity 3. The Tome of Divinity 4. The Tome of Divinity 5. The Tome of Divinity 6. The Tome of Divinity 7. The Tome of Divinity 8. The Tome of Divinity
+Unlocks On Accept: The Symbol of Life
+
+## Quest text
+Take the Symbol of Life and resurrect Narm Faulk in Dun Morogh.
+
+## Map pins (wowhead)
+- Ironforge [1537]: start npc 6178 "Muiredon Battleforge" at 23.6,8.8 (5 spawns)
+- Dun Morogh [1]: end npc 6177 "Narm Faulk" at 78.2,58 (1 spawn)
+
+## Description
+We was spyin' on some of the Dark Iron dwarves that've bunkered down south of Helm's Bed Lake. We knew they was up to no good, so Narm an' me thought we'd take a closer look--got ta see their leader given orders to some o' his men.
+Narm an' me took the chance to kill a few of 'em, but they proved tougher than we thought, an' more of 'em got the jump on us. Narm tol' me to run an' get support, so 'ere I am.
+Narm needs help, an' I'll not rest till he gets it.
+C'n ya help, <name>?
+## Completion
+I can't thank you enough, brother.
+I can only assume that Tiza and Muiredon sent you here to aid me if you carry the Symbol of Life.
+It's true, I fell to the Dark Iron while trying to attain one of the scripts: I was able to hold on long enough to allow Muiredon to escape, but the Light had almost embraced me fully when you came along. The fact that you were powerful enough to use the Symbol means great things for you, but there's time to speak of that later.
+## Gains
+Upon completion of this quest you will gain:
+680 experience
+
+XP data: {"name": "The Tome of Divinity", "level": 13, "reqlevel": 12, "xp": 680, "mult": 1, "xpAtLevel": [13, 680], "gain": 680}
+
+## Comments (16)
+[+0] 2007-01-31 18872: I need help with this quest...where's the body?
+    > [+9] 2007-01-31 Skosiris: https://www.wowhead.com/forever/npc=6177
+[+2] 2007-03-20 lahain: coords are 78,58
+[+2] 2005-12-07 Thottbot: Dunno why I thought the remains were in Loch Modan, but they are in Dun Morogh....what was I smokin...?
+[+6] 2005-12-07 Thottbot: He was by Helm's Bead Lake, on a small hill next to the lake lying down.&nbsp; He wasn't any where in the mountains.
+[+32] 2006-03-27 Thottbot: he can be found at coords 78.58 on a small hill
+[+9] 2006-05-02 Thottbot: The coords are right; 78,58 but they are not coords for Loch modan, they are coords for Don Morogh. He can be found on a small hill North east of Ironband's compound. If you are looking at the map 78,58 would appear at the southern end of the lake. Enjoy!
+[-3] 2006-07-14 Thottbot: Where the hell is Ironbrands Compound? i cant find that place to rez the guy
+[+1] 2007-01-13 Thottbot: Found this quest very easy to do, looked up thottbot beforehand to find out more info! The coords are mentioned above follow as it worked for me! Quest done at lvl 12 nps!
+[+1] 2007-05-02 Thottbot: If you get this quest chain in Stormwind rather than Ironforge, he is located at 72,51 in Elwynn Forrest.&nbsp; For those without Coords it's in the north western part of Hero's Vigil
+[+1] 2005-03-31 Allakhazam: I can not find the dead body?
+  I have looked at co-ords 78,58 and no body.
+  
+  PLease help
+[+1] 2007-01-02 Allakhazam: the correct cords are 72,51...ontop of a mound in the center island of the lake...on the west side of island
+    > [+0] 2007-03-26 Allakhazam: 78,58 are the correct coordinates, Narm is laying on a little hill close to the compound.
+[+1] 2007-03-04 Allakhazam: hey noobie you have to clikc on him b 4 you rezz him...duh
+[+1] 2006-11-29 Allakhazam: To get your location (example (x,Y)zone). copy and paste this command in a new macro box.
+  
+  
+  
+  Code Start: 
+  /script local px, py= GetPlayerMapPosition( "player" ) SM_print(string.format( "(%s, %s) %s", floor(px * 100 + 0.5), floor(py * 100 + 0.5), GetZoneText() ))
+[+1] 2005-04-13 Allakhazam: It's there (78,58), body is on top of a mound.
+[+1] 2006-08-28 Allakhazam: This quest is bugged i hae resurected him but i can't talk to him to get the next part of this quest..
+  
+  im a level 15 paladin
+[+1] 2005-07-29 Allakhazam: [url=/npc=6177]>> maps :)[/url]
+  
+  he is locate between the frozen lake ( Helm's bed lake ) and the kind of Dark iron spy camp .. there is 3 lil hill between those two .. he lies on top of the small one =)
+  
+  675xp, no faction at lvl 15 :)
+  mobs lvl 9 / 11 
+  
+  [url=/quest=1784]>> Leads here :)[/url]
+  
+  Edited, Fri Jul 29 11:48:18 2005

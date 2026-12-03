@@ -1,0 +1,56 @@
+# Quest 96550: Battle Recall
+https://www.wowhead.com/forever/quest=96550
+Quick facts: Level: 58 | Requires level 54 | Side: Both | Start: Embroidered Scabbard | End: Veteran of the Third War | Not sharable | Difficulty: 54 56 61 69 | Added in patch 1.60.1
+
+## Quest text
+Use the Embroidered Scabbard to speak with the war veteran and hear his story at the overlook in Elderwild.
+War Veteran's story told (1)
+Provided item: 
+Embroidered Scabbard (1)
+
+## Map pins (wowhead)
+- Mount Hyjal [616]: start object 654121 "Embroidered Scabbard" at 8.8,46.5 (2 spawns)
+- Mount Hyjal [616]: end npc 255038 "Veteran of the Third War" at 8.8,46.4 (2 spawns)
+- Mount Hyjal [616]: requirement npc 255038 "Veteran of the Third War" at 8.8,46.4 (2 spawns)
+
+## Description
+The aged scabbard is embellished with carved designs and markings. This matches the description spoken by the war veteran. A dramatic view of the land below is a breathtaking sight.
+Perhaps simply holding the scabbard in your hand while remembering the veteran's words will beckon the spirit to this memory.
+## Progress
+...
+## Completion
+It's... it's too much, yet. The darkness in my mind clouds how I remember it.
+Could he be in the same torpor, restless as I was? Soul suffocated by the stench of walking amongst the dead?
+## Gains
+Upon completion of this quest you will gain:
+1,550 experience
+
+XP data: {"name": "Battle Recall", "level": 58, "reqlevel": 54, "xp": 1550, "mult": 1, "xpAtLevel": [58, 1550], "gain": 1550}
+
+## Comments (4)
+[+7] 2026-11-13 Moundsniffer: Everwild is a town in Mount Hyjal. Take the quest item in your bag called Embroidered Scabbard (it looks like a quiver) to coordinates 8,46.
+  Right click it, and a spirit will spawn. You speak to him, and hear his story.
+    > [+2] 2026-11-14 RiasxGremory: Bugged for me, won't complete
+    > [+0] 2026-11-14 AlbinoFreaken: I dont have the option to talk to him
+    > [+0] 2026-11-14 Moundsniffer: Are you summoning him where the picture I uploaded shows?
+    > [+0] 2026-11-16 Saravox: it seems there is 2 quests line for each faction
+    > [+2] 2026-11-16 Traitrise: 1st you need to talk again to the one giving you the quest he ll talk to you then give you a quest to go to thousand niddle then back to hyjal near the canon 61,52
+[-1] 2026-11-26 Ryack: Seems kind of buggy. I walked around in the spot you pick up the quest for a minute, and the NPC spawned. You go through a bit of dialogue before he offers you a new quest to go to Lake Everstill in Redridge Mountains. ([quest=93510 domain=forever])
+[+1] 2026-11-27 altdani: It worked for me today, in the middle of that memorial building where you get the quest, I used the item and spoke with the ghost.
+  Next quest is in Thousand Needles.
+[+1] 2026-11-29 Talamah: Part of the following chain:
+  
+  1. [quest=92100]
+  [b]2. [quest=96550] - You are here[/b]
+  
+  [i]For Kalimdor races [race=4] [race=2] [race=6] [race=8] [race=96]:[/i]
+  3. [quest=92101]
+  4. [quest=92102]
+  
+  [i]For Eastern Kingdoms races: [race=1] [race=3] [race=7] [race=5] [race=95]:[/i]
+  3. [quest=93510]
+  4. [quest=93551]
+  
+  5. [quest=93567]
+  6. [quest=96558]
+  7. [quest=96561]

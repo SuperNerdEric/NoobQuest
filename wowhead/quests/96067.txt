@@ -1,0 +1,44 @@
+# Quest 96067: Rock 'em and Sock 'em
+https://www.wowhead.com/forever/quest=96067
+Quick facts: Level: 40 | Requires level 36 | Side: Both | Start: Sleebo Fizzlespout | End: Sleebo Fizzlespout | Not sharable | Difficulty: 36 38 43 49 | Added in patch 1.60.1
+
+## Quest text
+Help Sleebo test his creation.
+Fight G45-B4G in a stress test of Sleebo's engine. (1)
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 263367 "Sleebo Fizzlespout" at 68.2,48.6 (2 spawns)
+- Riverglades [16591]: end npc 263367 "Sleebo Fizzlespout" at 68.2,48.6 (2 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+You may have noticed my mechanical companion here, G45-B4G. Whirlin' around in that burlap chest of his is the one, and only, working prototype of my gas-powered engine.
+I figure it's in need of some stress testing. How'd you like to take him on in a fight? I can power him up with the gas you've collected.
+Oh, and don't worry about hurting him. He can't feel a thing!
+## Completion
+Dang, the two of you really went at it! Couldn't have asked for a better show, and I got some great notes to boot.
+I'll fix up ol' G45 here and make some changes to the engine. He'll be ready to go again in no time.
+Test, tweak, test, tweak. Such is the life of a great inventor.
+## Gains
+Upon completion of this quest you will gain:
+2,350 experience
+
+XP data: {"name": "Rock 'em and Sock 'em", "level": 40, "reqlevel": 36, "xp": 2350, "mult": 1, "xpAtLevel": [40, 2350], "gain": 2350}
+
+## Comments (2)
+[+1] 2026-11-14 Zelvajz: Possible bug in WoW Forever EU, encountered on 14 November 2026:
+  
+  Our group accepted Rock 'em and Sock 'em (quest 96067) while another group was already doing the G45-B4G event. Nothing happened for our group and we could not progress.
+  
+  We abandoned the quest to try again, but Sleebo no longer offered it. We are now unable to pick it up again or continue.
+  
+  Location: Riverglades, approximately 68.2, 48.5.
+  
+  This may be related to the event reset or quest state, but we have not confirmed the cause. Be careful about abandoning the quest if you encounter the same problem.
+  
+  Reported through the in-game bug tool and Blizzard Support.
+[+1] 2026-11-16 capangel: I ran into the problem Zelvajz described.
+  I could see a yellow question mark on the minimap but not on the NPC and could not interract whit him.
+  
+  I disconnect for few hours and it solved everything.
+  You may try changing layer as it may do the same (?).

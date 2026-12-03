@@ -1,0 +1,39 @@
+# Quest 92465: Agitators
+https://www.wowhead.com/forever/quest=92465
+Quick facts: Level: 3 | Requires level 2 | Side: Both | Race: High Order Skyborne | Start: Yala Windwatcher | End: Yala Windwatcher | Sharable | Difficulty: 2 6 8 | Added in patch 1.60.1
+Series: 1. Elemental Unrest 2. Agitators 3. Return to Rorian Aetheen of the Gales 4. Foul Matriarch 5. The Next Step
+
+## Quest text
+Slay 6 Roiling Winds and 7 Al'Aketh Converts in Thendal Grove.
+Al'Aketh Convert slain (7)
+Roiling Winds destroyed (6)
+
+## Map pins (wowhead)
+- Zephras Isle [16593]: start npc 249363 "Yala Windwatcher" at 47.2,21.8 (1 spawn)
+- Zephras Isle [16593]: end npc 249363 "Yala Windwatcher" at 47.2,21.8 (1 spawn)
+- Zephras Isle [16593]: requirement npc 251143 "Roiling Winds" at 46.9,20.9 (6 spawns)
+- Zephras Isle [16593]: requirement npc 251160 "Al'Aketh Convert" at 47.8,20.1 (9 spawns)
+
+## Description
+The Al'Aketh cult is a blight upon this island. These cultists are surely the ones responsible for agitating the simple wind sprites that reside here and turning them violent.
+Regrettably, we'll need to disperse these roiling winds here before they harm someone. We also need to send a clear message to the cult that they are not welcome in the grove.
+Will you lend me your aid, <class>?
+## Progress
+Is it done?
+## Completion
+It pains me to shed shen'dorei blood here in the grove, but we do what we must.
+## Rewards
+You will receive:
+50
+## Gains
+Upon completion of this quest you will gain:
+250 experience
+
+50 reputation with Windshapers
+50 reputation with High Order
+
+XP data: {"name": "Agitators", "level": 3, "reqlevel": 2, "xp": 250, "mult": 1, "xpAtLevel": [3, 250], "gain": 250}
+
+## Comments (1)
+[+1] 2026-09-21 EQgaming: Roiling Winds do nature auto attack damage.
+  Al'Aketh Converts are shaman like humanoids, they will do auto attacks and shock as nature damage.

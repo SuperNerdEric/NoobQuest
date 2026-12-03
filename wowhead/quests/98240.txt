@@ -1,0 +1,61 @@
+# Quest 98240: Crimson Crate Delivery
+https://www.wowhead.com/forever/quest=98240
+Quick facts: Level: 29 | Requires level 19 | Side: Alliance | Start: James Halloran | End: Howin Kindfeather | Not sharable | Difficulty: 19 25 27 32 37 | Added in patch 1.60.1
+Series: 1. Crocs of the Sky 2. Crimson Crate Delivery 3. Razormaw Needling
+
+## Quest text
+Bring the Crimson Crate to Howin Kindfeather off the road to the east of Menethil Harbor.
+Crimson Crate (Provided) (1)
+
+## Map pins (wowhead)
+- Wetlands [11]: start npc 2094 "James Halloran" at 8.6,55.6 (2 spawns)
+- Wetlands [11]: end npc 270637 "Howin Kindfeather" at 49.4,42 (2 spawns)
+
+## Description
+Word is officially out on those whelps, <name>. We already have an order in!
+I'll package 'em up all nice for you, then you take it out to the customer. I know, I know; it's just one last favor, I promise!
+These will be for one "Howin Kindfeather". Sent his gryphon into town of all things with a letter for the order! Says he's just off the road to the east, a bit past Whelgar's Excavation Site, if you're familiar.
+## Progress
+Passing through, <class>?
+## Completion
+These are perfect. Thank ye for making the journey.
+## Rewards
+You will receive:
+13
+## Gains
+Upon completion of this quest you will gain:
+1,200 experience
+
+50 reputation with Stormwind
+
+XP data: {"name": "Crimson Crate Delivery", "level": 29, "reqlevel": 19, "xp": 1200, "mult": 1, "xpAtLevel": [29, 1200], "gain": 1200}
+
+## Comments (3)
+[+14] 2026-11-08 Mintenker: I don't know if this is bug, but he does not offer this quest for me. Dwarf paladin, if that makes any difference. Did his other two quests just fine
+    > [+6] 2026-11-09 Tufte: I think it might be related to whether [npc=270637]'s quests have been completed, like a breadcrumb. I was also unable to get this quest, but I had completed their other quests already.
+[+11] 2026-11-19 Winder88: To get this quest :
+  
+  1 - DO NOT pick up [url=https://www.wowhead.com/forever/quest=98245/razormaw-needling]Razormaw Needling[/url] from  [url=https://www.wowhead.com/forever/npc=270637/howin-kindfeather]Howin Kindfeather[/url]*
+  2 - Pick up [url=https://www.wowhead.com/forever/quest=469/daily-delivery]Daily Delivery[/url] from [url=https://www.wowhead.com/forever/npc=2093/einar-stonegrip]Einar Stonegrip[/url]
+  3 - Turn it in to [url=https://www.wowhead.com/forever/npc=2094/james-halloran]James Halloran[/url] and complete his following quests :  [url=https://www.wowhead.com/forever/quest=98815/highland-hides]Highland Hides[/url] , [url=https://www.wowhead.com/forever/quest=484/young-crocolisk-skins]Young Crocolisk Skins[/url] and [url=https://www.wowhead.com/forever/quest=471/apprentices-duties]Apprentice's Duties[/url] to unlock [url=https://www.wowhead.com/forever/quest=98072/crocs-of-the-sky]Crocs of the Sky[/url]
+  4 - Complete and turn in [url=https://www.wowhead.com/forever/quest=98072/crocs-of-the-sky]Crocs of the Sky[/url]. You have now access to [quest=98240], turn it in and you are now allowed to complete [url=https://www.wowhead.com/forever/quest=98245/razormaw-needling]Razormaw Needling[/url]
+  
+  *Not sure if you need to not have it in your quest log or just not complete it, but as a precaution, I just did not pick it up
+    > [+2] 2026-11-25 Nazyo: Thank you, i had Razormaw Needling and don`t understand where is this quest!
+    > [+0] 2026-12-01 ceferrari: This really highlights how ridiculous Blizzard's quest design can be. How is anyone supposed to know they must deliberately avoid an available quest to unlock another? Without your instructions, there's virtually no way to discover this naturally. Permanently missable breadcrumb quests are a terrible design for completionists. Having to consult Wowhead before accepting quests just to avoid missing content is absurd.
+[-1] 2026-11-23 Mypciscraze: Hi all
+  
+  Small Quest Chain in [zone=11] start from [npc=2093] /way #1437 49.94 39.36, 
+  
+  See My Video if need it - https://youtu.be/Tju6TPazz5w
+  
+  1. [quest=469] - See [npc=2093] /way #1437 8.57 55.68,
+  2. [quest=484] - Loot from [npc=1417] 6 [item=3397], You can find them in water around Menethil Harbor, Very low drop rate.
+  3. [quest=471] - Loot from [npc=2089] 6 [item=3348], I farm them around /way #1437 22.76 22.57, [b]I HAD 100% DROP RATE O_o.[/b]
+  4. [quest=98072] - Loot from Whelp 8 [item=279385], best spot for me /way #1437 65.54 40.05,
+  5. [quest=98240] - Go to see [npc=270637] /way #1437 49.37 41.95, to give him [item=280099].
+  6. [quest=98245] - Loot from [npc=1018] or [npc=1019] to get 10 [item=280103], I was farming in cave /way #1437 69.12 35.73,
+  
+  I did not done [quest=98815] in this chain, i done it after.
+  
+  Hope That Help You :)

@@ -1,0 +1,57 @@
+# Quest 94982: Eye of Mugg
+https://www.wowhead.com/forever/quest=94982
+Quick facts: Level: 45 | Requires level 40 | Type: Dungeon | Side: Alliance | Start: Demar Brant | End: Demar Brant | Sharable | Difficulty: 40 41 43 48 55 | Added in patch 1.60.1
+
+## Quest text
+Infiltrate Krol'dok Stronghold and return to Commander Brant with proof of their leader's demise.
+Eye of Mugg (1)
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 257558 "Demar Brant" at 66.6,81 (2 spawns)
+- Riverglades [16591]: end npc 257558 "Demar Brant" at 66.6,81 (2 spawns)
+- Krol'dok Stronghold [16842]: sourcerequirement npc 258968 "Overlord Mugg" at ?,? (0 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+Our scouts mentioned a network of caves to the northwest along the mountains, hidden by natural surroundings. Most who sought information from deep within have yet to return. I fear they may be lost.
+Those watching from a distance mentioned a Twilight presence moving in and out of the caves, often in darkness.
+Locate this stronghold. If it is what I think it is we must deliver a deathly blow to their leader. Only then may we continue our efforts to remove them from these lands.
+## Progress
+Has the threat been eliminated?
+## Completion
+This is quite gruesome, <name>. Our allies will be pleased by your actions.
+## Rewards
+You will be able to choose one of these rewards:
+Rock on Stick
+Stick No Rock
+Bigger Rock on Bigger Stick
+You will also receive:
+1 30
+## Gains
+Upon completion of this quest you will gain:
+11,500 experience
+
+150 reputation with Brotherhood of the Horse
+
+XP data: {"name": "Eye of Mugg", "level": 45, "reqlevel": 40, "xp": 4850, "mult": 2.375, "xpAtLevel": [45, 4850], "gain": 11500}
+
+## Comments (3)
+[+35] 2026-11-10 Scottyneptune: Available once Kilgar has been killed
+    > [+1] 2026-11-21 Bascule17: https://www.wowhead.com/forever/npc=256881/overlord-kilgar
+[+7] 2026-11-21 Nokwa: Only available once Kilgar was killed. It doesn't necessitate the completion of [npc=256881] but it bloody makes sense. 
+  As of 21 Nov 2026, the Kroldok quest page on Wowhead is incorrect on the pre-requisite of this quest.
+[+21] 2026-11-22 hiderplo: Quest Chain:
+  [table border=1 width=400]
+  [tr]
+  [td colspan=2 align=center][quest=94879][/td]
+  [/tr][tr]
+  [td colspan=2 align=center][quest=94886][/td]
+  [/tr][tr]
+  [td align=center][quest=94888][/td]
+  [td align=center][quest=94889][/td]
+  [/tr][tr]
+  [td colspan=2 align=center][quest=94890][/td]
+  [/tr][tr]
+  [td colspan=2 align=center][quest=94891][/td]
+  [/tr]
+  [/table]

@@ -1,0 +1,297 @@
+# Quest 4742: Seal of Ascension
+https://www.wowhead.com/forever/quest=4742
+Quick facts: Level: 60 | Requires level 57 | Type: Dungeon | Side: Both | Start: Scarshield Infiltrator | End: Scarshield Infiltrator | Sharable | Difficulty: 57 58 63 72 | Added in patch 1.13.2 "Classic"
+Series: 1. Seal of Ascension 2. Seal of Ascension
+
+## Quest text
+Find the three gemstones of command: The Gemstone of Smolderthorn, Gemstone of Spirestone, and Gemstone of Bloodaxe. Return them, along with the Unadorned Seal of Ascension, to Vaelan.
+The Generals, as told to you by Vaelan, are: War Master Voone of the Smolderthorn; Highlord Omokk of the Spirestone; and Overlord Wyrmthalak of the Bloodaxe.
+Gemstone of Spirestone (1)
+Gemstone of Smolderthorn (1)
+Gemstone of Bloodaxe (1)
+Unadorned Seal of Ascension (1)
+
+## Map pins (wowhead)
+- Blackrock Spire [1583]: start npc 10299 "Scarshield Infiltrator" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: end npc 10299 "Scarshield Infiltrator" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9196 "Highlord Omokk" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9237 "War Master Voone" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9568 "Overlord Wyrmthalak" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9045 "Scarshield Acolyte" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9097 "Scarshield Legionnaire" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9098 "Scarshield Spellbinder" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9197 "Spirestone Battle Mage" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9198 "Spirestone Mystic" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9199 "Spirestone Enforcer" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9200 "Spirestone Reaver" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9201 "Spirestone Ogre Magus" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9216 "Spirestone Warlord" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9217 "Spirestone Lord Magus" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9218 "Spirestone Battle Lord" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9219 "Spirestone Butcher" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9236 "Shadow Hunter Vosh'gajin" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9239 "Smolderthorn Mystic" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9240 "Smolderthorn Shadow Priest" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9241 "Smolderthorn Headhunter" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9257 "Scarshield Warlock" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9258 "Scarshield Raider" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9259 "Firebrand Grunt" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9260 "Firebrand Legionnaire" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9261 "Firebrand Darkweaver" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9262 "Firebrand Invoker" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9263 "Firebrand Dreadweaver" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9264 "Firebrand Pyromancer" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9265 "Smolderthorn Shadow Hunter" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9266 "Smolderthorn Witch Doctor" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9267 "Smolderthorn Axe Thrower" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9268 "Smolderthorn Berserker" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9269 "Smolderthorn Seer" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9583 "Bloodaxe Veteran" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9596 "Bannok Grimaxe" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9692 "Bloodaxe Raider" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9693 "Bloodaxe Evoker" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9716 "Bloodaxe Warmonger" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9717 "Bloodaxe Summoner" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9718 "Ghok Bashguud" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 9736 "Quartermaster Zigris" at 0,0 (1 spawn)
+- Blackrock Spire [1583]: sourcerequirement npc 10584 "Urok Doomhowl" at 0,0 (1 spawn)
+
+## Description
+As you can see, the unadorned seal has three empty sockets. Each of those sockets must be filled with a gemstone representing the leadership's command. Finally, Overlord Wyrmthalak, master of the lower citadel, must forge the seal in the flames of the Black Dragonflight.
+Understand this, mortal: the chance that one of the three generals of the lower citadel would carry a gemstone at any given time is rare. You must be vigilant in your quest. Remain determined!
+## Progress
+Courage and patience above all else, mortal!
+## Completion
+<Vaelan's image blurs for a moment.>
+<The pieces that you had collected have disappeared.>
+The Unforged Seal of Ascension is now ready. It is time for the final step.
+## Rewards
+You will receive:
+2 49
+## Gains
+Upon completion of this quest you will gain:
+16,200 experience
+
+XP data: {"name": "Seal of Ascension", "level": 60, "reqlevel": 57, "xp": 8300, "mult": 1.95, "xpAtLevel": [60, 8300], "gain": 16200}
+
+## Comments (52)
+[+1] 2006-10-15 4985: If you got the time go do this, I'm full epic rogue and I get tells now just to open this door making 10g+ an open, and sometimes you get the person that didn't see you were payed and pays you again :-D
+[+21] 2007-03-29 Okeanos: You may have trouble turning in all the items. Vaelan didn't show the yellow question mark and at first I couldn't even talk to him. I tried talking to him several times and he finally responded, but without the quest turn-in option.
+  
+  As I stood in front of him chatting with someone in my guild, perhaps 2 or 3 minutes, he suddenly had the question mark over his head and allowed me to turn it in and accept the second part.
+  
+  It's an odd glitch but I figured this might help someone who might otherwise say it's bugged and leave the instance.
+    > [+3] 2007-04-29 oscillator: I haven't been able to get this quest post-BC at all.  Is there a prereq?
+[+0] 2007-05-12 Hellreject: Me neither, I can't get the quest. He just stands there like a moron and has nothing for me. I even tried waiting and nothing happened. So if there's a prequest, speak up. I want this key :P
+    > [+3] 2007-05-19 53100: I couldn't get the quest until I had ALL 4 items that require completion for it in my inventory while talking to the NPC. Must be buggy post BC because I swore you could receive the quest before obtaining any of the items long ago.   Just get all 3 gems and the seal and it should work. It worked for me =)
+[+13] 2005-10-02 Thottbot: You need the seal of assension to start the quest but u can still get the gems even if u don't have it. I recommend getting friends or a guild to help you get the gem as your looking at 20+ raids by your self (could even be much much more). one thing i have noticed is it seems a gem always drops per run, just random who drops it. The amount of hours it takes to get the whole key is absurd.
+[+3] 2005-10-02 Thottbot: seal of ascension is a random drop throughout the dungeon. 
+  and tonight i was on a 7 person raid and ALL the gems dropped. I only needed 2, so my guildie got the third giving him 2 gems, so now we are have 1 key for the guild and are 1 gem away from a second key. good times!
+  
+  so it is possible that all gems drop in 1 run.
+  the unlucky group who went in 2 min after us, however found no gems. 
+  
+  the kicker here is that you need to finish this quest to get the key to let you into Ubrs to do the 2nd part of the onyxia chain. so pick someone trustworthy to hold the key for your guild, because without it, you are majorly stuck.
+[+63] 2005-10-02 Thottbot: For people who cant click the gems..
+  
+  Gemstone of Spirestone - Highlord Omokk
+  Gemstone of Bloodaxe - Overlord Wyrmthalak
+  Gemstone of Smolderthorn - War Master Voone
+[+4] 2005-10-02 Thottbot: Found Vaelen last night. In LRBS fight your way past the 1st 4-5 ggroups of mobs. Just before the 1st wooden bridge there is a dark area to the left that slopes up. This is the ramp. Follow it up and Vaelen is there by himself.
+[+4] 2005-10-02 Thottbot: In patch 1.5 the stones were changed to green items, so everyone can see them, and they bring up the roll box when the first person loots the corpse.
+[+23] 2005-10-02 Thottbot: Someone opened the door for you whether or not you saw it or not.&nbsp; 
+  You do not need a key to enter the "blackrock spire" instance.&nbsp; The part that you do without the key is called Lower Blackrock Spire and has a quest to get you the key.
+  If you have the key, you can open the door to UPPER black rock spire&nbsp; (to the left upon entering) which is where rend and drakk reside.
+  Just because YOU didn't open it, doesn't mean it wasn't opened for you. So don't misinform people if you don't know.
+[+13] 2005-10-02 Thottbot: Ok.. Ive done this runs alot of times now.
+  We are a stealth group of 3 rogues and 2 druids (sometimes the other way around) killing all the bosses in LBRS leaving everything else.
+  All the bosses are doable in this way, and its realy easy. The hard part is to get consentrated after doing the stealthrun like 10 times.
+  The rogues always want the shadowcraft gloves, the druids want the shoulders and the boots, and the 3 other bosses dropps gems, so its kinda a full run every time.
+  
+  My advice is to go like this if you are doing a stealth run.
+  1.) run past to Omokk (the ogre) for one of the gems.
+  2.) Go down get the troll that drops the shadowcraft gloves (if someone needs em)
+  3.) Go down another floor and kill the boss alone there for another one of the gems.
+  4.) Go around and up to the spiders and kill the mother spider from the corner to get the wildheart boots.
+  5.) Go up and kill the wolfs for the wildheart shoulders.
+  6.) Go and kill the last dragonkin boss for the last gem.
+  7.) get out, reset the instance and go again.
+[+6] 2005-11-08 Thottbot: Ok here is my understanding of the string of events that lead up to getting your key for ubrs.&nbsp; Please correct me if I'm wrong. 
+  
+  1.&nbsp; Visit Vaelan to begin the quest.&nbsp; Now you must find the Unadorned Seal of Ascension which is random drop.&nbsp; 
+  2.&nbsp; Once found, Unadorned Seal of Ascension begins the task of collecting 3 gemstones.
+  3.&nbsp; Once all the gemstones have been collected, turn the quest in to Vaelan and he gives you the Key to UBRS.
+    > [+10] 2005-12-14 Thottbot: it's almost that (as always in this kind of quest, almost).
+    >   
+    >   3.&nbsp; Once all the gemstones have been collected, turn the quest in to Vaelan and he gives you another quest.
+    >   
+    >   4. this next quest consist in forging&nbsp; the Seal of Ascension by mind controling a Dragon, Emberstrife in Dustwallow Marsh.
+    >   
+    >   5. that's it, not "almost"! :)
+[+2] 2005-11-08 Thottbot: You have to bring him the Unadorned Seal of Ascension to start the quest :o
+[+6] 2006-01-20 Thottbot: Yes, you get these in raids.&nbsp; I was in a 10-man last night and got two of the gems off the two bosses we killed.
+[+3] 2006-04-03 Thottbot: The unadorned seal is white, so it will drop into whoevers inventory like a peice of silk.&nbsp; It would probably be a good idea to agree on how to distribute it rather than give it to whoever grabbed it first.
+  
+  I ran it last night and it fell off some trash mob, someone picked it up and my guildy asked to roll for it, and he won the roll but the guy that took it refused to roll and said it was his.&nbsp; We get to some boss and stuff drops he wants then he capitulates.&nbsp; Gotta love extortion.
+[+6] 2006-06-15 Thottbot: I thought I would write this note because the directions to find Vaelen say he is near the first wooden bridge on the left.&nbsp; I thought that meant really close and on the left side as I looked at the bridge, not so.&nbsp; If you are looking at the bridge, the ramp that you want is behind you in the far back left corner - you just ran past it on the way down to the bridge.&nbsp; Go up the stone "ramp" to the very corner, hop on the ledge and walk to the left, Vaelen is right in front of you now.
+  
+  Also, one of the posts says the dragon in the next quest is a 58 Elite, it is a 61 Elite - so bring friends.&nbsp; What I did was join a UBRS group, they didnt have the key so the helped me complete the second quest so that we could all go in.
+[+76] 2006-06-15 Thottbot: Ok, so youve entered the instance portal. You go right into LBRS and drop off into the room with the 3 humains and a person with 2 pets.
+  
+  once youve passed this room you will come to another with 2 sets of mobs opposite you where you can drop right onto the ledge (on your right is ogres) or go straight ahead down the ramp. 
+  
+  Then, if you stick to the left wall you will walk past a dark opening to the left which is like a ramp, if you walk up this to the top, then hope on the ledge, then you can walk along the ramp to a first hostile enemy. He will then mind control you and turn friendly.
+  
+  Without the seal, you can talk to him about it. To get the quest for the seal of ascension, you MUST have the unadorned seal. I hope this has helped.
+    > [+11] 2019-09-15 FromeXo: It' helped. so thanks :)
+[+20] 2006-08-27 Thottbot: dont even bother getting the quest until you have all three gems.&nbsp; There is also no point in picking up the seal, since it drops 3 or 4 times on an unlucky run, and usually a lot more (I typically stop counting around 8 or so, but 10 or 15 isnt unreasonable).&nbsp; Its not worth carrying around unless you plan on grinding steadily for the key.&nbsp; 
+  
+  Once you have all 4 items then go grab the quest and continue on, but since you can grab them all first you may as well keep your quest log clear for more useful quests in the meantime.
+[+0] 2007-02-25 Thottbot: Good luck trying to find a party for this, since now that TBC is out, everyone capable of this run has gone to Outland.&nbsp; Blizzard should have added equal incentive to run both normal Azeroth 58 - 60 instances or Outland.&nbsp; It feels like a slap in the face.
+[+0] 2006-08-16 Allakhazam: Does no one have the cords to this guy?... Vaelan that is
+  
+  [i][small]Edited, Aug 16th  2006 at  1:44pm EDT by nBzstaR[/small][/i]
+    > [-1] 2006-08-30 Allakhazam: There aren't any coordinates inside instances.
+[+1] 2006-05-22 Allakhazam: I have 2 stones and the seal (a lot of run before i got that...); i still need the stone from Wyrmthalak -> i have to do a full LBRS raid run praying for a chance to drop...
+[+1] 2005-04-29 Allakhazam: Yes
+[+1] 2006-02-09 Allakhazam: is this quest sharable. can someone help me?
+  
+  Edited, Thu Feb  9 07:45:45 2006
+[+1] 2006-05-23 Allakhazam: I got the seal, and the stones form Ommok and Wyrm all in the same run. Going back after Voone tonight too. (Maybe he'll finally drop my Beaststalker's Gloves now that I need something else too)
+[+1] 2005-05-08 Allakhazam: This quest raidable?
+[+1] 2005-06-08 Allakhazam: Yes this is the beginning of the quest for the UBRS key, and yes everything drops in raid groups.  I found the seal the most difficult to find because it drops randomly off mobs instead of off specific bosses.  Once you find it get a good group that won't ninja loot the gems and hit all of the bosses.  Might take two tries to get the gems to drop, but it is worth the effort to get you well on your way to the UBRS key.
+  
+  Edited, Wed Jun  8 05:15:11 2005
+[+3] 2005-06-08 Allakhazam: As of the latest patch, the gemstones are green BOP instead of white BOP, as they were last patch. So with default loot settings, everyone can roll for them, instead of having to tell everyone not to loot the corpses twenty times before each boss fight...
+[+1] 2006-02-03 Allakhazam: I have 2 of the gems and the seal, but have dropped the quest.  I've gone back to Vael, but can't get the quest again.  Does anyone know if I would need to drop the items to get the quest again?  Or should I just be able to get it agian?
+[+1] 2006-03-20 Allakhazam: Yes it is for the UBRS Ammulet (key).
+  
+  The orcs in Orc Alley have the highest droprate for the unadorned seal. I ran the instance about 20 times before I finaly got my last two stones. Good luck.
+[+1] 2006-05-04 Allakhazam: Do people who post here actually read previous messages? they keep repeating the same questions that's been answered already...
+[+1] 2006-05-11 Allakhazam: I don't know if I am lucky or not because normally  nothing drops for me.  But for this quest 4 runs and I finished the quest and killed emberstrife.  Just need to go back to turn in the quest.
+  
+  Does anyone know if there are other rewards for this quest?
+  
+  I was under the impression that you can get a FR ring and I was really looking forward to it because i currently only have like 54 FR unbuffed which is worse then pathetic.
+[+0] 2006-06-26 Allakhazam: How did anyone get into UBRS in the first place to do the quest without a key?
+    > [+1] 2006-07-30 Allakhazam: Because the quest takes place in LBRS
+[+1] 2006-01-04 Allakhazam: I've been through UBRS and LBRS numerous times and still haven't gotten the Seal. Random drop tables kind of suck. 
+  
+  Edited, Wed Jan  4 15:55:39 2006
+[+10] 2006-05-12 Allakhazam: Reward is [url=/item=12344]Seal of Ascension[/url].
+  
+  This opens the door to UBRS, provides some protection from Gyth's breath, and allows you to summon Vael while fighting Rend.
+[+1] 2007-05-07 Allakhazam: Yes,
+  It suffices to have the unadorned seal in your bag to complete the quest.
+  Providing you have the forged seal too ofcourse.
+  
+  Cheers
+  vigh/Magh
+  
+  [i][small]Edited, May  7th 2007 10:01am by Vighoraz[/small][/i]
+[+1] 2005-09-21 Allakhazam: I can't get this quest off this guy, I talked him many times but he just doesnt give the quest, could anybody help me with this? do you have to get the seal first to start the quest or something?
+    > [+0] 2006-07-15 Allakhazam: This quest is shareable
+[+1] 2006-02-18 Allakhazam: do you have to be in a raid or group to get the quest? I'm a lvl 58 druid went to him and couldn't get the quest
+[+1] 2005-10-04 Allakhazam: Do you need to be on this quest for the gems to drop?  The seal dropped for me in a raid and i don't have the quest yet. Can i still get the gems?
+[+1] 2005-10-18 Allakhazam: you can get this quest and turn it it by yourself i did   i  went through the upper entrance  waited for patrol on upper stairs to go down used a lesser invisibility potion  ran and jumped down waited for timer on potion to run out and patrol to go back down  then used a invisibility potion ran to left corner of next room and waited for timer again used another lesser invisibility potion and ran around to ramp and up to valean
+    > [+0] 2005-10-21 Allakhazam: Thanks for the tip jmolehead!  I would strongly recommend using the longer-lasting invisibility potions to do this though.  I first attempted this with my lvl 60 Human Mage, who, as you know, wears reinforced Kleenex for armor.
+    >   
+    >   The "Lessor Invisibility Potion" only lasted for 14 secs, and unfortunately the roamers were coming through the 2nd room at that moment, and I was waxed quickly.
+    >   
+    >   I ran back to IF and bought the recipe for the higher "Invisibility Potion", and made myself 2 potions and headed back to retry it.
+    >   
+    >   Note:  There's a 10 minute cool down on this potion (but it lasts for 18 se
+[+1] 2006-01-02 Allakhazam: anyone who could submit a screenshot of minimap of where the guy are?
+[+1] 2006-06-12 Allakhazam: [b][u]Shaman tactic[/u][/b]
+  
+  To get to the quest giver...you can join a ubrs full run! When you are finished...you can jump of the bridge and down to questgiver...you might die from the fall...(havent really tried it), but what do we have ankhs for! =D
+  
+  Edited, Sun Jun 11 19:43:35 2006
+    > [+0] 2006-07-08 Allakhazam: Actually, you won't die jumping from the bridge. I tried it last night and I survived with 10% health. It's kind of a long jump so you'll want a nice running start.
+[-19] 2005-08-16 Allakhazam: I bought the unadorned seal in the AH for 1g, got Smoldthorn and Bloodaxe in one run.
+  
+  Now 12 runs later to Omokk I've never even seen Spirestone drop.  Lame.  Our guild is still keyless to UBRS.  Drop damnit!
+[+1] 2005-09-08 Allakhazam: 20 times i have visited the honourable mr. voone, and still no drop.  what gives?
+  
+  if i see those damn throwing axes one more time, i will puke
+[+2] 2007-02-07 Allakhazam: The currently bugged quest can be bypassed by getting another Unadorned Seal of Ascension.
+    > [+0] 2007-02-27 Allakhazam: I have been trying to complete this quest for months, I have killed Voone 9 times and he has not dropped his gem.I have tried abandoning the quest and reaquiring, I have got rid of my seal and got a new one and still no luck.It isn't dropping at all.
+    > [+0] 2007-02-27 Allakhazam: I have been trying to complete this quest for months, all I need is Voones Gem,but I have killed him 9 times and NO GEM DROPS.Not like it drops and I lose the roll, it just doesn't drop.I have tried dropping quest and reaquiring, I have tried dropping my seal and getting a new one, but still no luck.He drops a pair of boots and those damn throwing axes.
+[+5] 2005-12-13 Allakhazam: Quest can be done in a raid.  Here is a summary of who drops what (in order of appearance):
+  
+  Gemstone of Spirestone = Highlord Omokk
+  Gemstone of Smolderthorn = War Master Voone
+  Gemstone of Bloodaxe = Overlord Wyrmthalak
+  Unadorned Seal of Ascension = random drop from any mob in instance (or buy it off AH)
+  
+  Edited, Mon Dec 12 21:24:08 2005
+[+1] 2006-11-02 Allakhazam: If you're a hunter and find yourself in a position of soloing the trip to Vaelan, here's what I did...
+  
+  Required Consumables: None
+  Aspect of the Monkey and Track Humanoids up for the entirety.
+  
+  Zone in, Dismiss Pet and wait by the door for the 2 patrolling mobs to clear the area, then run up the right stairs and around the corner to the drop off and Feign Death.
+  
+  Drop down and wait on the ramp where you won't agro the lower patrol and call your pet.  When that patrol emerges from the hallway near the Invoker, send your pet on the patrol (make sure Growl is on) and run by, through the hall and around the corner to the edge (where you would drop down for the shortcut to Hordemar City) and Feign Death.
+  
+  Wait for the patrol to come to the edge of the hallway and return, then move away from the ledge to the inside wall.  Send your pet on the Raider and run by.  Keep against the wall on your left and Feign Death when you're clear.  You can now approach Vaelan without any further agro and hearth out.
+  
+  I tried this just to see if I could and had no problem.  I got a little beat up in the first room, but that was about it.  You could send your pet for that too if you wanted to, but I wanted to make sure I wouldn't be there too long and agro the patrol again or jump/fall off and have my pet pull the whole room.  In retrospect, I should have used Deterrence, but didn't think of it at the time.
+  
+  Good luck!
+[+1] 2005-04-28 Allakhazam: i suppose this is they quest for the ubrs key?
+[+1] 2006-02-19 Allakhazam: I can't seem to attain this quest, i stealthed in, talked to him, but no question mark...  do i need the Unadorned Seal of Ascension?
+[+1] 2005-12-22 Allakhazam: Iv been in lbrs like 15 times now and it still dont drop for me ... 
+  
+  Are you sure it's raid able?
+[+1] 2006-04-07 Allakhazam: I got the seal and the smolderthorn gem in a raid group the other day.  Never seen the other 2 gems though...
+[+1] 2006-06-21 Allakhazam: yeah, the seal and gems do drop in raids.
+[+11] 2006-11-21 Allakhazam: All the above is almost crap.
+  
+  Get Quest or Hand in.
+  Enter Foyer.
+  Right hand side up ramp and turn right.
+  Stop at ledge and watch for Pat.
+  Jump down left side of ledge.
+  Down ramp and turn left and follow corridor.
+  Come into large room hard left to wall. 
+  (note if you want to see where you have to then hard right. Look up and diagonally across room to about halfway point. You will see the quest giver/returner x2 up on a ledge. Look to the right and on same level as you are. There is a stone face slope you can make out beyond the flat wall. You need to go up that to it's far corner where you can jump up to same level as Valean.)
+  If you are 60 hug the left wall all the way around you will not aggro, the 55 that came with me did aggro the mob.
+  (So enter room hard left you will be safe either right or left no mobs there. Hug left wall turn left hug, turn right, hug, turn left to slope, go around stone slab/obstruction left and up to top corner. From there obvious.)
+  
+  Approach Valean he looks like a bad guy but transforms and speaks to you.
+  He will give you the quest, a 55 came with me and could not get it so I'm guessing you need to be up near 60.
+  
+  You get the quest (I had gems and seal). Hand in quest. He gives you a box with two items. Open the box put items in your bag. Now you have to go to Dustwallow Marsh to a cave where there is a Dragon. Take a group of 5 people have a healer.
+  You fight the dragon till about 5% of health remains. Tell your group not to be idiots and use DOT's. The round item from the box will take over the dragon. If you have a pet Dismiss before starting you cannot be in control of the Dragon and another pet. 
+  
+  Once you have the Dragon to about 10% place the Seal on the ground by right clicking on it.
+  
+  Then at about 5% of Dragon health stand near or under Dragon (healer handy now) and use the orb looking item by right clicking. This is how you take over the Dragon. Once in control you will get an extra bar (like pet bar) use the Flame option. You will be in control of the Dragon it's like Eyes of the Beast if you are a Hunter. Take the dragon to where you have placed the second item (It can be placed more than once near each other 5 Max). It does not seem to target the Seal to be fordged so try clicking on the seal and zoom the dragon eyes onto the seal, remember time is limited. Activate the Flame action on the Dragon Bar. Have one of your members nearby so tey can see if the seal becomes "Right clickable for looting". If so your done kill the dragon loot the seal (not from the dragon) and return to Valean.
+  
+  Now remember it becomes a Loot item so anyone can take it! be careful of slack Horde especialy Wizbangflash he ninja'd ours. Hopefully he will be thrown from the game.
+  
+  The Key to UBRS is not a key it's a Ring. Approach UBRS door and it will just open for you.
+  
+  Hope this helps. (PS I now hate all Horde)
+  
+  
+  
+  Seal drops from about any mob easy to get, you can only carry one.
+  Gems are from Bosses -
+  
+  Quest can be done in a raid. Here is a summary of who drops what (in order of appearance):
+  
+  Gemstone of Spirestone = Highlord Omokk
+  Gemstone of Smolderthorn = War Master Voone
+  Gemstone of Bloodaxe = Overlord Wyrmthalak
+  Unadorned Seal of Ascension = random drop from any mob in instance (or buy it off AH) 
+  
+  Thanks Cooljake above.
+  
+  
+  All the best hope it helped.
+    > [+2] 2007-01-08 Allakhazam: If Emberstrife's action bar doesn't show up while you're mind controlling him, just use Ctrl+4 to activate the Flame of the Black Dragonflight.
+[+1] 2021-05-27 kwms: Cant seem to be able to talk to the "Orc" inside LBRS as an Blood Elf.
+  I got the Unadorned Seal of Ascension, and all the Gemstones..
+  Bug? or meant to be like that?

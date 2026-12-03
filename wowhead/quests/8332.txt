@@ -1,0 +1,104 @@
+# Quest 8332: Dukes of the Council
+https://www.wowhead.com/forever/quest=8332
+Quick facts: Level: 60 | Requires level 60 | Type: Elite | Side: Both | Start: Aurel Goldleaf | End: Aurel Goldleaf | Sharable | Difficulty: 60 63 72 | Added in patch 1.13.2 "Classic"
+Series: 1. Aurel Goldleaf 2. Dukes of the Council 3. Bor Wildmane 4. Signet of the Dukes
+
+## Quest text
+Bring 1 Large Brilliant Shard and 3 Abyssal Crests to Aurel Goldleaf in Cenarion Hold.
+Large Brilliant Shard (1)
+3
+Abyssal Crest (3)
+
+## Map pins (wowhead)
+- Silithus [1377]: start npc 15282 "Aurel Goldleaf" at 51.8,38 (1 spawn)
+- Silithus [1377]: end npc 15282 "Aurel Goldleaf" at 51.8,38 (1 spawn)
+- (wowhead: 2 objective(s) not mapped)
+
+## Description
+We think it is possible to use a wind stone to ambush a duke of the Abyssal Council. To do this, however, one must commune through the wind stone, and convince the council you are a middle ranked leader of the Twilight's Hammer. 
+Such a gambit requires a replica of the cult's medallion of station. I can create the medallion, but I will need a large brilliant shard, and crests worn by the Abyssal Templar.
+Bring these to me and I will do the rest.
+## Progress
+Do you have the shard and the crests, <name>? I will need them to make the twilight cultist's medallion of station.
+## Completion
+Ah, very good. I've been working on the medallion - now with these last ingredients, I'll be done in just a few moments...
+There we are. Here is the medallion, <name>.
+You'll need to wear this when you activate one of the Twilight's Hammer's wind stones. Put this on, along with the rest of the twilight trappings, and the Abyssal Council will see you as one of their cultist underlings.
+## Rewards
+You will receive:
+Twilight Cultist Medallion of Station
+## Gains
+Upon completion of this quest you will gain:
+6,600 experience
+75 reputation with Cenarion Circle
+
+XP data: {"name": "Dukes of the Council", "level": 60, "reqlevel": 60, "xp": 6600, "mult": 1, "xpAtLevel": [60, 6600], "gain": 6600}
+
+## Comments (15)
+[+0] 2007-01-02 11002: I was able to just buy the crests at the Auction House for 2 gold and 75 silver each.
+  
+  I was also able to buy the shard, but I forget the price.
+[+6] 2005-10-29 Thottbot: This requires 3 full Twilight Cultist sets to complete, so have fun farming.
+[+1] 2005-10-29 Thottbot: it took me two hours to get 6 mantles 8 robes and 1 (yes one) cowl....seems they have strange drop rates
+[+7] 2006-07-12 Thottbot: I need the crests for 0.5 upgrade questline.&nbsp; Can someone please give more explanation as to how to attain the crests?
+  Are they a drop from npcs?&nbsp; if so, which npcs?
+[+5] 2006-09-23 Thottbot: 75 CC rep
+[+2] 2005-10-14 Allakhazam: Just got friendly with the Cenarion Circle and got this quest. Anyone knows what happens when you open a Wind Stone with the reward?
+[+2] 2006-02-08 Allakhazam: Does this get destroyed just like the Twilight set (cowl/robe/mantle)?
+[+1] 2005-10-14 Allakhazam: a 62 elite elemental (random type, do a search for "The Duke of" for them) spawns.  they take 5-9 people to handle them effectively, the earth and water ones are significantly easier to handle than the fire and air.
+  
+  they drop signet rings just like the 60 elites drop crests.  The Greater Wind Stones need this amulet *and* a Twilight Cultist Ring of Lordship...  which I'm assuming you use the signet rings to get.  I'm honored right now so that quest is probably at revered.
+    > [+0] 2005-11-02 Allakhazam: If you have a Signet of Beckoning (like the Crest of Beckoning -- made from a scroll you get from the hermit for a 10 page turn in), you'll have another option on the windstone summon crystal to bring one of that type -- Fire, Water, etc... vs a random Duke.
+[+1] 2005-12-05 Allakhazam: The ring of lordship drops off of a rare mob around the cultist sites... I think I got mine in the southern camps.
+[+1] 2005-11-18 Allakhazam: I just soloed one of the Fire ones.  Root and Bug them to death.  Low dmg is the key dont break the root.  They arent that tough :-)
+[+1] 2006-01-28 Allakhazam: How do you summon the guys to attack because I know that they are not just there cause I would have seen them before. Thanks.
+[+1] 2005-12-07 Allakhazam: Is there a respawn time on the Windstones?
+[+0] 2006-03-13 Allakhazam: the windstones have a respawn timer of like 5 minutes, and yes this and the set, as well as the ring you need to do a twilight lord are destroyed upon use.  the rare mob that was mentioned sometimes drops the ring of lordship, so that you might be able to do a lord before you have revered reputation.  however they are given to you in a quest just like this from the same NPC that gives you this quest.  Bring her 5 large brilliant shards and 4 abyssal signets and she'll craft a ring.
+[+27] 2019-10-26 Highone: Here is how the summons at Silithus windstones work:
+  
+  The summon has 2 properties: A) Difficulty and B) Elemental Type.
+  
+  A) Windstone type dictates difficulty of the summon (easy to hard: Templar => Duke => Royal).
+  
+  You need a full [item-set=492] set to summon a templar at a [u]lesser windstone[/u].
+  You need a full [item-set=492] set + [item=20422] to summon a duke at a [u]windstone[/u].
+  You need a full [item-set=492] set + [item=20422] + [item=20451] to summon a royal at a [u]greater windstone[/u].
+  
+  B) Crest/Signet/Scepter remove randomness of elemental type of the summon (Air, Earth, Fire, Water). Type of element after crest/signet/scepter controls elemental type of the summon. Without crest/signet/scepter, elemental type of the summon will be random.
+  
+  Type of item is linked to difficulty level of the summon.
+  [ul]
+  [li]Crest controls => Summon Templar from a lesser windstone in Silithus[/li]
+  [li]Signet controls => Summon Duke from a windstone in Silithus[/li]
+  [li]Scepter controls => Summon Royal from a greater windstone in Silithus[/li]
+  [/ul]
+  
+  [small][pre]Here is the list of all possible summons and items needed to summon:
+  
+  [ins]TEMPLARS[/ins] (recommended: 2 man)
+  Full [item-set=492] set at lesser windstone = Random templar
+  Full [item-set=492] set along with [item=20418] at lesser windstone = [npc=15212]
+  Full [item-set=492] set along with [item=20419] at lesser windstone = [npc=15307]
+  Full [item-set=492] set along with [item=20416] at lesser windstone = [npc=15209]
+  Full [item-set=492] set along with [item=20420] at lesser windstone = [npc=15211]
+  
+  [ins]DUKES[/ins] (recommended: 5 man)
+  Full [item-set=492] set + [item=20422] at windstone = Random duke
+  Full [item-set=492] set + [item=20422] along with [item=20433] at windstone = [npc=15220]
+  Full [item-set=492] set + [item=20422] along with [item=20435] at windstone = [npc=15208]
+  Full [item-set=492] set + [item=20422] along with [item=20432] at windstone = [npc=15206]
+  Full [item-set=492] set + [item=20422] along with [item=20436] at windstone = [npc=15207]
+  
+  [ins]ROYALS[/ins] (recommended: 20+ man)
+  Full [item-set=492] set + [item=20422] + [item=20451] at greater windstone = Random royal
+  Full [item-set=492] set + [item=20422] + [item=20451] along with [item=20448] at greater windstone = [npc=15204]
+  Full [item-set=492] set + [item=20422] + [item=20451] along with [item=20449] at greater windstone = [npc=15205]
+  Full [item-set=492] set + [item=20422] + [item=20451] along with [item=20447] at greater windstone = [npc=15203]
+  Full [item-set=492] set + [item=20422] + [item=20451] along with [item=20450] at greater windstone = [npc=15305]
+  [/pre][/small]
+  
+  Remember that you lose the summoning materials if you fail to kill the summon.
+  
+  Happy hunting!
+    > [+3] 2020-04-22 Zixt: Thank you for this info, its extremely helful. Adding to it: Templars can be summoned at any reputation and they give 5 Cenarion Circle reputation when killed, Dukes can only be summoned at Friendly+ reputation and give 25 rep when killed. Royals need Revered+ to summon.
+[+1] 2026-11-26 Yuinora: How to get the set ?

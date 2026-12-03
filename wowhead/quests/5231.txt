@@ -1,0 +1,83 @@
+# Quest 5231: Target: Dalson's Tears
+https://www.wowhead.com/forever/quest=5231
+Quick facts: Level: 55 | Requires level 50 | Side: Horde | Start: Shadow Priestess Vandis | End: Scourge Cauldron | Not sharable | Difficulty: 50 51 53 58 66 | Added in patch 1.13.2 "Classic"
+Series: 1. The Scourge Cauldrons 2. Target: Felstone Field 3. Return to the Bulwark 4. Target: Dalson's Tears 5. Return to the Bulwark 6. Target: Writhing Haunt 7. Return to the Bulwark 8. Target: Gahrron's Withering 9. Return to the Bulwark
+
+## Quest text
+Go to Dalson's Tears in Western Plaguelands to locate and defeat the Cauldron Lord present there, and use its key to gain access to the cauldron. You must have the Empty Dalson's Tears Bottle with you to secure a sample of the poisons used inside the cauldron.
+Dalson's Tears Cauldron Key (1)
+Empty Dalson's Tears Bottle (Provided) (1)
+
+## Map pins (wowhead)
+- Tirisfal Glades [85]: start npc 11055 "Shadow Priestess Vandis" at 83,71.8 (1 spawn)
+- Western Plaguelands [28]: end object 177289 "Scourge Cauldron" at 46.2,52 (2 spawns)
+- Western Plaguelands [28]: sourcerequirement npc 11077 "Cauldron Lord Malvinious" at 46.2,52.4 (2 spawns)
+
+## Description
+One of the plague cauldrons is located in the field of a former farmhouse now referred to as Dalson's Tears. No tears will be shed this day, <class>; we must strike at this cauldron and gain access to it!
+Go to Dalson's Tears, almost due north of Andorhal, and eliminate the cauldron lord there. It should have a key like the last one did, allowing you inside the cauldron's innards. Use this bottle to obtain a sample from inside the cauldron; each cauldron has its own distinct brew of toxins it uses.
+## Progress
+An access panel to the cauldron remains securely fastened. In order to open it, you will need to find the key.
+## Completion
+The skeletal key found on the cauldron lord easily slides into a keyhole and then disappears, allowing you permanent access to it. Crude, viscous ichors pulsate through twisted tubes within the cauldrons underpinnings.
+There is a small spigot that the bottle fits well enough under, allowing you to draw a sample for Shadow Priestess Vandis back at the Bulwark.
+## Rewards
+You will receive:
+1 34 19
+## Gains
+Upon completion of this quest you will gain:
+5,650 experience
+
+100 reputation with Undercity
+100 reputation with Argent Dawn
+
+XP data: {"name": "Target: Dalson's Tears", "level": 55, "reqlevel": 50, "xp": 5650, "mult": 1, "xpAtLevel": [55, 5650], "gain": 5650}
+
+## Comments (17)
+[+11] 2007-03-23 31971: It's 46,53, just east of Felstone Field. Lvl 55 Cauldron Lord.
+[+4] 2007-05-02 43147: The Cauldron Lord respawns if you die before you can complete. You might have to fight him twice.
+[+4] 2007-05-04 48382: The Cauldron Lord is simple alone, but if you pull accedentaly one more, it gets alot tougher, he spawn adds and uses shadow bolts, so kill him alone, and don't make the mistake I did.
+[-5] 2005-10-23 Thottbot: This quest broke atm? Got the key and vial, but gear is still greyed out for some reason.
+[-5] 2005-10-23 Thottbot: is there anything else apart from getting 550 xp each?
+  i did two of them.. 550xp each.
+  you need to collect a dozen of Somatic Intensifier.. use 4 runecloth.. and buy a arcane quickener that lasts only 15 minutes to get 550 xp? i hope i get somthing else after doing all four...
+[-1] 2005-10-23 Thottbot: Quests wich gives u 550Xp are for reputation , as far as u go honored with argent down ur abel to get more items from him blue / patterns for leatherworking and much more.
+  
+  Solo as priest 52 , easy peasy
+[+73] 2005-10-23 Thottbot: tloc 45,54
+[-3] 2006-03-18 Thottbot: The problem wasn't to kill the "boss" (the Cauldron Lord ), but it was killing both him and his adds. Luckily, some1 aleady killed his adds when I did this quest. Solo'd it as 55 warrior. tloc 45,54 confirmed!
+[-5] 2006-04-23 Thottbot: i had the quest at lvl 52...i got the key from the lord(he was simple) and used it on the cauldron and it said quest completed but i didnt get return to the bulwark or a filled vial
+[+12] 2007-02-09 Thottbot: You guys are checking the wrong cultron
+  
+  tloc 45,54 
+  
+  That's the correct one.
+  
+  Who has a boner?
+[-3] 2007-05-12 Thottbot: This quest was very easy solo'd it as a 52 frost mage }:~)
+[+4] 2006-03-22 Allakhazam: I did the Felstone Field quest just fine - got the bottle from Vandis, whacked the cauldron boss, got the key, opened the cauldron, bottle filled, went back to Vandis, got this quest.
+  
+  Then killed the Dalson's cauldron boss, got his key, opened the cauldron, and the whole quest vanished from my log, including the sample bottle.
+  
+  Sending a ticket to a GM gets you the usual memorized response:  "Go back to the quest giver and abandon the quest to start over."
+  
+  Well, you can't abandon a quest that isn't in your log, which is what this bug does.  Unfortunately, once you lose one of the series, you lose all of it, because they are in series.
+    > [+0] 2006-04-15 Allakhazam: Same just happened to me, but my groupmate did it just fine...not fair :(
+    > [+0] 2006-07-10 Allakhazam: Just happend to me as well.  Just go back to the cauldron and click it again.  You'll get it back in your quest log.
+[+6] 2006-12-11 Allakhazam: Have had this problem before and after the 2.0 patch:
+  
+  Kill Dalson's Tear boss, get key.  Standing virtually on top of cauldron, click, get message target is not in range.  
+  
+  Have reported it several times.  Reply has been to strip down to default UI and clean out associated files as well as run the WoW repair tool.  Have done it ad nauseum and still after abandoning and restarting quest get the same result as above...  cauldron out of range for clicking...
+  
+  bah.....
+  
+  almost looks like no go for me
+  
+  [i][small]Edited, Dec 11th 2006  3:06pm by shadowrings[/small][/i]
+[+1] 2007-01-13 Allakhazam: Worked for me. 46,52.
+[+3] 2005-11-19 Allakhazam: 5650 Exp at lvl 57
+  +100 rep with UC
+  +100 rep with AD
+[+1] 2007-01-19 Allakhazam: Coords 46,53
+[+1] 2006-11-30 Allakhazam: WHere is the loc?

@@ -1,0 +1,50 @@
+# Quest 688: Myzrael's Allies
+https://www.wowhead.com/forever/quest=688
+Quick facts: Level: 40 | Requires level 30 | Side: Horde | Start: Keystone | End: Zaruk | Sharable | Difficulty: 30 36 38 43 49 | Added in patch 1.13.2 "Classic"
+Series: 1. Myzrael's Allies Myzrael's Allies 2. Theldurin the Lost 3. The Lost Fragments
+Requires: Breaking the Keystone
+
+## Quest text
+Speak with Zaruk in Hammerfall.
+
+## Map pins (wowhead)
+- Arathi Highlands [45]: start object 2688 "Keystone" at 36.1,57.9 (1 spawn)
+- Arathi Highlands [45]: end npc 2787 "Zaruk" at 74.4,35.6 (2 spawns)
+
+## Description
+<Myzrael speaks.>
+Free! I AM FREE! I am free to gather strength, hidden from my captors. For if they faced me now they would surely overpower and again imprison me.
+But in time I will confront the giants, and they will regret their wardship of me!
+You are a noble ally, <name>. I will need your help again in time. When I am ready, I will need you to summon me to the surface
+Speak with Zaruk in Hammerfall. He knows how I can be summoned.
+## Completion
+Welcome, <class>. The Lady has informed me of your coming, and if we are to bring her back to the surface then we have much to discuss...
+## Gains
+Upon completion of this quest you will gain:
+320 experience
+
+XP data: {"name": "Myzrael's Allies", "level": 40, "reqlevel": 30, "xp": 315, "mult": 1, "xpAtLevel": [40, 315], "gain": 320}
+
+## Comments (12)
+[+15] 2007-01-08 entropicdragon: For this quest becomes available, you must complete the series that begins with The Princess Trapped (https://www.wowhead.com/forever/quest=642) .
+[+4] 2005-10-06 Thottbot: Is there a prerequisite to this quest because i can not get the quest from the keystone.&nbsp; i am lvl 41 druid.....please help!
+[+1] 2005-10-06 Thottbot: This is a followup to the serie wich begins with The Princess Trapped. Got to gather some stuff and kill some giants.
+[-5] 2005-10-06 Thottbot: Can't find him
+[-4] 2005-12-18 Thottbot: If someone finds him could you please come here again and post!
+[+6] 2006-03-01 Thottbot: he is in the forlown cavern.
+[+11] 2006-05-13 Thottbot: /tloc 74,36
+  near the south gate
+[+1] 2007-03-01 Thottbot: What mod do you use to view the coordinates?
+    > [+6] 2007-04-07 Thottbot: If you will create a macro and place this in the box you will then be able to see YOUR cords
+    >   
+    >   /script px,py=GetPlayerMapPosition("player") 
+    >   /script DEFAULT_CHAT_FRAME:AddMessage(format("[ %s ] %i , %i",GetZoneText(),px*100,py*100));
+    >   
+    >   Just copy and paste...
+[+3] 2005-09-11 Allakhazam: The description above needs to be updated with a link to Theldurin the Lost. [url=/quest=687][/url]
+[+3] 2007-04-21 Allakhazam: this is such a fun quest
+[+1] 2006-04-24 Allakhazam: Just to follow the storyline, here's a link to the next few steps:  First to speak with Zaruk...
+  [quest=687] then to the Barrens, to speak with Theldurin the Lost.
+  [quest=692] Mon Apr 24 11:41:45 2006
+    > [+3] 2007-02-18 Allakhazam: Theldurin the Lost is in the Badlands, not in the Barrens
+[+1] 2006-09-19 Allakhazam: Theldurin the Lost is found if you open your map and go to the center of the Badlands then go directly south from there he has a mini camp set up. He starts 2 new quests for you including one in Uldaman

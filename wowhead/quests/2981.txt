@@ -1,0 +1,37 @@
+# Quest 2981: A Threat in Feralas
+https://www.wowhead.com/forever/quest=2981
+Quick facts: Level: 43 | Requires level 38 | Side: Horde | Start: Belgrom Rockmaul | End: Rok Orhan | Sharable | Difficulty: 38 39 41 46 53 | Added in patch 1.13.2 "Classic"
+Series: 1. A Threat in Feralas 2. The Ogres of Feralas 3. The Ogres of Feralas
+
+## Quest text
+Belgrom Rockmaul wants you to speak with Rok Orhan in Camp Mojache.
+
+## Map pins (wowhead)
+- Orgrimmar [1637]: start npc 4485 "Belgrom Rockmaul" at 75,34.2 (4 spawns)
+- Feralas [357]: end npc 7777 "Rok Orhan" at 75.4,43.6 (8 spawns)
+
+## Description
+Feralas is an ideal location for an accomplished <class> to prove <himself/herself>. A tribe of ogres called the Gordunni are the dominant military force there, and their numbers are growing. They must be stopped before they threaten our presence in Feralas.
+A warrior I know of named Rok Orhan resides at Camp Mojache in Feralas; go to her. She will tell you more of the situation when you arrive.
+## Completion
+So, Belgrom sent you. You are just in time, <race>.
+Let me explain the situation, and then you can decide if you are up to the challenge... But if Belgrom sent you, I am sure your courage is unquestionable.
+## Gains
+Upon completion of this quest you will gain:
+890 experience
+
+25 reputation with Orgrimmar
+
+XP data: {"name": "A Threat in Feralas", "level": 43, "reqlevel": 38, "xp": 890, "mult": 1, "xpAtLevel": [43, 890], "gain": 890}
+
+## Comments (6)
+[+3] 2005-05-05 Allakhazam: Quest says this is attainable at 38, but Belgrom had no quest for me at 38.  I am going to look again at 39.
+    > [+1] 2019-10-30 Wyr3d: Pretty sure it's a breadcrumb, so if you already did the chain that's probably why EDIT: Confirmed - Wiki states: "After accepting Horde 15 [43] The Ogres of Feralas, this quest becomes unavailable."
+[+1] 2005-07-10 Allakhazam: Was able to get it at 39. Didn't try earlier.
+[+1] 2006-11-17 Allakhazam: where is Camp Mojache? i am lvl 43 btw. is Camp Mojache in desolace or thousand needles?
+    > [+1] 2020-12-21 TomasSeeber: In case you're still looking for it, it's in Feralas.
+[+1] 2006-11-26 Allakhazam: Camp Mojache is in Feralas.
+[+1] 2019-09-04 Tomon: Was able to receive the quest normally at level 38
+[+4] 2021-05-28 DanMillerPlays: It looks like I completed the quest, but it still shows up as incomplete when you do a [i]IsQuestFlaggedCompleted[/i] script run.
+  
+  This quest is followed by [url=https://www.wowhead.com/forever/quest=2975/the-ogres-of-feralas]The Ogres of Feralas[/url] quest.

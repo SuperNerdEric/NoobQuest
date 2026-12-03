@@ -1,0 +1,135 @@
+# Quest 97908: Camping 101: Skinning
+https://www.wowhead.com/forever/quest=97908
+Quick facts: Level: 6 | Requires level 4 | Side: Horde | Start: Brakk | End: Thuwd | Not sharable | Difficulty: 4 9 12 | Added in patch 1.60.1
+
+## Quest text
+Speak with Thuwd in Orgrimmar to learn to craft a camping item for your profession once you have shown proficiency in your skill.
+Raise your skinning skill to 20 (1)
+
+## Map pins (wowhead)
+- Durotar [14]: start npc 265809 "Brakk" at 52,47.4 (1 spawn)
+- Orgrimmar [1637]: end npc 7088 "Thuwd" at 63.2,45.2 (2 spawns)
+
+## Description
+Being able to skillfully harvest the skins and hides of fallen beasts is one of the more valuable skills an adventurer can possess.
+I reckon I know someone that can teach you how to craft a Camp Chair for your camp. Sometimes it's important to just take a load off, and you can use some of those hides you've gathered to make a comfy chair to sit in. A bit of relaxation can help ensure that you are at your peak condition and can strike where it counts the next time you find yourself in a dust-up.
+## Progress
+If you have the skill, I can teach you.
+## Completion
+There you have it, you can now craft your very own Camp Chair. Most folk don't care much for camps being set up in the center of town, so you'll need to head into the wilderness if you want to test it out.
+Oh, and just remember, no camp is complete without a campfire. You'll need one of those before you start up your camp. Most cooks can teach you to make a fire. If you haven't already, you might want to check in with someone who can train you in the culinary arts to learn the basics.
+## Rewards
+You will learn:
+Camp Chair
+## Gains
+Upon completion of this quest you will gain:
+270 experience
+
+XP data: {"name": "Camping 101: Skinning", "level": 6, "reqlevel": 4, "xp": 270, "mult": 1, "xpAtLevel": [6, 270], "gain": 270}
+
+## Comments (2)
+[+3] 2026-09-26 ch47god: This is the Horde version of the quest.
+  Turn this in to Thwud [npc=7088 domain=forever].
+  He is in the east end of The Drag, in Orgrmmar, at approx. 63,45.
+  All trainers for leatherworking and skinning for Forever Beta in Orgrimmar is in this hut as well.
+[+1] 2026-11-07 Pheydre: You will get the [spell=1229741] buff with a 1 hour duration after sitting at a campfire for 1 minute. *
+  
+  There are various profession-related items that can be crafted and used near a campfire that will give extra benefits to the people who sit for a minute to gain the Camp Benefits buff. Before a toon can craft the item, the toon must earn at least 20 Skill points in that profession and complete a quest. The "Camping 101" quests are available from each profession's respective trainers, which can be found in cities and  also in Zephras Isle. As a toon's profession skill increases, it can make an item that gives better benefits.
+  
+  [br]
+  [table border=1 cellspacing=1 cellpadding=1 width=70%]
+  [tr]
+  [td][b]Profession[/b][/td]
+  [td][b]Crafted Item (Tier 1)[/b][/td]
+  [td][b]Crafted Item (Tier 2)[/b][/td]
+  [td][b]Crafted Item (Tier 3)[/b][/td]
+  [/tr]
+  
+  [tr]
+  [td]FIshing[/td]
+  [td][item=279967][/td]
+  [td][item=279965][/td]
+  [td][item=279966][/td]
+  [/tr]
+  
+  [tr]
+  [td]Mining[/td]
+  [td][item=279960][/td]
+  [td][item=279948][/td]
+  [td][item=279952][/td]
+  [/tr]
+  
+  [tr]
+  [td]Herbalism[/td]
+  [td][item=279962][/td]
+  [td][item=279964][/td]
+  [td][item=279947][/td]
+  [/tr]
+  
+  [tr]
+  [td]Skinning[/td]
+  [td][item=279979][/td]
+  [td][item=279969][/td]
+  [td][item=279938][/td]
+  [/tr]
+  
+  [tr]
+  [td]First Aid[/td]
+  [td][item=279968][/td]
+  [td][item=279940][/td]
+  [td][item=279951][/td]
+  [/tr]
+  
+  [tr]
+  [td]Cooking[/td]
+  [td][item=279981][/td]
+  [td][item=279961][/td]
+  [td][item=279974][/td]
+  [/tr]
+  
+  [tr]
+  [td]Leatherworking[/td]
+  [td][item=279978][/td]
+  [td][item=279941][/td]
+  [td][item=279945][/td]
+  [/tr]
+  
+  [tr]
+  [td]Blacksmithing[/td]
+  [td][item=279944][/td]
+  [td][item=279988][/td]
+  [td][item=279955][/td]
+  [/tr]
+  
+  [tr]
+  [td]Alchemy[/td]
+  [td][item=279956][/td]
+  [td][item=279970][/td]
+  [td][item=279990][/td]
+  [/tr]
+  
+  [tr]
+  [td]Enchanting[/td]
+  [td][item=279976][/td]
+  [td][item=279985][/td]
+  [td][item=279987][/td]
+  [/tr]
+  
+  [tr]
+  [td]Engineering[/td]
+  [td][item=279950][/td]
+  [td][item=279949][/td]
+  [td][item=279989][/td]
+  [/tr]
+  
+  [tr]
+  [td]Tailoring[/td]
+  [td][item=279972] (Horde)[br][item=279973] (Alliance)[/td]
+  [td][item=279943][/td]
+  [td][item=279959][/td]
+  [/tr]
+  [/table]
+  [br]
+  Here is a link to a full WoWHead guide with additional information about campfire buffs: https://www.wowhead.com/forever/guide/camping-overview-unlock-rewards
+  
+  * If someone uses this toy [item=289439] on the campfire, the buff will last 2 hours instead. It was a Twitch drop reward that ended Nov 12, 2026 at 7:29 AM Eastern. Direct quote from Blizzard: "can only be used during the WoW: Forever Launch Celebration event period, which expires in early December. After that point, the toy will be removed from players’ collections and will no longer be available in game."

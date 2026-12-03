@@ -1,0 +1,76 @@
+# Quest 9268: War at Sea
+https://www.wowhead.com/forever/quest=9268
+Quick facts: Level: 60 | Requires level 40 | Side: Horde | Start: Rumsen Fizzlebrack | End: Rumsen Fizzlebrack | Repeatable | Sharable | Difficulty: 40 56 58 63 72 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+## Progress
+You seek to befriend the goblins of Tanaris once again, <name>? We're in need of materials for sails and guns to fight off our old enemies, the Bloodsail Buccaneers. Bring me mageweave and strong flux and we'll be on our way to pardoning your trespasses.
+40
+Mageweave Cloth (40)
+4
+Strong Flux (4)
+
+## Map pins (wowhead)
+- Tanaris [440]: start npc 16417 "Rumsen Fizzlebrack" at 50.4,26.2 (1 spawn)
+- Tanaris [440]: end npc 16417 "Rumsen Fizzlebrack" at 50.4,26.2 (1 spawn)
+- Tanaris [440]: sourcerequirement npc 5466 "Coast Strider" at 71,54.8 (14 spawns)
+- Tanaris [440]: sourcerequirement npc 5471 "Dunemaul Ogre" at 39.3,55.5 (53 spawns)
+- Tanaris [440]: sourcerequirement npc 5472 "Dunemaul Enforcer" at 41,57.2 (63 spawns)
+- Tanaris [440]: sourcerequirement npc 5473 "Dunemaul Ogre Mage" at 48.2,64.6 (48 spawns)
+- Tanaris [440]: sourcerequirement npc 5474 "Dunemaul Brute" at 41.2,56.6 (61 spawns)
+- Tanaris [440]: sourcerequirement npc 5475 "Dunemaul Warlock" at 48.2,64.6 (51 spawns)
+- Tanaris [440]: sourcerequirement npc 5615 "Wastewander Rogue" at 58.8,39.2 (45 spawns)
+- Tanaris [440]: sourcerequirement npc 5616 "Wastewander Thief" at 60.8,24.1 (25 spawns)
+- Tanaris [440]: sourcerequirement npc 5617 "Wastewander Shadow Mage" at 66.2,35 (43 spawns)
+- Tanaris [440]: sourcerequirement npc 5618 "Wastewander Bandit" at 60.8,24 (26 spawns)
+- Tanaris [440]: sourcerequirement npc 5623 "Wastewander Assassin" at 66.2,35 (30 spawns)
+- Tanaris [440]: sourcerequirement npc 5645 "Sandfury Hideskinner" at 39,21 (14 spawns)
+- Tanaris [440]: sourcerequirement npc 5646 "Sandfury Axe Thrower" at 39,21 (15 spawns)
+- Tanaris [440]: sourcerequirement npc 5647 "Sandfury Firecaller" at 39,21 (12 spawns)
+- Tanaris [440]: sourcerequirement npc 7805 "Wastewander Scofflaw" at 66.2,35 (3 spawns)
+- Tanaris [440]: sourcerequirement npc 7847 "Caliph Scorpidsting" at 59,39.2 (15 spawns)
+- Tanaris [440]: sourcerequirement npc 7855 "Southsea Pirate" at 73.2,48.3 (25 spawns)
+- Tanaris [440]: sourcerequirement npc 7856 "Southsea Freebooter" at 76,45 (23 spawns)
+- Tanaris [440]: sourcerequirement npc 7857 "Southsea Dock Worker" at 74.6,47.8 (9 spawns)
+- Tanaris [440]: sourcerequirement npc 7858 "Southsea Swashbuckler" at 72.4,46.8 (13 spawns)
+- Tanaris [440]: sourcerequirement npc 7883 "Andre Firebeard" at 73.4,47 (7 spawns)
+- Tanaris [440]: sourcerequirement npc 8199 "Warleader Krazzilak" at 40.2,28.4 (5 spawns)
+- Tanaris [440]: sourcerequirement npc 8200 "Jin'Zallah the Sandbringer" at 42,22.6 (15 spawns)
+- Tanaris [440]: sourcerequirement npc 8201 "Omgorn the Lost" at 39.8,49.7 (87 spawns)
+- Tanaris [440]: sourcerequirement npc 8202 "Cyclok the Mad" at 38.9,53.7 (15 spawns)
+- Tanaris [440]: sourcerequirement npc 8203 "Kregg Keelhaul" at 74.4,47.4 (7 spawns)
+- Tanaris [440]: sourcerequirement npc 12046 "Gor'marok the Ravager" at 41.4,57.8 (3 spawns)
+- Tanaris [440]: sourcerequirement npc 260419 "Slugjaw" at 67.3,24 (5 spawns)
+- Tanaris [440]: sourcerequirement object 4149 "Solid Chest" at 60.7,39.1 (23 spawns)
+- Tanaris [440]: sourcerequirement object 153451 "Solid Chest" at 73.8,48.2 (14 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Completion
+Keep it coming, <name>. Us goblins don't forget that easily!
+ See if you've already completed this by typing:
+ <pre class="tip
+
+XP data: {"name": "War at Sea", "level": 60, "reqlevel": 40}
+
+## Comments (4)
+[+2] 2007-01-15 Allakhazam: Small note, Without any price reduction like being honored, the Strong Flux costs 20silver each,
+  20silver x 360flux = 72 gold, for only the Strong Flux
+[+2] 2006-11-28 Allakhazam: If you are at 0/36000 hated:
+  
+  You will need to do 72 turn ins of 40 mageweave and 4 strong flux to reach: "Hostile"
+  
+  if you are at 0/3000 hostile:
+  
+  You will need to do 6 turn ins of 40 mageweave and 4 strong flux to reach: "Unfriendly"
+  
+  If you are at 0/3000 unfriendly:
+  
+  You will need to do 6 turn ins of 40 mageweave and 4 strong flux to reach: "Neutral"  
+  
+  So in all you will need to do a grand total of 90 turn ins which is:
+  
+  3600 mageweave
+  360 strong flux
+[+5] 2019-10-22 colinstu: [quote]This quest is for people who have farmed (or tryied) Bloodsail Buccanears reputation. As you kill the guards in Booty bay, you also lose rep at the other steamwheedle factions, and Blizzard made some Friendly NPC's without factions outside each of Steamwheedle place, where you can do hand ins of cloths etc.
+  As you hand in, you get 500 rep with Gadgetzan, but lose 500 rep with Bloodsail, so only do this if you've given up, or already got the clothings of Bloodsail.[/quote]
+[+1] 2020-07-21 Sokaero: This quest is started by [url=https://www.wowhead.com/forever/npc=16417/rumsen-fizzlebrack]Rumsen Fizzlebrack[/url], located at coordinates 50, 26, just north of Gadgetzan.

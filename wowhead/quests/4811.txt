@@ -1,0 +1,159 @@
+# Quest 4811: The Red Crystal
+https://www.wowhead.com/forever/quest=4811
+Quick facts: Level: 14 | Requires level 12 | Side: Alliance | Start: Sentinel Glynda Nal'Shea | End: Sentinel Glynda Nal'Shea | Sharable | Difficulty: 12 17 21 | Added in patch 1.13.2 "Classic"
+Series: 1. The Red Crystal 2. As Water Cascades 3. The Fragments Within
+
+## Quest text
+Travel east of Auberdine and look for a large, red crystal along Darkshore's eastern mountain range. Report back what you find to Sentinel Glynda Nal'Shea in Auberdine.
+Explore Zone (1)
+Locate the large, red crystal on Darkshore's eastern mountain range (1)
+
+## Map pins (wowhead)
+- Darkshore [148]: start npc 2930 "Sentinel Glynda Nal'Shea" at 37.6,43.4 (2 spawns)
+- Darkshore [148]: end npc 2930 "Sentinel Glynda Nal'Shea" at 37.6,43.4 (2 spawns)
+- (wowhead: 2 objective(s) not mapped)
+
+## Description
+Hostile moonkin roam in ever increasing numbers to our east. They once were thought to be gentle, almost mystical creatures. While some continue to hold reverence for them, the safety of Auberdine forces me to keep a more realistic view.
+I've received reports that moonkin are being drawn to a large red crystal along Darkshore's eastern mountain range. No one has any idea what that crystal is, or even if it really exists. I want you to locate it over there and report back to me what you find.
+## Progress
+What do you have to report on that red crystal? Does it even really exist?
+## Completion
+So the crystal exists, <name>? Fascinating... anyway, your task has been well executed; good work!
+What exactly is this crystal? This is but a single question in a sea of questions. Another question that comes to mind is why the moonkin would be drawn to this object? Is the crystal benign in nature, or does it hold a more sinister purpose?
+I have many more questions, but we're going to need to examine that crystal closely to get some answers.
+## Rewards
+You will receive:
+6
+## Gains
+Upon completion of this quest you will gain:
+490 experience
+
+50 reputation with Darnassus
+
+XP data: {"name": "The Red Crystal", "level": 14, "reqlevel": 12, "xp": 490, "mult": 1, "xpAtLevel": [14, 490], "gain": 490}
+
+## Comments (52)
+[+69] 2006-11-10 5969: The red crystal is due east of Auberdine, along the eastern mountain border at 47,48.  You may see a large number of Raging Moonkin near it.
+[+6] 2007-04-19 Flitzy: The raging moonkin seemed to be chained together (or have a large aggro range). You might get one or two extras, when you try and pull one individually. Otherwise, you can just run by it to complete.
+[+16] 2005-10-13 Thottbot: It's due east of Auberdine.&nbsp; All the way to the mountains.&nbsp; And just a smige south.
+[+12] 2005-10-13 Thottbot: To find out my position on the map I use this simple macro:
+  
+  /script local posX,posY=GetPlayerMapPosition("player");
+  /script posX=posX*100;posY=posY*100;
+  /script message("x="..posX.." y="..posY);
+  
+  or
+  
+  /script local posX,posY=GetPlayerMapPosition("player");
+  /script posX=posX*100;posY=posY*100;
+  /script SendChatMessage("x="..posX.." y="..posY);
+  
+  Cya
+[+1] 2005-11-19 Thottbot: If you still have problem about coodinations, then let me know.. I will guide you.. You need a mod, there are pretty lot of them, and that easy to install..
+[+6] 2005-12-25 Thottbot: 47,49
+[+30] 2005-12-25 Thottbot: 47;48
+    > [+34] 2006-04-14 Thottbot: 47,48 when i stand right next to it.
+[+2] 2006-01-31 Thottbot: no need cord on this one just go east out in the woods.. u get to a broad road thats lead u to the crystal.. the crystal is on a cliff... little hard to see ..but its there
+[+4] 2006-01-31 Thottbot: yep go straight east from the "E" on auberdinE (and a little south)and u will see it on a cliff near a congrigation of moonkin - HAVE FUN!
+[+5] 2006-03-08 Thottbot: 46,48 you have to look up because it's on the hill
+[+2] 2006-04-14 Thottbot: exactly at x=47,3 y=48,7
+[+6] 2006-04-14 Thottbot: Yes the Red Crytal is on loc 47.48
+  Right east of the cross in auberdine
+[+2] 2006-05-20 Thottbot: Why does everybody repeat those coordinates all the time for 1000 times. yes we know it's there!
+[+4] 2006-08-01 Thottbot: I hearthed away from the red crystal [b]without[/b] failing the quest. I do not know about dying - the mobs are relatively easy to pull, but as I did this at a low level the regen was somewhat time consuming (hence the hearthstone).
+[+3] 2006-08-01 Thottbot: yo thanks 4 that screeen shot
+[+1] 2006-09-07 Thottbot: I'm a newbie-- so for everyone that went to the correct coordinates and still cannot find it ... LOOK UP (the red crystal is on top of a stone) HTH
+[+3] 2006-10-13 Thottbot: 47,48
+[+3] 2006-10-13 Thottbot: 47,48
+[+2] 2006-12-25 Thottbot: The actual cords are 47,48 in Darkshore on the mountain. Bunch of Moonkin around the base of it.
+[+1] 2006-12-25 Thottbot: Easiest way to find the red crystal is locate the moonkin camp....the crystal is directly behind it on the mountain side.Ta daa! quest complete.
+[+3] 2006-12-25 Thottbot: Quest: The Red Crystal
+  OK, the lady who gives you this quest is in Auberdine and she standes by the bridge as you come out of the inn. 
+  To find The Red Crystal, run along the montain range east of Auberdine.
+  Quest: As Water Cascades 
+  The moonwell is right by the lady who gives you this quest. Step into the water, right click on the tube she gives you.
+  Go back to the Red Crystal, mouse over it. It will say "Mysterious Red Crystal" with a little gold gear thingy. NOTHING IS GOING TO JUMP AT YOU, unfourtanetly the quest implies this.
+  Quest: The Fragments Within
+  Run back, choose quest reward, and you are done!
+  
+  Cosmos: 
+  Sentinel Glynda Nal'Shea: 37,43
+  The Red Crystal: 47,48
+  Moonwell: 37,44
+    > [+1] 2007-01-31 Thottbot: actually the quest described is the one after the red crystal, the sequel.
+    >   
+    >   But good to know.
+    >   
+    >   Sean
+[+2] 2007-01-31 Thottbot: Finding the crystal was a pain. Got to the Moonkin camp but for some reason, headed the opposite way. Didn't work so headed back. Walked out a bit from the hills near the moonkin camp and saw the crystal. Pulled and killed what I had to than did a wide walk to get to it without killing more than I had to.
+[+3] 2007-01-31 Thottbot: The red crystal is a the top of the mountain, second peak/bump from the south. The south is one of the best ways to approach it, it looks unclimbable from the north (going south). The area have these special white critters, about 6 to 8 of them. You can pull most of them off, but there will be at least one contest of 2 of them vs you and yours, so make sure you can handle that. Lvl about 12, but very sturdy.
+  
+  Sean
+[+2] 2007-03-08 Thottbot: Its just on the mountain range 47,49 just above the moonkins you just walk up to it and its complete easiest 6s you'll ever get.
+[+2] 2007-03-08 Thottbot: can't find it with coords 48.48 can you help me with better directions
+[+1] 2006-04-29 Allakhazam: Found the crystal at [Blue]47,48[/Blue] surrounded by some raging moonkins, levels 12-13. VERY easy to spot!
+[-13] 2004-12-01 Allakhazam: OMG, the start o this quest is so ez. You guyz r tyin to make it too hard. Run East from Auberdine, right through the moonkins, tag the crystal as you circle around it an run your lil train around in a half circle (but not back through them) back to Auberdine... Part one done... fini, thanx for comin out!
+[+1] 2004-12-28 Allakhazam: What is the command to enter coordinates? How do I use "location 47, 48 on the map using cosmos UI"?
+[+1] 2006-11-17 Allakhazam: i know this is a newb question but how do u know the coordinates in-game?
+[+1] 2006-08-20 Allakhazam: 47.48
+[+1] 2007-02-24 Allakhazam: Thanks, this really helped!
+[+47] 2004-12-02 Allakhazam: If you use the in-game map, this crystal is up on a hill that is due east of the lower leg of the letter  "E" in Auberdine. 
+  
+  Approach from the north side so you can get up the hill.
+    > [+0] 2019-06-17 Shailence: Perf. THanks a lot :)
+[-1] 2004-12-20 Allakhazam: location 47, 48 on the map using cosmos UI
+[+3] 2004-11-18 Allakhazam: The red crystal is almost straight east from Auberdine.  It is surrounded by several raging moonkin, levels 13-14.  These guys have a small aggro range but a HUGE assist range, so be prepared for adds.  After one corpse run, I did manage to slip through their pathing using shadowmeld (NE Druid) and avoid a big fight.
+[+1] 2007-02-19 Allakhazam: Please, please, please, 
+  
+  
+  Somebody give me a link too a coordinate mod that works. Ive been too so many, and its either been an error too stop the download, or some complicated zip function that must be done too get it too work.
+  
+  So just any straightforward X,Y coordinate mod, ive heared they make quests far easier. Any help is appreciated.
+    > [+0] 2007-03-18 Allakhazam: You can always make a macro.
+    >   
+    >   /macro then click on 'new'.  Name it and give it a cute picture.
+    >   
+    >   Then use this code:
+    >   
+    >   [pre]/script px,py=GetPlayerMapPosition("player")
+    >   /script DEFAULT_CHAT_FRAME:AddMessage(format("[ %s ] %i , %i",GetZoneText(),px*100,py*100));[/pre] 
+    >   
+    >   When you hit the macro button it will give you xx,yy location in the chat box.
+    >   
+    >   As for an add-on I used [url=http://ui.worldofwar.net/ui.php?id=4118]Apatic Mini Coods[/url].  It appears right under the mini maps and gives you loc in xx.x,yy.y format.  
+    >   
+    >   May be a little late in posting, but I am sure future people will be looking f
+[-9] 2004-11-29 Allakhazam: I never found it on the Mountain. is it in a Moonkin cave
+  [b]I never found it on the Mountain. is it in a Moonkin cave
+  [/b]
+[+3] 2004-11-30 Allakhazam: No, it's NOT in a Moonkin cave. It's up on a rock almost straight east (and a tish south)of Auberdine.
+[+1] 2007-03-02 Allakhazam: Thanks, that picture helped a lot
+[+0] 2006-03-15 Allakhazam: +50 Rep with Darnassus and 490 exp at level 14.
+  
+  I should have done this earlier, but I wasn't really focused on this quest. You have to avoid the moonkin, but it's really not that difficult. :D Just weave through or around them and climb up a little hill...you should see it (past all the moonkin caves).
+[+1] 2005-04-15 Allakhazam: Actually it's 47,48 for Location.  Don't worry, even I had trouble with this one just locating it, but to my surprise I did find out it was close to sea level  ground.  It's just up on a ledge
+[+8] 2005-02-18 Allakhazam: I completed this quest at level 12 and got 490 XP and a "slight increase" with my Darnassus reputation.
+[+1] 2006-02-26 Allakhazam: To get to the crystal, go off the trail East of Auberdine. Keep going South through the woods until you see a cave near a bunch of Moonkins. Go East towards the cave and when you're above the entrance to the cave on the rocks, look to the North and up. You'll see it through a bunch of trees. Below it are 3 or 4 Raging Moonkins so be careful. You have to get fairly close to the crystal to complete the quest.
+[+1] 2004-12-06 Allakhazam: I think Cyani's post helped me the most but I still ended up wandering and dying twice. =)
+  
+  The problem for me is that it wasn't in the valley atop the numerous hills that you come across. The crystal is all the way against the mountains -- the dividing range that prevents your from entering the zone to the east. And the raging Moonkin are all over the place. While Chaoss suggested training it didn't work that well for me. I was level 13 and the Moonkins stunned me. As soon as I was slow, I was toast. Fun times!
+[+1] 2005-07-30 Allakhazam: Its up on the Hill, i suggest going southa  bit, heading back to the mountain so you don't have to kill all the moonkin, and snake north along the mountiains
+[+1] 2005-09-16 Allakhazam: i can not find the red crystal have climb around
+  the holl mountin
+  can anyone help me
+[+1] 2005-03-30 Allakhazam: It is possible to get to the crystal and avoid the moonkin all together. Start somewhat north (probably about a third to half way to Bashal'Aran) of the crystal along the mountains (you will have to run past beasts to get there, but it should be easy to avoid most if not all of them). If you stay in the hills, you should be able to work your way back south to the crystal. You have to have the timing right to get up there without attracting any attention, but I managed to do it for all portions of the quest. If you're in a hurry and don't want to mess with the moonkins, this is an easy and quick way to complete the quest.
+[-1] 2006-07-08 Allakhazam: yea easy to go around..IM gonna do this at lv 13
+  
+  Im goona go try if you dont hear from me again that means I made it ok! thx all.
+[+1] 2007-04-02 Allakhazam: Cords are 47.48
+    > [+0] 2007-05-10 Allakhazam: did someone know how to  put the little thing like in the top where is said your position and all the stuff like the position is 45-67
+[+1] 2006-08-20 Allakhazam: 47.48
+[+1] 2007-02-15 Allakhazam: Went almost straight west of Auberdine and saw bunch of Moonkins on mountain, they surround it. They have surprisingly samll aggro distance, so I did not even disturb ONE on this quest and the next one. Just creep to it from the south, or kill them all, same thing.
+[+1] 2019-08-12 Boxofbeer: To complete the quest you need to locate [b]Red Crystal[/b] and get close to it to count the task.
+  So, as the description says you need to travel east of Auberdine, there's an area full of moonkins.
+  Crystal is located on a cliff where are lots of grey moonkins spawned. Get on the cliff, but beware to pull mobs.
+  [quote][b]The Red Crystal[/b] location coordinates are [b]47 48[/b][/quote]
+  [b][quest=4811][/b] - www.youtube.com/watch?v=7SXnFrcfXWU
+    > [+1] 2020-01-04 Gymlea: You can [i]avoid[/i] the Moonkin by going south, then turning east all the way to the mountains. Travel north as far up the slope of the mountains as you can, and none of the Moonkin will [i]agro[/i] you.
+[+5] 2020-02-26 PingoZingo: The large red crystal (person-sized) is behinde a tree, on a small hill top, at the root of the mountain, straight east from the "E" on auberdinE.

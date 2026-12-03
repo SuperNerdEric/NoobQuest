@@ -1,0 +1,94 @@
+# Quest 79366: Heed My Call
+https://www.wowhead.com/forever/quest=79366
+Quick facts: Level: 40 | Requires level 30 | Type: Elite | Side: Horde | Class: Shaman | Start: Rau Cliffrunner | Start:Prate Cloudseer | End: Rau Cliffrunner | Not sharable | Difficulty: 30 36 38 43 49 | Added in patch 1.60.1
+Series: 1. Elemental Aid 2. Eyes on the Sky 3. Storm, Earth, and Fire 4. Heed My Call 5. The Tempest's Weapons
+
+## Quest text
+Use the Twisted Totems to put an end to the quilboar ritual.
+Eye of the Tempest (1)
+Corrupted Totems (Provided) (1)
+
+## Map pins (wowhead)
+- Thousand Needles [400]: start npc 4722 "Rau Cliffrunner" at 46,51.6 (2 spawns)
+- Thousand Needles [400]: start npc 5905 "Prate Cloudseer" at 53.6,42.8 (3 spawns)
+- Thousand Needles [400]: end npc 4722 "Rau Cliffrunner" at 46,51.6 (2 spawns)
+- Thousand Needles [400]: sourcerequirement npc 216474 "Ravaging Tempest" at 36.7,38.8 (10 spawns)
+
+## Description
+Now that you have the twisted totems, we must wield them to summon forth the corrupted elementals the quilboar are calling upon. Defeat them to cleanse these lands and put an end to the Razormane's abominable ritual then report back to Rau Cliffrunner with your success.
+You should begin your clensing at the steam pools to the west. That area is rich with each of the elements. But be careful, <name>. The quilboar will not sit idly while you interrupt their plans.
+## Progress
+Have you any news of the storm?
+## Completion
+The rumbling ground fell silent and in my heart I knew you had saved us. You have our gratitude, <name>. You do your Earthen Ring proud.
+## Rewards
+You will be able to choose one of these rewards:
+Item #212994
+Item #212996
+Item #212997
+You will also receive:
+50
+## Gains
+Upon completion of this quest you will gain:
+3,150 experience
+
+XP data: {"name": "Heed My Call", "level": 40, "reqlevel": 30, "xp": 3150, "mult": 1, "xpAtLevel": [40, 3150], "gain": 3150}
+
+## Comments (10)
+[+0] 2026-10-04 Temperyy: Killing the Final Boss does NOT grant the quest reward to multiple shamans with the same quest at the moment.
+    > [+15] 2026-10-09 wowheadzoly: Today everyone could loot it. Fixed*
+[+18] 2026-11-08 Ejia: I couldn't find any information about this quest and finally signed up for an account just to post some info.
+  
+  [ol]
+  [li]You have to go to the steam pools northwest of Freewind Post.[/li]
+  [li]There's a summoning circle in which you use Corrupted Totems, which has a 10-minute cooldown.[/li]
+  [li]Four waves of elementals spawn. Each has a different element ([npc=278383], [npc=278382], [npc=278388], and [npc=278384], although I don't recall the order). Two spawn at a time. I think they're all level 38. [/li]
+  [li]In the final wave, an elite quillboar and [npc=216474] spawn. Both are level 40.[/li]
+  [/ol]
+  
+  [b]Make sure to kill the water elemental near the summoning circle![/b] I tried soloing this at level 34, which I'm pretty sure was impossible. The waves of elementals spawn regardless of whether you kill them (possibly a bug that will eventually be patched). On the final wave, I killed the quillboar on my own, but the water elemental was too strong, so I kited it to Freewind. There was enough foot traffic that several people helped out, but despite killing the elemental while tagged to me, it dropped nothing. I had spent 9m58s doing this, so it's possible that it's a timing issue, but I suspect it was distance.
+  
+  Later, a lv. 37 shaman joined me and we easily took down each wave without moving too far from the summoning circle.
+  
+  So, in conclusion:
+  
+  [ul]
+  [li]Do this with one other person closer to level 40.[/li]
+  [li]Don't move too far from the summoning circle.[/li]
+  [/ul]
+    > [+2] 2026-11-09 Kenru: I solo'd at 40 with stoneclaw and conservative use of mana on just stormstrike and lightning shield. The final water elemental is easy enough to control with earth shock and grounding. The quillboar will try to heal at low health as well.
+    > [+1] 2026-11-14 Gonga: You can kill the Tempest in the road right by the circle. I unintentionally cheesed the encounter in a similar way at level 38. After 10 minutes looking for help, I tried to solo and died. Upon res I realized the encounter was still progressing. I pulled the Tempest away from all the other spawned elementals into the road and the Quillboar came with him (I may have hit the boar tho, I'm not sure that they are linked). I killed the boar no problem, then people in the road helped me kill the elemental.
+[+6] 2026-11-14 Stemanimium: FYI
+  
+  Multiple shaman can start this event even if one has already started it. So you can end up with multiple waves of every elemental, and your summon can be tagged by someone else. And the quest item has a 10 minute cooldown. 
+  
+  So be cool to one another my shaman brothers.
+    > [+0] 2026-11-15 solisolisoli: All shaman quests can be stolen by other shamans, it's !@#$ty design. Had someone steal my call to water elemental.
+[-3] 2026-11-14 Alexktoumaral: I've killed it solo on 33 lvl! But there is a magical trick how i killed it
+  Of course you can't rely on someone, why should they help you? Only if you in the Guild
+  So what to do? There is a bug that just spawns elementals that you don't have to kill or do smth with them, they just skipped in some amount of time and agro on other people around circle. So after 2 waves as i understand (i saw only fire elementals, that i couldn't kill, and storm elementals, they was easier) spawns quillboar 38 lvl and final Elemental with 40 lvl with like 4000+ health
+  The hardest task is to kill final quillboar AND elemental. Thing is - their agro stays for anyone for too long. So when they agro both to someone you have like 1 - 1.5 mins to kill quillboar because, of course, it's like 2 times weaker then elemental (it has 2700 health). After you have to use all your skill to defeat elemental, it is hard, i had like really good gear for my lvl and world buff + elixirs and health potion. But in the end i killed it and survive with like 25% hp (also while we fighting spawned 1 water elemental). 
+  So tactic is to use this agro bug to kill them separately, otherwise, of course, you don't stand a chance even in 35-36 lvl. Or you can call someone, i guess it is better to kill them in group of 3, their not so tough, just high lvl
+  Also final Elemental casts knockback that deal like 500-600 damage, you can avoid it, it can fast kill you
+  Good luck!
+[+1] 2026-11-14 Tommyjw: Two of us lvl 35's managed to do this pretty easily. Just mixed up totems, healed when other had aggro etc. Find a friend and even at low lvl is possible.
+[+1] 2026-11-15 skloob: not sure if this is new, but I was able to invite a shaman who already started the event and we both got the eye at the end.
+[+3] 2026-11-16 TuxionGlant: The summoning circle will appear south-east of the pool.
+  A wave of each elements (lvl 38 none elites) will spawn and eventually a wave of two elites in the very end.
+[+3] 2026-11-19 Rimlav: As of now you can just ignore 4 first elemental waves, they'll despawn after a minute or so
+  You only need to kill and loot final Elite elemental, its doable solo, but it will not be easy
+[+3] 2026-11-23 Ovez: It is a blue rune on the floor, southeast of the water pools in Thousand Needles. I submitted a Screenshot of the rune.
+[+1] 2026-12-02 Zhenocnra: The quest occurs near the blue summon circle in Thousand Needles at 36, 39 near the steam pool area. It's recommended you have at least one high level healing potion available to use just in case. This is also a great time to use a [url=https://www.wowhead.com/forever/item=216619/student-fodder]Student Fodder[/url] if you still have one.
+  
+  Here is a video I recorded as I did this quest: https://www.youtube.com/watch?v=arG45zosjL4
+  Yeah, it's kind of messy because it was my first and only attempt. Definitely doable as a level 36 enhancement shaman either way.
+  
+  1.) Clear the two nearby Scalding Elementals near the blue summon circle. Summon your Frost Resistance Totem and Healing Stream Totem south of the nearby stone pillar.
+  2.) Start the encounter by using the [url=https://www.wowhead.com/forever/item=268582/corrupted-totems]Corrupted Totems[/url] at the blue summon circle. 
+  3.) Run away immediately from the summon circle to south of the nearby stone pillar where you put your two totems at. You want to avoid aggro'ing the elementals as they spawn from different directions.
+  4.) Let the 4 elemental waves spawn and then despawn. They despawn after about ~15 seconds. If you aggro'd them, at least kill them away from the small path that leads up to the blue summon circle.
+  5.) As soon as the air/wind elementals despawn, summon your Grounding Totem to get the cooldown counter going.
+  6.) Immediately pull [url=https://www.wowhead.com/forever/npc=216463/ailgrha-splittusk]Ailgrha Splittusk <Mother of Storms>[/url] as she spawns and burn her down. She is a healer so she needs to die first.
+  7.) [url=https://www.wowhead.com/forever/npc=216474/ravaging-tempest]Ravaging Tempest[/url] will spawn almost immediately after Ailgrha spawns. If it aggros you as you are killing Ailgrha, use your Stoneclaw Totem to distract the Ravaging Tempest. It'll buy you a few seconds.
+  8.) Burn Ailgrha ASAP and interrupt her heals. Ravaging Tempest will use [url=https://www.wowhead.com/forever/spell=11538/frostbolt]Frostbolt[/url], [url=https://www.wowhead.com/forever/spell=10987/geyser]Geyser[/url], and [url=https://www.wowhead.com/forever/spell=433254/torrential-burst]Torrential Burst[/url] as you try to burn Ailgrha. Torrential Burst and Geyser are both knockbacks so be careful you don't get knocked back somewhere you don't want to go (like into other mobs nearby). You want to keep Grounding Totem up as much as possible to catch the Frostbolts. When you get knocked back by the Ravaging Tempest, use that time to heal yourself as they both run back to you to melee/spell cast.
+  9.) Once Ailgrha is dead, burn Ravaging Tempest. Heal yourself if needed and/or when Ravaging Tempest is already casting a spell to take advantage of no knockback during spell casting a heal.

@@ -1,0 +1,230 @@
+# Quest 4484: Libram of Voracity
+https://www.wowhead.com/forever/quest=4484
+Quick facts: Level: 55 | Requires level 50 | Side: Both | Start: Mathredis Firestar | End: Mathredis Firestar | Repeatable | Sharable | Difficulty: 50 51 53 58 66 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+## Progress
+Do not waste my time, <race>. Give me what I require. Thirty gold and the components.
+Black Diamond (1)
+Libram of Voracity (1)
+4
+Whipper Root Tuber (4)
+4
+Crystal Force (4)
+Required money: 30 (1)
+
+## Map pins (wowhead)
+- Burning Steppes [46]: start npc 9836 "Mathredis Firestar" at 65,23.6 (2 spawns)
+- Burning Steppes [46]: end npc 9836 "Mathredis Firestar" at 65,23.6 (2 spawns)
+- Burning Steppes [46]: sourcerequirement npc 7026 "Blackrock Sorcerer" at 43,36.8 (64 spawns)
+- Burning Steppes [46]: sourcerequirement npc 7033 "Firegut Ogre" at 77.2,47.4 (106 spawns)
+- Burning Steppes [46]: sourcerequirement npc 7034 "Firegut Ogre Mage" at 77.2,47.4 (123 spawns)
+- Burning Steppes [46]: sourcerequirement npc 9044 "Scarshield Sentry" at 33.2,26.7 (14 spawns)
+- Burning Steppes [46]: sourcerequirement npc 203138 "Anvilrage Overseer" at 25.6,21.6 (14 spawns)
+- (wowhead: 2 objective(s) not mapped)
+
+## Completion
+My head throbs... The energies of the vast expanses that makes up our universe... ARGGH!
+<Mathredis looks pained.>
+Take what you desire and leave!
+## Rewards
+You will be able to choose one of these rewards:
+Lesser Arcanum of Voracity
+Lesser Arcanum of Voracity
+Lesser Arcanum of Voracity
+Lesser Arcanum of Voracity
+Lesser Arcanum of Voracity
+ See if you've already completed this by typing:
+ <pre class="tip
+
+XP data: {"name": "Libram of Voracity", "level": 55, "reqlevel": 50}
+
+## Comments (41)
+[+10] 2006-10-24 jason: This is actually quite useful for a paladin.  Consider what the +8 Int does for us.  First, +8 Int.  Assuming at 60 the paladin formula for spell crit is:
+  
+  [INT/29.5?]%
+  
+  This gives us .27% crit chance for 8 Int.
+  
+  Now, also assume that paladins have Divine Intellect, and Blessing of Kings, that increases the 8 int to about 9.6 (or 9.68, however, they do the math) int.  Assuming they round up, that's 10 int.
+  
+  Compare this to the ZG enchant, which give us 10 Stamina, 24 healing, and 7 defense.  Assuming at this point that defense is all but useless for a current end-game raiding paladin, it comes down to +healing and stamina and more mana and spell crit.
+  
+  With two enchants, you have the following totals:
+  
+  ZG: 48 +healing, 200 health
+  LIbram: 20 Int (assuming BoK and DI talent), which gives us .54% spell crit, ~300 mana
+  
+  Considering the limited number of ZG enchants you can get these days, +8 int doesn't look that bad.
+    > [+0] 2006-11-10 Wedmark: Isn't it 59.5int = 1% spell crit as for all casters?
+    > [+13] 2006-12-02 3518: No, spell crit is based on class.  These numbers are approximately correct for Paladins, and 59.5 is correct for Mages and Shamans.    The Int to Spellcrit ratio for all level 60 casters except paladins was confirmed by Tseric.  information for paladins comes from empirical testing.  A summary of a good test (and all Tseric's released numbers) can be read here: http://www.wowwiki.com/Talshuler%27s_Int_Research
+[+79] 2007-04-17 Thottbot: OK so here's how it goes
+  
+  1) get a Libram of Voracity drop (or easy to pick up from AH)
+  2) Wipper roots are from the felwood gatherer chain - druid in Felwood gives the quest out - great details here on Thott
+  3) Crystal Force - use pylons in Ungoro to convert Blue & green crystals to Crystal Force
+  4) Black diamonds are drops / AH items again
+  
+  gather all mats and take to the NPC in north of Burnning Stepes - he gives out the libram. It works like an enchant so use on your own gear or on others via the 'will not be traded' slot
+  
+  Sold plenty for good gold 65 - 95 is going rate on Doomhammer
+[+3] 2007-05-02 Thottbot: soo say if u do the quest and u put the enchant on a a helm peice will the helm be bind to u or can u trade it to another character, after the enchant is on?
+[+2] 2007-05-02 Thottbot: Applying the enchant, does not bind the item to you.&nbsp; You can even enchant through the Trade window.&nbsp; Unlike the Clefthide Leg Armor (cannot be done thru the Trade window).
+[+2] 2007-05-14 Thottbot: why dont i see more rogue and hunter twinks with +8 agi to head? is there a problem with that?
+[+2] 2007-05-20 Thottbot: is this quest repeatable or not?
+  
+  plz post!&nbsp; TY :)
+[+30] 2007-05-20 Thottbot: Yes.. This quest IS repeatable..
+  
+  You are able to get +8 anystat at both leg and head item
+  
+  And... It IS possible to enchant it on a twinks item :)
+  
+  Just make the quest on another char, and do the enchant via the trade screen :P
+[+2] 2005-09-22 Allakhazam: I slapped the +8 agility on my helm of narv and its a mighty fine hunter helm.
+    > [+21] 2005-11-18 Allakhazam: [quote]I slapped the +8 agility on my helm of narv and its a mighty fine hunter helm.[/quote]A serious waste of gold compared to the quest helm from West Dire Maul ;)
+    > [+5] 2006-01-06 Allakhazam: unless you get the helm for free like I did :)  but not going to do the enchant, jsut going to save up for ZG enchants when I get my DS helm and legs =D
+[+2] 2006-07-17 Allakhazam: I will be putting these on my DPS leggings, for the added crit on a 60 warrior. I put Rapidity on my lionheart helm...
+  
+  The enchant you choose should depend on what you are using said piece of armor for... if you are tanking in a lionheart helm.. you are probably a moron, unless you have no other helms. 
+  
+  I put +100 health on my might helm and I will be putting +100 health on my might leggings.
+  
+  I put +20 fr on my Dark iron legs and helm... 
+  
+  Like I said, dpends on what you use the armor for. Seems to make little sense to put +100 health on a lionheart helm unless you are low on HP and primarily PvP... 
+  
+  Because if you are a DPS warrior in PvE, you should rarely take damage, so the added health won't help nearly as much as the added chance to crit or increased attack speed.
+    > [+1] 2006-10-12 Allakhazam: zg enchant !
+[+2] 2007-01-31 Allakhazam: can you have these enchant on a lvl 19 twink item?
+  
+  plz answer me!
+    > [+1] 2007-02-11 Allakhazam: yes you can.  you have to get a higher level to run the quests (Im assuming you have a main if you have a twink) then enchant them to the twink item via trade window.
+    > [+0] 2007-03-14 Allakhazam: but you gota get someone else to run the quests for you if your a twink unless you have 2 accounts =/ cause you cant log your main and your twink at the same time if theyr on the same account so you wont be able to enchant the item if its already binded to your twink
+    > [+0] 2007-03-16 Allakhazam: Yes you can, but you have to get a friend grind the mats for you. He also have to enchant you once the stuff's gathered.
+    > [+1] 2007-04-11 Allakhazam: not necessarily- lvl 19 twink helmets are typically non-binding.  if that's the case, you can get the mats yourself and just have your twink lend you the helmet to put them on.
+    >   
+    >   [i][small]Edited, Apr 11th 2007  1:26pm by boknizzle[/small][/i]
+    > [-2] 2007-05-01 Allakhazam: At 19 best headpiece is Lucky Fishing Hat or Bloodsail Admiral's Hat. Which are both BoP
+[+7] 2005-04-25 Allakhazam: I have the Libram, but how is the quest initiated?
+[+2] 2006-03-02 Allakhazam: i just stuck a +8 Agi on my Eldritch Reinforced Legplates ftw, evens up the rest of the stats, so there's a good thing for a warrior :)
+[+2] 2006-07-26 Allakhazam: I wonder what servers you guys are playing on where a Black Diamond is costing you 30+ gold!  I play on 6 different servers (mostly RP and RPPvP) and have stacks of Black Diamonds that I can't sell to save my life.  They sell for about 16 silver when they do sell and there are usually about 20 entries in the auction house to compete with me.  On a lucky day I can sell one for 25 silver, but that is unusual.  I've been trying to sell these things for almost a month now every day.  I thought maybe you all misunderstood the quest and assumed it meant Pristine Black Diamond (which it doesn't) and even they are selling on my servers for only 4-10 gold each.  Just wanted to let those of you know who are trying to get these things for the quest that there is hope out there on some servers.
+    > [+0] 2006-08-03 Allakhazam: That was before the patch where they increased the droprate of the Black Diamonds just like they once did with the Pristine ones. Black Diamonds used to be 20-30g on my server, now you can get them for a gold or even less.
+    >   
+    >   [i][small]Edited, Aug  3rd  2006 at  5:53pm EDT by Kalhas[/small][/i]
+[+2] 2006-11-23 Allakhazam: are the lesser arcanum of... BOP? also can u use them on low level gear and then send the low level gear to ur twink?
+[+2] 2006-08-02 Allakhazam: on Kul Tiras, i bought the tome 80s, and a pair of diamonds 10s each. now i just need the root and the crystal.
+[+2] 2006-07-04 Allakhazam: he is located at 65-23 hes a blood elf and the quest is repeatable i love it
+[+2] 2006-11-23 Allakhazam: making a twink and was wondering, are the lesser arcanum of... BOP? and can u apply them to low lvl stuff and send em 2 ur twinks? or is it like the zandalar thing that when u apply to an item, the item binds on u?
+[+2] 2007-03-17 Allakhazam: this is just easy, did the quest in about 1 hour, woulda been less if i hadnt had to fly across the continent twice
+[+2] 2005-03-29 Allakhazam: u only need 10 green and 10 blue. the eastern pylon gives u 6 crystal force for 10 each.
+[+2] 2005-06-27 Allakhazam: you can actually sell theese just trade they give you money and put the item in not to be traded then you add the enchant on them then done. Don't know if it work but my mate tryed it and said it worked.
+[+2] 2005-07-24 Allakhazam: heeh on my server it sells for 8 to 15 gold. in fact I have seen them much lower =)
+[-19] 2005-08-06 Allakhazam: So if the item to create an enchantment gem is in the game why can't enchanters make these!
+[+48] 2005-01-31 Allakhazam: You have to take this to the Blood Elf at Flame Crest, Burning Steppes along with: 
+  
+  - 30 gold 
+  - a Black Diamond (found in BRD) 
+  - 4 Whipper Root Tubers (found in Felwood, but can only be collected after the plant is cleansed with a Cenarion Salve) 
+  - 4 Crystal Force (found in Un'Goro Crater, you can create these from 10 green and 10 blue power crystals at the Eastern Pylon) 
+  
+  As a reward you can choose from items that can permanently enchant your head/legs item with 8 to str/agi/sta/int/spi.
+    > [+5] 2020-01-04 silyar: Each Quest turn-in (of 2x 10 crystals) gives you 6 Crystal Force, more than enough for one libram.
+[+3] 2006-03-31 Allakhazam: A warrior putting 8 agi over 8 str is a fool. Plain and simple.
+    > [-1] 2006-06-09 Allakhazam: [quote]A warrior putting 8 agi over 8 str is a fool. Plain and simple.[/quote]
+    >   anyone saying that doesn't understand what agility and strength do for warriors.
+    >   
+    >   8 agility gives a level 60 warrior +0.4% crit, +0.4% dodge, and 16 armor.
+    >   
+    >   8 strength gives a level 60 warrior 16 attack power and increases their block value by 0.4.
+    >   
+    >   16 attack power is 1.14 DPS. if you do 220 DPS then 0.4% crit is the same as +1.14 DPS (if you do more DPS then +0.4% crit is better). +0.4% dodge and 16 armor do much more for damage reduction than +0.4 block value, and you get that bonus to dodge and armor whether you'
+    > [+0] 2006-07-05 Allakhazam: [quote=Ziggirogue]A warrior putting 8 agi over 8 str is a fool. Plain and simple.[/quote]
+    >   
+    >   Plainly and simply put, that is one of the most moronic and ignorant statements I've seen today.  Which is saying a lot.
+    >   
+    >   [quote=rrm]anyone saying that doesn't understand what agility and strength do for warriors.[/quote]
+    >   
+    >   Hear, hear.
+    >   
+    >   [quote=rrm]8 strength may, in some cases, give you more damage. 8 agility is way better defensively and is potentially better offensively. 8 agility is also better defensively than a core armor kit unless you're really lacking defense skill.[/quote]
+    >   
+    >   Regardless of any incr
+    > [+2] 2007-01-15 Allakhazam: [quote=rrm][quote]A warrior putting 8 agi over 8 str is a fool. Plain and simple.[/quote]
+    >   anyone saying that doesn't understand what agility and strength do for warriors.
+    >   
+    >   8 agility gives a level 60 warrior +0.4% crit, +0.4% dodge, and 16 armor.
+    >   
+    >   8 strength gives a level 60 warrior 16 attack power and increases their block value by 0.4.
+    >   
+    >   16 attack power is 1.14 DPS. if you do 220 DPS then 0.4% crit is the same as +1.14 DPS (if you do more DPS then +0.4% crit is better). +0.4% dodge and 16 armor do much more for damage reduction than +0.4 block value, and you get that bonus to dodge and armor w
+[+2] 2005-05-03 Allakhazam: Once you get the Arcanums, can you sell those or are they soulbound?
+    > [+0] 2005-05-19 Allakhazam: they're quest items, so no.
+    > [+1] 2006-04-18 Allakhazam: yes, you can sell them. it works like a normal enchant, just trade-willnotbetraded-and enchant his item
+[+2] 2005-09-15 Allakhazam: how do u use the pylons in un'goro to get the crystal forces? i'm so inept.
+    > [+17] 2005-09-21 Allakhazam: in the refuge camp in the back of the cave is a goblin npc that will send you on quests for the pylons at the end of the chain you receive a book, the book tells you the combinations of crystals for each pylon (each pylon requires 10 crystals of 2 different types) and each pylon has a different reward.  I think if you examine the pylons they may also tell you the colors needed but I'm not sure, havent done it in a while.  Either way that chain and these items are some of the easiest ingredients to get for the librams.  No mobs to fight off and no money needs to be spent.
+[+2] 2005-10-04 Allakhazam: 16 str for feral druid in 1.8 will be 19-20 str depending on how bliz does the math... cheaper than the +15 str enchant, if you can get the librams cheaply.
+[+2] 2005-04-20 Allakhazam: Can anybody tell me if this is only selfenchant or can you enchant this to other people too?
+[+2] 2005-09-10 Allakhazam: This libram in Perenolde sells for only 1g, i bought mine for 1g so this is totally worth it. Only thing hard about it was the whipper Root Tuber
+[+2] 2006-06-09 Allakhazam: Voracity = 40-50g
+  Black diamond = never less than 80g
+  and ofc the 30g fee for the quest guy... dang this one is expensive
+[-2] 2005-11-04 Allakhazam: Lionheart Helmet + 8 agility :)
+    > [+0] 2006-01-09 Allakhazam: depends on what your doing :P
+    >   
+    >   PvP get Hoer with 100hp, PvE get lionheart with 8agi
+    > [+6] 2006-01-23 Allakhazam: Or PvE damagedealing. Believe it or not, but 31/5/15 is a viable choise in MC and BWL and probably beyond. Warriors aren't just for tanking. I'd say any given raid group would do best with a couple of def specs and a couple of offensive specced, since there a lot of fight where you need many warriors, but where they don't have to be defencive to do the tank-job. On the other hand, dragging around 5 defencive warriors in a fight where you only need 1 seriously gimps the raids DPS output, which is equaly important in a lot of fights.
+    >   
+    >   Versatile warriors FTW.
+    > [+0] 2006-02-17 Allakhazam: QFT
+    >   My warrior is 32/0/19, and is the MT for the guild.  I tank MC Lucy-Domo just fine (we're stilworkin on rag) and Onyxia, and to tell you the truth, more than 15 isn't neded, but I liked the imp shield specialization  :)
+    > [+0] 2006-05-06 Allakhazam: Are you on Crack?
+    >   
+    >   8 agi si like .4% crit
+    >   8 str is 16 attack power, i have 8 str on my lionheart and my titan legplates and it really helps me dps with fury
+    > [+0] 2006-07-26 Allakhazam: Yes he would be eaten alive but that isn't because of his build... fights such as patchwerk is just a gear check, especially for the tanks
+[+2] 2006-05-03 Allakhazam: now, u have to pay more 30g to get it.....
+  
+  If u buy a Libram of Voracity for 15g
+  and a Black Diamon for 30g
+  
+  u spend 75g o it... but it can go up to 100g.. not cheap =(
+  
+  Edited, Mon May 22 07:14:21 2006
+[+4] 2005-05-27 Allakhazam: the night elf npc's name is Mathredis Firestar
+  [npc=9836] quantities of the items required are:
+  4 crystal force
+  4 whipper root tubers
+  1 libram of voracity
+  1 black diamond
+  30 gold
+[+2] 2005-06-24 Allakhazam: can i use the enchant more than once?
+[+2] 2005-08-28 Allakhazam: even more useless then some of the other librams. 
+  
+  8 sta is 80, the hp librm is 100hp, 2 more stamina for choosing other libram.
+  
+  8 int=120mana. the int libram is 150mana, more mana then this. the added crit chance is far too low to even look at.
+  
+  spirit? strenght? wouldnt even look at those.
+  
+  agility difers heavily from class to class, and different class's have different amounts of agility to =crit/dodge/dmg, along with different natural crit/dmg/dodge. rogue can have less agility, but will still have higher dodge then hunter. but-> +8 agility, will not equal anything near 1% dodge. +8 agility might give about .25% or .20% dodge. it takes about 15-20agility to get additional 1%s of dodge or crit. the haste libram is much more worth it for dmg, and the dodge libram is much more worth it for dodge.
+    > [+2] 2005-08-28 Allakhazam: Nice to see a poster so intelligent that he/she/it can spell properly. Here is the blue post on agility and what not.
+    >   
+    >   [quote]We asked the devs for a short explanation of Attack Power and Defense in relation to Agility and Strength. The following should be of some help to those wondering e.g. whether their new +x Attack Power weapon is better than their old +y Strength / +z Agility one. :) 
+    >   
+    >   Agility 
+    >   - Increases Armor Class by 2 for every point of AGI. 
+    >   - Increases the chance of a critical hit with melee and ranged attacks. The amount of the increase is dependant on both class and level. For m
+    > [+15] 2005-09-08 Allakhazam: Useless? Hmm 100G or 20G, i'd rather not spend 80G and have 20HP extra. This libram is nice if you haven't 322342432G and a billion hours of time to waste.
+    > [+0] 2006-03-21 Allakhazam: Lol,
+    >   
+    >   As everyone says its less expensive than const for hp, golds not the problem i just cbf farmin helboars for the lungjuice.
+    >   
+    >   I would get 8str to my lionheart tho
+[+2] 2006-04-02 Allakhazam: where is a good place to farm for this libram?
+    > [+0] 2006-04-20 Allakhazam: The Jaderunner's dropped mine in Felwood.
+[+2] 2005-07-17 Allakhazam: The libram sells for 60-85g :))
+[+2] 2006-06-16 Allakhazam: 8g off Ah, but the black diamond cost 35g :( Otherwise an easy enchant to make.
+[-5] 2020-03-07 saillaw: This is one of the rare books you can read in game that has pictures in it.   Worth a quick look (I also added screenshots).
+[+4] 2020-07-14 SmajlarnSE: In Classic wow: Can these be applied to BoE items and sold/mailed? YES they can, confirmed by trying myself today :)
+[+8] 2026-11-22 Darthok: Same materials in forever if anyone else came to check the comments like me. Go get them tubers!

@@ -1,0 +1,42 @@
+# Quest 97047: The Cook in the Cage
+https://www.wowhead.com/forever/quest=97047
+Quick facts: Level: 38 | Requires level 30 | Side: Both | Start: Wendel Mathers | End: Wendel Mathers | Sharable | Difficulty: 30 34 36 41 47 | Added in patch 1.60.1
+
+## Quest text
+Find a key to Wendel's cage, and a disguise for him to sneak out, within the Kurzen compound.
+Compound Cage Key (1)
+Kurzen Fighter's Uniform (1)
+
+## Map pins (wowhead)
+- Stranglethorn Vale [33]: start npc 218230 "Wendel Mathers" at 44.2,8 (1 spawn)
+- Stranglethorn Vale [33]: end npc 218230 "Wendel Mathers" at 44.2,8 (1 spawn)
+- Stranglethorn Vale [33]: sourcerequirement npc 813 "Colonel Kurzen" at 49.6,4 (2 spawns)
+- Stranglethorn Vale [33]: sourcerequirement npc 939 "Kurzen Elite" at 48.2,8.4 (11 spawns)
+- Stranglethorn Vale [33]: sourcerequirement npc 978 "Kurzen Subchief" at 49,4.2 (9 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+Hey! You! You have to help me! I was just out exploring the jungle when, all of a sudden, I was ambushed by these maniacs! I don't know what they plan to do with me, but I've heard talk of tigers and headshrinkers, and I don't want part in either!
+I don't know how, but you have to get me out of here! Please! A key to this cage, a disguise to sneak out, something! Anything!
+## Progress
+<The young man in the cage is wracked with panic. He can hardly put words together.>
+## Completion
+<A wave of relief washes over Wendel's face.>
+Oh, thank you! Thank you so much, friend! You've really saved my hide.
+## Gains
+Upon completion of this quest you will gain:
+2,850 experience
+
+XP data: {"name": "The Cook in the Cage", "level": 38, "reqlevel": 30, "xp": 2850, "mult": 1, "xpAtLevel": [38, 2850], "gain": 2850}
+
+## Comments (6)
+[+3] 2026-11-07 Zeeq: This is also a horde quest btw.
+[+13] 2026-11-07 Zarlani: As of right now, turning in the quest deletes the key for party members/people close by
+    > [+4] 2026-11-10 Roshimushin: As if right now, turning in the quest still deletes the key (and the uniform) from party nearby...
+    > [+0] 2026-11-11 Cholera: Thanks, I was wondering what the hell happened when I knew full well I had all the items ready to turn in
+    > [+0] 2026-11-11 fridgerator: Yep, still happening
+    > [+4] 2026-11-13 Klemms: Fixed today https://www.wowhead.com/forever/blue-tracker/news/eu/wow-forever-hotfixes-november-13-2026-world-of-warcraft-blizzard-news-24315281
+[+1] 2026-11-10 Tufte: [quest=97048] becomes available after completion.
+[+3] 2026-11-11 LouisWu: key drops from Kurzen Elite and Subcheifs in the cave. and the Colonel too
+[+8] 2026-11-19 DapperFox153: Do not attempt this quest until you've completed Bad Medicine and The Second Rebellion as their followups lead you into the same cave this quest requires you to go into.
+[-5] 2026-11-20 z01z: idk it was just me, but dont pick up the uniform first.  i did it in a group, and the other 2 got the key like first kill, then i opened the box, and my key took like a dozen or more kills to drop.

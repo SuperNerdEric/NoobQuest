@@ -1,0 +1,40 @@
+# Quest 91697: Meet the Elders
+https://www.wowhead.com/forever/quest=91697
+Quick facts: Level: 57 | Requires level 54 | Side: Both | Start: Osi Mistpaw | End: Elder Mistpaw | Not sharable | Difficulty: 54 55 60 68 | Added in patch 1.60.1
+
+## Quest text
+Find and speak with Elder Mistpaw and Elder Pinespeaker within Barkskin Burrow.
+Elder Pinespeaker met (1)
+Elder Mistpaw met (1)
+
+## Map pins (wowhead)
+- Mount Hyjal [616]: start npc 256646 "Osi Mistpaw" at 21,80 (1 spawn)
+- Mount Hyjal [616]: end npc 256627 "Elder Mistpaw" at 21.6,79 (2 spawns)
+- Mount Hyjal [616]: requirement npc 256627 "Elder Mistpaw" at 21.6,79 (2 spawns)
+- Mount Hyjal [616]: requirement npc 256650 "Elder Pinespeaker" at 21.6,79.2 (2 spawns)
+
+## Description
+Thank you for helping gather bear berries. Small steps build trust! With the aroma of berry resin on you, the Elders should be more welcoming of you. 
+Go and speak with Elder Mistpaw and Elder Pinespeaker.
+## Progress
+Have you met with Elder Pinespeaker, young one?
+## Completion
+<The elder sniffs you.>
+You have to work on that smell. Too clean. Berries give you sweet scent.
+## Gains
+Upon completion of this quest you will gain:
+600 experience
+
+150 reputation with Barkskin Burrow
+
+XP data: {"name": "Meet the Elders", "level": 57, "reqlevel": 54, "xp": 600, "mult": 1, "xpAtLevel": [57, 600], "gain": 600}
+
+## Comments (1)
+[+1] 2026-11-17 hbivnm: [npc=256650] and [npc=256627] stand by the campfire at 21.7 79.2 - /way #2482 21.7 79.2 Campfire
+  
+  Completing this quest unlocks
+  [ul]
+  [li][quest=93825][/li]
+  [li][quest=93826][/li]
+  [li][quest=93827][/li]
+  [/ul]

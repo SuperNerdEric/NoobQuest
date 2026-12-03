@@ -1,0 +1,148 @@
+# Quest 1182: Goblin Sponsorship
+https://www.wowhead.com/forever/quest=1182
+Quick facts: Level: 37 | Requires level 29 | Side: Both | Start: Baron Revilgaz | End: Baron Revilgaz | Sharable | Difficulty: 29 33 35 40 46 | Added in patch 1.13.2 "Classic"
+Series: 1. Load Lightening 2. Goblin Sponsorship 3. Goblin Sponsorship 4. Goblin Sponsorship 5. Goblin Sponsorship 6. Goblin Sponsorship 7. The Eighteenth Pilot 8. Razzeric's Tweaking 9. Safety First 10. Safety First
+
+## Quest text
+Bring the Fuel Regulator Blueprints to Baron Revilgaz in Booty Bay.
+Fuel Regulator Blueprints (1)
+Cozzle's Key (1)
+
+## Map pins (wowhead)
+- Stranglethorn Vale [33]: start npc 2496 "Baron Revilgaz" at 27.2,76.8 (1 spawn)
+- Stranglethorn Vale [33]: end npc 2496 "Baron Revilgaz" at 27.2,76.8 (1 spawn)
+- Stranglethorn Vale [33]: sourcerequirement npc 4723 "Foreman Cozzle" at 42.6,18.4 (4 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+See, the Venture Company shredders out in Lake Nazferiti (in northern Stranglethorn) have been equipped with a new model fuel regulator. I was thinking that Pozzik would be able to take advantage of it, if he could get some details. Unfortunately, Cozzle, the foreman out there, appears to be a little more clever than I gave him credit for.
+You seem like you might have more luck finding the blueprints though. I know he keeps them in his house, but they're almost certainly under lock and key.
+## Progress
+Much as I hate to admit it, that gnome team they have out there is pretty good. Our boys need every edge they can get.
+## Completion
+Now, let me just get a copy of these blueprints for my own notes and you can bring these straight to Pozzik. Wouldn't want him to think that one of his sponsors was abandoning him.
+## Rewards
+You will receive:
+40
+## Gains
+Upon completion of this quest you will gain:
+2,850 experience
+
+100 reputation with Booty Bay
+-500 reputation with Bloodsail Buccaneers
+
+XP data: {"name": "Goblin Sponsorship", "level": 37, "reqlevel": 29, "xp": 2850, "mult": 1, "xpAtLevel": [37, 2850], "gain": 2850}
+
+## Comments (41)
+[+32] 2006-12-13 4526: Kill Foreman Cozzle ( https://www.wowhead.com/forever/npc=4723 ) to get Cozzle's Key and use it to unlock the chest in a small house (next to the lumber mill) at 43,20
+[+0] 2006-12-18 mehwh34d: This quest stacks well with https://www.wowhead.com/forever/quest=600 as you can farm the crystals off the adds.
+[+7] 2007-01-20 11242: Foreman Cozzle is located in the top of the tower, next to the lumber mill, in case anyone had troubles finding him. He is a caster type mob. He is alone.
+[+7] 2007-03-01 jwolfley: just a correction to the second post.  i believe he wants to refer to the Hostile Takeover quest:
+  
+  https://www.wowhead.com/forever/quest=213
+[+7] 2007-03-12 30210: Foreman Cozzle is found at 42,18 at the top of the tower in that little house.He is lvl 38 and he is definitely surrounded by mobs which range from 34-36.  I beat Cozzle solo at lvl 33 warlock.  Afterwards go bak down to the house next to the tower and open the box and as an xtra there is a sweet nectar barrel next to the locked box.
+[+4] 2007-03-31 38883: Did this as a level 34 Shaman. 
+  
+  Run to the platform, let yourself die. Walk back with your spirit and spawn inside the little house on top where Cozzle is. 
+  I placed a Stoneclaw totem (some kind of target dummy) and healed myself, then I killed it. Had no adds on me, very easy this way.
+[+20] 2007-04-26 45595: Foreman Cozzle is at 42,18. 
+  
+  This quest should be done together with [36] Hostile Takeover because you'll be killing many Venture Co. Geologists along the way.
+  
+  Once you get the key, the house can be found at 43,20. The Fuel Regulator Blueprints are in Cozzle's Footlocker and is quite hard to miss.
+[+69] 2005-10-26 Thottbot: Cozzle is at 42,18. He drops the key that unlocks the chest in a small house at 43,20.
+[+13] 2005-12-02 Thottbot: He's in the cabin at the top of the oil tower.
+  
+  He'll drop the key which opens the chest in the home.
+[+7] 2005-12-02 Thottbot: Oil tower is on east side of lake nazferti, cant miss it.
+[+6] 2006-04-27 Thottbot: is the key necessary or can a rogue lockpick?
+[+4] 2006-07-09 Thottbot: Its the same area.
+[+1] 2006-07-09 Thottbot: when you mention coordinates on how to find certain quests, i'm afraid i don't know exactly how to read them, or how to interpolate them in the game? can someone please help and explain how i read them?
+    > [+13] 2006-09-20 Thottbot: Create the following macro if you don't want cosmos.
+    >   /script px,py=GetPlayerMapPosition("player")
+    >   /script DEFAULT_CHAT_FRAME:AddMessage(format("[%s]%i, %i",GetZoneText(),px*100,py*100));
+    >   
+    >   your Coordiantes will appear in chat box.
+    > [+12] 2006-09-20 Thottbot: I use MetaMap, not Cosmos. 
+    >   But if you don't want to use add-ons just think of the upper left hand corner of the map as 0,0, the lower right as 100,100:
+    >   
+    >   0,0 ---------- 50,0&nbsp; ---------- 100,0
+    >   -
+    >   -
+    >   0,50&nbsp; -------- 50,50&nbsp; --------- 100,50
+    >   - 
+    >   -&nbsp; 
+    >   0,100 ------- 50,100 -------- 100,100
+    >   
+    >   and you should be able to find you way around.
+    > [+7] 2007-04-27 Thottbot: This script works great.&nbsp; The only caveat is that it fails when you switch zones and just give your position as "[Zone Name] 0, 0."&nbsp; However that's easily fixed by toggling your map open then shut (hit the "m" key twice).
+    >   
+    >   If you change the "%i" integer formats to "%f" floats (shows the decimal places rather than rounding to a whole number) you can get your coordinates refined from being a bowshot away (30 yards +/-) down to a gnat's rear.
+    >   
+    >   Original Script:
+    >   
+    >   /script px,py=GetPlayerMapPosition("player") 
+    >   /script DEFAULT_CHAT_FRAME:AddMessage(format("[%s]%i,%i",GetZoneText(),px*100,py*
+[+9] 2007-03-21 Thottbot: As told 
+  "Cozzle is at 42,18. He drops the key that unlocks the chest in a small house at 43,20"
+  He is up in the tower. Don't mind the shredders
+[+9] 2007-04-27 Thottbot: Actually there is a house and a lumbermill.&nbsp; The chest is in the house.&nbsp; The chest in on the floor to the right as you go into the little house.&nbsp; Loc standing on the chest is 43,20.&nbsp;
+[-3] 2005-02-12 Allakhazam: So... they dont plan on fixing it? or...
+[+4] 2005-03-14 Allakhazam: Did it last night in EVERY possible ways. I was with a NE Hunter, killed Cozzle, he got the key (even twice) and i wasnt able to loot it. We tryed me soloing with help from outside to kill it, me being master loot in group, dropped the quest, took it back, dropped again, shared...etc..etc
+  Total of time killed: 19 times...
+  Contacted a GM who said drop isnt a 100% guaranteed... oook well that doesnt tell me much (and i learned after it was a knowned issue from Blizzard)
+  i think it's a night elf druid only bug type since Alkamax as a tauren druid can do it, and we NE druid cannot ><
+[+3] 2005-03-31 Allakhazam: 42 NE Druid did this step today, seems fixed after patch.
+[+3] 2005-06-12 Allakhazam: Looks like we just get the butt end of every deal, nobody likes us even NPCs, shame.
+[+3] 2005-07-14 Allakhazam: Yep confirmed.
+  
+  Level 40 druid, key worked first time - got the papers.
+  
+  CS
+    > [+1] 2006-08-20 Allakhazam: cozzle is a level 38, so there is no possible way a level 31 druid could kill an NPC 7 levels higher then him/her, let alone solo this quest...
+[+1] 2007-01-04 Allakhazam: 42 druid, easy. Just prowled by everything - only had to deal with Cozzle.
+    > [+0] 2007-01-27 Allakhazam: lol, you did it @ that lvl? than it shouldn't be easy it should be hyper easy lol
+[+1] 2007-02-28 Allakhazam: Cozzle is right where others stated. In the "oil derek" near the water. He was on the top floor, in the room. Got the key, then went to the small house, west of the saw mill. No one inside, walked in and used the key...np :)
+  
+  Thanks for the info.
+[+1] 2007-03-07 Allakhazam: soloed it with my level 33 warr.
+    > [+0] 2007-05-14 Allakhazam: Is there a pre-requisite quest for this?  I found the Baron but he isn't even marked as a quest-giver.
+    >   
+    >   Llorac, 41 Rogue
+[-1] 2005-02-12 Allakhazam: 39 druid here i killed cozzle and looted the key no problem now  =)
+  
+  For The HOrde!
+[+3] 2005-02-22 Allakhazam: I have killed Cozzle a total of 15 times now still with no key.  Anyone know if this quest is still an isue for a druid to complete?
+    > [+1] 2005-02-23 Allakhazam: Received a response from a GM just yesterday on this.  The response was not promising but did say that they are aware that there is a problem and they are looking at it.
+    >   
+    >   I have no idea how important this is on their "fixes radar" but they did not give me an estimate of how long this will be broken.
+[+10] 2005-01-22 Allakhazam: 2850 XP at level 37.
+[+0] 2005-02-13 Allakhazam: Does the key drop 100% of the time?  I just killed him today and he dropped no key.
+[+3] 2005-03-21 Allakhazam: I went in as a level 35 and had a hard time with the mobs.  However took someone else with me at 36, cake walk -- in and out.  
+  Key worked like a champ
+[+3] 2005-03-26 Allakhazam: 37 NE Druid here, can't get it to drop :( Will try again after patch...
+[+3] 2005-04-12 Allakhazam: Tried this a couple of times.  Found Cozzle's house with the locked chest.  Fought my way up the platform over the lake a couple of times, but no Cozzle.  Where is the guy?
+[+1] 2006-01-04 Allakhazam: tloc 43,18
+[+1] 2006-08-24 Allakhazam: The chest is in the small house west of the sawmill at (43, 20).
+    > [+0] 2006-09-27 Allakhazam: South of the sawmill which is south of the place where Cozzel is ... what is that an Oil Derek where Cozzel is?
+[+3] 2005-06-22 Allakhazam: Solo'd at 35 (Orc Shaman). 
+  Piece of cake !
+[+1] 2006-06-28 Allakhazam: i cant really find that locked chest - i hv the key, but no box.. can any1 help me
+  
+  *43,18*
+[+4] 2005-03-07 Allakhazam: our group of three killed Cozzle several times.  each time it dropped for me and my wife, but didnt drop for our Druid friend, consistantly.  even after  my wife and I opened the chest, and the druid couldnt, we killed him again, and we got an additional key, but still no key for the druid.  we even tried having her abandon the quest, log, shared the quest with her, and still no joy.  funny bug if you ask me.  oh well, still having fun anyway =)
+[+0] 2005-02-14 Allakhazam: I killed Cozzle AGAIN and no drop.  I sense a trend forming.
+[+3] 2005-05-09 Allakhazam: can you pick the lock? if so how hard is it?
+    > [+1] 2005-09-08 Allakhazam: Yup, I picked the lock easily.  My lockpicking was 168
+[+34] 2005-01-04 Allakhazam: Lake Nezferiti is at the northern end of the zone. Booty Bay is in the south. The run in between is scary and long, so if you are alliance, at least, the best option is likely to fly to Darkshire and run form there.
+  
+  The mining operation is on the east side of the lake. The easiest way to find it is to exit the road just _before_ the bridge across the first river, and follow the river shore east to the mining area.
+  
+  Cozzle is on the second level of what looks like an oil platform just off the east coast of the lake, in the control building. Fight your way up, kill the two guards outside the building (Cozzle won't add as long as you stay back from the building entrance. Med up, then kill Cozzle. He is a level 38 mob.
+  
+  NOTE: At the time of this writing there is a known bug which prevents druids from looting his key. We killed him four times and I (NE Druid) never saw the key. My girlfriend (NE Hunter) saw it each time. Blizzard has confirmed this is an issue.
+  
+  Once you have the key, Cozzle's house is back on shore, further south, past the saw mill. Open the chest you find there and loot the blueprints.
+[+5] 2019-10-10 2021273: The chest can be lockpicked by rogues
+[+15] 2020-04-23 ArxonHavenloft: You first have to get the key from Cozzle. He's on top of the tower. The chest that you need to open is in the tiny small house next to the mill.
+[+5] 2020-09-08 BrisVegas: Can be lock picked by rogues with 160 skill.

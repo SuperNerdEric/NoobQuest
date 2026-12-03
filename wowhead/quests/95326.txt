@@ -1,0 +1,56 @@
+# Quest 95326: The Big Payback
+https://www.wowhead.com/forever/quest=95326
+Quick facts: Level: 39 | Requires level 36 | Side: Both | Start: Venture Co. Ledger | End: Caravaneer Ruzzgot | Sharable | Difficulty: 36 37 42 48 | Added in patch 1.60.1
+
+## Quest text
+Kill the Venture Co. Agent and take back Ruzzgot's Shipment for him in Booty Bay.
+Ruzzgot's Shipment (1)
+
+## Map pins (wowhead)
+- Stranglethorn Vale [33]: start object 630887 "Venture Co. Ledger" at 42.7,18.5 (2 spawns)
+- Stranglethorn Vale [33]: end npc 3945 "Caravaneer Ruzzgot" at 27.2,74 (1 spawn)
+- Stranglethorn Vale [33]: sourcerequirement npc 260429 "Venture Co. Agent" at 43.3,20.4 (3 spawns)
+
+## Description
+<The ledger contains a log of each of Ruzzgot's deliveries. The final note marks the heist a success and Ruzzgot's valuables collected by a nearby Venture Co. agent. The goods must still be with him.>
+## Progress
+Well? You find out who took my stuff?
+## Completion
+That's more like it! If a caravaneer can't be trusted with a delivery, what else does he have? 
+Say, you don't need help shipping this to Powderfuse Port, do ya?
+## Gains
+Upon completion of this quest you will gain:
+3,000 experience
+
+100 reputation with Powderfuse
+
+XP data: {"name": "The Big Payback", "level": 39, "reqlevel": 36, "xp": 3000, "mult": 1, "xpAtLevel": [39, 3000], "gain": 3000}
+
+## Comments (12)
+[+59] 2026-11-08 Toborro: This quest *!@#ing sucks currently. you have to kill the agent, who is on a very long spawn timer (5-10 minutes). Oh and if you're in a group, the quest item is not shared among the rest of your group. that means you have to stand around for that respawn timer for each person in your group. Bravo Blizz. There have been multiple instances of this kind of bug in forever, but this is by far the most egregious one my group has encountered.
+  
+  [b]EDIT: This has been fixed and now drops for all party members according to the comments below.[/b]
+    > [+4] 2026-11-12 totkeks: It seems it doesn't even always drop from him when killed.
+    > [-16] 2026-11-13 nyanmynecks: got mime first try
+    > [+15] 2026-11-19 naimina: This does not seem to be correct anymore. I did it in a group and both of us got the drop.
+    > [+5] 2026-11-23 Cexxi: I dont remember the respawn time but all toons in party were able to lot quest item.
+[+23] 2026-11-10 Lawdie: Spawns inside the house as indicated on the map. Can take a while to spawn.
+[+36] 2026-11-12 Aesiria: 7 min respawn timer for me. So unnecessarily long.
+    > [+2] 2026-11-16 BenniTX: ran a timer and it spawned at 5min not 7min. make sure you are watching :(
+[-7] 2026-11-12 brndd: Leads to [quest=95327 domain=forever]
+[+8] 2026-11-13 hazlo: the respawn time seems like more than 10 min
+    > [+5] 2026-11-15 Faell: I waited for 13 minutes before giving up.
+[+3] 2026-11-17 marulol: This is another WoW Forever quest where the loot doesn't share with party members, resulting in needing to kill the mob multiple times with a long respawn over 10 minutes. This is why I wish we had betas above level 30. There has been countless WoW Forever quests like this.
+[+1] 2026-11-18 greednut: After turning in this quest at BB, the next quest is to return to Riverglades, and thats the end of the quest chain.
+[+7] 2026-11-19 Volthalak: We did the quest today as a party and everyone was able to loot the quest item. The respawn timer may still suck, but at least that has been fixed
+[+8] 2026-11-19 Elipson: Just killed the agent in a two-man group and both of us got the quest item
+[+1] 2026-11-21 Soulslider: This is a good case for using the add on Layer-swap. wasn't there on my layer, one click and he appeared.
+[+1] 2026-11-26 MrShack: [b]Confirmed today!
+  Saw someone killing him and waited. Respawn was exactly 7 min.
+  Loot drops for all group.[/b]
+[+1] 2026-11-27 Qopy: [u][b]Full quest series:[/b][/u]
+  [quest=95295]
+  [quest=95322]
+  [quest=95325]
+  [quest=95326]
+  [quest=95327]

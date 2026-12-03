@@ -1,0 +1,54 @@
+# Quest 428: Lost Deathstalkers
+https://www.wowhead.com/forever/quest=428
+Quick facts: Level: 12 | Requires level 10 | Side: Horde | Start: High Executor Hadrec | End: Rane Yorick | Sharable | Difficulty: 10 15 18 | Added in patch 1.13.2 "Classic"
+Series: 1. Lost Deathstalkers 2. Wild Hearts 3. Return to Quinn 4. Wild Eyes 5. Return to Quinn (Again)
+
+## Quest text
+Find the Deathstalkers Quinn and Rane Yorick.
+
+## Map pins (wowhead)
+- Silverpine Forest [130]: start npc 1952 "High Executor Hadrec" at 43.4,40.8 (1 spawn)
+- Silverpine Forest [130]: end npc 1950 "Rane Yorick" at 53.4,13.4 (3 spawns)
+
+## Description
+A couple weeks ago two of our Deathstalkers, Rane and Quinn Yorick, were sent on a reconnaissance mission through northern Silverpine. We have not heard from them.
+They may have become victim to the Scourge, though if that is true then I want it confirmed. Find these Deathstalkers.
+Their first objective was to scout the farms in northern Silverpine. You should begin your search there.
+## Completion
+You found us! And not a moment too soon...
+## Gains
+Upon completion of this quest you will gain:
+230 experience
+
+25 reputation with Undercity
+
+XP data: {"name": "Lost Deathstalkers", "level": 12, "reqlevel": 10, "xp": 225, "mult": 1, "xpAtLevel": [12, 225], "gain": 230}
+
+## Comments (16)
+[+27] 2006-12-29 Dalka: Found him at 53,13 Just outside one of the houses.
+[+5] 2007-03-25 jippyuk: I confirm the co-ords are correct of above poster :)
+[+30] 2005-09-29 Thottbot: They are located in Ivar Patch
+[+1] 2006-01-16 Thottbot: Ivar Patch doesn't highlite with mouseover on the map but is across the bridge and way north from the sepulcher.
+[+4] 2006-01-16 Thottbot: When flying from Undercity to the Sepulcher, you will fly over Ivar Patch.&nbsp; = )
+[+34] 2006-06-11 Thottbot: 53,14
+  
+  Just outside the NE house, shows on map as gold dot
+[-3] 2006-06-11 Thottbot: thanks for the coords, i didnt feel like searching all day for invars patch or what ever it was...
+[+2] 2006-06-11 Thottbot: ivars patch does highlight on the map on mouseover its on the left side of road
+[+9] 2006-09-29 Thottbot: 54,13
+[+8] 2007-05-18 Thottbot: ok when you go to Ivar patch.. the building there has know mobs in it... it has Rane Yorick standing outside and I think 1 or 2 guys upstairs that are friendly. The other deathstalker Quinn is up north in a shack that you have to escort to Rane Yorick.
+[+1] 2005-11-10 Allakhazam: Just go to Meldens Orchard, just off the road as you enter silverpine forest from tiristfal glades.
+    > [+0] 2007-02-06 Allakhazam: Wrong.  You need to go to Ivar's Patch, like the first post said.  The Deathstalker is waiting right outside the building.  You can't miss it.
+    >   
+    >   [i][small]Edited, Feb  6th 2007  5:06pm by Dreddnaut[/small][/i]
+[+1] 2007-02-25 Allakhazam: Ivar's Patch confirmed.  Rane Yoric at 53,13.
+[+17] 2005-01-13 Allakhazam: Take the main road (that goes North/South down the center of the map) up to the Ivar Patch. This is at almost the most northern point on the map.  He is waiting outside a house, pretty obvious.  Cosmos Users, coordinates 53,13.
+[+64] 2019-08-27 teikoumeijin: [npc=1952] does not offer this quest if [quest=429] has been completed beforehand.
+  
+  This script can be run to determine if [quest=429] has been completed already:
+  [code]/script print(IsQuestFlaggedCompleted(429))[/code]
+    > [+13] 2019-08-27 1999447: Thanks!! For anyone else running into this, this quest is not offered if Wild Hearts is in your quest log.
+    > [+0] 2019-08-28 Yurimir: But why is that? Isn't it supposed to be available regardless?
+    > [+2] 2019-08-28 FatherOfLight: Its just a breadcrumb quest to get you to the next place. its not actually a prerequisite. So if you just go straight to the next quest, you dont need this one anymore.
+[+14] 2019-08-28 FatherOfLight: This quest is just a breadcrumb quest. Once you do [quest=429] quest, [quest=428] quest will NEVER be available to you.
+[+12] 2019-08-28 Ooko: If you have [quest=429] in your log, you may abandon it to accept this quest. This quests ends at the farm where you originally picked up [quest=429].

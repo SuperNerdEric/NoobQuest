@@ -1,0 +1,45 @@
+# Quest 88917: Slithering Looters
+https://www.wowhead.com/forever/quest=88917
+Quick facts: Level: 52 | Requires level 47 | Side: Alliance | Start: Saria Fairmoon | End: Saria Fairmoon | Sharable | Difficulty: 47 48 50 55 63 | Added in patch 1.60.1
+Series: 1. Making Contact 2. Slithering Looters 3. Highborne Tablets 4. Murloc Thieves 5. A Monumental Task 6. Your Final Reward
+
+## Quest text
+Find the Staff of Archmage Selwyn among the Ruins of Eldarath, and bring it to Saria Fairmoon in Azshara.
+Staff of Archmage Selwyn (1)
+Lady Sesspira's Key (1)
+
+## Map pins (wowhead)
+- Azshara [16]: start npc 239831 "Saria Fairmoon" at 50.4,42.6 (4 spawns)
+- Azshara [16]: end npc 239831 "Saria Fairmoon" at 50.4,42.6 (4 spawns)
+- Azshara [16]: sourcerequirement npc 239942 "Lady Sesspira" at 37,51 (9 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+I came here in search of highborne artifacts. You could call me an archaeologist of sorts.
+The ruins of Eldarath to the west hold many of them, although the naga are looting the ruins as we speak.
+A naga called Lady Sesspira leads the pillaging; no doubt keeping the best finds for herself. 
+If my research is correct, I believe she may be in possession of the staff of Archmage Selwyn, a fallen highborne mage.
+I need your help to get that staff, <race>. Scholars like me are ill-suited for combat.
+## Progress
+Sesspira, that covetous wretch; does she even know what priceless relics she hoards?
+## Completion
+The staff, and in pristine condition! Excellent! 
+I find this little "mind and muscle" partnership of ours quite agreeable, <class>. Perhaps you would assist me further?
+## Rewards
+You will receive:
+1 2
+## Gains
+Upon completion of this quest you will gain:
+5,100 experience
+
+XP data: {"name": "Slithering Looters", "level": 52, "reqlevel": 47, "xp": 5100, "mult": 1, "xpAtLevel": [52, 5100], "gain": 5100}
+
+## Comments (3)
+[+13] 2026-11-12 Nineties: The staff is in a cache in a little side building north of the big round building (not inside). To open it you need to kill Lady Sesspira for the key, who patrols the ruins main area. She has been turned from a rare spawn into named mob in forever.
+    > [+3] 2026-11-12 dilldiablo: 40, 50 cordinates
+    > [+4] 2026-11-14 Aztakou: Lady Sesspira, cordinates box : 41.0, 50.4 (https://www.wowhead.com/forever/fr/object=524759/sesspiras-hoard)
+    > [+0] 2026-11-21 Detra: Lady Sesspira not ssespira =) , i made a macro according to your comment and spamed it for 1 min and it ddnt work because you wrote it wrong ! fix it
+[+1] 2026-11-22 Talamah: [npc=239942] at drops the [item=238345], allowing you to open [object=524759] for [item=238347].
+  
+  /way 37.1 51.0
+[+3] 2026-11-23 Draol: Don't try to loot the chest while in combat. It will give you an error and close the chest, using up the key and forcing you to go find Lady Sesspira again to get another one.

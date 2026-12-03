@@ -1,0 +1,36 @@
+# Quest 8415: Chillwind Point
+https://www.wowhead.com/forever/quest=8415
+Quick facts: Level: 52 | Requires level 50 | Side: Alliance | Races: Human, Dwarf | Class: Paladin | Start: Lord Grayson Shadowbreaker | Start:Brandur Ironhammer | End: Commander Ashlam Valorfist | Not sharable | Difficulty: 50 55 63 | Added in patch 1.13.3 "Classic"
+Series: 1. Chillwind Point 2. Dispelling Evil
+
+## Quest text
+Speak to Commander Ashlam Valorfist at Chillwind Point.
+
+## Map pins (wowhead)
+- Stormwind City [1519]: start npc 928 "Lord Grayson Shadowbreaker" at 48.6,50 (2 spawns)
+- Ironforge [1537]: start npc 5149 "Brandur Ironhammer" at 23.4,6.2 (4 spawns)
+- Western Plaguelands [28]: end npc 10838 "Commander Ashlam Valorfist" at 42.8,84 (1 spawn)
+
+## Description
+Commander Ashlam Valorfist has sent out a call for a paladin of your purity and valor, <name>. You can find him at Chillwind Point in the southern part of the Western Plaguelands. Seek him and aid in his cause for the Light!
+## Completion
+Very well, <class>! Let's see what you're made of.
+## Gains
+Upon completion of this quest you will gain:
+510 experience
+
+XP data: {"name": "Chillwind Point", "level": 52, "reqlevel": 50, "xp": 510, "mult": 1, "xpAtLevel": [52, 510], "gain": 510}
+
+## Comments (2)
+[+1] 2006-04-15 Allakhazam: Quest chain:
+  
+  Dispelling Evil: [quest=8414] (give 20 Minion's Scourgestones to High Priestess Thel'danis)
+  
+  Inert Scourgestones: [quest=8416] (priestess turns stones into 1 "inert scourgestone".  give them to Commander Ashlam Valorfist in Chilly)
+  
+  Forging the Mightstone: [quest=8418] (run Sunken Temple and do the mini-bosses Gasher, Mijan, Zolo, Hukku, Zul'lor, and Loro. Once you have the quest, they will drop the Voodoo Feathers. Report back to Valorfist with the feathers)
+  
+  Rewards: [item=20620] AND pick one of:
+  [item=20504]
+[+3] 2019-09-24 Dzerro: Why can't I take this quest at level 50?
+    > [+5] 2019-09-26 Goennhardt: The quest is part of patch 1.8.0 (https://wow.gamepedia.com/Patch_1.8.0). It will be most likely that they'll add the questchain in a coming phase

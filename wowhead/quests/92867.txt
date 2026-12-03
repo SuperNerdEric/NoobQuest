@@ -1,0 +1,68 @@
+# Quest 92867: Ground to Keep
+https://www.wowhead.com/forever/quest=92867
+Quick facts: Level: 39 | Requires level 32 | Type: Elite | Side: Alliance | Start: Groundskeeper Lomar | End: Groundskeeper Lomar | Sharable | Difficulty: 32 35 37 42 48 | Added in patch 1.60.1
+
+## Quest text
+Defeat the Boulderfist, Syndicate, and Witherbark intruders in Stromgarde Keep and return to Groundskeeper Lomar.
+Boulderfist Mauler slain (5)
+Syndicate Conjuror slain (3)
+Syndicate Prowler slain (6)
+Witherbark Berserker slain (3)
+
+## Map pins (wowhead)
+- Arathi Highlands [45]: start npc 219 "Groundskeeper Lomar" at 27,57 (1 spawn)
+- Arathi Highlands [45]: end npc 219 "Groundskeeper Lomar" at 27,57 (1 spawn)
+- Arathi Highlands [45]: requirement npc 2558 "Witherbark Berserker" at 24.2,64.8 (15 spawns)
+- Arathi Highlands [45]: requirement npc 2569 "Boulderfist Mauler" at 17.8,68 (30 spawns)
+- Arathi Highlands [45]: requirement npc 2588 "Syndicate Prowler" at 26,63.6 (38 spawns)
+- Arathi Highlands [45]: requirement npc 2590 "Syndicate Conjuror" at 25.2,62.2 (20 spawns)
+
+## Description
+Our heritage may be crumbling, but this is not our final redoubt. We have more in reserve, and it must remain hidden for its own protection.
+Support grows for preserving our remaining sculptures and sacred burial grounds. The rabble that have taken up residence in our old kingdom have no notion of the vengeance coming for them.
+Drive back the Boulderfist and Syndicate. They must learn Stromgarde is not merely fist, eagle, and stones.
+## Completion
+This is a worthy start. Their blood can feed the war-wracked soil while we wait for our next moves. Time will recover what it has lost.
+Take these remnants of Stromgarde. You have earned more than mere words of recognition.
+## Rewards
+You will be able to choose one of these rewards:
+Old Leather Jacket
+Stromgarde Hood
+You will also receive:
+45
+## Gains
+Upon completion of this quest you will gain:
+3,000 experience
+
+XP data: {"name": "Ground to Keep", "level": 39, "reqlevel": 32, "xp": 3000, "mult": 1, "xpAtLevel": [39, 3000], "gain": 3000}
+
+## Comments (7)
+[+7] 2026-11-08 Caretta: This is sharable but you need the uniform provided from [quest=96786 domain=forever] to turn in and that is  rogue only :P
+    > [-3] 2026-11-09 oskar66613: This rogue asked if i wanted a hidden quest... What a troll xD
+    > [+7] 2026-11-12 Beathoven: How can i get the disguise back?I've been to ravenholdt and to Anastasia Miller and both dont have an option for getting the disguise back.
+    > [+1] 2026-11-16 vanadium14: I lost my disguise as well and shared the quest with my entire group... They were disappointed lol
+[+15] 2026-11-17 Moonshaft: FYI that if you're using Questie this is a [b]rogue only quest[/b].
+  If you're not playing a rogue, you'll need to Shift-left click and hide it.
+    > [+1] 2026-11-28 Doox: Its a rogue quest only for horde because of the disguise thats obtainable only by rogues. For alliance you can take it as whichever class.
+[+2] 2026-11-18 KnightTime: I have to wonder if this quest being available to Horde rogues who happen to be disguised in a [url=https://www.wowhead.com/forever/item=275706/syndicate-uniform]Syndicate Uniform[/url] as part of the rogue quests from Ravenholdt was really intended:
+  
+  [ul]
+  [li]It is not categorized as a rogue quest[/li]
+  [li]It is categorized as an Alliance quest (see above - Side: Alliance)[/li]
+  [li]If it were intended to be a rogue quest, sharing should result in a "PlayerX does not meet the requirements for this quest" message - and nevermind that the quest NPC would be hostile to all other Horde characters[/li]
+  
+  I tend to think the code behind the "aura" for this item was lazily written as "make all things hostile in Stromgarde zone friendly".
+    > [+3] 2026-11-18 SleekHare: I am on a Horde rogue and was able to share with a party full of Horde members.
+    > [+3] 2026-11-18 Orloth: but could they turn it in?
+    > [+0] 2026-11-19 KnightTime: @SleekHare Exactly. Now try sharing one of your truly rogue-only quests, and see what message pops. I suspect "does not meet the requirements"-like message would result.
+    > [+0] 2026-12-02 debbbole: As of today, I (horde rogue) could share it with the other party members... and now we are here looking at a 45 elite Groundskeeper Lomar who doesn't love us at all! :D
+[+4] 2026-11-19 Aloone: Where should i take again Syndicate Uniform? I lost it by completing previous quest, and now i have this completed quest, but quest giver is unfriendly..
+[+2] 2026-11-20 ankhssan2749: This is a peak rogue quest because it seems you can trick other people into doing it w you by sharing it, but they can't actually complete it.
+  
+  JK JK, granted I did try to turn it in with them in the party but that didn't work. Could be bugged?
+[+4] 2026-11-22 Spherikal: I'm not sure why people are saying that this is a Rogue only quest? Perhaps there's some mix-up between quest ID's? But [quest=92867] is [b]not[/b] a rogue only quest. How do I know? I just picked it up and finished it on my Warrior.
+  
+  [b]Edit:[/b] As JusDoc just confirmed, the posts above are horde players, for alliance this is just a normal quest.
+    > [+8] 2026-11-22 JusDoc: So the confusion here is due to the fact that Horde Rogues can interact with this Quest NPC while disguised using the Syndicate Uniform (https://www.wowhead.com/forever/item=275706/syndicate-uniform). Thus they can pick up a quest nobody else on the Horde can. From there they can even share the quest, but non-rogues can't get the disguise, and thus can't turn the quest in.
+    > [+1] 2026-11-23 Spherikal: Thank you! That makes a ton of sense.
+[+3] 2026-11-26 Auromand: I don't know how but this quest was shared with me as an Orc Shaman while questing in Arathi Highlands.  I completed everything required in the quest but I can't turn it in because I'm Horde.

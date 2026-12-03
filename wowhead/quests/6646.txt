@@ -1,0 +1,39 @@
+# Quest 6646: Favor Amongst the Brotherhood, Blood of the Mountain
+https://www.wowhead.com/forever/quest=6646
+Quick facts: Level: 60 | Requires level 60 | Type: Dungeon | Side: Both | Start: Lokhtos Darkbargainer | End: Lokhtos Darkbargainer | Repeatable | Sharable | Difficulty: 60 63 72 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+## Progress
+The tears of the Fire Lord are a rare find indeed.
+Offer 1 Blood of the Mountain and you shall be granted favor amongst the Brotherhood.
+Blood of the Mountain (1)
+
+## Map pins (wowhead)
+- Blackrock Depths [1584]: start npc 12944 "Lokhtos Darkbargainer" at ?,? (0 spawns)
+- Blackrock Depths [1584]: end npc 12944 "Lokhtos Darkbargainer" at ?,? (0 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Completion
+Your offering has been accepted. Favor you have gained. Continue and you shall be allowed access to the ancient trades.
+## Gains
+Upon completion of this quest you will gain:
+200 reputation with Thorium Brotherhood
+ See if you've already completed this by typing:
+ <pre class="tip
+
+XP data: {"name": "Favor Amongst the Brotherhood, Blood of the Mountain", "level": 60, "reqlevel": 60}
+
+## Comments (5)
+[-11] 2006-02-10 Allakhazam: How Much Reputation does this earn?
+[+0] 2006-06-13 Allakhazam: 200 rep or AH for 40g... So hard to give these things away.
+[+7] 2006-02-12 Allakhazam: 10 Dark Iron Ore = 50 points 
+  2 Core Leather = 150 points 
+  1 Fiery/Lava Core = 200 points
+  1 Blood of the Mountain =  200 points
+[+0] 2005-12-14 Allakhazam: The statement that this is a horde quest is not correct, alliance can take it too.
+[+4] 2020-04-19 Smindigo: /script SelectGossipAvailableQuest(x)
+  /script CompleteQuest()
+  /script GetQuestReward()
+  
+  Where x is the quest's position on the hand in panel. 
+  To auto hand in the items for rep use the above macro.

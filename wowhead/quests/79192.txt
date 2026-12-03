@@ -1,0 +1,140 @@
+# Quest 79192: Stepping Stones
+https://www.wowhead.com/forever/quest=79192
+Quick facts: Level: 24 | Requires level 14 | Side: Both | Start: Burned-Out Remains | Start:Burned-Out Remains | Start:Nailed Plank | Start:Nailed Plank | End: Pocket Litter | Not sharable | Difficulty: 14 20 22 27 32 | Added in patch 1.60.1
+Series: 1. ... and that note you found ... and that note you found 2. Stepping Stones 3. Scramble 4. Wet Job 5. Eagle's Fist 6. This Must Be The Place
+
+## Quest text
+You tear the note from the plank and read the scrawled writing.
+
+## Map pins (wowhead)
+- The Barrens [17]: start object 415106 "Burned-Out Remains" at 46.3,73.9 (1 spawn)
+- The Barrens [17]: start object 417072 "Nailed Plank" at 46.4,73.8 (2 spawns)
+- Westfall [40]: start object 415106 "Burned-Out Remains" at 37.5,50.7 (2 spawns)
+- Westfall [40]: start object 415107 "Burned-Out Remains" at 37.5,50.7 (3 spawns)
+- Westfall [40]: start object 424010 "Nailed Plank" at 37.5,50.8 (2 spawns)
+- Stonetalon Mountains [406]: end object 424005 "Pocket Litter" at 40.8,52.6 (2 spawns)
+
+## Description
+The note begins, "Mission said they were both making deliveries for New Plague. Looks like simple apothecary accidents to me. Find my cozy spot in the mountains between The Barrens and Desolace if you want a safe place to talk."
+## Completion
+Backcountry adventurers and mercenaries alike undoubtedly make camp here. The corner of a note flapping in the breeze catches your eye and you reach for it.
+## Rewards
+You will be able to choose one of these rewards:
+Mining Pick
+Farmer's Shovel
+You will also receive:
+4
+Sturdy Lunchbox
+Simple Wood
+Flint and Tinder
+Old Toolbox
+## Gains
+Upon completion of this quest you will gain:
+1,950 experience
+
+XP data: {"name": "Stepping Stones", "level": 24, "reqlevel": 14, "xp": 1950, "mult": 1, "xpAtLevel": [24, 1950], "gain": 1950}
+
+## Comments (11)
+[+9] 2026-09-20 Sifhyr: Stonetalon Mountain : coord 40.8 52.6 On a first Aid crate left side of tent.
+[+60] 2026-09-22 Onsokomaru: [b][u]Horde: follow below; Alliance: swap the order of first 2 steps[/u][/b]
+  
+  How to obtain [item=211527] & 5 [item=216619]:
+  
+  1. 1. Travel to 46, 73 in [zone=17]
+  Here, interact with [object=415106] and accept the quest.
+  
+  2. Travel to 37, 50 in [zone=40]
+  Interact with [object=424010]
+  
+  3. Travel to 51, 51 in [zone=406]
+  From the road, follow the opening into the mountains, and follow the path until you reach the camp
+  At the camp, interact with [object=424005]
+  Run through the camp and jump down the mountains to reach the ledge with [object=424012] that you have to interact with
+  
+  4. Travel to the Dam at 49, 12 in [zone=38]
+  Jump down to the ledge and interact with [object=424007]
+  
+  5. Travel to 81, 56 in [zone=267]
+  While facing the gate toward [zone=45], turn left and follow the wall until you reach the fallen cart
+  Follow the little jumping puzzle toward the camp
+  Interact with [object=406918] then interact with [object=424006]
+  
+  [b][u]Orc Hunter Journey to unlock it:[/u][/b] https://www.youtube.com/watch?v=W_Yl_7lE_9Q
+  
+  [b][u]It was originally recorded for SoD, but the same quest carried over.[/u][/b]
+    > [-24] 2026-09-25 motownmatt: The post is incorrect, Step 1 is for Alliance, not horde. I went to the step 2 location and went crazy trying to figure out where it was before someone ingame told me the Barrens was the first location
+    > [+8] 2026-09-25 seph1r0th: no he's perfectly right. you just didn't read the initial part that says where to go to pick up the quest. you already had picked the quest up from westfall
+    > [+10] 2026-09-26 Onsokomaru: There is literally a video showing how to progress the quest at the end of the post, mate wth 😅.
+[+4] 2026-10-08 Marenzio: Done this quest but didn't get the [url=https://www.wowhead.com/forever/item=1652/sturdy-lunchbox]Sturdy Lunchbox[/url]
+    > [+1] 2026-11-07 Trottster: Same issue, only one bag. Maybe changed after release
+    > [-1] 2026-11-08 Trincasidra: Same. I even leveled cooking to 150 just in case (as it is a lunchbox after all), but ended up giving up and taking the toolbox only.
+    > [-2] 2026-11-08 lorothar: I also only received the Old Toolbox.
+[+39] 2026-10-17 degre: I did not get the follow automatically, heard an error sound and it printed that I was not eligible in the chat. Went around the tower and I could take the follow up from a plank sign on the side of the tower.
+    > [+9] 2026-11-08 EmilyisRosey: oh my god thank you, I wasn't sure what I was doing wrong
+    > [+0] 2026-11-10 cjyerger: Same thing here and now can't progress even if you drop it and pick it up again
+[+9] 2026-11-07 CharlotteMimic: What's with the blue question mark over the firepit? Is that how you get the lunchbox?
+    > [+0] 2026-11-15 redback: repeatable quest to light the fire. not required.
+[+57] 2026-11-09 BlizzardCS: The Sturdy Lunchbox is not rewarded from this quest, which is intended. The Old Toolbox is the only container reward.
+    > [+0] 2026-11-19 Malbolgia: thx for clearing this up! i see both wowhead and other guide websites says we get 2 bags from the chain
+[+22] 2026-11-09 Mypciscraze: Hi all
+  
+  I present You Quest Chain that will finish with reward - [item=211527]
+  
+  See My Video with full quest chain - https://youtu.be/I-2x-a68i6s
+  
+  [u][b]Starting from begining This is for Aliance route, horde swap 2-1[/b] [/u]:
+  
+  1. [quest=79008] - To start Go to [zone=40] /way #1436 37.42 50.67, and interact with [object=415107] Now You need to go twin land that is [zone=17] in Kalimdor /way #1413 46.36 73.77,  You have 3 ways to go ther: 1. [zone=1519] 2. [zone=11] and 3. [zone=33] all this location have harbor to Kalimdor. I go thru [zone=11]  because I wanted to discover new fly points. Then GO [zone=11] -> [zone=15] - from that place keep roud until [zone=17] /way #1413 46.36 73.77, care mobe in this area are stron keep your feet on road.
+  2. [quest=79192] - When You get to /way #1413 46.36 73.77, press on [object=417072] to start Quest now You need to go to [zone=406], when You get to this map first go /way 51.63 52.37, and turn left - west ( go up the hill )  get to camp and press on [object=424005] /way #1442 40.76 52.61, Reward [item=221498] nice :D.
+  3. [quest=79980] - Take quest and go to /way #1442 39.61 49.88, care At the edge of the mountain, be careful not to fall before finish/start quest. 
+  4. [quest=79974] - O_o go to [zone=38] in Eastern Kingdoms /way #1432 49.38 13.50, is located on the dam, 
+  5. [quest=79975] - Now You need to go to [zone=45] /way #1417 22.45 24.22, on the wall,  to get ther i jump down from dam then jump down in faterfall and die to ress im middle of [zone=11] that save me 5 min :D. But to get on wall You need to go from [zone=267] side, enter on wall is /way #1424 87.57 47.87, jump on the wrecked wagon up.
+  6. [quest=79976] - This is ease finish in same place just press on [object=424006], Finishing that will give You [item=211527] :D.
+  
+  How to Use [item=211527] ? press on it right ( is 1h CD ) then on ground will spown Sleeping bag, just tep on it and you character will go sleep, now You need to wait 3 min to get max exp boost ( 1-3% extra exp geting ) if over Your hed you will zee green ZZZZZZ That means you're doing everything right; now just wait 3 minutes.
+  
+  When YOu Travel don't forget to mark fly point that will help you in future.
+  
+  TOMTOM ROUTE:
+  
+  /way #1436 37.42 50.67 first quest Start
+  /way #1413 46.36 73.77 2nd quest Start
+  /way #1442 51.63 52.37 turn west
+  /way #1442 40.76 52.61 3rd quest Start
+  /way #1442 39.61 49.88 4th quest Start
+  /way #1432 49.38 13.50 5th quest Start
+  /way #1424 87.57 47.87 wall enter
+  /way #1417 22.45 24.22 6th quest Start
+  
+  Hope That Help You :)
+    > [+2] 2026-11-11 Talari1425: if you're doing this low level make sure to unequip gear after step 1 to save you some repair cost, you will die
+[+13] 2026-11-15 Arleos1: Are you wondering how to unlock your own Cozy Sleeping bag to keep your +3% experience gains active? Look no further!
+  
+  Alliance will start in Westfall in the Alexton Farmstead (you will see the quest appear on your mini map when you are close). /way 37.50, 50.50
+  
+  Horde will start in the Barrens near the field of Giants /way 46.34, 73.94
+  
+  Start by interacting with the burned out remains. Then when you travel to the second destination interact with the Nailed Plank (Alliance version shown in video). **THIS DOES NOT SHOW UP AS A ? FOR THE QUEST- YOU HAVE TO FIND/CLICK THE PLANK. (see video for alliance POV)
+  
+  In Stonetalon mountains, the path entrance is /way 51.70, 51.91   run along the path you can see on your mini map until you find the pocket litter. Then continue running past the camp and jump down to the mound of dirt (you will see it on your mini map).
+  Camp coordinates are /way 40.74, 52.53
+  
+  Next head over to Loch Modan, in the very north of the zone to the Stonewrought Dam. /way 49.41, 13.02  There is no way back up here- be prepared to Hearth, or jump to your death and take res sickness to continue (most will res to save time)
+  
+  Now head to the wall between Hillsbrad foothills and arathi basin. /way 81.39, 56.36 (Hillsbrad foothills). From this spot follow the wall North until you find a spot you can jump up, and play the jumping game!
+  
+  Alliance POV completion: https://youtu.be/psw2I5Yg-Vg
+    > [+0] 2026-11-23 Athune: Awesome! Thank you for all the info, and especially for the video, which showed me how to do the jumping game at the end!
+    > [+0] 2026-12-01 linda535: I'd recommend against taking rez sickness if you're low lvl. These quests are challenging enough for AT-level without dying multiple times and not returning to your corpse. You CAN drop down from the dam and then slide down without dying. At the river rocks, I was able (this time) to hop down to the left, then down again and slide down to NOT die. And died at the 2nd set of falls.
+[+1] 2026-11-19 AmplifyMagic: I think I skipped the Alliance burnt cart quest, and when i was on my to Wailing Caverns I accidentally started the Horde quest and that's all it took to get started on my way.
+[+16] 2026-11-22 Vivianne: Ok can someone explain the riddle, though? How is 'a normal player' supposed to figure this out without the quest-tracker system?
+  [i]"Not all that burns is lost. Find the twin land, find the place."[/i]
+  Show of hand : who would be able to figure out where to find the solution without the quest-tracker or a guide?
+  Am I allowed to say that the people at Blizzard who write riddles should stop smelling their own flatulences? Because I think they should.
+  
+  I hate this kind of stuff. Either you're part of the 0.01% in the Secret Finding Community which comb the world over and is involved in datamining to figure these things out, or you're part of the two other parts of the playerbase : those who read news online and know about these things and will follow some guide on Wowhead or elsewhere, or you're part of those who will never hear or this and will NEVER figure out these dumb riddles. Then, let's say there's also a small small small % of people who will actually solve these riddles the hard way with no tracker, no guide, no prio-knowledge of it existing...
+  
+  Still, this thing shouldn't have been a riddle EVER. I mean how does it even makes sense that someone we're not meant to ever know would hide their sleeping bag at the end of a series of riddles that will make you zig-zag from one continent to the other and back? If we were talking about some ancient magical relic, then OK, sure... but a used-up sleeping bag?
+  It should've been a feature given to every player the same way the campfire was. Same with the torch... which is apparently only found in Duskwood because why? Human-bias anyone?
+    > [+1] 2026-11-26 doombringer: I like that this chain exists but it is definitely a huffing-of-ones-own-farts situation. They could have been much clearer about "the twin land" and why something burned on Kalimdor would have anything to do with something burned in Westfall, to start. Why would a note still be present through weather and the passage of time? Etc.
+[+1] 2026-11-27 Radax135: Sometimes it fails to give you the new quest. If you are high level, try to enable Low-Level Quests (at the minimap magnifying glass). You can also relog or run out of the zone and come back. The Quest will re-appear over the wooden rubble.

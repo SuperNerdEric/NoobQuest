@@ -1,0 +1,784 @@
+# Quest 79536: Greater Friend of the Library
+https://www.wowhead.com/forever/quest=79536
+Quick facts: Level: 35 | Requires level 20 | Side: Both | Start: Garion Wendell | End: Owen Thadd | End:Garion Wendell | Not sharable | Difficulty: 20 31 33 38 44 | Added in patch 1.60.1
+
+## Quest text
+## Completion
+Thanks to your donations, the library is thriving.
+Please, take this.
+
+## Map pins (wowhead)
+- Stormwind City [1519]: start npc 211033 "Garion Wendell" at 49,86.4 (2 spawns)
+- Stormwind City [1519]: end npc 211033 "Garion Wendell" at 49,86.4 (2 spawns)
+- Undercity [1497]: end npc 211022 "Owen Thadd" at 73.6,33 (3 spawns)
+
+## Rewards
+You will be able to choose one of these rewards:
+Field Researcher's Loop
+Philanthropist's Ring
+You will also receive:
+3 50
+## Gains
+Upon completion of this quest you will gain:
+280 experience
+
+XP data: {"name": "Greater Friend of the Library", "level": 35, "reqlevel": 20, "xp": 275, "mult": 1, "xpAtLevel": [35, 275], "gain": 280}
+
+## Comments (8)
+[+12] 2026-09-26 Patrickjarvis324: Overview:
+  
+  This is doable on all classes
+  
+  You need to collect a bunch of books all around Azeroth. 
+  (For the most part these books are in the same location as the books for the SoD Mage "Arcane Barrage Rune". You can utilize these guides to help.)
+  
+  Alliance turn in at: [npc=211033] - [zone=1519]
+  Horde turn in at: [npc=211022] - [zone=1497]
+  10 Books gives the quest: [quest=78150] which rewards: [item=277203] or [item=277204]
+  20 Books gives the quest: [quest=79536] which rewards: [item=281634](rogue only) or [item=281635]
+  
+  I've gotten every book possible at level 20, in the Beta of WoW Forever, on an Human Alliance Paladin.
+  
+  The following 2 comments will list all known books/locations.
+  
+  All entries colored Yellow are a giant pain in the ass to get.
+  All entries colored Red aren't in the beta (at least in their SoD location)
+  All entries in Green are the ones I recommend getting if you only want 20 books for the items.
+  
+  You will find 19 Green Entries. 
+  If Horde I would recommend [item=208185] as your final book
+  If Alliance I would recommend [item=203754] as your final book
+    > [-2] 2026-09-29 hallarken: Edit: got this done with help from someone else taking ggro. For Duskwood this is not true by any means, the skeleton npcs are level 28, even SFK geared with a shield and 1-hander my shaman cannot kill one of these 28s, i can't land clean blows in time. Also dying at 17, 30 doesn't work it's too far above the cave. Even if you make it in to the room where the book is the room is riddled with 28s and the book is a 5 second cast that stops if attacked.
+    > [+0] 2026-11-13 Reconpastry: Hi Patrickjarvis324, thank you for your comment! I see you have collected 20 books at lvl 20. I've just done the same and I am unable to turn in the quest for the Greater Friend of the Library. Do you suspect this is a bug? Or do I need to be level 35 to turn it in? - Thank you! :)
+[+30] 2026-09-26 Patrickjarvis324: [b]Getting Your Books - Eastern Kingdom[/b]
+  [br]
+  [table border=1 cellspacing=3 cellpadding=5]
+  [tr]
+  [td align=center]
+  [b]Book[/b]
+  [/td]
+  [td align=center]
+  [b]Zone[/b]
+  [/td]
+  [td align=center]
+  [b]Coords[/b]
+  [/td]
+  [td align=center]
+  [b]Comments[/b]
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=215815]
+  [/td]
+  [td align=center]
+  [zone=36]
+  [/td]
+  [td align=center]
+  48.5, 57.6
+  [/td]
+  [td]
+  Solo - Use /console cameraDistanceMaxZoomFactor 4, then angle your camera from outside to to grab this book
+  [/td]
+  [/tr]
+  [tr]
+  [td align=center]
+  [item=215816]
+  [/td]
+  [td align=center]
+  [zone=45]
+  [/td]
+  [td align=center]
+  76.0, 65.0
+  [/td]
+  [td]
+  IDK :D - I believe you can rez in the tent (LoS of the troll near the book) then angle camera to pick it up. Didn't test though
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=215820]
+  [/td]
+  [td align=center]
+  [zone=3]
+  [/td]
+  [td align=center]
+  57.0, 39.0
+  [/td]
+  [td]
+  Solo - Underground in a crypt, super easy
+  [/td]
+  [/tr]
+  [tr]
+  [td align=center]
+  [item=220353]
+  [/td]
+  [td align=center]
+  [zone=4]
+  [/td]
+  [td align=center]
+  55.3, 32.2
+  [/td]
+  [td]
+  Solo - In a burned down building. This can be hard but push your character into the corner to LoS boars.
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=220349]
+  [/td]
+  [td align=center]
+  [zone=46]
+  [/td]
+  [td align=center]
+  x, x
+  [/td]
+  [td]
+  Solo - I believe this used to be in BRD but not anymore. It's now in the tomb near the summoning stone (next to [npc=8888] who starts the BRD key quest.
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=228133]
+  [/td]
+  [td align=center]
+  [zone=46]
+  [/td]
+  [td align=center]
+  x, x
+  [/td]
+  [td]
+  Solo - Just past [npc=14387] on your way to BRD. It is a little ways after you enter the BRD cave, but before mobs...you can't miss it if you're looking for it.
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=209849]
+  [/td]
+  [td align=center]
+  [zone=10]
+  [/td]
+  [td align=center]
+  16.7, 28.5
+  [/td]
+  [td]
+  Solo - Its underground in the crypt. If you're 20, I recommend dyeing above (around 17, 30) then runn down stairs as a ghost and rez.
+  Rez in the corner near the book (not the room corner, the corner with the wooden operating table) you should be able to reach the book without agrooing any mobs.
+  [/td]
+  [/tr]
+  [tr]
+  [td align=center]
+  [item=228135]
+  [/td]
+  [td align=center]
+  [zone=139]
+  [/td]
+  [td align=center]
+  71.8, 48.2
+  [/td]
+  [td]
+  Solo - Moved from old coords with new EPL map.
+  Inside Lights Hope chappel. Super easy but you may death walk a lot.
+  [/td]
+  [/tr]
+  [tr]
+  [td align=center]
+  [item=228140]
+  [/td]
+  [td align=center]
+  [zone=139]
+  [/td]
+  [td align=center]
+  26.6, 14.9
+  [/td]
+  [td]
+  Solo - Moved from old coords with new EPL map.
+  Near bridge infront of strathholme entrance
+  [/td]
+  [/tr]
+  [tr]
+  [td align=center]
+  [item=228138]
+  [/td]
+  [td align=center]
+  [zone=139]
+  [/td]
+  [td align=center]
+  47.3, 42.2
+  [/td]
+  [td]
+  Solo - Moved from old coords with new EPL map.
+  In a burnt down house near the lake. Use the walls to LoS mobs and grab it.
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=203755]
+  [/td]
+  [td align=center]
+  [zone=12]
+  [/td]
+  [td align=center]
+  65.4, 70.1
+  [/td]
+  [td]
+  Depends - Inside the tower, just before the top
+  Easy Solo as Alliance. Not sure if horde has a hard time or not.
+  [/td]
+  [/tr]
+  [tr background=yellow]
+  [td align=center]
+  [item=220350]
+  [/td]
+  [td align=center]
+  [zone=47]
+  [/td]
+  [td align=center]
+  36.0, 72.7
+  [/td]
+  [td]
+  Solo - At 20 Your strategy depends on what spawns behind the wall with this. If its a caster and he spawns a mob it will take 4 minutes to despawn to grab. It's soloable but I recommend brining someone. 
+  Also this will be a lot of death running...I don't recommend doing this one I had a rough time with death runs.
+  [/td]
+  [/tr]
+  [tr]
+  [td align=center]
+  [item=203754]
+  [/td]
+  [td align=center]
+  [zone=1537]
+  [/td]
+  [td align=center]
+  76.3, 10.8
+  [/td]
+  [td]
+  Solo - Alliance
+  Group - Horde
+  Hall of Explorers. 
+  Super Easy if Alliance, pain in the ass if horde
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=208860]
+  [/td]
+  [td align=center]
+  [zone=38] or [zone=40]
+  [/td]
+  [td align=center]
+  (35.6, 48.9) or (52.7, 53.8)
+  [/td]
+  [td]
+  Solo - This can be found in westfall or thelsmare inns. 
+  If you are horde this is only solo in westfall. Angle your camera to look inside the inn and grab it through the wall.
+  [/td]
+  [/tr]
+  [tr]
+  [td align=center]
+  [item=209850]
+  [/td]
+  [td align=center]
+  [zone=38]
+  [/td]
+  [td align=center]
+  77.5, 14.1
+  [/td]
+  [td]
+  Depends - If geared you can solo
+  Its in the back of a cave full of elite ogres...so like yeah
+  [/td]
+  [/tr]
+  [tr background=yellow]
+  [td align=center]
+  [item=220352]
+  [/td]
+  [td align=center]
+  [zone=51]
+  [/td]
+  [td align=center]
+  37.8, 49.6
+  [/td]
+  [td]
+  Group - A Dark Iron spawns right on top of this book. Yes he can hit you through the top of the tent. No you can't LoS behind the cart. You need a group. Trust my wasted time.
+  [/td]
+  [/tr]
+  [tr background=red]
+  [td align=center]
+  [item=210177]
+  [/td]
+  [td align=center]
+  [zone=130]
+  [/td]
+  [td align=center]
+  43.4, 41.2
+  [/td]
+  [td]
+  Depends - I ran all the way here as alliance and I couldn't find it in the crypt. (Someone LMK if they have found this book somewhere else or if only horde can see it)
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=209844]
+  [/td]
+  [td align=center]
+  [zone=130]
+  [/td]
+  [td align=center]
+  63.5, 63.1
+  [/td]
+  [td]
+  Solo - If Alliance this is a long run from SS but no mobs are hostile. If horde mobs are hostile, but none are near book and Sepulcher is close.
+  [/td]
+  [/tr]
+  [tr background=yellow]
+  [td align=center]
+  [item=213165]
+  [/td]
+  [td align=center]
+  [zone=33]
+  [/td]
+  [td align=center]
+  41.5, 50.8
+  [/td]
+  [td]
+  IDK - Someone else died as I grabbed this. Not sure if you can rez and grab this.. I think you can. You will be death running all the way to this.
+  [/td]
+  [/tr]
+  [tr background=yellow]
+  [td align=center]
+  [item=215824]
+  [/td]
+  [td align=center]
+  [zone=8]
+  [/td]
+  [td align=center]
+  61.0, 22.0
+  [/td]
+  [td]
+  Group - I couldn't get this one. It's locate in a cage. In SoD you could click it from outside, but not now. The mobs are level 35 so you would need a raid to kill them to get the key. I couldn't confirm if it becomes clickable after opening.
+  lots of death runs
+  I [b]HIGHLY[/b] recommend skipping this one.
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=220345]
+  [/td]
+  [td align=center]
+  [zone=8]
+  [/td]
+  [td align=center]
+  70.0, 51.0
+  [/td]
+  [td]
+  Solo - on top of temple. You may die a couple times but super easy.
+  [/td]
+  [/tr]
+  [tr]
+  [td align=center]
+  [item=208185]
+  [/td]
+  [td align=center]
+  [zone=85]
+  [/td]
+  [td align=center]
+  59.5, 52.3
+  [/td]
+  [td]
+  Depends
+  This is in Brill.
+  Horde - Easy Solo
+  Alliance - The guards do a constant shooting knockback. You need another player as a distraction.
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=228141]
+  [/td]
+  [td align=center]
+  [zone=28]
+  [/td]
+  [td align=center]
+  69.4, 72.8
+  [/td]
+  [td]
+  Solo - Upstairs in the Scholomance building. Easy.
+  [/td]
+  [/tr]
+  [tr]
+  [td align=center]
+  [item=228132]
+  [/td]
+  [td align=center]
+  [zone=28]
+  [/td]
+  [td align=center]
+  38.3, 54.6
+  [/td]
+  [td]
+  Solo - In the house, go to the room past the ghoul. You can go in corner and angle camera to grab through wall.
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=209845]
+  [/td]
+  [td align=center]
+  [zone=40]
+  [/td]
+  [td align=center]
+  45.4, 70.5
+  [/td]
+  [td]
+  Solo - In a house in Moonbrook
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=209848]
+  [/td]
+  [td align=center]
+  [zone=11]
+  [/td]
+  [td align=center]
+  33.6, 47.9
+  [/td]
+  [td]
+  In the excavation site. If you rez on top of it you can grab it easy.
+  [/td]
+  [/tr]
+  [/table]
+    > [+1] 2026-10-11 Xalviar: Your advice about rezzing in the tent worked for Web of Lies in Arathi. It's an easy rez + grab; I even was able to hearth
+    > [+2] 2026-10-18 DasEfx: The colors in this chart are way off. As alliance getting the ones in Horde towns are very difficult - should be yellowred (danger orange) for alliance, so you know to just avoid when reading this chart. There's also some where the level matters - even death walking to book (death walk should be yellow) you might not be able to get due to high level mob aggro right next to book.
+    > [+0] 2026-11-28 Arreied: I can confirm Archmage Theocritus' Research Journal is very easy for Horde, provided you're at least level 30.
+    > [+0] 2026-12-01 InfiniteShi13: I tried the Tirisfal Glades book as an Alliance rogue at level 24, and found that as long as I stayed off the path and snuck around from the back of the building you could tilt the camera to see the book and loot it. It is a bit difficult to spot but as long as you stay stealthed you can grab the book without getting attacked.
+[+20] 2026-09-26 Patrickjarvis324: [b]Getting Your Books - Kalimdor[/b]
+  [br]
+  [table border=1 cellspacing=3 cellpadding=5]
+  [tr]
+  [td align=center]
+  [b]Book[/b]
+  [/td]
+  [td align=center]
+  [b]Zone[/b]
+  [/td]
+  [td align=center]
+  [b]Coords[/b]
+  [/td]
+  [td align=center]
+  [b]Comments[/b]
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=220348]
+  [/td]
+  [td align=center]
+  [zone=16]
+  [/td]
+  [td align=center]
+  20.7, 62.0
+  [/td]
+  [td]
+  Solo - Right near flight path. You have to die once or twice but easy to grab.
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=209843]
+  [/td]
+  [td align=center]
+  [zone=148]
+  [/td]
+  [td align=center]
+  59.6, 22.2
+  [/td]
+  [td]
+  Solo - Go down the stairs of the ruins. You may have to kill 1-2 mobs.
+  [/td]
+  [/tr]
+  [tr]
+  [td align=center]
+  [item=215817]
+  [/td]
+  [td align=center]
+  [zone=405]
+  [/td]
+  [td align=center]
+  55.0, 28.0
+  [/td]
+  [td]
+  Group - Every mob in the room attacks when you rez inside. At 20, you need another person to agroo then LoS.
+  Not too bad though with a group.
+  [/td]
+  [/tr]
+  [tr background=yellow]
+  [td align=center]
+  [item=215822]
+  [/td]
+  [td align=center]
+  [zone=15]
+  [/td]
+  [td align=center]
+  57.0, 21.0
+  [/td]
+  [td]
+  Group - Really difficult (at 20). There are SO MANY MURLOCS on top of this book. You will need a group.
+  [/td]
+  [/tr]
+  [tr background=yellow]
+  [td align=center]
+  [item=228134]
+  [/td]
+  [td align=center]
+  [zone=361]
+  [/td]
+  [td align=center]
+  65.2, 3.2
+  [/td]
+  [td]
+  Solo - Absolutely $%^&ing miserable. This and Winterspring where nightmares to get. Felwood mobs have a super long agroo range and are dense. The Hold was ass. Constant PvP in Ashenvale. 
+  Tied for worst book to get at 20 [b]AVOID AT ANY COST[/b]
+  [/td]
+  [/tr]
+  [tr background=red]
+  [td align=center]
+  [item=220347]
+  [/td]
+  [td align=center]
+  [zone=357]
+  [/td]
+  [td align=center]
+  50.6, 15.7
+  [/td]
+  [td]
+  This wasn't there when I looked. If someone else has found it please let me know and I'll update this.
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=207972]
+  [/td]
+  [td align=center]
+  [zone=1637]
+  [/td]
+  [td align=center]
+  38.7, 78.4
+  [/td]
+  [td]
+  Solo - Soloable as both horde and Alliance. Obviously easier as horde but I only died twice getting it. This is also fairly close to Ratchet.
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=209851]
+  [/td]
+  [td align=center]
+  [zone=406]
+  [/td]
+  [td align=center]
+  74.4, 85.7
+  [/td]
+  [td]
+  Solo - In a tent. Mobs are at level. This is super easy.
+  [/td]
+  [/tr]
+  [tr background=yellow]
+  [td align=center]
+  [item=220346]
+  [/td]
+  [td align=center]
+  [zone=440]
+  [/td]
+  [td align=center]
+  72.6, 47.8
+  [/td]
+  [td]
+  Group - 3rd worst book. Constant deaths on the run here. like 10 mobs around it that have ranged attacks. Not as bad as Timbermaw Hold and Winterspring but still $%^&ing ass.
+  At lvl 20 [b]AVOID AT ANY COST[/b]
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=209847]
+  [/td]
+  [td align=center]
+  [zone=17]
+  [/td]
+  [td align=center]
+  56.3, 8.8
+  [/td]
+  [td]
+  Solo - Top of oil rig in foreman's room. Sometimes there is a rare here. Regardless, its super easy at 20.
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=208800]
+  [/td]
+  [td align=center]
+  [zone=17]
+  [/td]
+  [td align=center]
+  52.7, 36.3
+  [/td]
+  [td]
+  Solo - In Ratchet engineering building. Super easy.
+  [/td]
+  [/tr]
+  [tr background=green]
+  [td align=center]
+  [item=209846]
+  [/td]
+  [td align=center]
+  [zone=17]
+  [/td]
+  [td align=center]
+  52.8, 54.7
+  [/td]
+  [td]
+  Solo - Just passed the wailing caverns entrance. Fairly easy since usually people clear out the cave.
+  [/td]
+  [/tr]
+  [tr]
+  [td align=center]
+  [item=215683]
+  [/td]
+  [td align=center]
+  [zone=400]
+  [/td]
+  [td align=center]
+  34.0, 40.0
+  [/td]
+  [td]
+  Group - at level 20 this can be a pain. It's in a tent on a plateau. The path up starts at around 31, 36..ish
+  [/td]
+  [/tr]
+  [tr background=yellow]
+  [td align=center]
+  [item=228136]
+  [/td]
+  [td align=center]
+  [zone=618]
+  [/td]
+  [td align=center]
+  60.7, 37.7
+  [/td]
+  [td]
+  Solo - Absolutely %^&*ing miserable. This and Timbermaw hold where nightmares to get. Felwood mobs have a super long agroo range and are dense. The Hold was ass. Constant PvP in Ashenvale. 
+  Tied for worst book to get at 20 [b]AVOID AT ANY COST[/b]
+  If you still hate yourself and want this book, you can die outside of Timbermaw hold (in Winterspring) and spirit rez in Winterspring.
+  [/td]
+  [/tr]
+  [/table]
+    > [-4] 2026-10-13 mcfailureswag: the coords for the one's in the barrens are super off
+    > [+0] 2026-10-17 Xalviar: they are correct, Wailing Caverns map not Barrens
+[+1] 2026-09-29 Mithica: If you happen to be a hunter night elf, I would like to share a lttle tip  for when you death run to your body. When you pick up your body, you have a split second to stelth without pulling agro. That allows you to go into stealth, then summon your pet and agro a nearby mob if you need to. In many cases your pet buys you just enough time to pickup a book, especilly if you bring a bear.
+  
+  Edit: the wisp movesped also helps quite a bit
+[+7] 2026-09-29 never367: I've collected all 37 books available to the Alliance in Forever.
+  If you check the table, the only ones left are:
+  1. Silverpine Forest in the Underded Crypt—not clickable for the alliance;
+  2. In Ferallace—it’s simply not there;
+  3. In a cage in the Swamps of Sorrow. Again, only the cage is clickable, and there’s nothing suitable inside the cage either.
+  
+  What will happen if you collect all 40?
+    > [+0] 2026-11-13 Zonder: Forever LIVE: The one in Silverpine is lootable now but the other two are not.
+[+1] 2026-10-08 Scarces: Confirming locations for Burning Steps, inside Blackrock Mountain
+  [item=220349] location 29.1, 28.9 - Inside Forgewright's Tomb
+  [Item=228133] location 26.2, 22.3 - Inside The Grinding Quarry (careful, with aggro of pating mobs)
+[+6] 2026-11-05 varenne: You can collect books all over the world. they are character specific, so you can collect them multiple times on other characters if you want rewards on them after 10 and 20 books collected.
+  
+  Turn in location: 
+  Alliance - [npc=211033] top of the mage tower in stormwind
+  Horde - [npc=211022] in Undercity
+  
+  Collect 10 books and get [quest=78150] REWARD = [item=277203] [item=277204]
+  Collect 20 books and get  [quest=79536]REWARD = [item=281634] [item=281635]
+  Collect 25 books and get  [quest=82208] REWARD = [item=277254] [item=277258] [item=277260]
+  
+  [quote]All 40 items in 1 video with shortest path https://www.youtube.com/watch?v=reF3hqSufkA[/quote]
+  
+  [table border=2][tr][td][b]ID[/b][/td][td][b]Book[/b][/td][td]Zone[/td][td]note[/td][td]Video[/td][/tr]
+  [tr][td][b]1[/b][/td][td][b][item=220348][/b][/td][td][zone=16][/td][td]Solo[/td][td]https://youtu.be/iQcxbirQ3Z8[/td][/tr]
+  [tr][td][b]2[/b][/td][td][b][item=209843][/b][/td][td][zone=148][/td][td]Solo[/td][td]https://youtu.be/t2CopdCqGS0[/td][/tr]
+  [tr][td][b]3[/b][/td][td][b][item=215817][/b][/td][td][zone=405][/td][td]Group [/td][td]https://youtu.be/kNMUJdQyQAc[/td][/tr]
+  [tr][td][b]4[/b][/td][td][b][item=215822][/b][/td][td][zone=15][/td][td]Group [/td][td]https://youtu.be/mHoM6u6cbc4[/td][/tr]
+  [tr][td][b]5[/b][/td][td][b][item=228134][/b][/td][td][zone=361][/td][td]Solo, hard[/td][td]https://youtu.be/wgZX2v191xs[/td][/tr]
+  [tr][td][b]6[/b][/td][td][b][item=220347][/b][/td][td][zone=357][/td][td]Missing[/td][td]https://youtu.be/reF3hqSufkA[/td][/tr]
+  [tr][td][b]7[/b][/td][td][b][item=207972][/b][/td][td][zone=1637][/td][td]Solo[/td][td]https://youtu.be/rTCUu8ctHPM[/td][/tr]
+  [tr][td][b]8[/b][/td][td][b][item=209851][/b][/td][td][zone=406][/td][td]Solo[/td][td]https://youtu.be/eptlLkub7_o[/td][/tr]
+  [tr][td][b]9[/b][/td][td][b][item=220346][/b][/td][td][zone=440][/td][td]Group, hard[/td][td]https://youtu.be/4DITEOSo5y4[/td][/tr]
+  [tr][td][b]10[/b][/td][td][b][item=209847][/b][/td][td][zone=17][/td][td]Solo[/td][td]https://youtu.be/sN-gWUvC6gw[/td][/tr]
+  [tr][td][b]11[/b][/td][td][b][item=208800][/b][/td][td][zone=17][/td][td]Solo[/td][td]https://youtu.be/P-sIolLKJeQ[/td][/tr]
+  [tr][td][b]12[/b][/td][td][b][item=209846][/b][/td][td][zone=17][/td][td]Solo[/td][td]https://youtu.be/23wLhtWJWME[/td][/tr]
+  [tr][td][b]13[/b][/td][td][b][item=215683][/b][/td][td][zone=400][/td][td]Group, Level 28[/td][td]https://youtu.be/r7_0z5cT-Jo[/td][/tr]
+  [tr][td][b]14[/b][/td][td][b][item=228136][/b][/td][td][zone=618][/td][td]Solo, Hard, long run [/td][td]https://youtu.be/QQJU9gIB_R4[/td][/tr]
+  [tr][td][b]15[/b][/td][td][b][item=215815][/b][/td][td][zone=36][/td][td]Solo[/td][td]https://youtu.be/iJEHZKxUUQ8[/td][/tr]
+  [tr][td][b]16[/b][/td][td][b][item=215816][/b][/td][td][zone=45][/td][td]Depends[/td][td]https://youtu.be/i78DSSwzLLA[/td][/tr]
+  [tr][td][b]17[/b][/td][td][b][item=215820][/b][/td][td][zone=3][/td][td]Solo[/td][td]https://youtu.be/TxDYgD84Khg[/td][/tr]
+  [tr][td][b]18[/b][/td][td][b][item=220353][/b][/td][td][zone=4][/td][td]Solo, wait [/td][td]https://youtu.be/VVcHTC6u4JY[/td][/tr]
+  [tr][td][b]19[/b][/td][td][b][item=220349][/b][/td][td][zone=46][/td][td]Solo[/td][td]https://youtu.be/Vq0HHIgwNWA[/td][/tr]
+  [tr][td][b]20[/b][/td][td][b][item=228133][/b][/td][td][zone=46][/td][td]Solo[/td][td]https://youtu.be/Vq0HHIgwNWA[/td][/tr]
+  [tr][td][b]21[/b][/td][td][b][item=209849][/b][/td][td][zone=10][/td][td]Solo[/td][td]https://youtu.be/dDFrwuU4zC0[/td][/tr]
+  [tr][td][b]22[/b][/td][td][b][item=228135][/b][/td][td][zone=139][/td][td]Solo[/td][td]https://youtu.be/d78vJaPDWs4[/td][/tr]
+  [tr][td][b]23[/b][/td][td][b][item=228140][/b][/td][td][zone=139][/td][td]Solo[/td][td]https://youtu.be/maAlmldIWSE[/td][/tr]
+  [tr][td][b]24[/b][/td][td][b][item=228138][/b][/td][td][zone=139][/td][td]Solo[/td][td]https://youtu.be/2hmd94roiV4[/td][/tr]
+  [tr][td][b]25[/b][/td][td][b][item=203755][/b][/td][td][zone=12][/td][td]Solo[/td][td]https://youtu.be/pAHm3wDztbg[/td][/tr]
+  [tr][td][b]26[/b][/td][td][b][item=220350][/b][/td][td][zone=47][/td][td]Solo[/td][td]https://youtu.be/px9LdMrETNY[/td][/tr]
+  [tr][td][b]27[/b][/td][td][b][item=203754][/b][/td][td][zone=1537][/td][td]Depends, easy for Alliance[/td][td]https://youtu.be/_B5KQQgkRHQ[/td][/tr]
+  [tr][td][b]28[/b][/td][td][b][item=208860][/b][/td][td][zone=38][/td][td]Solo[/td][td]https://youtu.be/ZBRr4qB15Q0[/td][/tr]
+  [tr][td][b]29[/b][/td][td][b][item=209850][/b][/td][td][zone=38][/td][td]Solo[/td][td]https://youtu.be/EcgpvlozbC4[/td][/tr]
+  [tr][td][b]30[/b][/td][td][b][item=220352][/b][/td][td][zone=51][/td][td]Group, hard[/td][td]https://youtu.be/0LAtrgLWHxw[/td][/tr]
+  [tr][td][b]31[/b][/td][td][b][item=210177][/b][/td][td][zone=130][/td][td]Solo[/td][td]https://youtu.be/s7a1RhCVQcM[/td][/tr]
+  [tr][td][b]32[/b][/td][td][b][item=209844][/b][/td][td][zone=130][/td][td]Solo[/td][td]https://youtu.be/OSozBPebS10[/td][/tr]
+  [tr][td][b]33[/b][/td][td][b][item=213165][/b][/td][td][zone=33][/td][td]Group or pet[/td][td]https://youtu.be/vVTv-03raEI[/td][/tr]
+  [tr][td][b]34[/b][/td][td][b][item=215824][/b][/td][td][zone=8][/td][td]Group [/td][td]https://youtu.be/vQgybiMDe-0[/td][/tr]
+  [tr][td][b]35[/b][/td][td][b][item=220345][/b][/td][td][zone=8][/td][td]Solo[/td][td]https://youtu.be/Ky-x5KMPSCw[/td][/tr]
+  [tr][td][b]36[/b][/td][td][b][item=208185][/b][/td][td][zone=85][/td][td]Depends, easy for Horde[/td][td]https://youtu.be/A9gz8S_vAbU[/td][/tr]
+  [tr][td][b]37[/b][/td][td][b][item=228141][/b][/td][td][zone=28][/td][td]Solo[/td][td]https://youtu.be/QouKycYe4Ko[/td][/tr]
+  [tr][td][b]38[/b][/td][td][b][item=228132][/b][/td][td][zone=28][/td][td]Solo[/td][td]https://youtu.be/OGPmxfqI-Ks[/td][/tr]
+  [tr][td][b]39[/b][/td][td][b][item=209845][/b][/td][td][zone=40][/td][td]Solo[/td][td]https://youtu.be/nF3pQ-cnNqE[/td][/tr]
+  [tr][td][b]40[/b][/td][td][b][item=209848][/b][/td][td][zone=11][/td][td]Solo[/td][td]https://youtu.be/gDS5gIPS3H0[/td][/tr]
+  [/table][b][/b]
+  /way #1447 20.7, 62.0 1 Everyday Etiquette
+  /way #1439 59.6, 22.2 2 Nar'thalas Almanac, Vol. 74
+  /way #1443 55.1, 26.2 3 Demons and You
+  /way #1445 57.2, 20.8 4 RwlRwlRwlRwl!
+  /way #1448 65.2, 3.3 5 Northern Kalimdor - A Comprehensive Guide
+  /way #1444 50.6, 15.7 6 The Liminal and the Arcane
+  /way #1454 38.7, 78.4 7 The Lessons of Ta'zo
+  /way #1442 74.4, 85.7 8 Fury of the Land
+  /way #1446 72.7, 47.8 9 Legends of the Tidesages
+  /way #1413 56.3, 8.8 10 Arcanic Systems Manual
+  /way #1413 62.7, 36.3 11 Baxtan: On Destructive Magics
+  /way #1413 46.0, 36.5 12 Secrets of the Dreamers
+  /way #1441 34.4, 40.1 13 Geomancy: The Stone-Cold Truth
+  /way #1452 60.7, 37.7 14 Ka-Boom!
+  /way #1416 48.4, 57.6 15 Defensive Magics 101
+  /way #1417 73.6, 65.2 16 A Web of Lies: Debunking Myths and Legends
+  /way #1418 56.7, 39.9 17 Mummies: A Guide to the Unsavory Undead
+  /way #1419 55.4, 32.2 18 Conjurer's Codex
+  /way #1428 29.0, 28.9 19 Stonewrought Design
+  /way #1428 29.6, 28.2 20 Magma or Lava?
+  /way #1431 16.6, 28.5 21 Crimes Against Anatomy
+  /way #1423 71.8, 48.2 22 A Study of the Light
+  /way #1423 31.3, 21.0 23 Scourge: Undead Menace or Misunderstood?
+  /way #1423 47.3, 42.3 24 The Knight and the Lady
+  /way #1429 65.4, 70.1 25 Archmage Theocritus' Research Journal
+  /way #1425 36.0, 72.8 26 Venomous Journeys
+  /way #1455 75.7, 10.5 27 Archmage Antonidas: The Unabridged Autobiography
+  /way #1436 52.7, 53.8 28 Rumi of Gnomeregan: The Collected Works
+  /way #1432 77.4, 14.0 29 Runes of the Sorcerer-Kings
+  /way #1427 37.8, 49.3 30 A Mind of Metal
+  /way #1421 43.4, 41.2 31 Ataeric: On Arcane Curiosities
+  /way #1421 63.5, 63.1 32 The Dalaran Digest, Vol. 23
+  /way #1434 41.4, 50.9 33 Basilisks: Should Petrification be Feared?
+  /way #1435 61.4, 22.4 34 A Luddite's Guide to Caring for Your Demonic Pet
+  /way #1435 70.0, 51.0 35 Sanguine Sorcery
+  /way #1420 59.4, 52.3 36 The Apothecary's Metaphysical Primer
+  /way #1422 69.4, 72.8 37 Necromancy 101
+  /way #1422 38.3, 54.6 38 Undead Potatoes
+  /way #1436 45.4, 70.5 39 Bewitchments and Glamours
+  /way #1429 33.6, 47.9 40 Goaz Scrolls
+[+1] 2026-12-01 Chiusure: For me the Ring reward for 36 Book looks not so attractive. I am atm 52 and got way better rings. And you won`t be able to finish that sooner, because you need a higher level to do it?

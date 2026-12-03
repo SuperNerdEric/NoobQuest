@@ -1,0 +1,148 @@
+# Quest 527: Battle of Hillsbrad
+https://www.wowhead.com/forever/quest=527
+Quick facts: Level: 24 | Requires level 19 | Side: Horde | Start: High Executor Darthalia | End: High Executor Darthalia | Sharable | Difficulty: 19 20 22 27 32 | Added in patch 1.13.2 "Classic"
+Series: 1. Battle of Hillsbrad 2. Battle of Hillsbrad 3. Battle of Hillsbrad 4. Battle of Hillsbrad 5. Battle of Hillsbrad 6. Battle of Hillsbrad 7. Battle of Hillsbrad
+
+## Quest text
+Kill 6 Hillsbrad Farmhands, 6 Hillsbrad Farmers, Farmer Ray and Farmer Getz and report back to Darthalia in Tarren Mill.
+Hillsbrad Farmer slain (6)
+Hillsbrad Farmhand slain (6)
+Farmer Ray slain (1)
+Farmer Getz slain (1)
+
+## Map pins (wowhead)
+- Hillsbrad Foothills [267]: start npc 2215 "High Executor Darthalia" at 62.2,20.2 (2 spawns)
+- Hillsbrad Foothills [267]: end npc 2215 "High Executor Darthalia" at 62.2,20.2 (2 spawns)
+- Hillsbrad Foothills [267]: requirement npc 232 "Farmer Ray" at 33,35 (8 spawns)
+- Hillsbrad Foothills [267]: requirement npc 2266 "Hillsbrad Farmer" at 34.8,44.6 (66 spawns)
+- Hillsbrad Foothills [267]: requirement npc 2360 "Hillsbrad Farmhand" at 32.8,40.7 (49 spawns)
+- Hillsbrad Foothills [267]: requirement npc 2403 "Farmer Getz" at 35.2,38 (12 spawns)
+
+## Description
+Stand at attention while addressing me, <class>.
+I am under direct command of Varimathras. We are to quell the human infestation until our apothecaries can develop the new plague.
+Our information leads us to believe that the town of Hillsbrad is vulnerable to attack. Your first assignment is aimed at disrupting their food supply and infrastructure.
+Travel west. Raid the northernmost farms of Hillsbrad Fields. Make sure that the landowners, Farmer Ray and Farmer Getz, are executed as well.
+## Progress
+As High Executor of Tarren Mill, under the direct command of Varimathras and the Dark Lady, you are subject to follow my command.
+Perhaps you take this war with the Alliance lightly? If such is the case I should behead you right here and now. Otherwise, travel west to the town of Hillsbrad and wage battle against the humans, as ordered.
+Dismissed.
+## Completion
+At ease, <class>. I see you have returned from battle. My sources tell me you performed well on the Hillsbrad front.
+## Rewards
+You will receive:
+17
+## Gains
+Upon completion of this quest you will gain:
+1,950 experience
+
+100 reputation with Undercity
+
+XP data: {"name": "Battle of Hillsbrad", "level": 24, "reqlevel": 19, "xp": 1950, "mult": 1, "xpAtLevel": [24, 1950], "gain": 1950}
+
+## Comments (48)
+[+19] 2006-10-01 4526: Location for [url=https://www.wowhead.com/forever/npc=232]Farmer Ray[/url]
+  Location for [url=https://www.wowhead.com/forever/npc=2403]Farmer Getz[/url]
+[+0] 2006-12-12 8825: Confired: Ray is at 33,35 
+  
+  I found Getz in the middle of the field. A simple /target should get him.
+[+2] 2007-02-03 ayingelgirl: I actually found Getz in the barn by the field, around "34, 37"
+[+0] 2007-02-13 23324: I found Farmer Ray in the north-most barn, top floor.
+[-1] 2007-03-03 28788: Farmer Getz spawns Inside a cow barn at 35,38
+[-1] 2007-03-19 24288: Seems Farmer Getz got several spawn points. I remember from the first character I leveled I found him in the middle of the field as mentioned above, however, this time he was standing in the little house east of the field (around 36,40).
+[+0] 2007-04-03 39389: I found Getz in a house right next to the cow barn (somewhat northish) at 36,39.  So far from my reading, he's either:
+  - In the field near that loc
+  - In the cow barn near that loc
+  - In the house near that loc
+  
+  Farmer Ray I found in the doorway of the house where you give Stanley the Elixer of whatever.
+[+10] 2007-04-27 45422: If you are having trouble locating them, try typing /target farmer ray and /target farmer getz as you move about the camp, and then mark them with a raid icon.. easier to spot them this way when you look for a giant skull.
+[+15] 2005-10-30 Thottbot: I was found Ray in Loc 33,35 and Getz 36,39
+    > [+19] 2006-10-30 Thottbot: Found Ray at 32,34 in entrance to house with dog outside.&nbsp; Found getz in the middle of the field near the barn 35,40.&nbsp; I'm guessing they spawn at semi-random locations.&nbsp; 
+    >   use 2 macro:
+    >   &nbsp; /target Farmer Ray&nbsp; &nbsp; 
+    >   &nbsp; /target Farmer Getz
+    >   
+    >   It will either give Unit unknown or point to one of them if you are nearby
+[+40] 2005-10-30 Thottbot: Ray spawns at what know either inside the big house (2nd floor) or in the garden thingy to the east of it. 
+  
+  Getz spawns at what i know 3 locations. Either in the barn, the small house or out on the second and middle field.
+[+1] 2005-10-30 Thottbot: i found him in the little garden thingy
+[+2] 2005-10-30 Thottbot: Found him in the arbor also. 34,35 / 34,36
+[+1] 2005-10-30 Thottbot: 33,35 and 36,39
+  I finished this quest pretty fast...
+    > [+0] 2005-12-06 Thottbot: Confirmed!
+    >   12/10/05
+[+1] 2005-12-06 Thottbot: i looked at all the barns and houses and fields and cant find him
+[+3] 2005-12-06 Thottbot: Found Ray East of northern most house in a little garden thing.
+  
+  Getz was in the barn to the south of the house, it says in description that they are in the northern most part of farm so stick to there.
+[+1] 2006-01-11 Thottbot: Found Ray in the house, second floor, I think it was the hosue with the dog in front of it, could be wrong.&nbsp; Getz was in the field with all the trees.&nbsp; Not the first field when you are coming in from the north but the field south of the barn.&nbsp; Whole mission took all of 15 minutes.
+[+3] 2006-02-17 Thottbot: Found Getz in the farm house behind the 2nd field(the one on the hill above the field u first see when u look from the road to/from Silverpine Forest).Found Ray not too far in the house with the dog house next to it.I found the dead body of Ray in the same house on the bed but then he respawned at the door of the house.So ya, he does move around.
+[+2] 2006-05-01 Thottbot: I found Getz in the big field near the back, if you look on your map, it's the northern most field. He dropped a blue item, Silver-lined Belt (leather). Just pull away the other farmers one by one so you can get to him. If you get more than one, polymorph one, then kill them off. Soon you can pull Getz. The other farmer was on the side of the house that you can see above the northern most field on the map. Do the same thing to get him, pull, polymorph adds, boom done. The other farmers and farmhands are all over the place. Easy as pie.
+[+2] 2006-05-01 Thottbot: correct coords are 35,37
+[+0] 2006-06-06 Thottbot: right over on your left there is LINKS/Cosmos. Go there and download. once it's installed you have many new front-end features, the best is /tloc which shows your x,y under the minimap and on the main map, which matches all the comments on this site
+[+1] 2006-08-18 Thottbot: found Ray standing in doorway of farmhouse ... still looking for Getz
+[+12] 2006-12-06 Thottbot: Part 1: Kill the farmers and some workers! one of the farmers is in a house another is in the middle of a field.
+  
+  Part 2:Kill some cowardy peasents! There all south of where the farmers are or around the town hall building.
+  
+  Part 3:Kill the blacksmithers There outside the town hall building. The blacksmither that you have to kill (Not the apprentices) is on the north side of the building and the iron is inside the blacksmiths
+  
+  Part 4: The mine is just below the hillsbrad farms. It is lvl 25-31 npc's the&nbsp; guy you need to kill is far inside the mine and is standing on a wooden stage. when he dies a bunch of dwarf's (lvl 30) try and kill you
+  
+  Part 5:The dwarf's hollow mountain hold is east of southshore. (south east of Tarren mill) there lvl 27-32 ELITES! this you will need a part of 3+ unless your above the level of 26
+  
+  Part 6:The easiest bit! Make your way to the undercity, Royal quater. the letter needs to be handed in to the demon guy standing next to lady Sylvanas WIndrunner.
+  
+  AND THATS ALL! the rewards are nice if you havent got a good shield sword or cloth item.
+[+0] 2006-12-06 Thottbot: 11.9 months ago Getz was bugged and would'nt spawn! when this was fixed Ray would'nt spawn thats why!
+[+1] 2007-01-11 Thottbot: The d~ Getz is seriously not existing for&nbsp; me, i've running around in every house, every field and everywhere in 2 hours searching for him..
+[+1] 2007-01-11 Thottbot: @wownum1, a dog ! i hope you mean a Cow.. lol
+[+1] 2007-02-17 Thottbot: i tried /target getz, i ussually do that in quests but it didnt show, and he was right inside the barn that was right next to me! check inside the barns. it might help, instead of just trying /target *name* though it ussually helps
+    > [+3] 2007-05-01 Thottbot: try /target FARMER getz
+[+1] 2007-03-25 Thottbot: check in the house east of hillsbrad farm top right corner. he's only lvl 24 he suck.
+[+2] 2007-05-01 Thottbot: farmer ray is at 32,35 in the shed with the dog outside
+[+1] 2007-05-04 Thottbot: Ray is found in Northern most corner and Getz found just southeast of Ray, the house that ray is in has a really small timber wolf infront of it
+[+2] 2007-05-10 Thottbot: Farmer Ray is inside a little house which is just outside a huge barn, he has a farm er in the house with him and one guy outside but other than that he's fairly easy. Farmer Getz is just north of farmer ray he's inside a larger house, he's standing in the doorway..
+[+2] 2007-05-10 Thottbot: It's the other way round, farmer ray is in the larger house and farmer getz is in the smaller house. Sorry!
+[+1] 2005-09-30 Allakhazam: Rewards I got:
+  
+  Experience gained: 1550.
+  Received 17 Silver.
+  Your reputation with Undercity has increased.
+[+1] 2007-01-29 Allakhazam: farmer Ray: 34,36 inside some sort of open greenhouse
+[+1] 2007-04-16 Allakhazam: This series of quests is best done in a group. Not because the mobs are high lvl but because at peak times there is total pwnage going on! Loads of people waiting for respawns so if you are in a group there is a better chance of one member getting the first shot in and claiming the mob otherwise you could be in for a lot of hanging around!
+[+1] 2006-09-27 Allakhazam: I tried to get to the fields and was attached by a lot of PVP, which made it impossible to get there.  How do you get into Tarrin Mill w/o dying all the time.  Is this a Horde Quest.
+[+1] 2005-05-29 Allakhazam: I found farmer ray spawning in the northernmost building and in the pavillon south to it, farmer getz was in the stable-building a bit to the southeast of the building of farmer ray
+[+1] 2006-03-29 Allakhazam: when i did the quest after patch 1.10 farmer ray was in the house and getz was in the field with all the other farmhands and farmers, cosmos wasn't working i don't know why is it because of the patch?
+[+4] 2006-07-07 Allakhazam: I was doing this quest and went in the house to kill Farmer Ray.  There was a farmer at the bottom of the steps so I started to kill him.  When he got to low HP he tried to run, but I figured he couldn't escape in time since I had him cornered.  He started running into a corner and poof!  He walked through the wall!  
+  All I said to my guild was ":O".  It made me laugh. XD
+  
+  And I'm sure he ran through the wall because he came running through the front door. lol
+  
+  Ok, I'm done. <_<
+    > [+0] 2006-12-10 Allakhazam: Yah I had the same thing happen to me today as well, same mob...except he ran thru the wall and stirred up 2 other mobs (the ones standing at the water tower) and all 3 of them came running back thru the wall to get me lol.
+[+0] 2005-09-21 Allakhazam: Had trouble finding him - he wanders about and is sometimese in the fields.  For me he was in the barn at   35, 37
+  
+  Rex
+[+3] 2004-12-17 Allakhazam: I found Farmer Getz in the house south of the one Farmer Ray was in. This is the second from the top house at loc 36,38.
+[+1] 2005-11-01 Allakhazam: I found Getz not in the barn or the field infront of it but in the little house a shade to the south east of the barn. There was a farmhand in there but it was fairly easy pickings.
+[+1] 2006-02-27 Allakhazam: Farmer Ray is easiest found if you complete the Elixir of Pain quest first.  His dog Stanley will have a marker on your mini map.
+[+1] 2006-03-16 Allakhazam: i was a level 20 mage w/ a level 25 rogue, fairly easy the only problem is trying to find the farmers, which isn't actually that much of a problem as Ray is usually is in his house.
+[+1] 2007-02-12 Allakhazam: Farmer Getz = 35,40 at the Apple trees field.
+  Farmer Ray  = 33,35 at the Grape vine (Well, looks like a Vine for me lol, with some Pumpkins), and 33,35 inside the House near the vine...
+  
+  [i][small]Edited, Feb 12th 2007 12:32am by LEXMEN[/small][/i]
+  
+  [i][small]Edited, Feb 12th 2007 12:38am by LEXMEN[/small][/i]
+[+3] 2005-01-30 Allakhazam: I was found Ray at Loc 33,35
+[+3] 2005-02-11 Allakhazam: Farmer Getz can also (sometimes) be found in the middle of the center farm's field.
+[+1] 2006-04-15 Allakhazam: Confired: Ray is at 33,35
+  
+  I found Getz in the middle of the field. A simple /target should get him.
+    > [+0] 2006-06-25 Allakhazam: Farmer Ray is 33,34 in the upstairs of the house
+[-3] 2019-10-03 fleps: Classic: 
+  
+  Completed this quest at level 42 and reputation gain with Undercity was only 10, not 100.
+  Not sure if this is affected by level (shouldn't) or the information on this page is wrong.

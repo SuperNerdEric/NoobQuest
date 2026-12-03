@@ -1,0 +1,46 @@
+# Quest 95642: Abominable Magics
+https://www.wowhead.com/forever/quest=95642
+Quick facts: Level: 40 | Requires level 36 | Side: Alliance | Start: Apprentice Claire | End: Apprentice Claire | Not sharable | Difficulty: 36 38 43 49 | Added in patch 1.60.1
+
+## Quest text
+Absorb 25 samples into the Crystal Catalyst from Twilight's Hammer cultists and Twilight Ritual Circles in the cave underneath Sunnyglade for Apprentice Claire.
+Crystal Catalyst filled (25)
+Empowered Brute (1)
+Twilight Ritual Circle (1)
+Twilight Ritualist (1)
+ (1)
+Crystal Catalyst (Provided) (1)
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 256831 "Apprentice Claire" at 47.6,47.4 (2 spawns)
+- Riverglades [16591]: end npc 256831 "Apprentice Claire" at 47.6,47.4 (2 spawns)
+- Riverglades [16591]: requirement npc 261711 "Empowered Brute" at 48.5,48.3 (18 spawns)
+- Riverglades [16591]: requirement npc 262169 "Twilight Ritualist" at 47.3,50 (20 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+You there! Thank the light you've come. Did Amberhall send you to find me?
+No? Figures as much. Ashe Amberhall sent me down here to investigate the Twilight's Hammer. As you can see, they are digging for something within the Riverglades, but I need a sample of their witchcraft to figure out what.
+It's imperative Farholde gets those samples. Please, <class>. Take this catalyst. It's enchanted to absorb the powers of the cult. Runes, cultists, it doesn't matter. Just hold it aloft and it will do the rest.
+## Progress
+Be careful around the big ones. They may seem simple, but they are powerful sorcerers in their own right.
+## Completion
+<Claire flinches as she touches the crystal crackling with cultist magic.>
+This is more potent than I ever feared. We'll need to handle this with care.
+## Gains
+Upon completion of this quest you will gain:
+3,150 experience
+
+100 reputation with Brotherhood of the Horse
+
+XP data: {"name": "Abominable Magics", "level": 40, "reqlevel": 36, "xp": 3150, "mult": 1, "xpAtLevel": [40, 3150], "gain": 3150}
+
+## Comments (4)
+[+13] 2026-11-09 cipriani2k: It took me a while to figure out how to fill the crystal on the mobs, you use it on their corpses.
+    > [+4] 2026-11-12 Novigbi: To be more specific, you use Crystal Catalyst on dead Empowered Ogres, dead Twilight Ritualists and the Twilight Ritual Circles. You cannot use Amberhall's Soulstone to absorb the samples.
+[+37] 2026-11-09 Crakjack: Entrance to the underground is at 50, 46. Can /tar Clubtoe to help find.
+    > [+1] 2026-11-12 Fermander: Thanks very much!
+    > [+1] 2026-11-14 Felwyn: Worked like a charm!
+    > [+1] 2026-11-22 InsertYourself: Genius navigation strategy
+[+1] 2026-11-21 Karatestruts: For the Rogues/Feral doing this quest, when you use the Catalyst you'll get in combat state for 5 seconds it seems. So you wont be able to stealth right away, something to keep in mind while going towards the next mob.
+[+1] 2026-11-27 caraude: The Twilight Brutes in the purple ritual circles count for 3

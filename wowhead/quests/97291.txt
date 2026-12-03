@@ -1,0 +1,65 @@
+# Quest 97291: Unending Torment
+https://www.wowhead.com/forever/quest=97291
+Quick facts: Level: 21 | Requires level 15 | Side: Horde | Start: Master Apothecary Faranell | End: Master Apothecary Faranell | Sharable | Difficulty: 15 17 19 24 28 | Added in patch 1.60.1
+Series: 1. Unending Torment 2. Unending Torment 3. Unending Torment 4. Unending Torment 5. Unending Torment
+
+## Quest text
+Collect a Toxic Skullcap from Tawny Grisette in the Trade Quarter, Blisterweed near the Herbalism Trainer, and Essence of Agony from the poison vendor in the Rogues' Quarter for Master Apothecary Faranell in Undercity.
+Toxic Skullcap (1)
+Blisterweed (1)
+Essence of Agony (1)
+
+## Map pins (wowhead)
+- Undercity [1497]: start npc 2055 "Master Apothecary Faranell" at 48.4,69.4 (6 spawns)
+- Undercity [1497]: end npc 2055 "Master Apothecary Faranell" at 48.4,69.4 (6 spawns)
+- (wowhead: 3 objective(s) not mapped)
+
+## Description
+With the head reattached, all we need now is to bind it to the Dark Lady's will. This should not be a problem. The beast barely has brains left as it is after all the beatings it's taken.
+We simply need to motivate it.
+Fetch me a Toxic Skullcap from Miss Grisette in the Trade Quarter. Oh, and some Blisterweed from our local herbalist trainers, the Alliestars. Feel free to just take some, they owe me. And lastly a bit of Essence of Agony. Any old poison vendor should do.
+We have a potion to make!
+## Progress
+It will be ever so lovely to have our lost sheep returned to the fold, don't you think?
+## Completion
+These will do nicely. We will see how much bravado our honored guest retains after he is subjected to my masterpiece.
+## Rewards
+You will receive:
+13
+## Gains
+Upon completion of this quest you will gain:
+1,650 experience
+
+XP data: {"name": "Unending Torment", "level": 21, "reqlevel": 15, "xp": 1650, "mult": 1, "xpAtLevel": [21, 1650], "gain": 1650}
+
+## Comments (7)
+[+88] 2026-09-23 Sacrolash93: 1. [url=https://www.wowhead.com/forever/item=281246/toxic-skullcap]Toxic Skullcap[/url] from [url=https://www.wowhead.com/forever/npc=4554/tawny-grisette]Tawny Grisette[/url] in the Trade Quarter (She [b]patrols [/b]around the inner circle, upper level where the flight point is.)
+  2. Blisterweed from behind [url=https://www.wowhead.com/forever/de/npc=4615/katrina-alliestar]Katrina Alliestar[/url] at [b]54.6, 49.6[/b] (Loot it from the herbs growing there, it's on the very left in a barrel.)
+  3. [url=https://www.wowhead.com/forever/item=8923/essence-of-agony]Essence of Agony[/url] from [url=https://www.wowhead.com/forever/npc=4585/ezekiel-graves]Ezekiel Graves[/url] at [b]75.6, 51.4[/b] (It's a rogue only item so it might be a red item for you.)
+    > [+9] 2026-10-19 BowWow: /way 54.6, 49.6 /way 75.6, 51.4
+    > [+2] 2026-11-09 Hollyleaves: I found the herb behind Martha Alliestar, but located in the same place.
+    > [+0] 2026-11-21 aparrott: You can still buy it even though it's red
+    > [+0] 2026-11-27 Streeturchin: Really annoying that the quest refers to Tawny Grisette as "Miss Grisette" making /target useless
+    > [+0] 2026-11-27 Salfriel: Been looking everywhere in Undercity for "Miss" Grisette ... /facepalm
+[+10] 2026-10-04 Frigomortis: Blisterweed from behind Katrina Alliestar at 54.6, 49.6 (Loot it from the herbs growing there, it's on the very left in a barrel.). It keeps saying "You can't loot that right now" I have been clicking it for 20 minutes
+    > [+0] 2026-10-04 Dimmn: It won't allow me to interact with the item. I have the cogwheel but am unable to click it. It seems people are blaming a player trolling by leaving the loot window open. I'm not sure, though, but I reported it as a bug.
+    > [+0] 2026-10-05 Mevuzahm: Still happening right now, tried layering and all but nothing does it. Edit: worked as intended today
+[+1] 2026-10-11 ViceVersa: [code]/tar tawny
+  /tm 4
+  /tar Ezekiel G
+  /tm 2
+  /tar Katrina A
+  /tm 1[/code]
+  
+  I use this macro
+[+1] 2026-11-09 geekySmurfer: /way #1458 53.97 49.09 Blisterweed
+  /way #1458 75.6 51.4 Buy Essence of Agony from Ezekial
+  
+  /target Tawny Grisette
+[+1] 2026-11-10 ArmyTay07: Blister Weed /way Undercity 53.88, 49.19
+  Essence of Agony @ Ezekiel Graves /way Undercity 75.59, 51.23
+  Toxic Skullcap @ Tawny Grisette Trade quarter same level as bat handler
+[+1] 2026-11-11 Thumbs0311: For the record you have to buy the toxic skullcap and the essence of agony from the appropriate vendors. I thought it was a pick up item but it is not, you have to buy it from them (It's like 1s 30c each or something like that).
+[+1] 2026-11-29 geekySmurfer: /way #1458 67.46 49.45 Tawny Grisette Toxic Skullcap
+  /way #1458 54.22 49.48 Blisterweed Behind Martha Alliestar
+  /way #1458 75.50 51.36 Ezekiel Graves Essence of Agony

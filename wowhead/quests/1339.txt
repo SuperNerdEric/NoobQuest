@@ -1,0 +1,53 @@
+# Quest 1339: Mountaineer Stormpike's Task
+https://www.wowhead.com/forever/quest=1339
+Quick facts: Level: 15 | Requires level 9 | Side: Alliance | Start: Mountaineer Kadrell | End: Mountaineer Stormpike | Sharable | Difficulty: 9 11 13 18 22 | Added in patch 1.13.2 "Classic"
+Series: 1. Mountaineer Stormpike's Task 2. Stormpike's Order
+
+## Quest text
+Speak with Mountaineer Stormpike.
+
+## Map pins (wowhead)
+- Loch Modan [38]: start npc 1340 "Mountaineer Kadrell" at 32.8,49.6 (13 spawns)
+- Loch Modan [38]: end npc 1343 "Mountaineer Stormpike" at 24.6,18.2 (1 spawn)
+
+## Description
+I hear Mountaineer Stormpike is looking for a runner. Someone to do a little traveling for him. How about it? Are you the <race> for the job?
+If so, then you'll find Stormpike at the top of the northern guard tower.
+## Completion
+That's right. I have a task that I can't do while I'm guarding. In fact, it'll take you far from Loch Modan.
+Your perfect chance for adventure!
+## Gains
+Upon completion of this quest you will gain:
+540 experience
+
+50 reputation with Ironforge
+
+XP data: {"name": "Mountaineer Stormpike's Task", "level": 15, "reqlevel": 9, "xp": 540, "mult": 1, "xpAtLevel": [15, 540], "gain": 540}
+
+## Comments (10)
+[+1] 2007-04-30 47411: he is on 24,18
+[+36] 2006-01-04 Thottbot: Location is 24,18
+[+22] 2006-04-24 Thottbot: Loch Modan 24,18 is correct. Checked
+[+1] 2006-09-17 Thottbot: for some reason, i'm only a level 10, but i've done every quest down in Dun Morough, and now i'm here..
+  
+  am I missing something?>
+[+1] 2006-10-23 Thottbot: It is many quest`s over lvl 10 in Dun Morogh.
+[+15] 2006-10-23 Thottbot: You will not be able to get this quest if you have the quest "Stormpikes Order" in your quest log. Just abort that quest an then receive this quest from Mountaineer Kadrell. If you have already completed "Stormpikes Order" than you are out of luck.
+    > [+0] 2007-01-04 Thottbot: I have bouth quest and no problem.
+[-5] 2007-02-10 Thottbot: 20,18 to be precise. Inside the tower, top level.
+[-4] 2007-04-30 Thottbot: little more specific plz,is it in thelsemar
+  if not where and if so where exactly(no coords)
+  ty =)
+[+0] 2005-12-09 Allakhazam: Loc : 25,18 on cosmos
+  
+  Top floor of north tower.  Follow path north from thelsamar.  
+  
+  Gives Quests: Stormpike's order to travel to Stormwind and Filthy paws
+[+47] 2019-08-11 Silden: If you have completed or are on [quest=1338] then this quest will not be available to you.
+  
+  You can quickly check by pasting this into a chat line:
+  [code]/run print(IsQuestFlaggedCompleted(1338))[/code]
+  If this returns true, then this quest will not be available to you.
+    > [+1] 2019-09-01 Malvenue: I am on that quest, do not have this quest available to me and your script returned false.
+    > [+8] 2019-09-19 viniciusferrao: Just don't turn in the Stormpike's Order and drop it. The quest should appear.
+    > [-2] 2026-11-11 Demonjaktar: viniciusferrao have the best method for completing this

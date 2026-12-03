@@ -1,0 +1,80 @@
+# Quest 99130: An Enticing Offer
+https://www.wowhead.com/forever/quest=99130
+Quick facts: Level: 7 | Requires level 4 | Side: Alliance | Start: Remy "Two Times" | End: Remy "Two Times" | Sharable | Difficulty: 4 5 10 13 | Added in patch 1.60.1
+
+## Quest text
+Collect 6 Vials of Animal Blood and 18 Duskweed Petals for murloc bait, then return to Remy "Two Times" in Goldshire.
+6
+Vial of Animal Blood (6)
+18
+Duskweed Petal (18)
+
+## Map pins (wowhead)
+- Elwynn Forest [12]: start npc 241 "Remy "Two Times"" at 42.2,67.2 (2 spawns)
+- Elwynn Forest [12]: end npc 241 "Remy "Two Times"" at 42.2,67.2 (2 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 113 "Stonetusk Boar" at 41.4,87.8 (45 spawns)
+- Elwynn Forest [12]: sourcerequirement npc 822 "Young Forest Bear" at 25.6,90.2 (49 spawns)
+- Westfall [40]: sourcerequirement npc 822 "Young Forest Bear" at 68,26.7 (2 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+I've got a few ideas on how to deal with murlocs. And one of those also helps some others in the process.
+There's a weed often found on farms in the area called duskweed, and in large quantities the petals are toxic to most animals. If we make some murloc bait with the plant, hopefully that can train those creatures to stay away.
+And some farmers get their fields cleared in the process. Truly a win-win... truly a win-win.
+## Progress
+Find everything?
+## Completion
+Give me just a minute...
+It's pretty simple bait, but as long as nobody's pet gets into it, it should be safe. Just tell Jason not to eat any of it.
+## Rewards
+You will receive:
+Fightin' Fish
+## Gains
+Upon completion of this quest you will gain:
+630 experience
+
+XP data: {"name": "An Enticing Offer", "level": 7, "reqlevel": 4, "xp": 630, "mult": 1, "xpAtLevel": [7, 630], "gain": 630}
+
+## Comments (13)
+[+11] 2026-09-23 Lumeriere: Look for purple flowers on both farms. The boars from there give animal blood as well.
+[+5] 2026-09-26 123user: Part of a quest chain.
+  
+  [ol][li][quest=99127][/li]
+  [li][quest=99128][/li]
+  [li][quest=99129][/li]
+  [li][quest=99130][/li]
+  [li][quest=99131][/li][/ol]
+  
+  The [url=https://www.wowhead.com/forever/item=286214/duskweed-petal]flowers[/url] can be easy to miss. They sometimes spawn inside the bushes next to fences, but they're also somewhat abundant inside the fields. I recommend going to [b]Stonefield Farm[/b]. Kill some boars for [item=286215] in between flower spawns. I found the blood to have a lower drop rate compared to other quests in the zone, at around 25%.
+[+7] 2026-10-03 Umbric: There is no loot.
+  
+  Currently getting this error at both locations while attempting to loot flowers. Some spawns appear to work. Others get the error. Between the amount of people trying to do this quest at the same time and the loot error, not a fun quest at the moment.
+  
+  Logging at both locations in an attempt to finish. Others are just camping. Welcome to beta.
+[+2] 2026-11-04 Acey: My group and i noticed that the tooltips for the boars and the flowers are swapped, showing the boars dropping Duskweed Petal, and the flowers dropping the Vials of Animal blood. Thought that was funny.
+[+4] 2026-11-05 Mypciscraze: Hi all
+  
+  [item=286215] drop from Boar
+  [item=286214] get from [object=694855] on farm
+  
+  See my Video for [object=694855] - https://youtu.be/JGvH-RmS1p4
+  
+  Hope That Help You :)
+[+3] 2026-11-07 V3nd3tt4: very poorly designed quest.
+  can hardly see the flowers and there's just a few up at a time
+[+1] 2026-11-07 Barnard: Drop rate on the Vial of Animal Blood was weird. Got the first 4 relatively quickly, but the last 2 vials felt like the drop rate was <10%. I think I killed close to 50 boars and bears to get the last 2.
+    > [+0] 2026-11-08 linda535: That's typical for classic. Very poor drop rate for this quest and P-poor respawn. I've got herb finding and I've only seen one that disappeared as soon as I got close. This is very poorly planned; lower level players are already hunting the boars trying to lvl cooking. Come on Blizz!
+[+1] 2026-11-09 Frostbytes: Make sure to **loot ALL the boars and bears you kill!** 
+  Leaving corpses behind can lower your future drop chances.
+  From a Classic perspective, the drop rate seemed pretty normal to me!
+  The **Duskweed Petals** can be found in the gardens around the farms. They blend in surprisingly well, but the purple flowers are a little easier to spot!
+  **Now get out there and grind your heart out!** 😄
+[+1] 2026-11-12 Jandrey21: I hate that the quest description doesn't even mention animal blood, like at all. Pretty much all quests in Classic mention the objectives in the description, but this one just talks about picking weeds from farmers to make a toxic bait, and then the objective says to also get animal blood out of nowhere. Plus, boars don't seem to drop any blood? Even though they're animals? It only shows that bears drop it when you mouse-over them. Very poorly designed quest honestly.
+  EDIT: Okay, so the level 5-6 Stonetusk Boars will drop blood, but the higher level 7-8 Rockhide Boars do not drop blood. Makes no sense lol.
+[+1] 2026-11-22 ercarp: Maybe this was better to do at launch but right now (22 Nov 2026), the spawn rates on the purple flowers are dreadful. There are only two other people doing the quest (checked both farms) and I've waited about 10 minutes for more flowers to spawn.
+[+1] 2026-11-26 Bigole: Jesus FFING christ the droprate for this quest is horrendous
+[+1] 2026-11-28 Shardsy: /console outlineModeShowLootEffectWhenDisabled 1
+  /console graphicsOutlineMode 0
+  
+  Makes the Duskweed Petals to sparkle.
+[+1] 2026-11-29 Doxxy: i find it strange that the quest description doesnt make any mention of the vial of animal blood item in any way, its just there are a completion requirement, seems like our character just knows we also need that for the bait

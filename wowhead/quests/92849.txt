@@ -1,0 +1,46 @@
+# Quest 92849: The Missing Scholar
+https://www.wowhead.com/forever/quest=92849
+Quick facts: Level: 10 | Requires level 4 | Side: Alliance | Race: High Order Skyborne | Start: Bloodstained Satchel | End: Fillion Flamebreeze | Sharable | Difficulty: 4 6 8 13 16 | Added in patch 1.60.1
+Series: 1. The Missing Scholar 2. The Missing Scholar 3. Fillion's Mission 4. Catching Wind 5. Avenged Tenfold 6. In Service of Zephras
+
+## Quest text
+Keep searching for Fillion Flamebreeze.
+Find Fillion Flamebreeze (1)
+Carry Fillion Flamebreeze to safety while avoiding enemies (1)
+
+## Map pins (wowhead)
+- Zephras Isle [16593]: start object 581822 "Bloodstained Satchel" at 53.3,72.2 (2 spawns)
+- Zephras Isle [16593]: end npc 253284 "Fillion Flamebreeze" at 52,69.4 (1 spawn)
+- Zephras Isle [16593]: requirement npc 253002 "Fillion Flamebreeze" at 50.6,65.4 (2 spawns)
+- Zephras Isle [16593]: requirement npc 253281 "Fillion Flamebreeze" at 52,69.4 (10 spawns)
+
+## Description
+<Judging by what you've just found, it's very likely that Fillion befell some misfortune here. He may still be nearby, and he might be in need of aid. You notice a cave just to the north of your current location. You should continue searching for him there.>
+## Completion
+Th... thank you, stranger. I was returning from an assignment at the Overlook Standing Stones when I was suddenly ambushed and attacked by Windshapers. They forced me over to the mouth of the cave and left me there, barely conscious and bleeding. The last thing I remember before blacking out is a massive winged beast emerging from the cave and scooping me up.
+I think it's safe to say that if you hadn't come along, I'd have been dinner for that beast and its younglings.
+## Gains
+Upon completion of this quest you will gain:
+840 experience
+
+100 reputation with High Order
+
+XP data: {"name": "The Missing Scholar", "level": 10, "reqlevel": 4, "xp": 840, "mult": 1, "xpAtLevel": [10, 840], "gain": 840}
+
+## Comments (4)
+[+3] 2026-09-27 neysa01: For anyone struggling with this quest - I don't know what causes it to bug but here's the work around:
+  
+  [ul]
+  [li]When you pick up Fillion, if the quest task doesn't change to 'Carry him to safety', then you're bugged.[/li]
+  [li]Drop him (right-click the buff) and abandon the quest.[/li]
+  [li]Go back out to where the satchel is and pick it up again.[/li]
+  [li]Repeat the process and make sure the task changes appropriately before continuing.[/li]
+  [/ul]
+  
+  If you forgot where you picked up the quest - the Bloodstained Satchel (Object #581822) it's just along the ridge there off the road - don't have exact coords, sorry.
+[+3] 2026-09-27 saillaw: For the phase where you have to carry him, you carry him outside the cave  -- when you get out go a little to the left and put him on his bedroll.   The location is here:
+  
+  [code]/way 52.05, 69.37[/code]
+[+5] 2026-11-05 dreamgarden: When you enter the cave, angle towards the left and then follow the ramp as it curves down towards the right. You will go through a sort of hallway below where you entered. Go straight across and then follow the back wall towards the right. You should see him by this point if you have nameplates turned on. Now the trick is to carry him back out without aggroing the fledglings. If there aren't many players around, you might need to kill those birds on the way in so you can get back out.
+[+1] 2026-11-21 tws49: Since no one has posted this yet, and I made a skyborn just for this quest chain - you need to have completed the following to unlock the quest:
+  [quest=92699 domain=forever]

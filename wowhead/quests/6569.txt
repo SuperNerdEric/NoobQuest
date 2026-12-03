@@ -1,0 +1,134 @@
+# Quest 6569: Oculus Illusions
+https://www.wowhead.com/forever/quest=6569
+Quick facts: Level: 60 | Requires level 55 | Type: Dungeon | Side: Horde | Start: Myranda the Hag | End: Myranda the Hag | Sharable | Difficulty: 55 56 58 63 72 | Added in patch 1.13.2 "Classic"
+Series: 1. What the Wind Carries 2. The Champion of the Horde 3. The Testament of Rexxar 4. Oculus Illusions 5. Emberstrife
+
+## Quest text
+Travel to Blackrock Spire and collect 20 Black Dragonspawn Eyes. Return to Myranda the Hag when the task is complete.
+20
+Black Dragonspawn Eye (20)
+
+## Map pins (wowhead)
+- Western Plaguelands [28]: start npc 11872 "Myranda the Hag" at 50.8,77.8 (1 spawn)
+- Western Plaguelands [28]: end npc 11872 "Myranda the Hag" at 50.8,77.8 (1 spawn)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+So the <race> wishes to become one of the Black Flight, eh?
+The creation of the illusion you require is trivial, but the components required for the divination are quite difficult to obtain. Rexxar and the Warchief have entrusted you with this mission, so Myranda must assume you as capable.
+Travel to the upper citadel of Blackrock Spire and slay enough of the black dragonspawn to fill up one of your packs with their eyes.
+Return to Myranda when you have gathered enough of the reagent.
+## Progress
+The eyes of that which we wish to mimic are the most important ingredient of any illusion, <name>.
+## Completion
+Let Myranda have a look, <race>.
+Oh yes, these will do nicely.
+With these reagents, Myranda will create for you a medallion that will grant an illusion capable of fooling the black dragonflight's gatekeeper.
+## Rewards
+You will receive:
+1 98
+## Gains
+Upon completion of this quest you will gain:
+6,600 experience
+
+XP data: {"name": "Oculus Illusions", "level": 60, "reqlevel": 55, "xp": 6600, "mult": 1, "xpAtLevel": [60, 6600], "gain": 6600}
+
+## Comments (14)
+[+38] 2006-11-04 4634: This is a step in the long chain quest to get your Onyxia Key. Below is the Horde side chain from start to finish:
+  
+   - Warlord's Command(LBRS) - https://www.wowhead.com/forever/quest=4903
+   - Eitrigg's Wisdom (Orgrimmar) - https://www.wowhead.com/forever/quest=4941
+   - For The Horde! (UBRS) - https://www.wowhead.com/forever/quest=4974
+   - What the Wind Carries (Orgrimmar) - https://www.wowhead.com/forever/quest=6566
+   - The Champion of the Horde (Desolace) - https://www.wowhead.com/forever/quest=6567
+   - Mistress of Deception (WPL) - https://www.wowhead.com/forever/quest=6568
+   - Oculus Illusions (UBRS) - https://www.wowhead.com/forever/quest=6569
+   - Emberstrife (Dustwallow Marsh) - https://www.wowhead.com/forever/quest=6570
+   - - The Test of Skulls, Chronalis (Tanaris) - https://www.wowhead.com/forever/quest=6584
+   - - The Test of Skulls, Scryer (Winterspring) - https://www.wowhead.com/forever/quest=6582
+   - - The Test of Skulls, Somnus (Swamp of Sorrows) - https://www.wowhead.com/forever/quest=6583
+   - The Test of Skulls, Axtroz (Wetlands) - https://www.wowhead.com/forever/quest=6585
+   - Ascension... (Desolace) - https://www.wowhead.com/forever/quest=6601
+   - Blood of the Black Dragon Champion (UBRS) - https://www.wowhead.com/forever/quest=6602
+  
+  Once you've completed all that return to [url=?npc=10182]Rokaro[/url] in Desolace to pick up your key!
+[-5] 2005-10-05 Thottbot: whats the reward for it ?
+[-5] 2005-10-05 Thottbot: can this be raided, or is it 5-manned?
+[+2] 2005-10-05 Thottbot: 15 ppl raid and 3 of us needed the eyes.... before the beast everyone had enoegh eyes... so i think 4 ppl can finish the quest in 1 run.
+  
+  I dont belief you can beat beast-drakk with 5 man.
+[+0] 2005-12-17 Thottbot: Im a 60 druid and did UBRS 5 man with only 1 person having epic gear... its not that hard, did the whole thing Drak,rend etc
+  
+  15man is just way faster.. and I have all blue gear by the way
+[+6] 2006-04-05 Thottbot: You need it for the onyxia key, not BWL attunement.
+[+2] 2006-04-05 Thottbot: Not if you can do it 5 man. 10 man goes fairly smoothly. I don't think you can do it 15 man any more..
+  
+  To do it 5 Man takes three times the time, a heck of alot more energy. For the same rewards....
+  
+  There is no great gear, Yeah some good stuff.... some good mats, but you get the same stuff 10 man.
+  
+  I could cut my grass with a pair of nail clippers, but I prefer to use the biggest fastest lawn mower I can to get it done fast and smoothly...
+    > [+0] 2006-05-12 Thottbot: You're right.. the same gear drops.&nbsp; But the fewer people there are rolling, the better your chances of getting it.&nbsp; 
+    >   
+    >   Let's do some probability math to see which is better in terms of the amount of time it takes to get the item you're looking for.
+    >   
+    >   assumptions: 
+    >   * 5 man takes 3 times as long to finish as 10 man.
+    >   * probility of item <blah> dropping is X.
+    >   * every man in the party Needs <blah>
+    >   
+    >   5 man:
+    >   On one run, the chance of <blah> dropping is X.
+    >   Every one needs, so you have a X/5 chance of getting it in one run.
+    >   
+    >   10 man:
+    >   on each run, the chance of <blah> dropping is X.
+    >   Everyone need
+    > [+0] 2006-05-12 Thottbot: In the posts above we will take the assumptions and add real numbers to the variables.
+    >   [ul]
+    >   
+    >   [ul]
+    >     [li] Item X drops 25% of the time
+    >   [/li]
+    >   [/ul]
+    >   [ul]
+    >     [li] 5 man takes 3 times longer than 10 man
+    >   [/li]
+    >   [/ul]&nbsp; --in this case we'll use 10 man = 1hr, 5 man = 3 hr--
+    >   
+    >   [ul]
+    >     [li] Everyone involved will roll 'Need'
+    >   [/li]
+    >   [/ul]
+    >   [b]+/\+ 5 man +/\+[/b]
+    >   
+    >   [ul]
+    >     [li] Run the instance 4 times for your probable 100% chance of the item dropping taking a total of 12 hours.
+    >   [/li]
+    >   [/ul]
+    >   [ul]
+    >     [li] In that 12 hours you have exactly 20% chance of winning the item when it drops
+    >   [/li]
+    >   [/ul]
+    >   [ul]
+    >     [li] Keep
+    > [-2] 2006-05-12 Thottbot: Sorry to correct you, but its not 3 in 10, its&nbsp; 3 in&nbsp; 30. Or 10%
+    >   
+    >   5 man Ubrs, three runs, all 5 people needing the same item, you have a 3 in 15 chance of winning, which is 20%.
+    >   
+    >   twice the chance of winning your roll as in 10 man
+    > [+2] 2006-06-17 Thottbot: 5-man: Each time you run there's a 25% chance of getting it, and if you get it, there's a 20% chance of you getting it. So, your chance of winning is 25%*20% every run, or 5%. If it's 5% every run, then the chance of winning in run 2 is the chance of winning in run 1 + chance in run 2 - chance in BOTH, or 5% + 5% - .25% = 9.75%, etc., since each run is independent.
+    >   
+    >   So, you'd need 59 runs at 177 hours spent total to have a 95% chance of winning the item. If you only need a 50% chance of winning the item, you should expect to spend 14 runs, at 42 hours.
+    >   
+    >   For a 10-man run, for a 95% chance of ge
+[-4] 2006-06-17 Thottbot: their is this guild dno whats its called or anything and i watched this video doing it 2 and 3 man dno how dont ask! :D :O :O
+[-3] 2006-08-29 Thottbot: where do you turn it in! grrr!
+[+30] 2006-10-05 Thottbot: 2 eyes drop every dragon in ubrs. you can do this with a raid.
+[+8] 2007-01-22 Thottbot: Did this easily, and two other group members who also needed the eye's received theirs in one run :). Two per dragonkin as Forton mentioned.
+[+26] 2007-05-12 Thottbot: Was doing blackwing lair for fun last week and found out that the dragonkins in bwl also drop the eyes. Each dropped one eye.
+    > [+1] 2021-02-28 slumberlust: Which is odd, cause they all have 2 eyes.
+[-3] 2006-03-08 Allakhazam: R u able to do this quest with 15man?
+    > [-12] 2006-03-12 Allakhazam: Yes
+    > [+1] 2006-04-21 Allakhazam: Not anymore tho =) Sins BRS is 10 man after 1.10
+[+1] 2006-09-02 Allakhazam: Very easily completed on an UBRS run - each dragonkin mob drops 2 eyes.

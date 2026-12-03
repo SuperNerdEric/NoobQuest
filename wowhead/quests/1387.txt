@@ -1,0 +1,145 @@
+# Quest 1387: Centaur Bounty
+https://www.wowhead.com/forever/quest=1387
+Quick facts: Level: 31 | Requires level 30 | Side: Alliance | Start: Corporal Melkins | End: Corporal Melkins | Sharable | Difficulty: 30 34 39 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+Bring 15 Centaur Ears to Corporal Melkins at Nijel's Point in Desolace.
+15
+Centaur Ear (15)
+
+## Map pins (wowhead)
+- Desolace [405]: start npc 5752 "Corporal Melkins" at 66.6,10.8 (1 spawn)
+- Desolace [405]: end npc 5752 "Corporal Melkins" at 66.6,10.8 (1 spawn)
+- Desolace [405]: sourcerequirement npc 4632 "Kolkar Centaur" at 69.2,51 (42 spawns)
+- Desolace [405]: sourcerequirement npc 4633 "Kolkar Scout" at 68.6,45.6 (20 spawns)
+- Desolace [405]: sourcerequirement npc 4634 "Kolkar Mauler" at 70.8,43.2 (50 spawns)
+- Desolace [405]: sourcerequirement npc 4635 "Kolkar Windchaser" at 73,43 (54 spawns)
+- Desolace [405]: sourcerequirement npc 4636 "Kolkar Battle Lord" at 73.2,42.6 (36 spawns)
+- Desolace [405]: sourcerequirement npc 4637 "Kolkar Destroyer" at 73.2,42.6 (32 spawns)
+- Desolace [405]: sourcerequirement npc 4638 "Magram Scout" at 72.3,69.3 (30 spawns)
+- Desolace [405]: sourcerequirement npc 4639 "Magram Outrunner" at 70.7,68.1 (22 spawns)
+- Desolace [405]: sourcerequirement npc 4640 "Magram Wrangler" at 71.5,67.5 (74 spawns)
+- Desolace [405]: sourcerequirement npc 4641 "Magram Windchaser" at 70.1,68.9 (78 spawns)
+- Desolace [405]: sourcerequirement npc 4642 "Magram Stormer" at 70,72.2 (54 spawns)
+- Desolace [405]: sourcerequirement npc 4643 "Magram Pack Runner" at 68.5,75.6 (52 spawns)
+- Desolace [405]: sourcerequirement npc 4644 "Magram Marauder" at 70.5,75.1 (20 spawns)
+- Desolace [405]: sourcerequirement npc 4645 "Magram Mauler" at 71.2,72.2 (30 spawns)
+- Desolace [405]: sourcerequirement npc 4646 "Gelkis Outrunner" at 38.1,80 (56 spawns)
+- Desolace [405]: sourcerequirement npc 4647 "Gelkis Scout" at 35.1,83.3 (51 spawns)
+- Desolace [405]: sourcerequirement npc 4648 "Gelkis Stamper" at 35.1,84.3 (89 spawns)
+- Desolace [405]: sourcerequirement npc 4649 "Gelkis Windchaser" at 38.1,84 (85 spawns)
+- Desolace [405]: sourcerequirement npc 4651 "Gelkis Earthcaller" at 37.9,85.2 (46 spawns)
+- Desolace [405]: sourcerequirement npc 4652 "Gelkis Mauler" at 36,90.6 (21 spawns)
+- Desolace [405]: sourcerequirement npc 4653 "Gelkis Marauder" at 35.2,90.9 (15 spawns)
+- Desolace [405]: sourcerequirement npc 4654 "Maraudine Scout" at 30,62.4 (39 spawns)
+- Desolace [405]: sourcerequirement npc 4655 "Maraudine Wrangler" at 39.6,61.4 (26 spawns)
+- Desolace [405]: sourcerequirement npc 4656 "Maraudine Mauler" at 30.3,54 (38 spawns)
+- Desolace [405]: sourcerequirement npc 4657 "Maraudine Windchaser" at 32,59.8 (28 spawns)
+- Desolace [405]: sourcerequirement npc 4658 "Maraudine Stormer" at 30.4,50.8 (8 spawns)
+- Desolace [405]: sourcerequirement npc 4659 "Maraudine Marauder" at 34.8,57.7 (10 spawns)
+- Desolace [405]: sourcerequirement npc 5402 "Khan Hratha" at 29.8,52.8 (8 spawns)
+- Desolace [405]: sourcerequirement npc 5600 "Khan Dez'hepah" at 73.2,41.8 (9 spawns)
+- Desolace [405]: sourcerequirement npc 5601 "Khan Jehn" at 66,80.4 (4 spawns)
+- Desolace [405]: sourcerequirement npc 5602 "Khan Shaka" at 40.2,95.4 (5 spawns)
+- Desolace [405]: sourcerequirement npc 6068 "Warug's Bodyguard" at 74.4,68.1 (5 spawns)
+- Desolace [405]: sourcerequirement npc 6069 "Maraudine Khan Guard" at 29.6,52.6 (5 spawns)
+- Desolace [405]: sourcerequirement npc 6070 "Maraudine Khan Advisor" at 29.6,52.4 (5 spawns)
+- Desolace [405]: sourcerequirement npc 12976 "Kolkar Waylayer" at 68,45.6 (8 spawns)
+- Desolace [405]: sourcerequirement npc 12977 "Kolkar Ambusher" at 67.6,52 (6 spawns)
+- Desolace [405]: sourcerequirement npc 255560 "Magram Guardian" at 68,79.6 (12 spawns)
+- Desolace [405]: sourcerequirement npc 255561 "Gelkis Guardian" at 35.8,85.4 (5 spawns)
+
+## Description
+Many clans make up the centaur race. Each has its own leader and agenda, but all the clans have one thing in common. Cruelty.
+If we are to ever find peace, then the centaurs must be removed. And so I put you on the task to do just that.
+While wandering Desolace, hunt centaur and take their ears. Bring me many, many ears.
+Do this in service of the Alliance, <name>, and we will be one step closer to war's end.
+## Progress
+Do you have a report, <name>?
+## Completion
+Ah, the ears. Well done.
+Your service to the Alliance is unquestioned, <name>. The blood you spilled in Desolace will, no doubt, save countless lives.
+## Rewards
+You will receive:
+Ring of Calm
+## Gains
+Upon completion of this quest you will gain:
+3,750 experience
+
+150 reputation with Stormwind
+
+XP data: {"name": "Centaur Bounty", "level": 31, "reqlevel": 30, "xp": 3750, "mult": 1, "xpAtLevel": [31, 3750], "gain": 3750}
+
+## Comments (31)
+[+12] 2007-02-25 RobSaab: Coords 68,40
+[+3] 2007-04-08 40906: Yes, they are around that area. They are in groups, so its easy to get adds.
+[+0] 2007-04-09 34297: really shitty drop rate... -_-
+  
+  i farmed for about 15 of them and i barly found 1
+[+7] 2007-04-10 27705: There at kolkar village wich is around 72,45
+  
+  The drop rate is very low so be prepared to grind for a while
+    > [+0] 2020-02-24 Treznoc: A bit late on the draw here, just wanted to add in for those looking that this is an ideal spot. There are a few different spots that centaurs spawn and this one doesn't decrease any rep per kill like the camps further south will.
+[+3] 2007-05-03 3145: This quest gives 3750xp not 3000xp
+[+2] 2007-05-13 5852: Very low indeed ..... the 18% drop rate of the kolkars is slightly off ........ more like 10% if not lower. Killed about 50 of these so far and only got 3 ears.
+[-4] 2007-05-21 53576: Did this with my levl 34 mage, was a breeze. Got all my ears within 20 mins i'd say.
+[+23] 2005-09-29 Thottbot: You can find the centaurs along the east mountains directly south of Sargeron.
+    > [+7] 2007-02-22 Thottbot: fyi, there are bigger (~33-35+) centaurs further southeast and southwest, for those higher-lvl players wanting to double-up quests.
+    > [+5] 2007-04-24 Thottbot: This is a good spot!
+    >   
+    >   Loc 70, 40
+[+5] 2005-09-29 Thottbot: you know the weird part about this, they all have 2 ears and I got this 2 razorsharp swords but often then dont even give 1 ear . . .
+[+1] 2005-09-29 Thottbot: If you do either one of the faction quests first, the opposite faction will have a 100% droprate on the ears (at least it was for me). Otherwise the droprate will take exactly as long as the faction quest.
+[+1] 2005-09-29 Thottbot: I have killed enough Gelkis to up my reputation with the Magram to good (grren) but I can't find Warug to complete the quest. When I look at the quest in my quest log, "Complete" is next to the quest -I just need to talk to Warug to get credit. I have been around the entire camp many times, but no Warug?
+  
+  Any advice?
+    > [+1] 2005-11-04 Thottbot: i'm also stuck looking for warug. i've been around the camp 5 times and i cant locate him. plz help!
+    > [+0] 2006-03-30 Thottbot: Agree. Better drop if you go against another faction or even the neutral one in 70,40. Don't keep going against the faction u started attacking to build reputation on
+    > [+1] 2007-02-22 Thottbot: I wish I'd realized the factioned centaur quest would work for both the ears and the faction-grinding. Going in as a lvl-35 priest, the lower-level (green) centaurs located just south of Nigel's Point had a horribly low drop rate. Killing bigger centaurs (further southeast or southwest) instead would have saved time and rest level.
+    >   
+    >   Word for the wise: if "Centaur Bounty" is a green quest for you, go for the double-up and hunt whichever faction you prefer. (I'm told it really doesn't matter which.) Also helps to scope out the soon-to-be enemy camp while they're still yellow. (I did some fishing
+[+7] 2006-01-16 Thottbot: well actually the caentaurs are at 70,40 precise not 70,50
+[+1] 2006-02-22 Thottbot: when i click on the map i see a picture of the map but no numbers on the horizontal and vertical sides of the picture. so how the hell do i find 70 40?
+[+4] 2006-03-30 Thottbot: If you go to the Magram village, Warug is on the hillside to the east of it.&nbsp; There is a torch behind him. It is east and slightly north. Unfortunately I do not have his coordinates at this time.
+  
+  How do we add quests, there is no "Brutal Politics" or "Alliance" (whatever the full name is) quest on Thottbot
+[+1] 2006-03-30 Thottbot: I would do this quest while doing the "brutal politics" quest. Kill centaurs in the Gelkis Village to gain reputation and they also drop the centaur ears. You are going to be grinding for a long time anyways so might as well get 2 quests done at once.
+  Gelkis Village is around 33,88 i believe.
+[+3] 2006-03-30 Thottbot: ok we know how to do q where did u guys get it?
+    > [+4] 2006-09-29 Thottbot: HE DID NOT HAVE AN ( ! )
+    >   
+    >   My wife and I just spent a long time looking for him to finaly find him standing beside captain pentigast where you get the Strange politics Quest.
+    >   
+    >   When you come up the hill into Nigel Point they are both standing under the lamp directly ahead of you in the first area.
+    >   
+    >   Hope this helps!
+[+0] 2006-06-11 Thottbot: Here's a list of the drop chances;
+  
+  Kolkar Scout&nbsp; &nbsp; &nbsp; &nbsp; 100%
+  Kolkar Mauler&nbsp; &nbsp; &nbsp; &nbsp; 50%
+  Kolkar Destroyer&nbsp; &nbsp; 50%
+  Kolkar Battle Lord&nbsp; 100%
+  Kolkar Windchaser&nbsp; &nbsp; 100%
+  
+  this was my results after I completed the quest
+[+1] 2006-06-11 Thottbot: I chose to kill the ghelkis, and I timed it. It took me 59 minutes to kill enough to get faction. The cool thing was i got the last centaur ear at the same time i got the faction. So really, didn't matter to me, was not a waste of time but admittedly it was boring.
+[+1] 2006-07-18 Thottbot: Yep, it took me about ~1 hours aswell to collect all ears. Droprate is really bad. About every 5th or 6th&nbsp; kolkar dropped an ear only.
+[+7] 2006-08-23 Thottbot: Plenty of them at 75,46
+  But even they r all humanoids and suppose to have 2 ears, magically when they die their ears just dissapear o_O (rate 30%)
+[+2] 2006-08-23 Thottbot: man ive spent an hour so far and only got 1 dang ear....at this rate ill be here for 4-5 days
+[+2] 2006-09-29 Thottbot: Kills confirmed at 70,50. Solo'd at lvl 35 Paladin, so quest was green to me by then, still got 3750 XP :). Only took about 45 min. to get all the ears.
+[+1] 2006-09-29 Thottbot: Can't find Kolkar village and I don't have the cord. Mod. Need a map if anyone has it.
+[+1] 2005-09-09 Allakhazam: I finished this at level 32. The reward was awesome in terms of XP, having the whole XP bar rested till level 33.
+  
+  It came as a sort of revelation to me that I only had to kill the centaurs and not the others, which was good, could have finished it earlier at level 30-31
+[+1] 2005-06-09 Allakhazam: I initially started on the centaur faction quest but after more than 30 kills nofaction change and only 2 ears.  Oh well I shall plod on and get the remaining ears and not worry about the faction.  lvl 35 NE hunter
+    > [+0] 2006-12-29 Allakhazam: Wrong centaurs.
+    > [+1] 2007-01-27 Allakhazam: lol agreed..
+[-9] 2005-02-10 Allakhazam: The Horde version comes from Felgur Twocuts in the Desolace.
+[-5] 2006-03-26 Allakhazam: I found killing the scouts and Windchasers at the Kolkar Village (cosmos 70,45) had the best drop rate for the ears.  Not to mention no faction loss for killing them.
+  
+  Hope this helps
+[+1] 2007-01-22 Allakhazam: Got centaur ears from centaurs, scouts and windchasers.
+[+1] 2005-06-02 Allakhazam: 70 , 44
+[+11] 2026-11-13 Darkhonors: 5 iterations of classic and we in the big 2026 and these centaurs still dont have any ears.
+[+1] 2026-11-26 dogtooth97: It took me 3hrs to finshed the quest, and the last ear I killed about 20 Maraudine to finally got it

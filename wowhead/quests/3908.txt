@@ -1,0 +1,83 @@
+# Quest 3908: It's a Secret to Everybody
+https://www.wowhead.com/forever/quest=3908
+Quick facts: Level: 52 | Requires level 47 | Side: Both | Start: Linken | End: Donova Snowden | Not sharable | Difficulty: 47 48 50 55 63 | Added in patch 1.13.2 "Classic"
+Series: 1. It's a Secret to Everybody 2. It's a Secret to Everybody 3. It's a Secret to Everybody
+
+## Quest text
+Take Linken's Sword to Donova Snowden in Winterspring.
+Linken's Training Sword (Provided) (1)
+
+## Map pins (wowhead)
+- Un'Goro Crater [490]: start npc 8737 "Linken" at 44.6,8.2 (1 spawn)
+- Winterspring [618]: end npc 9298 "Donova Snowden" at 31.2,45.2 (2 spawns)
+
+## Description
+You see, I have no idea how I ended up here. No one really knows -- it's a secret to everybody! I just can't seem to remember anything...
+These items you brought to me, though... I am remembering something.
+My sword. I am supposed to strengthen it somehow, but I'm really not sure why. Sorry I can't tell you more, but I just don't remember!
+Anyhoo, I do know where you can take it -- Donova Snowden in Winterspring. You'll find her by the hot springs. She can temper the sword by the pools there.
+## Progress
+My, my... So Linken did finally get around to sending me his sword.
+## Completion
+Well, of course I can temper this sword. While I'm working, you can explain what took Linken so long to get this to me. He's not usually one to forget things...
+## Rewards
+You will receive:
+1 2
+## Gains
+Upon completion of this quest you will gain:
+5,100 experience
+
+XP data: {"name": "It's a Secret to Everybody", "level": 52, "reqlevel": 47, "xp": 5100, "mult": 1, "xpAtLevel": [52, 5100], "gain": 5100}
+
+## Comments (16)
+[+0] 2006-12-06 7423: This quest once complete continues the questline and the next quest is : The Videre Elixir given by Donova Snowden in winterspring
+[+12] 2006-12-11 2091: Donova Snowden can be found near the entrance to Winterspring through Timbermaw Hold (just south of the road).
+  Next quest is:
+  The Videre Elixir https://www.wowhead.com/forever/quest=3909
+[+7] 2005-10-04 Thottbot: It starts at a boat.&nbsp; Head to the marshy area in the southeast part of Un'goro crater.&nbsp; There are two separated ponds all the way to the south.&nbsp; The east one has a little island in it (see map) and the west one has Linken's raft.
+  
+  The raft is on the north shore of this pond.&nbsp; Examine it and then swim right there to the bottom of the pond and find a pack.&nbsp; Open it and empty the contents.&nbsp; Return to Linken... and so begin's the great trek.
+[-1] 2005-10-04 Thottbot: where is donova snowden? can someone give me the coordinates?
+[+40] 2005-10-04 Thottbot: 31,45 in Winterspring
+[+1] 2006-07-23 Thottbot: is there any other way into Winterspring besides through Felwood? I cant get through the tunnel at lvl 50 because of the furbolgs (or w/e they are called)
+    > [+9] 2007-04-04 Thottbot: You start out as hostile with Timbermaw Hold, but there is a furbolg near the road shortly after you enter Felwood who gives quests. These quests allow you to improve your reputation with Timbermaw. I had to do only a single quest (killing members of a rival Deadwood tribe) before my reputation with Timbermaw improved to Unfriendly. That's good enough to get you through completely unmolested.
+    >   
+    >   You may be going through the tunnel a fair amount--it's the only way for non-Druids to get to Moonglade, for example--so it's worth it to buld the rep. Plus the XP is decent.
+[+11] 2006-08-28 Thottbot: confirmed coords 31,45 winterspring
+[+1] 2005-08-22 Allakhazam: thanks for the correct co-ords...  likewise got me 5100 xp at lvl 53
+[+3] 2007-03-12 Allakhazam: This quest has you going to talk to Donova Snowden in Winterspring.  There is also another quest in Un'Goro that has you going to Winterspring to talk to Donova.  The quest is "Finding the Source."  Do both these quests b4 you take off for Winterspring or you will hafta make two trips.  I found out the hard way and am very upset.  I get so aggravated at all of the traveling required in WoW.
+[+8] 2006-02-17 Allakhazam: I use TitanBar and the co-ords I got were 31,45.
+[+12] 2005-03-24 Allakhazam: At 51 this got me 5100 XP and no reputation adjustments.
+[+1] 2007-01-15 Allakhazam: I dont know what to say to u ppl...blizzard pay homage to their own games, and the ones we all grew up on (those of us that have grown up), in thousands of places throughout WoW, if u feel the need to post about how "lame" it is, then yes, STFU.
+  The Empty Room Echoes Loud Nooblets.
+  
+  Seriously though..get the timbermaw faction grind right 1st time, its a real pain to grind after u mess it up.
+[+5] 2005-07-17 Allakhazam: For people using Cosmos or Tian - 31,45. 
+  
+  If you haven't visited Winterspring before you need to the Timbermaw Ally quest to lower your reputation with the Timbermaws to unfriendly. I found if you do the quest twice this will lower your rep to unfriendly which will allow you to pass through unmolested or you can run through if feel like a challenge.
+[+1] 2005-06-11 Allakhazam: [b]Donova Snowden[/b] in Winterspring is located just to the right when you exit the caves (Timbermaw Hold) and enters Winterspring. She has her little tent beside a hot spring.
+    > [-2] 2007-04-15 Allakhazam: Thanks much...I don't know where all those ppl legally get coord's.You are the only one to just say it in plain english.  Thanks again.
+    > [-1] 2007-04-24 Allakhazam: I wondered about the coords too.  until my brother emailed me the macro you use to get them.
+    >   
+    >   make a macro and put this in it (copy it and use Ctrl + v to drop it into the macro)
+    >   
+    >   /script px,py=GetPlayerMapPosition("player") 
+    >   /script DEFAULT_CHAT_FRAME:AddMessage(format("[ %s ] %i , %i",GetZoneText(),px*100,py*100))
+    >   
+    >   I don't have any reason to think it is illegal.  It is not a third party program, just a macro created in game.
+[+0] 2005-11-12 Allakhazam: this is where the quest log on WOW starts to leave out a part.  Donova does not hand you back the sword but gives you the Videre Elixer quest - it is real important when you get the Elixer to go back to Donova, she uses one elixer for the sword, that leaves you 2 to drink when you get to the gravesite.
+[+8] 2019-10-08 Oceandust: To start this quest chain you have to click on a wrecked boat in Un'goro Crater. Here is the full quest chain in order:
+  
+  1. [quest=3844]
+  2. [quest=3845]
+  3. [quest=3908]
+  4. [quest=3909]
+  5. [quest=3912]
+  6. [quest=3913]
+  7. [quest=3914]
+  8. [quest=3941]
+  9. [quest=3942]
+  10. [quest=4084]
+  11. [quest=4005]
+  12. [quest=3961]
+  13. [quest=3962]

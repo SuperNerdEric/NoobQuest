@@ -1,0 +1,56 @@
+# Quest 3765: The Corruption Abroad
+https://www.wowhead.com/forever/quest=3765
+Quick facts: Level: 24 | Requires level 18 | Side: Alliance | Start: Argos Nightwhisper | End: Gershala Nightwhisper | Sharable | Difficulty: 18 20 22 27 32 | Added in patch 1.13.2 "Classic"
+Series: 1. The Corruption Abroad 2. Researching the Corruption
+
+## Quest text
+Travel to Gershala Nightwhisper in Auberdine.
+
+## Map pins (wowhead)
+- Stormwind City [1519]: start npc 4984 "Argos Nightwhisper" at 36.4,67.4 (3 spawns)
+- Darkshore [148]: end npc 8997 "Gershala Nightwhisper" at 38.4,43 (1 spawn)
+
+## Description
+Stormwind -- such a bustling hub of activity.
+I have traveled from afar to seek help. Often it is heard that brave adventurers roam these city streets.
+My brother, Gershala, requires assistance in Darkshore. He resides in the seaside town of Auberdine.
+The journey is a long and epic one. It is for this reason that I ask the help of a seasoned <class> such as yourself.
+## Completion
+Ah, so my brother, Argos, sent you? I realize you must be weary from your travels. But we have much to talk about.
+## Rewards
+You will receive:
+13
+## Gains
+Upon completion of this quest you will gain:
+1,450 experience
+
+75 reputation with Darnassus
+
+XP data: {"name": "The Corruption Abroad", "level": 24, "reqlevel": 18, "xp": 1450, "mult": 1, "xpAtLevel": [24, 1450], "gain": 1450}
+
+## Comments (11)
+[+2] 2006-09-11 Thottbot: what reputation do u get from this quest?
+[+8] 2006-12-29 Thottbot: Argos Nightwhisper is located in the Park to the left of the moonwell.
+  
+  coords are 21,55
+[+4] 2006-12-29 Thottbot: I went to Argos Nightwhisper but the quest is not available...
+  im lvl 31 human priest... theres nothing on him...
+  is this onli for certain classes onli?
+    > [+0] 2007-02-04 Thottbot: It wasn't available to me either. I'm a lvl 19 NE Hunter but it's not class specific, anyone got any ideas.
+    > [+4] 2007-03-27 Thottbot: When you reach a certain level above a quest NPC, they will not show a yellow exclamation point over their head when they have an available quest. I am level 31 myself and was just in the starting town for Gnomes and Dwarves, grinding IF rep! :)
+    > [+11] 2019-10-10 FubarCoder: Comment from AnrDaemon: Remember, that this is the one of the ""pointing"" quests. It is NOT a prerequisite for [quest=1275] and it will NOT be available, if you have/have done [quest=1275]. I was lucky to have [quest=1275] not even started yet, so I cancelled it and picked this one. Neat 150 [faction=69] rep in my pocket!
+[-6] 2007-04-12 Thottbot: Maybe it is because you have already spoken to the person they send you to talk to?&nbsp; Has anyone tested this out?
+    > [+2] 2019-09-02 mutedsect: It's because the follow-up quest "Researching the Corruption" can be gained through natural questing. So if you have already accepted the quest, you can't do the quest before it. I haven't tested whether you can abandon "Researching the Corruption" to do "The Corruption Abroad" but it would be nice to know.
+    > [+2] 2019-09-02 sleak: If you abandon the BFD quest that is the follow on, you can pick up this one.
+[+6] 2007-04-15 Thottbot: I got the quest at level 19. SO I think it is availible from level 18.
+    > [+0] 2026-11-10 mcdisney2001: Confirmed, it becomes available at 18.
+[+0] 2007-04-30 Thottbot: where is the guy u have to find
+[-6] 2007-05-09 Thottbot: When I clicked to accept the quest, I got a message, "You don't meet the requirements for this quest."&nbsp; Now the quest is not available.&nbsp; What?
+[+6] 2006-12-02 Allakhazam: how do I get to darkshore from stormwind city?
+    > [+7] 2006-12-06 Allakhazam: you take a boat from menethil harbor (wetlands) and it goes to auberdine (darkshore)
+[+7] 2026-11-10 Kurtosis: If the NPC doesn't have this for you at all, you might have already done it.  It's just a breadcrumb quest.  Check if you have the next quest [url=https://www.wowhead.com/forever/quest=1275/researching-the-corruption]Investigating the Corruption[/url], or if you've completed either quest (use the /run script command above).
+[+3] 2026-11-14 Arctheta: The quest giver for this quest, [url=https://www.wowhead.com/forever/npc=4984/argos-nightwhisper]Argos Nightwhisper[/url], is not on the dock as pictured in the map, but in the Park at 36.24 67.59.
+  /way 36.24 67.59
+[+2] 2026-11-14 Wompdonkey: This seems to have moved in forever from The Park to the dock that departs from Stormwind to Darkshore.
+  
+  Additionally, it seems that they've renamed Investigating the Corruption to Researching the Corruption.

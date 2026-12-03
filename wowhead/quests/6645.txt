@@ -1,0 +1,55 @@
+# Quest 6645: Favor Amongst the Brotherhood, Core Leather
+https://www.wowhead.com/forever/quest=6645
+Quick facts: Level: 60 | Requires level 60 | Type: Dungeon | Side: Both | Start: Lokhtos Darkbargainer | End: Lokhtos Darkbargainer | Repeatable | Sharable | Difficulty: 60 63 72 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+## Progress
+Many of the sacred recipes require the skin from Ragnaros' chosen pets.
+Offer 2 Core Leather, skinned from the smoldering corpses of the Core Hounds of the Molten Core and you shall be granted favor amongst the Brotherhood.
+2
+Core Leather (2)
+
+## Map pins (wowhead)
+- Blackrock Depths [1584]: start npc 12944 "Lokhtos Darkbargainer" at ?,? (0 spawns)
+- Blackrock Depths [1584]: end npc 12944 "Lokhtos Darkbargainer" at ?,? (0 spawns)
+- Molten Core [2717]: sourcerequirement npc 11982 "Magmadar" at ?,? (0 spawns)
+
+## Completion
+Your offering has been accepted. Favor you have gained. Continue and you shall be allowed access to the ancient trades.
+## Gains
+Upon completion of this quest you will gain:
+150 reputation with Thorium Brotherhood
+ See if you've already completed this by typing:
+ <pre class="tip
+
+XP data: {"name": "Favor Amongst the Brotherhood, Core Leather", "level": 60, "reqlevel": 60}
+
+## Comments (4)
+[+1] 2005-05-26 Allakhazam: Get the reputation mod that gives concrete numbers for any change in factions
+  
+  10 DI ore = 50 pts
+  All other turnins = 200 pts
+  
+  3000/6000/12000/21000 pts for friendly/hon/rev/exalted (noncumlative, 42k total)
+  
+  Be aware a new grindable quest (no idea when/if it caps) is coming in 1.5 and doing all the imperial plate blacksmith quests in tanaris (270 thorium) is worth 1150 pts or so
+    > [+0] 2005-08-01 Allakhazam: To the best of my knowledge 2xCore Leather returns 150 reputation, which matches the stats posted some time ago.
+    >   
+    >   Grindable quests will get you to honoured.
+[+16] 2005-04-11 Allakhazam: You must do this 20 times as a non-human at level 60 to reach friendly status and 40 more times to become honored.
+  
+  Humans need only do it 19 times to reach friendly and 55 total times to reach honored.
+  
+  These numbers assume that this is the only quest you're doing to raise reputation.
+  
+  
+  Edited, Sun Apr 10 22:47:23 2005
+    > [+0] 2005-05-09 Allakhazam: Do you mean 45 for honored?
+    > [+0] 2005-06-13 Allakhazam: 55 in total, ie 19 + 36
+[+1] 2005-12-14 Allakhazam: This is a Both quest not horde only quest
+[+2] 2020-04-19 Smindigo: /script SelectGossipAvailableQuest(x)
+  /script CompleteQuest()
+  /script GetQuestReward()
+  
+  Where x is the quest's position on the hand in panel. 
+  To auto hand in the items for rep use the above macro.

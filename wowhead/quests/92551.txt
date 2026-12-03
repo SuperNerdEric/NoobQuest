@@ -1,0 +1,37 @@
+# Quest 92551: Stolen Supplies
+https://www.wowhead.com/forever/quest=92551
+Quick facts: Level: 8 | Requires level 5 | Side: Both | Race: High Order Skyborne | Start: Danarii Bellowveil | End: Danarii Bellowveil | Sharable | Difficulty: 5 6 11 14 | Added in patch 1.60.1
+
+## Quest text
+Collect 10 packs of Stolen Shen'dar Supplies from Falaath Village in the Shen'dar Highlands.
+10
+Stolen Shen'dar Supplies (10)
+
+## Map pins (wowhead)
+- Zephras Isle [16593]: start npc 252172 "Danarii Bellowveil" at 45.2,45.2 (1 spawn)
+- Zephras Isle [16593]: end npc 252172 "Danarii Bellowveil" at 45.2,45.2 (1 spawn)
+- Zephras Isle [16593]: sourcerequirement object 576179 "Supply Cache" at 49.9,56 (10 spawns)
+
+## Description
+I overheard you might be going to Falaath Village? While you are there, please keep an eye out for our stolen supply caches.
+The Al'Aketh have been raiding our supply caravans carrying various goods such as food and windstones to and from the lowlands for months. They've been blaming the bandits, of course, but we all know that it all ends up in the same place. If there's any of that stuff left in Falaath, it would be a huge help if you could recover it.
+## Progress
+There's a lot of hungry and desperate skyborne here who need these supplies.
+## Completion
+This is great! We've been barely squeaking by without our regular supply deliveries. I'll work with the constable to ensure that these supplies get redistributed to the townsfolk who are in most dire need.
+## Rewards
+You will receive:
+2 25
+## Gains
+Upon completion of this quest you will gain:
+530 experience
+
+50 reputation with Windshapers
+50 reputation with High Order
+
+XP data: {"name": "Stolen Supplies", "level": 8, "reqlevel": 5, "xp": 530, "mult": 1, "xpAtLevel": [8, 530], "gain": 530}
+
+## Comments (2)
+[-1] 2026-09-30 SirNorek: EDIT: derp, the quest mod I was using (ForeverWisp) incorrectly thought I could get the quest sooner in the steps. This quest is only available once [url=https://www.wowhead.com/forever/quest=92528/among-the-faithful]Among the Faithful[/url] is completed
+  [s]Unsure if this has been disabled or what, but as of 30/9/26 I am unable to get this quest. Tune in next time to find out if it's back![/s]
+[+1] 2026-11-15 casonator: The [item=252760] drop sometimes from [npc=252068], but are also on the ground around the area.  It's especially easy to farm 10 of them in the building [npc=251966] is in, so I'd recommend doing that once you've fulfilled the kills for [quest=92550].

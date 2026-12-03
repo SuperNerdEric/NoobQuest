@@ -1,0 +1,51 @@
+# Quest 92463: The Cirrusfly Queen
+https://www.wowhead.com/forever/quest=92463
+Quick facts: Level: 3 | Requires level 2 | Side: Both | Race: High Order Skyborne | Start: Elatrell Featherlight | End: Elatrell Featherlight | Sharable | Difficulty: 2 6 8 | Added in patch 1.60.1
+
+## Quest text
+Destroy the Cirrusfly Queen in Thendal Grove.
+Cirrusfly Queen slain (1)
+
+## Map pins (wowhead)
+- Zephras Isle [16593]: start npc 251368 "Elatrell Featherlight" at 43.4,24.8 (1 spawn)
+- Zephras Isle [16593]: end npc 251368 "Elatrell Featherlight" at 43.4,24.8 (1 spawn)
+- Zephras Isle [16593]: requirement npc 251404 "Cirrusfly Queen" at 47.6,28.9 (4 spawns)
+
+## Description
+If the forest is as thick with these insects as it sounds, simply killing the workers won't be enough.
+Go deeper into the forest and find the queen. She'll be close to the hive and surrounded by bigger and more aggressive soldiers, so be careful.
+Put her down and return here when it's done. That'll be one less problem to think about around here.
+## Progress
+Cirrusflies aren't to be underestimated. They might not seem dangerous, but you have to watch out for the bigger ones. The bigger they are, the meaner!
+## Completion
+Excellent work, <name>. You'd make a fine ranger if this whole "adventurer" thing doesn't work out for you.
+## Rewards
+You will be able to choose one of these rewards:
+Exterminator's Vest
+Gardening Pants
+Watcher's Mail Chest
+You will also receive:
+1
+## Gains
+Upon completion of this quest you will gain:
+320 experience
+
+50 reputation with Windshapers
+50 reputation with High Order
+
+XP data: {"name": "The Cirrusfly Queen", "level": 3, "reqlevel": 2, "xp": 315, "mult": 1, "xpAtLevel": [3, 315], "gain": 320}
+
+## Comments (2)
+[-1] 2026-09-21 EQgaming: Introducing "boss" concept.
+  Does melee and Venom Spit - small nature damage - attacks.
+  Slightly more damage than Cirrusfly Soldiers. Soldiers do Acid Spit instead, but is just different naming, same damage.
+[+2] 2026-11-07 TheWoWExp: [ul]
+  [li][b]Starts:[/b] [npc=251368] (43.4,24.7)[/li]
+  [li][b]Ends:[/b] [npc=251368] (43.4,24.7)[/li]
+  [/ul]
+  
+  You'll find the [npc=251404] at the coords 47.7,28.2.
+  
+  Be a little cautious in this area, because the [npc=251402] do aggro onto you if you get too close to them, and there's a good few of them that might be near you if you're going straight for the queen.
+  
+  She has the ability to daze you and uses [spell=1271513].

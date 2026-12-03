@@ -1,0 +1,914 @@
+# Quest 2882: Cuergo's Gold
+https://www.wowhead.com/forever/quest=2882
+Quick facts: Level: 45 | Requires level 40 | Side: Both | End: Pirate's Treasure! | Not sharable | Difficulty: 40 41 43 48 55 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+Find Cuergo's gold!
+Cuergo's Key (1)
+
+## Map pins (wowhead)
+- Tanaris [440]: end object 142194 "Pirate's Treasure!" at 55.6,92.3 (9 spawns)
+- Tanaris [440]: sourcerequirement npc 7899 "Treasure Hunting Pirate" at 55.6,92.2 (10 spawns)
+- Tanaris [440]: sourcerequirement npc 7901 "Treasure Hunting Swashbuckler" at 54,93 (10 spawns)
+- Tanaris [440]: sourcerequirement npc 7902 "Treasure Hunting Buccaneer" at 54.6,95 (11 spawns)
+
+## Description
+This map shows a stretch of beach with a southern face. Below the map are words, elegantly written...
+South of Wheedle
+South of home
+Find a mast and flag and bones
+Dig you there, if you be bold
+Dig and claim Cuergo's gold!
+A key you'll need and a key you'll see
+The men you face take blood as fee.
+## Progress
+This chest is locked!
+## Completion
+Captain Cuergo's hidden treasure awaits!
+## Rewards
+You will receive:
+Cuergo's Hidden Treasure
+ See if you've already completed this by typing:
+ <pre class="tip
+
+XP data: {"name": "Cuergo's Gold", "level": 45, "reqlevel": 40}
+
+## Comments (208)
+[+98] 2006-09-16 Maed: This has to be one of the most fun quests in the whole game.  I highly recommend you don't use any websites and just do the riddle.  :)
+    > [+14] 2020-06-08 Wixman1234: LOL yeah... unless you enjoy one of the longest corpse runs in the game do NOT try this solo unless you're over level 50!
+    > [+12] 2021-01-04 evlyxx: You say that on a website about the quest loving the irony there
+[+94] 2006-09-30 4688: Be warned, when you activate the secret place (no spoilers here :P) 5 pirates spawn around you, all of them level 44 - 45. What I did was run into the mountains right after activating the next quest step and pull one of them, which dropped the key for me.
+    > [+5] 2020-04-11 KBitLogic: be careful doing this, if you take too long, the mobs and chest will disappear and you'll have to restart the quest entirely.
+    > [-2] 2020-06-08 Wixman1234: this does not work -- all 5 pirates are linked and when they despawn, so does the chest.
+    > [+3] 2020-07-30 stoffelein: yes it works. I just ran away from them after 5 spawning , when I came back they where split in two groups of 2 and 3 making it easier killing them and obtaining the key. The box was also still spawned.
+[+17] 2006-11-01 5591: First, go to the spot (Lowerest, right corner of Tanaris). There you must find something like anchor with a chest near it. 
+  Second, open the chest and then 5 mobs will appear (they are grouped different).
+  Third, kill the mobs and 1 will drop key. Open the chest with it and complete the quest.
+  
+  Rewards are Cuergo's Gold (Drink), some junk stuff and two items, at least green ones.
+[+56] 2006-11-20 4362: So, you can get quite a few green items if you are patient.  Get enough drops from the pirates to make 5 complete maps.
+  
+  Go down to the area and click on the landmark to start the event.  Run away before they spawned pirates can aggro you.  Since I was a mage it was easy for me to kill them all with AoE.  I think their average level was about 44-45. Loot only one of the bodies for the key, go open Cuergo's lockbox and loot the box you get from completing the quest. Click on another of the maps to start the quest again. Go back and loot one of the other bodies that still haven't been looted, they will have the key again. Repeat until all your maps have been used up.
+[-1] 2006-12-17 1410: Just a note for those trying to get down to that lowest peninsula of land in tanaris to finish this quest, you have to swim around the mountains starting in the mid east section of the map and you'll come out down south.
+  
+  Good Luck!
+[+0] 2006-12-27 5471: It's worth mentioning that the treasure site is surrounded by L50 hostile turtles. If you are in your low 40s, bring friends or wait until you are closer to 50 because the turtles are unavoidable.
+    > [+0] 2006-12-31 6107: I wouldn't call them unavoidable, especially if you have a mount.  Just be careful of the 5 pirates that spawn.
+[+33] 2006-12-31 1284: This quest is repeatable. So you might wanna bring a couple of those fragments!
+[+34] 2007-01-28 mashby: For those with add-ins such as Cosmos and Titan Panel, the coordinates are 54,93
+    > [+1] 2019-09-19 Tildy: And for those without an addon to display coordinates, you can make a macro out of this code or just run this command directly to create a coordinate display. If you want it to go away, just /reload the UI. /run local p,f="player",CreateFrame("Button",nil,UIParent,"OptionsButtonTemplate")f:SetPoint("TOP",0,0)f:SetScript("OnUpdate",function(s,e)x,y=C_Map.GetPlayerMapPosition(C_Map.GetBestMapForUnit(p),p):GetXY()f:SetText(format("(%.2f,%.2f)",x*100,y*100))end)
+[+0] 2007-01-29 17951: This has to be one of the least fun quests in the game, I highly suggest you use a help site for this :(
+[+14] 2007-02-01 12074: I found the screenshot location at 51,91.  I am using Titanpanel's chords.  The area is also surrounded by level 48-50 aggressive turtles called "Surf Gliders".  A total of 5 "Treasure Hunting" pirates spawned in two groups.  One group consisted of two mobs the other 3 mobs.  I pulled the one group of two mobs and the other 3 proceeded to run away into the ocean.  
+  
+  The Hidden Treasure contained 2 green items, 2 vender items and Cuergo's Gold = https://www.wowhead.com/forever/item=9360
+    > [+7] 2007-04-03 MaskedMustelid: Make sure you step back when they spawn - they'll run to the chest, then run back out and split into two or three groups, making them easy pickings rather than fighting all five at once.
+[+0] 2007-02-20 scyap: AH..........
+  
+  seems so fun, but no EXP or any rewards from it ?
+[+1] 2007-02-23 akafortes: i found it at 55.92
+[-1] 2007-02-28 25550: it's at 54,95
+[+0] 2007-03-10 plethorex: Just a warning to anyone considering this quest, or on this quest:
+  
+  The turtles on the beach where you find the treasure are level 50 who constantly swarm the object you need to target, and this quest gives NO experience.
+[+1] 2007-04-06 22114: I got 8 pirates for mine and got owned. Still walking as I type this... /tear
+[+0] 2007-04-13 42862: So... yeah... Cuergo's Gold... Cuervo Gold... both are strong alcoholic drinks depending on the tollerance of the consumer.
+[+0] 2007-04-14 Langmans: Found it myself at 52.1, 94.3 .
+    > [+0] 2007-04-17 43147: For real, I had like 6 Pirates spawn and they all immediately follow, you cant run
+[+1] 2007-04-20 40065: I soloed this as a 46 Warrior. After i found the anchor, i ran away from it and waited for the mobs to leave. I shot one of them with my gun and pulled 3. I killed them and got Cuergo's Key, and opened the chest. It has some green and blue items in the box, and Cuergo's Gold with Worm.
+[+2] 2007-05-01 47792: This quest is a great way to get ahold of auctionable items fast. I brought with me 2 completed maps. First clicked the anchor and ran (yes it's possible and very easy to get away before they spawn, at least with aspect of the cheetah) then took out just one of the pirates, looted and got the key for the treasure. Then accepted the quest to do again from the second completed map and repeated same strategy. In 2 minutes i received 4 greens and the blue item "Wirt's Third Leg" which landed me about a total of 40 gold. Next time i will bring many more completed maps as this was a very effortless way to get fast cash. 
+  
+  All done solo as a lvl 43 Blood Elf Hunter.
+[+8] 2007-05-04 45595: The Inconspicious Landmark is located at 53.1 , 95.9 and you right click on it to 'summon' 5 pirates. Move out of the way as they run towards the mark and a box will appear, you need a key to open this box and they drop off one of the pirates.
+  
+  After running to the landmark, they will run back to a certain location, there you can draw the mobs 3 at a time or 2 at a time depending on your luck. This quest doesn't give any exp. 
+  
+  NOTE: Remember to kill the turtles very near to the area as they might interfere. Use any CC you have against the mobs when you fight them simultaneously.
+[+44] 2007-05-05 48871: If you still can't find the right place or how to get there here is how you do it : First move to 63.63 and then swim all the way down to around 60.86. The treasure is located exactly at 54.95. And for the love of god, do NOT die because you are gonna do a looooong run back from Gadzetzan. Use stealth or stay away from the turtles if you are low level.  Now let's say you are ok and safe now and standing at the right point and you can open the treasure. Immediately when you try to open it and the "opening " bar fills full, around 8-10 pirates will come, in groups of 2. Me , as a warrior, i used retaliation to counter all mobs but it just wasn't enough. You MUST run As fast as possible to any safe direction. After that , try to pull  very carefully a single pirate and loot him for the key
+[+54] 2005-09-28 Thottbot: Once you finish the map head south and go to the beach in Tanaris.
+  
+  Click on the mast once you find it and be ready to run.&nbsp; Once the timer is done 5 pirates spawn.&nbsp; If you run immediately they won't attack.&nbsp; 
+  
+  I was able to then just pull two of them, rinse and repeat till they are all dead.&nbsp; You need to at least kill one and get the key.&nbsp; 
+  
+  Rewards were not very good considering the difficulty getting the map parts.
+  
+  Anyone know what Cuergo's gold (the drink) is good for?
+    > [+164] 2007-04-29 Thottbot: GETTING DRUNK
+[+37] 2005-09-28 Thottbot: I found the mast at 54,95.
+    > [+1] 2020-02-27 Stephen3337: This comment was about as far south as the actual quest objective!
+[+5] 2005-09-28 Thottbot: I've confirmed it's at that location, way south in the zone.&nbsp; It's surrounded by a grid of 48-50 elite turtles, but they don't roam, and agro radius is low so they are easy to avoid.&nbsp; 
+  
+  As hunter, it was really easy to just kill one, and then feign death.&nbsp; Once the pirates had retreated, I looted the one I killed and completed the quest.&nbsp; For my troubles, I recieved ~45s, Field Plate Armor of the Boar, Valorous Gauntlets, a PArrot Skeleton and Cuergo's Gold.&nbsp; Quite a nice haul!
+[+112] 2005-09-28 Thottbot: Once you found all 3 Map fragments(Upper, Middle, Lower), use one of them, then it will combine to the Cuergo's Map, it's a quest.
+  
+  Go to the Southern Part of Tan, you will see Land's End Beach.
+  On the Beach, there are a lot of elite turtles.. skip them.
+  Walk along the cliff side, you will find a triggerable Inconspicous Landmark(it's actually a broken flag), do it when you are ready to fight 5 lev 44~45 normal mob.
+  
+  You will find the Cuergo's Key on one of them and use it to open the chest under the Landmark =)
+  
+  I got a schematic and an axe of agility.. well..
+  I think it's similiar to Captain's Key.. but with 2 green items instead of one o.O...
+  
+  When I complete it, I am a lev51 rogue. Pretty easy for me to fight 5 at the same time ^^
+[+3] 2005-09-28 Thottbot: 48 warlock(affliction tree)
+  
+  triggered the mast/flag several times now and none of the pirates drop the key! what the hell is with that?
+  
+  *edit*
+  finally got it off the seventh or eighth try, dont know if this is normal or not, but it was easy, just pissed me off cuz it took so long.&nbsp; Nothing too special dropped, a cloak with +24 healing my priest buddy will like tho, only reason to do this quest really is to try for Wirt's Third Leg, 1. because of the coolness factor, 2. not a bad offhand wep for rogues
+[+4] 2005-11-03 Thottbot: I just did this with 45 mage. Clicked the mast (i think it was called an "inconspicious landmark") and blinked back to the mountains real fast. the guys (five, lvl 45 non elites) ran to the mast then split up into 2 groups of two's and one loaner. i picked off each group around the mast without agroing any of the others and got the treasure after they were all dead. Pretty easy, and didnt have to fight any of the 50 elite turtles either.
+[+17] 2005-12-10 Thottbot: One word for allyall...
+  
+  WATERWALKING! WOOOT
+  For all you shamans and alchemists cheer with me!
+  anywho... this quest aint all that bad. 
+  
+  - Pick up the all the quests for lost rigger cove especially the pirate hat one from Steamwheedle port. By the time you've grinded enough pirates for 20 hats with its HORRENDOUS droprate for 20 pieces you will DEFINITELY have the 3 map pieces.(they come dropped in little pirate lockboxes that arent locked)
+  
+  - If you r alchemist or shammy this is the part where you cheer! You can mount while waterwalking. If you not an alchem or sham try and buy one, its not all that hard to make, not all that needed, shouldnt cost you much. Open your world map. See that open area down at the bottom area of the map? Over the mountains? thats where your going. WATERWALK
+  
+  -Mount up and go turtle dodging all the way to the "inconspicuous Landmark"
+  
+  -Open and RUN LIKE HELL back into that open area in the mountain
+  
+  - Kill the one man alone for the key and go open your chest
+  
+  -free green drop or higher, some vendor trash, and ALCOHOL!
+  
+  -Now leave.
+  
+  Really people, this quest aint bad. Just time consuming. Well worth it if you finish multiple maps and go do the quest a few times in a row.
+[+5] 2006-02-21 Thottbot: Swam or coastwalked down the east coast to get there, stealthed past all the turtles and never had to fight one of them.
+  
+  Ricght-click on one of the masts (there are two, one near the water and one near the hills, I chose the latter as there were fewer turtles and more hiding places).
+  
+  As soon as the timer finished I turned and ran back to the hills, the 5 pirates appeared and just stood there: 2 pairs and one alone, also the chest you are after appears next to the mast. Pulled one pair back to a cleft in the hills, healed, pulled the solo, healed, pulled the last pair. Neat and easy, no turtle took any notice, first kill dropped the key.
+  
+  Wait until there are no turtles near the chest/mast and open the chest, there's a box/chest in there you loot and run back to the hills again.
+  
+  One trick though: you only have a short period to open the chest with the key or it disappears and you have to do it all again, I rested to heal after the last pair and that was too late so I ended up killing the 5 pirates 3 times before I realised what was going on.
+[+20] 2006-02-21 Thottbot: Solo'ed this, level 50 Arms spec'ed warrior.
+  
+  Finally found it.....for those wondering, you have to SWIM to the bottom tip of land in Tanaris from that area of coast on the east, lower side.&nbsp; 
+  
+  Once I made it to the lower land part, I hugged the cliffs all the way around to the west side of that southern tip of island.&nbsp; 
+  
+  I didn't agro any of those elite turtles this way.
+  
+  Once I waited for the turtles to walk away from the thing sticking out of the ground, I ran over, gold-wheeled it, and then ran back to the cliffs, on top of the closest little one.
+  
+  Five pirates spawned, 3 of which ran straight toward the shoreline and stayed.&nbsp; Two ran up some, closer to me.&nbsp; After waiting for the turtles to clear, I threw a dagger at the two closer pirates, killed them both, no problem, got the key.
+  
+  Waited patiently for the turtles to clear once again, ran over and opened the chest.
+  
+  I received from Cuergo's Treasure:
+  
+  1. 29 silver, 71 copper
+  2. Star Ruby (green item)
+  3. Gigantic War Axe of the Eagle (green, level 41 2-h axe, 91-137 dmg +13 Int, +13 Stam)
+  4. Wooden leg (gray)
+  5. A Parrot Skeleton
+  6. Cuergo's Gold (unique item; Strong Alcoholic Beverage)
+  
+  Last but not least....of course I hearthed my azz outta there :)
+    > [+0] 2021-05-10 Druadev: Some notes... (1) The turtles are NOT elite in Classic, which is ironic because more stuff is elite in classic than in future expansions. I remember them being elite, however, so that may come in TBC or Wrath. (2) The "thing" sticking out of the ground is some part of a ship buried in the sand. (3) Five pirates spawn and they all charged me immediately. I was able to run away towards mountains. They reset to the thing you clicked and stand together. It was impossible to pull them without getting all five. I burned them down, looted the key, and got the treasure.
+[+1] 2006-02-21 Thottbot: Really simple (as 60 rogue) quest and nice rewards, for me atleast! :)
+  Got 1 blue item, Wirt's Thirs Leg..
+  And 3 pretty good green items!
+[+3] 2006-02-21 Thottbot: Much like the other posts.&nbsp; Avoid turtles, etc...
+  
+  Food buff, agility buff (all I had), click mast, run.
+  Pulled the female 44 standing off a bit on her own, brought one 45 with her.&nbsp; Two sunders, rend, sweeping strikes, execute, one superior healing potion, took the other guy down....was at 20% health.
+  
+  Rewarded:
+  Wirt's Third Leg (40 Blue)
+  Chieftain's Boots of the Eagle (44 Green)
+  Royal Amice of the Wolf (40 Green)
+  Two head rags - trash
+  Cuergo's Gold
+  some silver
+  
+  Looks like I got lucky.
+  
+  Oh and when I went to get chest I ended up pulling the mast again, because like the last post I couldn't see it when facing the beach. Had to run to the hills one more time.&nbsp; Went back and got chest.&nbsp; HS to Gadget.&nbsp; There will probably be a Wirt's Third Leg on AH very soon.
+[+3] 2006-03-29 Thottbot: Apparently this quest is increcibly random in what it chooses to give you...I did it this morning and got two greens and a blue.
+[+1] 2006-05-05 Thottbot: I'll use VelvetEdge's format from above since it's well detailed.
+  
+  Quest : Completed
+  
+  Level: 58
+  
+  Class : Paladin
+  
+  Location: Cove on Land's End Beach, mast was at 54,94 
+  
+  Tactic:
+  
+  None needed really, I was a 58 pally! I had the Upper Map Fragment in my bank for a long time and finally got curious what quest it was for, and looked it up here. Bought the Lower and Middle fragments on the AH and did the quest.
+  
+  Got down to the beach and found the mast. When the elite Giant Surf Glider turtles pathed away, I clicked quest pole and the treasure chest appeared. In my case, TWO mobs of 44-45 pirates spawned, with 5 pirates each. The first mob ran up from the beach and said something to the effect "We didn't hide this treasure well enough!" and then ran back toward the water. Then the second mob appeared from the mountain side to the north and said the same thing. They began to run back to the mountains, I aggroed two, killed them and got the key. 
+  
+  Clicked treasure chest, got treasure of:
+  
+  46 silver, 59 copper
+  1 [url=https://www.wowhead.com/forever/item=9964/warmongers-leggings]Exquisite Flamberge of Stamina[/url] (green)
+  1 [url=https://www.wowhead.com/forever/item=10997]Hoop Earring[/url] (grey)
+  1 [url=https://www.wowhead.com/forever/item=16847]Cuergo's Gold[/url]
+  
+  An interesting thing happened with the second mob of pirates at the beach. I decided to go back and kill them for fun. I pulled one with a [url=https://www.wowhead.com/forever/item=4398/large-seaforium-charge]Thundering Charm[/url] (great way for paladins to pull most don't know about). Two others joined, but as I was backing up, all the pirates simply collapsed and died. Didn't disappear, just died. Obviously the quest is bugged, but I'll go back when I get more completed maps.
+[+3] 2006-07-17 Thottbot: I just re-tried this quest to make room in my log, and laughed when I saw the trick to doing this... I'm embarassed I couldn't do this at 43 now..
+  
+  I clicked the mast from it's north side then ran up north after the box spawned, I was just planning on pulling the pirates to the mountains to be sure not to aggro any turtles, but then....
+  
+  They ran to the mast, then split up and ran back to their spawn points! they devided into a group of 1, 2 and 2.. I went and pulled the loan guy to the left, he had the key, and I opened the chest without ever having to fight the other 4..
+[+3] 2006-07-17 Thottbot: the MAST is located at 54, 94. It does not look anything like a pirate ship. Looks like a stupid brown pole in the sand. It is also labelled as a "conspicous object". Once you click it 5 pirates lvl 44-45 will spawn. Run to the hills and try not to aggro the turtles. The pirates will eventually run back towards the chest area. I tried to pull a single unit but i dont think this is possible anymore. I aggroed 3/5 pirates, and killed them via AOE spells. The first pirate you kill will drop the key. Once you have the key, go to get your treasure and your done. Biggest hassle was the stupid turtles on the beach patrolling crazily, so watch out for them.
+[+4] 2006-07-17 Thottbot: I found the landmark at exactly 55, 92
+  
+  Beware: The Sea Turtles
+[+5] 2006-08-22 Thottbot: I did this quest at [b]lvl 44[/b].
+  First I found 2 maps and the other one I bought on AH. Then I went down of the map en went to the flag. when you open the flag you see the chest and not much later 5 pirates running to you lvl 44-45. Since I could'nt possible handle them all as a lvl 44 mage. I runned into the sea ( look out for the turtles though they are lvl 50)
+  When I went into the sea I ran far enough so the pirates stopt following. 
+  What I saw is that 3 of them ran to the left and the other 2 to the right. Now I could easy kill the 2 lvl 45's and just go to the chest en pick it up, because the other 3 were so far away that they didnt see me.
+  
+  So I did this Quest with killing 2 of the 5 pirates. Hope it helps you guys!
+[+3] 2006-08-22 Thottbot: after u go get ur stuff frm the chest can u go and touch the flag again to get more loot i hope so?
+[+4] 2006-09-28 Thottbot: I was able to find this around coords 58,89 on the southern end of tanaris (Runetotem Realm). The only way that I was able to get to it was by following the coast/shoreline on the eastern side, making certain to stop on the areas of land so as not to cause any fatigue (because hey, you just never know).
+  On the way there, I was able to get 440xp for discovering Lands End Beach. There are lvl 48-50 Surf Glider Turtles that are not very pleasant. However, if you're able to, it's a great grinding area. I was able to get approx 580 rested xp per kill.
+  When finally at where you need to be, you will see an "Inconspicuous Landmark." Clicking on it will cause 3 lvl 45's and 2 lvl 44 pirates to jump out and attack you, as well as bringing up the treasure chest. The chest will not make any difference to you unless you have the key that you will loot off one of those pirates.
+  Use the turtles to your advantage! I was able to do this quest myself as a 49 priestess because of those grumpy guys! I used psychic scream on the pirates (although 1 stayed as my companion) and they ran right into 2 of the turtles and were killed almost instantaneously! Made my job MUCH easier.
+  When you loot the key, click on the chest. The pirates will reappear. I was able to use fade and shield and they didn't even notice that I had opened it and ran off with the treasure!
+  In it, I received:
+  approximately 35S
+  [url=https://www.wowhead.com/forever/search?q=%20Champions%20Pauldrons%20of%20Stamina] Champions Pauldrons of Stamina[/url] which is should mail for lvl 42 that gives 194 armor and +15 Stamina
+  [url=https://www.wowhead.com/forever/search?q=Indium%20Circle%20of%20Spirit]Indium Circle of Spirit[/url] lvl 38 ring that gives +10 spirit
+  [url=https://www.wowhead.com/forever/search?q=head%20rag]head rag[/url]
+  [url=https://www.wowhead.com/forever/search?q=wooden%20leg]wooden leg[/url]
+  and lastly
+  [url=https://www.wowhead.com/forever/search?q=Cuergo's%20Gold]Cuergo's Gold[/url] which is simply a strong alcoholic beverage
+  I wish you all luck!
+[+56] 2007-01-15 Thottbot: This will be the information EVERYONE would like to know.
+  
+  How & Where:
+  To get this chest or quest, you will have to kill pirates East of Tanaris. These pirates are the ones you kill for Steamweedle Port quests, and their location is on the East side of Caverns of Time.
+  
+  Items required:
+  To get the items for the quest, you will have to keep killing the pirates until a [url=https://www.wowhead.com/forever/item=9276][b]Pirate's Footlocker[/b][/url]. It has a 3.9% drop rate, these Footlockers will give you map fragments, depending on your luck, you may get [url=https://www.wowhead.com/forever/item=9252][b]Lower Map Fragment[/b][/url] [u]OR[/u] [url=https://www.wowhead.com/forever/item=9253][b]Middle Map Fragment[/b][/url] [u]OR[/u] [url=https://www.wowhead.com/forever/item=9251][b]Upper Map Fragment[/b][/url] which will combine by right clicking one of them into [url=https://www.wowhead.com/forever/item=9254][b]Cuerog's Treasure Map[/b][/url].
+  
+  Right clicking this Quest Item will begin this quest: [url=https://www.wowhead.com/forever/quest=2882][b]Cuergo's Gold[/b][/url]
+  
+  For this Quest, you will need to venture all the way south of Tanaris, you will need to swim along the coast and mountains for abit, before reaching the [url=https://www.wowhead.com/forever/so=4027][b]EXACT PLACE[/b][/url] where you can get your [url=https://www.wowhead.com/forever/item=9265]Curego's Hidden Treasure[/url].
+  
+  [b]Level recommended 45+[/b]
+  
+  Reason 1: 
+  There are about 4 [url=https://www.wowhead.com/forever/npc=5431]Surf Glider[/url] level 50 guarding the place. 
+  
+  Reason 2:
+  5 pirates ranging from level 44-45 will spawn upon opening the "Landmark".
+  
+  Reason 3:
+  You will need to kill 1 of the pirates to get [url=https://www.wowhead.com/forever/item=9275][b]Cuergo's Key[/b][/url] in order to open the chest.
+  
+  How to do it:
+  I did it with my 42 druid. What I did was stealth to the "Landmark", then wait til the turtles are far enough so I won't aggro them and begin opening, once it is opened, the chest and the 5 pirates spawned, I shapshifted and ran back towards the mountain to prevent aggroing ANYTHING.
+  
+  I pulled 3 of the 5 pirates and took them down slowly in bear form. I got the KEY. I hurried to open the chest. 
+  
+  HOWEVER, the chest and the 2 remaining pirates DESPAWNED. So, I reopened the "Landmark" again, 5 pirates spawned again, I ran back towards the mountains, then went straight for the chest without pulling any of them. Complete the quest, got my chest, and i hearthed out.
+  
+  I really hope this information will help ALL of you doing this, because there are just too many junks up there.
+  
+  PS: The chest will most likely give you a blue and greens, but if you only get greens, count yourself unlucky. I got Wirt's Third Leg 2 times out of 3. Goodluck.
+[+1] 2005-09-30 Allakhazam: I was expecting a little more from this than 2 lvl 40 green items and some booze.  It might be worth your while if you are lvl 45 or lower.  But be careful the Land's End Beach is full of lvl 48-50 elite turtles.
+  
+  Edited, Fri Sep 30 05:42:13 2005
+[+1] 2006-04-01 Allakhazam: did with my 48 lock,died 4 times,lv50 elite turtles everywhere,and paths cross those of pirates and masts,got 39s,2 grey vendor junk,a bottle of booze,and a lv40 green plate armor for my pld,not a waste,but dont think ill repeat it.
+[+1] 2006-11-28 Allakhazam: I'm a 41 mage, I was able to get one of the pirates on the side to come towards me, I was able to draw him back but another came with him.  I dispatched the two of them easily, I got the key from one of them as well.  After getting my mana back I ran into the crowd and froze them in place then ran towards the chest. I was able to continue the quest and get Cuergo's treasure right before they started hitting me, and then I ran like a scared little girl :)
+[+1] 2006-02-26 Allakhazam: I guess I got lucky, I got 50 silver, an aquamarine, and a blue lvl 40 mace that you can vendor for 2g or I'll just sell for 6 on the AH
+[+1] 2007-03-30 Allakhazam: Lvl 44 Warrior
+  
+  Unlocked the marker, ran backwards until they reset to their spawn points. Then edged forward from the West and pulled 3 of them, used retal and killed all 3, just! One of them dropped the key and other 2 (that I didnt pull) died instantly!
+  
+  Be VERY careful of the turtles, there are loads about and if you pull one at the wrong time when fighting the pirates then your toast.
+  
+  The rewards were pretty rubbish, I had pretty much the same shoulder guards and you get some useless alcohol, and a bandana...
+  
+  On the whole not worth the effort for the reward.
+  
+  [i][small]Edited, Mar 30th 2007  7:58pm by SirMozman[/small][/i]
+[+1] 2006-01-01 Allakhazam: The pirates will not disperse into two groups on waiting, as Esenth said.  This did not happed as of 12/31, and it makes it difficult to solo.  There are 5 pirates of level 44 & 45, but mostly 45.  Non-elite.
+  
+  A very difficult level-45 quest.  If you die, then you will have to run down from Gadgetzan to try again.  I was only able to take down one pirate when I tried with a level-49 warrior.
+  
+  Afterward, I ran all the way down there for my corpse.  The one pirate I had killed was no longer lootable.  My skeleton joined the several others who failed to obtain this pirate booty.
+    > [+0] 2006-01-22 Allakhazam: The split up just like he said for me today on 1/22.  Not sure what your problem was.  :(
+    >   
+    >   Was pretty trivial for a 54 warrior . . I even killed a turtle or two for good measure.
+[+17] 2006-01-30 Allakhazam: Completed it without hassle today as a 43 Human Rogue. Well worth it for me. Didn't even die once. This was my expierience:
+  
+  I got the map fragments by completing 2 earlier quests involving the pirates in Lost Riggor Cove. I went south to Lands End Beach at the 55,94 region and located the 2 masts (I think they must change position every now and then, as none of the coords here matched).
+  
+  I 'used' the first mast I found, which spawned the locked chest (requiring Cuergo's Key) and 5 pirates. After realising that the key was with one of the 5 pirates that spawned, I got it fairly swiftly:
+  
+  By the time the pirates got close to me, I had stealthed (not vanished), and managed not to aggro any of them. They split into 2 groups of 2 and 3. Naturaly, I chose to attack the group of 2. I sapped one, killed the other, used a greater healing potion (about 400 health, not much) and killed the other once he came out of sap. No need for vanish, though I did use evasion. I then opened the chest, without aggroing any other pirates, and recieved Wirt's Third Leg - very handy at my level.
+  
+  As for the turtles, they were indeed lvl 48-50 but as is the case with turtles, they weren't very aggresive, so I was able to move through them on my mount without aggroing even one. Also, it's worth mentioning that opening the chest doesn't generate any more threat from the turtles - they're not interested in the masts.
+  
+  Worth it, and easy at my level.
+  
+  Edited, Sun Jan 29 17:38:58 2006
+    > [+1] 2020-03-28 Etreum: Unfortunately, they no longer split up. All five stay by the chest. I had to sap one, blind the other and fight the other three. Ended up having to do evasion, preparation and evasion again. Needed a major healing potion. I used vanish as the last resource, healed and killed the last one. I was able to loot the chest. Best in it was a Journeyman's backpack (And a green plate belt).
+[+1] 2006-04-30 Allakhazam: 10 silver, a citrine and a parrot skeleton... (and of course the booze).  I want the 4 hours back that i spent grinding to get the middle map fragment
+  
+  Edited, Sun Apr 30 15:39:05 2006
+[+1] 2006-06-26 Allakhazam: I just completed the quest with my 51 mage.  I found it quite easy but my prize was a level 43 green cloth boot and the rum and a grey piece.  Definitely not worth all of the running around.  I bought my middle map piece from the AH to save time but it still takes a while just to run down to the treasure.  The elite turtles however give me 1200exp a pievce when rested and their drops seem much better.  - Probably isn't worth your time ...
+[+1] 2006-07-11 Allakhazam: I notice there has been numerous complaints about the rewards of this quest. My only complaint is the distance if/when you die. Its quite dramatic and renders the quest near useless.
+  
+  My rewards: Furious Falchion of the Tiger (lvl 40 sword), Band of the Unicorn (great for druids/priests), A Parrot Skeleton, A Wooden Leg, and Cuergo's Gold.
+  
+  I'm a lvl 46 warrior and I succeeded this mission with the use of 1 healing potion and 1 bandage. I ran away after touching the mast and attacked the mobs separately.
+  
+  
+  
+  [i][small]Edited, Jul 11th  2006 at  6:52pm EDT by Abhorsenius[/small][/i]
+[+1] 2006-10-15 Allakhazam: Had problems getting there, but everything other is nice. Had nice rewards and such. 48 fury spec warrior
+[+1] 2006-10-19 Allakhazam: Soloed as a 48 feral druid. The mast is found around 54,91 in Tanaris. Five pirates spawn when you try to get the chest. I managed to kill two but then had to run. When I came back, the other 3 were just standing around and didn't aggro when I got the chest. If you can't take the mobs, just run away and come back.
+  
+  In the chest I found 46s, 2 Journeyman's Backpacks, Wirt's Third Leg, and some alcohol.
+    > [+0] 2006-10-19 Allakhazam: was a little tricky but managed not to die. Dodge around the turtles to get to the mast. right click the mast to activate then run towards the sea - if you stay at the end of the sticking out bit of sand the turtles dont seem to aggro you. 
+    >   
+    >   If you run immediately you should have avoided aggro from the 5 pirates. 2 of the pirates will be fairly close. Kill these staying at the end of the sticking out bit of sand. Then carefully pull the 3 remaining pirates who will aggro as one. All were lev 44 and easy enough to kill (maybe have a potion ready). Again - run back to your fighting spot to avoid
+[+1] 2007-04-15 Allakhazam: The payoff was okay.  Thank you for those who gave location by geographical markers as I am one of those who do not use co-ords.  I did find that it was best to pick off a few turtles nearby before digging for the chest.  Once the  Pirate mob appears, I suggest running off; after you get clear they will dispearse into smaller groups and be easier to deal with.  Grinding on this..maybe not.
+[+1] 2005-04-11 Allakhazam: I got the following items for this quest 
+  Gothic Plate Vambraces of the Bear
+  Blackforge Breastplate
+  Cruego's Gold <- Thats your gold
+  A wooden leg
+  a head rag
+  46s
+  
+  The turtles on the beach do attack if you get to close, but they are easy avoidable
+  
+  
+  
+  Edited, Mon Apr 11 16:34:06 2005
+[+4] 2005-07-07 Allakhazam: The mast with the bones referred to in the quest information is at 59,86 on Land's End Beach at the very shouthern end of Tanaris.
+  
+  It is listed as an Inconspicuous Landmark or something like that and has a gear icon (probably only if you have the quest).  Perform an opening on it and a chest will spawn at it's base and you will get several pirates spawning on the beach just to the north who will run toward the mast.
+  
+  As a rogue, I was able to stealth immediately after performing the opening and they ran to the mast, then back to their spawn point to wait.  The chest at the base of the mast is openable, but it just leads to a quest screen which tells you you need Cuergo's Key, so the pirates needed to die anyway.
+  
+  The first one I killed had the key, killing the rest just adds a little fun.  :)
+  
+  Once you have the key, open the chest to get the quest screen, complete the quest, and it will drop Cuergo's Hidden Treasure into your pack.
+[+1] 2006-06-18 Allakhazam: This would've been easier if I didn't get annihilated by an elite turtle every time I went in for the chest..other than that easy as cake.
+[+1] 2006-06-22 Allakhazam: I thought this quest was well worth it.
+  
+  Took me 20 minutes to do. Levitated across the water to get to the beach, hopped on the horse and ran to 56,92 to the landmark while avoiding the turtles. Run backwards to the mountain after you 'open' the landmark and they all run back to their spawn points. One chic was off to the side, so I pulled her and one add came with her. The key dropped off them, ran back to the chest and got two green items, a grey, and the alcohol.
+  
+  Not too shabby =D
+[+1] 2007-01-01 Allakhazam: i've done this quest 5-6 times (it's repeatable) i've gotten some pretty good greens, mainly rings with 15-16 resistance, I'm farming this quest for [url=/item=1982]Nightblade[/url], and [url=/item=14549]Boots of Avoidance[/url] which have the highest droprate for them, if you want to farm for those items, you can just run between the two masts and keep spawning the pirates without turning it in. (that's only if you are wanting to farm for the epics they drop though).
+    > [+0] 2007-01-01 Allakhazam: i've done this quest 5-6 times (it's repeatable) i've gotten some pretty good greens, mainly rings with 15-16 resistance, I'm farming this quest for Nightblade, and Boots of Avoidance which have the highest droprate for them, if you want to farm for those items, you can just run between the two masts and keep spawning the pirates without turning it in. (that's only if you are wanting to farm for the epics they drop though).
+[+1] 2006-01-02 Allakhazam: Yes, I managed this quest at 43.  Have a Swamp Jaguar as my pet, 42 at the time.
+  
+  Coming down the coast I dodged the elite turtles on my mount.  Following posts here, I stopped at the first mast, 'opened' it, and ran back as the pirates charge to life.  Then I pulled and was lucky to get 3.  Nearly killed two but feigned death after first, since you only have to kill one for the key.  Looted and mounted, running to other mast. Dodging elite turtles here is more difficult, but you can time it.  Quickly I unmounted and 'opened' this mast.  The chest spawns quick, along with more pirates.  I was lucky in opening and completeing the chest just as the pirates hit me.  Pet attacked and I ran a short ways before hitting feign death again.  Popped back up and hit hearth.
+  
+  Rewards: Two green NOT BoP chest pieces, Brigade Breatplate of the Owl and Tracker's Tunic of Spirit, along with some junk pieces.
+  
+  Not bad!
+[+1] 2006-05-12 Allakhazam: 29silver usless pegleg (grey item) and a green staff 11int 12stam level 39 req. not worth the time spent getting the map fragments,or even walking/swimming down beach for the chest. crappy quest
+[+1] 2006-07-19 Allakhazam: Did the quest, killed the mobs? and no chest? Even had a soulstone on me.
+[+0] 2006-07-25 Allakhazam: Just did it with my 45 mage. The pirates spawned when I 'used' the pole, the first one of them I killed dropped the key. I had some very scary moments after that, because lvl 48, 49 and 50 elite turtles are patrolling the beach. 
+  The rewards are not worth it. I got lvl36+ green leather shoulders, a parrot thingie, some other gray item worth 2s40c and Cuergo's gold, which is a unique volatile rum with a different name. Oh, and 27 (!) silver. You really don't want to die, because the nearest graveyard is Gadg.
+[+1] 2006-10-18 Allakhazam: Easy Quest for good loot.  Solo'd with my 44 combat rogue. After clicking on landmark 5 mobs showed up so I stealthed off to a safe place to pull. Tried pulling one mob but 3 came.  Hit evaison, killed one mob, used one health pot, killed another mob, blinded, bandaged, killed the 3rd. key droped and I was able to complete the quest. Opening the chest doesn't agro the other mobs so dont worry about having to kill them. 2 greens and a couple other random items. Is this quest repeatable? cuz I haven't had a map fragment drop since i did it. GL to all.
+[+1] 2006-11-18 Allakhazam: Soloed with 45 Rogue...
+  You can do it with druid too...
+  1.go to 53,59. There is some kind of a mark.
+  2."Use" it and Stealth/Prowl or run away... The 5 pirates go to two other groups (2+3).
+  3.Kill the pirates and get the key.
+  4.Wheee!
+[+1] 2007-04-11 Allakhazam: Found it at 58,87
+  I think it can appear all along that southern beach.
+  5 mobs level 44-45 will spawn when you go to click on the object.
+  If you can't handle them all you can run off, heal and drink or whatever and then come back and kill them.
+  
+  Good luck!
+[+6] 2005-01-21 Allakhazam: Well, I'm Tauren and put the map together and it let me accept the quest.  Outside of that I have no info.  Anyone that's done it willing to shed some light for us? :)
+[-7] 2005-06-03 Allakhazam: Hmm I think they mean Cuervo Gold... Great Tequila :)  Gotta love the thought that the devs put into things like this.  That being said this quest sucks a$$ big time.  1,253 kills 9 lower 1 middle.  Not worth it except that I received this in one of the footlockers 
+  
+  [item=9359] quest not worth it but the drop was.  Going to give it to my rouge when he gets high enough.
+[-6] 2005-06-16 Allakhazam: I haven't done this quest but there is a bird in Flame Crest on Dreadmaul Rock of Burning Steppes that talks about this gold. Not sure what it would lead too.
+[+1] 2006-07-28 Allakhazam: Solo'd this with my 50 NE rog. She pickpocketed for a while since a ton of Mages were mass killin everything in site, I was lucky to at least catch up to a mob before it was tagged by a mage. 
+  
+  Got the middle piece to drop within 3 of my own kills (can ya believe it? got some before those dam mages did :p), an hour of being in that area of course with mass killings going on. Seems a higher percentage rate for the middle piece during mass killings since rotations of loot tables are happening faster. 
+  
+  Completing the quest was a PITA, After mount running 1/3 of the way, swimming another third and stealthing past the elite turtles on teh beach, I made it to the 56.92 area for the final part of this quest. All reports of dieing are true... DONT DIE its a PITA to get back and by then its not even sure that your quest is still going. 
+  
+  5 pirates popped and ran right to the sprocket/chest, I backed away and received no agro. There is a safe fight spot away from the elite mobs wandering the beach... but solo, thats not an option since the 44-45 lvl pirates were wippin my tight lil NE arse. 
+  
+  I killed one pirate and vanished, they all ran back to spawn point. I managed to pull a single that was away from the rest of pirates, killed him... he dropped the key and chest popped. You can loot chest without agro, np. but I decided to try to kill the last 3 pirates, I managed to sap one, kill another and by the time sap wore off (45sec) all pirates just dropped dead (spose its a quest timer thing). Only looted the one pirate I was able to kill before they poofed. 
+  
+  Got a nice sword (green) sold for about 6g in AH, a grey, and the cueg gold thingy which I just sold to a vendor cuz there is no info on wtf its good for (4s). 
+  
+  Dont solo this if you dont mind diein or at least have a rezer with you and duo it at the least. As a 50 rogue I was struggling cuz vanish was used, Blind was used and speedie get aways are iffy with the 50 elites roaming. I only managed 2 kills and had no idea how I would kill the last 3 in time without dieing, luckily the key dropped on second kill.
+[+1] 2006-01-13 Allakhazam: Yep, just click mast, back up and treasure hunters wil run to mast then towards shore and stand there.
+   Pull right one and you will get 2 kill them get key and treasure.
+[+1] 2006-05-07 Allakhazam: ... but it is very very worth it,
+  
+  I got Plans for Steel Weapon Chain, Plans forHeavy Mithril Helm and and a blue mace, Wirt's Third Leg - the best part is the free booze though :)
+  
+  Did it solo as a 47 Warrior - died first time but if you dig up the chest and run away fast enough you won't aggro the pirates.  One of them will be single and far enough away to aggro, kill him and get key et voila - free moneys.
+  
+  The plans for the weapon chain are going for 200-250G on Azjol-Nerub EU
+  
+  Edited, Sun May  7 06:44:10 2006
+[+1] 2006-09-22 Allakhazam: just did this quest as a 48 shammy, and had my 40th dru on my second computer for heals, did it easily with NO problem, thoe the drops was bad. Was around 53,96 no elite turtles, and no elite mobs spawned...messed with the ship wreck and chest and mobs spawned, I attacked killed em all, only had to heal once, looted the key off one of the mobs and opened the chest..got Plans: Heavy Mithril Pants, Lord's Cape of the Monkey, A Head Rag, and Cuergo's gold...all in all, it all sucks.
+[+1] 2007-03-12 Allakhazam: I got [url=/item=12684]Plans: Thorium Bracers[/url] and a nice pair of level 40 plate boots the one time I did the quest.
+[+1] 2006-06-04 Allakhazam: not at all cool. got there, hit the banner and killed all pirates... no key dropped. waited and repeated process 4 times. still no drop. Clearly bugged, (at least in lightninghoof) complete waste of time and i didnt even get to see the oh so intruiging "unknown reward". Blizz is gonna have to get there sh@t together if they want to keep me as a customer.
+    > [+0] 2006-06-04 Allakhazam: Update: so i exited the game after giving up on the quest, and rejoined an hour later. i was about to hit the hearthstone and leave the beach but instead i decided to try one last time.I did the same thing as before but guess what? this time the key dropped on the first kill. I got something actually worth the effort too. A blue schematic for sniper scope. and green greater maul of the bear. not bad..... quest was still pretty frustrating but not a complete wash. if key doesnt drop, try logging out for a bit.
+[+1] 2006-10-27 Allakhazam: i got the short end of the stick. only 2 CRAP greens the pirates did split up got the key quick looted. I got greedy going for the 2nd bunch and 50 turtle got me. I did this on my 43 hunter. Fun DOING the quest not so fun getting down there and finding the map parts.
+[-11] 2005-02-11 Allakhazam: I have killed more pirates than probably anyone has.  Easily over 1000.  I have gotten 4 upper map fragments, 5 lower map fragments, and not one middle.
+[+1] 2005-02-28 Allakhazam: Alright went back to the pirates and got the middle map fragment.  Went to the place selliangus mentioned and finished the quest.  
+  
+  You have to kill one of those level 45 treasure hunters for the key, and then open the treasure chest.  2 green capes dropped for me, along with a bottle of rum labeled:
+  
+  "Cuergo's gold"
+  
+  I spent several hours killing pirates for rum.
+[+3] 2005-06-20 Allakhazam: Guys, seriously, if you really want to do this quest, don't kill thousands of pirates.
+  
+  Go to your AH, and search for the map fragments, obviously it helps if you are on a high pop. server, but I got both my middle and lower pieces from AH.
+  
+  Much easier.
+[+1] 2005-09-27 Allakhazam: What a lame quest. I bought all the parts for the map at auctions, and went for the treasure at level 50. First there's the level 48-50 elite turtles you have to fight or dodge. Then you get ambushed by 5 pirates when you go for the chest, I barely killed one of them with that warrior multiattack ability(forgot the name atm) before I died with no healing. Then after I got back, got ambushed and ran away from the pirates so they went off-guard, the only treasure I got was 1 green not-that-good belt, 4 grey items and the beverage.
+  I was hoping for a real treasure that would be worth the traveling, turtle dodging and ambush:\
+[+1] 2005-10-05 Allakhazam: Yes this is repeateble.. done it 3 times now.
+[+1] 2005-11-16 Allakhazam: With my lvl 47 hunter I did this extremly easy. If you dont want to fight, fein death and they will return to their spawns :P No need to fight them. hehe
+  
+  Then later, just kill them 2 by 2 and not all at once... :P Easy exp! :D
+  
+  Edited, Wed Nov 16 16:37:41 2005
+[+1] 2006-03-10 Allakhazam: I (50 warlock) tried this with a 47 warrior. After swimming for 10 minutes we arrived (tell me there's another way) at the location. Those 5 mobs were too much for the 2 of us. Stupid quest. It better be worth it when I finally get it.
+[+1] 2006-03-22 Allakhazam: As a 45 Hunter I was able to solo this in about 10 minutes.  To clarify an earlier/misleading post, the swim is quick and you can actually walk along several areas of the shore, thus moving faster than swimming.
+  Once at the mast I clicked and the chest appeared with the 5 pirates.  As the pirates approached me I ran away and they returned to stand a few yards away from the chest.
+  I then pulled two that stood slightly apart from the rest, froze one, and killed them both.  The second one dropped the key.  I then returned to the chest and opened it and quickly ran before the remaining 5 pirates reached me.
+  The trick is not to fight (as the 50 warlock and 47 warrior apparently attempted to do.)
+  Hope that helps... using whatever escape techniques you have you should be able to easily solo this at 45.
+[+1] 2006-11-18 Allakhazam: 53 95
+[+1] 2006-12-18 Allakhazam: I soloed this as a 43 Hunter
+[-6] 2007-03-26 Allakhazam: I have all the pieces as well as the key.  Where is the chest?  >_<
+[+2] 2007-03-27 Allakhazam: You know guys, all this info is useful, but for someone who has NEVER spent time in Tanaris, it would be useful if you would actually say HOW TO GET THERE. Thanks a lot.
+[+1] 2007-05-01 Allakhazam: I got the following items today by doing this q:
+  
+  [url=/item=10320][Chartreuse]Pattern: Red Mageweave Headband[/Chartreuse][/url]
+  [url=/item=4087][Chartreuse]Trueshot Bow of the Owl[/Chartreuse][/url] (+3 Int / +3 Stam)
+  [url=/item=9360][White]Cuergo's Gold[/White][/url]
+  [url=/item=9358][Gray]A Head Rag[/Gray][/url]
+  [url=/item=9356][Gray]A Wooden Leg[/Gray][/url]
+[+1] 2005-05-06 Allakhazam: Im on the part where i collect the pieces now, but when thats done, where do i find the key? Coordinates on key + chest = thnx
+  
+  :)
+[+1] 2005-12-28 Allakhazam: in order not to take on all 5 or 6 pirates at the same time, all you have to do is click on the mast, and back away to the mountians. chill there until the pirates run in two seperate groups to places about 15 meters from the mast. one group of 2 runs off by themselves. kill these two, get the key and pick up the treasure. easy.
+[+1] 2006-06-03 Allakhazam: Lvl 43 shaman had no problem with this. Didn't die once. Just read posts. Toughest part is the elite turtles. Had to burn a speed pot to get past. Only had to kill a single spawned human. This quest takes like an hour, totally out of the way and not worth it. I just wanted to do it once as i had the map, but won't ever bother with this again. 0 xp.
+[+1] 2006-08-26 Allakhazam: just did this quest by accident. had it in my log for ages and i decided to discover the most southern tip of tanaris as i hadnt yet and i did this quest.
+  
+  lvl49 warrior (fury spec) did it easily. good drops for me though.
+  
+  Got the following:
+  
+  43 silver
+  Wirt's Third Leg
+  Champion's Greaves of the Bear
+  Sniper Rifle of the Eagle
+  Cuergo's Gold
+  
+  not bad for my drops. didnt need to heal at all since im all plate.
+[+1] 2006-10-20 Allakhazam: Ok.. located the area.. but where do you get the key from that you need in order to open the chest?
+    > [+0] 2006-10-23 Allakhazam: The key is a drop from the spawn pirates. You don't need to kill them all. I killed only one and got the key.
+[+1] 2006-11-30 Allakhazam: Solo'd, 43 Rogue.
+  
+  I found the mast at 52, 92 and clicked. As soon as the pirates popped, I blew my Vanish and they all ran out to a good distance. Picked off he two that stood apart, got the key, popped the chest, and hearthed out.
+  
+  For the record, this quest SUCKS. Like a previous poster, some silver, a parrot skeleton, Cuergo's Gold (alcohol), and a couple GARBAGE greens. Not only that, but you get NO XP for completing this quest. I'm glad I collected the map parts from guildies and didn't buy them off the AH like some.
+  
+  Not worth the time or the effort.
+[+1] 2007-04-19 Allakhazam: Does anyone know if this quest is repeatable?  If you do know, would you be so kind as to indulge me?
+  
+  I got Wirt's Third Leg, going for 15g in AH, and two greens.  Granted not everyone will be this lucky, it's an easy to do quest with a lot of free xp.  The turtles are good grind too as you get higher. 
+  
+  I did this on my 45 mage, and it was easy.  Simply get to the boat thing, right click it, summon the mobs, and back away.  Since I was a mage I aoe grinded them no problem; it was rather fun, heh.  If you back away, they go into smaller clumps and the quest is easy.
+  
+  I hope this little "guide" as you called it, helps.  
+  
+  NOTE:  Try not to die, as it's a long and wasteful walk back.  Go before your going to log, so you can just hearth and not have to walk back.  A tip is, if you do plan on going to somewhere like Orgrimmar after this, I can suggests purposely dying.  The time wasted running just to fly to Orgrimmar doesn't seem too worth it to me, but do what you want.
+[+1] 2005-03-29 Allakhazam: the middle map fragment drops from pirate's footlockers that drop from Southsea Swashbucklers.
+  
+  it took me killing 5000 pirates before I figured this out.
+[+1] 2005-08-21 Allakhazam: Mast is NOT at 59,86 but it is on 52,94
+[+1] 2005-09-04 Allakhazam: 53,96 is where I found the 2 masts in the sand... either will work, 1st kill yielded the key needed to open the box, did it at level 48 Mage,
+  Received 2 green items.. nothing special, a head rag a hoop earing and Cuergo's Gold (an alcoholic beverage)   dissapointed to say the least,
+  
+  The area is also surrounded by lvl 47-50 elite Turtles
+[+1] 2005-11-05 Allakhazam: I had more luck.
+  
+  I found 24s in it whit the Spiritchaser staff of nature's Wrath. That staff i have sold for 2g.
+  There was also a wooden leg and that rum, but that's nothing. Sweet rum BTW Hips
+[+1] 2006-03-31 Allakhazam: i found this quest really easy as a lvl 43 warrior, i only swam about 2% of the trip there,most of the cliff is walkable. i used the trick of running to the clif and then pulleed the 45 and 44 lvl mobs, killed them easily.
+  i got 1 green 41 silver the booze and 2 greys, didnt get ne xp from completion though.
+[+1] 2006-08-30 Allakhazam: It seems in 1.12 they have made this quest MUCH easier. For one, all of the turtles I saw around the landmark were non-elite. Second, they no longer patrol right by the landmark you activate the quest on itself, none of them patrolling around came that close to it all.
+  
+  Just activate the landmark, back up quick as it will spawn 5 pirates. Pull them carefully, and one will drop the key.. then claim your treasure!
+  
+  On the downside, the quest still gives 0 xp and the loot didn't seem much improved. Got one crappy green, an aquamarine and a citrine along with Cuergo's Gold rum and a hoop earring.
+  
+  Good luck all =)
+[+1] 2006-10-08 Allakhazam: Ran it as a 52 hunter... pet died once because I didn't have him on passive... 
+  
+  Easy though.  I got:
+  A Head Rag (grey)
+  Cuergo's Gold (white)
+  Captain's Leggings of the Monkey (green)
+  Myrmidon's Helmet (green)
+  Wirt's Third Leg (blue)
+[+1] 2006-10-16 Allakhazam: I solo'd this as a 48 warlock.  
+  
+  It took me a few deaths to figure this out.  I recommend clearing some of the turtles 1st. Once I cleared, I had my voidwalker and went and touched the landmark, then I immediately stepped back.  About 9 or 10 pirates spawned and came to the chest then they split, 3 on one side, 6 or 7 on the other.  
+  
+  I went and took out the group of 3 and then let my pet get health and sent him in on the other group of pirates.  I immediatly opened the chest and finished the quest.  
+  
+  Once I was done I put my pet on passive and ran, we both lived.  :D
+[+1] 2007-02-26 Allakhazam: I did this quest today as 44 warlock! well i can it was no easy! but i did it on first try!
+[+1] 2007-03-09 Allakhazam: I decided to grind on this quest. Done it five times so far. Have gotten a total of 9 green items, a few that went for around 5g in AH. Not a bad score for killing some pirates and taking a swim!
+[+1] 2007-03-28 Allakhazam: Oo 55,92 - u can swim can u?
+  Easy q for a 48 lock.. the 5 pirates dont aggro right away but u have to kill at least 1 to get key. Got 2 greens..
+[+18] 2005-01-22 Allakhazam: This quest is for both alliance and horde, The location is on the southern most tip of Tanaris, there is  a beach there, you have to swim all the way there to get to it
+  
+  There are TONS of lvl 48-50 elite Giant Surf Glider turtles dotting the beach, they are aggroable, but yet they don't move or anything.  They just sit there.
+  
+  Blizzard has so many turtles sitting on that beach it's scary.
+  
+  5 treasure hunters spawn right away, you have to be careful.  they are lvl 45ish.
+  
+  if you run away after opening the mast up they don't attack.  
+  
+  Edited, Fri Jan 21 20:11:11 2005
+[+1] 2005-12-21 Allakhazam: I just did this one today with my 51 warrior.  Don't have a clue as to why it said lvl 40 for this quest.  Turtles fortunately have very small aggro area easy to avoid.  I wimped out and killed one to get key in first group then ran, and ran second time and came back for chest.  Glad I didn't fight because it wouldn't have been worth it.
+    > [+0] 2006-06-07 Allakhazam: Did this as lvl 45 rogue. Lands End Beach is the Southernmost point in Tanaris. You have to swim around some rocks to get there. The only problem is that the area is rife with elite turtles :( Anyway clicked on the mast and backed away in stealth. 5 pirates spawn in a group of 3 and 2 and then run away from the mast if you aren't too close. Went in and sapped one of the 2 and killed both and got the key to the chest. run away and then stealthed back in to open the chest. Got 25 silver, grey headband and a reasonable recipe.
+[+1] 2006-01-16 Allakhazam: Fully soloable as 45 frost mage, Cold snap and greater mana pot. np... got wirts third leg and some &*!@ty bracers
+    > [+0] 2006-11-23 Allakhazam: Coords 53,95 are correct. Completed as a 45 mage. Loot was 2 greens, Wirts 3rd leg and the rum.
+[+1] 2006-07-16 Allakhazam: killed the mobs got the key but no chest appeared.
+[+3] 2006-08-13 Allakhazam: Did this quest with my 43 Priest. Didnt have trouble finding the mast and bones, swam in the water with Swim Speed Potion (no feather to levitate) and avoided the Elite turtles. When I spawned the 5 Pirates, I attempted to kill em all. Well my Priest has 0 Spec points in Shadow, so really wasnt built for much damage. I managed to kill three off (they usually come in pairs of 2, or a group of 3, its completely random). If you dont kill them all in like a timespan of 5 minutes, they all die, and the chest despawns.
+  
+  I would recommend, for any priests, to kill off 2 or 3, pull the rest to the chest, and AE Fear them. When theyre running, open the chest, grab the loot, then run up the cliffside to lose aggro. Theyll despawn, and you'll be safe!
+[+1] 2006-11-05 Allakhazam: Soloed as a 46 gnomish warlock. Five level 44-45 pirates spawn when mast is clicked. I had voidwalker tank, took out 1 guy and wore another before AoE fearing. Once I got down to 3 guys, I just single feared whoever I wasn't fighting. VW and I were low on health and mana at end, but I didn't use healthstone/pots. Got some silver, Goblin Nutcracker of the Tiger, Revenant Girdle of the Bear, A Head Rag, A Parrot's Skeleton, and Cuergo's Gold.
+[+1] 2006-12-11 Allakhazam: This quest was pretty easy, soloed with 43 hunter the lvl 48 turtals where annoying so i killed them... <,< no prob with my crab coudent pull one of the pirates so i grabed them all, used a ice trap to slow them down and feigned killed one of the pirates and ran in to the hills, grabed the key and poped open the chest...
+  
+  got 32s and 2 greens ebon sword of the monkey (7g) and lvl 44 mail bracers 17+ int , also got 2 wooden legs and the rum
+  
+  best part is as i was leaveing i got 2 blues of one turtal :)
+[+1] 2006-12-25 Allakhazam: When can you get this since the latest patch?  It's listed here at Attain: 55
+  Level: 45 (why the attain level is higher than the quest level I don't know)... anyone?
+    > [+0] 2006-12-27 Allakhazam: Completed this as a Level 44 Paladin. Found the mast at 54,92. Killed 2 of the pirates and got the key. I received Jouster's Legplates, Ony Chocker of the Gorilla, a hoop earring and some Cuergo's Gold.
+    >   
+    >   
+    >   Sophiela 52 Hunter, Drakka
+    >   Calpurnia 44 Paladin, Drakka
+    >   Qira 21 Priest, Drakka
+[+1] 2005-04-03 Allakhazam: Yes the turtle do move
+  
+  and this quest isnt worth it
+  
+  crap lvl 36req green drops....and no XP
+  
+  why lvl 36 gear from a lvl 45 quest...dumb
+  
+  Edited, Sun Apr  3 18:14:53 2005
+    > [+0] 2005-04-05 Allakhazam: Can anyone shed any light on the locn of the start of this quest.
+[+1] 2006-04-10 Allakhazam: All i got out of this one was a lot of junk and it was easy as a 50 warrior
+[+1] 2006-04-13 Allakhazam: 53,95
+[+1] 2006-12-04 Allakhazam: This isnt a quest, but more of a reward. You can do this quest that weilds no XP as many times as you like. So far on my 60 i have made a reasonable ammount of money from BoE blues i have grabbed off farming to pirates for map pieces and from cuergo's chest. The chest is like any other chest, there will be disappointments where only a green is inside, or no green at all. But chances are good of finding a BoE blue (such asa  common drop Wirt's Third Leg)
+[+1] 2007-04-10 Allakhazam: What makes this quest worth doing is the fact you can do it multiple times. I get as many map segments as I can, maybe enought to make 4 or 5 maps and go to the beach. Make a map, get the quest, do it, then do it again and again and again. Get 8 or 9 greens and maybe a blue. I've heard of but never gotten a purple, but supposedly a rarity like Boots of Avoidance drops.
+  
+  Anyway, I personally think thats the way to do it. You can sometimes find map fragments on the AH. I bought like 4 middles and 5 lowers for a little under 1g total. Someone had put the middles on for like 2.4 Silver and the others were there for 25 or so silver.
+  
+  Good luck! And beware of the turtles, they're hard as rocks!
+  
+  --------------------------------------------------------------------------------
+  
+  "Any society that would give up a little liberty to gain a little security will deserve neither and lose both." - Ben Franklin
+[+1] 2007-04-21 Allakhazam: Did this quest at lvl 48 rouge, ran to bottom of map swam a little too when i got there i jus ran around lookin for the flag, killed a lvl 50 turle that was alittle to close jus incase he aggroed later,  clicked flag an stealthed,   took on 3 lvl 45 pirates got the key and opened
+   rewards
+  45 silver
+  14 slot bag
+  1 green
+  the drink
+[+1] 2005-05-29 Allakhazam: Finished this one today.  Got the middle map frag from a pirate footlocker dropped by a freebooter.  Reward included the limited invulnerablility pot recipe.  Anyone know if this quest is repeatble?
+[-2] 2005-06-18 Allakhazam: Here is what I got from doing this quest:
+  
+  Royal Gown of Spirit lvl43 chest cloth 63 arm +19 spirit
+  Plans: Mithril Spurs
+  2x A Parrot Skeleton
+  Cuergo's Gold ( unique strong alcoholic beverage )
+  
+  I solo'd as a 58 troll rogue not too bad no vanish needed 1 superior health potion used
+  
+  Hope this helps future quest seekers
+[-5] 2005-10-12 Allakhazam: well have done this quest 2 times the first time got an aquamarine and grays stuff with the booze still no idea if its for a quest being unique and everything major dispointed in the reward the second time i did it got planes for blacksmithing a wicked mitheral sword *to my surprise (its bind when picked up) ouch shame i dont blacksmith
+  needless to say if you happen to get the map pieces then great do the quest but definly dont camp the pirates for days and days only to get crap
+[+4] 2006-01-30 Allakhazam: Very easy quest, soloed as a 45 mage.  Clicked the mast, then ran for the mountains, watched the pirates run to the beach.  One of the pirates went off by himself.  Killed him, key dropped, got the treasure.  The turtles don't agro unless they get really close to you.  I got a couple of BoE greens, some greys and the Rum.
+[+1] 2006-08-09 Allakhazam: Just solo'd as a 50 Hum Rogue. Long and tedious run.
+  
+  When I 'used' the mast, 5 level 45ish pirates spawned. As soon as they came at me, I ran back so I didnt aggro. There were two off to the side, so I took them first and got the key. Then pulled two more, and finally the last one. If you use a range weapon you can pull them two at a time.
+  
+  My rewards:
+  Some silver
+  Trueshot Bow of the Falcon (Green)
+  Overlord's Crown of the Bear (Green)
+  A gray item
+  And Cuergo's Gold (rum)
+  
+  I didn't die and after reading the previous posts, I would assume it would be a good idea not to >.>
+[+1] 2006-11-04 Allakhazam: lv 50 lock an 47 warrior? i soloed the 5 mobs alone as lv 48 mage! lol sorry to say but u must have done something very stupid to not have made it
+    > [-4] 2006-11-08 Allakhazam: your obviously very stupid for not taking in consideration mages are spose to kill 4-5 mobs at a time, thats why you have aoe, a warrior and warlock dont have any aoe power compared to a mage dont put anyone else down because you think your hot !@#$ with your aoe
+[+1] 2006-11-10 Allakhazam: Woot, mine was totally worth it!  Scored Gothic Sabatons of the Gorilla(L40 green plate), a couple wooden legs, a parrot skeleton, Cuergo's Gold, and the best part - a [i]Topaz Ring of Fire Resistance[/i] with [i]+16 FR [/i] on it.  [b]=D[/b]  Found my "Inconspicuous Landmark" around [b]53,95[/b].
+[+1] 2007-01-31 Allakhazam: 54,95 - VERY bottom of Tanaris
+[+1] 2005-02-10 Allakhazam: so what do you get for the quest is it worth all the time it takes to get the 3 parts of the map? i have 1 part and i have lvled to were exp isnt very good there any more,was wondering what you get from the quest if anyone has finished it yet
+[+1] 2005-04-11 Allakhazam: pretty wierd q, got like 5-6 lower and middle map fragments before i got the upper one.
+  then when you were opening the chest and got attacked by those 5 treasure hunters, i just vanished, then was able to pull 2 of em and get the key, and open the chest w/o the others noticing lol.
+  got lv36 and lv43 greens.
+[+1] 2005-10-02 Allakhazam: did this today as a 45 rogue with a 45 mage friend in tow failed the first 2 times trying to fight the pirates managed to vanish with about 15 hp the 2nd time, after my friend died, the pirates ran back to their spawn point, I got my key off one of the ones we had killed and then they were easy to pull in smaller more managable groups. tried again once my friend was back and just vanished after I spawned the pirates, took care of them in the more managable groups, and got her her key. I got a pair of semi decent green items for a lvl 40(plate helm of the bear and a 2hander sword that wasn't quite as nice), the booze, a few silver, as well as some parrot bones, my friend got the booze, a star ruby and 2 grey items and a couple silver.
+  
+  Edited, Sun Oct  2 06:08:11 2005
+    > [+0] 2005-12-14 Allakhazam: Your mage friend ALONE should have been able to solo the pirates. I have four times now with my Mage, begining when I was 44 and now 47.
+    >   
+    >   He needs to roll another character if he can't kill 5 or 6 level 44-45 non-elites.
+[+1] 2005-10-24 Allakhazam: Can't recommend this quest; did it level 46 solo.
+  
+  First go the Land's End Beach at Tanaris' southern tip.  Going south along the beach, you'll encounter a wreaked ship mast, along with a lot of 48 – 49 elite turtles, all hostile.
+  
+  Right clicking the mast creates 5 – 6 level 45ish mobs.  Kill any one of them, the key drops.
+  
+  Return to the mast, right click on it and a treasure chest appears.  But the same mobs respawn before you can open it.  Kill the mobs or run away.  If you can also dodge the elite turtles, eventually, you can open the chest unencumbered.
+  
+  Chest contents were ok (green), plus everything was bind when picked up.  If you can't use it, it's vendor trash.
+  
+  Overall, this quest bites: too much hassle with too little reward.
+  
+  
+  [i][small]Edited, Apr  2nd 2009  9:16pm by kstahmer[/small][/i]
+[+1] 2006-02-18 Allakhazam: just got 2 grey items (not even weapons, just those grey pirate items from the locker), the booze and a handful of silver. and no exp
+  bah
+  
+  Edited, Sat Feb 18 04:57:27 2006
+[+1] 2006-11-01 Allakhazam: We did this quest with a level 43 druid and warrior. We ran all the way down the beach, and managed to make our way to Lands End mostly along the cliff. Avoiding the turtles was pretty easy - they didn't aggro too easily. Once we found the mast, we clicked on it and then ran back up to the cliff. The pirates ran straight to the water, so we didn't aggro them at all. We pulled the first bunch (of 2) and killed those, got the key first drop. I opened the chest and got a couple of green items, a few grays (with good vendor prices). Not the best rewards, but the quest was fun.
+[+1] 2006-11-28 Allakhazam: Just soloed as a 45 shadow priest. Location of around 53,90 ish is about right. Fought all 5 at once, not that bad a couple of fears and bandages later i had done them over. Think i dinged after the first one so that helped. Loot was "enchant bracer- Greater spirit, and Vorpal dagger of the tiger will ah them in a bit.
+  
+  Kugh shadow priest-Bladefist
+[+1] 2006-12-05 Allakhazam: As a lvl 43 warrior (mayby the 200+ armor helped) this was easy, they split into 2 groups, managed to aggro 1 of them that had 2 people, that group was the one with the key.
+[+1] 2007-03-13 Allakhazam: 3/13/07 - Found at Coords: 55,92
+  
+  Spawned 5 lvl 44-45 pirates, no problem solo for me
+  
+  [i][small]Edited, Mar 13th 2007 10:03am by Wiired[/small][/i]
+    > [+0] 2007-03-14 Allakhazam: who gives this quest, i am having problem finding this quest.
+    > [+0] 2007-03-17 Allakhazam: You obtain it by getting the Upper, Middle and Lower Map Fragments that are dropped by the Southsea Pirates.
+    >   
+    >   Once you have all 3 pieces, put them together and you're set.
+    > [+0] 2007-03-28 Allakhazam: Umm... Real dumb question...
+    >   
+    >   Where do you find the Southsea Pirates?
+    > [+0] 2007-04-07 Allakhazam: they are pretty much any pirate in the zone, over through the tunnel in the pirate fort and dock on the central east area
+[+1] 2005-10-26 Allakhazam: the masts seems to be random spawn all over the beach.
+  
+  still this quest is far from worth it, avoid it unless you want to have some 'challange' for crappy rewards :P
+  
+  Edit: And i didn't recive any exp as stated either.
+  
+  Edited, Wed Oct 26 10:40:28 2005
+[+1] 2006-09-10 Allakhazam: I went in and Soloed this as a 46 Hunter. Pulled all 5 mobs with my pet DPSed one down and lootted key and Feind Death and droped agro and looted my reward.
+[+1] 2006-10-06 Allakhazam: I just did this quest as lvl 60, yes, I was very bored and i love doing quests, so when I found this one I was happy I had something to do.
+  No problem getting the pieces and finding the trasure.
+  
+  When I open it i found a recipie and a armor. Armor is vendored for like 40s, but the recipie is worth around 130g on my server.
+  
+  My lucky day :)
+[+1] 2007-03-31 Allakhazam: simple put for those who dont have cords... there is a beach segment on the southern end ...(closer to east side) that u need to swim to u will see  mast u can click on the chest appears and yes pirates come but easy to avoid.. kill one for the key (dropped on my first kill) then voila open chest.. get some items sell for good money no xp but hey its another quest.. 
+  
+  also lvl 50 turtles that will attack u in the area so look out for getting to close unless want to kill them.
+[+1] 2007-04-28 Allakhazam: Soloed as lvl 44 shadow priest.. fought the two that were seperate and one dropped the key..
+  
+  35 silver
+  
+  2 head rags
+  
+  Royal boots of the whale
+  
+  recipe: limited invulnerability potion
+[+1] 2006-04-29 Allakhazam: I found the "Inconspicous Landmark" mast at Land's End Beach (56,92). I clicked the mast, which spawned the chest and the pirates. I backed away toward the mountains and they all ran back to their spawn points. (Clicking the chest opens the window, but requires key to get the loot.) With my back to the mountain, facing the ocean, there was a female buccanner on the right standing a little away from the group. I pulled her and just one dwarf pirate added. Killed them easy, got the key. Went back to the chest and was able to open it without the remaining pirates aggro'ing.
+  
+  I got the following loot:
+  Aquamarine x1
+  Ebonclaw Reaver of the Whale (green 1h axe, lvl 41)
+  Hoop Earring (grey)
+  A Head Rag (grey)
+  Cuergo's Gold (...hic!)
+  
+  ---
+  Undeyvid - 51 Undead Warlock, Prophecy
+[+1] 2006-09-14 Allakhazam: There is no way to do the quest but to be around 48-50 level. Reason is the place is CWORLING with turtles 49-50 level, so you need to kill about 10 to clear the field then call the 5 pirats. No matter who you try to provoce, they always come 3 the first time. Realy hard for all meles couse they disardm. I even used retaliation but it was with no big succes couse they disardmed me the minute after. I wasnt able to solo it at 45 warrior, its imposible.. couse you have about 2 min before the pirats die
+    > [+0] 2006-09-14 Allakhazam: Not impossible at all. I just solo'ed it with my 43 fire mage. It's sooo easy to dodge all those mobs, haven't you learned to run around them yet? I only pulled aggro once getting to the landmark. When I activated it I blinked away, and the pirates spawned, and then ran back about 15 yds, I killed one group, got the key, and then looted the chest without having to fight any more. Got 27s, 2 BoE greens, 3 greys and the rum. Good stuff.
+[-6] 2006-09-23 Allakhazam: Finished with my 45 rogue. only tricky part was dodging turtles, which do come fairly close to the location.
+  
+  Heres my odd reward:
+  
+  30s80c
+  2x A head rag
+  1x Hoop Earring
+  1x Cuergo's Gols
+   and...
+  
+  2x Journeyman's Backpack.
+  
+  WTF?
+[+1] 2006-11-20 Allakhazam: My pirates didn't split up for me; I had to 1v5 them, but managed with my 49 prot warrior with the help of retaliation, intimidating shout, and healing potions.
+[+1] 2007-02-25 Allakhazam: Be aware! It spawns several pirates to fight you! But managed to kill one of them and he dropped key so I got the chest and runned away :)
+[-1] 2007-03-06 Allakhazam: Did it first try with 46 lvl pally. Five priates spawned, but I backed off the mast beforehand so none aggroed. Went up to the group of two and slayed them, got the key and SCORED!
+  
+  21 silver
+  Umbral Wand of the Boar (green)
+  Warmonger's Circlet of the Monkey (green)
+  Wirt's Third Leg (blue)
+  Cuergo's Gold (which I drank shortly after for the hell of it!)
+  
+  I'm going to do this again soon! It was definitely worth the trouble!
+[+40] 2019-09-04 Saytam313: If u loot the key from pirates and die, u cant dig up new chest and it will most likely despawn before u run back from Gadgetzan. If u delete key, it will remove quest and map that gives the quest.
+    > [+1] 2019-09-18 Adramelk: Yeah, if you are not sure if you can handle the 5 mobs, click the thing and go back and try to pull 1 by 1, I was caught by surprise and died to the mobs, when I went back the chest had despawned, lucky for me a shaman got there to do the quest, we made a group and I didnt had to restart the quest
+    > [+1] 2019-09-19 Tildy: Confirmed that this happens, and you're out of luck. You have to redo the whole thing, collecting new map fragments and everything.
+    > [+1] 2019-10-09 Akraz: I really wish I came to read this before I decided to run back to Gadgetzan after i got the key. @#$%.
+[+5] 2019-09-09 Luckystar: I have done this quest on Classic servers. After killing one of the pirates, looting the key and getting completion, I unfortunately mis-blinked into one of the turtles and ended up dieing (I was level 42 so dealing with 4xlvl 44-45 plus a lvl 50 was a bit much for me). Upon coming back and ressing, the pirates had despawned, and so did the chest. I was unable to complete the quest and get the reward, and I was no longer able to click on the flag to restart the event either. So word of advice, if you are low lvl/unsure if you can solo this, get a group or wait until you're a higher level. I guess I'm off to farm the maps again...
+    > [+0] 2019-11-11 TerraFish: I had the same issue. I didn't die but I'm only 43 so I pulled the pirates to the mountains, two remained and I was able to kill them and get the key. But once I ran back to kill the rest or try to open the chest they had all disappeared and I can't click on the mast anymore.
+    > [+0] 2019-11-11 TerraFish: Interestingly I was just able to hand in because another group came and started it up again. I helped them kill the mobs but I wasn't in their group and then I handed in at the chest that had re-spawned for them. They handed in too. Worked well.
+[+6] 2019-09-12 noob0len: I don't know what coordinates others are posting but you go to (50, 90) at south Tanaris, toward the far west side of the beach there. That's where you'll find the treasure box after you have your map assembled and quest accepted.
+[+1] 2019-09-18 minusDKP: This is really a 2-man job, unless maybe you're a 48+ feral druid maybe.
+  
+  Not only do the 5 mobs hit fast but they also have disarm.
+  Pulling them one by one also seems unlikely. In my experience (wow Classic) they all pile up in the same spot.
+[+1] 2019-10-01 Aamunkajo: I had 8 mobs, not 5, spawn on me when I did this. I did manage to kill most of them eventually (hit 1-2, run away, the others will reset), but before I had them all killed this way, the chest and the rest of the pirates had spawned. So a word of warning: for some reason, it is not always just 5 mobs.
+[+1] 2019-10-01 2018290: If for whatever reason the treasure disappears before you can unlock/loot it, YOU DO NOT HAVE TO START OVER. You will just need another player to come and click on the mast again to respawn the chest (this will spawn enemies again!)
+[+3] 2019-10-07 Ralwythgar: Just ran this.
+  
+  Killed 2 pirates and got key.
+  
+  Ran away to reset the others.
+  
+  Returned to pick off the rest but had to clear a turtle first.
+  
+  The remaining pirates despawned along with the treasure while I was eating.
+  
+  Don't know what to do with the key now guess I'm done.
+    > [+0] 2019-11-04 Myunda: Just now, exactly the same happened to me. As far as I understand from people, we can get the map fragments again and go there for 2nd try. Either farm it (upper, mid, lower) or just buy them in Auction House for few silvers.
+[+306] 2019-10-14 fleps: [b]Not worth it on Classic, unless you are not alone:[/b]
+  
+  - Mobs spawn together and do not split, so you need to kill 5 together.
+  - The mobs / chest despawn after a few minutes. So if you kill one of them and loot the key and they despawn before you manage to kill the others and loot the chest, [b]you cannot complete the quest anymore[/b] unless you farm the map all over again or someone else click on the dam thing to spawn the mobs/chest again.
+  
+  [b]This is stupidly bugged.[/b]
+    > [+14] 2019-10-25 TheDash: This needs to be at the @#$%ing top.
+    > [+28] 2019-11-17 Erorus: I made this comment sticky, b/c I just got burned by this myself. Luckily, someone else came along and clicked the staff to restart the event and respawn the chest. (The chest isn't a normal chest, it's just an object that'll complete the quest, so everyone can use it.)
+    > [+48] 2019-12-28 moonfell: If you delete key, you can click the marker again. I just did it. At least then you aren't stuck with a broken quest. Still dumb that is required, but if you kill the mobs and then die, at least you aren't *completely* stuck.
+    > [+8] 2020-03-24 Doomgrip: To add insult to injury, if you take the quest by clicking the map then the quest item is removed from your inventory. If you later decide to abandon the quest, perhaps to free up space in your quest log, you can no longer retake the quest and you will have to acquire a new quest item.
+    > [+45] 2020-04-28 Profits: JUST DELETE THE KEY AND YOU CAN CLICK THE FLAG AGAIN. This just happened to me; I took out the mobs one by one, resetting the group each time, and then when I finished them all, AS I WAS CLICKING THE CHEST, it despawned. I came here to see if anyone had a solution, and saw that others said you can just delete the key. So I deleted the key and was able to reset the event and do it faster this time, and complete the quest.
+[+3] 2019-10-14 2023808: [b][u]Word of caution![/u][/b]
+  
+  You only have one shot at getting the chest. If you die you will respawn WAAAY far away (By Gadgetzan) and by the time you run back your chest will have despawned as well as any of the pirates (whether or not you got the key). Starting the quest also consumes the map so you can't just abandon and re-try. If you fail you have to acquire all 3 map fragments AGAIN.
+  
+  Blizzard does not restore consumed maps either so opening a ticket won't help. Be absolutely sure you can finish this quest before starting it or you will waste a lot of time.
+    > [+0] 2019-12-18 XLordsoth: I agree that starting the quest consumes the map so you can't abandon the quest.However, the part about only having one attempt is not true, the quest does not fail on death. You can just wait for the mast to respawn and try the event again.
+    > [+0] 2019-12-28 kronchev: This is astonishingly bad and should be reported as a bug. If you didn't fail a quest why would the objective vanish?
+[+1] 2019-10-21 Ranadicus: When you begin the event by clicking on the Inconspicuous Landmark there will be a combination of 5 level 44-45 Treasure Hunting [url=https://www.wowhead.com/forever/npc=7899/treasure-hunting-pirate]Pirates[/url], [url=https://www.wowhead.com/forever/npc=7901/treasure-hunting-swashbuckler]Swashbucklers[/url], and/or [url=https://www.wowhead.com/forever/npc=7902/treasure-hunting-buccaneer]Buccaneers[/url] who spawn in a group about halfway between the water and the landmark. If you intend to run out and pull them in groups be sure to run toward the mountains. Also be sure to preemptively clear a path through the level 48-50 [url=https://www.wowhead.com/forever/npc=5431/surf-glider]Surf Gliders[/url] as well. This can be done as a group. Everybody gets to loot the key and open the chest that spawns for the quest turn in and you can all turn in at once. You don't have to take turns opening it in the event you're up against the despawn timer.
+[+13] 2019-10-24 addohm: For whatever terrible reason, this quest is worth exactly 0 exp.
+[+3] 2019-10-30 Chartoby: 10/30/2019  I followed the suggestions, killed off the pirates, got the key, but no chest appeared.  Was very disappointed.  I don't know what I did wrong.  Do any of you have some suggestions?  Thanks
+[+3] 2019-11-22 PandaRun: killed mobs, no chest ever showed up...I dont borther to start over agin, so gave it up....stupid quest.....
+[+7] 2019-12-07 Henderman: Note: there is no XP awarded by this quest
+[+1] 2019-12-17 epictheepicest: This comment is about classic:
+  
+  I tried to solo this as a level 48 feral druid. I got six pirates. It's bugged now or something because they can't be pulled one-by-one. I think the number of them that spawn might be random between 5 and 10. I got 2 down, tried to run away in travel form so they reset, they didn't reset, and because of the #$%^ing leeway I was boned anyway and got dazed to death. I looted the key but ran back and the chest along with the pirates de-spawned. This is a pile of #$%^ing bull^&*!. Everyone needs to open a ticket about this quest and tell them it's bugged. Maybe they'll be nice and restore your quest for you. Maybe they won't.
+    > [+1] 2020-04-28 Profits: I got five on my first try and five again on my second try.
+[+1] 2019-12-28 kronchev: What the hell? I singled out and burned one, grabbed the key, and ran, and starting doing pulls to nuke one at a time.  As I was on the last three they all died out of nowhere and the treasure chest vanished.
+[+1] 2020-01-08 Crieve: This quest can be repeated so long as you have maps. You can buy the map fragments from the Auction House. (Albeit, not sure if the travel time is worth the small amount of gold you can make from DEing or AHing the greens and potentially Wirt's Third Leg.)
+[+4] 2020-02-14 Christianlw: if you die after activating the fight but managed to loot the key and the chest de-spawned.
+  Destroy the key to get another chance to start the fight
+[+1] 2020-03-19 xLunacyx: Managed to solo it as a 46 prot paladin, lay on hands was on cooldown from earlier but a greater mana potion was all the emergency I needed.
+  Fight lasted 2m 43s according to Details!.
+  
+  Killed one asap and divine shield at critical health, then slowly beat the rest down with seal of wisdom to gain mana for additional heals.
+    > [+0] 2020-03-19 xLunacyx: got [A Wooden Leg](2silver grey) [Cuergo's Gold](4silver alcohol) [Schematic: Spellpower Goggles Xtreme](rare and required for plus version) [Hoop Earing](3.7silver grey) and some green desert choker necklace
+[+18] 2020-04-28 Profits: If the chest despawns on you, just delete Cuergo's Key from your inventory and it will let you click on the flag again.
+    > [+0] 2021-03-26 Azirogue: Thank you so much for the info.
+[+1] 2020-06-17 Squealhead: I was worried heading into this quest, based on the comments I thought there was little to no chance of being able to solo it as a level 46 destro lock. As my server is really low pop finding help for a quest is near impossible.. so I gave it a shot anyway, Yolo.
+  
+  Pulled out voidy, put on a soulstone and had a cookie ready.
+  
+  1. Clicked on flag pole,
+  2. Moved 10-15 yeards towards mountain to get a good view of spawns,
+  3. All 5 spawned on beach side of the pole, moved to the pole as a group and waited a few seconds before moving towards me.
+  4. Sent in voidy, moved him to a few diff mobs as I ran about a bit hoping he would grab aggro on most of them... which he did.
+  5. Bursted one mob, looted key, voidy died, popped cookie, howl of terror, opened chest, completed quest and ran like all hell with the help of my runspeed trinket...
+  
+  Wow. Didn't expect to get away with that. Hearthed to gadget. Opened the chest.. 2 green items, one mail one leather. 
+  
+  Waste of time quite frankly.
+[+3] 2020-07-30 musclemonkeh: So... I did the quest. Clicked on the mast. The guys all appeared and I killed them. But there was no chest. Is it somewhere else? Or is the quest just broken?
+[+1] 2020-10-01 Tr6nce: If you have multiple maps in your inventory, after you start the quest, click on the branch, and kill the mobs, and loot only one mob for the key, once you open the chest, you can start the other map quest, loot one of dead mobs for another key and click the same branch thing. You can keep doing this until you run out of maps and mobs to loot. This saves time on running around looking for another branch and you won't have to spawn mobs multiple times.
+[+2] 2020-10-14 Zitrus: This was fairly easy as a warlock. as soon as the mobs spawn cast howl of terror. pick one and dot them up as much as possible and send succubus after it and start running.
+  
+  with some luck and healing pots it will die and you can loot the key.
+  
+  To loot the chest send in void, once he has full aggro, again use howl of terror then loot the chest. You may die once you loot the chest unless you get lucky and outrun the mobs, so its always a good idea to use your SS!
+[+1] 2021-01-24 LaffiBoozegnome: As a level 46 warrior this time around, and with the quest done multiple times before (other chars), I tried to do the most logical thing:
+  
+  Run in, fear them, and take one with you as far back as you can, taunt etc. This almost worked, only there was one of the other buccaneers that really didn't wanna let go of her boyfriend. Died one time, and spirit ressed until later. Sometimes this works, sometimes not. Would have helped to have retaliation up, which would have left me with 3 mobs left. Still, from what I have read in the other comments, ther emight not be enough time for this to complete, if you're gonna wait for your intimidating shout to get up again.
+  
+  BUT TO BE TOTALLY HONEST. BRING A FRIEND OR TWO! If you don't have friends, ask random people, until you find someone. 
+  Using words like "please" always helps. Maybe a smiley.
+[+1] 2021-03-09 Etreum: Quest is not shareable so if you go in group, everyone has to have all map parts to start quest.
+[+11] 2021-05-08 Henderman: No XP, No Rep, No Thanks
+[+1] 2026-11-09 Bonerific: Went out there after getting the map and accepting the quest. The mast was not clickable to be able to progress the quest.
+    > [-1] 2026-11-10 ElPlagas: Same just got there, the mast is not clickable, tried changing layers, it doesn't work
+    > [-5] 2026-11-10 Zylok: The quest worked for me
+    > [-2] 2026-11-10 Silmarilien: it didnt for me either
+    > [+1] 2026-11-11 brunsar: Could not click interact with the mast, but I had a pending layer change and I was able to interact after changing layers.
+    > [-2] 2026-11-19 tariel36: Had to swap like 5 times using LayerSwap addon but eventually it worked - try to walk around the mast, sometimes only 1 side is interactable.
+[-3] 2026-11-10 Bigglez1995: Currently bugged on Forever and mast cannot be interacted with
+    > [+0] 2026-11-12 VzDub: CAN CONFIRM LAYER SWAP FIXES.
+    > [+0] 2026-11-19 tariel36: Had to swap like 5 times using LayerSwap addon but eventually it worked - try to walk around the mast, sometimes only 1 side is interactable.
+    > [+0] 2026-11-22 Thorfisnson: How do you swap layers?
+[-3] 2026-11-11 Astranis10: Quest fixed
+    > [+4] 2026-11-11 Gogoplata: no, it is still not clickable for me. Even with relogging and changing layers.
+[+1] 2026-11-12 Imon: Works for me u need to layer swap, i did it 5 times!
+    > [+0] 2026-11-12 VzDub: CAN CONFIRM LAYER SWAP FIXES.
+    > [+2] 2026-11-17 Basmong: Swapped between 3 different layers, but it didn't work.
+    > [+0] 2026-11-19 tariel36: Had to swap like 5 times using LayerSwap addon but eventually it worked - try to walk around the mast, sometimes only 1 side is interatable.
+[-1] 2026-11-13 Rockenos: Still broken, layer swapped once but couldn't interact on either.
+  Likely a result of someone trying and failing, or a weird cooldown after completion.
+[-2] 2026-11-14 Dene181: Working now in Forever.
+  The one at 57, 90 for me.
+[+1] 2026-11-14 Dabaks: Still hit or miss on whether the Inconspicuous Landmark is interactable on 11-14-26. I used the Layer-Swap addon and got onto a layer with a clickable flag within a few minutes. Hope this helps!
+[+5] 2026-11-15 Trogi: Still not working...
+    > [+3] 2026-11-21 Pandarten: It worked fine today. Five mobs spawned instantly. However, if you run away, in my case, only two mobs were actually in the fight with me. So it's doable solo.
+[-1] 2026-11-16 Nevikhad: Still bugged 16/11/2026
+[-1] 2026-11-16 Novigbi: Just went there, nothing present at all for quest. Not worth the time.
+[+1] 2026-11-16 Eques: 11/16/26 just completed. On the way to location, i had a forced layer change unrelated to grouping.
+[-1] 2026-11-17 Diskhoe: Still not fixed 17 Nov. Layer changes tried for 60 minutes in vein.
+    > [+1] 2026-11-22 Thorfisnson: Worked first time as at 22 Nov 2026.
+[-1] 2026-11-17 Yuinora: Still not clickable
+[+0] 2026-11-17 Kyriall: As of today still bugged 11/17/2026
+[-2] 2026-11-18 Okisama: So incase you get it working with Layer Hop (that's what I did), after you click the flag pole a swarm of enemies will spawn around level 48-49 for me and immediately attack you. I lasted as long as I could with my heals, bear form and health potions, but they ultimately were too much. It was around 6 pirates. After I returned to my body, the flag pole was no longer clickable and the treasure chest disappeared.
+    > [+0] 2026-11-19 Trincasidra: Happened the same to me. Could kill 4 out of 6 pirates and died. By the time I went back to my corpse everything was gone. Since deleting the key abandons the quest, you can't even try to interact with the pole again. I'm pretty sure the pole on that layer is now bugged and uninteractable for anyone.
+[-1] 2026-11-19 Gulthok: Completed 19Nov2026 @ 2:01 AM EST as a 51 Ele Shaman
+[+1] 2026-11-19 NagisaStreams: Was able to do this today. Pulled the pirates with my pet, and they died super fast. I feigned death to reset then revived pet. Killing a single mob was enough to get the key, so I did tha tthen just looted the chest in combat.
+[+3] 2026-11-19 Broggok: Worked for me in Forever, soloed with Paladin at level 45, 11/19/2026.
+  
+  I clicked on the mast, and 5 enemies spawned; I ran away to drop aggro. I managed to pull only 3 of the mobs, and all 3 mobs dropped the key—you only need to pick up one to complete the quest. I then opened the chest while the other 2 enemies were still alive. 
+  
+  It’s not worth the time to do this quest; the loot wasn't worth it.
+[-1] 2026-11-20 nkrypt: Working as of 21 Nov in forever
+    > [+0] 2026-11-20 Arizone: Had no issue either. Hunter pet tanked everything long enough while I killed one pirate for the key.
+[+1] 2026-11-21 Rizzkie: 21.11.2026 completed. Clicked on some logs with a pirate flag on top and 5-6 mobs spawned. Killed all of them got the key and turned in the quest.
+  Got 41 silver, 2 green BOE items, 1 trash item and one beverage.
+[+1] 2026-11-21 ThyrazOnSpotify: Worked fine for me, but ended up not worth it for me going all that way for no exp at all and just two bad green items that don't even vendor for 1 gold combined. The 5 mobs that spawn only give 4 exp when you kill them, such a battle for low reward... Maybe you will be more lucky than I was and get some blue items
+[+0] 2026-11-23 Livefrog1: Completed 23/11/2026
+  Have to use layer swap once
+[+14] 2026-11-24 sharnaak: Start swimming at /way 63, 63
+  Land on the patch of land at the bottom of the map, the pole you're looking for is at /way 53, 93
+  Once you interact with the mast 5 adds will spawn, kill them, loot the key and then you can complete the quest
+  
+  If you don't see the pole once you're on the correct spot you will need to change layer either by having someone invite you or with an addon like Layers Swap
+    > [+3] 2026-11-27 decimortis: I went to 53, 93 and thought it was bugged because there was no pole in sight. I decided to do some recon before hearthing out and found the pole at /way 50.7, 90.7
+[+1] 2026-11-24 Killaks: [url=https://www.wowhead.com/forever/item=8827/draught-of-water-walking]Draught of Water Walking[/url] is godly for this.
+[+1] 2026-11-25 shogunvin: Completed today 25.11.2026 - no layer swap needed or other shenaningans.
+[-1] 2026-11-25 Toba: Working
+[+1] 2026-11-25 Itsbee: Worked for me first time  25/11/2026 just be wary of the adds that spawn when interacting
+[+1] 2026-11-25 Abrakt: Worked as intended 25/11/26
+  Did it with a rando. Both got 2 random greens and 2 worthless gray plus Cuergos Gold - an alcoholic beverage.
+[+1] 2026-11-26 AutoPilot: 26th November 2026 - I struggled to find this, ran around the whole beach a few times before swapping layers and it appeared
+  
+  1. The mast can spawn in several locations across the beach, if you can't find it at the reported co-ordinates, check further along the coast
+  2. It is quite big, sticking out of the ground it is about 3 times the height of a Nelf, if you can't see it, it may be bugged on your layer
+  3. It does not despawn after someone else uses it
+  4. If you run towards land immediately after interacting with the mast, you can avoid pulling all 5 lvl 43 pirates. They will run towards the coast for a moment, then split into a group of 3 and 2.
+  5. You can pull the group of 2 and leave the other 3. I killed 2 pirates and they both dropped the key (could only loot one)
+  6. They run far enough from the mast that you can then loot the box directly under the mast without pulling the remaining mobs
+[+0] 2026-11-26 Oimang: Not worth going out of your way for, the loot i got was probably only worth 1g at time of writing.
+    > [+4] 2026-11-26 Laikaa9: I got a 14 slot bag that vendors for 2g49s, a two handed mace that sells for 2g88s, and a grey for 36s. Luck of the draw it seems.
+[+1] 2026-11-28 SloneWarrior: 11/28/2026
+  
+  Worked well today; no major bugs. 
+  Upon 'using' the mast at the location (53, 93), five level 38-42 pirates spawned.  
+  After killing them, you can click the box to complete the quest.  I got a few random mats and a green.
+  
+  Note that if you accidentally click the mast again instead of the box, you will summon the five pirates again (a minor bug, imo).  The respawn point is Gadgetzan, a very long run.
+[+1] 2026-12-02 Tylersmith112: 12/2/2026
+  
+  Worked well for me. As a warrior easiest way I got it done was just run away from the mast when you right click and reset aggro and the mobs will be far away enough for you to loot the chest!

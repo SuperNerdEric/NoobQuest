@@ -1,0 +1,38 @@
+# Quest 98247: Shipping Label
+https://www.wowhead.com/forever/quest=98247
+Quick facts: Level: 60 | Requires level 10 | Side: Alliance | End: Marcy Baker | Not sharable | Difficulty: 10 56 58 63 72 | Added in patch 1.60.1
+
+## Quest text
+Deliver the Shipping Label to someone at the Azeroth Commerce Authority trade hub in Redridge Mountains.
+Shipping Label (1)
+
+## Map pins (wowhead)
+- Redridge Mountains [44]: end npc 256390 "Marcy Baker" at 9.6,71 (2 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+<A torn shipping label can be found on the side of the now fully stocked crate. Though the intended recipient is torn off, details of its origin still remain.
+"Property of the Azeroth Commerce Authority. Please return empty crates or unfulfilled shipments to our local trade hub at the Three Corners crossroads in Redridge Mountains. Couriers will be compensated for their time and travel."
+Beside the text is a crudely drawn map of the area near the aforementioned destination.>
+## Progress
+Ah, greetings! How can I be of assistance?
+## Completion
+You have arrived at the right place! I am happy to mark you down as one of our affiliates. No contracts to sign and no commitments to weigh you down. All we ask of you is your diligence to assist in completing or returning any of our deliveries you find on your travels.
+When you do so, you will be compensated with Merchant's Favor that will allow you to purchase goods and services we offer here. In fact, here's a little bit to get you started.
+Now, do you happen to have the crate this came from?
+## Rewards
+You will receive:
+50
+Merchant's Favor
+## Gains
+Upon completion of this quest you will gain:
+660 experience
+2,000 reputation with Azeroth Commerce Authority
+
+XP data: {"name": "Shipping Label", "level": 60, "reqlevel": 10, "xp": 660, "mult": 1, "xpAtLevel": [60, 660], "gain": 660}
+
+## Comments (3)
+[+18] 2026-10-01 123user: You get this quest from the first [b]Waylaid Crate[/b] you fill. Turn it in, get some [currency=3402] and check the nearby vendors out who accept it as a currency.
+[+1] 2026-11-17 drakeos99: Cannot see the npc that is here no where to be found at lvl 46
+[-1] 2026-11-18 Suxor: Running the script "/run print(C_QuestLog.IsQuestFlaggedCompleted(98247))" popped a warning about running a custom script. "You are attempting to run a custom script. Running scripts could compromise your character causing the loss of items or gold. Allow Custom scripts?" What is all this about?
+    > [+2] 2026-11-18 LimeScout: That's a default warning you get when using any /run or /console command, since in the past people have used those to do malicious things to unsuspecting victims by telling them to paste the command and run it.

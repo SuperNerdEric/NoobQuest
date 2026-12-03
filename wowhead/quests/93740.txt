@@ -1,0 +1,44 @@
+# Quest 93740: Blood for Blood
+https://www.wowhead.com/forever/quest=93740
+Quick facts: Level: 11 | Requires level 6 | Side: Horde | Race: Undead | Start: Ayessa Dawnsinger | End: Ayessa Dawnsinger | Sharable | Difficulty: 6 7 9 14 17 | Added in patch 1.60.1
+
+## Quest text
+Collect 10 Al'Aketh Windstone Charms from the corpses of Al'Aketh cultists in the Gustberry Lowlands.
+10
+Al'Aketh Windstone Charm (10)
+
+## Map pins (wowhead)
+- Zephras Isle [16593]: start npc 251968 "Ayessa Dawnsinger" at 59,79.6 (2 spawns)
+- Zephras Isle [16593]: end npc 251968 "Ayessa Dawnsinger" at 59,79.6 (2 spawns)
+- Zephras Isle [16593]: sourcerequirement npc 252664 "Al'Aketh Stormchaser" at 65.1,36.4 (13 spawns)
+- Zephras Isle [16593]: sourcerequirement npc 252665 "Al'Aketh Footsoldier" at 64.4,36.8 (14 spawns)
+- Zephras Isle [16593]: sourcerequirement npc 252762 "Al'Aketh Guardian" at 60.6,50.4 (26 spawns)
+- Zephras Isle [16593]: sourcerequirement npc 252763 "Al'Aketh Spiritcaller" at 61.8,51.3 (22 spawns)
+- Zephras Isle [16593]: sourcerequirement npc 252764 "Al'Aketh Skypriest" at 69.9,51.3 (16 spawns)
+- Zephras Isle [16593]: sourcerequirement npc 252765 "Al'Aketh Blademaster" at 61.8,51.3 (26 spawns)
+- Zephras Isle [16593]: sourcerequirement npc 252767 "Al'Aketh Honor Guard" at 69.8,51.4 (14 spawns)
+- Zephras Isle [16593]: sourcerequirement npc 253195 "Al'Aketh Preacher" at 64.1,65.9 (23 spawns)
+- Zephras Isle [16593]: sourcerequirement npc 253511 "Al'Aketh Pillager" at 64.3,64.4 (27 spawns)
+- Zephras Isle [16593]: sourcerequirement npc 256966 "Skypriest Aanders" at 41,64 (1 spawn)
+- Zephras Isle [16593]: sourcerequirement npc 270201 "Al'Aketh Brawler" at 65.2,66 (15 spawns)
+
+## Description
+A number of our Windshaper novices were found dead in the Highlands this morning. We can't be certain but there is a strong chance that the Al'Aketh are responsible. Windshapers trade blood for blood, every time.
+Head north and kill any Al'Aketh you encounter. Bring me their windstone prayer charms as proof of the deed. We do not forgive and we do not forget.
+## Progress
+The Al'Aketh have engaged in their bloody zealotry for far too long. This is only the start of the reckoning they face.
+## Completion
+<Ayessa looks shaken and distant as you hand her the windstone charms.>
+Don't mind me, <name>. Today has merely been... a trying day. Thank you for your service to the windshapers thus far.
+## Gains
+Upon completion of this quest you will gain:
+660 experience
+
+50 reputation with Windshapers
+
+XP data: {"name": "Blood for Blood", "level": 11, "reqlevel": 6, "xp": 660, "mult": 1, "xpAtLevel": [11, 660], "gain": 660}
+
+## Comments (2)
+[+1] 2026-11-06 vuduchile: The Al'Aketh mobs around the Shrine of Akir to the north drop these more often.
+[+3] 2026-11-10 chuck4charlie: The [npc=253195] and [npc=253511] mobs here seemed to have almost 100% drop rate.
+  /way #2521 62.59 65.65 Zephras Isle

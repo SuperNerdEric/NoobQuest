@@ -1,0 +1,92 @@
+# Quest 2741: The Super Egg-O-Matic
+https://www.wowhead.com/forever/quest=2741
+Quick facts: Level: 47 | Requires level 42 | Side: Both | Start: Egg-O-Matic | End: Egg-O-Matic | Not sharable | Difficulty: 42 43 45 50 57 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+## Progress
+The Super Egg-O-Matic is the latest of Curgle Cranklehop's inventions. It is quite an impressive piece of machinery.
+The Super Egg-O-Matic sputters wildly as you approach the control panel.
+Hippogryph Egg (1)
+
+## Map pins (wowhead)
+- Tanaris [440]: start object 142071 "Egg-O-Matic" at 52.4,27 (2 spawns)
+- Tanaris [440]: end object 142071 "Egg-O-Matic" at 52.4,27 (2 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Completion
+You place the hippogryph egg into the machine. A series of beeps follows along with some strange mechanical sounds.
+It appears that the Eggometer has weighed, measured, and packaged your egg. Now that's speedy service!
+## Rewards
+You will receive:
+Egg Crate
+## Gains
+Upon completion of this quest you will gain:
+4,200 experience
+
+100 reputation with Darnassus
+100 reputation with Thunder Bluff
+
+XP data: {"name": "The Super Egg-O-Matic", "level": 47, "reqlevel": 42, "xp": 4200, "mult": 1, "xpAtLevel": [47, 4200], "gain": 4200}
+
+## Comments (15)
+[+46] 2007-04-22 Thottbot: I got mine at 59,75 in Feralas. If you stand at 58,76, you will be facing south. There is one directly in front of you and to the east and west of you that are not even 3 sec. walking distance. Took forever to find them but finally did. Good luck to all.
+[+39] 2007-04-22 Thottbot: After you turn in the Hippogryph Egg, talk to the female standing next to the machine. She will have four quests available in which you have to bring her 4 eggs. You don't have to bring them in any particular order but the better egg you bring to her, the better prize you end up getting. Finding Hippogryph eggs and feeding them to the machine will just give you 250 rep points with TB and it IS repeatable. Only problem is that you can only carry 1 egg at a time and then you have to go back to Feralas and get another one.
+[+1] 2005-02-25 Allakhazam: Does anyone know if you have to be a certain lvl(like 47) to do this? Or if it a faction thing. I got an egg at lvl 42, and was just curious as to how long Im gonna have to save it.
+[+1] 2005-03-16 Allakhazam: might be 44 but pretty sure its lower then that for complete just look for the ! over cranklepops head
+[+3] 2005-05-06 Allakhazam: These eggs are a ground spawn. Look for nest behind the ruins in the far south of the zone and up the hill. Can only carry one at a time.
+[-1] 2005-06-02 Allakhazam: do you get the exp every time?
+  
+  
+  
+  if you have the egg, you have to use the machine next to the gnome first, then give her the egg from the box you get
+  
+  Got one level 2 scroll and two level 3s from a  "Fine Egg"
+  
+  Edited, Thu Jun  2 18:40:48 2005
+[+14] 2005-08-16 Allakhazam: [quest=2747] if the link goes dead:
+  
+  Elaborating on Glais' recommendations:
+  
+  This is really in the Frayfeather Highlands. (makes sense since these are all Hippogryph-looking flying mobs)
+  
+  What you might want to do is use the following location macro (modified from wowwiki.com):
+  /script px,py=GetPlayerMapPosition("player")
+  /script DEFAULT_CHAT_FRAME:AddMessage(format("[ %s ] %s , %s",GetZoneText(),(px*100),py*100)));
+  
+  I use the "X marks the spot" icon (in the middle of row 23 of the icons)
+  I labeled this macro "Location"
+  
+  Start just North of the small lake in the furthest SW corner of the map and move south then east along the hills.
+  Some nest locations to get you started:
+  55.9, 76
+  56.7, 76.6
+  56.3, 77.4
+  53, 71.5
+  
+  At Level 49:
+  1050 xp when receiving the Egg Crate from the Egg-o-Matic each time.
+  1050 xp when receiving the Box of Rations after handing in the Egg Crate from an Ordinary Egg.
+  2100 xp when receiving the Box of Spells (Agility II and Stamina III) after handing in the Egg Crate from Fine Egg.
+  
+  No reputation gain, but the quests are repeatable.(blue question mark).
+  
+  I'd go with hearthstoning in Gadgetzan, but it's a toss up whether you ride from Thalanar or take another hippogryph and come south from Feathermoon.
+[+1] 2006-08-29 Allakhazam: since im a gnome n hasn't done much question with darn this is an awesome wa to get rep got 100 rep with darn for one egg
+[+1] 2005-06-19 Allakhazam: WTB a griff route between Feathermoon and Gadgetzan :P
+[+1] 2005-04-06 Allakhazam: I can't find thoose eggs :( where in Feralas are they?
+[+1] 2007-03-17 Allakhazam: Hippogryph Egg easy to get from nests around 56.76 in feralas, like others said. 250 reputation with thunderbluff. The other eggs are in the crates from quest giver, so get more Hippogryph Eggs (I only see hippogryphs in feralas, so not sure why others say they found the other eggs). Flying back and forth for one egg at a time is BS unfortunately.
+  
+  [i][small]Edited, Mar 17th 2007 10:48am by jtbalogh[/small][/i]
+[-2] 2006-01-19 Allakhazam: The quest is disabled now. Because of some type of exploit :(
+  
+  [url= http://forums.worldofwarcraft.com/thread.aspx?fn=wow-general&t=6719951&p=1&tmp=1#post6719951][/url]
+  
+  Edited, Wed Jan 18 21:05:30 2006
+[+1] 2006-12-28 Allakhazam: I've found 5 nests along the hillside. So far no extraordinary egg only 2 ordinary and bad =/
+[+7] 2005-03-31 Allakhazam: k, well i had found these eggs before knowing anything about this egg-o-matic. so for those who want to know
+  
+  in Gadgetzan there is a gnome chick that has a machine that you put the eggs into. It gives you a certain kind of egg that you then talk to her about to complete one of here quests. ive only done it once and got 1050xp for it, and she gave me a supply crate with 2 mana potions and some food. so kinda worth it if you happened to be running thru feralas, where the eggs are
+[-4] 2019-10-01 Karaburan: Just did this on horde. 4200 xp 100 TB rep @level 51.
+  
+  Egg-o-matic is in the northwest section of gadgetzan.
+    > [+7] 2019-11-06 Coldbear: CORRECTION: NorthEAST. The objective of the quests are in Feralas, kinda out of the way. https://www.wowhead.com/forever/object=141931/hippogryph-egg

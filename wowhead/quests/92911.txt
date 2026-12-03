@@ -1,0 +1,60 @@
+# Quest 92911: Harvesting the Harvesters
+https://www.wowhead.com/forever/quest=92911
+Quick facts: Level: 15 | Requires level 8 | Side: Alliance | Start: Ozwin Ironsprocket | End: Ozwin Ironsprocket | Not sharable | Difficulty: 8 11 13 18 22 | Added in patch 1.60.1
+
+## Quest text
+Ozwin Ironsprocket at Saldean's Farm wants you to bring him 8 Golem Isosprings, 4 Copper Modulators, and a Crude Scope.
+8
+Golem Isospring (8)
+4
+Copper Modulator (4)
+Crude Scope (1)
+
+## Map pins (wowhead)
+- Westfall [40]: start npc 253395 "Ozwin Ironsprocket" at 51.6,32.2 (2 spawns)
+- Westfall [40]: end npc 253395 "Ozwin Ironsprocket" at 51.6,32.2 (2 spawns)
+- Westfall [40]: sourcerequirement npc 36 "Harvest Golem" at 49.4,33 (29 spawns)
+- Westfall [40]: sourcerequirement npc 114 "Harvest Watcher" at 44,34.7 (107 spawns)
+- Westfall [40]: sourcerequirement npc 115 "Harvest Reaper" at 61.1,59.4 (36 spawns)
+- Westfall [40]: sourcerequirement npc 480 "Rusty Harvest Golem" at 57.3,18.9 (25 spawns)
+- Westfall [40]: sourcerequirement object 19019 "Box of Assorted Parts" at 43.9,67.8 (16 spawns)
+- Duskwood [10]: sourcerequirement npc 115 "Harvest Reaper" at 4.4,62.1 (6 spawns)
+- Gnomeregan [721]: sourcerequirement npc 7998 "Blastmaster Emi Shortfuse" at ?,? (0 spawns)
+- Gnomeregan [721]: sourcerequirement object 19020 "Box of Assorted Parts" at ?,? (0 spawns)
+- Tirisfal Glades [85]: sourcerequirement npc 276061 "Decrepit Harvester" at 54.5,56.7 (8 spawns)
+- The Barrens [17]: sourcerequirement object 19019 "Box of Assorted Parts" at 61.9,3.7 (4 spawns)
+- The Barrens [17]: sourcerequirement object 19020 "Box of Assorted Parts" at 48.6,84.2 (7 spawns)
+- The Deadmines [1581]: sourcerequirement object 19019 "Box of Assorted Parts" at ?,? (0 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+I see... this gives me some insight into what makes those monsters tick. I have an idea how we could override their systems, at least momentarily.
+I'll continue tinkering with the assembly you brought me. In the meantime, could you scrounge up some parts for the device?
+## Progress
+How's the project coming, <name>?
+## Completion
+Here it is, <name>! Should work great. Go give it a try!
+...Me? No, I'll stay here. It's starting to feel like home, anyway.
+## Rewards
+You will receive:
+Harvester Override Signalcaster
+Schematic: Harvester Override Signalcaster
+## Gains
+Upon completion of this quest you will gain:
+1,050 experience
+
+50 reputation with Gnomeregan Exiles
+
+XP data: {"name": "Harvesting the Harvesters", "level": 15, "reqlevel": 8, "xp": 1050, "mult": 1, "xpAtLevel": [15, 1050], "gain": 1050}
+
+## Comments (4)
+[+7] 2026-09-26 123user: I was able to pick this up as an Engineer. Not sure if it actually requires the profession.
+  
+  Before buying or crafting the materials for this quest, make sure you finish all the other harvester objectives. They sometimes drop [url=https://www.wowhead.com/forever/item=4363/copper-modulator]Copper Modulators[/url], and I personally had 2 by the time I was finished in Westfall. Furthermore, the beach and Moonbrook are home to [url=https://www.wowhead.com/forever/object=19019/box-of-assorted-parts#map]boxes[/url] that occasionally contain them as well as [url=https://www.wowhead.com/forever/item=4405/crude-scope]Crude Scopes[/url].
+  
+  The reward appears to basically be a flavor item/curiosity. A harvester under control has a [b]-40% Attack Speed[/b], [b]-20% Attack Power[/b] and a [b]-30% Casting Speed[/b] debuff and you can't use it if you already have another pet out. [s]With the level restriction, the toughest mobs you can actually use this on are [npc=2520] in The Deadmines, which is basically the only place where you can draw some limited utility from this.[/s] [b]The Deadmines golems are immune to this.[/b]
+[+5] 2026-11-05 Fosteri: Does not require a profession to accept.
+  Takes somewhere between 30-50 kills to complete solo.
+    > [+2] 2026-11-09 GibbleFenwick: Are you sure about that? There are 3 quests with the same name, I have done one of them, but this is still unavailable to me - so it has an additional requirement.
+[+1] 2026-11-06 JOSHEBOI: The item you get from this quest is one time use only, which is disappointing as it doesn't even last for very long and is quite time consuming to craft.
+[-1] 2026-11-11 linda535: I have this stupidly impossible drop rate quest  - not an engineer and my version doesn't require a Crude Scope. Only the near-extinct Harvester Gyrostabilizers and Golem Isosprings.

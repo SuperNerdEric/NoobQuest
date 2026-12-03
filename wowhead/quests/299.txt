@@ -1,0 +1,340 @@
+# Quest 299: Uncovering the Past
+https://www.wowhead.com/forever/quest=299
+Quick facts: Level: 27 | Requires level 22 | Side: Alliance | Start: Prospector Whelgar | End: Prospector Whelgar | Sharable | Difficulty: 22 23 25 30 35 | Added in patch 1.13.2 "Classic"
+Series: 1. Uncovering the Past 2. Understanding Our Present 3. Gleaning Our Future 4. For Further Study
+
+## Quest text
+Prospector Whelgar wants you to scour the excavation site in search of the 4 missing tablet fragments: Ados, Modr, Golm and Neru.
+Ados Fragment (1)
+Modr Fragment (1)
+Golm Fragment (1)
+Neru Fragment (1)
+
+## Map pins (wowhead)
+- Wetlands [11]: start npc 1077 "Prospector Whelgar" at 38.8,52.2 (1 spawn)
+- Wetlands [11]: end npc 1077 "Prospector Whelgar" at 38.8,52.2 (1 spawn)
+- (wowhead: 4 objective(s) not mapped)
+
+## Description
+Just before the invasion I uncovered a large tablet called the Goaz Stone. The translated text breaks off in 4 places. The text speaks of a "divine plan" and a "doomed prophecy."
+I fear we are running out of time. I am too old to go down and brave those beasts. But you are strong.
+Scour the excavation site and uncover the 4 missing tablet fragments: Ados, Modr, Golm and Neru. Search for them in ancient artifacts or where the soil is loose. Bring them to me so I can begin unlocking the mystery!
+## Progress
+Have you uncovered the four fragments yet, <name>? Ados, Modr, Golm and Neru...
+## Completion
+Ah the Goaz Stone is complete! Fine work, <name>. Fine work indeed. Now I can continue with the delicate translation of this Titan script. I can make out new words already! Hmm. . .it says here, "Old Gods. . .Chained Beneath the Land." This is the beginning of something epic.
+## Rewards
+You will receive:
+22
+Silk Mantle of Gamn
+## Gains
+Upon completion of this quest you will gain:
+2,200 experience
+
+100 reputation with Ironforge
+
+XP data: {"name": "Uncovering the Past", "level": 27, "reqlevel": 22, "xp": 2200, "mult": 1, "xpAtLevel": [27, 2200], "gain": 2200}
+
+## Comments (80)
+[+31] 2006-10-29 5338: The spawns for each relic are in random places around the excavation, sometimes being up a hill with some equipment.  Each looks like something different: a tall and skinny vase, a stone chest, a short and wide vase, and a pile of loose dirt.  Not positive which one is which.
+[+53] 2006-12-14 OverlordQ: Ados - Ancient Relic (Crypt)
+  Golm - Ancient Relic (Short Fat Vase)
+  Modr - Ancient Relic (Tall Skinny Vase)
+  Neru - Loose Soil
+  
+  These are random spawns throughout the excavation site so it will take a while to find them all.
+[+120] 2006-12-17 9750: If you're having trouble finding an item or two, don't forget to look on the ledge where Sarltooth spawns -- often you'll find one just in front of him. Other easy to miss places are under the bridges that span the dig site and the area just behind the raptor eggs, where the purple raptors are (near the ramp that leads up to the quest NPCs).
+    > [+14] 2019-12-11 cheheze: This is the place: https://i.imgur.com/ODB4Yry.jpg — So hidden, that the designers seemingly didn't expect anybody to get there, and there are some boxes and a crane floating in the air! https://i.imgur.com/EhOqHG6.jpg
+[+63] 2005-10-16 Thottbot: Modr - Large Jug - 34,47
+  Ados - Stone Box - 34,46
+  Golm - Large Jug - 33,51 up path near named raptor
+  Neru - Pile of Dirt - 37,50
+    > [+18] 2019-09-09 lianzhu: the locations are not specific to these mentioned locations. keep running around and look. the items spawn on different places, they do not have a fixed spot.
+[+4] 2005-10-16 Thottbot: 1. is a tall vase
+  2. is loose soil
+  3. ancient chest orso
+  4. upstairs near the end raptor mob.
+[+50] 2005-10-16 Thottbot: Item location is random, as many people have said.
+  
+  Make sure you go up to the high area at the southern end of the site, where the named raptor is; that is where my final piece was, and it took me a little while to realize that I could get up there.
+[+91] 2006-02-03 Thottbot: Worst spots, in reverse order of annoyingness:
+  
+  3. Up where the boss raptor spawns - you have to climb a hill on the west side and walk up some boards to a ridge.
+  
+  2. By a tree at the base of the ramp leading up to the quest NPCs - this is kind of far away from the rest of the site.&nbsp; A few lower raptors hang out there.
+  
+  1. A little hole in the terrain in the southeastern corner of the site, visible when looking straight down from the bridge up top.&nbsp; Though you can walk to this from the floor level by going over a small rise, you'll never realize the spot exists unless you look down from above.
+  
+  The rest of the possible spawn points are visible in the main center area with most of the raptors.
+[+3] 2006-03-11 Thottbot: I had the hardest time finding snarltooth so here's how for anyone that needs it:
+  
+  Go to 31, 48, climb up JUST A TAD - DO NOT GO PAST 31, 48! Then turn LEFT, follow the curve, you'll see boards and boxes, go up the boards and there is Snarltooth (box handy 9/10 times)
+[+0] 2006-05-23 Thottbot: I found Ados at 33,51.&nbsp; It's more like a big grey box right nex to Sarltooth for the third part of Omer's Revenge.
+[+2] 2006-05-23 Thottbot: There is a simple macro for displaying the above coordinates to help you locate quest items:
+  
+  ***********************************************
+  Macro:
+  /script px,py=GetPlayerMapPosition("player")
+  /script DEFAULT_CHAT_FRAME:AddMessage(format("[ %s ] %s , %s",GetZoneText(),px,py)); 
+  
+  ***********************************************
+  
+  Just copy it in and assign a action button...
+[+5] 2007-02-03 Thottbot: Found it on 34,52 after 30 mins finding
+  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [url=http://i52.photobucket.com/albums/g36/freekevin/untitled-1.jpg]http://i52.photobucket.com/albums/g36/freekevin/untitled-1.jpg[/url]
+[+0] 2007-03-11 Thottbot: All spots are random, and some are hard to find (Golm was on the other perch)
+   if you read this and are having difficulties, this should have helped
+[+4] 2007-04-17 Thottbot: Found the Neru Fragment at [b]36,42[/b] behind a tree, but I guess the locations are random. If you tried other places with no luck, check this spot too, might be there.
+  Edit: Found it also at [b]34,47[/b] with another character
+[+1] 2005-07-02 Allakhazam: Was at the very back by the tents and supplies in front of one of the tall boards.
+[+3] 2007-03-24 Allakhazam: I have twice found the Neru fragment on a ledge that is only accessable by going up to the ledge that Sarltooth is on, and behind where he spawns - then jumping down.
+[+1] 2004-12-13 Allakhazam: I had a really tough time trying to find the neru fragment. I believe it's a random spawn and it is found inside some loose soil. Just move your maouse around and see when the curser changes. Easy to solo at level 25-26.
+[+4] 2004-12-22 Allakhazam: Qamgine noted this, but it's worth stating explicitly -- the spawn points for the fragments will vary by individual.
+  
+  I.e., I did this quest, then went back later to help my girlfriend do it. The places she found the fragments were all different than where I found them.
+  
+  A group is certainly helpful, but I am not sure it's needed -- there were so many people killing here both times I spent time it didn't seem like there was much probem keeping the area mostly clear.
+  
+  One nice thing about this is you are a skinner -- with the fast respawn times there is LOTS of leather available. Plenty of medium leather, and a fair bit of heavy leather. Even got a few heavy hides. Lots of people leave their corpses around for you to skin.
+[-2] 2005-06-16 Allakhazam: After searching the pits for almost an hour over two days I got the bright idea to try the second level of the excavation (small path on the right side of the excavation - not the "road" leading to the prospector and Merrin). 
+  
+  The Ados "fragment" is actuallu a rather large square sarcophagus that can't be missed. It re-spawned in the exact same location almost immediately after I looted it.
+  
+  Good Luck!
+[+1] 2006-11-26 Allakhazam: found neru fragment at 34,43 up the hills on the right site toward the back in a pile of soft dirt.
+[+1] 2006-02-08 Allakhazam: i did it in 2 sek
+  
+  I think it must be said that the items changes positions evrytime they got opend 
+  
+  One of them is like a mud spot,
+  A other is lake  chest
+  One is like a Tall Urth
+  and the last is a littel fat urth!
+[+1] 2006-11-30 Allakhazam: Did the quest, i found it easy. Found the artifacts in a few minutes. Just look aroud and you will see them. They don't fit that well in the suroundings.
+[+6] 2007-04-28 Allakhazam: I was with a mate and we found the peices at different points for each of us.
+  
+  Dont forget to chck behind the tree at the bottom of the climb up to the cave. Another odd spot was high on the ledge at the far side of the pits. We got there by climbing the slopes at the right rear corner of the pit area
+  
+  L25 Hunter 2300XP (Just for comparison)
+  
+  Mick
+  
+  [i][small]Edited, Apr 28th 2007 10:32am by pennsy[/small][/i]
+    > [+0] 2007-05-21 Allakhazam: Great tip, Mick!
+[+3] 2005-01-31 Allakhazam: ive scoured this excavation sight 5 times over and have still not found the loose soil.....grrrrr!  if anyone has any ideas on a part i might be over looking..... any input would be appreciated...:)
+    > [+0] 2005-02-04 Allakhazam: I did it in a group yesterday and the soil was on a ledge about halfway up the side of the site, with a level 29 there.
+    >   
+    >   Unfortunately one of the other guys pick it up and we never found it again :(
+    > [+0] 2005-02-10 Allakhazam: The "spawns" for each piece are random, but the last one is always near Sarltooth.
+    > [+0] 2005-02-28 Allakhazam: I found the loose soil under the bridge, if that helps any.
+[+1] 2005-07-29 Allakhazam: I had trouble finding one, and it ended up being behind the tree next to the path heading up to the prospector, kinda an odd easily missed spot, so if your having trouble check it.
+[+0] 2006-07-22 Allakhazam: Here you go people .. 
+  Golm Fragment - 35 , 51
+  Ados Fragment - 33 , 49
+  Modr Fragment - 34 , 47
+  Neru Fragment - 32 , 50 
+  
+  [red]Those are sure the right ones ! [/red]
+  
+  And you all if u want to help people HELP THEM !
+    > [+0] 2006-07-25 Allakhazam: Actually, that's not at all helpful.  They don't spawn in specific locations, they spawn randomly.  I've seen them by Sarltooth, everywhere down amidst the excavation site, even nestled behind the tree on the way up the ramp!  (Boy was THAT one hard to find!)  And when you open one, it respawns in a random location out of a set few areas.  Sometimes you get lucky and it's the same, sometimes it's totally different.  I've literally picked up one item just to see it spawn halfway across the area somewhere else a few seconds later.  They move about, and they don't relocate until someone picks it
+[+1] 2006-11-07 Allakhazam: 1) No longer can abandon quest without losing fragments
+  2) Fragments spawn in random containers, steel boxes, and loose soil
+  3) Neru is the hardest to find sometimes, it is completely out of your vision at times on a hill behind Sarltooth.  I've included an image.  Good luck
+  
+  http://i117.photobucket.com/albums/o44/nasaudiophile/Thisquestsucks_small.jpg
+    > [-2] 2007-01-02 Allakhazam: thanks that's where i found it!
+[+1] 2007-05-07 Allakhazam: Couldn't find the last artifact (Golm fragment), went away to do another quest, returned a while later, and found it immediately.
+[+1] 2006-07-01 Allakhazam: I see that there is different oppinions and experiences but this is how I found it. I found the two first fragments pretty easy. some was in the soil right in the first "hole" when you come down from the path or up from the road. I walked under two bridges and there was another. Then I spent some time looking for the next ones. I moved closer back to the left when you have your back against the first two bridges (when facing the ledge with sarltooth on) but couldn't find i. I decided to move my cursor up a little too take a overview and then I found that there was another vase up on a lower ledge than sarltooth (the 29 raptor) was on. After some research in the area I decided only way to get there was to go through Sarltooths ledge. I kicked him and his companions up there and discovered Sarltooth had been watching over one of the fragments. Jumped over to the lower lvl ledge and got the forth one. My point is, if you have a hard time finding it look up on the two ledges (the one with Sarltooth and the one right aside of it) A good tip if it is up there is also to combine Sarltooth- quest with this one so you wont have to kill him twice (I had already killed him for the quest earlier and had to kill him twice anyways)
+[+1] 2007-01-25 Allakhazam: I found the first 3 pretty easy... then I died 6 times trying to find the Golm fragment which was on the ledge with sarltooth... and almost died again. >,<
+[+1] 2005-07-17 Allakhazam: They changed it i think.
+  
+  Its random spawn now and i found one of those next to the raptor boss(29) that you need to kill in the other Quest.
+  
+  some can spawn in some hard places not in the middle only so check the mountains
+  
+  Edited, Sun Jul 17 19:57:59 2005
+[+3] 2007-03-20 Allakhazam: Right, you're looking for:
+  
+  A small mound of brown earth.
+  A large yellow urn.
+  A tall reddish brown urn.
+  A large stone casket with a gold trim.
+  
+  They spawn randomly, no fixed location, hope this helps.
+[+18] 2005-10-15 Allakhazam: I think that instead of complaining we should simply post detailed instructions on how to find the items when they are in difficult locations.
+  
+  I've done the quest a couple of times, and helped other people with it, and there are a limited number of spawn spots for the items.  As far as I can tell, any item can spawn in any spot.  That might not be completely true, but so as to not be surprised, expect that kind of behavior.
+  
+  The most difficult two places I've encountered were both described here already.
+  
+  One was behind the tree at the foot of the path up to the cave.
+  
+  The other has been mentioned here, but is very hard to find and so I'm going to describe it more completely.  It's at the back of the excavation site, nearly directly under the cave, but a bit to the left of it.  There is a small but sort of deep valley between two cliffs that you reach by climbing a little hill.  It is very hard to find if you don't know it's there, because it's not very noticable, and it completely hides the item unless you climb up there.
+[+1] 2006-11-26 Allakhazam: found neru fragment at 34,43 up the hills on the right site toward the back in a pile of soft dirt.
+    > [+0] 2006-11-26 Allakhazam: that loc should be 34,53
+[+1] 2007-02-04 Allakhazam: I have [i]scoured[/i] the excavation site for the last three hours, I've gone every single place one would think the last one, Neru, would be. I've killed Sarltooth 4 times, and even used Eagle Eye (I'm a hunter) to try and scout the area for loose dirt piles, but I haven't found any, and I've checked all the coordinates/places listed so far.
+  
+  Sorry for the rant... *ashamed*
+[+0] 2004-12-15 Allakhazam: As you're looking for the artifacts, beware of the raptors. They spawn nearly as fast as cockroaches, so even if you've seemingly cleared an area they might pop up right on top of you in large numbers.
+[+1] 2006-01-16 Allakhazam: I thought this one was easy for the most part.
+  
+  I found three of the fragments right off the bat, and it took me a few minutes to find Neru.  I found it under a bridge at the Southwest part of the site.  It's in an obvious clump of loose soil.
+[+1] 2005-09-05 Allakhazam: I had a hard time finding Modr, which seems to always come from the tall vase.  I eventually found it up the moutain a little, behind the camp in the back.  I don't think I could have seen it from ground level since it was in a sort of pocket in the mountainside.  I was standing on the ledge to the left of the cave when I finally saw it while looking for a safe place to jump down.
+  
+  When it respawned, it was next to the named guy.  But for the people saying it's so easy and that's where it is..., it's not always there, you just got lucky that time.
+  
+  Someone else in the party found it behind the tree at the bottom of the path away from the quest giver.
+  
+  
+  I agree with the whiners.
+[+1] 2006-12-04 Allakhazam: Spawned at 36,42 for me
+[-1] 2006-01-27 Allakhazam: Thanks Pelitra :o)
+[+1] 2007-01-06 Allakhazam: If you're having trouble finding the vases, they can and will spawn near (34,52), along the hillside. Sarltooth is right there too.
+[+1] 2005-03-03 Allakhazam: Where is prospector Whelgar?  Is he in the hut up by Ormer?
+[+1] 2007-01-04 Allakhazam: 36,42 for me as well, behind the tree on the hill.
+[+0] 2005-03-23 Allakhazam: well, all my artifacts were off the beaten path
+  
+  1. loose soil - found near a wooden ramp outside ditch; re-popped near another wooden ramp inside ditch.
+  
+  2. a stone case (my description would be an ancient burial coffin of some sort) - found behind tree going to ramp that goes to where Prospector Whelgar and Merrin Rockweaver are hiding; re-popped in ditch closest to ramp behind ruin wall
+  
+  3. a tall thin vase (tall brown vase w/ greek head picture) - found infront of Snarltooth; re-popped behind short ruin wall close to a bridge (the closest bridge to Snarltooth)
+  
+  4. a short vase (short brownish spittoon-like vase w/ what looks like tribal gnomes holdings shields and spears) - found in hidden nook behind wrecked campsite; re-popped in the middle of the excavation area
+  
+  Reason for all this: (1.) there's gotta be a method to this randomness (2.) so people know what they're looking for (3.) guess-timation on where to look
+  
+  Hope this helps
+  
+  Oh, BTW ... these things (except the soil) are massive, so when we say Tall thin vase, it's not like the one stem flower vases you see in grocery store floral section, it's Taller than my character, and she's an elf
+  
+  another spawn point is next to a tree between the two bridges
+  
+  Edited, Wed Mar 23 22:20:04 2005
+    > [-1] 2005-09-13 Allakhazam: And they are good observations.
+    >   
+    >   Your right, there is a method to the madness.  The locations are not random, they are preset by the developers (just like resources).  The only thing random is what quest item will spawn where.
+    >   
+    >   I found my four items (it doesn't matter which):
+    >   
+    >   1) The far SW corner, between two hills near the path leading to the NPCs atop.
+    >   
+    >   2) The 2nd level on the far East side of the site.
+    >   
+    >   3) In a ditch, underneath a bridge on the southern side (sneaky).
+    >   
+    >   4) Atop a knoll (outside of a ditch) near the SW corner of the site.
+[+3] 2007-05-14 Allakhazam: At 32,48 is a way "upstairs" up there I found one 29 and the last relic.
+[+1] 2005-05-02 Allakhazam: I have completed the quest but I cant seem to find the Prospetor anywhere.  I have looked throughout the wetlands and IF and SW and I cant find him anywhere.  Please help!
+[+1] 2005-09-09 Allakhazam: i dunno if its just me but i can find the first n last fragments, i cant find the loose dirt or the stone case.
+  
+  btw im on darkspear server just incase its just this server
+[+1] 2006-01-07 Allakhazam: Some of the spawn locations for this quest are not very well done imo.  My suggestion is if you're having a hard time finding one of them, just abandon the quest and get it again.  You'll keep all the fragments you've gotten before and the containers/soil will shift around, hopefully to a more accessible location.  True, it's a rather cheap trick, but I think it's warranted when it's taking people hours to find something for such a simple quest.
+[+1] 2006-05-06 Allakhazam: One of the spawns for the Neru is at [Red]36, 42[/Red].
+  It's a rare spawn spot, behind a tree. It used to be in a stone vault by Sarltooth, but it's actually in some loose soil in location above.
+[+1] 2006-07-22 Allakhazam: Information about the quest:
+  You will get 2300 xp (that's what i got at level 27)
+  27 silver
+  ..
+  
+  [i][small]Edited, Jul 24th  2006 at  7:04pm EDT by BesTboY[/small][/i]
+[+1] 2004-12-23 Allakhazam: I think they have updated this quest after the latest update. Before the update it was imposible to find the Neru shard soil pile. After the patch I saw the soil pile with the Neru shard all the times. So, much easier now.
+    > [+0] 2005-01-05 Allakhazam: If you're having trouble finding the last piece or two, make sure you're searching the perimeter of the site as well as the pits.  I spent 20 mins looking for the soil pile, only to finally find it high up on the ledge at the S end of the site (where Sarlclaw spawns).
+[+1] 2005-12-29 Allakhazam: neru fragment i found @ 35.41
+[+1] 2006-01-25 Allakhazam: Been done this quest quite few times but looked hopeless last time. Finally gave up search and went to kill Sarltooth. Also bumped on loose soil containing Neru fragment up on the cliff where Sarltooth lives, lol.
+[+3] 2004-12-21 Allakhazam: There are four different things to find.
+  
+  1) Loose Soil: Looks like a mound of dirt.
+  
+  2) A stone case: square stone thing
+  
+  3) Tall thin Vase:
+  
+  4) Short fat vase:
+  
+  They appear at random spots all throughout the camp. As others have said, the raptors spawn very fast. Best to have a group with you.
+[+1] 2005-06-06 Allakhazam: I have tried the centre, I have tried the ledges, I have tried the crests, I have tried the valleys, I have tried on top of the bridges, at the bottom of bridges, to the side of bridges, I have tried it here and there, I have tried everyFRICKINGwhere.
+  
+  FRICK!
+[+1] 2006-06-11 Allakhazam: 2300 xp, not 230.
+[+1] 2007-01-06 Allakhazam: Found everything at "45,49" right in front of Prospector Whelgar
+  [quote]Easy and quick XP's got 2022 xp's with a lvl29 Druid[/quote]
+  
+  [i][small]Edited, Jan  6th 2007  6:51am by hendrikw[/small][/i]
+[+3] 2005-02-24 Allakhazam: Ok, I hate this quest.  I'm on my second day of looking for the Modr piece.  From the pieces I've found already, it's the piece in the tall thin vase.  I've cleared the camp out 10+ times, I've gone up the sides, the back, upside, downside, leftside, rightside... the stupid piece isn't spawning!
+[+1] 2005-12-22 Allakhazam: After about an hour I could not find it in any of the sugegsted places and looking all over, so I abandoned the quest and started it over (you get to keep the pieces your already found) and jumped down,  found it right away.
+[+1] 2006-02-14 Allakhazam: two were down in the camp, back of the pits, in tall obvious vases. the other two were harder to fiind and were up on the west wall of the cliff at 32,50 and 33,46, the last was in a stone vault.
+  
+  spawn rate here seems high and right on top of the frag, might be worth having someone watch your back
+[-1] 2019-09-22 Kalaides: Screenshots definitely helped me, thanks
+[+1] 2019-09-23 FloppyMcDingus: neru fragment can also be found at 36.2 X 48.9 Y
+[+18] 2019-10-03 whitehusky: If you can't find one or two of them, be sure to check up my Sarltooth. There is also a ledge on the other side of Sarltooth (a little lower down) where one of the relics can spawn, so be sure to check there too. I spend a long time looking for the Ados Fragment and found it on this ledge.
+    > [+0] 2019-10-06 Homeguard3: Thank you. I spent 10 minutes searching for the last one on the ground level, as all the fragments had spawned there for the previous 2 characters that I have leveled.
+    > [+0] 2019-10-08 PhaseZero: Thanks. Questie was lying to me.
+[+3] 2019-11-12 fabflippintastic: Don't get fooled by the tooltips, they can be wrong. Not sure if it's ingame or any addon but I ran around for a long time thinking I had already looted 2 of the relics because the incorrect name was displayed on the tooltip.
+[+1] 2020-01-01 PrestigeBit: Follow the screenshots attached! I am not sure if they change with every try.
+  
+  Here are the coordinates I was at when they came up:
+  Artifact A - 35, 44
+  Arifact B - 33, 48
+  Artifact C - 34, 50
+  Artifact D - 33, 46
+[+5] 2020-03-16 biggcheddar: If you're having a hard time finding at artifact, look for a mound of dirt.
+  
+  I was looking around for pots, stones, etc. when my final artifact was just dirt..
+[+4] 2021-04-12 Naga28: found pile of dirt (neru fragment for me) at 32.24 50.81
+[+12] 2026-10-03 privatemanos: **FOREVER BETA**
+  Not sure if it's bugged or something but I spent 1 hour looking at all locations for the last one and I didn't see it once (can see the other items of the Quest like the stone chest or the Big Vase).
+  
+  Deleted Cache , Logs , Error folders and it appeared infront of me the moment I logged in. Caught it on livestream.
+  
+  Clip: *work in progress*
+    > [+8] 2026-10-03 scywow: **FOREVER BETA** It didn't appear for like 20 minutes, then I did exactly this, deleted Cache/Logs/Error folders, relogged and I found it within a minute. It was in a "loose dirt mound" at /way 32.35 48.55
+[+13] 2026-10-04 brainlet: Thanks to the reply by [b]scywow[/b], I looked around for the "loose dirt mound" from [u]Goaz Warder's[/u] spawn location.
+  I was able to find [b]Neru Fragment @ /way 35.2, 51.5[/b]
+  No deleting cache or logs necessary, I noticed other relics spawned in the location I found the Neru.
+    > [+7] 2026-10-04 scywow: Yes! For those who might read this later, it is the LOOSE DIRT MOUND you're looking for, not a vase or a big chest like the other fragments.
+    > [+0] 2026-11-17 Thaodan: The fragment can also be up the hill, up on the mountain behind the excavation site.
+    > [+0] 2026-11-21 Squid771: Loose Dirt Mound can also be around 36.0 50.0, at the bottom of the South ridge
+    > [+0] 2026-11-28 demodulated: The Loose Dirt Mount is probably as tall as you are. Big and dark pile of dirt.
+[+11] 2026-10-11 Syrasha: Don't forget to check the high south ridge! During Forever Beta, I looted a tall vase, a squat vase, & a dirt pile all down in the dig site, and then a square stone vault up on the ridge to the south side of the excavation site, near Sarltooth.
+    > [+0] 2026-11-09 Aeliel: Yep, this. Two were high up on the south ridge for me, one by Sarltooth and one on the ledge past Sarltooth where the Goaz Warder is.
+[+12] 2026-11-06 Thyrez: This quest drove me crazy... the last fragment didn't spawn for ages. Then it randomly spawned in the middle of the site, where I had walked past a thousand times. So it could just *spawn*?
+    > [+8] 2026-11-06 TgrClw: Yup this quest is a absolute $%^&... long respawn time and it can spawn in multiple hidden locations, and you never know if someone just grabbed it. So you just run in a circle for 30 - 60 minutes. Terrible quest
+[+4] 2026-11-08 andreas0912: Modr fragment for me was a vase object and it spawned high up on the southwest wall, at /way 32.8 51.0, right where Sarltooth is.
+    > [+0] 2026-11-12 Dakzix: Spawned close, but not at the same place for me. Mine was a tall thin vase at 32.33 48.51 (near the base of the hill with the path leading to Sarltooth.
+[+1] 2026-11-08 Mandyrose: Spent forever looking... spawned behind the tree at the bottom of the hill at 36, 42. A vase spawned in its place instantly after
+[+7] 2026-11-09 Babington: One of the most frustrating quests. lol I saw the one I needed twice before it was the last one I needed. But I tagged the mob guarding it, and someone stole it from me. Next time I saw it but someone ran up, so I didn't steal it from them. Spent 20+ minutes looking for it, which was hell, and the mobs spawn all around you. Horribly designed quest. The last one just doesn't come up because all the other ones that spawn no one clicks on them and then you're just screwed until new people start doing it, best I can tell. I got it by waiting at an empty spot for 10 minutes.
+[+7] 2026-11-10 cfusionn: I've found Ados and Modr fragments next to the Goaz warder. Other two down in the "trenches". Edit: I guess they have a bit random spawn locations.
+    > [+4] 2026-11-21 MrPapillon: Not necessarily true for Modr at least, found it down, but did found Ados there - but guess the place around Goaz is less checked than the others
+[+4] 2026-11-14 insanyac: Here are four locations on which I have observed each of the four fragments spawn. I have uploaded a few screenshots to give you an idea of what each one looks like:
+  /way 33.39 47.55
+  /way 34.34 44.51
+  /way 34.91 47.02
+  /way 33.70 45.11
+[+6] 2026-11-14 Hexaroid: neru looks like a freshly digged dirt. i found mine under the bridge.
+[+1] 2026-11-16 vvhiskyy: Scoured the area for around 12min before i gave up. Neru Fragment MIA.
+[+1] 2026-11-17 Naaria: I walked around for an hour looking for the Neru (pile of dirt). I checked in all the places, including up the hill. No luck.
+  
+  I broke one of the items (which forced me to drop the quest), went back and picked it up again, and suddenly there's the mound of dirt.
+  
+  Not sure if it was a fluke but hey, if it works, it works!
+[+6] 2026-11-18 AldricWisenor: The "Modr Fragment" proved quite elusive, I must admit! Yet I eventually discovered it upon the southern wall of the excavation site. 
+  Look above, where the stone golem stands.
+[+2] 2026-11-23 Mypciscraze: Hi all
+  
+  I present You small Quest Chain in [zone=11] start from [npc=1077] /way #1437 38.77 52.37, NPC in in cave.
+  
+  See My Video if need it - https://youtu.be/LgQ7-xgGgsw
+  
+  1. [quest=299] - YOu need to pick up: [item=2658], [item=2659], [item=2660], [item=2661] - Go down to the excavation site and find all 4 elements. Problem is that every one see them and if someone picks it up, it disappears. 3 items are hide in vases, and one that looks like it’s sitting on a cowpat xD. easy to see them. move around  excavation and wait for respawn. that take me 30 min to do due to respawn. They never spawn in same place and same vases it is always different one.
+  2. [quest=98216] - Use [item=279996] on [npc=270892] is on cliff /way #1437 34.96 52.54, then slay it.
+  3. [quest=98310] - Same like in Quest 2 use [item=280394] but this time on 4 mobs one by one and loot a quest item:
+  - [npc=271460] /way #1437 51.39 16.94, Loot [item=280396]
+  - [npc=271458] /way #1437 60.63 22.05, Loot [item=280398]
+  - [npc=271338] /way #1437 77.49 47.07, Loot [item=280395]
+  - [npc=271462] /way #1437 67.52 71.55, Loot [item=280397]
+  4. [quest=98313]  - Go to see [npc=2916] /way #1455 77.05 12.03, in [zone=1537].
+  
+  Hope That Help You :)
