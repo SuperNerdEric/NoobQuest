@@ -575,6 +575,7 @@ function G.Replan()
 		if #unsafe > 0 then NQ.Print("not planned (elite/group quest or monsters above your level - kept for a group; Settings: 'Include elite/group quests' routes them): " .. table.concat(unsafe, ", ")) end
 		navigate()
 		if NQ.UI then NQ.UI.Update() end
+		G.CheckStartItems()   -- an item looted while planning
 	end)
 end
 
@@ -599,25 +600,84 @@ function G.Skip()
 	G.Refresh()
 end
 
--- a looted item that starts a quest we could route: plan again so it slots in where it is best (its pickup is free)
-local startItems, seenStart
+-- a looted item that starts a quest we could route: slot it into the plan we follow where it pays (NQ.Router.SlotIn),
+-- instead of planning again. Nothing to do when the plan already has it (the live plan's steps, or anywhere ahead on
+-- the guide route). On the guide route a quest worth adding switches to a live plan: the guide's next stretch with the
+-- quest in it (the guide itself is shared and fixed). A quest not worth it now is tried again a level later.
+local startItems
+local function planned(id)
+	local S = STEP
+	local rows, i = G.steps, 1
+	if G.mode == "cached" and #NQ.Route > 0 then rows, i = NQ.Route, NQ.char.routeIndex or 1 end
+	for k = i, #rows do
+		local t = rows[k][1]
+		if rows[k][2] == id and (t == S.ACCEPT or t == S.OBJ or t == S.TURNIN) then return true end
+	end
+	return false
+end
 function G.CheckStartItems()
+	if not G.started then return end
 	if not startItems then
-		startItems, seenStart = {}, {}
+		startItems = {}
 		for id, q in pairs(NQ.Q) do if (q[F.SITEM] or 0) > 0 then startItems[id] = q[F.SITEM] end end
 	end
-	local st = NQ.state
+	if NQ.Router.Busy() then return end   -- (checked again when that plan is ready)
+	local st, tried = NQ.state, NQ.char
+	tried.slotTried = tried.slotTried or {}   -- quest -> level it was last found not worth slotting in
 	for id, item in pairs(startItems) do
-		if not seenStart[id] and not st.completed[id] and not st.log[id] and NQ.HaveItem(item, 1) then
-			seenStart[id] = true
-			if NQ.Router.Usable(NQ.Q[id]) then
-				NQ.Print("looted " .. (NQ.Q[id][F.SITEMNAME] or "an item") .. " - it starts " .. questLink(id) .. "; re-planning")
-				if G.mode == "cached" then G.mode = "live"; G.steps = {} end
-				if not NQ.Router.Busy() then G.Replan() end
+		local t = tried.slotTried[id]
+		if not st.completed[id] and not st.log[id] and not NQ.char.skipped[id] and (not t or st.level >= t + 1)
+			and NQ.HaveItem(item, 1) and NQ.Router.Usable(NQ.Q[id]) and not planned(id) then
+			G.SlotIn(id)
+			return
+		end
+	end
+end
+
+function G.SlotIn(id)
+	local q = NQ.Q[id]
+	local name = (q[F.SITEMNAME] or "an item")
+	local rows, i0, maxLevel
+	local live = G.mode == "live"
+	if live then
+		for _, s in ipairs(G.steps) do
+			-- a plan with dungeon runs or abandon suggestions is not rebuilt from its rows: plan again instead
+			if s[1] == STEP.DUNGEON or s[1] == STEP.ABANDON then
+				NQ.Print("looted " .. name .. " - it starts " .. questLink(id) .. "; re-planning")
+				G.replanWhy = "Looted " .. name
+				G.Replan()
 				return
 			end
 		end
+		rows, i0 = G.steps, 1
+	else
+		rows, i0 = NQ.Route, NQ.char.routeIndex or 1
+		maxLevel = NQ.state.level + NQ.Router.SEED_LEVELS
 	end
+	if not NQ.state.pos then NQ.RefreshPosition() end
+	if not NQ.state.pos or #rows == 0 then return end
+	local state = { pos = NQ.state.pos, level = NQ.state.level, completed = NQ.state.completed,
+		log = NQ.state.log, logDone = NQ.state.logDone, logCount = NQ.state.logCount }
+	local startLevel, why = state.level, nil
+	G.replanWhy = "Looted " .. name .. " (starts " .. plain(questLink(id)) .. ")"
+	NQ.Router.Run(state, function(steps)
+		G.replanWhy = nil
+		if steps then
+			G.mode = "live"; G.steps = steps; G.planLevel = startLevel; G.driftSince = nil; lastNav = nil
+			NQ.Print(string.format("looted %s - %s slotted into your route (+%.0f XP projected in %d h)%s", name,
+				questLink(id), why or 0, NQ.Router.SCORE_HOURS, live and "" or "; following a live plan from the guide route"))
+		else
+			NQ.char.slotTried[id] = startLevel
+			NQ.Print("looted " .. name .. " - it starts " .. questLink(id) .. ", not worth fitting in now (" .. tostring(why) .. "); keep the item")
+		end
+		G.Refresh()
+		G.CheckStartItems()
+	end, function()
+		local steps, r = NQ.Router.SlotIn(state, id, rows, i0, maxLevel, G.rung)
+		why = r
+		return steps
+	end)
+	if NQ.UI then NQ.UI.Update() end
 end
 
 -- Items the route still needs, for the bag tooltip tag (like RestedXP's): the next db.lookahead quests of the route
