@@ -20,8 +20,11 @@ To update, delete the old `NoobQuest` folder and repeat. Your settings are kept.
 
 ## Releasing
 
-Bump `VERSION` in `tools/build_nq.py`, merge to main, then push a matching tag. `.github/workflows/release.yml` builds
-the addon and attaches `NoobQuest.zip` to a GitHub Release.
+Automatic: every `/work` merge into main bumps the patch number in `VERSION`, tags the merge `v<VERSION>` and pushes
+the tag. `.github/workflows/release.yml` then builds the addon and publishes `NoobQuest.zip` as the Latest release.
+Bump the minor or major number in `VERSION` by hand when you want to; `/work` continues from there.
+
+By hand (the tag must match `VERSION`):
 
 ```powershell
 git tag v0.3.0
