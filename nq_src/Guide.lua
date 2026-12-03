@@ -776,7 +776,7 @@ local function logOverflows(rows)
 			local t = s[1]
 			if t == STEP.ACCEPT then
 				used = used + 1
-				if used > NQ.LOG_CAP then return true end
+				if used > NQ.LogCap() then return true end
 			elseif t == STEP.TURNIN or t == STEP.ABANDON then
 				used = used - 1
 			end

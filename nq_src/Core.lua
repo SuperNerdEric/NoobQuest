@@ -2,7 +2,12 @@
 -- position, known flight paths) and event wiring. Only Forever-verified APIs (see _guide_project/notes/api_audit.md).
 local NQ = NoobQuest
 
-NQ.LOG_CAP = 40   -- quest log size on Forever (fixed by the game, not a setting); the plan never needs more slots
+NQ.LOG_CAP = 40   -- quest log size on Forever (fixed by the game); the plan never needs more slots
+-- the slots the plan may fill: the "Quest log limit" setting (10..LOG_CAP), so a few stay free for your own quests
+function NQ.LogCap()
+	local v = tonumber(NQ.db and NQ.db.logLimit) or NQ.LOG_CAP
+	return math.max(10, math.min(NQ.LOG_CAP, math.floor(v)))
+end
 
 NQ.defaults = {
 	above = 0,          -- -3..3: monsters we fight may be at most this many levels above us (negative: below us)
@@ -21,6 +26,7 @@ NQ.defaults = {
 	prioritizeDungeons = false, -- gather each dungeon's quests (and their chains) for one run, before it goes grey (Router.lua "dungeon priority")
 	homeUntil = 10,     -- below this level: quests in the safe region first (no zeppelins, no walking through high zones)
 	safeMargin = 3,     -- safe region: zones whose minimum level is at most ours + this (cities always)
+	logLimit = 40,      -- quest log slots the plan may fill (10-40; the game's log holds 40)
 	lookahead = 200,    -- quests planned ahead (follow-ups that open inside the plan count too)
 	minVsGrind = 57,    -- plan a quest only if its XP per minute (travel included) beats this % of grinding's
 	repMaxMin = 90,     -- plan a reputation objective only if its kills take at most this many minutes (0: none)
@@ -326,7 +332,7 @@ function handlers.ADDON_LOADED(name)
 	if (NoobQuestDB.version or 1) < 2 then NoobQuestDB.version = 2 end
 	NoobQuestDB.horizon = nil   -- the plan's time cap is gone: it plans lookahead quests, or until none is left
 	if NoobQuestDB.version < 3 then NoobQuestDB.version = 3 end
-	NoobQuestDB.logcap = nil    -- the quest log size is fixed by the game (NQ.LOG_CAP), no longer a setting
+	NoobQuestDB.logcap = nil    -- an old setting (now logLimit, which starts fresh at 40)
 	-- v4: the weak-quest bar's default went from 35% to 57% (with kill time by level and the quest fallback): a saved
 	-- value still at the old default moves with it; one the player chose stays
 	if NoobQuestDB.version < 4 then

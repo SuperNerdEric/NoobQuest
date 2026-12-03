@@ -480,7 +480,7 @@ function UI.UpdateQuests()
 		fs:Show()
 	end
 	for i = #ids + 1, #qrows do qrows[i]:Hide() end
-	qtitle:SetText(string.format("|cffffffffQuest log|r  %s%d/%d|r", ACCENT_HEX, st.logCount or #ids, NQ.LOG_CAP))
+	qtitle:SetText(string.format("|cffffffffQuest log|r  %s%d/%d|r", ACCENT_HEX, st.logCount or #ids, NQ.LogCap()))
 	qpanel:SetHeight(50 + math.max(1, #ids) * QROW_H)
 end
 
@@ -860,6 +860,7 @@ local SECTIONS = {
 		{ "safeMargin", "Safe zone margin", "A zone is safe when its minimum level is at most yours plus this.", 0, 10, 1, function(v) return "+" .. v end },
 	} },
 	{ "Planning", {
+		{ "logLimit", "Quest log limit", "The plan keeps at most this many quests in your log at once.", 10, 40, 1, function(v) return v .. " quests" end },
 		{ "lookahead", "Plan ahead", "The plan holds this many quests, unless fewer are left to do.", 20, 300, 10, function(v) return v .. " quests" end },
 		{ "minVsGrind", "Minimum quest value", "Skip quests paying under this share of grinding XP per minute.", 0, 100, 5, function(v) return v .. "%" end },
 		{ "repMaxMin", "Longest reputation grind", "Skip quests whose reputation objective takes longer than this.", 0, 600, 15, function(v) return v == 0 and "None" or v < 60 and v .. " min" or string.format("%g h", v / 60) end },

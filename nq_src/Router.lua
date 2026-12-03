@@ -1606,7 +1606,7 @@ function R.PlanWindow(state, rules, region, opts)
 	local done = state.completed
 	local route, planned, nPlanned = {}, {}, 0
 	local lookahead = opts.lookahead or db.lookahead or 200
-	local cap = NQ.LOG_CAP
+	local cap = NQ.LogCap()
 	-- opts.only = {[questID] = true}: the greedy adds only these quests (R.SlotIn: one looted quest into a seed plan)
 	local pool = Q
 	if opts.only then pool = {}; for id in pairs(opts.only) do pool[id] = Q[id] end end
@@ -2205,7 +2205,7 @@ function R.AbandonList(state)
 		if a[4] ~= b[4] then return a[4] < b[4] end   -- then the least XP first
 		return a[1] < b[1]
 	end)
-	local need = max(1, (state.logCount or 0) - (NQ.LOG_CAP - 8))
+	local need = max(1, (state.logCount or 0) - (NQ.LogCap() - 8))
 	local out = {}
 	for k = 1, min(need, #list) do out[k] = { list[k][1], list[k][2] } end
 	return out
