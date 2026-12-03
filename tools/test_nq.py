@@ -59,6 +59,7 @@ local function frameObj()
   return f
 end
 function CreateFrame(_, name) local f = frameObj(); if name then _G[name] = f; rawset(f, 'name', name) end; return f end
+UISpecialFrames = {}; tinsert = tinsert or table.insert; tremove = tremove or table.remove   -- Escape closes these
 UIParent = frameObj()
 SlashCmdList = {}
 function IsSecureCmd(c) return c:upper() == '/EQ' end
@@ -185,11 +186,6 @@ if BIND:
     print('after walking away, still bound to', L.eval('NoobQuestCharDB.bindInn'))
 
 print('options page registered as:', L.eval('REG'), '| slash:', L.eval('SLASH_NOOBQUEST1'), L.eval('SLASH_NOOBQUEST2'), L.eval('SLASH_NOOBQUEST3'))
-# the settings window builds (sub-option rows included) and the "Prioritize specific dungeons" list fills
-L.execute('NoobQuest.UI.ShowSettings()')
-_dl = L.eval('NoobQuest.UI.ShowDungeonList()')
-_first = L.eval('(function() local l = NoobQuest.Router.DungeonList(); local e = l[1]; return e and (e[2] .. " " .. e[3] .. "-" .. e[4] .. ", up to " .. e[5] .. " quests") end)()')
-print('dungeon list:', 'ok' if _dl and _dl > 0 else 'EMPTY', '|', _dl, 'dungeons, first:', _first)
 
 if os.environ.get('NQ_DUMP'):
     rows = L.eval('''function()
@@ -352,6 +348,33 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
 print('window positions:', _pos)
 if not _pos.startswith('ok'): sys.exit(1)
+
+# the settings window builds (sub-option rows included) and the "Prioritize specific dungeons" list fills
+L.execute('NoobQuest.UI.ShowSettings()')
+_dl = L.eval('NoobQuest.UI.ShowDungeonList()')
+_first = L.eval('(function() local l = NoobQuest.Router.DungeonList(); local e = l[1]; return e and (e[2] .. " " .. e[3] .. "-" .. e[4] .. ", up to " .. e[5] .. " quests") end)()')
+print('dungeon list:', 'ok' if _dl and _dl > 0 else 'EMPTY', '|', _dl, 'dungeons, first:', _first)
+if not (_dl and _dl > 0): sys.exit(1)
+# the list is a page of the settings window (no window of its own): a back arrow and OK go back to the settings list,
+# and so does Escape there (only on the main page does Escape close the window)
+_nav = L.eval('''(function()
+local fails, S = {}, NoobQuestSettings
+local function escape()   -- the game's CloseSpecialWindows: hide every listed frame that is shown
+  for _, n in ipairs(UISpecialFrames) do local f = _G[n]
+    if f and f.shown then f.shown = false; if f.scripts.OnHide then f.scripts.OnHide(f) end end end
+end
+if NoobQuestDungeons then fails[#fails+1] = "separate dungeon window" end
+NoobQuest.UI.ShowSettings(); S.scripts.OnShow(S)
+if NoobQuest.UI.ShowDungeonList() <= 0 then fails[#fails+1] = "page empty" end
+escape(); runTimers(1)
+if not S.shown then fails[#fails+1] = "Escape on the page closed the window" end
+if NoobQuestSettingsBack.shown then fails[#fails+1] = "Escape did not go back" end
+NoobQuest.UI.ShowDungeonList(); escape(); runTimers(1); escape()
+if S.shown then fails[#fails+1] = "Escape on the main page did not close the window" end
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+end)()''')
+print('settings pages:', _nav)
+if _nav != 'ok': sys.exit(1)
 
 # use-item steps: clicking the verb of a step done with an item uses that item (after targeting the step's NPC)
 _use = L.execute('''
