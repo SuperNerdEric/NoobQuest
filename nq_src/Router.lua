@@ -1722,6 +1722,11 @@ function R.PlanWindow(state, rules, region, opts)
 				if not lo then return nil end
 				return lo, 99, nil, runLo
 			end
+			-- complete: only its turn-in is left, so elite or dungeon monsters no longer matter (dungeon quests off,
+			-- elites off) as long as the turn-in is outside the dungeon
+			if state.logDone[id] and q[F.EIN] ~= 1 and not (HasBit(fl, FLAG.diesOnPurpose) and NQ.IsHardcore()) then
+				return 0, 99, nil
+			end
 			if (HasBit(fl, FLAG.eliteTarget) and not db.includeElite and not R.NearMust(q)) or HasBit(fl, FLAG.dungeon)
 				or (HasBit(fl, FLAG.diesOnPurpose) and NQ.IsHardcore()) then
 				unsafe[id] = HasBit(fl, FLAG.diesOnPurpose) and "hardcore" or true; return nil
