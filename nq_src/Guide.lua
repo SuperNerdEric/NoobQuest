@@ -531,10 +531,10 @@ function G.Refresh()
 			G.steps = {}   -- live: plan again (the planner adds the go steps back)
 		end
 	end
-	if G.mode == "cached" and (not NQ.db.useCached or #NQ.Route == 0) then
+	if G.mode == "cached" and (not NQ.Router.UseGuide() or #NQ.Route == 0) then
 		G.mode = "live"   -- nothing to follow (no guide route for this character yet): plan from where you are
 	end
-	if G.mode == "cached" and NQ.db.useCached and #NQ.Route > 0 then
+	if G.mode == "cached" and NQ.Router.UseGuide() and #NQ.Route > 0 then
 		local steps, ok, bad = cachedSteps()
 		-- off track: level far from the route's expectation, or a step that no longer fits -> live routing
 		local cur = steps[1]

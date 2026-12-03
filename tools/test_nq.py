@@ -155,6 +155,8 @@ t0 = time.time()
 if os.environ.get('NQ_MINVS'): L.execute('NoobQuest.db.minVsGrind = ' + os.environ['NQ_MINVS'])
 if os.environ.get('NQ_ELITE'): L.execute('NoobQuest.db.includeElite = true')
 if os.environ.get('NQ_DUNG'): L.execute('NoobQuest.db.includeDungeons = true')
+if os.environ.get('NQ_DPRIO'): L.execute('NoobQuest.db.prioritizeDungeons = true')
+if os.environ.get('NQ_LUA'): L.execute(os.environ['NQ_LUA'])   # any setup, e.g. router constants
 L.execute('NoobQuest.Guide.ForceReroute()')
 n = 0
 while L.eval('NoobQuest.Router.Busy()') and n < 20000:
@@ -199,6 +201,23 @@ if os.environ.get('NQ_DUMP'):
     low = [l for l in lines if l.startswith('T ') and int(l.split('| ql ')[1].split(' ')[0]) < 38]
     print('turn-ins of quests below level 38:', len(low)); print('\n'.join(low[:25]))
 
+if os.environ.get('NQ_RUNS'):   # dungeon runs in the live plan: level there, the dungeon's XP cap, quests done there
+    print('dungeon runs in the live plan:')
+    print(L.eval('''function()
+      local NQ, R, t = NoobQuest, NoobQuest.Router, {}
+      local steps = NQ.Guide.steps
+      for i, s in ipairs(steps) do
+        if s[1] == NQ.STEP.DUNGEON then
+          local d = NQ.W.dungeons[s[2]]
+          local at = (steps[i - 1] and steps[i - 1][24]) or NQ.state.level
+          t[#t+1] = string.format("  step %d %s: level %.1f (range %d-%d, XP cap %d), %d quests", i, d[1], at, d[2], d[3],
+            R.DungeonCap(s[2]), #(s[12] or {}))
+        end
+      end
+      local p = R.picks or {}
+      t[#t+1] = string.format("  picks: dungeon %d (%d quests)", p.dungeon or 0, p.dungeonQuests or 0)
+      return table.concat(t, string.char(10)) end''')())
+
 if os.environ.get('NQ_LINES'):
     L.execute('NoobQuest.db.hidden = false; NoobQuest.UI.Update()')
     for i in range(1, 9):
@@ -234,7 +253,16 @@ for _, s in ipairs(NQ.Guide.steps or {}) do
     for _, src in ipairs(type(rp) == "table" and rp[3] or {}) do if src[13] == s[17][3] then ml = math.floor((src[3] + src[4]) / 2) end end
     lv = NQ.AddXP(lv, s[17][4] * NQ.MobXP(math.floor(lv), ml))
   elseif t == S.ABANDON then active[id] = nil
-  elseif t == S.DUNGEON then for _, x in ipairs(type(s[12]) == "table" and s[12] or {}) do if NQ.Q[x] and NQ.Q[x][25] == 1 then done[x] = true; active[x] = nil end end end
+  elseif t == S.DUNGEON then   -- the run's kill XP and the quests done inside it (same as the planner's scan)
+    lv = NQ.AddXP(lv, NQ.DungeonRunXP(s[2], lv))
+    for _, x in ipairs(type(s[12]) == "table" and s[12] or {}) do
+      local q = NQ.Q[x]
+      if q and q[25] == 1 then
+        done[x] = true; active[x] = nil
+        lv = NQ.AddXP(lv, NQ.QuestXP(math.floor(lv), q[2] > 0 and q[2] or math.floor(lv), q[5], NQ.db.restBonus))
+      end
+    end
+  end
 end
 return table.concat(bad, ", ")
 ''')

@@ -74,6 +74,8 @@ VARIANTS = {
     # the simulated world grinds at 60% of the planner's grind model (combine with others: is a gain real or does it
     # lean on optimistic grinding?)
     'g60': {'lua': 'NoobQuest.Sim.GRIND_REAL = 0.6'},
+    # "Prioritize dungeon quests" (Router.lua dungeon priority): changes only the dungeon states and journeys (_D)
+    'dprio': {'db': {'prioritizeDungeons': True}},
 }
 
 

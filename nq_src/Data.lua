@@ -64,8 +64,8 @@ function NQ.LoadData(faction, race)
 	NQ.DungeonChain = {}   -- dungeon quests and quests whose chain leads to one (kept when the log is full)
 	if L["DungeonChain_" .. f] then L["DungeonChain_" .. f](NQ.DungeonChain) end
 	NQ.Route = {}
-	-- the guide route built with dungeon runs when "Include dungeon quests" is on (needs /reload to switch)
-	local loader = (NQ.db and NQ.db.includeDungeons and L["Route_" .. f .. "_" .. (race or "") .. "_D"]) or L["Route_" .. f .. "_" .. (race or "")]
+	-- the guide route built with dungeon runs when "Allow dungeon quests" is on (needs /reload to switch)
+	local loader = (NQ.db and (NQ.db.includeDungeons or NQ.db.prioritizeDungeons) and L["Route_" .. f .. "_" .. (race or "") .. "_D"]) or L["Route_" .. f .. "_" .. (race or "")]
 	if loader then
 		local chunks = {}
 		loader(chunks)
