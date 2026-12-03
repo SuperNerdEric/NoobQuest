@@ -332,6 +332,10 @@ UI.SetLine(1, obj, "Devilsaur", "Kill", "Devilsaur", true)
 a = NoobQuestStepButton1.attr or {}
 if not (a.macrotext or ""):find("/targetexact Devilsaur\\n/tm !8\\n/use item:22432", 1, true) then
 	fails[#fails+1] = "objective click: " .. tostring(a.macrotext) end
+local dowse = { STEP.OBJ, 992 }; dowse[15] = "Tapped Dowsing Widget"   -- Gadgetzan Water Survey: use the untapped widget
+UI.SetLine(1, dowse, "Tapped Dowsing Widget", "Do", nil, false)        -- at the pool (an item objective from an object)
+a = NoobQuestStepButton1.attr or {}
+if a.type ~= "macro" or a.macrotext ~= "/use item:8584" then fails[#fails+1] = "item-objective click: " .. tostring(a.macrotext) end
 local plain = { STEP.OBJ, 92102 }; plain[16] = nil; plain[15] = "nothing"
 if G.UseItem(plain) then fails[#fails+1] = "item on a step without one" end
 return #fails == 0 and "ok" or table.concat(fails, "; ")
