@@ -1,0 +1,40 @@
+# Batch 087 reviewed: 16 quests
+
+Q 4441 | Wowhead Forever quest 4441 comments (Thottbot, 34201)
+U #1 | 11682
+
+Q 4505 | Wowhead Forever quest 4505 comments (Oakbee, Thottbot, 13189)
+U #1 | 12566
+V 36,67 | Enter the narrow ravine | for=obj
+R 60
+
+Q 4506 | Wowhead Forever quest 4506 comments (howa003, doygo, 769, Thottbot)
+S 32.4,66.6 | Release the kitten at the corrupted moonwell | use=12565
+S 34.26,52.32 | Click the cat to release it, then turn in | obj=Return the corrupted cat to Winna Hazzard
+V 36,67 | Enter the narrow ravine | for=S1
+R 60
+T Click the cat before turning in
+E
+
+Q 4906 | Wowhead Forever quest 4906 comments (11246, 19303, Allakhazam, Thottbot)
+V 42.5,20 | Enter Jadefire Run | for=#4
+R 60
+# note: objective #4 Xavaric is listed as x8 in the data; the quest needs only 1 Xavaric kill.
+
+Q 5157 | Wowhead Forever quest 5157 comments (Thottbot, Allakhazam)
+U #1 | 12922
+
+Q 5158 | Wowhead Forever quest 5158 comments (Thottbot, Allakhazam)
+T Talk again after the spirit appears
+
+Q 5165 | Wowhead Forever quest 5165 comments (8825, fabflippintastic, Licky4u, Nobbel)
+E no
+V 35.4,58.5 | Enter Shadow Hold cave | for=obj
+R 60
+U #1 | 12906
+U #2 | 12906
+U #3 | 12906
+U #4 | 12906
+# note: braziers have a respawn timer after use by anyone; wait a few minutes if one cannot be clicked.
+
+# DONE

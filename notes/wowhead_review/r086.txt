@@ -1,0 +1,62 @@
+# Batch 086 reviewed: 40 quests
+Q 91752 | Wowhead Forever quest 91752 comments (123user)
+H #1 | Second right turn inside cave
+
+Q 91772 | Wowhead Forever quest 91772 comments (123user, Snuscheck, Omencaller)
+U #1 | 247970
+H #1 | Tracks beside trees south of Northshire
+
+Q 91775 | Wowhead Forever quest 91775 comments (Arcanostic)
+H #1 | Up stairs east of big room
+
+Q 91777 | Wowhead Forever quest 91777 comments (123user, Freeballoons)
+S 61.6,47.6 | Kill Mother Fang at the cave's end for a book | t=Mother Fang | obj=Geomancy for Curious Young Wizards
+S 61.3,48.9 | Kill Geosculptor Yip for the other book | t=Geosculptor Yip | obj=Arcane Explainer: Magical Stuff in Simple Words
+# note: a comment says one book drops from Mother Fang, not the Kobold Geomancers; the packet does not say which book is which, so both bosses are listed.
+
+Q 95771 | Wowhead Forever quest 95771 comments (SteadyRock321, Rizendragon, anktony)
+S @1453 45.2,43.6 2 | Ask Romulus; Charred Note, left catacombs, bottom floor | f
+S @1431 4.4,28.4 1 | Tell Ada the passphrase; fight her until she yields | t=Ada Gelhardt | f
+
+Q 97045 | Wowhead Forever quest 97045 (no comments; page text: inspect the horses)
+S 84.0,64.9 | Inspect the Pinto | t=Pinto | obj=Pinto | f
+S 84.2,64.6 | Inspect the Brown Horse | t=Brown Horse | obj=Brown Horse | f
+S 84.8,64.9 | Inspect the Chestnut Mare | t=Chestnut Mare | obj=Chestnut Mare | f
+
+Q 97170,99206 | Wowhead Forever quest 97170 / 99206 (no comments; page text: learn riding from Randal Hunter)
+S 84.3,64.9 | Learn riding from Randal Hunter | t=Randal Hunter | obj=Randal Hunter | f
+
+Q 99213 | Wowhead Forever quest 99213 (no comments; page text: inspect the armored horses)
+S 84.8,65.0 | Inspect the Swift Brown Steed | t=Swift Brown Steed | obj=Swift Brown Steed | f
+S 84.2,65.4 | Inspect the Swift Palomino | t=Swift Palomino | obj=Swift Palomino | f
+S 84.8,64.8 | Inspect the Swift White Steed | t=Swift White Steed | obj=Swift White Steed | f
+
+Q 99127 | Wowhead Forever quest 99127 comments (Zen16, 123user)
+H #1 | Nets hidden in shallow water
+
+Q 99130 | Wowhead Forever quest 99130 comments (Lumeriere, 123user, Frostbytes)
+H #2 | Purple flowers in farm fields
+
+Q 95663 | Wowhead Forever quest 95663 comments (Phayth, berzelius, geekySmurfer)
+V @Wetlands 53.17,65.67 | Take the path up the hill | for=turnin
+
+Q 95682 | Wowhead Forever quest 95682 comments (Phayth, berzelius, geekySmurfer on 95663)
+V @Wetlands 53.17,65.67 | Take the path up the hill | for=accept;turnin
+
+Q 98823 | Wowhead Forever quest 98823 comments (IKLFax, Pufftastic)
+V @Mulgore 39.7,16.9 | Climb the path to Skywatcher | for=turnin
+
+Q 95810 | Wowhead Forever quest 95810 comments (ChipWhitehouse, Punie)
+V @Wetlands 34,40 | Enter Whelgar's Excavation Site | for=turnin
+V @Wetlands 37,43 | Take the long ramp up | for=turnin
+# note: turn in at Whelgar's Excavation Site (the other dig site), not the new dungeon.
+
+Q 98824 | Wowhead Forever quest 98824 comments (ChipWhitehouse on 95810)
+V @Wetlands 34,40 | Enter Whelgar's Excavation Site | for=accept
+V @Wetlands 37,43 | Take the long ramp up | for=accept
+
+Q 4261 | Wowhead Forever quest 4261 comments (dasbaum, Zram, 2091, Allakhazam)
+A Use Flute of the Ancients by the statue
+S @Felwood 49.6,29.6 | Use the Flute of the Ancients at the statue | use=11445
+E | #1
+# DONE

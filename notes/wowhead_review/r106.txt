@@ -1,0 +1,75 @@
+# Batch 106 reviewed: 72 quests
+Q 8736 | Wowhead Forever quest 8736 comments (Allakhazam, Razali23)
+E
+
+Q 91698 | Wowhead Forever quest 91698 comments (Yagamoth)
+V 24.0,63.0 | Enter the cave | for=accept;obj
+
+Q 92094 | Wowhead Forever quest 92094 comments (R37ro, capangel)
+S @Winterspring 27.7,44.0 | Find Wennzut Togglespring in the mountains | t=Wennzut Togglespring | f
+# note: no starter in data; Wennzut is up the mountains north of 28.1,49.1 in Winterspring
+
+Q 92016 | Wowhead Forever quest 92016 comments (TwigsyPop)
+H #1 | Swim down to lowest root
+
+Q 92015 | Wowhead Forever quest 92015 comments (Murfdawgg)
+S 43.8,37.8 3 | Stand on skunk traps to scare 6 skunks | f
+
+Q 92328 | Wowhead Forever quest 92328 comments (Jhonz0r, Mithica)
+S 60.1,61.2 3 | Pull lever, turn both gears, click both batteries | f
+
+Q 92169 | Wowhead Forever quest 92169 comments (visconwow, Lewymate)
+S 68.5,25.0 8 | Weaken Blackthorne Pact, use the Staff, then kill 10. | t=Blackthorne Priest;Blackthorne Courier | use=267079
+
+Q 92102 | Wowhead Forever quest 92102 comments (Trogor, sokall)
+S 27.6,50.7 1 | Use the Embroidered Scabbard at the Broken Cannon. | use=274795
+
+Q 92446 | Wowhead Forever quest 92446 comments (nick31896)
+U #1 | 251780
+
+Q 92591,92592 | Wowhead Forever quest 92591 comments (Moundsniffer, hbivnm)
+S 27.5,57.7 1 | Burn the Bone Pile with the torch | use=274411
+
+Q 92593 | Wowhead Forever quest 92593 comments (ChronocideShazzr)
+H #1 | Climb the tower top
+
+Q 93444 | Wowhead Forever quest 93444 comments (Olivinee)
+# note: use the Tender Nightsaber Haunch on the Bony Remains at 69,21 (existing steps cover it; haunch item id not in packet)
+
+Q 93510 | Wowhead Forever quest 93510 comments (sokall, Ryor, FreddyStaal)
+U #1 | 274795
+
+Q 93521 | Wowhead Forever quest 93521 comments (nachhh)
+A Click the Bookshelf
+
+Q 93547 | Wowhead Forever quest 93547 comments (imdoor, Ryneon, zaonpt)
+S 70.0,48.5 1 | Plant a thorn seed in the ashen soil | use=259268
+S 71.1,48.7 1 | Plant a thorn seed in the ashen soil | use=259268
+S 69.4,45.8 1 | Plant a thorn seed in the ashen soil | use=259268
+
+Q 93551 | Wowhead Forever quest 93551 comments (Evooh)
+S 27.5,51.0 1 | Use the Embroidered Scabbard at the Broken Cannon. | use=274795
+
+Q 93615 | Wowhead Forever quest 93615 comments (Cryptichead, grigorigo)
+S 27.0,62.0 1 | Find Whisperfur on the broken wall | t=Whisperfur | f
+S 38.4,47.2 1 | Find Solstice on the rock by the waterfall | t=Solstice | f
+S 41.7,36.6 1 | Find Brie chasing butterflies | t=Brie | f
+
+Q 93747 | Wowhead Forever quest 93747 comments (hbivnm, Metalkai)
+S 66.3,79.0 1 | Plant seeds at the Ruined Ballista | use=269944
+S 66.2,83.3 1 | Plant seeds at the Ruined Flying Machine | use=269944
+S 62.8,82.8 1 | Plant seeds at the Ruined Catapult | use=269944
+# note: a second Ruined Ballista near 58,85 does not work; use the one at 66,79
+
+Q 95273 | Wowhead Forever quest 95273 comments (locketto, Freetek)
+S 32.1,61.6 3 | Use tonic by the skull, kill the water elemental | t=Murkborn Elemental | use=274373
+
+Q 95611 | Wowhead Forever quest 95611 comments (Moundsniffer, hbivnm)
+S 66.6,84.1 1 | Bury the bundle at the standing stones | use=269998
+
+Q 96003 | Wowhead Forever quest 96003 comments (horgs, coolbird)
+U #1 | 271879
+U #2 | 271879
+H #1 | Inside the building
+H #2 | Inside the building
+# DONE

@@ -1,0 +1,37 @@
+# Batch 099 reviewed: 15 quests
+Q 566 | Wowhead Forever quest 566 comments (22764, Trigain, Matiotwk, Thottbot)
+H #1 | Sometimes in Strahnbrad inn basement
+
+Q 567 | Wowhead Forever quest 567 comments (aggravates, Psynatron, 5175, azade)
+V 26.3,58.9 | Enter Azurelode Mine | for=#3
+R 60
+H #1 | Inside the town hall
+
+Q 658 | Wowhead Forever quest 658 comments (lonwolf892005, maurice, Beanna)
+S @Arathi Highlands 60.3,59 5 | Kill the Forsaken Courier, loot Sealed Folder | t=Forsaken Courier | obj=Sealed Folder
+
+Q 660 | Wowhead Forever quest 660 comments (Fallbrook, Allakhazam, 31429)
+E
+# note: Kinelory escort: she walks to the apothecary house south of the farm, then runs back to Quae; stay close and do not stop to fight on the run back. Nothing in the packet gives coordinates for the house.
+
+Q 676 | Wowhead Forever quest 676 comments (8825, Thottbot, 13910)
+V @Arathi Highlands 34,44 | Enter the cave | for=#2
+R 40
+
+Q 98059 | Wowhead Forever quest 98059 comments (Malinq, wolframwow, Jaziero, KodaTheWild)
+S 29.7,41.7 1.5 | Use the Sealed Company Request on the fence before Magistrate Burnside. | use=279386 | obj=Sealed Company Request delivered
+
+Q 98071 | Wowhead Forever quest 98071 comments (Jemina, Versailes, gozwow, Motorcharge)
+S 72.3,80.9 2 | Use the Case of Fallrook Varietal at Dun Garok's bottom fireplace. | use=279390 | obj=Fallrook Varietal delivered
+S 72.0,80.4 1 | Loot the Sack of Homebrew Hops between the two staircases. | item=279389 | obj=Sack of Homebrew Hops
+
+Q 98095 | Wowhead Forever quest 98095 comments (BowWow, MoffeGrev, Mountcrazy, Malysef)
+S @Alterac Mountains 38.6,94.1 0.5 | Use Apothecary Vials above Yeti cave, approach from west | use=279395 | obj=Western vial placed
+S 71.6,30.0 0.5 | Use Apothecary Vials on plateau above Dunholde Keep | use=279395 | obj=Northern vial placed
+S 74.2,73.5 0.5 | Use Apothecary Vials on hills north of Dun Garok | use=279395 | obj=Southern vial placed
+
+Q 99326 | Wowhead Forever quest 99326 (Wowhead map pins)
+S 52.2,55.4 0.5 | Inspect the Pinto horse | t=Pinto | obj=Pinto | f
+S 52.2,55.4 0.5 | Inspect the Brown Horse | t=Brown Horse | obj=Brown Horse | f
+S 52.2,55.2 0.5 | Inspect the Chestnut Mare | t=Chestnut Mare | obj=Chestnut Mare | f
+# DONE

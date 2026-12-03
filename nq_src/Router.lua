@@ -358,28 +358,38 @@ local VIA_RUN, VIA_PATH = 7.0, 1.35   -- yd/s on foot inside, path factor over s
 -- marks and resets them: Guide.ViaAt / checkVia)
 function R.ViaSeen() NQ.char.goSeen = NQ.char.goSeen or {}; return NQ.char.goSeen end
 function R.ViaKey(w) return w[2] .. ":" .. w[3] .. ":" .. w[4] end
--- how many of quest id's waypoints are reached in a row
-function R.ViaDone(id)
-	local via = NQ.Notes[id] and NQ.Notes[id].via
+-- the waypoint list a stop goes through: kind "accept" (viaAccept: the giver is inside), "turnin" (viaTurnin), else
+-- the objectives' (via; viaOnly = the objective names / note steps "#k" it is for, nil = every one; key = the stop's)
+function R.ViaList(id, kind, key)
+	local n = NQ.Notes[id]
+	if not n then return nil end
+	if kind == "accept" then return n.viaAccept end
+	if kind == "turnin" then return n.viaTurnin end
+	if n.via and n.viaOnly and key and not n.viaOnly[key] then return nil end
+	return n.via
+end
+-- how many of a waypoint list are reached in a row (quest id's objective list when given an id)
+function R.ViaDone(id, kind)
+	local via = R.ViaList(id, kind)
 	if not via then return 0 end
 	local at, seen = 0, R.ViaSeen()
 	while via[at + 1] and seen[R.ViaKey(via[at + 1])] do at = at + 1 end
 	return at
 end
--- mark quest id's waypoints 1..k reached (Skip on a go step; the cached-route builder walking one)
-function R.ViaMark(id, k)
-	local via, seen = NQ.Notes[id] and NQ.Notes[id].via, R.ViaSeen()
+-- mark waypoints 1..k of quest id's list reached (Skip on a go step; the cached-route builder walking one)
+function R.ViaMark(id, k, kind)
+	local via, seen = R.ViaList(id, kind), R.ViaSeen()
 	for i = 1, min(k, via and #via or 0) do seen[R.ViaKey(via[i])] = true end
 end
-local function viaFirst(id)
-	local via = NQ.Notes[id] and NQ.Notes[id].via
+local function viaFirst(id, kind, key)
+	local via = R.ViaList(id, kind, key)
 	if not via then return nil end
-	local at = R.ViaDone(id)   -- waypoints reached in a row (shared by quests through the same entrance)
+	local at = R.ViaDone(id, kind)   -- waypoints reached in a row (shared by quests through the same entrance)
 	if at >= #via then return nil end
 	return via, at + 1
 end
-local function viaStop(id, p, work)
-	local via, k = viaFirst(id)
+local function viaStop(id, p, work, kind, key)
+	local via, k = viaFirst(id, kind, key)
 	local wp = W(p)
 	if not via or not wp then return wp, work end
 	local yd, a = 0, nil
@@ -394,6 +404,14 @@ local function viaStop(id, p, work)
 	via.pts[k] = via.pts[k] or W({ e[2], e[3], e[4], e[5], e[6], e[7] })
 	return via.pts[k], work + 2 * yd * VIA_PATH / VIA_RUN
 end
+-- the waypoint kind / key of a route stop (ToSteps, Guide): accept, turnin, or an objective (its name / note step)
+local function viaKindKey(st)
+	if st[1] == "accept" then return "accept", nil end
+	if st[1] == "turnin" then return "turnin", nil end
+	if st.note then return nil, "#" .. st.note end
+	return nil, st[5] and st[5][12] or ""
+end
+R.ViaKindKey = viaKindKey
 
 -- note steps done along the way (Data/Notes.lua step[15] 'along' = {uses, cooldown, uiMap, continent, worldX, worldY,
 -- yards, place}): use the item `uses` times, `cooldown` s apart, anywhere in that zone at least `yards` from the town
@@ -435,7 +453,7 @@ local function objStops(id, q, ref, out)
 		for k, st in ipairs(note.steps) do
 			if not NQ.char.noteDone[id .. ":" .. k] then
 				local p = { st[2], st[3], st[4], st[5], st[6], st[7], st[8], 0, 0, "", "", st[10] }
-				local tp, work = viaStop(id, p, st[8])
+				local tp, work = viaStop(id, p, st[8], nil, "#" .. k)
 				local s = { "obj", id, tp, work, p, note = k }
 				if type(st[15]) == "table" then R.AlongStop(s, id, st) end
 				out[#out + 1] = s
@@ -457,7 +475,7 @@ local function objStops(id, q, ref, out)
 			if not finished then
 				-- elite/group objectives (waves, an elite boss, finding help) take far longer than the kill count says
 				local slow = HasBit(q[F.FLAGS], FLAG.eliteTarget) and 3 or 1
-				local tp, work = viaStop(id, p, max(15, (p[7] or per) * slow * (1 - (frac or 0))))
+				local tp, work = viaStop(id, p, max(15, (p[7] or per) * slow * (1 - (frac or 0))), nil, p[12] or "")
 				out[#out + 1] = { "obj", id, tp, work, p }
 			end
 		end
@@ -593,6 +611,39 @@ function R.Reglue(route, log)
 	return out
 end
 
+-- Escorts (and events that keep you busy from the moment you accept: a defense, a timed fight): once accepted,
+-- nothing else is slotted in until the escort is done. Its objective stops are chained: each goes right after the
+-- quest's stop before it (the accept; the front of the route when it is already in the log). Only an objective stop
+-- of another quest that hunts monsters right on the escort's path (within ESCORT_ALONG yards of it: they attack the
+-- escort, or stand on the road) may go in between - killing them is part of walking the escort.
+local ESCORT_ALONG = 45
+function R.IsEscort(id, q)
+	q = q or NQ.Q[id]
+	return q and HasBit(q[F.FLAGS], FLAG.escort) and not R.DungeonOf(q) or false
+end
+-- squared distance from world point (c, x, y) to a path of world points (huge on another continent)
+local function offPath2(path, c, x, y)
+	local best = huge
+	for i = 1, #path do
+		local a, b = path[i], path[i + 1] or path[i]
+		if a[1] == c and b[1] == c then
+			local dx, dy = b[2] - a[2], b[3] - a[3]
+			local len2 = dx * dx + dy * dy
+			local t = len2 > 0 and max(0, min(1, ((x - a[2]) * dx + (y - a[3]) * dy) / len2)) or 0
+			local ex, ey = a[2] + t * dx - x, a[3] + t * dy - y
+			best = min(best, ex * ex + ey * ey)
+		end
+	end
+	return best
+end
+R.OffPath2 = offPath2
+-- may stop sp (travel point tp) go right before chained stop c (another quest's escort leg)?
+local function alongEscort(sp, tp, c)
+	if not c.epath or sp[2] == c[2] or sp[1] ~= "obj" or not huntNames(sp) or not tp then return false end
+	return offPath2(c.epath, tp[1], tp[2], tp[3]) <= ESCORT_ALONG * ESCORT_ALONG
+end
+R.AlongEscort = alongEscort
+
 -- cheapest insertion of a quest's stops into a route copy, keeping their order (accept < objectives < turn-in) and
 -- starting no earlier than index lo0. Returns the new route, the added seconds, the index of the first and of the
 -- last inserted stop; nil if a stop cannot be placed.
@@ -613,9 +664,12 @@ local function insertStops(route, stops, pos, lo0, hi0)
 		for _, op in ipairs(sp.alts or { sp[5] or false }) do
 			local tp = op and W(op) or sp[3]
 			if tp and tp[1] and tp[1] >= 0 then
-				for _, i in ipairs(nearPositions(r, tp, lo)) do
-					-- stops that must precede a dungeon run stay before it; a glued pair is never split
-					if not (hi and i > hi) and not (r[i] and r[i].glued) then
+				-- an escort leg goes right after the quest's stop before it (the accept; the front when in the log)
+				for _, i in ipairs(sp.chain and { lo } or nearPositions(r, tp, lo)) do
+					-- stops that must precede a dungeon run stay before it; a glued pair is never split; nothing goes
+					-- into an escort but monsters right on its path
+					if not (hi and i > hi) and not (r[i] and r[i].glued)
+						and not (r[i] and r[i].chain and not alongEscort(sp, tp, r[i])) then
 						local prev = i > 1 and r[i - 1][3] or pos
 						local nxt = r[i] and r[i][3]
 						local w, glued = sharedWork(r, i, sp, tp, names, accAt)
@@ -632,7 +686,7 @@ local function insertStops(route, stops, pos, lo0, hi0)
 		local alongAt
 		if sp.along then
 			for i = lo, #r + 1 do
-				if not (hi and i > hi) and not (r[i] and r[i].glued) then
+				if not (hi and i > hi) and not (r[i] and (r[i].glued or r[i].chain)) then
 					local prev = i > 1 and r[i - 1][3] or pos
 					if R.AlongIn(sp.along, prev) then
 						local nxt = r[i] and r[i][3]
@@ -658,6 +712,7 @@ local function insertStops(route, stops, pos, lo0, hi0)
 			st[4], st.full, st.glued = bestW, sp[4], true
 		end
 		if sp.note then st.note = sp.note end
+		if sp.chain then st.chain, st.epath = true, sp.epath end
 		if sp.byItem then st.byItem = sp.byItem end
 		if sp.rep then st.rep, st.repML = sp.rep, sp.repML end
 		if sp[1] == "accept" then accAt = bestI end
@@ -692,9 +747,37 @@ local function questStops(id, q, inLog, logDone, pos)
 	local did = R.DungeonOf(q)
 	if not inLog and (q[F.SITEM] or 0) > 0 and pos then
 		s[1] = { "accept", id, pos, 5, byItem = q[F.SITEM] }   -- use the item from the bags: no walk to a giver
-	elseif not inLog and not (did and q[F.SIN] == 1) then s[1] = { "accept", id, W(q[F.S]), 5 } end
+	elseif not inLog and not (did and q[F.SIN] == 1) then
+		local tp, work = viaStop(id, q[F.S], 5, "accept")   -- the giver inside a cave: walk in through its waypoints
+		s[1] = { "accept", id, tp, work }
+	end
 	if not logDone then objStops(id, q, W(q[F.S]), s) end
-	if not (did and q[F.EIN] == 1) then s[#s + 1] = { "turnin", id, W(q[F.E]), 5 } end
+	-- escort: chain its objective stops (all of them, or the ones the note's 'escort' names) to the stop before
+	if not logDone and R.IsEscort(id, q) then
+		local n = NQ.Notes[id]
+		local names
+		if n and type(n.escort) == "table" then names = {}; for _, nm in ipairs(n.escort) do names[nm] = true end end
+		local prev = (not inLog) and s[1] and W(q[F.S]) or nil
+		for _, st in ipairs(s) do
+			if st[1] == "obj" and not st.rep and not st.alongAt then
+				local nm = st[5] and st[5][12] or ""
+				if not names or names[nm] then
+					st.chain = true
+					local op = W(st[5]) or st[3]
+					local path = {}
+					if prev then path[1] = { prev[1], prev[2], prev[3] } end
+					for _, e in ipairs(n and n.escortPath or {}) do path[#path + 1] = e end
+					if op then path[#path + 1] = { op[1], op[2], op[3] } end
+					st.epath = path
+					prev = op or prev
+				end
+			end
+		end
+	end
+	if not (did and q[F.EIN] == 1) then
+		local tp, work = viaStop(id, q[F.E], 5, "turnin")
+		s[#s + 1] = { "turnin", id, tp, work }
+	end
 	local danger = (not did) and R.Danger(q, R.planLevel) or 0
 	if danger > 0 and s[1] then
 		local first = {}
@@ -867,6 +950,7 @@ local function improve(route, pos, ok)
 			-- a stop done along the way belongs where the route is out in its area (its point is the stop before it)
 			local fixed = st[1] == "dungeon" or (NQ.Q[st[2]] and R.DungeonOf(NQ.Q[st[2]]))
 				or st.glued or (route[i + 1] and route[i + 1].glued) or st.alongAt
+				or st.chain or (route[i + 1] and route[i + 1].chain)   -- an escort and what leads into it stay put
 			local prev = i > 1 and route[i - 1][3] or pos
 			local nxt = route[i + 1] and route[i + 1][3]
 			local gain = leg(prev, st[3]) + leg(st[3], nxt) - leg(prev, nxt)
@@ -874,7 +958,8 @@ local function improve(route, pos, ok)
 			for k = 1, #route do if k ~= i then r2[#r2 + 1] = route[k] end end
 			local bestJ, bestC = nil, gain - 1
 			for _, j in ipairs(fixed and {} or nearPositions(r2, st[3], 1)) do
-				if j <= IMPROVE_N + 1 and not (r2[j] and r2[j].glued) then
+				if j <= IMPROVE_N + 1 and not (r2[j] and r2[j].glued)
+					and not (r2[j] and r2[j].chain and not alongEscort(st, st[3], r2[j])) then
 					local p = j > 1 and r2[j - 1][3] or pos
 					local n = r2[j] and r2[j][3]
 					local c = leg(p, st[3]) + leg(st[3], n) - leg(p, n)
@@ -2586,18 +2671,24 @@ function R.ToSteps(route, state)
 		tick()
 		local p = st[3]
 		local via, vk = nil, nil
-		if st[1] == "obj" and st[5] and not st.rep then via, vk = viaFirst(st[2]) end
+		local vkind, vkey = viaKindKey(st)
+		if (st[1] == "obj" and st[5] and not st.rep) or ((st[1] == "accept" and not st.byItem) or st[1] == "turnin") then
+			via, vk = viaFirst(st[2], vkind, vkey)
+		end
 		if via then
-			-- travelled to at the cave entrance: show each waypoint as its own step, then the objective where it is
-			if not viaShown[st[2]] then
-				viaShown[st[2]] = true
+			-- travelled to at the cave entrance: show each waypoint as its own step, then the target where it is
+			-- ([13] = the waypoint list: "accept" / "turnin", nil = the objectives')
+			local sk = st[2] .. ":" .. tostring(vkind)
+			if not viaShown[sk] then
+				viaShown[sk] = true
 				for k = vk, #via do
 					local w = via[k]
-					steps[#steps + 1] = { NQ.STEP.GO, st[2], w[2], w[3], w[4], state.level, w[5], w[6], w[7], w[1], 0, k }
+					steps[#steps + 1] = { NQ.STEP.GO, st[2], w[2], w[3], w[4], state.level, w[5], w[6], w[7], w[1], 0, k, vkind }
 				end
 			end
-			local op = st[5]
-			p = { op[4], op[5], op[6], op[1], op[2], op[3] }
+			local q0 = NQ.Q[st[2]]
+			local op = st[1] == "obj" and st[5] or (q0 and (st[1] == "accept" and q0[F.S] or q0[F.E]))
+			if op then p = W(op) end
 		end
 		local row = { KIND[st[1]], st[2], p[4], p[5], p[6], state.level, p[1], p[2], p[3], "", 0 }
 		if st[1] == "obj" and st[5] then row[12], row[13], row[14], row[15] = 0, 0, "", st[5][12] or "" end

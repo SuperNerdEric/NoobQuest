@@ -192,7 +192,11 @@ function G.Describe(s)
 		local text = q and q[F.TEXT] or ""
 		local _, _, o = NQ.ObjProgress(id, s[15])
 		if o then text = o.text end   -- the client's own line, e.g. "Mottled Boar slain: 3/10"
-		return "Do " .. questLink(id) .. (text ~= "" and (": " .. text) or "")
+		local hint   -- [18] of the objective's point: a short where-to hint (the Wowhead review: "upstairs in the inn")
+		for _, op in ipairs(q and q[F.OBJ] or {}) do
+			if op[12] == s[15] and type(op[18]) == "string" and op[18] ~= "" then hint = op[18]; break end
+		end
+		return "Do " .. questLink(id) .. (text ~= "" and (": " .. text) or "") .. (hint and (" - " .. hint) or "")
 	elseif t == STEP.TURNIN then
 		local note = NQ.Notes[id]
 		return "Turn in " .. questLink(id) .. ((note and note.turnin ~= "") and (" - " .. note.turnin) or "")
@@ -245,7 +249,7 @@ local function satisfied(s)
 	end
 	if t == STEP.TURNIN then return st.completed[id] or NQ.char.skipped[id] end
 	if t == STEP.GO then   -- reached, or nothing left to walk in for
-		return st.completed[id] or st.logDone[id] or NQ.char.skipped[id] or not st.log[id] or G.ViaAt(id) >= (s[12] or 1)
+		return st.completed[id] or st.logDone[id] or NQ.char.skipped[id] or not st.log[id] or G.ViaAt(id, s[13]) >= (s[12] or 1)
 	end
 	if t == STEP.ABANDON then return not st.log[id] or NQ.char.keepInLog[id] end
 	if t == STEP.DUNGEON then
@@ -335,21 +339,27 @@ local VIA_YARDS, VIA_LEASH = 15, 80
 local function seen() return NQ.Router.ViaSeen() end
 local function viaKey(w) return NQ.Router.ViaKey(w) end
 
--- a quest's path in world points {continent, x, y}: its waypoints, then the objective spot nearest the last one
+-- a quest's path in world points {continent, x, y}: its waypoints, then where they lead: the giver (kind "accept"),
+-- the turn-in (kind "turnin") or the objective spot nearest the last waypoint
 local paths = {}
-local function viaPath(id, via)
-	if paths[id] then return paths[id] end
+local function viaPath(id, via, kind)
+	local pk = id .. ":" .. tostring(kind)
+	if paths[pk] then return paths[pk] end
 	local path = {}
 	for _, w in ipairs(via) do path[#path + 1] = { w[5], w[6], w[7] } end
-	local last, best, bd = path[#path], nil, nil
-	for _, p in ipairs((NQ.Q[id] and NQ.Q[id][F.OBJ]) or {}) do
-		if p[4] == last[1] then
+	local q, last, best, bd = NQ.Q[id], path[#path], nil, nil
+	local ends = {}
+	if q and kind == "accept" then ends[1] = q[F.S]
+	elseif q and kind == "turnin" then ends[1] = q[F.E]
+	else ends = (q and q[F.OBJ]) or {} end
+	for _, p in ipairs(ends) do
+		if type(p) == "table" and p[4] == last[1] then
 			local d = (p[5] - last[2]) ^ 2 + (p[6] - last[3]) ^ 2
 			if not bd or d < bd then best, bd = p, d end
 		end
 	end
 	if best then path[#path + 1] = { best[4], best[5], best[6] } end
-	paths[id] = path
+	paths[pk] = path
 	return path
 end
 
@@ -369,34 +379,38 @@ local function offPath2(path, c, x, y)
 	return best
 end
 
-G.ViaDone = function(id) return NQ.Router.ViaDone(id) end   -- shared with the cached-route builder (Router.lua)
-G.ViaMark = function(id, k) return NQ.Router.ViaMark(id, k) end
+-- kind: the waypoint list ("accept" / "turnin" / nil = the objectives'), as go step [13]
+G.ViaDone = function(id, kind) return NQ.Router.ViaDone(id, kind) end   -- shared with the cached-route builder
+G.ViaMark = function(id, k, kind) return NQ.Router.ViaMark(id, k, kind) end
 
 -- standing at quest id's next waypoint: it is reached. Returns how many are reached in a row.
-function G.ViaAt(id)
-	local at, pos = G.ViaDone(id), NQ.state.pos
-	local w = pos and NQ.Notes[id].via[at + 1]
+function G.ViaAt(id, kind)
+	local at, pos = G.ViaDone(id, kind), NQ.state.pos
+	local via = NQ.Router.ViaList(id, kind)
+	local w = pos and via and via[at + 1]
 	if w and w[5] == pos[1] and (pos[2] - w[6]) ^ 2 + (pos[3] - w[7]) ^ 2 < VIA_YARDS * VIA_YARDS then
 		seen()[viaKey(w)] = true
-		at = G.ViaDone(id)
+		at = G.ViaDone(id, kind)
 	end
 	return at
 end
 
--- forget reached waypoints we are now far from (farther than VIA_LEASH from every quest path through them).
+-- forget reached waypoints we are now far from (farther than the leash - the note's viaLeash, else VIA_LEASH - from
+-- every quest path through them).
 -- true when one was forgotten: its go steps are due again (G.Refresh)
 local function checkVia()
 	local pos, any = NQ.state.pos, false
 	if not pos or not next(seen()) then return false end
 	local near = {}
 	for id, n in pairs(NQ.Notes) do
-		if n.via then
+		local leash = n.viaLeash or VIA_LEASH
+		for kind, via in pairs({ obj = n.via, accept = n.viaAccept, turnin = n.viaTurnin }) do
 			local path
-			for _, w in ipairs(n.via) do
+			for _, w in ipairs(via) do
 				local key = viaKey(w)
 				if seen()[key] and not near[key] then
-					path = path or viaPath(id, n.via)
-					if offPath2(path, pos[1], pos[2], pos[3]) <= VIA_LEASH * VIA_LEASH then near[key] = true end
+					path = path or viaPath(id, via, kind ~= "obj" and kind or nil)
+					if offPath2(path, pos[1], pos[2], pos[3]) <= leash * leash then near[key] = true end
 				end
 			end
 		end
@@ -540,7 +554,7 @@ function G.Refresh()
 			local R, i = NQ.Route, NQ.char.routeIndex or 1
 			for k = i - 1, math.max(1, i - 12), -1 do
 				local s = R[k]
-				if s and s[1] == STEP.GO and G.ViaDone(s[2]) < (s[12] or 1) then i = k end
+				if s and s[1] == STEP.GO and G.ViaDone(s[2], s[13]) < (s[12] or 1) then i = k end
 			end
 			NQ.char.routeIndex = i
 		elseif not NQ.Router.Busy() then
@@ -682,7 +696,7 @@ function G.Skip()
 		NQ.char.keepInLog[s[2]] = true   -- the player keeps it: never suggest abandoning it again
 		NQ.Print("keeping " .. questLink(s[2]) .. " - it will not be suggested for abandoning again")
 	elseif s[1] == STEP.GO then   -- already past it (or found another way in): the quest stays
-		G.ViaMark(s[2], s[12] or 1)
+		G.ViaMark(s[2], s[12] or 1, s[13])
 	elseif s[1] == STEP.ACCEPT or s[1] == STEP.OBJ or s[1] == STEP.TURNIN then
 		NQ.char.skipped[s[2]] = true
 		NQ.Print("skipped " .. questLink(s[2]))
