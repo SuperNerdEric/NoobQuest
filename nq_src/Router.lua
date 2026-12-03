@@ -1886,7 +1886,12 @@ function R.PlanWindow(state, rules, region, opts)
 	scan()
 	rescore()
 	while nPlanned < lookahead do
-		R.progress = { string.format("Choosing quests (%d of up to %d)", nPlanned, lookahead), 0.05 + 0.85 * nPlanned / lookahead }
+		-- (lookahead may be math.huge (R.SlotIn): WoW's string.format refuses %d of inf, so no cap is shown then)
+		if lookahead < huge then
+			R.progress = { string.format("Choosing quests (%d of up to %d)", nPlanned, lookahead), 0.05 + 0.85 * nPlanned / lookahead }
+		else
+			R.progress = { string.format("Choosing quests (%d)", nPlanned), 0.5 }
+		end
 		local best
 		-- insert one quest into route rt; returns r, add, value, level at its start, runAdded (nil if it does not fit;
 		-- nil, "log", r when it fits but overflows the quest log)

@@ -777,14 +777,18 @@ function G.SlotIn(id)
 		log = NQ.state.log, logDone = NQ.state.logDone, logCount = NQ.state.logCount }
 	local startLevel, why = state.level, nil
 	G.replanWhy = "Looted " .. name .. " (starts " .. plain(questLink(id)) .. ")"
+	-- marked tried before planning: a router error never reaches the callback below, and would otherwise be retried
+	-- (and printed) on every refresh; the callback clears the mark when the quest is slotted in
+	NQ.char.slotTried = NQ.char.slotTried or {}
+	NQ.char.slotTried[id] = startLevel
 	NQ.Router.Run(state, function(steps)
 		G.replanWhy = nil
 		if steps then
+			NQ.char.slotTried[id] = nil
 			G.mode = "live"; G.steps = steps; G.planLevel = startLevel; G.driftSince = nil; lastNav = nil
 			NQ.Print(string.format("looted %s - %s slotted into your route (+%.0f XP projected in %d h)%s", name,
 				questLink(id), why or 0, NQ.Router.SCORE_HOURS, live and "" or "; following a live plan from the guide route"))
 		else
-			NQ.char.slotTried[id] = startLevel
 			NQ.Print("looted " .. name .. " - it starts " .. questLink(id) .. ", not worth fitting in now (" .. tostring(why) .. "); keep the item")
 		end
 		G.Refresh()
