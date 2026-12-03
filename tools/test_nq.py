@@ -908,6 +908,42 @@ local _, _, shownMid, first, top = UI.RouteRows(20000)
 if not (first and first > 100 and top <= 20000 and shownMid > 10) then fails[#fails+1] = "scrolling: first line " .. tostring(first) .. " at " .. tostring(top) end
 if UI.RouteRows() > 40 then fails[#fails+1] = "scrolling created more row frames" end
 UI.RouteRows(0)
+-- search: matching steps keep their route numbers, under their zone headings, no level-up markers
+G.mode = "cached"; UI.UpdateRoute(true)
+local all = UI.RouteSearch("")
+local nAll, pick = 0, nil
+for _, it in ipairs(all) do if it.kind == "step" then nAll = nAll + 1; if nAll == 40 then pick = it end end end
+if pick and pick.zone then
+  local z = UI.RouteSearch(pick.zone:upper())   -- a zone's name finds its steps (case ignored)
+  local steps, lastNum, lastTop, sawHead = 0, 0, -1, false
+  for _, it in ipairs(z) do
+    if it.kind == "ding" then fails[#fails+1] = "search shows level-up markers" break end
+    if it.top <= lastTop then fails[#fails+1] = "search lines out of place" break end
+    lastTop = it.top
+    if it.kind == "zone" then sawHead = true
+    elseif it.kind == "step" then
+      steps = steps + 1
+      if not sawHead then fails[#fails+1] = "search: step without its zone heading" break end
+      if it.num <= lastNum then fails[#fails+1] = "search: step numbers not the route's" break end
+      lastNum = it.num
+    end
+  end
+  if steps == 0 or steps >= nAll then fails[#fails+1] = "zone search: " .. steps .. " of " .. nAll .. " steps" end
+  local frag = G.Plain(pick.text):sub(1, 14)
+  local found = false
+  for _, it in ipairs(UI.RouteSearch(frag)) do if it.num == pick.num and it.kind == "step" then found = true end end
+  if not found then fails[#fails+1] = "search for '" .. frag .. "' missed step " .. pick.num end
+  local none = UI.RouteSearch("zzqqxxnothing")
+  local _, _, shownNone = UI.RouteRows()
+  if #none ~= 0 or shownNone ~= 0 then fails[#fails+1] = "nonsense search shows " .. #none .. " lines" end
+  if #UI.RouteSearch("w") ~= #all then fails[#fails+1] = "one-letter search filtered the list" end
+  UI.RouteSearch(frag); UI.UpdateRoute(true)   -- a rebuild keeps the search on
+  local kept = 0
+  for _, it in ipairs(UI.RouteSearch(frag)) do if it.kind == "step" then kept = kept + 1 end end
+  if kept == 0 or kept >= nAll then fails[#fails+1] = "search lost on rebuild" end
+  UI.RouteSearch("")
+  if #UI.RouteSearch("") ~= #all then fails[#fails+1] = "clearing the search did not restore the list" end
+elseif #NoobQuest.Route > 0 then fails[#fails+1] = "search: no 40th step with a zone" end
 G.mode = mode
 UI.ToggleRoute()
 if NoobQuestRoute:IsShown() then fails[#fails+1] = "toggle did not hide it" end
