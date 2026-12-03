@@ -701,8 +701,9 @@ local function DrawMinimap(self)
 		-- edge, and always as the goal pin: a ring would circle nothing there.
 		self.Goal:SetAlpha(edge and EDGE_ALPHA or 1)
 		local ringed = not edge and Ringed()
-		if ringed ~= self.goalRinged then
-			self.goalRinged = ringed
+		local goalFile = not ringed and ns.GoalPinFile() or nil   -- NoobQuest: redraw when the step's icon changes
+		if ringed ~= self.goalRinged or goalFile ~= self.goalFile then
+			self.goalRinged, self.goalFile = ringed, goalFile
 			local size = ringed and MINIMAP_RING or MINIMAP_GOAL
 			SetGoalArt(self.Goal, ringed, size, ns.GoalPinActive())
 		end

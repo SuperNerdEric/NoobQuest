@@ -420,7 +420,7 @@ function ns.JourneyTitle(point, formatPlace)
 	if point.routeTitle then
 		return point.routeTitle
 	end
-	return string.format(L["Journey to %s"], place(ns.PlaceLabel(point)))
+	return place(ns.PlaceLabel(point))   -- NoobQuest: no "Journey to"
 end
 
 -- Shared by the tracker and the goal pin, including on a fullscreen map. `formatPlace` asks for the places in the
