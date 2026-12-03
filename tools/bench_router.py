@@ -79,12 +79,14 @@ VARIANTS = {
 
 def numeric(part):
     """variants spelled with a number: minVs<N> (weak-quest bar), g<N> (world grinds at N% of the model), look<N>
-    (lookahead), lns<N> (ruin-and-recreate per plan), H<N> (score horizon, hours)"""
+    (lookahead), lns<N> (ruin-and-recreate per plan), H<N> (score horizon, hours), k<N> (in the world every kill and
+    objective takes N% of the planner's time, and grinding runs at the matching pace: a slower or faster killer)"""
     import re
-    m = re.fullmatch(r'(minVs|g|look|lns|H)(\d+(?:\.\d+)?)', part)
+    m = re.fullmatch(r'(minVs|g|look|lns|H|k)(\d+(?:\.\d+)?)', part)
     if not m: raise KeyError(f'unknown variant {part}')
     k, n = m.group(1), float(m.group(2))
     if k == 'minVs': return {'db': {'minVsGrind': n}}
+    if k == 'k': return {'lua': f'NoobQuest.Sim.WORK_REAL = {n / 100}; NoobQuest.Sim.GRIND_REAL = {100 / n}'}
     if k == 'g': return {'lua': f'NoobQuest.Sim.GRIND_REAL = {n / 100}'}
     if k == 'look': return {'db': {'lookahead': int(n)}}
     if k == 'lns': return {'lns': int(n)}
