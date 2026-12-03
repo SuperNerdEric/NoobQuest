@@ -1,5 +1,5 @@
 ---
-description: Do a task in its own worktree off the latest main, push it to a branch, merge it into main (conflicts resolved automatically) and sync the local checkout; full guide rebuilds run afterwards on GitHub Actions and get pulled in when done
+description: Do a task in its own worktree off the latest main, push it to a branch, merge it into main (conflicts resolved automatically), bump the version and publish it as the Latest GitHub release, and sync the local checkout; full guide rebuilds run afterwards on GitHub Actions and get pulled in when done
 argument-hint: <what you want done>
 ---
 
@@ -54,7 +54,7 @@ git -C "$WT" push -u origin "$BRANCH"
 Do the merge in the worktree on a detached HEAD at the newest `origin/main`, so the merge commit on main records the work branch coming in:
 
 ```bash
-git -C "$WT" fetch origin
+git -C "$WT" fetch origin --tags --force
 git -C "$WT" checkout --detach origin/main
 git -C "$WT" merge --no-ff "$BRANCH" -m "Merge $BRANCH: <one-line summary>"
 ```
@@ -75,15 +75,48 @@ After resolving, run the same builds/tests as in step 2 on the merged result. If
 
 Note each conflict for the report: the file, what each side wanted, how you resolved it, and whether it's **risky**. A conflict is risky when one side's behavior was dropped or changed, when logic was combined in a non-obvious way, when a generated file couldn't be regenerated, or when tests couldn't confirm it.
 
+### Bump the version
+
+Every merge into main is a release. On top of the finished merge, bump the patch number in `VERSION` (the repo-root
+file `build_nq.py` reads; it is not a guide-route input, so the bump alone starts no Guide routes rebuild). Count up
+from the higher of main's `VERSION` and the newest `v*` tag, so concurrent `/work` sessions and hand-made tags never
+reuse a number:
+
+```bash
+CUR=$(tr -d '[:space:]' < "$WT/VERSION")
+TAG=$(git -C "$WT" tag -l 'v[0-9]*' --sort=-v:refname | head -1); TAG=${TAG#v}
+BASE=$(printf '%s\n%s\n' "$CUR" "${TAG:-0.0.0}" | sort -V | tail -1)
+NEW=${BASE%.*}.$(( ${BASE##*.} + 1 ))
+printf '%s\n' "$NEW" > "$WT/VERSION"
+git -C "$WT" add VERSION
+git -C "$WT" commit -q -m "Version $NEW" -m "Co-Authored-By: <the attribution trailer the session tells you to use>"
+```
+
+Never resolve a `VERSION` conflict by hand: the work branch shouldn't change it, and if it did (a deliberate minor or
+major bump), take the higher of the two and bump from there.
+
 ### Push to main
 
 ```bash
 git -C "$WT" push origin HEAD:main
 ```
 
-If the push is rejected because `main` moved in the meantime, redo the merge: run `git fetch origin`, then `git checkout --detach origin/main`, then `git merge --no-ff "$BRANCH"` again with the same conflict rules. Don't rebase. Retry until the push lands. Never force.
+If the push is rejected because `main` moved in the meantime, redo the merge **and the bump**: run `git fetch origin --tags --force`, then `git checkout --detach origin/main`, then `git merge --no-ff "$BRANCH"` again with the same conflict rules, then the version bump above (it now counts up from the new main). Don't rebase. Retry until the push lands. Never force.
 
 Then update the remote work branch so it contains the merge: `git -C "$WT" push origin HEAD:"$BRANCH"`. This only fast-forwards, so it's safe.
+
+### Tag the release
+
+```bash
+git -C "$WT" tag "v$NEW" && git -C "$WT" push origin "v$NEW"
+```
+
+The tag push starts `.github/workflows/release.yml`, which builds the addon, zips it and publishes `NoobQuest.zip` as
+the **Latest** release (about a minute). If the tag push is rejected because `v$NEW` already exists (someone tagged that
+number by hand), delete the local tag (`git tag -d "v$NEW"`), fetch, check out `origin/main` detached, bump again (same
+block; it counts past the existing tag), push to main and tag again. Never move or delete a tag on origin.
+
+Watch the release run in the background: `RUN=$(gh run list --workflow release.yml --event push --branch "v$NEW" --json databaseId -q '.[0].databaseId')` (may take ~10 s to appear), then `gh run watch "$RUN" --exit-status > /dev/null`. If it fails, report the failing step and `gh run view "$RUN" --log-failed | tail -40`.
 
 ## 5. Clean up
 
@@ -134,6 +167,7 @@ If a real folder (not a junction) is in the way, don't delete it: tell the user.
 Tell the user, briefly:
 
 - what was done, plus the branch name and the merge commit SHA now on `origin/main`
+- **release**: the new version and its page, `https://github.com/SuperNerdEric/NoobQuest/releases/tag/v<NEW>` (the download is always `https://github.com/SuperNerdEric/NoobQuest/releases/latest/download/NoobQuest.zip`), or the release run's failure
 - what was verified (builds/tests run and their results) and what wasn't
 - **merge conflicts**: "none", or one line per file with how it was resolved. Put any **risky** resolution first and explain clearly what could regress and what to check.
 - **local sync**: whether the main checkout was fast-forwarded and rebuilt (they can `/reload` in game now), whether their uncommitted work was stashed and restored cleanly, and any problem from step 6 (diverged `main`, pop conflicts with the stash name, build failure, junction issue).

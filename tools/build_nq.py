@@ -14,7 +14,7 @@ OUT = os.path.join(ROOT, 'NoobQuest')  # the built addon; Interface/AddOns/NoobQ
 VENDOR = os.path.join(ROOT, 'vendor')  # embedded ShortestPathForever (Nav/), Bindings.xml, LICENSE, nav_toc.txt
 SRC = os.path.join(ROOT, 'nq_src')
 ZG = json.load(open(os.path.join(ROOT, 'data', 'zonegraph.json')))
-VERSION = '0.3.0'
+VERSION = open(os.path.join(ROOT, 'VERSION')).read().strip()  # bumped and tagged by /work on every merge
 
 FLAG_BITS = {'repeatable': 1, 'dungeon': 2, 'escort': 4, 'timed': 8, 'event': 16, 'itemStarted': 32, 'eliteTarget': 64,
              'classQuest': 128, 'profession': 256, 'unknownObjectives': 512, 'diesOnPurpose': 1024}
