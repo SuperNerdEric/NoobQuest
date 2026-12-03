@@ -412,7 +412,7 @@ local function objStops(id, q, ref, out)
 				local p = { st[2], st[3], st[4], st[5], st[6], st[7], st[8], 0, 0, "", "", st[10] }
 				local tp, work = viaStop(id, p, st[8])
 				local s = { "obj", id, tp, work, p, note = k }
-				if st[15] then R.AlongStop(s, id, st) end
+				if type(st[15]) == "table" then R.AlongStop(s, id, st) end
 				out[#out + 1] = s
 			end
 		end
