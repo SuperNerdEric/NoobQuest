@@ -1258,16 +1258,24 @@ end
 -- check box: checked = still skipped. Unchecked ones are un-skipped when the page is left (Back, OK, Escape or the
 -- window closing) and planned in again (Guide.Unskip); until then a box can be checked back.
 local SK_WHY = { player = "you skipped it", dungeon = "its dungeon run was skipped", closed = "no longer offered to you" }
-local skippedRows, skippedList = 0, nil
+local skippedRows, skippedList, skippedClear = 0, nil, nil
+local SK_TOP = 40   -- rows start under the intro and the Clear all skips button
 local unskip = {}   -- quest -> true: unchecked on the page, un-skipped when it is left
 
 PAGES.skipped = { "Skipped quests", function(content, width)
-	local intro = text(content, "GameFontHighlightSmall"); intro:SetPoint("TOPLEFT", 4, -8); intro:SetWidth(width - 8)
+	-- Clear all skips: unchecks every quest listed (un-skipped when the page is left, like unchecking each one)
+	local rows = {}
+	local clear = flatButton(content, "Clear all skips", 120, false, function()
+		for id in pairs(NQ.char.skipped) do unskip[id] = true end
+		for _, r in ipairs(rows) do if r:IsShown() then r.box:Set(false) end end
+	end)
+	clear:SetHeight(22); clear:SetPoint("TOPRIGHT", content, "TOPRIGHT", -8, -6)
+	skippedClear = clear
+	local intro = text(content, "GameFontHighlightSmall"); intro:SetPoint("TOPLEFT", 4, -8); intro:SetWidth(width - 8 - 135)
 	intro:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	intro:SetText("Checked quests stay skipped. Uncheck a quest to plan it again; it is put back when you leave this page.")
-	local empty = text(content, "GameFontHighlight"); empty:SetPoint("TOPLEFT", 8, -(DL_TOP + 8))
+	local empty = text(content, "GameFontHighlight"); empty:SetPoint("TOPLEFT", 8, -(SK_TOP + 8))
 	empty:SetText("No skipped quests on this character.")
-	local rows = {}
 	skippedList = rows
 	return function()
 		local list = {}
@@ -1296,7 +1304,7 @@ PAGES.skipped = { "Skipped quests", function(content, width)
 				r.info:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 				rows[i] = r
 			end
-			r:SetPoint("TOPLEFT", 0, -(DL_TOP + (i - 1) * DL_ROW))
+			r:SetPoint("TOPLEFT", 0, -(SK_TOP + (i - 1) * DL_ROW))
 			r.qid = e[1]
 			local q = Q[e[1]]
 			r.name:SetText(name(e[1]) .. (q and q[F.QL] and ("  |cff8a8c90" .. q[F.QL] .. "|r") or ""))
@@ -1305,9 +1313,9 @@ PAGES.skipped = { "Skipped quests", function(content, width)
 			r:Show()
 		end
 		for i = #list + 1, #rows do rows[i]:Hide() end
-		if #list == 0 then empty:Show() else empty:Hide() end
+		if #list == 0 then empty:Show(); clear:Hide() else empty:Hide(); clear:Show() end
 		skippedRows = #list
-		return DL_TOP + math.max(#list, 1) * DL_ROW + 4
+		return SK_TOP + math.max(#list, 1) * DL_ROW + 4
 	end
 end, leave = function()
 	local ids = {}
@@ -1323,6 +1331,8 @@ function UI.ShowSkipped()
 end
 -- row i of the page as last filled ({qid, box, name, info}; tools/test_nq.py)
 function UI.SkippedRow(i) return skippedList and skippedList[i] end
+-- the page's Clear all skips button (tools/test_nq.py)
+function UI.SkippedClearButton() return skippedClear end
 
 -- ------------------------------------------------------------------ Escape menu button
 -- A "NoobQuest" button in the game menu under Options / Shop (under EllesmereUI's buttons when that addon put
