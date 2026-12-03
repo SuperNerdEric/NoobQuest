@@ -16,6 +16,7 @@ local floor, max, min, sqrt = math.floor, math.max, math.min, math.sqrt
 
 S.COMMIT = 40          -- turn-ins walked per plan before planning again
 S.GRIND_S = 600        -- one grind step when nothing is worth doing
+S.GRIND_REAL = 1       -- the world's grinding pace against the planner's model (benchmark: what if grinding is slower?)
 S.START = {            -- first quest giver of each race: zone name, map x, y
 	Orc = { "Durotar", 43.3, 68.5 }, Troll = { "Durotar", 43.3, 68.5 }, Undead = { "Tirisfal Glades", 30.2, 71.6 },
 	Tauren = { "Mulgore", 44.7, 76.2 }, Human = { "Elwynn Forest", 48.2, 42.9 }, Dwarf = { "Dun Morogh", 29.7, 71.2 },
@@ -285,7 +286,7 @@ function S.Build(opts)
 		R.lastRoute = nil
 		local did, turned, si = 0, 0, 1
 		if steps[1] and steps[1][1] == STEP.GRIND then
-			local g = R.GrindRate(state.level) * S.GRIND_S
+			local g = R.GrindRate(state.level) * S.GRIND_S * S.GRIND_REAL
 			local last = rows[#rows]
 			if last and last[1] == STEP.GRIND then last[11] = last[11] + S.GRIND_S / 60
 			else emit({ STEP.GRIND, 0, 0, 0, 0, 0, -1, 0, 0, steps[1][10], S.GRIND_S / 60 }) end
@@ -343,7 +344,7 @@ function S.Build(opts)
 			-- nothing of the plan could be walked (objectives the data cannot reach): drop the log and grind a little
 			stuck = stuck + 1
 			for id in pairs(state.log) do emit({ STEP.ABANDON, id, 0, 0, 0, 0, -1, 0, 0, "", 0 }); abandon(id); NQ.char.skipped[id] = true end
-			addXP(R.GrindRate(state.level) * S.GRIND_S); clock = clock + S.GRIND_S; grindS = grindS + S.GRIND_S
+			addXP(R.GrindRate(state.level) * S.GRIND_S * S.GRIND_REAL); clock = clock + S.GRIND_S; grindS = grindS + S.GRIND_S
 			if stuck > 50 then break end
 		else
 			stuck = 0
