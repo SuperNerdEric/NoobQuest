@@ -13,7 +13,9 @@ In game: `/noobquest` or `/nq` (also `/noobq`). Try `/nq config`, `/nq reroute`,
 - `data/`: extracted quest, NPC and item data, Forever XP data, and precomputed routes
 - `vendor/`: embedded ShortestPathForever navigation (GPL-3.0-or-later), rebranded as NoobQuest Navigation by
   `tools/vendor_spf.py` (own globals `NoobQuestNav*`, `/nqnav`, own SavedVariables; RestedXP/Guidelime/TomTom
-  followers off) so it runs next to the standalone ShortestPathForever, RestedXP and TomTom without clashing.
+  followers off) so it runs next to the standalone ShortestPathForever, RestedXP and TomTom without clashing. It
+  only guides NoobQuest's steps: it never uses the game's map waypoint, plans no journey from a shift-click or map
+  pin and adds no Journey section to the quest tracker, so the standalone addon's own journeys run alongside it.
   Its art is NoobQuest's own, drawn by `tools/make_media.py`.
 - `NoobQuest/`: the built addon (git-ignored)
 

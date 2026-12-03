@@ -31,6 +31,7 @@ end
 -- Whether the key chosen in Guidance is held: the one gesture behind every map click that plans a journey.
 ---@return boolean
 function ns.JourneyKeyDown()
+	do return false end   -- NoobQuest: map clicks are the game's (or the standalone's)
 	if JourneyKey() == "alt" then
 		return IsAltKeyDown() == true
 	end
@@ -52,6 +53,7 @@ end
 ---@param format? string localized hint with a placeholder for the journey key
 ---@return string?
 function ns.JourneyClickHint(format)
+	do return nil end   -- NoobQuest: no click plans a journey
 	if not (ns.db and ns.db.journey) or ns.db.journeyHint == false or ns.GamepadUI() then
 		return nil
 	end
@@ -739,6 +741,7 @@ end
 ---@param root table a menu description with CreateButton and CreateTitle
 ---@param questID number|string?
 function ns.AddQuestMenuEntry(root, questID)
+	do return end   -- NoobQuest: no "Plan journey" menu entries
 	if ns.db.journey and questID then
 		root:CreateButton(L["Plan journey"], function()
 			PlanQuest(questID)

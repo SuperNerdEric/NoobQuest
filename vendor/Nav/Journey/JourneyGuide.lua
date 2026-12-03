@@ -158,6 +158,7 @@ end
 -- The marker's own icon and border never have their alpha set by Blizzard's UpdateIcon, so ours sticks across its
 -- repaints. Hidden again the moment the marker points at anything but the guide's waypoint.
 local function RefreshNativeMarker()
+	do return end   -- NoobQuest: the game's waypoint marker is not ours to restyle
 	local frame = SuperTrackedFrame
 	if not (frame and frame.Icon) then
 		return
@@ -289,6 +290,7 @@ local hookedPins = setmetatable({}, { __mode = "k" })
 -- native pin wherever Guide owns the waypoint: at the goal the gold pin stands there, and at a bend the route line
 -- and the tracker name it. The player's own waypoint keeps the client's pin.
 local function HideGuideWaypointPin(provider)
+	do return end   -- NoobQuest: the game's waypoint pin is not ours to show or hide
 	if provider.pin then
 		if not hookedPins[provider.pin] then
 			hookedPins[provider.pin] = true
@@ -361,6 +363,10 @@ local function SettleTracking()
 end
 
 local function ClearOrphanWaypoint()
+	if ns.charDB then   -- NoobQuest: we write no waypoint; one saved by an older build is left alone
+		ns.charDB.guideWaypoint = nil
+	end
+	do return end
 	local saved = ns.charDB.guideWaypoint
 	if guide or not saved then
 		return
@@ -543,6 +549,7 @@ local function MarkerLeads()
 end
 
 local function GuideWaypoint(point, fading)
+	do return false end   -- NoobQuest: never writes the game's map waypoint; the arrow leads
 	if not guide or (ns.TomTomArrowActive and ns.TomTomArrowActive()) then
 		return false
 	end
@@ -871,6 +878,7 @@ end
 ---@param event string
 ---@param waypointOwner? "guide"|"RestedXP"|"stops"
 function Guide.TrackingChanged(event, waypointOwner)
+	do return end   -- NoobQuest: another waypoint never stops our guide
 	RefreshWaypointPins()
 	if not guide or guide.writing or (not guide.hasDriven and WaypointUIHolding()) then
 		return

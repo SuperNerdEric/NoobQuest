@@ -9,11 +9,11 @@ NQ.Guide = G
 local F, STEP = NQ.F, NQ.STEP
 local floor, abs = math.floor, math.abs
 
--- The navigation that draws the arrow, route lines and map/minimap pins: our embedded copy (NoobQuestNav), or the
--- standalone ShortestPathForever while that is loaded (the embedded copy stands down then: only one may drive the
--- game's map waypoint).
+-- The navigation that draws the arrow, route lines and map/minimap pins: always our embedded copy (NoobQuestNav).
+-- The standalone ShortestPathForever, when installed, runs beside it with journeys of its own (shift-click, map pins,
+-- its quest tracker section): our copy never touches the game's map waypoint, so neither one stops the other.
 function NQ.NavAPI()
-	local nav = rawget(_G, "NoobQuestNav") or rawget(_G, "ShortestPathForever")
+	local nav = rawget(_G, "NoobQuestNav")
 	return type(nav) == "table" and nav.API or nil
 end
 

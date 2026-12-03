@@ -22,6 +22,7 @@ local ChatBoxOpen
 Pins.SPAWN_REACH = 8
 
 function Pins.ShiftRouteModifier()
+	do return false end   -- NoobQuest: no shift-click journeys
 	return IsShiftKeyDown() and not IsControlKeyDown() and not IsAltKeyDown()
 end
 

@@ -11,9 +11,12 @@ installed next to NoobQuest:
  - the user-facing name is "NoobQuest Navigation" (the credits keep their original wording)
  - it never follows another guide: the RestedXP, Guidelime, Dugi and Zygor followers and the TomTom shim start off
    (and are turned off once in older saves), and it never claims /way
- - while the standalone ShortestPathForever is loaded, the embedded copy does not start and NoobQuest drives the
-   standalone's API instead: two navigations would fight over the game's one map waypoint (each takes the other's
-   waypoint for a player pin and stops its own guide), so only one may run
+ - it runs beside the standalone ShortestPathForever, each with its own journey (both arrows and lines may show):
+   the embedded copy never writes or reacts to the game's one map waypoint or super-tracking, so neither takes the
+   other's waypoint for a player pin and stops its guide
+ - it only ever guides NoobQuest's steps: no journey from a shift-click on the map, a map pin, a focused quest, a
+   quest menu, the Nearby services or /way; no "Shift-click to plan a journey" hints; no Journey section in the
+   quest tracker and no Nearby tab in the quest log column. With the standalone installed, those are its own.
 """
 import os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,10 +27,6 @@ DST = os.path.join(VENDOR, 'Nav')
 SKIP_DIRS = {'.git', '.github', 'docs', 'tests', 'tools'}
 KEEP_NAME = ('Data/Credits.lua', 'Libs/ForeverCore/Data/Credits.lua')   # contributors' own words stay as written
 
-GUARD = ('-- NoobQuest: do not start this embedded copy while the standalone ShortestPathForever is loaded (it loads\n'
-         '-- first via OptionalDeps). Both would drive the one map waypoint; NoobQuest uses the standalone API instead.\n'
-         'if C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("ShortestPathForever") then\n'
-         '\tlocal _, host = ...\n\thost.ForeverCoreHostChunks = nil\n\treturn\nend\n')
 OLD_GUARD = re.compile(r'-- (?:RXPGuides_ForeverSafe|NoobQuest): do not start this embedded copy.*?\nend\n', re.S)
 
 # (file, old, new): NoobQuest's own behaviour. Each old text must be found once, unless new is already there.
@@ -47,6 +46,79 @@ PATCHES = [
      '\tfor key, value in pairs(DEFAULTS) do\n\t\tif ns.db[key] == nil then\n\t\t\tns.db[key] = value\n\t\tend\n\tend\n'),
     ('Core/Way.lua', 'local function WayTaken(loggedIn)\n',
      'local function WayTaken(loggedIn)\n\tdo return true end   -- NoobQuest: /way stays with TomTom or the standalone addon; /nqnav way works\n'),
+    # --- NoobQuest: runs beside the standalone ShortestPathForever, guiding NoobQuest's steps only ---
+    ('Core/Core.lua', '\tfor key, value in pairs(DEFAULTS) do\n\t\tif ns.db[key] == nil then\n\t\t\tns.db[key] = value\n\t\tend\n\tend\n',
+     '\tfor key, value in pairs(DEFAULTS) do\n\t\tif ns.db[key] == nil then\n\t\t\tns.db[key] = value\n\t\tend\n\tend\n'
+     '\t-- NoobQuest: no Nearby tab or map button (their picks would plan a journey of the player\'s own), no Journey\n'
+     '\t-- section in the quest tracker, no map-pin or focused-quest journeys and no "Shift-click to plan" hints.\n'
+     '\tfor key, value in pairs({ nearbyTab = false, nearbyMapButton = false, journeyTracker = false, tracker = false,\n'
+     '\t\tfocusedQuest = false, mapPinRoutes = false, journeyHint = false, minimapHint = false }) do\n'
+     '\t\tns.db[key] = value\n'
+     '\tend\n'),
+    ('Core/API.lua', 'local function NavigateRoute(owner, stops, options, checked)\n',
+     'local function NavigateRoute(owner, stops, options, checked)\n'
+     '\tif owner ~= "NoobQuest" then   -- NoobQuest: only NoobQuest\'s own steps are guided\n'
+     '\t\treturn false\n'
+     '\tend\n'),
+    ('Core/API.lua', 'function ns.JourneyOwner()\n\treturn route and route.owner\nend\n',
+     'function ns.JourneyOwner()\n\treturn route and route.owner\nend\n\n'
+     '-- NoobQuest: a journey starts only for a stop of the route NoobQuest submitted (or the goal it is already on).\n'
+     '-- A player\'s click, pin, quest or Nearby pick is a new point of no route, so it never replaces NoobQuest\'s.\n'
+     '---@param point SPFPoint?\n'
+     '---@return boolean\n'
+     'function ns.NoobQuestOwnsPoint(point)\n'
+     '\tif not (point and route and route.owner == "NoobQuest") then\n'
+     '\t\treturn false\n'
+     '\tend\n'
+     '\tif point == ns.JourneyGoal() then\n'
+     '\t\treturn true\n'
+     '\tend\n'
+     '\tfor _, p in ipairs(route.points) do\n'
+     '\t\tif p == point or p == point.stop then\n'
+     '\t\t\treturn true\n'
+     '\t\tend\n'
+     '\tend\n'
+     '\treturn false\n'
+     'end\n'),
+    ('Journey/Journey.lua', 'function ns.StartJourney(point, policy)\n\tForgetPendingFocus()\n',
+     'function ns.StartJourney(point, policy)\n'
+     '\tif not ns.NoobQuestOwnsPoint(point) then   -- NoobQuest: no journey of the player\'s own\n'
+     '\t\treturn false\n'
+     '\tend\n'
+     '\tForgetPendingFocus()\n'),
+    # the game's one map waypoint and super-tracking are left to the player and the standalone addon
+    ('Journey/Journey.lua', '\tdriver:RegisterEvent("SUPER_TRACKING_CHANGED")\n\tdriver:RegisterEvent("USER_WAYPOINT_UPDATED")\n',
+     '\t-- NoobQuest: never reacts to the game\'s map waypoint or super-tracking (another addon\'s or the player\'s)\n'),
+    ('Journey/JourneyGuide.lua', 'local function GuideWaypoint(point, fading)\n',
+     'local function GuideWaypoint(point, fading)\n'
+     '\tdo return false end   -- NoobQuest: never writes the game\'s map waypoint; the arrow leads\n'),
+    ('Journey/JourneyGuide.lua', 'local function HideGuideWaypointPin(provider)\n',
+     'local function HideGuideWaypointPin(provider)\n'
+     '\tdo return end   -- NoobQuest: the game\'s waypoint pin is not ours to show or hide\n'),
+    ('Journey/JourneyGuide.lua', 'local function RefreshNativeMarker()\n',
+     'local function RefreshNativeMarker()\n'
+     '\tdo return end   -- NoobQuest: the game\'s waypoint marker is not ours to restyle\n'),
+    ('Journey/JourneyGuide.lua', 'function Guide.TrackingChanged(event, waypointOwner)\n',
+     'function Guide.TrackingChanged(event, waypointOwner)\n'
+     '\tdo return end   -- NoobQuest: another waypoint never stops our guide\n'),
+    ('Journey/JourneyGuide.lua', 'local function ClearOrphanWaypoint()\n',
+     'local function ClearOrphanWaypoint()\n'
+     '\tif ns.charDB then   -- NoobQuest: we write no waypoint; one saved by an older build is left alone\n'
+     '\t\tns.charDB.guideWaypoint = nil\n'
+     '\tend\n'
+     '\tdo return end\n'),
+    # no shift-click (or alt-click) journeys, no hints about them, no quest-menu entries
+    ('Journey/JourneyInput.lua', 'function ns.JourneyKeyDown()\n',
+     'function ns.JourneyKeyDown()\n\tdo return false end   -- NoobQuest: map clicks are the game\'s (or the standalone\'s)\n'),
+    ('Journey/JourneyInput.lua', 'function ns.JourneyClickHint(format)\n',
+     'function ns.JourneyClickHint(format)\n\tdo return nil end   -- NoobQuest: no click plans a journey\n'),
+    ('Journey/JourneyInput.lua', 'function ns.AddQuestMenuEntry(root, questID)\n',
+     'function ns.AddQuestMenuEntry(root, questID)\n\tdo return end   -- NoobQuest: no "Plan journey" menu entries\n'),
+    ('Journey/CompanionPins.lua', 'function Pins.ShiftRouteModifier()\n',
+     'function Pins.ShiftRouteModifier()\n\tdo return false end   -- NoobQuest: no shift-click journeys\n'),
+    # no Journey section in the quest tracker
+    ('UI/Tracker.lua', 'ns.Init(function()\n\t-- The shared column builds the section',
+     'ns.Init(function()\n\tdo return end   -- NoobQuest: no Journey section in the quest tracker\n\t-- The shared column builds the section'),
 ]
 
 
@@ -73,8 +145,6 @@ def rebrand():
             rel = os.path.relpath(p, DST).replace(os.sep, '/')
             s = open(p, encoding='utf-8', errors='surrogateescape').read()
             t = rewrite(s, rel)
-            if rel == 'ForeverCoreRun.lua':
-                t = GUARD + t
             if t != s:
                 n_rw += 1
                 open(p, 'w', encoding='utf-8', errors='surrogateescape', newline='').write(t)

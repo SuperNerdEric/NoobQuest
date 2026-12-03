@@ -834,6 +834,9 @@ end
 ---@param policy? SPFRoutePolicy
 ---@return boolean
 function ns.StartJourney(point, policy)
+	if not ns.NoobQuestOwnsPoint(point) then   -- NoobQuest: no journey of the player's own
+		return false
+	end
 	ForgetPendingFocus()
 	policy = policy or "normal"
 	point = ns.InstanceEntrance(point)
@@ -965,8 +968,7 @@ ns.Init(function()
 	driver:RegisterEvent("PLAYER_REGEN_ENABLED")
 	driver:RegisterEvent("QUEST_TURNED_IN")
 	driver:RegisterEvent("QUEST_REMOVED")
-	driver:RegisterEvent("SUPER_TRACKING_CHANGED")
-	driver:RegisterEvent("USER_WAYPOINT_UPDATED")
+	-- NoobQuest: never reacts to the game's map waypoint or super-tracking (another addon's or the player's)
 	driver:RegisterEvent("PLAYER_LOGIN")
 	driver:RegisterEvent("PLAYER_ENTERING_WORLD")
 	driver:SetScript("OnEvent", function(self, event, questID)
