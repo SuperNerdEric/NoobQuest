@@ -361,7 +361,7 @@ def objectives(q, fac):
         for o in raw[0]:
             if o and o[0] is not None:
                 n = qdb.N.get(str(o[0])) or {}
-                add('kill', o[0], n.get('name'), count_for(n.get('name'), text, 1 if (n.get('rank') or 0) else 8), [mobinfo(o[0])], [])
+                add('kill', o[0], n.get('name'), count_for(n.get('name'), text, 1 if (n.get('rank') or 0) or len(spawns(n)) <= 2 else 8), [mobinfo(o[0])], [])   # no number in the text: 8, but 1 for an elite or a named NPC (<= 2 spawns: 'Captain Perrine')
     if len(raw) > 1 and raw[1]:
         for o in raw[1]:
             if o and o[0] is not None:

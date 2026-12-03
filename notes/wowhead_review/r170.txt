@@ -1,0 +1,40 @@
+# Batch 170 reviewed: 15 quests
+Q 4244 | Wowhead Forever quest 4244 comments (14051, Thottbot, Dertren)
+# note: Mithril Casing is crafted by engineers or bought at the auction house; the data's Badlands drop pins are wrong and no usable location exists.
+V 64,17 | Enter the Fungal Rock cave | for=accept;turnin
+
+Q 4245 | Wowhead Forever quest 4245 comments (mgarland, Allakhazam, jfoobar)
+V 64,17 | Enter the Fungal Rock cave | for=accept
+E
+
+Q 4284,4285,4287,4288,4321 | Wowhead Forever quest 4284 comments (Thottbot, Allakhazam)
+V 44,7 | Enter the cave, follow the winding path | for=accept;turnin
+
+Q 4289 | Wowhead Forever quest 4289 comments (33042, Thottbot)
+V 64,17 | Enter the Fungal Rock cave | for=obj
+
+Q 4292 | Wowhead Forever quest 4292 comments (43758, Thottbot, Allakhazam)
+S 71.5,76.0 0.5 | Open Torwa's Pouch for meat and pheromones. | item=11569 | use=11568
+S 79.9,49.9 0.5 | Use the meat on the flat black rock. | use=11569
+S 79.9,49.9 0.5 | Use the pheromone mixture on the same rock. | use=11570
+S 79.9,49.9 3 | Kill Lar'korwi and take his head. | t=Lar'korwi
+V 76,48 | Take the trail up the mountain | for=S2
+
+Q 4301 | Wowhead Forever quest 4301 comments (Thottbot, Allakhazam)
+V 64,17 | Enter the Fungal Rock cave | for=obj
+
+Q 4491 | Wowhead Forever quest 4491 comments (Thottbot, Allakhazam, 8963)
+S 43.71,8.29 | Escort Ringo to Spraggle Frock; use canteen when he faints | obj=Escort Ringo to Spraggle Frock at Marshal's Refuge | use=11804 | f
+V 55.3,49.9 | Take the slope up to the cave | for=accept
+E
+
+Q 4492 | Wowhead Forever quest 4492 comments (LumiyaSpellsong, woofpuppy, Scoboose)
+# note: the data objective copied from quest 4491 is wrong; this quest only needs you to reach Ringo in his cave.
+S 52.4,50.9 | Climb to Ringo's cave and talk to him | obj=Escort Ringo to Spraggle Frock at Marshal's Refuge | t=Ringo | f
+V 55.3,49.9 | Take the slope up to the cave | for=turnin
+
+Q 4501 | Wowhead Forever quest 4501 comments (Anastasjev, Thottbot)
+A Click the stone sign
+# note: data objective #2 says Frenzied Pterrordax x10; the quest needs 15.
+
+# DONE

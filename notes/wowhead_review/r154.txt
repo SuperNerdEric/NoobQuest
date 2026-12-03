@@ -1,0 +1,24 @@
+# Batch 154 reviewed: 18 quests
+Q 905 | Wowhead Forever quest 905 comments (Allakhazam, MasterJunn: right-click each nest with a feather)
+U #1 | 5165
+U #2 | 5165
+U #3 | 5165
+
+Q 1060 | Wowhead Forever quest 1060 comments (ProxyNSL, Allakhazam: path south at 71.8,91.0 leads to the troll camp and cave)
+V @Stonetalon Mountains 71.8,91.0 | Take the path south | for=turnin
+
+Q 3281 | Wowhead Forever quest 3281 comments (Gralorn: canyon entrance at 57.35,52.04; chest at the very back)
+V 57.4,52.0 | Enter the raptor grounds | for=#1
+H #1 | Chest at the back, past raptors
+
+Q 3370 | Wowhead Forever quest 3370 comments (Mypciscraze: Mathrengyl is on the 2nd floor)
+T Second floor
+
+Q 3513 | Wowhead Forever quest 3513 comments (Allakhazam, Thottbot: Kadrak is on the 2nd floor of the right tower)
+T Second floor of the right tower
+# note: the scroll comes from Aean, a rare outrunner who wanders the south Barrens, sometimes standing at a centaur tent near 47.3,41.8
+
+Q 3514 | Wowhead Forever quest 3514 comments (Thottbot, Allakhazam: Kadrak is on the 2nd floor of the right tower)
+A Second floor of the right tower
+T Second floor of the right tower
+# DONE

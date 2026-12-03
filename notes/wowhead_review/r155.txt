@@ -1,0 +1,21 @@
+# Batch 155 reviewed: 18 quests
+Q 3924 | Wowhead Forever quest 3924 comments (Thottbot, Allakhazam, Silverado)
+V 60,3 | Enter the mine | for=#3
+R 60
+Q 4021 | Wowhead Forever quest 4021 comments (Zhenocnra, Allakhazam, katizzle)
+S 45.34,28.41 1 | Ask Regthar where the invaders are | t=Regthar Deathgate | f
+H #1 | Kill Krom'zar, then click banner
+E
+Q 4921 | Wowhead Forever quest 4921 comments (Axidos, Thottbot, Tebinium)
+H #1 | Click corpse, inspect body further
+Q 5041 | Wowhead Forever quest 5041 comments (Allakhazam, Thottbot, Wimbleton)
+H #1 | Click crate pile, not a drop
+Q 5052 | Wowhead Forever quest 5052 comments (Thottbot, Allakhazam, 1815744)
+S 44.8,51.6 | Loot Blood Shards from Bristlebacks or mine veins | t=Bristleback Thornweaver;Bristleback Hunter | obj=Blood Shard
+# note: data lists Westfall vein points for this objective; Barrens pins are used instead.
+Q 6541 | Wowhead Forever quest 6541 comments (Thottbot, Allakhazam)
+T Top of the eastern tower
+Q 6543 | Wowhead Forever quest 6543 comments (Thottbot, Allakhazam)
+A Top of the eastern tower
+T Top of the eastern tower
+# DONE

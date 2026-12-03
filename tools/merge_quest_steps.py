@@ -152,20 +152,24 @@ def parse_review(path):
             elif tag == 'V':
                 umap, x, y, _ = _xy(parts[0].split(), where)
                 w = {'text': parts[1], 'uiMap': umap, 'x': x, 'y': y}
+                kinds, only = [], []
                 for p in parts[2:]:
                     if p.startswith('for='):
-                        f = p[4:].strip()
-                        if f.lower() in ('obj', 'accept', 'turnin'): w['for'] = f.lower()
-                        else:   # only some objectives: '#2' data objective 2, 'S1' the quest's first note step
-                            only = []
-                            for r in f.split(';'):
-                                r = r.strip()
-                                if re.match(r'^[Ss]\d+$', r): only.append('S' + r[1:])
-                                else: only.append('#' + str(_objref(r, q, where)))
-                            w['only'] = only
+                        # several at once ('accept;turnin', 'accept;#2'): one waypoint per list. 'obj' = every objective;
+                        # '#2' data objective 2, 'S1' the quest's first note step = only those objectives
+                        for r in p[4:].split(';'):
+                            r = r.strip()
+                            if r.lower() in ('obj', 'accept', 'turnin'): kinds.append(r.lower())
+                            elif re.match(r'^[Ss]\d+$', r): only.append('S' + r[1:])
+                            elif r: only.append('#' + str(_objref(r, q, where)))
                     elif p: raise AssertionError((where, 'unknown V field', p))
                 assert len(w['text'].split()) <= 8, (where, 'go text too long', w['text'])
-                cur.setdefault('via', []).append(w)
+                if only and 'obj' not in kinds: kinds.append('obj')
+                for k in kinds or ['obj']:
+                    w2 = dict(w)
+                    if k != 'obj': w2['for'] = k
+                    elif only: w2['only'] = only
+                    cur.setdefault('via', []).append(w2)
             elif tag == 'R': cur['viaLeash'] = int(float(rest.split()[0]))
             elif tag == 'H':
                 cur.setdefault('hints', {})[str(_objref(parts[0], q, where))] = parts[1]

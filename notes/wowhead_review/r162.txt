@@ -1,0 +1,23 @@
+# Batch 162 reviewed: 20 quests
+Q 1149 | Wowhead Forever quest 1149 comments (Thottbot, geekySmurfer, TRGJenkins)
+V 54.66,44.67 | Take the ramp up | for=accept;turnin
+# note: after accepting you are teleported to a cliff; jump off the wooden plank only (no coordinate in packet), then you return to Dorn.
+
+Q 1150 | Wowhead Forever quest 1150 comments (Tankme, Thottbot, Allakhazam)
+V 27,51 | Enter the cave | for=obj
+H #1 | Break crates to spawn her
+
+Q 1154 | Wowhead Forever quest 1154 comments (Yagi, Thottbot, Allakhazam)
+V @Stonetalon Mountains 78,42 | Enter the Talondeep tunnel | for=obj
+H #1 | Deep inside, on central platform
+
+Q 1181 | Wowhead Forever quest 1181 comments (Allakhazam)
+T Top floor of the tavern
+
+Q 1182 | Wowhead Forever quest 1182 comments (Thottbot, 4526, Allakhazam)
+U #1 | 5851
+H #2 | Top of the oil tower
+
+Q 1187 | Wowhead Forever quest 1187 comments (Thottbot, nmb3000, Allakhazam)
+V @Dustwallow Marsh 55.8,50.0 | Climb up from the bay | for=obj
+# DONE

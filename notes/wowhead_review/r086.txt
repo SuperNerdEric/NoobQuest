@@ -56,7 +56,7 @@ V @Wetlands 34,40 | Enter Whelgar's Excavation Site | for=accept
 V @Wetlands 37,43 | Take the long ramp up | for=accept
 
 Q 4261 | Wowhead Forever quest 4261 comments (dasbaum, Zram, 2091, Allakhazam)
-A Use Flute of the Ancients by the statue
+A Use the flute by the statue
 S @Felwood 49.6,29.6 | Use the Flute of the Ancients at the statue | use=11445
 E | #1
 # DONE

@@ -1,0 +1,25 @@
+# Batch 169 reviewed: 18 quests
+Q 3912 | Wowhead Forever quest 3912 comments (7423, Tyranney, narthur157, Thottbot)
+S @Tanaris 54.0,28.7 1 | Drink the Videre Elixir at the graveyard; stay dead | use=11243 | obj=Videre Elixir
+D
+# note: after drinking, stay dead, run due north as a ghost to Gaeriyan, then come back and resurrect.
+
+Q 3913 | Wowhead Forever quest 3913 comments (7423, Thottbot)
+T Resurrect first; click the gravestone
+
+Q 3914 | Wowhead Forever quest 3914 comments (Thottbot)
+A Click the conspicuous gravestone
+
+Q 3941 | Wowhead Forever quest 3941 comments (Thottbot, 7423)
+V @Un'Goro Crater 43,7 | Enter the cave | for=turnin
+
+Q 3962 | Wowhead Forever quest 3962 comments (Kraagor55, 7423, Allakhazam)
+E no
+V @Un'Goro Crater 52,41 | Take the path up the ridge | for=obj
+U #1 | 11522
+H #1 | Fight inside the cave
+
+Q 4005 | Wowhead Forever quest 4005 comments (Draemon, Thottbot)
+S @Tanaris 70.0,49.9 1 | Empty the pack; stand in the circle, use the Book. | use=11169 | obj=Book of Aquor
+S @Tanaris 70.0,49.9 3 | Kill Aquementas; the items become the Silver Totem. | t=Aquementas
+# DONE

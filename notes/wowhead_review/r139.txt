@@ -1,4 +1,4 @@
-# Batch 139 reviewed: 5 quests
+# Batch 139 reviewed: 17 quests
 Q 624 | Wowhead Forever quest 624 comments (Arcolite, rangersix, Thottbot)
 # note: starts from a scroll found below deck on one of the three Bloodsail ships off Booty Bay (comment: 33.7,88.2); must have it before the Soggy Scroll under the bridge can be clicked
 T Scroll in water under the bridge
@@ -11,3 +11,18 @@ Q 626 | Wowhead Forever quest 626 comments (Thottbot, Allakhazam)
 T Chest underwater at waterfall base
 # note: waterfall chest at The Hinterlands; can jump from the top of the falls into deep water, or walk down a trail from the south
 
+Q 627 | Wowhead Forever quest 627 comments (23236, Thottbot, Allakhazam)
+V @Arathi Highlands 81,39 | Take the hidden path up | for=#1
+V @Arathi Highlands 83,36 | Enter the cave | for=#1
+# note: needs Mining (ore node) or buy Lesser Bloodstone Ore on the auction house; cave full of kobolds
+
+Q 629 | Wowhead Forever quest 629 comments (5188, Thottbot, Allakhazam)
+H #1 | Tablet leaning on outer wall, underwater
+
+Q 1036 | Wowhead Forever quest 1036 comments (DrDre, Allakhazam)
+T Below decks on the Crimson Veil
+# note: needs Hated with Booty Bay and Friendly with Bloodsail Buccaneers
+
+Q 3625 | Wowhead Forever quest 3625 comments (Thottbot, Allakhazam)
+S 50.6,20.4 1 | Wait while Galvan forges the weapon | t=Galvan the Ancient | obj=Weaponry Creation | f
+# DONE

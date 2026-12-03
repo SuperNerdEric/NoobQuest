@@ -1,0 +1,31 @@
+# Batch 165 reviewed: 34 quests
+Q 1195 | Wowhead Forever quest 1195 comments (Allakhazam, panicstation, eudo)
+U #1 | 5867
+
+Q 1197 | Wowhead Forever quest 1197 comments (10251, Pixelfox, Painor, ToviValdora)
+V @Thousand Needles 44,37.5 | Enter the cave | for=#1
+H #1 | Follow left wall to bottom
+U #1 | 5868
+
+Q 2966 | Wowhead Forever quest 2966 comments (29614, Allakhazam, GTMistral)
+T Click pedestal, talk ghost, repeat
+
+Q 2967 | Wowhead Forever quest 2967 comments (Allakhazam)
+A Click the Uldum Pedestal
+
+Q 361 | Wowhead Forever quest 361 comments (Damdrara, ShadoKitten, Mussidenn)
+# note: letter is a rare drop from Darkeye Bonecasters and other mobs around Agamand Mills; quest starts from the item
+
+Q 370 | Wowhead Forever quest 370 comments (Thottbot, Allakhazam)
+# note: data lists Captain Perrine x8 but the quest needs only 1
+S 51.6,67.6 | Kill Captain Perrine in the tower | t=Captain Perrine | obj=Captain Perrine
+
+Q 371 | Wowhead Forever quest 371 comments (Thottbot, vanDegen)
+# note: data lists Captain Vachon x8 but the quest needs only 1
+S 78.8,56 | Kill Captain Vachon in the tower | t=Captain Vachon | obj=Captain Vachon
+
+Q 372 | Wowhead Forever quest 372 comments (Thottbot, Allakhazam)
+# note: data lists Captain Melrache x8 and Scarlet Bodyguard x8, quest needs 1 and 2
+S 79.4,25.4 | Kill Captain Melrache in the tower | t=Captain Melrache | obj=Captain Melrache
+S 79.4,25.2 | Kill two Scarlet Bodyguards | t=Scarlet Bodyguard | obj=Scarlet Bodyguard
+# DONE

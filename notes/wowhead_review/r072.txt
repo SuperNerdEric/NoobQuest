@@ -9,7 +9,8 @@ R 60
 
 Q 98326 | Wowhead Forever quest 98326 comments (herztequila, pixit, Chloedancer)
 V 42.5,54.4 | Enter the Grizzled Den cave | for=obj
-V 40.5,50.5 | Stay left, then left at the fork | for=obj
+H #1 | Stay left, then left at fork
+# note: the fork waypoint was an estimate (no coordinate in the comments): a hint instead
 R 80
 
 Q 99207 | Wowhead Forever quest 99207 (data lists a bogus kill objective)

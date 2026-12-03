@@ -1,0 +1,32 @@
+# Batch 150 reviewed: 27 quests
+Q 2438 | Wowhead Forever quest 2438 comments (mikekjrny, Allakhazam)
+H #1 | Dresser inside house, on the right
+
+Q 2459 | Wowhead Forever quest 2459 comments (Thottbot, wolframwow, Punie)
+S 68.4,53.0 3 | Kill Ferocitas; loot the Gnarlpine Necklace. | t=Ferocitas the Dream Eater
+S 68.4,53.0 0.5 | Open the Necklace in your bags for the jewel. | item=8050 | use=8049
+
+Q 2561 | Wowhead Forever quest 2561 comments (Thottbot, Allakhazam)
+U #1 | 8149
+# note: select Rageclaw's corpse first, then use the Voodoo Charm
+
+Q 7383 | Wowhead Forever quest 7383 comments (Boxofbeer)
+U #1 | 18152
+
+Q 97236 | Wowhead Forever quest 97236 comments (123user, Punie)
+# note: the Fang of Githyiss drops from a spider (npc 1994) in the back of Shadowthread Cave in Shadowglen; click the fang in your bags to start. The packet has no coordinate for the spider.
+
+Q 98398 | Wowhead Forever quest 98398 comments (none; quest text)
+T Click the fallen Oracle Tree Bark
+
+Q 99050 | Wowhead Forever quest 99050 comments (falcon2099, g90814)
+S 55.3,56.8 1 | Buy an Empty Vial from the vendor upstairs. | obj=Empty Vial | f
+S 55.3,56.8 1 | Buy Refreshing Spring Water from the innkeeper across the road. | obj=Refreshing Spring Water | f
+# note: the data places the vial and spring water in Elwynn Forest; both are bought in Dolanaar (vial upstairs in Byancie's tree, water from the innkeeper across the road)
+
+Q 99053 | Wowhead Forever quest 99053 comments (123user, Ghastly, Yakiniku, Moredhel)
+E
+A Bottom cave level, alcove near Rageclaw
+# note: escort is slow, stops three times and attacks nearby mobs; walk her all the way out of the den to the road
+
+# DONE
