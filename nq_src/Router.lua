@@ -958,12 +958,16 @@ end
 -- give XP (R.DungeonCap): quests that would push us past that are not put in front of the run. Runs come only with
 -- their bundle (a single pick never adds one). When the quest log would overflow, ordinary quests picked up latest in
 -- the plan make room (a few per dungeon). The guide route is not followed in this mode (it was not built this way):
--- R.UseGuide. Nothing here is a fixed list: it all comes from the quest and dungeon data at plan time.
+-- R.UseGuide. A dungeon needs R.PRIORITY_NEAR of its quests picked up in zones the plan already goes to (no detours
+-- for a dungeon off the plan's path). Nothing here is a fixed list: it all comes from the quest and dungeon data at
+-- plan time.
 -- PlanWindow calls R.PriorityBundle from its dungeon loop and R.CapOk from try(); scan() keeps R.RunSlack.
 R.PRIORITY_OPEN = 2     -- dungeons whose quests are gathered at the same time
 R.PRIORITY_BOOST = 3    -- a dungeon's bundle ranks this many times its XP per second against ordinary picks
 R.PRIORITY_STICKY = 1.5 -- ... and this much more once one of its quests is in the log (no switching dungeons)
 R.PRIORITY_CULL = 6     -- ordinary quests one dungeon may take out of the plan to make room in the log
+R.PRIORITY_NEAR = 2     -- a dungeon is taken on only when this many of its quests (chain steps included) are
+                        -- picked up in zones the plan already goes to (or are in the log): no detours for it
 
 function R.Prioritize() return (R.DungeonsOn() and NQ.db.prioritizeDungeons) and true or false end
 function R.UseGuide() return NQ.db.useCached and not NQ.db.prioritizeDungeons end
@@ -1135,6 +1139,21 @@ local function runOff(r, P, under, did)
 	return false
 end
 
+-- quests of ids that are in the log, or picked up (from a giver or an item in the bags) in a zone route r visits
+local function nearCount(ids, r, P)
+	local zones = {}
+	for _, st in ipairs(r) do
+		if st[1] ~= "dungeon" and st[3] and st[3][4] then zones[st[3][4]] = true end
+	end
+	local n = 0
+	for _, id in ipairs(ids) do
+		local q = NQ.Q[id]
+		local s = W(q[F.S])
+		if P.log[id] or (q[F.SITEM] or 0) > 0 or (s and zones[s[4]]) then n = n + 1 end
+	end
+	return n
+end
+
 -- one dungeon's bundle, once the plan has reached the level where its quests open: its quests inserted one by one
 -- (each kept only while every run stays under its cap), the log made room for where it overflows. P: PlanWindow's
 -- view {route(), setRoute(r) (re-scans), try, level(i), endLevel(), routeOk(r, ids), rules, done, planned, skipped,
@@ -1171,6 +1190,7 @@ function R.PriorityBundle(P, did)
 	for _, cid in ipairs(culled) do P.planned[cid] = true end   -- restored; taken out for real when the bundle is picked
 	P.setRoute(route0)
 	if not runAt(rt, did) or mostOpen(rt, P.log) > max(R.PRIORITY_OPEN, mostOpen(route0, P.log)) then return nil end
+	if nearCount(got, route0, P) < R.PRIORITY_NEAR then return nil end   -- out of the plan's way
 	if #culled > 0 and not P.routeOk(rt, got, culled) then return nil end   -- culling left a later pickup under its level
 	return { valT / max(addT, 30), got, rt, addT, firstAt, valT, culled }
 end
