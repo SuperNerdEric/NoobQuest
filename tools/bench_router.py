@@ -79,6 +79,11 @@ VARIANTS = {
     # dungeon quests picked up only once the run's level is reached (as before the pickup / run split), not up to
     # R.DUNGEON_EARLY levels ahead
     'early0': {'lua': 'NoobQuest.Router.DUNGEON_EARLY = 0'},
+    # kill time by monster level (Router.lua R.KillSeconds): the world (wK: the simulator's kills take time by level,
+    # whatever the planner charged) and the planner (killLvl: plans with it). fallback: any quest that gives XP
+    # (any monster level below, one level above) instead of a grind step
+    'wK': {'lua': 'NoobQuest.Sim.KILL_LVL = true'}, 'killLvl': {'x': {'killLvl': True}},
+    'fallback': {'x': {'fallback': True}}, 'fbNoWarm': {'x': {'fbNoWarm': True}},
 }
 
 
@@ -87,10 +92,11 @@ def numeric(part):
     (lookahead), lns<N> (ruin-and-recreate per plan), H<N> (score horizon, hours), k<N> (in the world every kill and
     objective takes N% of the planner's time, and grinding runs at the matching pace: a slower or faster killer)"""
     import re
-    m = re.fullmatch(r'(minVs|g|look|lns|H|k)(\d+(?:\.\d+)?)', part)
+    m = re.fullmatch(r'(minVs|g|look|lns|H|k|fb)(\d+(?:\.\d+)?)', part)
     if not m: raise KeyError(f'unknown variant {part}')
     k, n = m.group(1), float(m.group(2))
     if k == 'minVs': return {'db': {'minVsGrind': n}}
+    if k == 'fb': return {'x': {'fallback': True}, 'lua': f'NoobQuest.Router.FALLBACK_BAR = {n}'}   # fallback, its bar N
     if k == 'k': return {'lua': f'NoobQuest.Sim.WORK_REAL = {n / 100}; NoobQuest.Sim.GRIND_REAL = {100 / n}'}
     if k == 'g': return {'lua': f'NoobQuest.Sim.GRIND_REAL = {n / 100}'}
     if k == 'look': return {'db': {'lookahead': int(n)}}

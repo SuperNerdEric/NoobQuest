@@ -169,6 +169,66 @@ with level, mob type, elites, class or gear, and nothing counts eating or restin
 mainly on how fast grinding really is compared with questing, so measuring that ratio in game (per level band,
 maybe per class) is worth more than any search change tested here.
 
+## 8. Kill time by monster level, and a fallback instead of grinding (runs 47050229086, 47050233647, 47050238306, 47053578706, 47053587644)
+
+**Kill time model** (`R.KillSeconds`). The data charges 30 s for every kill, grey monsters included. The new model:
+- a fixed 8 s to find, walk to and loot the next monster;
+- a 16 s fight, scaled by the monster's health against a same-level monster's;
+- 6 s of rest, scaled by health × damage.
+
+Health and damage come from the server emulators' normal creature tables (`creature_classlevelstats` basehp0 /
+damage_base). Above your level, add 5% a level for misses and glancing blows. Some values:
+
+| You | Monster | Seconds a kill |
+|---|---|---|
+| 28 | 28 | 30 |
+| 28 | 26 | 27 |
+| 28 | 16 | 16 |
+| 28 | 2 | 9 |
+| 40 | 28 | 19 |
+| 60 | 48 | 22 |
+
+So 12 levels below is about half the time, not a one-shot.
+
+- `wK` makes the benchmark world use this model.
+- `killLvl` makes the planner use it.
+- `fallback` / `fb<N>`: when no rung finds a quest, the planner tries up to 8 quests with bar N. It allows any monster
+  level below and one level above. It grinds only if that finds nothing.
+
+**In the level-based world (`wK`, against base in that world, 12 journeys):**
+
+| Variant | Δ hours | Grinding h/journey |
+|---|---|---|
+| `wK+warm+minVs65+killLvl` | −19.4% | 20.7 |
+| `wK+warm+minVs57+killLvl` | −16.2% | 8.1 |
+| `wK+warm+minVs57` (planner on the flat model) | −9.2% | 9.5 |
+| `wK+killLvl` | −6.4% | 2.2 |
+| `wK` (base) | 0 | 2.1 |
+
+**Fallback bar, on `wK+warm+minVs57+killLvl`:**
+
+| Fallback bar | Δ hours | Grinding h/journey |
+|---|---|---|
+| none | −16.2% | 8.1 |
+| 57 | −16.0% | 7.7 |
+| 40 | −14.0% | 5.0 |
+| 30 | −13.0% | 2.7 |
+| 20 | −10.3% | 1.5 |
+| 10 | −7.7% | 0.35 |
+| 0 | −6.6% | 0.0 (zero in all 12 journeys) |
+
+In a world where grinding is weak (`wK+g60`), the same setup measures −13.1% with no fallback, −12.5% at fb40 and
+−10.8% at fb20.
+
+- **The planner should know grey kills are cheap.** With the same settings, `killLvl` turns −9.2% into −16.2% in the
+  level-based world.
+- **Never grinding is possible but costs about 10 points.** That is roughly 16 h a journey, to replace 8 h of
+  grinding. The quests left at those moments still pay far less than grinding, even with level-based kills.
+- **Each hour of grinding removed costs 2–3 hours of questing.** The cheap end is fb30–40.
+- Warm start from a fallback plan made no difference (`fbNoWarm`).
+- **The world model decides this.** Grinding in the simulator is a steady 2.2 kills a minute with no travel. If real
+  grinding is slower (finding spots, competition), the fallback's cost shrinks.
+
 ## What this points to (inputs for the plan, not decisions)
 
 1. The real grinding pace in game decides how high the weak-quest bar should go. Measure it (kills a minute,

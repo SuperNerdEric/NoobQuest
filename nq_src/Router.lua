@@ -419,9 +419,38 @@ function R.AlongWork(a, leg)
 	return a[1] * ALONG_CAST + max(0, (a[1] - 1) * a[2] - (leg or 0))
 end
 
+-- Kill time by monster level (R.X.killLvl; the benchmark world: Sim.KILL_LVL). The quest data charges every kill a flat
+-- 30 s whatever the monster's level. Here a kill is: a fixed part (find, walk to and loot the next monster), the fight,
+-- and the rest it costs afterwards. The fight scales with the monster's health against a same-level monster's (a
+-- character's damage keeps pace with same-level health: same-level kills take about as long at every level), the rest
+-- also with the damage it deals. Health and damage per level: normal warrior-type creatures, server emulator tables
+-- (creature_classlevelstats basehp0 / damage_base). Above the character's level, misses and glancing blows add about
+-- 5% a level. At the same level 8 + 16 + 6 = 30 s, as the data charges; 12 below at 28 about 16 s; level 2 at 28: 9 s.
+R.MOB_HP = { 42, 55, 71, 86, 102, 120, 137, 156, 176, 198, 222, 247, 273, 300, 328, 356, 386, 417, 449, 484, 521, 562, 605, 651, 699, 750, 800, 853, 905, 955, 1006, 1057, 1110, 1163, 1220, 1277, 1336, 1395, 1459, 1524, 1585, 1651, 1716, 1782, 1848, 1919, 1990, 2062, 2138, 2215, 2292, 2371, 2453, 2533, 2614, 2699, 2784, 2871, 2961, 3052, 3144, 3237, 3331 }
+R.MOB_DMG = { 0.13, 0.29, 0.55, 0.94, 1.37, 2.07, 2.77, 3.2, 3.7, 4.11, 4.7, 5.46, 5.94, 6.59, 7.2, 7.67, 8.22, 8.55, 8.94, 9.68, 9.97, 10.42, 10.81, 11.24, 11.75, 12.05, 12.62, 12.8, 13.34, 13.93, 14.2, 14.7, 14.99, 15.49, 15.86, 16.3, 16.8, 17.19, 17.73, 18.3, 19.2, 20.34, 21.71, 23.59, 24.68, 25.17, 25.71, 26.21, 27.0, 27.59, 28.13, 28.88, 29.44, 30.05, 30.72, 31.24, 31.95, 32.6, 33.2, 33.96, 34.57, 35.24, 35.78 }
+R.KILL_OVER, R.KILL_FIGHT, R.KILL_REST = 8, 16, 6
+function R.KillSeconds(L, ml)
+	L, ml = min(63, max(1, floor(L))), min(63, max(1, floor(ml)))
+	local h, d = R.MOB_HP[ml] / R.MOB_HP[L], R.MOB_DMG[ml] / R.MOB_DMG[L]
+	local miss = ml > L and 1 + 0.05 * (ml - L) or 1
+	return R.KILL_OVER + R.KILL_FIGHT * h * miss + R.KILL_REST * h * d * miss
+end
+-- seconds the quest's kills take by level minus what the data charges for them (negative: easy monsters)
+function R.KillDelta(q, L)
+	local d = 0
+	for _, k in ipairs(q[F.KILLS] or {}) do d = d + k[1] * (R.KillSeconds(L, k[2]) - 30) end
+	return d
+end
+
 local function objStops(id, q, ref, out)
 	local objs = q[F.OBJ] or {}
 	local per = (q[F.WORK] or 60) / max(1, #objs)
+	-- the kill-time correction, shared by the objectives that fight (by their work), else by all but purchases
+	local kd, kw, hostileOnly = R.KillDelta(q, R.planLevel or (NQ.state and NQ.state.level) or 1), 0, false
+	for _, p in ipairs(objs) do if p[14] == 1 then hostileOnly = true; break end end
+	for _, p in ipairs(objs) do
+		if not (p[8] and p[8] > 0) and (p[14] == 1 or not hostileOnly) then kw = kw + (p[7] or per) end
+	end
 	local buys, order = {}, {}
 	-- hand-written sub-steps (Data/Notes.lua): one stop each, in order, instead of the objectives they replace
 	local note, replaced = NQ.Notes[id], {}
@@ -457,8 +486,13 @@ local function objStops(id, q, ref, out)
 			if not finished then
 				-- elite/group objectives (waves, an elite boss, finding help) take far longer than the kill count says
 				local slow = HasBit(q[F.FLAGS], FLAG.eliteTarget) and 3 or 1
-				local tp, work = viaStop(id, p, max(15, (p[7] or per) * slow * (1 - (frac or 0))))
-				out[#out + 1] = { "obj", id, tp, work, p }
+				local left = slow * (1 - (frac or 0))
+				local w0 = (p[7] or per) * left
+				local share = (kw > 0 and (p[14] == 1 or not hostileOnly)) and kd * (p[7] or per) / kw * left or 0
+				local flat, lvl = max(15, w0), max(15, w0 + share)
+				local tp, work = viaStop(id, p, R.X.killLvl and lvl or flat)
+				-- kfix: kill time by level minus flat; kon: the planner charged it (the simulator swaps in its world's)
+				out[#out + 1] = { "obj", id, tp, work, p, kfix = lvl - flat, kon = R.X.killLvl and true or false }
 			end
 		end
 		end
@@ -2524,6 +2558,8 @@ function R.Improve(route, state, rules, region)
 	return best
 end
 
+R.FALLBACK_QUESTS = 8   -- quests in a fallback plan (instead of a grind step)
+R.FALLBACK_BAR = 0      -- the fallback's bar against grinding (% of grinding's XP a minute, as db.minVsGrind)
 function R.Plan(state)
 	R.nowPlan = false   -- (in case a plan "right now" stopped half way)
 	if R.NowOn() then return R.PlanNow(state) end
@@ -2572,6 +2608,25 @@ function R.Plan(state)
 				end
 				return steps, li
 			end
+		end
+	end
+	-- nothing passes the rules: rather than "go grind", any quest that gives XP (no bar against grinding), however low
+	-- its monsters, or up to one level more above (R.X.fallback). Grinding only when not even that is left. A short
+	-- plan (FALLBACK_QUESTS): once a few are done the normal rules usually find quests again.
+	if R.X.fallback then
+		local base = ladder[1]
+		local rules = { above = base.above + 1, below = 99, guard = min(base.guard, 5) }
+		local bar, look = db.minVsGrind, db.lookahead
+		db.minVsGrind, db.lookahead = min(bar or 35, R.FALLBACK_BAR), R.FALLBACK_QUESTS
+		R.stage = "all zones, any quest that gives XP"
+		local ok, route = pcall(R.PlanPair, state, rules, nil)
+		db.minVsGrind, db.lookahead = bar, look
+		if not ok then error(route) end
+		if #route > 0 then
+			dbg("planning at level %.2f (%s)", state.level, R.stage)
+			R.lastRoute = route
+			if R.X.warm and not R.X.fbNoWarm then R.warmPrev = route end
+			return R.ToSteps(route, state), #ladder + 1
 		end
 	end
 	local lv = floor(state.level)
