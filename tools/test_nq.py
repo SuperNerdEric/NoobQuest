@@ -64,6 +64,7 @@ local function frameObj()
   function m.Show(self) self.shown = true end
   function m.Hide(self) self.shown = false end
   function m.SetText(self, t) self.text = t end
+  function m.GetText(self) return rawget(self, 'text') end
   function m.GetChecked(self) return self.checked end
   function m.SetChecked(self, v) self.checked = v end
   function m.GetValue(self) return 0 end
@@ -451,6 +452,30 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 end)()''')
 print('settings pages:', _nav)
 if _nav != 'ok': sys.exit(1)
+
+# settings search: same box as the full route window; 2+ letters keep the settings whose label, description or
+# section holds the text (a sub-option brings the options it hangs from), with a count line; clearing shows all
+_ss = L.eval('''(function()
+local fails, UI = {}, NoobQuest.UI
+local all, info = UI.SettingsSearch("")
+if #all < 15 or info then fails[#fails+1] = "unsearched: " .. #all .. " settings, info " .. tostring(info) end
+if #UI.SettingsSearch("a") ~= #all then fails[#fails+1] = "one-letter search filtered the list" end
+local k, info2 = UI.SettingsSearch("ARROW")   -- label/description text, case ignored
+if not (#k == 1 and k[1] == "autoNav") then fails[#fails+1] = "'arrow' found " .. table.concat(k, ",") end
+if not (info2 and info2:find("1 of " .. #all, 1, true)) then fails[#fails+1] = "count line: " .. tostring(info2) end
+k = UI.SettingsSearch("right now")   -- through colour codes; its parents come along, in order
+if table.concat(k, ",") ~= "prioritizeDungeons,prioritizeSpecific,dungeonNow" then fails[#fails+1] = "'right now' found " .. table.concat(k, ",") end
+k = UI.SettingsSearch("safety")      -- a section's name finds all of it
+if #k ~= 3 then fails[#fails+1] = "'safety' found " .. #k end
+local none, info3 = UI.SettingsSearch("zzqqxxnothing")
+if #none ~= 0 or not (info3 and info3:find("Clear shows every setting", 1, true)) then fails[#fails+1] = "nonsense search: " .. #none .. ", " .. tostring(info3) end
+NoobQuestSettings.scripts.OnHide(NoobQuestSettings); NoobQuestSettings.scripts.OnShow(NoobQuestSettings)
+if #UI.SettingsSearch("zzqqxxnothing") ~= 0 then fails[#fails+1] = "search lost on reopen" end
+if #UI.SettingsSearch("") ~= #all then fails[#fails+1] = "clearing the search did not restore the list" end
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+end)()''')
+print('settings search:', _ss)
+if _ss != 'ok': sys.exit(1)
 
 # use-item steps: clicking the verb of a step done with an item uses that item (after targeting the step's NPC)
 _use = L.execute('''
