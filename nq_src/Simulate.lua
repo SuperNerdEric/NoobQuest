@@ -178,8 +178,10 @@ function S.Build(opts)
 		if kind == "accept" then
 			if state.completed[id] or state.log[id] or not R.PrereqsMet(q, state.completed, state.log)
 				or floor(state.level + 1e-9) < (q[F.RL] or 1) then return false end
-		elseif kind == "obj" or kind == "buy" then
+		elseif kind == "obj" then
 			if not state.log[id] then return false end
+		elseif kind == "buy" then   -- (may come before the accept)
+			if state.completed[id] then return false end
 		elseif kind == "turnin" then
 			if not state.log[id] or not state.logDone[id] then return false end
 		end
@@ -218,6 +220,12 @@ function S.Build(opts)
 			local x = NQ.QuestXP(floor(state.level), q[F.QL] > 0 and q[F.QL] or floor(state.level), q[F.XP], NQ.db.restBonus)
 			if (objWork[id] or 0) == 0 then x = x + killXP(q, state.level) end   -- no objective stop: kills come with it
 			addXP(x)
+			-- the items it asked for go with it (another quest wanting the same item buys its own)
+			local gone = {}
+			for _, p in ipairs(q[F.OBJ] or {}) do
+				local it = p[8]
+				if it and it > 0 and not gone[it] then gone[it] = true; bags[it] = max(0, (bags[it] or 0) - (p[9] or 1)) end
+			end
 			state.completed[id] = true
 			abandon(id)
 			stats.quests = stats.quests + 1

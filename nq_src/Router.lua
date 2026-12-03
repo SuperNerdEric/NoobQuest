@@ -535,16 +535,18 @@ local NEAR_K = 6   -- insertion is tried next to the K route stops nearest the n
 
 -- insertion positions worth trying for travel point tp in route r from index lo: next to the K nearest stops on the
 -- same continent (straight line), plus lo and the end. Keeps long plans (hundreds of stops) fast.
-local function nearPositions(r, tp, lo)
+-- top: the last position allowed (a buy stop: up to its quest's turn-in); the nearest stops are looked for below it
+local function nearPositions(r, tp, lo, top)
 	local n = #r
-	if n - lo < 2 * NEAR_K + 2 then
+	local e = top and min(top, n + 1) or n + 1
+	if e - 1 - lo < 2 * NEAR_K + 2 then
 		local all = {}
-		for i = lo, n + 1 do all[#all + 1] = i end
+		for i = lo, e do all[#all + 1] = i end
 		return all
 	end
 	local bestI, bestD = {}, {}
 	local c, x, y = tp[1], tp[2], tp[3]
-	for i = max(lo - 1, 1), n do
+	for i = max(lo - 1, 1), e - 1 do
 		local p = r[i][3]
 		if p[1] == c then
 			local dx, dy = p[2] - x, p[3] - y
@@ -562,8 +564,8 @@ local function nearPositions(r, tp, lo)
 		end
 	end
 	local seen, out = {}, {}
-	local function add(i) if i >= lo and i <= n + 1 and not seen[i] then seen[i] = true; out[#out + 1] = i end end
-	add(lo); add(n + 1)
+	local function add(i) if i >= lo and i <= e and not seen[i] then seen[i] = true; out[#out + 1] = i end end
+	add(lo); add(e)
 	for _, i in ipairs(bestI) do add(i); add(i + 1) end
 	return out
 end
@@ -684,7 +686,17 @@ R.AlongEscort = alongEscort
 -- route index from which the plan being built is projected at level 40+ (mounted travel); set by PlanWindow's scan.
 -- Indices shift as stops go in, so it is a close estimate until the next scan.
 local mountAt = huge
-local function insertStops(route, stops, pos, lo0, hi0)
+local insertBuys
+local function insertStops(route, stops, pos, lo0, hi0, keepBuys)
+	-- buy stops are not tied to the accept: they go in after the quest's other stops, anywhere from lo0 up to its
+	-- turn-in (insertBuys). Off: R.X.ahLate (in order with the objectives, after the accept, as before)
+	if not keepBuys and not R.X.ahLate then
+		local rest, buys = {}, nil
+		for _, sp in ipairs(stops) do
+			if sp[1] == "buy" then buys = buys or {}; buys[#buys + 1] = sp else rest[#rest + 1] = sp end
+		end
+		if buys then return insertBuys(route, rest, buys, pos, lo0, hi0) end
+	end
 	local Seconds = NQ.Travel.Seconds
 	local spd = NQ.Travel.SpeedAt
 	local r = {}
@@ -699,7 +711,7 @@ local function insertStops(route, stops, pos, lo0, hi0)
 			local tp = op and W(op) or sp[3]
 			if tp and tp[1] and tp[1] >= 0 then
 				-- an escort leg goes right after the quest's stop before it (the accept; the front when in the log)
-				for _, i in ipairs(sp.chain and { lo } or nearPositions(r, tp, lo)) do
+				for _, i in ipairs(sp.chain and { lo } or nearPositions(r, tp, lo, sp.alts and hi)) do
 					-- stops that must precede a dungeon run stay before it; a glued pair is never split; nothing goes
 					-- into an escort but monsters right on its path
 					if not (hi and i > hi) and not (r[i] and r[i].glued)
@@ -755,6 +767,31 @@ local function insertStops(route, stops, pos, lo0, hi0)
 		first = first or bestI
 	end
 	return r, add, first, lo - 1
+end
+-- a quest's buy stops (Auction House / vendor) after its other stops: each wherever it costs least from lo0 on, before
+-- the accept too (shopping on a city visit the plan makes anyway), up to right before its turn-in. With no turn-in in
+-- this call (a dungeon quest's pickups), no later than right after the last stop placed (or hi0). Returns as
+-- insertStops; first = the first non-buy stop (where the quest is picked up), last = the last stop placed.
+function insertBuys(route, rest, buys, pos, lo0, hi0)
+	local r, add, first, last = route, 0, nil, (lo0 or 1) - 1
+	if #rest > 0 then
+		r, add, first, last = insertStops(route, rest, pos, lo0, hi0, true)
+		if not r then return nil end
+	end
+	for _, sp in ipairs(buys) do
+		local up = hi0 or #r + 1
+		if first then up = min(up, last + 1) end
+		for i = first or last + 1, last do
+			if r[i][1] == "turnin" and r[i][2] == sp[2] then up = i; break end
+		end
+		local r2, a2, at = insertStops(r, { sp }, pos, lo0, up, true)
+		if not r2 then return nil end
+		if first and at <= first then first = first + 1 end
+		if at <= last then last = last + 1 else last = at end
+		if hi0 then hi0 = hi0 + 1 end
+		r, add = r2, add + a2
+	end
+	return r, add, first, last
 end
 R.InsertStops = insertStops
 
@@ -953,12 +990,17 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, run
 	return bestR, max(bestAdd, 0), bestFirst, bestLast, false
 end
 
--- order check: accept before obj before turnin for every quest
+-- order check: accept before obj before turnin for every quest; a buy anywhere before the turn-in (R.X.ahLate: after
+-- the accept, as an objective)
 local RANK = { accept = 0, obj = 1, buy = 1, turnin = 2 }
 local function orderOk(r)
 	local seen, noteAt = {}, {}
 	for _, st in ipairs(r) do
 		local rk = RANK[st[1]] or -1
+		if st[1] == "buy" and not R.X.ahLate then
+			if (seen[st[2]] or -1) >= 2 then return false end
+			rk = -1
+		end
 		if rk < 0 then rk = nil end
 		if rk and rk < (seen[st[2]] or -1) then return false end
 		if rk and rk > (seen[st[2]] or -1) then seen[st[2]] = rk end
@@ -1792,7 +1834,10 @@ function R.PlanWindow(state, rules, region, opts)
 			for i, st in ipairs(route) do
 				tick()
 				local id = st[2]
-				if st[1] ~= "dungeon" then
+				if st[1] == "buy" and not R.X.ahLate then
+					-- bought anywhere before the turn-in (the quest's level checks go by its other stops)
+					if (rank[id] or -1) >= 2 then drop(bad, id, "order"); any = true end
+				elseif st[1] ~= "dungeon" then
 					if not first[id] then first[id] = i end
 					if st[1] == "accept" then acc[id] = i end
 					local rk = RANKS[st[1]] or 1
