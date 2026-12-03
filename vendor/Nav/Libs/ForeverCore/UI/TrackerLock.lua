@@ -1,6 +1,6 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
----@type string, ForeverTrackerNamespace
+host.NoobQuestNavCoreCopy:Define(function(...)
+---@type string, NoobQuestNavTrackerNamespace
 local _, ns = ...
 
 -- How the player moves the shared tracker: a left-button drag on any section header moves the whole private column
@@ -9,7 +9,7 @@ local _, ns = ...
 --
 -- Shared with UI/TrackerHost.lua: TrackerLock.Locked reads the switch through the host's own IsLocked, and a finished
 -- drag goes to the host's SavePosition.
----@class ForeverTrackerLock
+---@class NoobQuestNavTrackerLock
 local TrackerLock = {}
 ns.TrackerLock = TrackerLock
 
@@ -23,8 +23,8 @@ end
 -- Returns what the host needs to let its headers drag `host`: Attach for each section header, whether a drag is in
 -- progress, and whether the press that just ended was a drag, so the header's click action skips it.
 ---@param host Frame
----@param source ForeverTrackerHostAPI
----@return ForeverTrackerDrag
+---@param source NoobQuestNavTrackerHostAPI
+---@return NoobQuestNavTrackerDrag
 function TrackerLock.Drag(host, source)
 	-- Only a drag a header started keeps moving, so OnDragStop ignores whatever a locked or combat press refused.
 	local dragging, dragged = false, false

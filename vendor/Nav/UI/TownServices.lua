@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 
 if ns.broken then
@@ -446,7 +446,7 @@ local function Spread(map, points)
 	return clusters
 end
 
--- The service pins that would overlap at this zoom share one service pin, at their middle, through ForeverCore's
+-- The service pins that would overlap at this zoom share one service pin, at their middle, through NoobQuestNavCore's
 -- overlap grouping, as docks do. Pins of the same service merge first, at a margin that shrinks as the map is zoomed
 -- in, so three leatherworking trainers become one leatherworking icon. Different services then merge only where their
 -- pins truly overlap, at the plain pin size when zoomed out and less as the map closes in, so they stay apart while
@@ -925,4 +925,4 @@ ns.Init(function()
 	Services:RefreshAllData()
 end)
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 
 -- rule-ignore: file-size-no-growth - the decoded walking grid and its searches share one hot path
@@ -3067,4 +3067,4 @@ ns.PathGrid = {
 	OPPOSITE = OPPOSITE,
 }
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

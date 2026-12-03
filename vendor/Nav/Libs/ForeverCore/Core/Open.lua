@@ -1,11 +1,11 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 local _, ns = ...
 
----@class ForeverCoreOpener
----@field callback ForeverCoreOpenCallback
+---@class NoobQuestNavCoreOpener
+---@field callback NoobQuestNavCoreOpenCallback
 ---@field secure boolean
----@type table<string, ForeverCoreOpener>
+---@type table<string, NoobQuestNavCoreOpener>
 local openers = {}
 
 -- Shared by direct opens and tracker actions. Reasons are already localized by their producer.
@@ -20,7 +20,7 @@ end
 ---@param secure? boolean
 function ns.RegisterOpener(addon, callback, secure)
 	if type(callback) ~= "function" then
-		error("ForeverCore.Register: open must be a function", 2)
+		error("NoobQuestNavCore.Register: open must be a function", 2)
 	end
 	openers[addon] = { callback = callback, secure = secure == true }
 end

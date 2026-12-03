@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 
 if ns.broken then
@@ -468,11 +468,11 @@ end
 -- NoobQuestNav.API.SuspendMapPins and ResumeMapPins (docs/api.md), published by Core/API.lua: every map's marks
 -- hide while any owner holds them, and the journey's pools stay.
 ---@param held boolean
----@return fun(owner: string): boolean?, ForeverCoreAPIInvalid?
+---@return fun(owner: string): boolean?, NoobQuestNavCoreAPIInvalid?
 local function MarkHold(held)
 	return function(owner)
 		if not ns.APIInput.Owner(owner) then
-			return ForeverCore.APIKit.Invalid()
+			return NoobQuestNavCore.APIKit.Invalid()
 		end
 		holds[owner] = held or nil
 		local shown = next(holds) == nil
@@ -685,7 +685,7 @@ end
 -- SetPassThroughButtons is a client method with restrictions: called from tainted code the client refuses it, and a
 -- pin is acquired from executions that are tainted through no fault of the pin (a journey started from one of the
 -- game's menus, a search whose cost refresh settled one) (#645). The client's secure delegate runs the call as the
--- client itself, as ForeverCore's openers run the client's own; the pin then keeps the stock
+-- client itself, as NoobQuestNavCore's openers run the client's own; the pin then keeps the stock
 -- passthrough: a dock or portal passes the right button to the canvas to zoom out, a flight point above a zone its
 -- left to zoom in, and the goal pin keeps both, so its right click clears the journey. A build without the delegate
 -- (cjber/adventure-guide-forever#592) leaves the pin taking every button, as that addon's own pins do.
@@ -788,7 +788,7 @@ end
 
 -- A pool of pins on `map`'s view, under `key`. The pins are frames of `frameType` (a Frame by default) from
 -- `template`, wearing `mixin`, which builds on Canvas.PinMixin. A pool with a `marker` kind lists its pins for the
--- other Forever addons (ForeverMapMarkers, below). A `journey` pool draws the journey under way and stays through a
+-- other Forever addons (NoobQuestNavMapMarkers, below). A `journey` pool draws the journey under way and stays through a
 -- hold (ns.SuspendMapPins). The passive journey line is made at load so repainting during combat uses its own
 -- existing frame without reparenting it.
 ---@param map SPFMapCanvas
@@ -887,22 +887,22 @@ clicks:SetScript("OnEvent", function(_, event, button)
 	end
 end)
 
---[[ ForeverMapMarkers ]]
+--[[ NoobQuestNavMapMarkers ]]
 
 -- The Forever addons' markers on the world map, for each other: Tweaks Forever keeps its dungeon entrances clear of
 -- them. With every addon drawing on frames of its own, none can find another's through the map's pin pools any more.
 -- Each addon publishes a copy of the global table with one function of its own added under its folder name (a
 -- field written into a table another addon made would be a write into that addon's state), and readers look the
 -- global up each time:
---   ForeverMapMarkers[addonName] = function(map) -> { { x = number, y = number, kind = string }... }
+--   NoobQuestNavMapMarkers[addonName] = function(map) -> { { x = number, y = number, kind = string }... }
 -- `map` is the map frame (WorldMapFrame); x and y are the shown markers' fractions on map:GetMapID(), in a fresh table
 -- the caller may keep. A function never errors and returns an empty table for a map it does not draw on.
 -- The table is the family's own, not Blizzard's: this addon adds its function to a copy it then publishes.
 local markers = {}
-for name, fn in pairs(ForeverMapMarkers or {}) do
+for name, fn in pairs(NoobQuestNavMapMarkers or {}) do
 	markers[name] = fn
 end
-ForeverMapMarkers = markers
+NoobQuestNavMapMarkers = markers
 markers.NoobQuestNav = function(map)
 	local list, view = {}, views[map]
 	if not (view and view.shown and view.layer:IsShown()) then
@@ -921,4 +921,4 @@ markers.NoobQuestNav = function(map)
 	return list
 end
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

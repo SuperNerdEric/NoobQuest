@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 
 if ns.broken then
@@ -95,7 +95,7 @@ local function SetPressed(button, down)
 end
 
 ---@param _ Region
----@param root ForeverMenuDescription
+---@param root NoobQuestNavMenuDescription
 local function BuildMenu(_, root)
 	root:CreateTitle(L["Nearby services"])
 	root:SetScrollMode(MENU_EXTENT)
@@ -148,7 +148,7 @@ local function OpenMenu(button)
 		ns.Notice(L["This menu needs mouse and keyboard."])
 		return
 	end
-	ForeverCore.ContextMenu(button, BuildMenu)
+	NoobQuestNavCore.ContextMenu(button, BuildMenu)
 end
 
 function ns.RefreshMapButton()
@@ -240,4 +240,4 @@ ns.Init(function()
 	ns.RefreshMapButton()
 end)
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

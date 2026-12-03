@@ -1,10 +1,10 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 
 if ns.broken then
 	return
 end
-local APIKit = assert(ForeverCore.APIKit)
+local APIKit = assert(NoobQuestNavCore.APIKit)
 
 -- This topology belongs exclusively to estimates: Planner.Plan mutates its cache between calls.
 -- Never borrow the active journey's cache, path jobs, progress, waypoint or route drawing.
@@ -61,7 +61,7 @@ local MAX_STOPS, MAX_LOOP_STOPS = 64, 2048
 ---@type table<string, {reason: SPFAPIEnded, at: number}>
 local ended = {}
 
--- Subscribe's hub (ForeverCore.APIKit): told once per burst what happened to guidance, after every change in it has
+-- Subscribe's hub (NoobQuestNavCore.APIKit): told once per burst what happened to guidance, after every change in it has
 -- landed. Each channel is a comparable key the hub reads when it dispatches. The event channels count the notices
 -- queued, so a caller hears the same changes it used to, and "active" is the answer itself, so a guide switched off and
 -- on again within one burst stays quiet. "guidance" counts the arrow's own progress: a bend passed, the source walk
@@ -594,7 +594,7 @@ end
 ---@param owner string
 ---@param stops SPFAPIStop[]
 ---@param options? SPFAPIRouteOptions
----@return boolean|nil, ForeverCoreAPIInvalid?
+---@return boolean|nil, NoobQuestNavCoreAPIInvalid?
 function API.NavigateRoute(owner, stops, options)
 	local switches = Input.RouteOptions(options)
 	if not switches then
@@ -769,7 +769,7 @@ end
 -- arrival was a measured one.
 ---@param owner string
 ---@param callback fun(phase: "arrived"|"settled", index: integer, stop: SPFAPIObservedStop, state: SPFAPIJourneyState)
----@return (fun())?, ForeverCoreAPIInvalid?
+---@return (fun())?, NoobQuestNavCoreAPIInvalid?
 function API.ObserveStops(owner, callback)
 	if not Owner(owner) or type(callback) ~= "function" then
 		return APIKit.Invalid()
@@ -982,8 +982,8 @@ end
 
 NoobQuestNav = NoobQuestNav or {}
 NoobQuestNav.API = API
-if (ForeverCore.APIKit.minor or 1) >= 2 then
-	ForeverCore.APIKit.Publish("NoobQuestNav", API)
+if (NoobQuestNavCore.APIKit.minor or 1) >= 2 then
+	NoobQuestNavCore.APIKit.Publish("NoobQuestNav", API)
 end
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

@@ -1,5 +1,5 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 -- luacheck: globals C_SettingsUtil securecallfunction
 local _, ns = ...
 

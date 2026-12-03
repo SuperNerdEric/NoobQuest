@@ -1,5 +1,5 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 local _, ns = ...
 
 -- English phrases are the keys, so a phrase with no translation reads as English. These are the phrases core's own
@@ -48,17 +48,17 @@ L["Debug capture is on. The client's logs are in its Logs folder; turn it off wi
 	"Debug capture is on. The client's logs are in its Logs folder; turn it off with /forever debug off."
 L["Debug capture is off and the client's settings are back; the debug log is off and unpinned."] =
 	"Debug capture is off and the client's settings are back; the debug log is off and unpinned."
-L["Debug capture could not start because ForeverCore has not finished loading."] =
-	"Debug capture could not start because ForeverCore has not finished loading."
-L["%s: the installed ForeverCore is another addon (%s). Remove it and install ForeverCore from CurseForge."] =
-	"%s: the installed ForeverCore is another addon (%s). Remove it and install ForeverCore from CurseForge."
-L["%s needs ForeverCore. Install it from CurseForge, or choose Reinstall on ForeverCore in the CurseForge app."] =
-	"%s needs ForeverCore. Install it from CurseForge, or choose Reinstall on ForeverCore in the CurseForge app."
-L["%s: ForeverCore is turned off. Enable it in the AddOns list to fix this."] =
-	"%s: ForeverCore is turned off. Enable it in the AddOns list to fix this."
+L["Debug capture could not start because NoobQuestNavCore has not finished loading."] =
+	"Debug capture could not start because NoobQuestNavCore has not finished loading."
+L["%s: the installed NoobQuestNavCore is another addon (%s). Remove it and install NoobQuestNavCore from CurseForge."] =
+	"%s: the installed NoobQuestNavCore is another addon (%s). Remove it and install NoobQuestNavCore from CurseForge."
+L["%s needs NoobQuestNavCore. Install it from CurseForge, or choose Reinstall on NoobQuestNavCore in the CurseForge app."] =
+	"%s needs NoobQuestNavCore. Install it from CurseForge, or choose Reinstall on NoobQuestNavCore in the CurseForge app."
+L["%s: NoobQuestNavCore is turned off. Enable it in the AddOns list to fix this."] =
+	"%s: NoobQuestNavCore is turned off. Enable it in the AddOns list to fix this."
 L["Feature request"] = "Feature request"
 L["Feature request: "] = "Feature request: "
-L["ForeverCore"] = "ForeverCore"
+L["NoobQuestNavCore"] = "NoobQuestNavCore"
 L["Forever addons"] = "Forever addons"
 L["Hide this section"] = "Hide this section"
 L["Inspired by"] = "Inspired by"
@@ -102,7 +102,7 @@ L["Usage: /forever debug, /forever debug on, /forever debug off, /forever debug 
 L["What happened, or what you would like"] = "What happened, or what you would like"
 L["Quests"] = "Quests"
 
-L["ForeverCore startup report"] = "ForeverCore startup report"
+L["NoobQuestNavCore startup report"] = "NoobQuestNavCore startup report"
 L["Core: %s; API %s"] = "Core: %s; API %s"
 L["Runtime: %s copy %s"] = "Runtime: %s copy %s"
 L["Runtime error: %s"] = "Runtime error: %s"
@@ -114,8 +114,8 @@ L["Unsealed"] = "Unsealed"
 L["%s: build %s, %s"] = "%s: build %s, %s"
 L['No installed Forever addon named "%s".'] = 'No installed Forever addon named "%s".'
 L["No installed Forever addons found."] = "No installed Forever addons found."
-L["Enable ForeverCore or a Forever addon in AddOns if /fcore is unavailable, then /reload and read Lua errors."] =
-	"Enable ForeverCore or a Forever addon in AddOns if /fcore is unavailable, then /reload and read Lua errors."
+L["Enable NoobQuestNavCore or a Forever addon in AddOns if /fcore is unavailable, then /reload and read Lua errors."] =
+	"Enable NoobQuestNavCore or a Forever addon in AddOns if /fcore is unavailable, then /reload and read Lua errors."
 L["Installed Forever addons:"] = "Installed Forever addons:"
 L["Registered"] = "Registered"
 L["Loaded but not registered"] = "Loaded but not registered"
@@ -134,8 +134,8 @@ L["Copy %s: %s"] = "Copy %s: %s"
 L["Drag to move the tabs."] = "Drag to move the tabs."
 L["Reset tab position"] = "Reset tab position"
 
-L["ForeverCore no longer has its own quest list. It never hides or moves the game's or Questie's quest tracker. Each addon's %s setting only places the Forever column."] =
-	"ForeverCore no longer has its own quest list. It never hides or moves the game's or Questie's quest tracker. Each addon's %s setting only places the Forever column."
+L["NoobQuestNavCore no longer has its own quest list. It never hides or moves the game's or Questie's quest tracker. Each addon's %s setting only places the Forever column."] =
+	"NoobQuestNavCore no longer has its own quest list. It never hides or moves the game's or Questie's quest tracker. Each addon's %s setting only places the Forever column."
 L["Usage: /fcore report, /fcore debug, /fcore tracker"] = "Usage: /fcore report, /fcore debug, /fcore tracker"
 
 end)

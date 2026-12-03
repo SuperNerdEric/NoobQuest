@@ -1,5 +1,5 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 -- Machine translated (2026-10-22); corrections welcome: https://github.com/cjber/forever-core/issues/new?template=translation.yml
 local _, ns = ...
 if GetLocale() ~= "ptBR" then
@@ -33,7 +33,7 @@ L["Debug log is on and pinned for this character."] =
 L["Debug log is on for this session."] = "O registro de depuração está ativado para esta sessão."
 L["Feature request"] = "Sugestão de recurso"
 L["Feature request: "] = "Sugestão de recurso: "
-L["ForeverCore"] = "ForeverCore"
+L["NoobQuestNavCore"] = "NoobQuestNavCore"
 L["Forever addons"] = "AddOns Forever"
 L["Hide this section"] = "Hide this section"
 L["Inspired by"] = "Inspirado por"
@@ -93,17 +93,17 @@ L["Debug capture is on. The client's logs are in its Logs folder; turn it off wi
 	"A captura de depuração está ativada. Os registros do cliente estão na pasta Logs; desative-a com /forever debug off."
 L["Debug capture is off and the client's settings are back; the debug log is off and unpinned."] =
 	"A captura de depuração está desativada e as configurações do cliente voltaram; o registro de depuração está desativado e não está fixado."
-L["Debug capture could not start because ForeverCore has not finished loading."] =
-	"A captura de depuração não pôde iniciar porque o ForeverCore ainda não terminou de carregar."
-L["%s: the installed ForeverCore is another addon (%s). Remove it and install ForeverCore from CurseForge."] =
-	"%s: o ForeverCore instalado é outro addon (%s). Remova-o e instale o ForeverCore pelo CurseForge." -- mt
-L["%s needs ForeverCore. Install it from CurseForge, or choose Reinstall on ForeverCore in the CurseForge app."] =
-	"%s precisa do ForeverCore. Instale-o pelo CurseForge ou escolha Reinstalar em ForeverCore no aplicativo do CurseForge." -- mt
-L["%s: ForeverCore is turned off. Enable it in the AddOns list to fix this."] =
-	"%s: o ForeverCore está desativado. Ative-o na lista de addons para corrigir isto." -- mt
+L["Debug capture could not start because NoobQuestNavCore has not finished loading."] =
+	"A captura de depuração não pôde iniciar porque o NoobQuestNavCore ainda não terminou de carregar."
+L["%s: the installed NoobQuestNavCore is another addon (%s). Remove it and install NoobQuestNavCore from CurseForge."] =
+	"%s: o NoobQuestNavCore instalado é outro addon (%s). Remova-o e instale o NoobQuestNavCore pelo CurseForge." -- mt
+L["%s needs NoobQuestNavCore. Install it from CurseForge, or choose Reinstall on NoobQuestNavCore in the CurseForge app."] =
+	"%s precisa do NoobQuestNavCore. Instale-o pelo CurseForge ou escolha Reinstalar em NoobQuestNavCore no aplicativo do CurseForge." -- mt
+L["%s: NoobQuestNavCore is turned off. Enable it in the AddOns list to fix this."] =
+	"%s: o NoobQuestNavCore está desativado. Ative-o na lista de addons para corrigir isto." -- mt
 L["Quests"] = "Missões"
 
-L["ForeverCore startup report"] = "Relatório de inicialização do ForeverCore" -- mt
+L["NoobQuestNavCore startup report"] = "Relatório de inicialização do NoobQuestNavCore" -- mt
 L["Core: %s; API %s"] = "Core: %s; API %s" -- mt
 L["Runtime: %s copy %s"] = "Execução: %s, cópia %s" -- mt
 L["Runtime error: %s"] = "Erro de execução: %s" -- mt
@@ -115,8 +115,8 @@ L["Unsealed"] = "Incompleta" -- mt
 L["%s: build %s, %s"] = "%s: compilação %s, %s" -- mt
 L['No installed Forever addon named "%s".'] = 'Nenhum addon Forever instalado chamado "%s".' -- mt
 L["No installed Forever addons found."] = "Nenhum addon Forever instalado foi encontrado." -- mt
-L["Enable ForeverCore or a Forever addon in AddOns if /fcore is unavailable, then /reload and read Lua errors."] =
-	"Se /fcore não for um comando, abra AddOns, ative ForeverCore ou um addon Forever e leia o primeiro erro Lua após /reload." -- mt
+L["Enable NoobQuestNavCore or a Forever addon in AddOns if /fcore is unavailable, then /reload and read Lua errors."] =
+	"Se /fcore não for um comando, abra AddOns, ative NoobQuestNavCore ou um addon Forever e leia o primeiro erro Lua após /reload." -- mt
 L["Installed Forever addons:"] = "Addons Forever instalados:" -- mt
 L["Registered"] = "Registrado" -- mt
 L["Loaded but not registered"] = "Carregado, mas não registrado" -- mt
@@ -135,8 +135,8 @@ L["Copy %s: %s"] = "Cópia %s: %s" -- mt
 L["Drag to move the tabs."] = "Arraste para mover as abas."
 L["Reset tab position"] = "Redefinir a posição das abas"
 
-L["ForeverCore no longer has its own quest list. It never hides or moves the game's or Questie's quest tracker. Each addon's %s setting only places the Forever column."] =
-	"O ForeverCore não tem mais uma lista de missões própria. Ele nunca oculta nem move o rastreador de missões do jogo ou do Questie. A opção “%s” de cada addon só posiciona a coluna do Forever."
+L["NoobQuestNavCore no longer has its own quest list. It never hides or moves the game's or Questie's quest tracker. Each addon's %s setting only places the Forever column."] =
+	"O NoobQuestNavCore não tem mais uma lista de missões própria. Ele nunca oculta nem move o rastreador de missões do jogo ou do Questie. A opção “%s” de cada addon só posiciona a coluna do Forever."
 L["Usage: /fcore report, /fcore debug, /fcore tracker"] = "Uso: /fcore report, /fcore debug, /fcore tracker"
 
 end)

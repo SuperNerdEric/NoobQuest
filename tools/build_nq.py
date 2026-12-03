@@ -670,7 +670,7 @@ def main():
     # TOC: navigation files first (same order as the old addon), then data, then NoobQuest
     old_toc = open(os.path.join(VENDOR, 'nav_toc.txt'), encoding='utf-8-sig').read()
     nav = [l for l in old_toc.splitlines() if l.startswith('Nav\\')]
-    meta = [l for l in old_toc.splitlines() if l.startswith('## X-Forever') or l.startswith('## OptionalDeps')]
+    meta = [l for l in old_toc.splitlines() if l.startswith('## X-NoobQuestNav') or l.startswith('## OptionalDeps')]
     order = ['Data.lua', 'Core.lua', 'Travel.lua', 'Router.lua', 'Guide.lua', 'Automation.lua', 'UI.lua']
     toc = ['## Interface: 16001', '## Title: NoobQuest', '## Notes: Safety-first leveling router for WoW Forever: picks, orders and re-routes quests for you. /noobquest or /nq',
            '## Author: personal (navigation: ShortestPathForever by cjber, GPL-3.0-or-later)', f'## Version: {VERSION}',

@@ -1,14 +1,14 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
----@class ForeverReportNamespace
+host.NoobQuestNavCoreCopy:Define(function(...)
+---@class NoobQuestNavReportNamespace
 ---@field root? string
 ---@field L table<string, string>
 ---@field Art table
 ---@field CutText fun(text: string, limit: integer): string
 ---@field ReportTitle? string
 ---@field ReportLines? fun(): string[]
----@field SafeCallFor? fun(name: string): ForeverSafeCallContext
----@field LogFor? fun(name: string): ForeverDebugLogContext
+---@field SafeCallFor? fun(name: string): NoobQuestNavSafeCallContext
+---@field LogFor? fun(name: string): NoobQuestNavDebugLogContext
 ---@field DebugCaptureNotice? fun(): string?
 ---@field PerformanceLines? fun(fresh?: boolean): string[]
 local ns = select(2, ...)
@@ -16,7 +16,7 @@ local ns = select(2, ...)
 -- `/report` shows one block of text, already selected, for the player to copy into a bug report. The text opens with
 -- what every Forever addon reports (versions, build, locale, character, place), then the addon's own lines, the errors
 -- its SafeCall caught, and the other addons loaded, cut to fit one message. One copy of this file loads, in
--- ForeverCore; ns.ReportFor(addonName, spec) binds it to one addon's icon, version, issue page and report lines.
+-- NoobQuestNavCore; ns.ReportFor(addonName, spec) binds it to one addon's icon, version, issue page and report lines.
 
 local L, Art = ns.L, ns.Art
 -- One Discord or forum message; a GitHub issue field takes it whole.
@@ -26,13 +26,13 @@ local LIMIT = 2000
 local LINES_LIMIT, ERRORS_LIMIT, LOG_SHOWN, PERFORMANCE_LIMIT = 1000, 600, 50, 1100
 local WIDTH, HEIGHT = 460, 380
 
----@class ForeverReportSpec
+---@class NoobQuestNavReportSpec
 ---@field title? string|fun(): string the report window's title
 ---@field lines? fun(): string[]|string[] the addon's own report lines
----@field safe? ForeverSafeCallContext
----@field log? ForeverDebugLogContext
+---@field safe? NoobQuestNavSafeCallContext
+---@field log? NoobQuestNavDebugLogContext
 
----@class ForeverReportModule
+---@class NoobQuestNavReportModule
 ---@field Text fun(lines: string[]): string the whole report around the addon's `lines`, at most 2000 characters
 ---@field Show fun(text: string) show `text` in the report window, selected for copying
 ---@field Percent fun(value?: number): string a map coordinate as the map shows it
@@ -44,9 +44,9 @@ local WIDTH, HEIGHT = 460, 380
 ---@field Command fun(command: string, argument?: string): boolean handle shared slash commands
 
 -- PortraitFrameTemplate's own members this file uses (Mainline/SharedUIPanelTemplates.xml).
----@class ForeverReportWindow : Frame
----@field SetTitle fun(self: ForeverReportWindow, title: string)
----@field GetPortrait fun(self: ForeverReportWindow): Texture
+---@class NoobQuestNavReportWindow : Frame
+---@field SetTitle fun(self: NoobQuestNavReportWindow, title: string)
+---@field GetPortrait fun(self: NoobQuestNavReportWindow): Texture
 
 -- A map coordinate (0-1) as the map shows it, to one decimal; "-" when there is none.
 ---@param value? number
@@ -72,16 +72,16 @@ end
 
 -- One addon's report: its own frames, its own window title, icon, version, issue page and report lines.
 ---@param name string
----@param spec? ForeverReportSpec
----@return ForeverReportModule
+---@param spec? NoobQuestNavReportSpec
+---@return NoobQuestNavReportModule
 local function NewReport(name, spec)
 	spec = spec or {}
 	local Report = {}
-	local ICON = ((name == "ForeverCore" and ns.root) or ("Interface\\AddOns\\" .. name)) .. "\\media\\Icon"
+	local ICON = ((name == "NoobQuestNavCore" and ns.root) or ("Interface\\AddOns\\" .. name)) .. "\\media\\Icon"
 	local safe = spec.safe or ns.SafeCallFor(name)
 	local log = spec.log or ns.LogFor(name)
 
-	---@type ForeverReportWindow?
+	---@type NoobQuestNavReportWindow?
 	local window
 	---@type EditBox
 	local editBox
@@ -366,13 +366,13 @@ local function NewReport(name, spec)
 		return ns.CutText(text, LIMIT)
 	end
 
-	---@return ForeverReportWindow
+	---@return NoobQuestNavReportWindow
 	local function Window()
 		if window then
 			return window
 		end
 		local frameName = name .. "Report"
-		local frame = CreateFrame("Frame", frameName, UIParent, "PortraitFrameTemplate") --[[@as ForeverReportWindow]]
+		local frame = CreateFrame("Frame", frameName, UIParent, "PortraitFrameTemplate") --[[@as NoobQuestNavReportWindow]]
 		-- Escape closes it like any panel, with or without the edit box's focus (an addon-owned frame).
 		table.insert(UISpecialFrames, frameName)
 		frame:SetSize(WIDTH, HEIGHT)
@@ -531,7 +531,7 @@ local function NewReport(name, spec)
 		return ok and lines or { "Report lines failed: " .. tostring(lines) }
 	end
 
-	---@class ForeverIssueWindow : ForeverReportWindow
+	---@class NoobQuestNavIssueWindow : NoobQuestNavReportWindow
 	---@field titleBox EditBox
 	---@field detailsBox EditBox
 	---@field outputBox EditBox
@@ -542,7 +542,7 @@ local function NewReport(name, spec)
 	---@field copyLinkButton Button
 	---@field copyReportButton Button
 
-	---@type ForeverIssueWindow?
+	---@type NoobQuestNavIssueWindow?
 	local issueWindow
 	---@type EditBox
 	local issueTitle, issueDetails, issueOutput
@@ -599,13 +599,13 @@ local function NewReport(name, spec)
 		RefreshIssue(kind, IssueLines())
 	end
 
-	---@return ForeverIssueWindow
+	---@return NoobQuestNavIssueWindow
 	local function IssueWindow()
 		if issueWindow then
 			return issueWindow
 		end
 		local frameName = name .. "Issue"
-		local frame = CreateFrame("Frame", frameName, UIParent, "PortraitFrameTemplate") --[[@as ForeverIssueWindow]]
+		local frame = CreateFrame("Frame", frameName, UIParent, "PortraitFrameTemplate") --[[@as NoobQuestNavIssueWindow]]
 		table.insert(UISpecialFrames, frameName)
 		frame:SetSize(520, 500)
 		frame:SetPoint("CENTER")
@@ -752,15 +752,15 @@ local function NewReport(name, spec)
 		return false
 	end
 
-	return Report --[[@as ForeverReportModule]]
+	return Report --[[@as NoobQuestNavReportModule]]
 end
 
 -- One context per addon name, so a second report for the same addon is the same window.
----@type table<string, ForeverReportModule>
+---@type table<string, NoobQuestNavReportModule>
 local reporters = {}
 ---@param name string
----@param spec? ForeverReportSpec
----@return ForeverReportModule
+---@param spec? NoobQuestNavReportSpec
+---@return NoobQuestNavReportModule
 function ns.ReportFor(name, spec)
 	name = tostring(name or "?")
 	local report = reporters[name]
@@ -771,7 +771,7 @@ function ns.ReportFor(name, spec)
 	return report
 end
 
--- Core's own report context; an addon gets its own through ForeverCore.Register.
-ns.Report = ns.ReportFor(select(1, ...) or "ForeverCore")
+-- Core's own report context; an addon gets its own through NoobQuestNavCore.Register.
+ns.Report = ns.ReportFor(select(1, ...) or "NoobQuestNavCore")
 
 end)

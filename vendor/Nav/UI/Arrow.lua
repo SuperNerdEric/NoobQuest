@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 -- rule-ignore: file-size-no-growth - the arrow and compass share the active walk and its progress
 
@@ -243,7 +243,7 @@ local function Draw(angle)
 end
 
 -- The arrow turns around the step it is walking to, wearing that step's numbered marker, the same art the compass
--- shows for it. A target with no step number (a corpse run, a leg with no stop) wears ForeverCore's ring and diamond
+-- shows for it. A target with no step number (a corpse run, a leg with no stop) wears NoobQuestNavCore's ring and diamond
 -- (#817).
 local function StepIcon()
 	local file = ns.NoobQuestMarker(stepEnd, destination)   -- NoobQuest: the objective icon
@@ -539,7 +539,7 @@ local function Wake()
 end
 
 -- Where it was dragged (screen pixels from the bottom left), else the stock place under the top of the screen, beside
--- the quest tracker and ForeverCore's column when they reach it (Mover.Stock).
+-- the quest tracker and NoobQuestNavCore's column when they reach it (Mover.Stock).
 ---@param placed Frame
 local function Anchor(placed)
 	if Placed() then
@@ -587,7 +587,7 @@ local function Create()
 	frame.MoverHint:SetText(L["Drag to move; Shift-drag or the arrow keys to nudge. Right-click to reset."])
 	frame.MoverHint:Hide()
 	frame.Icon = frame:CreateTexture(nil, "BACKGROUND")
-	-- The next step's numbered marker, or ForeverCore's ring and diamond while it has no number, square at its size.
+	-- The next step's numbered marker, or NoobQuestNavCore's ring and diamond while it has no number, square at its size.
 	frame.iconFile = ns.GOAL_MARKER_FILE
 	ns.Art.Icon(frame.Icon, frame.iconFile, STEP_SIZE)
 	frame.Icon:SetPoint("CENTER")
@@ -1168,10 +1168,10 @@ end
 -- ours for ns.ArrowLeads, so a guide addon's arrow stays down beside it.
 ---@param owner string
 ---@param shown boolean
----@return boolean?, ForeverCoreAPIInvalid?
+---@return boolean?, NoobQuestNavCoreAPIInvalid?
 function ns.SetArrowShown(owner, shown)
 	if not (ns.APIInput.Owner(owner) and canaccessvalue(shown) and type(shown) == "boolean") then
-		return ForeverCore.APIKit.Invalid()
+		return NoobQuestNavCore.APIKit.Invalid()
 	end
 	companions[owner] = not shown or nil
 	if ns.db then
@@ -1255,4 +1255,4 @@ function ns.PointCastPrompt(teleport)
 	end
 end
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

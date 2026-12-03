@@ -1,8 +1,8 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
--- ForeverCore's own public API, published to the suite's list like every addon's (docs/api-conventions.md). The
--- `ForeverCore.API` field stays the interface number it always was, because every released addon compares it as a
--- number; the table callers read through `ForeverCore.APIKit.Addons()` carries the same number as `version`.
+host.NoobQuestNavCoreCopy:Define(function(...)
+-- NoobQuestNavCore's own public API, published to the suite's list like every addon's (docs/api-conventions.md). The
+-- `NoobQuestNavCore.API` field stays the interface number it always was, because every released addon compares it as a
+-- number; the table callers read through `NoobQuestNavCore.APIKit.Addons()` carries the same number as `version`.
 
 local _, ns = ...
 
@@ -20,6 +20,6 @@ API.Open = ns.Open
 API.CharacterKey = ns.CharacterKey
 
 ns.CoreAPI = API
-ns.APIKit.Publish("ForeverCore", API)
+ns.APIKit.Publish("NoobQuestNavCore", API)
 
 end)

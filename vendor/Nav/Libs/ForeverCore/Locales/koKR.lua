@@ -1,5 +1,5 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 -- Machine translated (2026-10-22); corrections welcome: https://github.com/cjber/forever-core/issues/new?template=translation.yml
 local _, ns = ...
 if GetLocale() ~= "koKR" then
@@ -33,7 +33,7 @@ L["Debug log is on and pinned for this character."] =
 L["Debug log is on for this session."] = "이 세션 동안 디버그 기록이 켜져 있습니다."
 L["Feature request"] = "기능 요청"
 L["Feature request: "] = "기능 요청: "
-L["ForeverCore"] = "ForeverCore"
+L["NoobQuestNavCore"] = "NoobQuestNavCore"
 L["Forever addons"] = "Forever 애드온"
 L["Hide this section"] = "Hide this section"
 L["Inspired by"] = "영감을 준"
@@ -93,17 +93,17 @@ L["Debug capture is on. The client's logs are in its Logs folder; turn it off wi
 	"디버그 캡처가 켜져 있습니다. 클라이언트의 로그는 Logs 폴더에 있습니다. /forever debug off로 끌 수 있습니다."
 L["Debug capture is off and the client's settings are back; the debug log is off and unpinned."] =
 	"디버그 캡처가 꺼졌고 클라이언트 설정이 복원되었습니다. 디버그 로그도 꺼졌고 고정이 해제되었습니다."
-L["Debug capture could not start because ForeverCore has not finished loading."] =
-	"ForeverCore 로드가 끝나지 않아 디버그 캡처를 시작할 수 없습니다."
-L["%s: the installed ForeverCore is another addon (%s). Remove it and install ForeverCore from CurseForge."] =
-	"%s: 설치된 ForeverCore는 다른 애드온입니다(%s). 해당 애드온을 제거하고 CurseForge에서 ForeverCore를 설치하세요." -- mt
-L["%s needs ForeverCore. Install it from CurseForge, or choose Reinstall on ForeverCore in the CurseForge app."] =
-	'%s에 ForeverCore가 필요합니다. CurseForge에서 설치하거나 CurseForge 앱에서 ForeverCore의 "다시 설치"를 선택하세요.' -- mt
-L["%s: ForeverCore is turned off. Enable it in the AddOns list to fix this."] =
-	"%s: ForeverCore가 꺼져 있습니다. 애드온 목록에서 ForeverCore를 활성화하세요." -- mt
+L["Debug capture could not start because NoobQuestNavCore has not finished loading."] =
+	"NoobQuestNavCore 로드가 끝나지 않아 디버그 캡처를 시작할 수 없습니다."
+L["%s: the installed NoobQuestNavCore is another addon (%s). Remove it and install NoobQuestNavCore from CurseForge."] =
+	"%s: 설치된 NoobQuestNavCore는 다른 애드온입니다(%s). 해당 애드온을 제거하고 CurseForge에서 NoobQuestNavCore를 설치하세요." -- mt
+L["%s needs NoobQuestNavCore. Install it from CurseForge, or choose Reinstall on NoobQuestNavCore in the CurseForge app."] =
+	'%s에 NoobQuestNavCore가 필요합니다. CurseForge에서 설치하거나 CurseForge 앱에서 NoobQuestNavCore의 "다시 설치"를 선택하세요.' -- mt
+L["%s: NoobQuestNavCore is turned off. Enable it in the AddOns list to fix this."] =
+	"%s: NoobQuestNavCore가 꺼져 있습니다. 애드온 목록에서 NoobQuestNavCore를 활성화하세요." -- mt
 L["Quests"] = "퀘스트"
 
-L["ForeverCore startup report"] = "ForeverCore 시작 보고서" -- mt
+L["NoobQuestNavCore startup report"] = "NoobQuestNavCore 시작 보고서" -- mt
 L["Core: %s; API %s"] = "Core: %s; API %s" -- mt
 L["Runtime: %s copy %s"] = "런타임: %s, 사본 %s" -- mt
 L["Runtime error: %s"] = "런타임 오류: %s" -- mt
@@ -115,8 +115,8 @@ L["Unsealed"] = "미완료" -- mt
 L["%s: build %s, %s"] = "%s: 빌드 %s, %s" -- mt
 L['No installed Forever addon named "%s".'] = '"%s" 이름의 설치된 Forever 애드온이 없습니다.' -- mt
 L["No installed Forever addons found."] = "설치된 Forever 애드온을 찾을 수 없습니다." -- mt
-L["Enable ForeverCore or a Forever addon in AddOns if /fcore is unavailable, then /reload and read Lua errors."] =
-	"/fcore 명령이 없으면 AddOns를 열고 ForeverCore 또는 Forever 애드온을 활성화한 뒤 /reload 후 첫 Lua 오류를 확인하세요." -- mt
+L["Enable NoobQuestNavCore or a Forever addon in AddOns if /fcore is unavailable, then /reload and read Lua errors."] =
+	"/fcore 명령이 없으면 AddOns를 열고 NoobQuestNavCore 또는 Forever 애드온을 활성화한 뒤 /reload 후 첫 Lua 오류를 확인하세요." -- mt
 L["Installed Forever addons:"] = "설치된 Forever 애드온:" -- mt
 L["Registered"] = "등록됨" -- mt
 L["Loaded but not registered"] = "불러왔으나 등록되지 않음" -- mt
@@ -135,8 +135,8 @@ L["Copy %s: %s"] = "사본 %s: %s" -- mt
 L["Drag to move the tabs."] = "끌어서 탭을 이동합니다."
 L["Reset tab position"] = "탭 위치 초기화"
 
-L["ForeverCore no longer has its own quest list. It never hides or moves the game's or Questie's quest tracker. Each addon's %s setting only places the Forever column."] =
-	"ForeverCore에는 더 이상 자체 퀘스트 목록이 없습니다. 게임이나 Questie의 퀘스트 추적기를 숨기거나 옮기는 일은 없습니다. 각 애드온의 ‘%s’ 설정은 Forever 열의 위치만 정합니다."
+L["NoobQuestNavCore no longer has its own quest list. It never hides or moves the game's or Questie's quest tracker. Each addon's %s setting only places the Forever column."] =
+	"NoobQuestNavCore에는 더 이상 자체 퀘스트 목록이 없습니다. 게임이나 Questie의 퀘스트 추적기를 숨기거나 옮기는 일은 없습니다. 각 애드온의 ‘%s’ 설정은 Forever 열의 위치만 정합니다."
 L["Usage: /fcore report, /fcore debug, /fcore tracker"] = "사용법: /fcore report, /fcore debug, /fcore tracker"
 
 end)

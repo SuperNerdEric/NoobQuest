@@ -1,5 +1,5 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 local _, ns = ...
 
 -- Shared structured log for the Forever addons. A log remembers the last 200 lines, oldest dropped, so a bug report
@@ -10,7 +10,7 @@ local _, ns = ...
 -- /forever debug on also starts the client-log capture in Core/Capture.lua, so the logs a report asks for begin at
 -- once; /forever debug off stops it and puts the client's settings back.
 --
--- One copy of this file loads, in ForeverCore. Each registered addon gets its own ring and saved table through
+-- One copy of this file loads, in NoobQuestNavCore. Each registered addon gets its own ring and saved table through
 -- ns.LogFor(name); the debug switch is one state for the character that every ring shares.
 
 local L = ns.L
@@ -22,23 +22,23 @@ local LEVELS = { debug = true, info = true, warn = true, error = true }
 -- The one switch every registered addon shares for the character.
 local switch = { enabled = false, pinned = false }
 
----@class ForeverDebugLogStore
+---@class NoobQuestNavDebugLogStore
 ---@field lines string[] the saved ring, oldest first
 ---@field pinned boolean the debug switch stays on across sessions
 
----@class ForeverDebugLogAttachment
+---@class NoobQuestNavDebugLogAttachment
 ---@field name string the addon that attached the store
----@field store ForeverDebugLogStore
----@field context? ForeverDebugLogContext
+---@field store NoobQuestNavDebugLogStore
+---@field context? NoobQuestNavDebugLogContext
 ---@field listed? boolean true once it holds a store and is in the show list
 
 -- The attached rings, in registration order, and the same by addon name so a second attach replaces its own.
----@type ForeverDebugLogAttachment[]
+---@type NoobQuestNavDebugLogAttachment[]
 local stores = {}
----@type table<string, ForeverDebugLogAttachment>
+---@type table<string, NoobQuestNavDebugLogAttachment>
 local byName = {}
 
----@class ForeverDebugLogContext
+---@class NoobQuestNavDebugLogContext
 ---@field name string
 ---@field lines string[]
 local Context = {}
@@ -208,7 +208,7 @@ function Context:Attach(db)
 		return
 	end
 	Prepare(store)
-	---@cast store ForeverDebugLogStore
+	---@cast store NoobQuestNavDebugLogStore
 	for _, line in ipairs(self.lines) do
 		store.lines[#store.lines + 1] = line
 	end
@@ -234,7 +234,7 @@ end
 
 -- The context for `name`, made on first use and always the same table afterwards.
 ---@param name string
----@return ForeverDebugLogContext
+---@return NoobQuestNavDebugLogContext
 function ns.LogFor(name)
 	name = tostring(name or "?")
 	local context = byName[name] and byName[name].context or nil
@@ -274,7 +274,7 @@ function ns.DebugCommand(argument)
 				L["Debug capture is on. The client's logs are in its Logs folder; turn it off with /forever debug off."]
 			)
 		else
-			Notify(L["Debug capture could not start because ForeverCore has not finished loading."])
+			Notify(L["Debug capture could not start because NoobQuestNavCore has not finished loading."])
 		end
 		return true
 	end

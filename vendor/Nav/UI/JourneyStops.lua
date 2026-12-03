@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@type string, SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@type string, SPFNamespace
 local addonName, ns = ...
 if ns.broken then
 	return
@@ -516,7 +516,7 @@ local function Build()
 	end)
 	window:SetScript("OnDragStop", window.StopMovingOrSizing)
 	window:SetTitle(L["Journey stops"])
-	local icon = C_AddOns.GetAddOnMetadata(addonName, "X-Forever-Icon")
+	local icon = C_AddOns.GetAddOnMetadata(addonName, "X-NoobQuestNav-Icon")
 	if icon then
 		ns.Art.Icon(window:GetPortrait(), icon, 62)
 	end
@@ -686,4 +686,4 @@ function ns.ShowJourneyStops()
 	window:Show()
 end
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

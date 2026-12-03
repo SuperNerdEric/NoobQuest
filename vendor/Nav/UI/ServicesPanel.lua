@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 ---@field RefreshServiceFilters fun() refreshes visible map filter checkboxes
 ---@field StopServiceRanking? fun() stops the panel's walk measure and ranking
 ---@type string, SPFNamespace
@@ -823,10 +823,10 @@ local function Requeue(clear)
 end
 
 -- Whether the Nearby services tab sits in the shared quest log column. Another addon may need that space, and the
--- column belongs to ForeverCore, so it is asked to take our tab out rather than the tab frame being hidden: the key
+-- column belongs to NoobQuestNavCore, so it is asked to take our tab out rather than the tab frame being hidden: the key
 -- stays registered, so /spfnear and the tracking menu still open the panel (cjber/forever-core#583).
 function ns.RefreshNearbyTab()
-	ForeverCore.QuestLogTabs.SetTabShown("services", not ns.db or ns.db.nearbyTab ~= false)
+	NoobQuestNavCore.QuestLogTabs.SetTabShown("services", not ns.db or ns.db.nearbyTab ~= false)
 end
 
 local function Attach()
@@ -863,7 +863,7 @@ local function Attach()
 			StartTicker(false)
 		end
 	end
-	local tab = ForeverCore.QuestLogTabs.Register("services", {
+	local tab = NoobQuestNavCore.QuestLogTabs.Register("services", {
 		name = "NoobQuestNavServicesTab",
 		tooltip = L["Nearby services"],
 		panel = panel,
@@ -881,11 +881,11 @@ local function Attach()
 end
 
 if EventUtil and EventUtil.ContinueOnAddOnLoaded then
-	EventUtil.ContinueOnAddOnLoaded("Blizzard_WorldMap", Attach)
+	-- NoobQuest: no Nearby services tab in the quest log (Attach is never run)
 end
 
 -- The saved setting arrives with the character, after this file loads: apply it once it is there, so a tab turned off
 -- stays off when the map loads later.
 ns.Init(ns.RefreshNearbyTab)
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

@@ -1,50 +1,50 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
----@type string, ForeverTrackerNamespace
+host.NoobQuestNavCoreCopy:Define(function(...)
+---@type string, NoobQuestNavTrackerNamespace
 local _, ns = ...
 
----@class ForeverTrackerHeaderFrame : Frame
+---@class NoobQuestNavTrackerHeaderFrame : Frame
 ---@field Text? FontString
 
----@class ForeverTrackerLineFrame : Frame
+---@class NoobQuestNavTrackerLineFrame : Frame
 ---@field Text? FontString
 ---@field Dash? FontString
 
----@class ForeverTrackerBlockFrame : Frame
+---@class NoobQuestNavTrackerBlockFrame : Frame
 ---@field HeaderText? FontString
----@field usedLines? table<any, ForeverTrackerLineFrame>
+---@field usedLines? table<any, NoobQuestNavTrackerLineFrame>
 
----@class ForeverTrackerModule : Frame
+---@class NoobQuestNavTrackerModule : Frame
 ---@field uiOrder? number
 ---@field parentContainer? Frame
----@field Header? ForeverTrackerHeaderFrame
----@field usedBlocks? table<string, table<any, ForeverTrackerBlockFrame>> Blizzard's module model keeps its blocks here
+---@field Header? NoobQuestNavTrackerHeaderFrame
+---@field usedBlocks? table<string, table<any, NoobQuestNavTrackerBlockFrame>> Blizzard's module model keeps its blocks here
 ---@field headerMenu? boolean
 ---@field trackerBuiltWidth? number the width the section's blocks were last built at
----@field SetTrackerContentsWidth fun(self: ForeverTrackerModule): number the contents width at the column's
----@field IsDirty? fun(self: ForeverTrackerModule): boolean whether the section's own data changed since its last build
----@field show? ForeverTrackerShowSetting the section's own show switch, when it has one
----@field GetContextMenuParent fun(self: ForeverTrackerModule): Frame
----@field SetContainer fun(self: ForeverTrackerModule, container: Frame)
----@field IsTruncated fun(self: ForeverTrackerModule): boolean
----@field trackerMenu? fun(target: ForeverTrackerTarget, menu: ForeverTrackerMenuBuilder) the declarative menu contract
----@field trackerClick? fun(target: ForeverTrackerTarget, button: string) the declarative click contract
----@field trackerClickHint? fun(target: ForeverTrackerTarget): string? the localized click action
----@field trackerClickHint? fun(target: ForeverTrackerTarget): string? the localized action name shown in the block
+---@field SetTrackerContentsWidth fun(self: NoobQuestNavTrackerModule): number the contents width at the column's
+---@field IsDirty? fun(self: NoobQuestNavTrackerModule): boolean whether the section's own data changed since its last build
+---@field show? NoobQuestNavTrackerShowSetting the section's own show switch, when it has one
+---@field GetContextMenuParent fun(self: NoobQuestNavTrackerModule): Frame
+---@field SetContainer fun(self: NoobQuestNavTrackerModule, container: Frame)
+---@field IsTruncated fun(self: NoobQuestNavTrackerModule): boolean
+---@field trackerMenu? fun(target: NoobQuestNavTrackerTarget, menu: NoobQuestNavTrackerMenuBuilder) the declarative menu contract
+---@field trackerClick? fun(target: NoobQuestNavTrackerTarget, button: string) the declarative click contract
+---@field trackerClickHint? fun(target: NoobQuestNavTrackerTarget): string? the localized click action
+---@field trackerClickHint? fun(target: NoobQuestNavTrackerTarget): string? the localized action name shown in the block
 -- tooltip
----@field OnBlockHeaderClick? fun(self: ForeverTrackerModule, block: any, button: string)
+---@field OnBlockHeaderClick? fun(self: NoobQuestNavTrackerModule, block: any, button: string)
 
----@class ForeverTrackerSettings
+---@class NoobQuestNavTrackerSettings
 ---@field stayUnder? boolean keep the column under the tracker instead of moving left when space is short
 
----@class ForeverTrackerHostAPI
+---@class NoobQuestNavTrackerHostAPI
 ---@field GetStayUnder fun(): boolean
 ---@field SetStayUnder fun(value: boolean)
 
 -- The client's own objective tracker. Its presence says Blizzard_ObjectiveTracker loaded, which defines the section
 -- template every Forever section is built from, and the column sits under its last line or pins left of it. The column
 -- reads its position, visibility, collapse and drag state, and the bottom of its NineSlice or header.
----@class ForeverNativeTrackerFrame : Frame
+---@class NoobQuestNavNativeTrackerFrame : Frame
 ---@field NineSlice Frame?
 ---@field Header Frame?
 ---@field isDragging boolean?
@@ -55,16 +55,16 @@ if not ObjectiveTrackerFrame then
 end
 
 -- A consumer's old tracker settings, offered once by the first module that attaches with a `legacySettings` table.
--- Saved variables are not there while the files load, so the copy waits for ForeverCore's ADDON_LOADED.
+-- Saved variables are not there while the files load, so the copy waits for NoobQuestNavCore's ADDON_LOADED.
 local pendingLegacy
 
--- The runtime store when Core.lua publishes one; an older consumer's spec can still supply ForeverCoreDB directly.
+-- The runtime store when Core.lua publishes one; an older consumer's spec can still supply NoobQuestNavCoreDB directly.
 ---@return table?
 local function Database()
 	if type(ns.Store) == "function" then
 		return ns.Store()
 	end
-	return ForeverCoreDB
+	return NoobQuestNavCoreDB
 end
 
 -- Copy the first legacy table offered into the runtime store's trackerHost, once. Each field is taken only when it
@@ -102,7 +102,7 @@ local function CopyLegacy()
 end
 ns.MigrateTrackerSettings = CopyLegacy
 
----@param module ForeverTrackerModule
+---@param module NoobQuestNavTrackerModule
 local function OfferLegacy(module)
 	if pendingLegacy == nil and type(module.legacySettings) == "table" then
 		pendingLegacy = module.legacySettings
@@ -118,7 +118,7 @@ end
 -- (in an unwrapped load no loader saw the events) joins it instead of waiting on an event already past.
 local worldReady, worldWaiting = false, {}
 do
-	local loader = rawget(_G, "ForeverCoreLoader")
+	local loader = rawget(_G, "NoobQuestNavCoreLoader")
 	local seen = type(loader) == "table" and type(loader.Seen) == "function" and loader.Seen or nil
 	local pending = {}
 	for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "VARIABLES_LOADED" }) do
@@ -155,11 +155,11 @@ function ns.AfterWorldEvents(callback)
 	end
 end
 
--- A store build that still vendors UI/TrackerHost.lua can load before ForeverCore (Adventure Guide, Commissions and
--- Field Guide load before it alphabetically). That copy registers the one companion column in ForeverTrackerHost and
+-- A store build that still vendors UI/TrackerHost.lua can load before NoobQuestNavCore (Adventure Guide, Commissions and
+-- Field Guide load before it alphabetically). That copy registers the one companion column in NoobQuestNavTrackerHost and
 -- reuses whatever is already there, so adopt the existing column instead of drawing a second one over it: every call
 -- the old API has is forwarded, and the backdrop calls it predates answer without drawing anything.
-local existing = ForeverTrackerHost
+local existing = NoobQuestNavTrackerHost
 if type(existing) == "table" then
 	local api = {}
 	for _, name in ipairs({
@@ -211,7 +211,7 @@ if type(existing) == "table" then
 		end
 		return attach(module, show)
 	end
-	---@cast api ForeverTrackerHostAPI
+	---@cast api NoobQuestNavTrackerHostAPI
 	ns.TrackerHost = api
 	-- Core's own tracker files must not run against a column core did not build.
 	ns.TrackerHostForeign = true
@@ -219,13 +219,13 @@ if type(existing) == "table" then
 end
 
 -- The column frame, its pools and its events are made at Start (end of file): defining the runtime touches nothing.
----@class ForeverTrackerColumn: Frame
----@field MarkDirty fun(self: ForeverTrackerColumn)
----@field IsCollapsed fun(self: ForeverTrackerColumn): boolean
----@field ForceExpand fun(self: ForeverTrackerColumn)
----@type ForeverTrackerColumn
+---@class NoobQuestNavTrackerColumn: Frame
+---@field MarkDirty fun(self: NoobQuestNavTrackerColumn)
+---@field IsCollapsed fun(self: NoobQuestNavTrackerColumn): boolean
+---@field ForceExpand fun(self: NoobQuestNavTrackerColumn)
+---@type NoobQuestNavTrackerColumn
 local host
----@class ForeverTrackerHostAPI
+---@class NoobQuestNavTrackerHostAPI
 local api = {}
 local MIN_SCALE, MAX_SCALE = 0.5, 2
 local fallbackSettings = { attached = false, scale = 1, backdropOpacity = 0, stayUnder = false }
@@ -248,7 +248,7 @@ end
 -- follows its place, and a free position the player dragged (attached false with x and y) is kept. The player's Lock
 -- choice stays either way. `attached` then mirrors whether the column follows the quest tracker under it, which is
 -- what an addon's "Attach to quest tracker" checkbox reads.
----@return ForeverTrackerSettings
+---@return NoobQuestNavTrackerSettings
 local function Settings()
 	local settings = ns.TrackerHostSettings and ns.TrackerHostSettings() or fallbackSettings
 	if settings.placement == nil and settings.attached ~= false then
@@ -326,8 +326,8 @@ local pools
 -- (EllesmereUI does, and strips their shadow), so every section's text turned unreadable at once (#1099). The text
 -- core builds keeps its own fallback fonts at the game's minimum sizes, in the game font's locale-aware face with a
 -- shadow, and follows the shared font again once that is readable. The game's own tracker is never touched.
-local LINE_FONT, LINE_FALLBACK, LINE_MINIMUM = "ObjectiveTrackerLineFont", "ForeverCoreTrackerLineFont", 12
-local HEADER_FONT, HEADER_FALLBACK, HEADER_MINIMUM = "ObjectiveTrackerHeaderFont", "ForeverCoreTrackerHeaderFont", 14
+local LINE_FONT, LINE_FALLBACK, LINE_MINIMUM = "ObjectiveTrackerLineFont", "NoobQuestNavCoreTrackerLineFont", 12
+local HEADER_FONT, HEADER_FALLBACK, HEADER_MINIMUM = "ObjectiveTrackerHeaderFont", "NoobQuestNavCoreTrackerHeaderFont", 14
 
 ---@type table<FontString, boolean>
 local usingFallback = setmetatable({}, { __mode = "k" })
@@ -378,7 +378,7 @@ local function ReadableFont(text, shared, fallback, minimum)
 	return true
 end
 
----@param block ForeverTrackerBlockFrame
+---@param block NoobQuestNavTrackerBlockFrame
 ---@return boolean changed
 local function ReadableBlockFonts(block)
 	local changed = ReadableFont(block.HeaderText, LINE_FONT, LINE_FALLBACK, LINE_MINIMUM)
@@ -391,7 +391,7 @@ end
 
 -- Settles every font of a section's header and kept blocks, and marks the section dirty when one moved, so it builds
 -- again at the new size.
----@param module ForeverTrackerModule
+---@param module NoobQuestNavTrackerModule
 ---@return boolean changed
 local function SettleFonts(module)
 	local changed = ReadableFont(module.Header and module.Header.Text, HEADER_FONT, HEADER_FALLBACK, HEADER_MINIMUM)
@@ -409,7 +409,7 @@ end
 local function Acquire(parent, template)
 	local info = C_XMLUtil.GetTemplateInfo(template)
 	local pool = pools:GetOrCreatePool(info and info.type or "Frame", parent, template)
-	---@class ForeverTrackerPooledFrame : Frame
+	---@class NoobQuestNavTrackerPooledFrame : Frame
 	---@field HeaderText? FontString
 	---@field GetLine? function
 	---@field FreeLine? function
@@ -990,7 +990,7 @@ end
 -- every other section's blocks and header alone (#795). A section with no room keeps its blocks and stays dirty until
 -- it has some, since Blizzard's Update with no room would free them. A frame without IsDirty cannot say what changed,
 -- so it rebuilds on every pass.
----@param self ForeverTrackerModule
+---@param self NoobQuestNavTrackerModule
 function Module:Update(availableHeight, dirtyUpdate)
 	self.trackerCap = availableHeight
 	if type(self.baseUpdate) ~= "function" then
@@ -1052,7 +1052,7 @@ end
 
 -- The cap a section gets from the column. A scrollable section never takes more than 200 units, except the one that
 -- asks for the rest of the column, which is measured after the others have laid themselves out.
----@param module ForeverTrackerModule
+---@param module NoobQuestNavTrackerModule
 ---@param available number
 ---@return number
 local function SectionCap(module, available)
@@ -1709,7 +1709,7 @@ local function PlaceUnder(x, top, floor, resize)
 	followed = true
 end
 
----@param settings ForeverTrackerSettings
+---@param settings NoobQuestNavTrackerSettings
 ---@param allowLayout? boolean
 local function FollowTracker(settings, allowLayout)
 	-- A column the player dragged holds a free position and follows nothing, so the sampler stops until a layout puts
@@ -1800,7 +1800,7 @@ end
 -- Layout measures the room from the tracker's top, capped by the minimap when they overlap, or from the tracker's last
 -- line when stayUnder is on or neither side fits. FollowTracker places the measured column beneath or beside the list.
 -- Both placements use screen coordinates so the column has no anchor to the tracker.
----@param settings ForeverTrackerSettings
+---@param settings NoobQuestNavTrackerSettings
 ---@return number width, number top, number? floor
 local function Anchor(settings)
 	limitedPlacement = false
@@ -1870,7 +1870,7 @@ local function Layout()
 end
 
 -- The column's own methods, given to the frame when Start makes it.
----@class ForeverTrackerColumnMethods
+---@class NoobQuestNavTrackerColumnMethods
 local column = {}
 function column.MarkDirty(_)
 	-- Combat queues nothing: the column holds its last layout until PLAYER_REGEN_ENABLED runs the deferred pass.
@@ -2044,12 +2044,12 @@ end
 -- Declarative menu slots keep every section and block shaped alike. The wrapper deliberately exposes only the small
 -- contract, so a consumer cannot put an action after Tracker or accidentally omit the end action.
 local function NewTrackerMenu(root, module, target)
-	---@class ForeverTrackerMenuSlots
+	---@class NoobQuestNavTrackerMenuSlots
 	---@field title? string
-	---@field primary? ForeverMenuDescription
-	---@field actions ForeverMenuDescription[]
-	---@field open? ForeverMenuDescription
-	---@field ending? ForeverMenuDescription
+	---@field primary? NoobQuestNavMenuDescription
+	---@field actions NoobQuestNavMenuDescription[]
+	---@field open? NoobQuestNavMenuDescription
+	---@field ending? NoobQuestNavMenuDescription
 	local slots = { actions = {} }
 	local menu = {}
 	local function Entry(text, fn, opts)
@@ -2213,7 +2213,7 @@ function api.HandleBlockHeaderClick(module, block, button)
 end
 
 -- Open the declarative section menu or show the column controls for a section without one.
----@param module ForeverTrackerModule
+---@param module NoobQuestNavTrackerModule
 local function AddHeaderMenu(module)
 	local header = module.Header
 	if not header or module.headerMenu then
@@ -2315,10 +2315,10 @@ end
 -- after the runtime store exists, so a first install completes the copy.
 ns.MigrateTrackerSettings = Migrate
 
----@param module ForeverTrackerModule
----@param show? ForeverTrackerShowSetting the section's own show switch, when it has one
+---@param module NoobQuestNavTrackerModule
+---@param show? NoobQuestNavTrackerShowSetting the section's own show switch, when it has one
 function api.Attach(module, show, contract)
-	---@cast module ForeverTrackerModule
+	---@cast module NoobQuestNavTrackerModule
 	if InCombatLockdown() then
 		pendingAttachments[module] = { show = show, contract = contract }
 		return
@@ -2353,7 +2353,7 @@ function api.Attach(module, show, contract)
 	host:MarkDirty()
 end
 -- Only the registered section's cap changes here. Geometry stays in the host's queued layout, including combat.
----@param module ForeverTrackerModule
+---@param module NoobQuestNavTrackerModule
 ---@param value? number nil restores the default 200-unit cap
 ---@return boolean accepted
 function api.SetSectionMaxHeight(module, value)
@@ -2368,7 +2368,7 @@ function api.SetSectionMaxHeight(module, value)
 	return true
 end
 function api.IsAttached(module)
-	---@cast module ForeverTrackerModule?
+	---@cast module NoobQuestNavTrackerModule?
 	return module ~= nil and module.parentContainer == host
 end
 -- From the pinned Blizzard_ObjectiveTracker event registrations.
@@ -2639,7 +2639,7 @@ end
 ns.TrackerHost = api
 
 ns.AtStart(function()
-	host = CreateFrame("Frame", "ForeverTrackerCompanion", UIParent) --[[@as ForeverTrackerColumn]]
+	host = CreateFrame("Frame", "NoobQuestNavTrackerCompanion", UIParent) --[[@as NoobQuestNavTrackerColumn]]
 	for key, method in pairs(column) do
 		host[key] = method
 	end
@@ -2665,7 +2665,7 @@ ns.AtStart(function()
 		host:MarkDirty()
 		discoverQuestie()
 	end)
-	ForeverTrackerHost = api -- taint-ok: addon-owned companion tracker registry
+	NoobQuestNavTrackerHost = api -- taint-ok: addon-owned companion tracker registry
 end)
 
 end)

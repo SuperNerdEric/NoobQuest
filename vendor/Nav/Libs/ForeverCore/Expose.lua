@@ -1,13 +1,13 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 -- The core's public face, loaded after the shared files so it can publish what they built. Every Forever addon reads
--- ForeverCore for the modules it shares and calls ForeverCore.Register for the services that belong to it alone, and
+-- NoobQuestNavCore for the modules it shares and calls NoobQuestNavCore.Register for the services that belong to it alone, and
 -- /fcore tracker prints the tracker's diagnostic while /forever debug drives the shared log.
 
 local _, ns = ...
 
 local core = {}
-core.name = "ForeverCore"
+core.name = "NoobQuestNavCore"
 -- Raised when a change breaks the interface below, so an addon can refuse to run against an older core. Version 2
 -- retired Forever Leaderboards and peer stats.
 core.API = ns.CoreAPI.version
@@ -24,7 +24,7 @@ core.QuestLogTabs = ns.QuestLogTabs
 core.ProfessionTabs = ns.ProfessionTabs
 -- No Forever addon draws a minimap button any more. An addon release from before that still creates one while it
 -- loads, so the table stays for one release as answers that draw nothing. Remove it once no supported release calls it.
----@type ForeverMinimapButtonAPI
+---@type NoobQuestNavMinimapButtonAPI
 core.MinimapButton = {
 	Create = function() end,
 	Destroy = function() end,
@@ -44,7 +44,7 @@ core.CharacterKey = ns.CharacterKey
 -- back the addon's own category, so an older "Forever addons" button opens the addon's own page. State still answers
 -- from the client, because an addon decides what it offers from whether a sibling is running. Remove the table once
 -- no supported release calls it.
----@type ForeverFamilyAPI
+---@type NoobQuestNavFamilyAPI
 core.Family = {
 	---@param folder string
 	---@return "on"|"off"|"missing"
@@ -88,18 +88,18 @@ core.ContextMenu = ns.ContextMenu
 core.Art = ns.Art
 
 -- Core's own credits are its generated Data/Credits.lua, loaded before this file onto ns.Credits; in an addon's own
--- namespace that same table is what it hands to ForeverCore.Credits.Register.
+-- namespace that same table is what it hands to NoobQuestNavCore.Credits.Register.
 -- An addon's spec can load core without UI/Credits.lua, so the page is optional there.
 if ns.CreditsPage then
-	ns.CreditsPage.Register("ForeverCore", ns.Credits)
+	ns.CreditsPage.Register("NoobQuestNavCore", ns.Credits)
 end
 
 -- One context per addon name, so Register twice returns the same tables and the same window.
----@type table<string, ForeverCoreAddon>
+---@type table<string, NoobQuestNavCoreAddon>
 local contexts = {}
 
 -- The saved table's journal lives under `errors` and its log ring under `log`.
----@param context ForeverCoreAddon
+---@param context NoobQuestNavCoreAddon
 ---@param db table
 local function AttachDb(context, db)
 	if type(db) ~= "table" then
@@ -116,8 +116,8 @@ end
 
 -- The per-addon services: the error journal and log bound to `addonName`, its report window and its map markers.
 ---@param addonName string
----@param spec? ForeverCoreSpec
----@return ForeverCoreAddon
+---@param spec? NoobQuestNavCoreSpec
+---@return NoobQuestNavCoreAddon
 function core.Register(addonName, spec)
 	addonName = tostring(addonName or "?")
 	spec = spec or {}
@@ -184,10 +184,10 @@ function core.Registered(addonName)
 end
 ns.Registered = core.Registered
 
--- Core's own errors and lines are recorded under ForeverCore. Core.lua's Start (converted copies) or its one
+-- Core's own errors and lines are recorded under NoobQuestNavCore. Core.lua's Start (converted copies) or its one
 -- ADDON_LOADED handler (transitional unwrapped standalone) calls this once the store exists, so a first install
 -- attaches exactly like a later one.
-local self = core.Register("ForeverCore")
+local self = core.Register("NoobQuestNavCore")
 ns.AttachCoreDb = function()
 	local store = ns.Store()
 	if type(store) ~= "table" then
@@ -199,11 +199,11 @@ end
 -- A converted copy hands its facade to the loader on the namespace only; Boot publishes the global once. The
 -- unwrapped standalone path keeps its old global publication until packaging conversion.
 if ns.copy ~= nil then
-	ns.ForeverCore = core
+	ns.NoobQuestNavCore = core
 	core.loaderSchema = 1
 	core.build = ns.copy.build
 else
-	ForeverCore = core
+	NoobQuestNavCore = core
 end
 
 local function AddOnMetadata(name, key)
@@ -253,8 +253,8 @@ local function InstalledConsumers()
 		if type(name) ~= "string" or name == "" then
 			break
 		end
-		local pin = AddOnMetadata(name, "X-Forever-Core")
-		if pin ~= nil or name == "ForeverCore" then
+		local pin = AddOnMetadata(name, "X-NoobQuestNav-Core")
+		if pin ~= nil or name == "NoobQuestNavCore" then
 			found[#found + 1] = name
 		end
 	end
@@ -272,7 +272,7 @@ local function FirstCaught(name)
 end
 
 local function CoreCopies()
-	local loader = rawget(_G, "ForeverCoreLoader")
+	local loader = rawget(_G, "NoobQuestNavCoreLoader")
 	if type(loader) ~= "table" or type(loader.Candidates) ~= "function" then
 		return {}
 	end
@@ -281,15 +281,15 @@ end
 
 -- The installed-but-unregistered answer (core#509). It lists what the client knows about every Forever addon, and for
 -- a consumer that never reached Register it names the first captured error when one exists or the exact next
--- diagnostic (the client error frame) when ForeverCore never saw one.
+-- diagnostic (the client error frame) when NoobQuestNavCore never saw one.
 ---@param focus? string
 ---@return string[]
 local function StartupReport(focus)
 	local L = ns.L
-	local lines = { L["ForeverCore startup report"] }
-	local loader = rawget(_G, "ForeverCoreLoader")
+	local lines = { L["NoobQuestNavCore startup report"] }
+	local loader = rawget(_G, "NoobQuestNavCoreLoader")
 	local selected = type(loader) == "table" and type(loader.Selected) == "function" and loader.Selected() or nil
-	local version = AddOnMetadata("ForeverCore", "Version") or "?"
+	local version = AddOnMetadata("NoobQuestNavCore", "Version") or "?"
 	if selected and type(selected.build) == "number" then
 		local build = selected.build
 		version = ("%d.%d.%d"):format(math.floor(build / 1000000), math.floor(build / 1000) % 1000, build % 1000)
@@ -326,7 +326,7 @@ local function StartupReport(focus)
 		lines[#lines + 1] = wanted ~= "" and L['No installed Forever addon named "%s".']:format(wanted)
 			or L["No installed Forever addons found."]
 		lines[#lines + 1] =
-			L["Enable ForeverCore or a Forever addon in AddOns if /fcore is unavailable, then /reload and read Lua errors."]
+			L["Enable NoobQuestNavCore or a Forever addon in AddOns if /fcore is unavailable, then /reload and read Lua errors."]
 		return lines
 	end
 
@@ -337,7 +337,7 @@ local function StartupReport(focus)
 		local loaded = AddOnLoaded(name)
 		local state = AddOnEnableState(name)
 		local addonVersion = AddOnMetadata(name, "Version") or "?"
-		local pin = AddOnMetadata(name, "X-Forever-Core") or "?"
+		local pin = AddOnMetadata(name, "X-NoobQuestNav-Core") or "?"
 		local dependencies = AddOnMetadata(name, "Dependencies") or "?"
 		local optional = AddOnMetadata(name, "OptionalDeps") or "?"
 		if type(addons) == "table" and type(addons.GetAddOnDependencies) == "function" then
@@ -431,7 +431,7 @@ if SlashCmdList ~= nil then
 		end
 		local L = ns.L
 		if command == "quests" or command == "quest" then
-			local note = "ForeverCore no longer has its own quest list. It never hides or moves the game's or Questie's"
+			local note = "NoobQuestNavCore no longer has its own quest list. It never hides or moves the game's or Questie's"
 				.. " quest tracker. Each addon's %s setting only places the Forever column."
 			print(L[note]:format(L["Attach to quest tracker"]))
 			return

@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 
 if ns.broken then
@@ -370,7 +370,7 @@ local function RelativeScale()
 	return scale > 0 and scale or 1
 end
 
--- The stock place stands beside the quest tracker and ForeverCore's column when they reach it (Mover.Stock).
+-- The stock place stands beside the quest tracker and NoobQuestNavCore's column when they reach it (Mover.Stock).
 local function Anchor()
 	if Placed() then
 		local scale = RelativeScale()
@@ -543,4 +543,4 @@ function ns.MoveCompass(value)
 	end
 end
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

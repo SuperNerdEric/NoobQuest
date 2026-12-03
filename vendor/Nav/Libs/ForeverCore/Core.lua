@@ -1,11 +1,11 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 local _, ns = ...
 
 ns.isCore = true
 
 -- ns.store is the one authoritative settings table for this runtime copy. All core files read it through ns.Store();
--- offered account globals mirror that table, including ForeverCoreDB when standalone is installed. The standalone path
+-- offered account globals mirror that table, including NoobQuestNavCoreDB when standalone is installed. The standalone path
 -- resolves the authoritative table in Start, after the client has loaded SavedVariables, so a pre-start read never
 -- caches a placeholder over the real table. The unwrapped standalone path is transitional.
 ---@return table?
@@ -34,35 +34,35 @@ local function RunStartWork()
 	end
 end
 
--- The standalone addon is a participant too: its ForeverCoreDB is offered by name so an embedded election can merge
+-- The standalone addon is a participant too: its NoobQuestNavCoreDB is offered by name so an embedded election can merge
 -- it with the consumers' mirrors. A converted standalone does the same, and an elected copy never offers its host's
 -- account table under the wrong name.
 do
-	local loader = rawget(_G, "ForeverCoreLoader")
+	local loader = rawget(_G, "NoobQuestNavCoreLoader")
 	if loader ~= nil and type(loader.OfferStore) == "function" and (ns.mode == nil or ns.mode == "standalone") then
-		loader.OfferStore("ForeverCore", "ForeverCoreDB")
+		loader.OfferStore("NoobQuestNavCore", "NoobQuestNavCoreDB")
 	end
 end
 
--- ForeverCore is the shared floor under the Forever addons: one objective-tracker column the suite docks into, the
+-- NoobQuestNavCore is the shared floor under the Forever addons: one objective-tracker column the suite docks into, the
 -- header drag and Lock switch that move it, and the section order that stacks them. Every Forever addon requires this
--- addon (docs/adoption.md), so exactly one copy of each shared file loads in the game. This file is ForeverCore's own
+-- addon (docs/adoption.md), so exactly one copy of each shared file loads in the game. This file is NoobQuestNavCore's own
 -- install of the tracker contract: the settings the host reads, the one ns.Store() seam, and the explicit ns.Start()
 -- a converted copy gets from the loader (with the transitional ADDON_LOADED handler for the unwrapped standalone).
 
 -- One defaults constructor, used both for a throwaway table before the store exists and for the table kept in the
--- runtime store (ForeverCoreDB in the transitional standalone). The tracker scale, the Lock switch, the background
+-- runtime store (NoobQuestNavCoreDB in the transitional standalone). The tracker scale, the Lock switch, the background
 -- opacity and the column's position live in the host's own settings rather than an addon's defaults table, because the
 -- host outlives whichever addon happened to load first.
----@return ForeverTrackerSettings
+---@return NoobQuestNavTrackerSettings
 local function DefaultTrackerSettings()
 	-- `attached = false` marks a fresh table as already past the host's one-time move off the quest tracker.
 	return { attached = false, locked = false, scale = 1, backdropOpacity = 0 }
 end
 
 -- Repair one settings table, so a hand-edited or older value cannot break the host's layout.
----@param settings ForeverTrackerSettings
----@return ForeverTrackerSettings
+---@param settings NoobQuestNavTrackerSettings
+---@return NoobQuestNavTrackerSettings
 local function NormalizeTrackerSettings(settings)
 	if type(settings.scale) ~= "number" or settings.scale ~= settings.scale then
 		settings.scale = 1
@@ -77,7 +77,7 @@ local function NormalizeTrackerSettings(settings)
 end
 
 -- Saved variables arrive after the TOC loads, so answer with a throwaway default until they do.
----@return ForeverTrackerSettings
+---@return NoobQuestNavTrackerSettings
 function ns.TrackerHostSettings()
 	local db = ns.Store()
 	if type(db) ~= "table" then
@@ -92,8 +92,8 @@ function ns.TrackerHostSettings()
 end
 
 -- The store mirrors use one reserved key inside a consumer's account SavedVariables table, so core state never
--- overwrites a consumer's own `core` field. A standalone ForeverCoreDB is the store itself.
-local STORE_KEY = "ForeverCoreStore"
+-- overwrites a consumer's own `core` field. A standalone NoobQuestNavCoreDB is the store itself.
+local STORE_KEY = "NoobQuestNavCoreStore"
 local STORE_SCHEMA = 1
 local MAX_STORE_ERRORS = 50
 local MAX_STORE_LINES = 200
@@ -498,7 +498,7 @@ end
 -- revision or clock decides which candidate is lost. The live value is chosen by build then folder only so the player
 -- sees one value now, not so the others can be forgotten.
 ---@param heads { folder: string, build: number, data: table }[]
----@param options? ForeverCoreReconcileOptions
+---@param options? NoobQuestNavCoreReconcileOptions
 ---@return table, table
 function ns.ReconcileStore(heads, options)
 	options = options or {}
@@ -859,13 +859,13 @@ function ns.StoreHeads()
 			heads[#heads + 1] = { folder = folder, build = build, data = data }
 		end
 	end
-	local loader = rawget(_G, "ForeverCoreLoader")
+	local loader = rawget(_G, "NoobQuestNavCoreLoader")
 	local offers = loader ~= nil and type(loader.Offers) == "function" and loader.Offers() or {}
 	for _, offer in ipairs(offers) do
 		local db = rawget(_G, offer.globalName)
 		if type(db) == "table" then
 			local data
-			if offer.folder == "ForeverCore" and offer.globalName == "ForeverCoreDB" then
+			if offer.folder == "NoobQuestNavCore" and offer.globalName == "NoobQuestNavCoreDB" then
 				data = db
 			else
 				data = rawget(db, STORE_KEY)
@@ -892,7 +892,7 @@ function ns.StoreHeads()
 		-- Ready callbacks may replace a participant's account table. The live runtime
 		-- remains a head even when no current offer still points to it.
 		local copy = ns.copy
-		local folder = copy and ns.folder or "ForeverCore"
+		local folder = copy and ns.folder or "NoobQuestNavCore"
 		Add(folder, copy and copy.build or 0, store)
 	end
 
@@ -905,7 +905,7 @@ end
 ---@param options? { preferredFolder?: string }
 ---@return table?
 function ns.RefreshStore(options)
-	local loader = rawget(_G, "ForeverCoreLoader")
+	local loader = rawget(_G, "NoobQuestNavCoreLoader")
 	local selected = loader ~= nil and type(loader.Selected) == "function" and loader.Selected() or nil
 	local heads = ns.StoreHeads()
 	local result = ns.ReconcileStore(heads, {
@@ -918,7 +918,7 @@ function ns.RefreshStore(options)
 	end
 	for _, offer in ipairs(loader ~= nil and type(loader.Offers) == "function" and loader.Offers() or {}) do
 		local db = rawget(_G, offer.globalName)
-		if offer.folder == "ForeverCore" and offer.globalName == "ForeverCoreDB" then
+		if offer.folder == "NoobQuestNavCore" and offer.globalName == "NoobQuestNavCoreDB" then
 			-- Standalone saves the store directly, including when an embedded copy wins.
 			rawset(_G, offer.globalName, ns.Store())
 		elseif type(db) == "table" then
@@ -954,31 +954,31 @@ end
 
 -- The loader calls this after the converted files have defined the runtime and before publishing the facade. An
 -- elected copy reconciles the account mirrors it was offered, so registration order never decides which settings
--- survive. Only the standalone copy may adopt ForeverCoreDB, and only here.
+-- survive. Only the standalone copy may adopt NoobQuestNavCoreDB, and only here.
 function ns.Start()
 	if ns.copy ~= nil then
 		RunStartWork()
 		if ns.mode == "standalone" then
 			-- The converted standalone starts after election at PLAYER_LOGIN, with SavedVariables available.
-			if type(ForeverCoreDB) ~= "table" then
-				ForeverCoreDB = {}
+			if type(NoobQuestNavCoreDB) ~= "table" then
+				NoobQuestNavCoreDB = {}
 			end
-			ns.store = ForeverCoreDB
+			ns.store = NoobQuestNavCoreDB
 		elseif ns.mode == "elected" then
 			ns.store = ns.RefreshStore({ preferredFolder = ns.folder })
 		elseif type(ns.Store()) ~= "table" then
-			error("ForeverCore elected Start requires a supplied ns.store table", 0)
+			error("NoobQuestNavCore elected Start requires a supplied ns.store table", 0)
 		end
 		InitializeStore()
 		return
 	end
 	-- Transitional unwrapped standalone: Start always adopts the saved global as it stands now, replacing any
 	-- placeholder a pre-saved-variables read might have left behind.
-	if type(ForeverCoreDB) == "table" then
-		ns.store = ForeverCoreDB
+	if type(NoobQuestNavCoreDB) == "table" then
+		ns.store = NoobQuestNavCoreDB
 	else
-		ForeverCoreDB = {}
-		ns.store = ForeverCoreDB
+		NoobQuestNavCoreDB = {}
+		ns.store = NoobQuestNavCoreDB
 	end
 	InitializeStore()
 end
@@ -1004,8 +1004,8 @@ end
 -- install, so the table and its tracker settings are made here, after the host and Expose have loaded but before any
 -- consumer attaches. A converted copy gets ns.Start() from the loader instead and registers no self event.
 local function InitializeSavedVariables()
-	if type(ForeverCoreDB) ~= "table" then
-		ForeverCoreDB = {}
+	if type(NoobQuestNavCoreDB) ~= "table" then
+		NoobQuestNavCoreDB = {}
 	end
 	ns.Start()
 end
@@ -1015,7 +1015,7 @@ if ns.copy == nil and type(CreateFrame) == "function" then
 	frame:RegisterEvent("ADDON_LOADED")
 	frame:RegisterEvent("PLAYER_LOGIN")
 	frame:SetScript("OnEvent", function(_, event, addon)
-		if event == "ADDON_LOADED" and addon == "ForeverCore" then
+		if event == "ADDON_LOADED" and addon == "NoobQuestNavCore" then
 			InitializeSavedVariables()
 		elseif event == "PLAYER_LOGIN" then
 			ns.Login()

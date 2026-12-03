@@ -1,10 +1,10 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 
 if ns.broken then
 	return
 end
-local APIKit = assert(ForeverCore.APIKit)
+local APIKit = assert(NoobQuestNavCore.APIKit)
 
 -- The public API's arguments: what a caller may send, and what the addon answers while it has nothing to say. The
 -- API and the walk estimates share one set of checks, so a place, an owner or a reason reads the same everywhere.
@@ -219,4 +219,4 @@ function Input.Owner(owner)
 	return canaccessvalue(owner) and type(owner) == "string" and owner:find("%S") ~= nil
 end
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

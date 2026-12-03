@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) local addonName = ...
+local NoobQuestNavCoreHostChunk = function(...) local addonName = ...
 ---@class SPFNamespace
 local ns = select(2, ...)
 
@@ -6,10 +6,10 @@ if ns.broken then
 	return
 end
 local L = ns.L
--- ForeverCore's tracker section and line helpers, published from 1.2.0; Core/Require.lua stops an older core before
+-- NoobQuestNavCore's tracker section and line helpers, published from 1.2.0; Core/Require.lua stops an older core before
 -- this file runs.
-local Section = ForeverCore.TrackerSection --[[@as ForeverTrackerSectionAPI]]
-local Line = ForeverCore.TrackerLine --[[@as ForeverTrackerLineAPI]]
+local Section = NoobQuestNavCore.TrackerSection --[[@as NoobQuestNavTrackerSectionAPI]]
+local Line = NoobQuestNavCore.TrackerLine --[[@as NoobQuestNavTrackerLineAPI]]
 
 ---@type SPFTracker
 local module
@@ -49,7 +49,7 @@ local function DockMapID(dockID)
 	return location and location.uiMap
 end
 
----@param target ForeverTrackerTarget
+---@param target NoobQuestNavTrackerTarget
 local function TargetKind(target)
 	if target.kind == "block" then
 		return target.id
@@ -144,7 +144,7 @@ local function LegacyTrackerMenu(root, target)
 	menu.Submenu = menu.Action
 	function menu.Open(_, text, addon, where)
 		slots.open = Entry(text, function()
-			return ForeverCore.Open(addon, where)
+			return NoobQuestNavCore.Open(addon, where)
 		end)
 		return slots.open
 	end
@@ -170,13 +170,13 @@ local function LegacyTrackerMenu(root, target)
 end
 
 function ModuleMixin:OnBlockHeaderClick(block, button)
-	local host = ForeverCore.TrackerHost
+	local host = NoobQuestNavCore.TrackerHost
 	if host and host.HandleBlockHeaderClick then
 		return host.HandleBlockHeaderClick(self, block, button)
 	end
 	local target = { kind = "block", id = block.id, block = block }
 	if button == "RightButton" then
-		ForeverCore.ContextMenu(block, function(_, root)
+		NoobQuestNavCore.ContextMenu(block, function(_, root)
 			LegacyTrackerMenu(root, target)
 		end)
 	else
@@ -205,10 +205,10 @@ end
 local ICON_SIZE = 12
 -- SPF's own line template (UI/Tracker.xml). The client pools lines by template name, and SPF puts a leg's mark in the
 -- dash column; a line released to the stock pool, or to core's interactive one, could wear that mark in another
--- section. Its clickable rows are still wired by ForeverCore's TrackerLine, which works on any line.
+-- section. Its clickable rows are still wired by NoobQuestNavCore's TrackerLine, which works on any line.
 local LINE_TEMPLATE = "NoobQuestNavTrackerLineTemplate"
 
----@param color ForeverObjectiveTrackerColor|colorRGBA
+---@param color NoobQuestNavObjectiveTrackerColor|colorRGBA
 ---@param text string
 ---@return string
 local function ColorText(color, text)
@@ -321,7 +321,7 @@ local function TransportMenu(line, row)
 	if row.undoAvoid then
 		local avoided = rows and rows[1] and rows[1].undoAvoid
 		if avoided then
-			ForeverCore.ContextMenu(line, function(_, root)
+			NoobQuestNavCore.ContextMenu(line, function(_, root)
 				root:CreateButton(L["Undo"], function()
 					ns.UndoAvoidedTransport(avoided)
 				end):SetTooltip(function(tooltip)
@@ -339,7 +339,7 @@ local function TransportMenu(line, row)
 		and ns.AvoidTransport.Allowed(leg)
 		and (leg.route or leg.portal or (leg.mode == "flight" and leg.hops and leg.hops[1]))
 	then
-		ForeverCore.ContextMenu(line, function(_, root)
+		NoobQuestNavCore.ContextMenu(line, function(_, root)
 			root:CreateButton(label, function()
 				ns.AvoidJourneyTransport(leg)
 			end):SetTooltip(function(tooltip)
@@ -388,7 +388,7 @@ function ModuleMixin:LayoutContents()
 					if not (plan and goal) then
 						return
 					end
-					ForeverCore.ContextMenu(line, function(_, root)
+					NoobQuestNavCore.ContextMenu(line, function(_, root)
 						-- On a farming tour's last leg, completing the step and skipping the stop are one action.
 						if not (farming and index == #plan.legs) then
 							root:CreateButton(L["Complete this step"], function()
@@ -674,7 +674,7 @@ function ns.SetTrackerHeight(value)
 	value = TrackerHeight(value)
 	local db = ns.db --[[@as any]]
 	db.trackerHeight = value
-	local host = ForeverCore.TrackerHost
+	local host = NoobQuestNavCore.TrackerHost
 	local setSectionMaxHeight = (host --[[@as any]]).SetSectionMaxHeight
 	if module and type(setSectionMaxHeight) == "function" then
 		return setSectionMaxHeight(module, value)
@@ -718,4 +718,4 @@ ns.Init(function()
 	ns.RefreshTracker()
 end)
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

@@ -1,5 +1,5 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 -- Translated by moshoutegong; lines ending -- mt are machine translated. Corrections welcome: https://github.com/cjber/forever-core/issues/new?template=translation.yml
 local _, ns = ...
 if GetLocale() ~= "zhTW" then
@@ -31,7 +31,7 @@ L["Debug log is on and pinned for this character."] = "此角色的偵錯記錄�
 L["Debug log is on for this session."] = "本次工作階段已開啟偵錯記錄。"
 L["Feature request"] = "功能建議"
 L["Feature request: "] = "功能建議："
-L["ForeverCore"] = "ForeverCore"
+L["NoobQuestNavCore"] = "NoobQuestNavCore"
 L["Forever addons"] = "Forever 附加元件"
 L["Hide this section"] = "隱藏此區塊"
 L["Inspired by"] = "靈感來自"
@@ -89,17 +89,17 @@ L["Debug capture is on. The client's logs are in its Logs folder; turn it off wi
 	"除錯擷取已開啟。用戶端記錄位於其 Logs 資料夾中；使用 /forever debug off 關閉。"
 L["Debug capture is off and the client's settings are back; the debug log is off and unpinned."] =
 	"除錯擷取已關閉，用戶端設定已還原；除錯記錄已關閉並取消固定。"
-L["Debug capture could not start because ForeverCore has not finished loading."] =
-	"無法啟動除錯擷取，因為 ForeverCore 尚未完成載入。"
-L["%s: the installed ForeverCore is another addon (%s). Remove it and install ForeverCore from CurseForge."] =
-	"%s：已安裝的 ForeverCore 是另一個附加元件（%s）。請移除它，並從 CurseForge 安裝 ForeverCore。"
-L["%s needs ForeverCore. Install it from CurseForge, or choose Reinstall on ForeverCore in the CurseForge app."] =
-	"%s 需要 ForeverCore。請從 CurseForge 安裝它，或在 CurseForge 應用程式中選擇 ForeverCore 的「重新安裝」。"
-L["%s: ForeverCore is turned off. Enable it in the AddOns list to fix this."] =
-	"%s：ForeverCore 已關閉。請在附加元件清單中啟用它。"
+L["Debug capture could not start because NoobQuestNavCore has not finished loading."] =
+	"無法啟動除錯擷取，因為 NoobQuestNavCore 尚未完成載入。"
+L["%s: the installed NoobQuestNavCore is another addon (%s). Remove it and install NoobQuestNavCore from CurseForge."] =
+	"%s：已安裝的 NoobQuestNavCore 是另一個附加元件（%s）。請移除它，並從 CurseForge 安裝 NoobQuestNavCore。"
+L["%s needs NoobQuestNavCore. Install it from CurseForge, or choose Reinstall on NoobQuestNavCore in the CurseForge app."] =
+	"%s 需要 NoobQuestNavCore。請從 CurseForge 安裝它，或在 CurseForge 應用程式中選擇 NoobQuestNavCore 的「重新安裝」。"
+L["%s: NoobQuestNavCore is turned off. Enable it in the AddOns list to fix this."] =
+	"%s：NoobQuestNavCore 已關閉。請在附加元件清單中啟用它。"
 L["Quests"] = "任務"
 
-L["ForeverCore startup report"] = "ForeverCore 啟動報告"
+L["NoobQuestNavCore startup report"] = "NoobQuestNavCore 啟動報告"
 L["Core: %s; API %s"] = "核心版本：%s，API：%s"
 L["Runtime: %s copy %s"] = "執行階段：%s（副本 %s）"
 L["Runtime error: %s"] = "執行階段錯誤：%s"
@@ -111,8 +111,8 @@ L["Unsealed"] = "載入不完整"
 L["%s: build %s, %s"] = "%s：組建 %s，%s"
 L['No installed Forever addon named "%s".'] = "沒有名為「%s」的已安裝 Forever 附加元件。"
 L["No installed Forever addons found."] = "找不到已安裝的 Forever 附加元件。"
-L["Enable ForeverCore or a Forever addon in AddOns if /fcore is unavailable, then /reload and read Lua errors."] =
-	"若 /fcore 不是指令，請開啟 AddOns，啟用 ForeverCore 或任一 Forever 附加元件，然後在 /reload 後查看第一個 Lua 錯誤。"
+L["Enable NoobQuestNavCore or a Forever addon in AddOns if /fcore is unavailable, then /reload and read Lua errors."] =
+	"若 /fcore 不是指令，請開啟 AddOns，啟用 NoobQuestNavCore 或任一 Forever 附加元件，然後在 /reload 後查看第一個 Lua 錯誤。"
 L["Installed Forever addons:"] = "已安裝的 Forever 附加元件："
 L["Registered"] = "已註冊"
 L["Loaded but not registered"] = "已載入但未註冊"
@@ -131,8 +131,8 @@ L["Copy %s: %s"] = "副本 %s：%s"
 L["Drag to move the tabs."] = "拖曳以移動分頁。" -- mt
 L["Reset tab position"] = "重設分頁位置" -- mt
 
-L["ForeverCore no longer has its own quest list. It never hides or moves the game's or Questie's quest tracker. Each addon's %s setting only places the Forever column."] =
-	"ForeverCore 已不再提供自己的任務列表。它從不隱藏或移動遊戲內建或 Questie 的任務追蹤器。各插件的「%s」設定只會調整 Forever 欄的位置。"
+L["NoobQuestNavCore no longer has its own quest list. It never hides or moves the game's or Questie's quest tracker. Each addon's %s setting only places the Forever column."] =
+	"NoobQuestNavCore 已不再提供自己的任務列表。它從不隱藏或移動遊戲內建或 Questie 的任務追蹤器。各插件的「%s」設定只會調整 Forever 欄的位置。"
 L["Usage: /fcore report, /fcore debug, /fcore tracker"] = "用法：/fcore report, /fcore debug, /fcore tracker"
 
 end)

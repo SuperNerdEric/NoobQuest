@@ -1,5 +1,5 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 ---@type string, table
 local _, ns = ...
 
@@ -9,15 +9,15 @@ local _, ns = ...
 -- gamepad bookkeeping; custom pages are alpha-hidden around the native page while selected. The window uses the
 -- custom width only while a custom page is selected; native pages keep the client's own width.
 
----@class ForeverProfessionTabEntry
+---@class NoobQuestNavProfessionTabEntry
 ---@field key string
----@field spec ForeverProfessionTabSpec
----@field tab ForeverProfessionTab
+---@field spec NoobQuestNavProfessionTabSpec
+---@field tab NoobQuestNavProfessionTab
 
 -- The registry is addon state: nothing of Blizzard's reads it.
----@type table<string, ForeverProfessionTabEntry>
+---@type table<string, NoobQuestNavProfessionTabEntry>
 local tabs = {}
----@type ForeverProfessionTabEntry[]
+---@type NoobQuestNavProfessionTabEntry[]
 local order = {}
 local selectedKey
 local installed = false
@@ -51,9 +51,9 @@ local anchorQueued = false
 -- The client loads Blizzard_Professions on demand, so the window is read at call time, never captured at load. The
 -- width reads may run before the client has built it; the install paths run only once an addon registers a tab,
 -- which needs the client's window already built.
----@return ForeverProfessionsWindow?
+---@return NoobQuestNavProfessionsWindow?
 local function Window()
-	return _G.ProfessionsFrame --[[@as ForeverProfessionsWindow?]]
+	return _G.ProfessionsFrame --[[@as NoobQuestNavProfessionsWindow?]]
 end
 
 ---@return boolean
@@ -186,15 +186,15 @@ end
 
 -- Every tab this module builds is a Button, so the gamepad's SmartNavigation scan never reads this frame's mouse
 -- scripts.
----@return ForeverProfessionTab
+---@return NoobQuestNavProfessionTab
 local function NewTab()
-	return CreateFrame("Button", nil, Window(), "LargeSideTabButtonTemplate") --[[@as ForeverProfessionTab]]
+	return CreateFrame("Button", nil, Window(), "LargeSideTabButtonTemplate") --[[@as NoobQuestNavProfessionTab]]
 end
 
 -- The client's own side tabs, highest shown first. The last shown native tab is the slot our column starts under.
----@return ForeverProfessionNativeTab?
+---@return NoobQuestNavProfessionNativeTab?
 local function LastNativeTab()
-	local window = Window() --[[@as ForeverProfessionsWindow]]
+	local window = Window() --[[@as NoobQuestNavProfessionsWindow]]
 	local last = window.ProfessionsOverviewTab
 	for _, native in ipairs(window.rightProfessionTabs or {}) do
 		if native:IsShown() then
@@ -238,7 +238,7 @@ end
 -- past the room our tabs need, is not in the column: a panel docked at the window's bottom right, say, is not a tab
 -- to stack under (skillup-forever#807). That geometric test holds for every addon drawing in the slot and names none
 -- of them.
----@param native ForeverProfessionNativeTab
+---@param native NoobQuestNavProfessionNativeTab
 ---@return Frame?
 local function ColumnOccupant(native)
 	local nativeLeft, nativeRight, nativeBottom = native:GetLeft(), native:GetRight(), native:GetBottom()
@@ -356,7 +356,7 @@ end
 
 -- A panel says whether it is visible through its own callback. The callback runs in its addon's SafeCall when one
 -- was registered, so a failure lands in that journal.
----@param entry ForeverProfessionTabEntry
+---@param entry NoobQuestNavProfessionTabEntry
 local function NotifySelected(entry)
 	local spec = entry.spec
 	if not spec.onSelect then
@@ -382,7 +382,7 @@ local function SyncChecked()
 		entry.tab:SetChecked(entry == selected)
 	end
 	if selected then
-		local window = Window() --[[@as ForeverProfessionsWindow]]
+		local window = Window() --[[@as NoobQuestNavProfessionsWindow]]
 		if window.ProfessionsOverviewTab then
 			window.ProfessionsOverviewTab:SetChecked(false)
 		end
@@ -410,7 +410,7 @@ local function NativeTabClicked()
 end
 
 local function HookNativePages()
-	local window = Window() --[[@as ForeverProfessionsWindow]]
+	local window = Window() --[[@as NoobQuestNavProfessionsWindow]]
 	local seen = {}
 	local function hook(page)
 		if page and not seen[page] then
@@ -430,7 +430,7 @@ end
 -- Every native side tab hands the window back. The tab is a Frame with its own OnMouseUp script, so a mouse-up and a
 -- gamepad press both reach our hook without touching the tab's method.
 local function HookNativeTabs()
-	local window = Window() --[[@as ForeverProfessionsWindow]]
+	local window = Window() --[[@as NoobQuestNavProfessionsWindow]]
 	local overview = window.ProfessionsOverviewTab
 	if overview then
 		overview:HookScript("OnMouseUp", NativeTabClicked)
@@ -449,7 +449,7 @@ local function Install()
 	HookNativeTabs()
 	-- The client resizes and rebuilds its own column through its own paths. Events and engine hooks tell us when the
 	-- layout is done; nothing of the client's methods is replaced or called.
-	local window = Window() --[[@as ForeverProfessionsWindow]]
+	local window = Window() --[[@as NoobQuestNavProfessionsWindow]]
 	window:HookScript("OnShow", Layout)
 	window:HookScript("OnSizeChanged", EnforceWidth)
 	EventRegistry:RegisterCallback("ProfessionsFrame.TabSet", Layout, ns.ProfessionTabs)
@@ -457,7 +457,7 @@ local function Install()
 	EventRegistry:RegisterCallback("Professions.ProfessionSelected", Layout, ns.ProfessionTabs)
 end
 
----@class ForeverProfessionTabsAPI
+---@class NoobQuestNavProfessionTabsAPI
 local api = {}
 
 -- The module's own version, raised with each member it adds. SetMinWidth arrived in minor 1; minor 2 means native
@@ -465,14 +465,14 @@ local api = {}
 api.minor = 2
 
 ---@param key string
----@param spec ForeverProfessionTabSpec
----@return ForeverProfessionTab
+---@param spec NoobQuestNavProfessionTabSpec
+---@return NoobQuestNavProfessionTab
 function api.Register(key, spec)
 	if type(key) ~= "string" or key == "" then
-		error("ForeverCore.ProfessionTabs.Register: key must be a non-empty string", 2)
+		error("NoobQuestNavCore.ProfessionTabs.Register: key must be a non-empty string", 2)
 	end
 	if tabs[key] then
-		error("ForeverCore.ProfessionTabs.Register: key already registered: " .. key, 2)
+		error("NoobQuestNavCore.ProfessionTabs.Register: key already registered: " .. key, 2)
 	end
 	Install()
 	local tab = NewTab()
@@ -504,11 +504,11 @@ end
 ---@param width number?
 function api.SetMinWidth(key, width)
 	if type(key) ~= "string" or key == "" then
-		error("ForeverCore.ProfessionTabs.SetMinWidth: key must be a non-empty string", 2)
+		error("NoobQuestNavCore.ProfessionTabs.SetMinWidth: key must be a non-empty string", 2)
 	end
 	local entry = tabs[key]
 	if not entry then
-		error("ForeverCore.ProfessionTabs.SetMinWidth: key not registered: " .. key, 2)
+		error("NoobQuestNavCore.ProfessionTabs.SetMinWidth: key not registered: " .. key, 2)
 	end
 	entry.spec.minWidth = width
 	RecomputeWidth()

@@ -1,4 +1,4 @@
-local ForeverCoreHostChunk = function(...) ---@class SPFNamespace
+local NoobQuestNavCoreHostChunk = function(...) ---@class SPFNamespace
 local ns = select(2, ...)
 
 if ns.broken then
@@ -76,7 +76,7 @@ function FlightPin:OnMouseClickAction(button)
 	-- A class flight master has no discovery to mark: its class always has it.
 	local node = ns.TaxiNodes[self.poiInfo.nodeID]
 	if button == "RightButton" and not (node and node.class) then
-		ForeverCore.ContextMenu(self, function(_, root)
+		NoobQuestNavCore.ContextMenu(self, function(_, root)
 			root:CreateCheckbox(L["Flight path known"], function()
 				local known = ns.KnownTaxiNodes()
 				return known and known[self.poiInfo.nodeID] == true
@@ -357,4 +357,4 @@ ns.Init(function()
 	end)
 end)
 
-end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end
+end local _, NoobQuestNavCoreHostNs = ... if type(NoobQuestNavCoreHostNs) == "table" and type(NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks) == "table" then local chunks = NoobQuestNavCoreHostNs.NoobQuestNavCoreHostChunks chunks[#chunks + 1] = NoobQuestNavCoreHostChunk else return NoobQuestNavCoreHostChunk(...) end

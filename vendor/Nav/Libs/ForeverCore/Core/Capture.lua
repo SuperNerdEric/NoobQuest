@@ -1,10 +1,10 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 local _, ns = ...
 
 -- `/forever debug on` turns the client's own logs on, the way !!DevSessionLog does, so a player's report can include
 -- them; `/forever debug off` or the next login puts the client's settings back. The values found before the
--- first change are saved under ForeverCoreDB.debugCapture and kept across a reload, so a second load never records our
+-- first change are saved under NoobQuestNavCoreDB.debugCapture and kept across a reload, so a second load never records our
 -- own values as the originals. Nothing is sent anywhere: the logs stay in the client's Logs folder.
 --
 -- The capture sets exactly what !!DevSessionLog sets: the taint log CVar, the advanced combat log CVar, chat logging
@@ -16,13 +16,13 @@ local CVARS = {
 	{ name = "advancedCombatLogging", value = "1" },
 }
 
----@return ForeverCoreSavedVariables?
+---@return NoobQuestNavCoreSavedVariables?
 local function Saved()
 	local db
 	if type(ns.Store) == "function" then
 		db = ns.Store()
 	else
-		db = rawget(_G, "ForeverCoreDB")
+		db = rawget(_G, "NoobQuestNavCoreDB")
 	end
 	return type(db) == "table" and db or nil
 end
@@ -73,7 +73,7 @@ local function SetLogging(name, value)
 	end
 end
 
----@param state ForeverDebugCaptureState
+---@param state NoobQuestNavDebugCaptureState
 local function Apply(state)
 	local set = rawget(_G, "SetCVar")
 	if type(set) == "function" then
@@ -91,7 +91,7 @@ local function Apply(state)
 	end
 end
 
----@param state ForeverDebugCaptureState
+---@param state NoobQuestNavDebugCaptureState
 local function Restore(state)
 	local set = rawget(_G, "SetCVar")
 	if type(set) == "function" then
@@ -111,7 +111,7 @@ local function Restore(state)
 end
 
 -- The saved state, when it says the capture is on.
----@return ForeverDebugCaptureState?
+---@return NoobQuestNavDebugCaptureState?
 local function State()
 	local db = Saved()
 	local state = db and db.debugCapture
@@ -130,7 +130,7 @@ function ns.StartDebugCapture()
 	end
 	local state = db.debugCapture
 	if type(state) ~= "table" or state.on ~= true then
-		state = { on = true } ---@type ForeverDebugCaptureState
+		state = { on = true } ---@type NoobQuestNavDebugCaptureState
 		for _, cvar in ipairs(CVARS) do
 			state[cvar.name] = ReadCVar(cvar.name)
 		end
@@ -204,7 +204,7 @@ end
 -- A copy the loader booted after the session's first PLAYER_ENTERING_WORLD missed it, so its login reads that entry
 -- from the loader instead (ns.Login, once the store exists); later entries (zone changes) arrive below as usual.
 function ns.DebugCaptureCatchUp()
-	local loader = rawget(_G, "ForeverCoreLoader")
+	local loader = rawget(_G, "NoobQuestNavCoreLoader")
 	if
 		type(loader) == "table"
 		and type(loader.Seen) == "function"

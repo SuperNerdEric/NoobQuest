@@ -1,9 +1,9 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 local _, ns = ...
 
 -- The report's performance section: the client's own add-on profiler numbers for every loaded addon that depends on
--- ForeverCore, plus the overall figures, and each addon's memory. It is read once when the report window opens and the
+-- NoobQuestNavCore, plus the overall figures, and each addon's memory. It is read once when the report window opens and the
 -- answer is reused while the issue composer is typed in; nothing here samples in the background, because the memory
 -- walk is the expensive part of a read and a report is not worth a tick.
 
@@ -140,7 +140,7 @@ local function DependsOnCore(name)
 		if ok and type(list) == "table" then
 			for _, dependency in ipairs(list) do
 				dependency = Readable(dependency)
-				if dependency == "ForeverCore" then
+				if dependency == "NoobQuestNavCore" then
 					return true
 				end
 			end
@@ -152,7 +152,7 @@ local function DependsOnCore(name)
 		value = ok and Readable(value) or nil
 		if type(value) == "string" then
 			for dependency in value:gmatch("[^,]+") do
-				if dependency:match("^%s*(.-)%s*$") == "ForeverCore" then
+				if dependency:match("^%s*(.-)%s*$") == "NoobQuestNavCore" then
 					return true
 				end
 			end
@@ -161,7 +161,7 @@ local function DependsOnCore(name)
 	return false
 end
 
--- The loaded addons that depend on ForeverCore, in name order so the table reads the same at every open.
+-- The loaded addons that depend on NoobQuestNavCore, in name order so the table reads the same at every open.
 ---@return string[]
 local function Dependents()
 	local names = {}
@@ -181,7 +181,7 @@ local function Dependents()
 	for index = 1, count do
 		local named, name = pcall(addOns.GetAddOnInfo, index)
 		name = named and Readable(name) or nil
-		if type(name) == "string" and name ~= "ForeverCore" and Loaded(name) and DependsOnCore(name) then
+		if type(name) == "string" and name ~= "NoobQuestNavCore" and Loaded(name) and DependsOnCore(name) then
 			names[#names + 1] = name
 		end
 	end

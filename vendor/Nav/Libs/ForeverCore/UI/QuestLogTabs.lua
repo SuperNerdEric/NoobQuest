@@ -1,5 +1,5 @@
 local _, host = ...
-host.ForeverCoreCopy:Define(function(...)
+host.NoobQuestNavCoreCopy:Define(function(...)
 ---@type string, table
 local _, ns = ...
 
@@ -8,24 +8,24 @@ local _, ns = ...
 -- puts them back exactly as displayMode says. The module never resizes QuestMapFrame or a panel and never touches a
 -- panel's children, so switching only shows and hides and each panel's ScrollFrame keeps its offset.
 
----@class ForeverQuestLogTabEntry
+---@class NoobQuestNavQuestLogTabEntry
 ---@field key string
----@field spec ForeverQuestLogTabSpec
----@field tab ForeverQuestLogTab
+---@field spec NoobQuestNavQuestLogTabSpec
+---@field tab NoobQuestNavQuestLogTab
 ---@field hidden? boolean true while the addon has taken its tab out of the column
 
 -- Each Forever addon registers its panel here; every addon's tab stacks in the one column. The registry is addon
 -- state: nothing of Blizzard's reads it.
 
----@class ForeverQuestLogTabsAPI
+---@class NoobQuestNavQuestLogTabsAPI
 local api = {}
 
----@type table<string, ForeverQuestLogTabEntry>
+---@type table<string, NoobQuestNavQuestLogTabEntry>
 local tabs = {}
 local selectedKey
 -- The key whose panel was last reported visible through `shown`, so each change is reported exactly once.
 local reportedKey
----@type ForeverQuestLogTab?
+---@type NoobQuestNavQuestLogTab?
 local questsTab
 local tabOffsetY = 0
 local appliedOffset = 0
@@ -33,15 +33,15 @@ local TAB_GAP = 3
 local installed = false
 
 ---@param name string
----@return ForeverQuestLogTab
+---@return NoobQuestNavQuestLogTab
 local function NewTab(name)
 	-- A Button, so the gamepad's SmartNavigation scan never reads this frame's mouse scripts (cjber/skillup-forever#398).
-	return CreateFrame("Button", name, QuestMapFrame, "LargeSideTabButtonTemplate") --[[@as ForeverQuestLogTab]]
+	return CreateFrame("Button", name, QuestMapFrame, "LargeSideTabButtonTemplate") --[[@as NoobQuestNavQuestLogTab]]
 end
 
----@return ForeverQuestLogTabEntry[]
+---@return NoobQuestNavQuestLogTabEntry[]
 local function Sorted()
-	---@type ForeverQuestLogTabEntry[]
+	---@type NoobQuestNavQuestLogTabEntry[]
 	local list = {}
 	for _, entry in pairs(tabs) do
 		list[#list + 1] = entry
@@ -58,7 +58,7 @@ end
 -- Tell a panel whether the player can see it. No panel sets OnShow or OnHide: a script under WorldMapFrame runs
 -- inside the map's close path, where addon taint blocks the gamepad's interact target (shortest-path-forever#158).
 -- The panel's callback runs in its addon's SafeCall when one was registered, so a failure lands in that journal.
----@param entry ForeverQuestLogTabEntry
+---@param entry NoobQuestNavQuestLogTabEntry
 ---@param visible boolean
 local function NotifyShown(entry, visible)
 	local spec = entry.spec
@@ -121,13 +121,13 @@ local function PanelHidden(_, frame)
 	end
 end
 
----@return ForeverCoreSavedVariables?
+---@return NoobQuestNavCoreSavedVariables?
 local function Saved()
 	local db
 	if type(ns.Store) == "function" then
 		db = ns.Store()
 	else
-		db = rawget(_G, "ForeverCoreDB")
+		db = rawget(_G, "NoobQuestNavCoreDB")
 	end
 	return type(db) == "table" and db or nil
 end
@@ -204,7 +204,7 @@ local function InCombat()
 	return InCombatLockdown and InCombatLockdown()
 end
 
----@param tab ForeverQuestLogTab
+---@param tab NoobQuestNavQuestLogTab
 ---@param selectTab fun()
 local function SetTabInput(tab, selectTab)
 	local dragged = false
@@ -299,7 +299,7 @@ local function Install()
 	end
 	installed = true
 	if QuestMapFrameOverrides.questTabHidden then
-		local tab = NewTab("ForeverQuestLogQuestsTab")
+		local tab = NewTab("NoobQuestNavQuestLogQuestsTab")
 		questsTab = tab
 		tab.tooltipText = QUESTS_LABEL
 		tab.activeAtlas = "questlog-tab-icon-quest"
@@ -340,14 +340,14 @@ local function Install()
 end
 
 ---@param key string
----@param spec ForeverQuestLogTabSpec
----@return ForeverQuestLogTab
+---@param spec NoobQuestNavQuestLogTabSpec
+---@return NoobQuestNavQuestLogTab
 function api.Register(key, spec)
 	if type(key) ~= "string" or key == "" then
-		error("ForeverCore.QuestLogTabs.Register: key must be a non-empty string", 2)
+		error("NoobQuestNavCore.QuestLogTabs.Register: key must be a non-empty string", 2)
 	end
 	if tabs[key] then
-		error("ForeverCore.QuestLogTabs.Register: key already registered: " .. key, 2)
+		error("NoobQuestNavCore.QuestLogTabs.Register: key already registered: " .. key, 2)
 	end
 	Install()
 	local tab = NewTab(spec.name)
