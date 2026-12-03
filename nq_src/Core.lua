@@ -30,6 +30,7 @@ NQ.defaults = {
 	lookahead = 200,    -- quests planned ahead (follow-ups that open inside the plan count too)
 	minVsGrind = 57,    -- plan a quest only if its XP per minute (travel included) beats this % of grinding's
 	repMaxMin = 90,     -- plan a reputation objective only if its kills take at most this many minutes (0: none)
+	setHearth = true,   -- the plan may add a step to set the hearthstone at an inn it keeps returning to
 	useCached = true,   -- follow the precomputed route while it fits; re-route otherwise
 	debugRoute = true,  -- chat lines when re-routing: the repaired guide route vs a fresh plan, which won and why (/nq debug)
 	autoNav = true,     -- point the navigation arrow at the current step

@@ -265,7 +265,7 @@ local function satisfied(s)
 		return st.completed[id] or st.logDone[id] or NQ.char.skipped[id] or NQ.HaveItem(s[12], s[13] or 1)
 	end
 	if t == STEP.FP then return NQ.char.knownTaxi[id] end
-	if t == STEP.SETHEARTH then return (id and id > 0 and NQ.char.bindInn == id) or st.bindName == s[10] end
+	if t == STEP.SETHEARTH then return NQ.db.setHearth == false or (id and id > 0 and NQ.char.bindInn == id) or st.bindName == s[10] end
 	if t == STEP.HEARTH then
 		local p = st.pos
 		if not p or p[1] ~= s[7] then return false end
