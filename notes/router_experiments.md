@@ -93,6 +93,56 @@ chainOwn, with and without the slower-grinding world. That's the obvious next po
   a bar tied to the plan's own pace doesn't.
 - Lowering the weak-quest bar to 20: +2%.
 
+## 7. Round 3: which settings hold up when the world differs from the model
+
+The planner's time model is a guess: 30 s per quest kill, 2.2 kills a minute when grinding, no level, class or gear
+scaling. Round 3 runs every combination in simulated worlds that differ from that guess, each judged against the
+unchanged planner in the same world (1-60 journey hours Δ over 12 journeys; `.` = not run in that world):
+
+- **1.0**: the world matches the model (runs 47006316850, 47006327710).
+- **g80 / g60 / g45**: grinding earns 80 / 60 / 45% of the modelled XP an hour (47006341103, 47006353018,
+  47006364434).
+- **k130 / k170**: every kill and objective takes 130 / 170% of the planner's estimate, grinding slowed to match
+  (47007015215, 47007029261).
+
+| variant | 1.0 | g80 | g60 | g45 | k130 | k170 | worst | mean |
+|---|---|---|---|---|---|---|---|---|
+| `warm+minVs57` | −11.0% | −9.6% | −7.9% | −5.5% | −9.1% | −7.4% | −5.5% | −8.4% |
+| `warm+minVs50` | −7.8% | −7.2% | −6.4% | −5.2% | −6.5% | −5.4% | −5.2% | −6.4% |
+| `warm+minVs72` | −16.9% | −12.2% | −4.7% | . | −12.6% | −8.6% | −4.7% | −11.0% |
+| `warm+minVs50+chainSkip` | −9.8% | −8.5% | −6.3% | −3.6% | . | . | −3.6% | −7.1% |
+| `warm+minVs57+chainSkip` | −12.8% | −10.3% | −7.1% | −2.6% | . | . | −2.6% | −8.2% |
+| `warm+minVs50+chainOwn` | −11.8% | −9.4% | −6.2% | −1.3% | −9.2% | −6.7% | −1.3% | −7.4% |
+| `warm+minVs65` | −14.5% | −11.4% | −6.6% | −1.1% | −11.5% | −9.0% | −1.1% | −9.0% |
+| `warm+minVs57+chainOwn` | −14.8% | −11.2% | −6.0% | +0.7% | −11.4% | −7.8% | +0.7% | −8.4% |
+| `warm+minVs65+chainSkip` | −16.0% | −12.2% | −6.3% | +1.8% | . | . | +1.8% | −8.2% |
+| `warm+minVs72+chainOwn` | −18.6% | −10.0% | +5.1% | . | −11.5% | −4.9% | +5.1% | −8.0% |
+| `warm+minVs65+chainOwn` | −17.6% | −11.6% | −1.8% | +11.3% | −12.4% | −7.4% | +11.3% | −6.6% |
+
+- **Holds up everywhere:** `warm+minVs57` (never worse than −5.5%, mean −8.4%) and `warm+minVs50` (never worse
+  than −5.2%). Both were faster on all 12 journeys in every world.
+- **Best when the model is right, fragile when it isn't:** high bars with the one-step chain bonus off. In the 1.0
+  world `warm+minVs80+chainOwn` is −19.3% (the best seen), but `warm+minVs65+chainOwn` goes from −17.6% to +11.3%
+  (all 12 journeys slower) when grinding earns 45%, and `warm+minVs72+chainOwn` is +5.1% at 60%.
+- **Slower kills don't change the order much:** at 130% and 170% kill time, bars 65–72 still lead (−7.5 to −12.6%).
+  Slower kills cost quests and grinding alike, so the trade between them barely moves. What breaks high bars is
+  grinding being worse *relative to* questing (the g worlds), not slowness in general.
+- **Chain bonus off (`chainOwn`)** helps most with a high bar in the model's world and hurts most in weak-grind
+  worlds. The static skip list (`chainSkip`) sits in between.
+- **Extras on `warm+minVs65+chainOwn`** (pilots, profit pick, horizon 9/12 h, ruin-and-recreate 10, urgency,
+  smoothing, shortlist 30/120, lookahead 60/300, deeper chain): all within ±0.5%. Hubs (by count or by XP): about
+  +1.5 to +1.8 points slower. Warm start without a higher bar: −4.3 to −4.8%. The bar without warm start is about one
+  point behind the same bar with it.
+- **Lookahead 100:** within ±0.6% everywhere.
+
+### The kill-time model is the next thing to measure
+
+Every planner decision rests on one flat guess: 30 s per quest kill (`tools/build_questdb.py`, `w += n * 0.5`),
+2.2 kills a minute grinding (`R.GrindRate`), 30 s per reputation kill, 0.4 min per item or object. Nothing scales
+with level, mob type, elites, class or gear, and nothing counts eating or resting. The best weak-quest bar depends
+mainly on how fast grinding really is compared with questing, so measuring that ratio in game (per level band,
+maybe per class) is worth more than any search change tested here.
+
 ## What this points to (inputs for the plan, not decisions)
 
 1. The real grinding pace in game decides how high the weak-quest bar should go. Measure it (kills a minute,
@@ -102,8 +152,11 @@ chainOwn, with and without the slower-grinding world. That's the obvious next po
    is feasible: the study already produces one.
 4. Search effort (hubs, pilots, runtime ruin-and-recreate) gives about nothing over whole journeys. Which quests are
    worth doing at all matters more than the order.
-5. Untested: errors in the model's travel and work times (model regret), several seeds, and the warm + bar 60–65 +
-   no chain bonus combination under both grind assumptions.
+5. Round 3: warm start with a bar of 50–57 helps in every world tested (−5 to −11%). Bars 65–80 gain more when the
+   model is right (−15 to −19%) and can lose when grinding is weaker than modelled. Choosing between them needs the
+   real grind-vs-quest pace (see 7).
+6. Untested: errors in travel time, several seeds, a kill-time model that scales with level / class, and a bar set
+   per level band from measured pace.
 
 Reproduce: `gh workflow run experiments.yml --ref <branch> -f variants='warm+minVs65,...'` (`base` always runs; `+`
 combines). The daily benchmark of main (`daily-bench.yml`, history on the `bench-history` branch) tracks the shipped

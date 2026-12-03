@@ -13,6 +13,9 @@ on:
       ref:
         description: Router ref measured (empty = the ref this run was started on)
         default: ''
+      base_variant:
+        description: The variant the others are judged against (always runs), e.g. g60 for a slower-grinding world
+        default: base
       runtime:
         description: lua51 or luajit
         default: luajit
@@ -35,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: m
-        run: echo "matrix=$(python3 -I tools/bench_router.py matrix --variants '${{ inputs.variants || 'all' }}')" >> "$GITHUB_OUTPUT"
+        run: echo "matrix=$(python3 -I tools/bench_router.py matrix --variants '${{ inputs.variants || 'all' }}' --base '${{ inputs.base_variant || 'base' }}')" >> "$GITHUB_OUTPUT"
 
   run:
     needs: setup
@@ -81,7 +84,7 @@ jobs:
         with: { pattern: 'best-*', path: best, merge-multiple: true, run-id: '${{ inputs.best_run || ''46979764046'' }}', github-token: '${{ github.token }}' }
       - name: Rank
         run: |
-          python -I tools/bench_router.py leaderboard res --best best --out leaderboard.md --json leaderboard.json
+          python -I tools/bench_router.py leaderboard res --base '${{ inputs.base_variant || 'base' }}' --best best --out leaderboard.md --json leaderboard.json
           cat leaderboard.md >> "$GITHUB_STEP_SUMMARY"
       # the quest chain study (tools/chain_study.py): static data, joined with what the base journeys did
       - run: pip install 'lupa>=2.0'
@@ -89,7 +92,7 @@ jobs:
         continue-on-error: true
         run: |
           python -I tools/build_nq.py > build.log 2>&1 || { tail -50 build.log; exit 1; }
-          python -I tools/chain_study.py --root . --journeys res/base --out chains.md --json chain_verdicts.json --all chains_all.json
+          python -I tools/chain_study.py --root . --journeys 'res/${{ inputs.base_variant || 'base' }}' --out chains.md --json chain_verdicts.json --all chains_all.json
           cat chains.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}

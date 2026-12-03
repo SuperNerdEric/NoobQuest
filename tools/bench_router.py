@@ -79,11 +79,27 @@ VARIANTS = {
 }
 
 
+def numeric(part):
+    """variants spelled with a number: minVs<N> (weak-quest bar), g<N> (world grinds at N% of the model), look<N>
+    (lookahead), lns<N> (ruin-and-recreate per plan), H<N> (score horizon, hours), k<N> (in the world every kill and
+    objective takes N% of the planner's time, and grinding runs at the matching pace: a slower or faster killer)"""
+    import re
+    m = re.fullmatch(r'(minVs|g|look|lns|H|k)(\d+(?:\.\d+)?)', part)
+    if not m: raise KeyError(f'unknown variant {part}')
+    k, n = m.group(1), float(m.group(2))
+    if k == 'minVs': return {'db': {'minVsGrind': n}}
+    if k == 'k': return {'lua': f'NoobQuest.Sim.WORK_REAL = {n / 100}; NoobQuest.Sim.GRIND_REAL = {100 / n}'}
+    if k == 'g': return {'lua': f'NoobQuest.Sim.GRIND_REAL = {n / 100}'}
+    if k == 'look': return {'db': {'lookahead': int(n)}}
+    if k == 'lns': return {'lns': int(n)}
+    return {'lua': f'NoobQuest.Router.SCORE_HOURS = {n}'}
+
+
 def variant(name):
     """a variant by name; '+' combines several (later ones win on the same setting)"""
     out = {'lua': [], 'db': {}, 'x': {}, 'lns': 0, 'chainSkip': False}
     for part in name.split('+'):
-        v = VARIANTS[part]
+        v = VARIANTS[part] if part in VARIANTS else numeric(part)
         out['chainSkip'] = out['chainSkip'] or v.get('chainSkip', False)
         if v.get('lua'): out['lua'].append(v['lua'])
         out['db'].update(v.get('db', {})); out['x'].update(v.get('x', {}))
@@ -358,7 +374,8 @@ def cmd_matrix(args):
     def opt(name, d=None): return args[args.index(name) + 1] if name in args else d
     want = opt('--variants', 'all')
     names = list(VARIANTS) if want in ('', 'all') else [v.strip() for v in want.split(',') if v.strip()]
-    if 'base' not in names: names = ['base'] + names
+    base = opt('--base', 'base')   # what the others are judged against (e.g. g60: the same slower-grinding world)
+    if base not in names: names = [base] + names
     for n in names: variant(n)   # an unknown name fails here, before any job starts
     ns, nl = int(opt('--short', 2)), int(opt('--long', 4))
     parts = ([(f's{i}', f'--shard {i}/{ns}', f'mid-game states (part {i + 1} of {ns})') for i in range(ns)]
@@ -374,7 +391,8 @@ def cmd_leaderboard(args):
     best = load(opt('--best'))
     names = sorted(d for d in os.listdir(res) if os.path.isdir(os.path.join(res, d)))
     data = {n: load(os.path.join(res, n)) for n in names}
-    base = data.get('base', {})
+    bname = opt('--base', 'base')
+    base = data.get(bname, {})
     sids, jids = [s['id'] for s in states()], [s['id'] for s in journeys()]
 
     def ok(r): return bool(r) and 'error' not in r
