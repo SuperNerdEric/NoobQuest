@@ -46,10 +46,13 @@ function R.TickCount() return ticks end
 -- static usability for this character (type, race, class, data)
 R.DUNGEON_ABOVE = 2   -- dungeon quests: monsters may be up to this many levels above us (group content)
 
+-- dungeon quests are routed when "Allow dungeon quests" or "Prioritize dungeon quests" is on
+function R.DungeonsOn() return (NQ.db.includeDungeons or NQ.db.prioritizeDungeons) and true or false end
+
 -- a dungeon quest we may route: the option is on and we know its dungeon (entrance, run)
 function R.DungeonOf(q)
 	local did = q[F.DUNGEON]
-	if did and did > 0 and NQ.db.includeDungeons and NQ.W.dungeons and NQ.W.dungeons[did] then return did end
+	if did and did > 0 and R.DungeonsOn() and NQ.W.dungeons and NQ.W.dungeons[did] then return did end
 end
 
 function R.Usable(q)
@@ -897,6 +900,229 @@ local function logValue(id, q, L, db, logDone, done)
 	return v
 end
 
+-- ------------------------------------------------------------------ dungeon priority
+-- "Prioritize dungeon quests" (db.prioritizeDungeons; it also allows dungeon quests). Instead of each dungeon having
+-- to beat questing on its own, the plan gathers as many of a dungeon's quests as it can - the chains that lead to them
+-- included - before one run, at most R.PRIORITY_OPEN dungeons at a time, and keeps the run where most of the
+-- dungeon's monsters still give XP (R.DungeonCap): quests that would push us past that are not put in front of the
+-- run. When the quest log would overflow, ordinary quests picked up latest in the plan make room (a few per dungeon).
+-- The guide route is not followed in this mode (it was not built this way): R.UseGuide.
+-- PlanWindow calls R.PriorityBundle from its dungeon loop and R.CapOk from try(); its scan() keeps R.RunSlack.
+R.PRIORITY_OPEN = 2     -- dungeons whose quests are gathered at the same time
+R.PRIORITY_BOOST = 3    -- a dungeon's bundle ranks this many times its XP per second against ordinary picks
+R.PRIORITY_STICKY = 1.5 -- ... and this much more once one of its quests is in the log (no switching dungeons)
+R.PRIORITY_CULL = 6     -- ordinary quests one dungeon may take out of the plan to make room in the log
+
+function R.Prioritize() return (R.DungeonsOn() and NQ.db.prioritizeDungeons) and true or false end
+function R.UseGuide() return NQ.db.useCached and not NQ.db.prioritizeDungeons end
+
+-- the highest level at which most of the dungeon's monsters still give XP (not grey, and Forever's rule: none from
+-- monsters more than 12 levels below us)
+local capCache = {}
+function R.DungeonCap(did)
+	if capCache[did] then return capCache[did] end
+	local d = NQ.W.dungeons[did]
+	local mobs, cap = d[7] or {}, d[3]
+	for lv = d[2], 60 do
+		local n = 0
+		for _, m in ipairs(mobs) do if lv - m[1] <= 12 and NQ.MobXP(lv, m[1]) > 0 then n = n + 1 end end
+		if n * 2 > #mobs then cap = lv else break end
+	end
+	capCache[did] = cap
+	return cap
+end
+
+-- XP from (fractional) level lv up to level target
+local function xpTo(lv, target)
+	local T, xp = NQ.W.xpToNext, 0
+	while lv < target and lv < 60 do
+		local f = floor(lv)
+		xp = xp + T[f] * (1 - (lv - f)); lv = f + 1
+	end
+	return xp
+end
+
+-- per run in the route: the XP we may still gain before it and stay at or below its cap ({did = xp}, nil = none).
+-- A run already past its cap is not held back.
+function R.RunSlack(route, levels)
+	local s
+	for i, st in ipairs(route) do
+		if st[1] == "dungeon" and levels[i] < R.DungeonCap(st[2]) + 1 then
+			s = s or {}
+			s[st[2]] = xpTo(levels[i], R.DungeonCap(st[2]) + 1)
+		end
+	end
+	return s
+end
+
+-- a quest turned in before a run must not use up that run's slack
+function R.CapOk(r, last, q, at, slack)
+	local gain
+	for did, s in pairs(slack) do
+		local ri = runAt(r, did)
+		if ri and last and last < ri then
+			gain = gain or R.Value(q, at, nil, NQ.db)
+			if gain > s then return false end
+		end
+	end
+	return true
+end
+
+-- most dungeons gathered at once along a route: from a dungeon's first pickup (or the start, for one in the log) to
+-- its run
+local function mostOpen(r, log)
+	local first, run = {}, {}
+	for id in pairs(log) do
+		local d = NQ.Q[id] and R.DungeonOf(NQ.Q[id])
+		if d then first[d] = 0 end
+	end
+	for i, st in ipairs(r) do
+		if st[1] == "dungeon" then run[st[2]] = run[st[2]] or i
+		elseif st[1] == "accept" then
+			local d = NQ.Q[st[2]] and R.DungeonOf(NQ.Q[st[2]])
+			if d and not first[d] then first[d] = i end
+		end
+	end
+	local spans, most = {}, 0
+	for d, ri in pairs(run) do spans[#spans + 1] = { first[d] or ri, ri } end
+	for _, a in ipairs(spans) do
+		local n = 0
+		for _, b in ipairs(spans) do if b[1] <= a[1] and a[1] <= b[2] then n = n + 1 end end
+		most = max(most, n)
+	end
+	return most
+end
+
+-- the quests to gather for a dungeon, in insertion order, and the level the plan must reach before the dungeon is
+-- taken on (where its quests open, up to its cap). Its quests go highest level first (the run then lands after the
+-- last of them, and the lower ones fit in front of it), then most XP; each after the quests its chain needs first
+-- (prerequisites not done or planned; one of an "any of" group).
+function R.PrioritySet(did, P)
+	local Q, out, seen = NQ.Q, {}, {}
+	local cap, need, ready = R.DungeonCap(did), {}, R.DungeonFloor(did)
+	local function add(id, depth)
+		if seen[id] or depth > 25 then return end
+		seen[id] = true
+		local q = Q[id]
+		if not q or P.done[id] or P.planned[id] or P.skipped[id] then return end
+		local d = R.DungeonOf(q)
+		if d and d ~= did then return end   -- another dungeon's quest: it comes with that dungeon's run
+		if not P.log[id] then
+			if not R.Usable(q) then return end
+			for _, p in ipairs(q[F.PREALL] or {}) do add(p, depth + 1) end
+			local py = q[F.PREANY]
+			if py and #py > 0 then
+				local met = false
+				for _, p in ipairs(py) do if P.done[p] or P.planned[p] then met = true; break end end
+				if not met then
+					for _, p in ipairs(py) do if Q[p] and R.Usable(Q[p]) then add(p, depth + 1); break end end
+				end
+			end
+		end
+		out[#out + 1] = id
+	end
+	local roots = {}
+	for _, id in ipairs(R.QuestsOfDungeon(did)) do
+		local q = Q[id]
+		if not (P.done[id] or P.planned[id] or P.skipped[id]) and (P.log[id] or R.Usable(q)) then
+			local lo = P.log[id] and 0 or R.Window(q, P.rules)
+			if lo then
+				need[id] = max(lo, P.log[id] and 0 or (q[F.RL] or 1))
+				if need[id] <= cap then roots[#roots + 1] = id; ready = max(ready, need[id]) end
+			end
+		end
+	end
+	table.sort(roots, function(a, b)
+		if need[a] ~= need[b] then return need[a] > need[b] end
+		return (Q[a][F.XP] or 0) > (Q[b][F.XP] or 0)
+	end)
+	for _, id in ipairs(roots) do add(id, 0) end
+	return out, ready
+end
+
+-- make room in the log for a quest that overflowed it (`full`: the route with it): of the ordinary quests holding a
+-- slot where the log first overflows, take out the one picked up latest (not in the log, not toward a dungeon, nothing
+-- planned after it in its chain). Returns the route without it and its id, or nil.
+local function cullFor(rt, full, P, keep)
+	local used, k = P.logCount, nil
+	for i, st in ipairs(full) do
+		if st[1] == "accept" then used = used + 1; if used > P.cap then k = i; break end
+		elseif st[1] == "turnin" then used = used - 1 end
+	end
+	if not k then return nil end
+	local acc, open = {}, {}
+	for i = 1, k do
+		local st = full[i]
+		if st[1] == "accept" then acc[st[2]] = i; open[st[2]] = true
+		elseif st[1] == "turnin" then open[st[2]] = nil end
+	end
+	local pick
+	for id in pairs(open) do
+		local ok = not keep[id] and not P.log[id] and not NQ.DungeonChain[id] and not R.DungeonOf(NQ.Q[id])
+		if ok then for _, f in ipairs(followups[id] or {}) do if P.planned[f] or keep[f] then ok = false; break end end end
+		if ok and (not pick or acc[id] > acc[pick]) then pick = id end
+	end
+	if not pick then return nil end
+	local r2 = {}
+	for _, st in ipairs(rt) do if st[1] == "dungeon" or st[2] ~= pick then r2[#r2 + 1] = st end end
+	return R.Reglue(r2, P.log), pick
+end
+
+-- the lowest level we take a dungeon on at: its published minimum, less the levels group content allows above us
+function R.DungeonFloor(did) return NQ.W.dungeons[did][2] - R.DUNGEON_ABOVE end
+
+-- a run in route r (as last scanned) pushed past its cap (of those in `under`, {did = true}), or did's run below its
+-- floor
+local function runOff(r, P, under, did)
+	for i, st in ipairs(r) do
+		if st[1] == "dungeon" then
+			if under[st[2]] and P.level(i) >= R.DungeonCap(st[2]) + 1 then return true end
+			if st[2] == did and P.level(i) < R.DungeonFloor(did) then return true end
+		end
+	end
+	return false
+end
+
+-- one dungeon's bundle, once the plan has reached the level where its quests open: its quests inserted one by one
+-- (each kept only while every run stays under its cap), the log made room for where it overflows. P: PlanWindow's
+-- view {route(), setRoute(r) (re-scans), try, level(i), endLevel(), routeOk(r, ids), rules, done, planned, skipped,
+-- log, logCount, cap}. Returns {ratio, ids, route, added seconds, level at the first stop, value, culled ids} or nil
+-- (not yet, no run, too many dungeons at once, or the plan no longer holds together).
+function R.PriorityBundle(P, did)
+	local list, ready = R.PrioritySet(did, P)
+	if #list == 0 or P.endLevel() < ready then return nil end
+	local route0 = P.route()
+	local under = { [did] = true }
+	for d in pairs(R.RunSlack(route0, setmetatable({}, { __index = function(_, i) return P.level(i) end })) or {}) do under[d] = true end
+	local keep = {}
+	for _, id in ipairs(list) do keep[id] = true end
+	local rt, addT, valT, got, firstAt, culled = route0, 0, 0, {}, nil, {}
+	for _, qid in ipairs(list) do
+		local r, add, v, at = P.try(qid, rt)
+		while not r and add == "log" and #culled < R.PRIORITY_CULL do   -- (try's log-full answer: nil, "log", route)
+			local r2, cid = cullFor(rt, v, P, keep)
+			if not r2 then break end
+			culled[#culled + 1] = cid; P.planned[cid] = nil
+			rt = r2; P.setRoute(rt)
+			r, add, v, at = P.try(qid, rt)
+		end
+		if r then
+			P.setRoute(r)
+			if runOff(r, P, under, did) then
+				P.setRoute(rt)   -- it would put a run past its cap, or this run below its floor: leave it out
+			else
+				rt, addT, valT = r, addT + add, valT + v
+				got[#got + 1] = qid; firstAt = firstAt or at
+			end
+		end
+	end
+	for _, cid in ipairs(culled) do P.planned[cid] = true end   -- restored; taken out for real when the bundle is picked
+	P.setRoute(route0)
+	if not runAt(rt, did) or mostOpen(rt, P.log) > max(R.PRIORITY_OPEN, mostOpen(route0, P.log)) then return nil end
+	if #culled > 0 and not P.routeOk(rt, got, culled) then return nil end   -- culling left a later pickup under its level
+	return { valT / max(addT, 30), got, rt, addT, firstAt, valT, culled }
+end
+
 -- Plan from the current state: db.lookahead quests (default 200; chains extend through follow-ups that open inside
 -- the plan), or fewer only when no quest is left that can be done (and beats db.minVsGrind). No time cap. Quests already in the log compete like any other quest (no pickup
 -- needed); the ones not worth doing now are left out (R.dropped). The quest-log cap is kept along the route.
@@ -936,7 +1162,7 @@ function R.PlanWindow(state, rules, region, opts)
 	end
 
 	-- per-round route facts: projected level at each stop, turn-in index per quest, log occupancy
-	local levels, turnAt, occ, maxOcc
+	local levels, turnAt, occ, maxOcc, capSlack   -- (capSlack: dungeon priority, R.RunSlack)
 	local function scan()
 		levels, turnAt, occ = {}, {}, {}
 		local shared = sharedKillShare(route)
@@ -976,6 +1202,7 @@ function R.PlanWindow(state, rules, region, opts)
 			if used > maxOcc then maxOcc = used end
 		end
 		levels[#route + 1] = lv
+		capSlack = R.Prioritize() and R.RunSlack(route, levels) or nil
 	end
 	local function logFits(r)   -- quest-log cap along a candidate route
 		local used = state.logCount or 0
@@ -1232,8 +1459,8 @@ function R.PlanWindow(state, rules, region, opts)
 	while nPlanned < lookahead do
 		R.progress = { string.format("Choosing quests (%d of up to %d)", nPlanned, lookahead), 0.05 + 0.85 * nPlanned / lookahead }
 		local best
-		local roomy = maxOcc < cap
-		-- insert one quest into route rt; returns r, add, value, level at its start, runAdded (nil if it does not fit)
+		-- insert one quest into route rt; returns r, add, value, level at its start, runAdded (nil if it does not fit;
+		-- nil, "log", r when it fits but overflows the quest log)
 		local function try(id, rt)
 			local q = Q[id]
 			local inLog = state.log[id]
@@ -1254,9 +1481,10 @@ function R.PlanWindow(state, rules, region, opts)
 			local r, add, first, last, runAdded = insertQuest(rt, id, q, inLog, state.logDone[id], pos, from)
 			if not r and inLog then unplaceable[id] = true end
 			if not r then return nil end
-			if not (inLog or roomy or logFits(r)) then R.blocked = true; return nil end   -- log full
+			if not (inLog or maxOcc < cap or logFits(r)) then R.blocked = true; return nil, "log", r end   -- log full (maxOcc: the route as last scanned)
 			local at = levels[min(first or from, #levels)] or L
 			if at < need or at > hi then return nil end
+			if capSlack and not R.CapOk(r, last, q, at, capSlack) then return nil end   -- would outlevel a run
 			if gated[id] then   -- offered at its accept, and nothing planned closes another planned quest too early
 				local was = planned[id]; planned[id] = true
 				local okR = R.RouteOk(r, done, state.log, planned)
@@ -1314,7 +1542,7 @@ function R.PlanWindow(state, rules, region, opts)
 		for _, id in ipairs(forced and {} or shortlist) do
 			if not planned[id] then
 				local r, add, v, at, runAdded, hi = try(id, route)
-				if r then
+				if r and not (runAdded and R.Prioritize()) then   -- (dungeon priority: runs come only with their bundle)
 					local ratio = v / max(add, 30)
 					-- a run is a big block of time: it must beat the pace we level at by questing (opportunity cost)
 					if runAdded and ratio < (opts.rate or 0) then ratio = -1 end
@@ -1337,9 +1565,21 @@ function R.PlanWindow(state, rules, region, opts)
 				if b[1] >= minRatio(b[5]) and (not best or rk > best[5]) then best = { b[1], b[2], b[3], b[4], rk, kind = "hub" } end
 			end
 		end
-		for did in pairs((db.includeDungeons and not opts.noDungeons and not forced and not opts.only) and NQ.W.dungeons or {}) do
+		local prio = R.Prioritize()
+		local P = prio and { route = function() return route end, setRoute = function(r) route = r; scan() end, try = try,
+			level = function(i) return levels[i] end, endLevel = function() return levels[#levels] end, rules = rules,
+			done = done, planned = planned, skipped = skipped, log = state.log, logCount = state.logCount or 0, cap = cap,
+			routeOk = function(r, ids, out)   -- every pickup offered and at its level, with ids planned and out not
+				local was = {}
+				for _, id in ipairs(ids) do was[id] = planned[id]; planned[id] = true end
+				for _, id in ipairs(out) do was[id] = planned[id]; planned[id] = nil end
+				local ok = R.RouteOk(r, done, state.log, planned, L, state.logDone)
+				for id, w in pairs(was) do planned[id] = w end
+				return ok
+			end }
+		for did in pairs((R.DungeonsOn() and not opts.noDungeons and not forced and not opts.only) and NQ.W.dungeons or {}) do
 			local fits = false
-			if not runIn[did] then
+			if not runIn[did] and not (prio and R.DungeonCap(did) < L) then
 				tick()
 				for _, qid in ipairs(R.QuestsOfDungeon(did)) do
 					if not planned[qid] and not done[qid] and Q[qid] and R.Usable(Q[qid]) then
@@ -1348,7 +1588,15 @@ function R.PlanWindow(state, rules, region, opts)
 					end
 				end
 			end
-			if fits then
+			if fits and prio then   -- dungeon priority: as many of its quests as fit, ranked above ordinary picks
+				local b = R.PriorityBundle(P, did)
+				if b and #b[2] > 0 then
+					local rk = rankOf(b[1], b[6], b[4], b[5], nil) * R.PRIORITY_BOOST
+					for _, qid in ipairs(b[2]) do if state.log[qid] then rk = rk * R.PRIORITY_STICKY; break end end
+					rk = noise > 0 and rk * (1 + noise * opts.rng()) or rk
+					if not best or rk > best[5] then best = { b[1], b[2], b[3], b[4], rk, kind = "dungeon", culled = b[7] } end
+				end
+			elseif fits then
 				local qs = {}
 				for _, qid in ipairs(R.QuestsOfDungeon(did)) do
 					if not planned[qid] and not done[qid] and not skipped[qid] then qs[#qs + 1] = qid end
@@ -1378,6 +1626,9 @@ function R.PlanWindow(state, rules, region, opts)
 			R.picks[kind] = (R.picks[kind] or 0) + 1
 			R.picks[kind .. "Quests"] = (R.picks[kind .. "Quests"] or 0) + #best[2]
 			for _, pid in ipairs(best[2]) do planned[pid] = true; nPlanned = nPlanned + 1 end
+			for _, cid in ipairs(best.culled or {}) do   -- made room in the log for a dungeon's quests
+				if planned[cid] then planned[cid] = nil; nPlanned = nPlanned - 1 end
+			end
 			scan()
 			sinceRescore = sinceRescore + 1
 			if sinceRescore >= 10 then rescore(); sinceRescore = 0 end   -- follow-ups opened, level moved on
@@ -1555,7 +1806,8 @@ end
 -- displaces the rest of the plan). No questing alternative: the plan with runs must beat grinding.
 function R.PlanPair(state, rules, region)
 	R.lastOpts = {}   -- how the returned plan was built: ruin-and-recreate rebuilds it the same way
-	if not NQ.db.includeDungeons then return R.PlanWindow(state, rules, region) end
+	if not R.DungeonsOn() then return R.PlanWindow(state, rules, region) end
+	if R.Prioritize() then return R.PlanWindow(state, rules, region) end   -- runs need not beat questing: no comparison
 	local base = R.PlanWindow(state, rules, region, { noDungeons = true })
 	local bDrop, bRun, bBlocked = R.dropped, R.runQuests, R.blocked
 	local bc = R.Play(base, state, bRun)
@@ -1694,7 +1946,7 @@ R.Debug = dbg
 -- and judged by the XP projected SCORE_HOURS ahead. Never worse than greedy alone (by that projection).
 local function withRepaired(fresh, state, rules, region)
 	local seed, meta = nil, nil
-	if NQ.db.useCached and NQ.Route and #NQ.Route > 0 then seed, meta = R.CachedSeed(state) end
+	if R.UseGuide() and NQ.Route and #NQ.Route > 0 then seed, meta = R.CachedSeed(state) end
 	local t0 = GetTime()
 	local fs, fEnd = R.Score(fresh, state, R.runQuests)
 	local seenF, nF = {}, 0
@@ -1709,7 +1961,7 @@ local function withRepaired(fresh, state, rules, region)
 	end
 	local fDrop, fRun, fBlocked = R.dropped, R.runQuests, R.blocked
 	local opts = { seed = seed }
-	if NQ.db.includeDungeons then opts.rate = R.GrindRate(state.level) else opts.noDungeons = true end
+	if R.DungeonsOn() then opts.rate = R.GrindRate(state.level) else opts.noDungeons = true end
 	R.stage = (R.stage or "") .. ", repairing the guide route"
 	local rep = R.PlanWindow(state, rules, region, opts)
 	local kept, dropped = R.seedKept or 0, R.seedDropped or 0

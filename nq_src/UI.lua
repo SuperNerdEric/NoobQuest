@@ -715,8 +715,11 @@ local SECTIONS = {
 			get = function(db) return -db.preferHi, -db.preferLo end,
 			set = function(db, lo, hi) db.preferHi, db.preferLo = -lo, -hi end } },
 		{ "guard", "Objective radius", "Hostile monsters this close to an objective count as fights.", 0, 40, 5, function(v) return v .. " yd" end },
+	} },
+	{ "Elite and Dungeon Quests", {
 		{ "includeElite", "Elite and group quests", "Elite targets, elite packs or bosses near the objectives." },
-		{ "includeDungeons", "Dungeon quests", "One run does all of a dungeon's quests. /reload to load the guide route." },
+		{ "includeDungeons", "Allow dungeon quests", "One run does all of a dungeon's quests. /reload to load the guide route." },
+		{ "prioritizeDungeons", "Prioritize dungeon quests", "Gather most of a dungeon's quests and chains before its run." },
 	} },
 	{ "Safety", {
 		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of monsters 3+ levels above you and near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },

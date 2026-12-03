@@ -16,6 +16,7 @@ NQ.defaults = {
 	autoEscort = false, -- also auto-accept escort quests (off: they start at once - accept when your party is ready)
 	includeElite = false, -- route elite/group quests too (elite targets, elite packs or bosses at objectives)
 	includeDungeons = false, -- route dungeon quests: one run per dungeon does all its quests (run time x1.5, group XP)
+	prioritizeDungeons = false, -- gather each dungeon's quests (and their chains) for one run, before it goes grey (Router.lua "dungeon priority")
 	homeUntil = 10,     -- below this level: quests in the safe region first (no zeppelins, no walking through high zones)
 	safeMargin = 3,     -- safe region: zones whose minimum level is at most ours + this (cities always)
 	lookahead = 200,    -- quests planned ahead (follow-ups that open inside the plan count too)
