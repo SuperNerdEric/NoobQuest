@@ -740,6 +740,13 @@ if not (out[2] and out[2][1] == B and out[2][2] == "") then fails[#fails + 1] = 
 state.logCount = NQ.LOG_CAP - 7   -- one slot to free: the skipped quest is the one
 out = R.AbandonList(state)
 if not (#out == 1 and out[1][1] == A) then fails[#fails + 1] = "one slot: " .. #out .. " quests, first " .. tostring(out[1] and out[1][1]) end
+local savedLim = NQ.db.logLimit
+NQ.db.logLimit = 20   -- a lower quest log limit: the same 33 quests are now 21 over (20 - 8 slack)
+out = R.AbandonList(state)
+if #out ~= 2 then fails[#fails + 1] = "limit 20: " .. #out .. " quests (want both)" end
+NQ.db.logLimit = 5    -- below the slider: clamped to 10
+if NQ.LogCap() ~= 10 then fails[#fails + 1] = "limit 5 not clamped: " .. NQ.LogCap() end
+NQ.db.logLimit = savedLim
 NQ.char.keepInLog[A] = true   -- kept: never suggested
 out = R.AbandonList(state)
 if out[1] and out[1][1] == A then fails[#fails + 1] = "kept quest suggested" end
