@@ -502,9 +502,10 @@ end
 local rpanel, rscroll, rcontent, rsub, rmeasure, rbox
 local rrows, ritems, rall, rallH = {}, {}, {}, 0
 local rquery, rsubText = "", ""
-local R_W, R_H, R_HEAD, R_PAD = 540, 620, 44, 14
+local R_W, R_H, R_HEAD, R_PAD = 540, 660, 44, 14
+local R_SEARCH = 40              -- the search row under the header
 local R_CONTENT_W = R_W - 2 * R_PAD - 12
-local R_VIEW = R_H - R_HEAD - 10
+local R_VIEW = R_H - R_HEAD - R_SEARCH - 10
 local R_TXT_W = R_CONTENT_W - 44
 local lastSig, lastBuilt = nil, 0
 local rlist, rminutes, rdings, roff, rfirst = {}, nil, 0, 0, 1
@@ -602,7 +603,7 @@ local function applyFilter(resetScroll)
 			end
 		end
 		ritems, h = out, y
-		rsub:SetText(nMatch .. " of " .. steps .. " steps match" .. (nMatch == 0 and "  -  |cff8a8c90Escape clears the search|r" or ""))
+		rsub:SetText(nMatch .. " of " .. steps .. " steps match" .. (nMatch == 0 and "  -  |cff8a8c90x clears the search|r" or ""))
 	end
 	if not nMatch then rsub:SetText(rsubText) end
 	rscroll:SetContentHeight(math.max(1, h + 6))   -- (clamps the scroll offset, which re-renders)
@@ -733,30 +734,44 @@ local function buildRoute()
 	title:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r  |cff8a8c90Full route|r")
 	rsub = text(head, "GameFontHighlightSmall"); rsub:SetPoint("TOPLEFT", R_PAD, -26); rsub:SetWidth(R_W - 80)
 	rsub:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	-- search box (right of the title): filters as you type. Enter or a click elsewhere leaves it; Escape clears the
-	-- search, and on an empty box closes the window as usual
-	rbox = CreateFrame("EditBox", nil, head, "BackdropTemplate")
-	rbox:SetSize(170, 20); rbox:SetPoint("TOPRIGHT", head, "TOPRIGHT", -44, -5)
+	-- search box, a full-width row under the header: filters as you type. Enter, Escape or a click elsewhere leaves
+	-- it (the search stays; Escape again closes the window as usual); its x clears the search
+	rbox = CreateFrame("EditBox", nil, rpanel, "BackdropTemplate")
+	rbox:SetHeight(R_SEARCH - 10)
+	rbox:SetPoint("TOPLEFT", rpanel, "TOPLEFT", R_PAD, -(R_HEAD + 7))
+	rbox:SetPoint("TOPRIGHT", rpanel, "TOPRIGHT", -R_PAD, -(R_HEAD + 7))
 	flatBackdrop(rbox, C.button, C.border)
-	rbox:SetFontObject(GameFontHighlightSmall); rbox:SetTextInsets(6, 6, 0, 0)
+	rbox:SetFontObject(GameFontHighlight); rbox:SetTextInsets(10, 30, 0, 0)
 	rbox:SetAutoFocus(false); rbox:SetMaxLetters(60)
-	local hint = text(rbox, "GameFontHighlightSmall"); hint:SetPoint("LEFT", 6, 0); hint:SetText("Search the route")
+	local hint = text(rbox, "GameFontHighlight"); hint:SetPoint("LEFT", 10, 0)
+	hint:SetText("Search steps, quests or zones...")
 	hint:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	local function hintShown() hint:SetShown(not rbox:HasFocus() and (rbox:GetText() or "") == "") end
-	rbox:SetScript("OnTextChanged", function(self) setQuery(self:GetText()); hintShown() end)
-	rbox:SetScript("OnEditFocusGained", hintShown)
-	rbox:SetScript("OnEditFocusLost", hintShown)
+	local clear = CreateFrame("Button", nil, rbox)
+	clear:SetSize(R_SEARCH - 14, R_SEARCH - 14); clear:SetPoint("RIGHT", -3, 0)
+	local cx = clear:CreateFontString(nil, "OVERLAY", "GameFontHighlight"); cx:SetPoint("CENTER"); cx:SetText("x")
+	cx:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	local chl = clear:CreateTexture(nil, "HIGHLIGHT"); chl:SetAllPoints(true); chl:SetColorTexture(1, 1, 1, 0.08)
+	clear:SetScript("OnClick", function() rbox:SetText(""); rbox:ClearFocus() end)
+	clear:Hide()
+	local function refreshBox()
+		local focus, empty = rbox:HasFocus(), (rbox:GetText() or "") == ""
+		hint:SetShown(not focus and empty); clear:SetShown(not empty)
+		local b = focus and C.accent or C.border   -- accent outline while typing
+		rbox:SetBackdropBorderColor(b[1], b[2], b[3], b[4] or 1)
+	end
+	rbox:SetScript("OnTextChanged", function(self) setQuery(self:GetText()); refreshBox() end)
+	rbox:SetScript("OnEditFocusGained", refreshBox)
+	rbox:SetScript("OnEditFocusLost", refreshBox)
 	rbox:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
-	rbox:SetScript("OnEscapePressed", function(self)
-		self:ClearFocus()
-		if (self:GetText() or "") ~= "" then self:SetText("") else rpanel:Hide() end
-	end)
+	rbox:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
 	rpanel:SetScript("OnMouseDown", function() rbox:ClearFocus() end)
 	rpanel:SetScript("OnHide", function() rbox:ClearFocus() end)
 	-- invisible twin of a row's text, to measure how tall each line wraps to
 	rmeasure = text(rpanel, "GameFontHighlight"); rmeasure:SetPoint("TOPLEFT", 0, 0); rmeasure:SetWidth(R_TXT_W)
 	rmeasure:SetAlpha(0)
-	rscroll, rcontent = scrollArea(rpanel, R_HEAD + 1, 8, R_VIEW, R_PAD)
+	rscroll, rcontent = scrollArea(rpanel, R_HEAD + R_SEARCH + 1, 8, R_VIEW, R_PAD)
+	local sep = tex(rpanel, "ARTWORK", C.border); sep:SetHeight(1)   -- line between the search row and the list
+	sep:SetPoint("TOPLEFT", 1, -(R_HEAD + R_SEARCH)); sep:SetPoint("TOPRIGHT", -1, -(R_HEAD + R_SEARCH))
 	rcontent:SetWidth(R_CONTENT_W)
 	rscroll.OnScrolled = function(v) roff = v; renderRoute() end
 	rpanel:SetScript("OnShow", function() UI.UpdateRoute(true) end)
