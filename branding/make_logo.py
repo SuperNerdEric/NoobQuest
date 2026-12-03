@@ -1,8 +1,8 @@
 """Draw the NoobQuest logo (project avatar for CurseForge and the like).
 
-Original art, drawn only from shapes (no fonts, no game assets): a golden quest "!" on a night-blue
-badge, with a dotted footpath ending in a waypoint arrow that points at it, which is what the addon does
-(it walks you to your next quest).
+Original art, drawn only from shapes (no fonts, no game assets): a friendly robot on a night-blue badge whose antenna
+is a golden quest "!" (the dot is the knob on its head). The robot stands for the automatic part: NoobQuest plans,
+re-routes and walks you to each quest by itself.
 
     python branding/make_logo.py
 
@@ -11,146 +11,172 @@ Writes branding/logo_1024.png (master), logo_512.png and logo_400.png next to th
 import math
 import os
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 S = 2048  # drawing size; downsampled for clean anti-aliasing
 HERE = os.path.dirname(os.path.abspath(__file__))
+OUTLINE = (40, 20, 4, 255)
 
 
 def lerp(a, b, t):
     return tuple(int(round(a[i] + (b[i] - a[i]) * t)) for i in range(len(a)))
 
 
-def radial_bg(size, inner, outer, cx, cy, r):
-    img = Image.new("RGBA", (size, size))
-    px = img.load()
-    for y in range(size):
-        for x in range(size):
-            d = min(1.0, math.hypot(x - cx, y - cy) / r)
-            px[x, y] = lerp(inner, outer, d ** 1.4) + (255,)
-    return img
-
-
-def vertical_gradient(size, stops):
-    """stops: list of (t, rgb). Returns an RGBA image size x size."""
-    img = Image.new("RGBA", (size, size))
+def vgrad(stops, y0=0.0, y1=1.0):
+    """Vertical gradient over the canvas; stops are (t, rgb) with t running from y0 to y1 (fractions of S)."""
+    img = Image.new("RGBA", (S, S))
     d = ImageDraw.Draw(img)
-    for y in range(size):
-        t = y / (size - 1)
+    for y in range(S):
+        t = min(1.0, max(0.0, (y / S - y0) / (y1 - y0)))
         for i in range(len(stops) - 1):
-            t0, c0 = stops[i]
-            t1, c1 = stops[i + 1]
+            (t0, c0), (t1, c1) = stops[i], stops[i + 1]
             if t0 <= t <= t1:
-                c = lerp(c0, c1, (t - t0) / (t1 - t0))
+                c = lerp(c0, c1, (t - t0) / ((t1 - t0) or 1))
                 break
-        d.line([(0, y), (size, y)], fill=c + (255,))
+        d.line([(0, y), (S, y)], fill=c + (255,))
     return img
 
 
-def rounded_mask(size, inset, radius):
-    m = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(m).rounded_rectangle([inset, inset, size - inset, size - inset], radius, fill=255)
+def radial(inner, outer, cx, cy, r, n=S // 4):
+    img = Image.new("RGBA", (n, n))
+    px, k = img.load(), n / S
+    for y in range(n):
+        for x in range(n):
+            t = min(1.0, math.hypot(x - cx * k, y - cy * k) / (r * k))
+            px[x, y] = lerp(inner, outer, t ** 1.4) + (255,)
+    return img.resize((S, S), Image.BICUBIC)
+
+
+def mask(draw_fn):
+    m = Image.new("L", (S, S), 0)
+    draw_fn(ImageDraw.Draw(m))
     return m
 
 
-def bang_mask(size, scale=1.0, dx=0, dy=0):
-    """The '!' as a mask: a tapered, rounded bar and a round dot."""
-    m = Image.new("L", (size, size), 0)
-    d = ImageDraw.Draw(m)
-    cx = size * 0.5 + dx
-    top, bottom = size * 0.17 + dy, size * 0.60 + dy
-    wt, wb = size * 0.125 * scale, size * 0.07 * scale  # half widths top / bottom
-    d.polygon([(cx - wt, top + wt * 0.6), (cx + wt, top + wt * 0.6), (cx + wb, bottom), (cx - wb, bottom)], fill=255)
-    d.ellipse([cx - wt, top, cx + wt, top + wt * 1.3], fill=255)  # rounded top
-    d.ellipse([cx - wb, bottom - wb, cx + wb, bottom + wb], fill=255)  # rounded bottom
-    r = size * 0.085 * scale
-    dc = size * 0.735 + dy
-    d.ellipse([cx - r, dc - r, cx + r, dc + r], fill=255)
-    return m
+def grow(m, px):
+    return m.filter(ImageFilter.MaxFilter(int(px) | 1))
 
 
-def grow(mask, px):
-    return mask.filter(ImageFilter.MaxFilter(px | 1))
+def fill(canvas, color_or_img, m):
+    src = color_or_img if isinstance(color_or_img, Image.Image) else Image.new("RGBA", (S, S), color_or_img)
+    canvas.paste(src, (0, 0), m)
+
+
+def outlined(canvas, body, m, width):
+    fill(canvas, OUTLINE, grow(m, width))
+    fill(canvas, body, m)
+
+
+def highlight(canvas, m, dx, dy, strength=0.6, color=(255, 255, 235, 255)):
+    """Light sliver on the upper-left edge of a shape."""
+    shifted = Image.new("L", (S, S), 0)
+    shifted.paste(m, (int(dx), int(dy)))
+    hl = ImageChops.subtract(m, shifted).filter(ImageFilter.GaussianBlur(S * 0.004))
+    fill(canvas, color, hl.point(lambda v: int(v * strength)))
+
+
+def skew(m, cx, cy, lean):
+    """Lean a mask to the right by `lean` (x shift per unit of height above cy)."""
+    return m.transform((S, S), Image.AFFINE, (1, lean, -lean * cy, 0, 1, 0), Image.BICUBIC)
+
+
+def bang_masks(cx, top, bottom, wt, dot_cy, dot_r, lean):
+    """Quest '!' : a fat bar rounded on top, tapering to a rounded point, and a round dot."""
+    wb = wt * 0.32
+
+    def bar(d):
+        d.ellipse([cx - wt, top, cx + wt, top + wt * 1.5])
+        d.ellipse([cx - wt, top, cx + wt, top + wt * 1.5], fill=255)
+        d.polygon([(cx - wt, top + wt * 0.75), (cx + wt, top + wt * 0.75), (cx + wb, bottom), (cx - wb, bottom)],
+                  fill=255)
+        d.ellipse([cx - wb, bottom - wb, cx + wb, bottom + wb], fill=255)
+
+    def dot(d):
+        d.ellipse([cx - dot_r, dot_cy - dot_r, cx + dot_r, dot_cy + dot_r], fill=255)
+
+    return skew(mask(bar), cx, dot_cy, lean), mask(dot)
 
 
 def main():
     canvas = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 
-    # Badge: night-blue radial background inside a gold rim.
-    inset, radius = S * 0.02, S * 0.2
-    rim = vertical_gradient(S, [(0, (255, 226, 140)), (0.5, (214, 154, 46)), (1, (122, 74, 18))])
-    canvas.paste(rim, (0, 0), rounded_mask(S, inset, radius))
-    dark_edge = Image.new("RGBA", (S, S), (40, 22, 6, 255))
-    canvas.paste(dark_edge, (0, 0), rounded_mask(S, inset + S * 0.035, radius * 0.86))
-    bg = radial_bg(S // 4, (44, 74, 140), (10, 14, 34), S // 8, S // 10, S // 4 * 0.78).resize((S, S), Image.BICUBIC)
-    canvas.paste(bg, (0, 0), rounded_mask(S, inset + S * 0.045, radius * 0.82))
+    # Badge: gold rim, dark edge, night-blue radial background.
+    inset, rad = S * 0.02, S * 0.2
+    rr = lambda i, r: mask(lambda d: d.rounded_rectangle([i, i, S - i, S - i], r, fill=255))
+    fill(canvas, vgrad([(0, (255, 226, 140)), (0.5, (214, 154, 46)), (1, (122, 74, 18))]), rr(inset, rad))
+    fill(canvas, (40, 22, 6, 255), rr(inset + S * 0.035, rad * 0.86))
+    fill(canvas, radial((48, 80, 150), (10, 14, 34), S * 0.5, S * 0.3, S * 0.8), rr(inset + S * 0.045, rad * 0.82))
 
-    # Soft golden glow behind the '!'.
-    glow = Image.new("RGBA", (S, S), (255, 196, 70, 0))
-    gm = bang_mask(S, 1.0).filter(ImageFilter.GaussianBlur(S * 0.06))
-    gm = gm.point(lambda v: int(v * 0.75))
-    glow.putalpha(gm)
-    canvas = Image.alpha_composite(canvas, glow)
-
-    # Stars.
     d = ImageDraw.Draw(canvas)
-    for (x, y, r) in [(0.2, 0.2, 7), (0.8, 0.17, 9), (0.86, 0.42, 6), (0.16, 0.45, 5), (0.28, 0.12, 4),
-                      (0.72, 0.28, 4), (0.12, 0.3, 4)]:
+    for (x, y, r) in [(0.17, 0.18, 7), (0.82, 0.16, 9), (0.86, 0.38, 6), (0.13, 0.4, 5), (0.27, 0.11, 4),
+                      (0.71, 0.27, 4), (0.11, 0.27, 4), (0.9, 0.26, 3)]:
         d.ellipse([x * S - r * 2, y * S - r * 2, x * S + r * 2, y * S + r * 2], fill=(220, 230, 255, 220))
 
-    # Dotted footpath winding from bottom-left up to the '!' dot.
-    pts = []
-    for i in range(0, 101):
-        t = i / 100
-        # cubic bezier
-        p0, p1, p2, p3 = (0.14, 0.86), (0.16, 0.68), (0.27, 0.9), (0.33, 0.77)
-        x = (1 - t) ** 3 * p0[0] + 3 * (1 - t) ** 2 * t * p1[0] + 3 * (1 - t) * t ** 2 * p2[0] + t ** 3 * p3[0]
-        y = (1 - t) ** 3 * p0[1] + 3 * (1 - t) ** 2 * t * p1[1] + 3 * (1 - t) * t ** 2 * p2[1] + t ** 3 * p3[1]
-        pts.append((x * S, y * S))
-    # even spacing along the curve
-    dist, last, dots = 0, pts[0], [pts[0]]
-    step = S * 0.045
-    for p in pts[1:]:
-        dist += math.dist(p, last)
-        last = p
-        if dist >= step:
-            dots.append(p)
-            dist = 0
-    dots = dots[:-1]  # the arrow takes the last spot
-    for i, (x, y) in enumerate(dots):
-        r = S * (0.012 + 0.008 * i / len(dots))
-        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 220, 130, 235))
+    cx = S * 0.5
+    OL = S * 0.022  # outline width
 
-    # Waypoint arrow at the end of the path, pointing on toward the '!'.
-    ax, ay = pts[-1]
-    ang = math.atan2(pts[-1][1] - pts[-8][1], pts[-1][0] - pts[-8][0])
-    L = S * 0.075
-    def rot(px, py):
-        return (ax + px * math.cos(ang) - py * math.sin(ang), ay + px * math.sin(ang) + py * math.cos(ang))
-    arrow = [rot(L, 0), rot(-L * 0.7, L * 0.7), rot(-L * 0.3, 0), rot(-L * 0.7, -L * 0.7)]
-    outline = [rot(L * 1.25, 0), rot(-L * 0.95, L * 0.95), rot(-L * 0.38, 0), rot(-L * 0.95, -L * 0.95)]
-    d.polygon(outline, fill=(30, 16, 4, 255))
-    d.polygon(arrow, fill=(110, 220, 120, 255))
+    # Quest '!' antenna geometry: the dot is the knob on top of the head.
+    head_top, head_bot = S * 0.50, S * 0.86
+    dot_r = S * 0.055
+    dot_cy = head_top - dot_r * 0.55
+    bar_m, dot_m = bang_masks(cx, S * 0.075, dot_cy - dot_r - S * 0.045, S * 0.095, dot_cy, dot_r, 0.07)
 
-    # The '!': dark outline, gold body with vertical gradient, highlight.
-    m = bang_mask(S)
+    # Glow behind the '!'.
+    glow = Image.new("RGBA", (S, S), (255, 200, 70, 0))
+    glow.putalpha(ImageChops.lighter(bar_m, dot_m).filter(ImageFilter.GaussianBlur(S * 0.05)).point(
+        lambda v: int(v * 0.8)))
+    canvas = Image.alpha_composite(canvas, glow)
+
+    # Robot head.
+    hw = S * 0.29
+    head_m = mask(lambda d: d.rounded_rectangle([cx - hw, head_top, cx + hw, head_bot], S * 0.09, fill=255))
+    ear = lambda sx: mask(lambda d: d.rounded_rectangle(
+        [sx - S * 0.035, S * 0.6, sx + S * 0.035, S * 0.76], S * 0.025, fill=255))
+    steel = vgrad([(0, (236, 242, 252)), (0.55, (176, 190, 214)), (1, (104, 116, 146))], head_top / S, head_bot / S)
+    dark_steel = vgrad([(0, (150, 162, 190)), (1, (70, 80, 108))], 0.6, 0.76)
+    for sx in (cx - hw - S * 0.02, cx + hw + S * 0.02):
+        outlined(canvas, dark_steel, ear(sx), OL)
     shadow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    shadow.putalpha(grow(m, int(S * 0.03)).filter(ImageFilter.GaussianBlur(S * 0.012)).point(lambda v: int(v * 0.8)))
-    canvas = Image.alpha_composite(canvas, shadow.transform((S, S), Image.AFFINE, (1, 0, -S * 0.01, 0, 1, -S * 0.015)))
-    outline_col = Image.new("RGBA", (S, S), (48, 24, 2, 255))
-    canvas.paste(outline_col, (0, 0), grow(m, int(S * 0.028)))
-    gold = vertical_gradient(S, [(0, (255, 244, 170)), (0.35, (255, 206, 60)), (0.65, (232, 150, 20)),
-                                 (1, (170, 92, 8))])
-    canvas.paste(gold, (0, 0), m)
-    # highlight: left sliver of the bar and dot
-    hl = Image.new("L", (S, S), 0)
-    hl.paste(m, (0, 0))
-    shifted = Image.new("L", (S, S), 0)
-    shifted.paste(m, (int(S * 0.03), int(S * 0.01)))
-    from PIL import ImageChops
-    hl = ImageChops.subtract(hl, shifted).filter(ImageFilter.GaussianBlur(S * 0.004)).point(lambda v: int(v * 0.7))
-    white = Image.new("RGBA", (S, S), (255, 255, 230, 255))
-    canvas.paste(white, (0, 0), hl)
+    shadow.putalpha(grow(head_m, OL * 2).filter(ImageFilter.GaussianBlur(S * 0.015)).point(lambda v: int(v * 0.6)))
+    canvas = Image.alpha_composite(canvas, shadow)
+    outlined(canvas, steel, head_m, OL)
+    highlight(canvas, head_m, S * 0.02, S * 0.02, 0.55)
+
+    # Visor with two glowing eyes and a smile.
+    vy0, vy1, vw = S * 0.575, S * 0.745, S * 0.22
+    visor_m = mask(lambda d: d.rounded_rectangle([cx - vw, vy0, cx + vw, vy1], S * 0.07, fill=255))
+    fill(canvas, OUTLINE, grow(visor_m, OL * 0.8))
+    fill(canvas, vgrad([(0, (20, 34, 72)), (1, (8, 14, 34))], vy0 / S, vy1 / S), visor_m)
+    ey, er = (vy0 + vy1) / 2 - S * 0.005, S * 0.042
+    eye_glow = Image.new("RGBA", (S, S), (90, 250, 210, 0))
+    eyes_m = mask(lambda d: [d.ellipse([ex - er, ey - er, ex + er, ey + er], fill=255)
+                             for ex in (cx - S * 0.1, cx + S * 0.1)])
+    eye_glow.putalpha(ImageChops.multiply(grow(eyes_m, S * 0.03).filter(ImageFilter.GaussianBlur(S * 0.02)),
+                                          visor_m).point(lambda v: int(v * 0.7)))
+    canvas = Image.alpha_composite(canvas, eye_glow)
+    fill(canvas, (110, 255, 215, 255), eyes_m)
+    d = ImageDraw.Draw(canvas)
+    for ex in (cx - S * 0.1, cx + S * 0.1):  # eye shine
+        d.ellipse([ex - er * 0.55, ey - er * 0.6, ex - er * 0.05, ey - er * 0.1], fill=(235, 255, 250, 255))
+    # visor gloss
+    gloss = mask(lambda d: d.rounded_rectangle([cx - vw * 0.85, vy0 + S * 0.012, cx + vw * 0.85, vy0 + S * 0.03],
+                                               S * 0.01, fill=255))
+    fill(canvas, (255, 255, 255, 255), gloss.point(lambda v: int(v * 0.18)))
+    # smile
+    d.arc([cx - S * 0.075, head_bot - S * 0.13, cx + S * 0.075, head_bot - S * 0.045], 20, 160,
+          fill=OUTLINE, width=int(S * 0.018))
+    # bolts
+    for bx in (cx - hw + S * 0.055, cx + hw - S * 0.055):
+        by = head_bot - S * 0.055
+        d.ellipse([bx - S * 0.017, by - S * 0.017, bx + S * 0.017, by + S * 0.017], fill=(90, 100, 128, 255),
+                  outline=OUTLINE, width=int(S * 0.006))
+
+    # The '!' (drawn last so the knob sits over the head's top edge).
+    stops = [(0, (255, 246, 160)), (0.3, (255, 214, 50)), (0.7, (244, 150, 14)), (1, (196, 96, 6))]
+    outlined(canvas, vgrad(stops, 0.075, (dot_cy - dot_r) / S - 0.03), bar_m, OL * 1.15)
+    outlined(canvas, vgrad(stops, (dot_cy - dot_r) / S, (dot_cy + dot_r) / S + 0.01), dot_m, OL * 1.15)
+    for m in (bar_m, dot_m):
+        highlight(canvas, m, S * 0.026, S * 0.012, 0.75)
 
     master = canvas.resize((1024, 1024), Image.LANCZOS)
     master.save(os.path.join(HERE, "logo_1024.png"))
