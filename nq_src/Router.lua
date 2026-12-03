@@ -1598,7 +1598,7 @@ function R.PlanWindow(state, rules, region, opts)
 	opts = opts or {}
 	local noise = opts.noise or 0   -- ruin-and-recreate: each pick by ratio x (1 + noise x random)
 	local db, Q = NQ.db, NQ.Q
-	local skipped = NQ.char.skipped
+	local skipped = state.skipped or NQ.char.skipped   -- state.skipped: the plan after abandoning also leaves those out
 	local pos, L = state.pos, state.level
 	R.planLevel = L
 	mountAt = huge
@@ -2406,7 +2406,7 @@ function R.SeedFromRows(rows, i0, maxLevel, state)
 	for _, id in ipairs(order) do
 		local q, e = NQ.Q[id], info[id]
 		local inLog = state.log[id]
-		if q and e.turn and (inLog or e.acc) and not state.completed[id] and not NQ.char.skipped[id] and not R.DungeonOf(q) then
+		if q and e.turn and (inLog or e.acc) and not state.completed[id] and not (state.skipped or NQ.char.skipped)[id] and not R.DungeonOf(q) then
 			local used, k = {}, 0
 			for _, st in ipairs(questStops(id, q, inLog, state.logDone[id], state.pos)) do
 				local at
@@ -2540,7 +2540,7 @@ local function warmSeed(prev, state)
 	for _, id in ipairs(order) do
 		local q, e = NQ.Q[id], info[id]
 		local inLog = state.log[id]
-		if q and e.turn and (inLog or e.acc) and not state.completed[id] and not NQ.char.skipped[id] and not R.DungeonOf(q) then
+		if q and e.turn and (inLog or e.acc) and not state.completed[id] and not (state.skipped or NQ.char.skipped)[id] and not R.DungeonOf(q) then
 			local k, oi = 0, 0
 			for _, st in ipairs(questStops(id, q, inLog, state.logDone[id], state.pos)) do
 				local at
@@ -2744,6 +2744,11 @@ function R.Plan(state)
 					for id in pairs(state.log) do s2.log[id] = true end
 					for _, a in ipairs(abandon) do s2.log[a[1]] = nil end
 					s2.logCount = max(0, (state.logCount or 0) - #abandon)
+					-- and never picked up again by this plan: it reads them as "not in the log", so without this it could
+					-- re-accept a quest it says to abandon, and those steps (already done in the real log) drop at once
+					s2.skipped = {}
+					for id, v in pairs(NQ.char.skipped or {}) do s2.skipped[id] = v end
+					for _, a in ipairs(abandon) do s2.skipped[a[1]] = "abandon" end
 					R.stage = R.stage .. ", after abandoning " .. #abandon
 					route = R.PlanPair(s2, rules, region or nil)
 				end

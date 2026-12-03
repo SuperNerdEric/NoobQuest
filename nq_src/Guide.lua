@@ -695,8 +695,11 @@ function G.Refresh()
 			local t = s[1]
 			if not satisfied(s) or (pending[s[2]] and (t == STEP.OBJ or t == STEP.GO)) then
 				keep[#keep + 1] = s
-			elseif s[24] then
-				G.planLevel = s[24]   -- projected level once this (done) stop is behind us
+			elseif s[24] and #keep == 0 then
+				-- projected level once this (done) stop is behind us: only stops done in order, before the first one
+				-- left. A stop further on that is already done (an accept for a quest in the log) does not bring
+				-- the stops before it with it: it moved the expectation levels ahead and re-planned over and over
+				G.planLevel = s[24]
 			end
 		end
 		G.steps = keep

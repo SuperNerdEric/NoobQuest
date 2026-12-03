@@ -1143,6 +1143,39 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('level drift re-plan:', _drift)
 if _drift != 'ok': sys.exit(1)
 
+# a stop further on that is already done (the plan after abandoning re-accepted a quest still in the log) must not move
+# the drift baseline ahead: it set the expected level to that stop's projection and re-planned forever (level 29.8,
+# "drifted from the plan (31.1)" with a quest log limit of 20)
+_driftAhead = L.execute('''
+local NQ, STEP = NoobQuest, NoobQuest.STEP
+local G, R = NQ.Guide, NQ.Router
+local F, FLAG = NQ.F, NQ.FLAG
+local pick = {}
+for id, q in pairs(NQ.Q) do
+	if #pick < 2 and not R.DungeonOf(q) and not NQ.state.log[id] and not NQ.state.completed[id] and not NQ.DungeonChain[id] then pick[#pick + 1] = id end
+end
+local A, B = pick[1], pick[2]
+local lv = NQ.state.level
+local function row(t, id, at) local r = { t, id, 1446, 50, 50, lv, 1, 0, 0, "", 1 }; r[24] = at; return r end
+P.log[B] = "accepted"; NQ.RefreshLog(B)
+local fails = {}
+G.mode = "live"; G.planLevel = lv; G.driftSince = nil
+G.steps = { row(STEP.ACCEPT, A, lv + 0.1), row(STEP.TURNIN, A, lv + 0.3), row(STEP.ACCEPT, B, lv + 1.5), row(STEP.TURNIN, B, lv + 1.8) }
+G.Refresh(); advance(5); G.Refresh()
+if math.abs((G.planLevel or 0) - lv) > 1e-6 then fails[#fails + 1] = "baseline moved to " .. tostring(G.planLevel) end
+if R.Busy() or G.replanWhy then fails[#fails + 1] = "re-planned: " .. tostring(G.replanWhy) end
+-- done in order: the baseline does follow
+P.log[A] = "accepted"; NQ.RefreshLog(A); G.Refresh()
+if math.abs((G.planLevel or 0) - (lv + 0.1)) > 1e-6 then fails[#fails + 1] = "baseline not moved by the first stop: " .. tostring(G.planLevel) end
+P.log[A] = nil; P.log[B] = nil; NQ.RefreshLog()
+while R.Busy() do runTimers(1) end
+G.ForceReroute()
+for _ = 1, 20000 do if not R.Busy() then break end runTimers(1) end
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('drift baseline ignores done stops further on:', _driftAhead)
+if _driftAhead != 'ok': sys.exit(1)
+
 # go steps (cave waypoints) on a live plan: Skip on one keeps it reached however far away you are (it came back and
 # the whole route was re-planned the moment you were far from the cave); a waypoint forgotten after walking away puts
 # its go steps back in front of what they lead to, without a re-plan; one no quest ahead uses is just forgotten
