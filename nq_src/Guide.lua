@@ -261,8 +261,8 @@ local function satisfied(s)
 		end
 		return true
 	end
-	if t == STEP.BUY then
-		return st.completed[id] or st.logDone[id] or NQ.char.skipped[id] or not st.log[id] or NQ.HaveItem(s[12], s[13] or 1)
+	if t == STEP.BUY then   -- (the route may buy before the accept: not being in the log yet is no reason to skip it)
+		return st.completed[id] or st.logDone[id] or NQ.char.skipped[id] or NQ.HaveItem(s[12], s[13] or 1)
 	end
 	if t == STEP.FP then return NQ.char.knownTaxi[id] end
 	if t == STEP.SETHEARTH then return (id and id > 0 and NQ.char.bindInn == id) or st.bindName == s[10] end
@@ -583,13 +583,13 @@ function G.Refresh()
 	end
 	if G.mode == "live" then
 		-- drop satisfied steps; re-plan when the list runs out. A quest not picked up yet reads as "not in the log",
-		-- which satisfied() takes as abandoned: its objective, cave and buy steps stay while its accept is still ahead
+		-- which satisfied() takes as abandoned: its objective and cave steps stay while its accept is still ahead
 		-- (dropping them left only "Accept" and "Turn in", and accepting never brought the kills back)
 		local pending, keep = {}, {}
 		for _, s in ipairs(G.steps) do if s[1] == STEP.ACCEPT and not satisfied(s) then pending[s[2]] = true end end
 		for _, s in ipairs(G.steps) do
 			local t = s[1]
-			if not satisfied(s) or (pending[s[2]] and (t == STEP.OBJ or t == STEP.GO or t == STEP.BUY)) then
+			if not satisfied(s) or (pending[s[2]] and (t == STEP.OBJ or t == STEP.GO)) then
 				keep[#keep + 1] = s
 			elseif s[24] then
 				G.planLevel = s[24]   -- projected level once this (done) stop is behind us
@@ -697,7 +697,7 @@ function G.Skip()
 		NQ.Print("keeping " .. questLink(s[2]) .. " - it will not be suggested for abandoning again")
 	elseif s[1] == STEP.GO then   -- already past it (or found another way in): the quest stays
 		G.ViaMark(s[2], s[12] or 1, s[13])
-	elseif s[1] == STEP.ACCEPT or s[1] == STEP.OBJ or s[1] == STEP.TURNIN then
+	elseif s[1] == STEP.ACCEPT or s[1] == STEP.OBJ or s[1] == STEP.TURNIN or s[1] == STEP.BUY then   -- (no item, no turn-in)
 		NQ.char.skipped[s[2]] = true
 		NQ.Print("skipped " .. questLink(s[2]))
 		if NQ.state.log[s[2]] then held[#held + 1] = s[2] end

@@ -84,6 +84,9 @@ VARIANTS = {
     # (any monster level below, one level above) instead of a grind step
     'wK': {'lua': 'NoobQuest.Sim.KILL_LVL = true'}, 'killLvl': {'x': {'killLvl': True}},
     'fallback': {'x': {'fallback': True}}, 'fbNoWarm': {'x': {'fbNoWarm': True}},
+    # Auction House / vendor buys only between a quest's accept and its turn-in (as before), not anywhere before the
+    # turn-in (Router.lua insertBuys)
+    'ahLate': {'x': {'ahLate': True}},
 }
 
 
