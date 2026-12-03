@@ -1,0 +1,20 @@
+# Batch 083 reviewed: 11 quests
+Q 6041 | Wowhead Forever quest 6041 comments (Motowatch, Ozbert, LastSighLZ)
+U #1 | 15736
+
+Q 6133 | Wowhead Forever quest 6133 comments (Thottbot, Allakhazam, sjonkel)
+H #4 | West wing, on a bench
+
+Q 6146 | Wowhead Forever quest 6146 comments (Makz42, IonutR, Mickow)
+S 22.2,63.5 0.5 | Open Nathanos' chest: take the apple, then the Command. | item=13852 | use=15876
+S 75.2,71.2 2 | Eat the Rotten Apple at Tyr's Hand gate; ride to Valdelmar.
+# note: the Rotten Apple item ID is not in the packet, so the apple step has no use=.
+
+Q 6148 | Wowhead Forever quest 6148 comments (Thottbot, Allakhazam, Kona4138)
+E
+# note: Demetria and her guards spawn when the quest is accepted at Tyr's Hand and walk the road to Stratholme, despawning there; intercept her soon after accepting.
+
+Q 6164 | Wowhead Forever quest 6164 comments (sjonkel, Thottbot, Allakhazam)
+S 17,31 | Upstairs in the Terrordale inn, take the receipt book | obj=Augustus' Receipt Book
+# note: data puts Augustus at 11.4,26.4 (old tunnel spot) but Wowhead Forever pins him at 14.4,33.6 (Egan's house in Terrordale); data objective 14.0,24.2 vs comments 17,31 / 18,33.
+# DONE

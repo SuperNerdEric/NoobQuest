@@ -1,0 +1,25 @@
+# Batch 081 reviewed: 18 quests
+Q 5246 | Wowhead Forever quest 5246 comments (shind, 32017, siggboy, Thottbot)
+H #1 | Ground floor, ledge behind Warlord
+
+Q 5247 | Wowhead Forever quest 5247 comments (osuracnaes, ScoobyDew79, Thottbot, T666)
+S @Un'Goro Crater 41.9,2.7 3 | Trade power stones to J.D. Collie for 5 Crystal Restore | item=11562 | obj=Crystal Restore
+S @Feralas 58.9,36.0 3 | Fill the vial at Eldreth Row's dead end | obj=Vial of Dire Water | use=16974
+# note: the Dire Pool is outside the Dire Maul instance; at the Eldreth Row dead end, stand against the back wall and use the vial (pool may be invisible)
+
+Q 5264 | Wowhead Forever quest 5264 comments (none needed beyond the quest text)
+T Inside the church
+
+Q 5265 | Wowhead Forever quest 5265 comments (murakaz, Thottbot, Allakhazam)
+T Click the chest at his feet
+
+Q 5721 | Wowhead Forever quest 5721 comments (Thottbot, sputo, Toughone, 1407837)
+S @Eastern Plaguelands 39,91.2 3 | Place the Relic Bundle at the Darrowshire town square | use=15209
+S @Eastern Plaguelands 39,91.2 15 | Defend Davil, then Redpath; kill Redpath the Corrupted
+S @Eastern Plaguelands 39,91.2 1 | Speak with Joseph Redpath's spirit | t=Joseph Redpath | f | obj=Joseph Redpath
+E
+# note: raid-type event, needs a group; stay near the well while the event runs
+
+Q 5742 | Wowhead Forever quest 5742 comments (Thottbot, cheheze)
+S 7.4,43.6 1 | Talk to Tirion Fordring and listen to his tale | t=Tirion Fordring | f | obj=Tirion Fordring
+# DONE

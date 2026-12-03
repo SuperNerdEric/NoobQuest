@@ -1,0 +1,34 @@
+# Batch 069 reviewed: 38 quests
+Q 79229 | Wowhead Forever quest 79242 comments (Shaklor)
+A Click campfire on small plateau
+
+Q 79236 | Wowhead Forever quest 79236 comments (Tylersobored)
+S @Stranglethorn Vale 27.0,77.3 | Buy Cherry Grog from Nixxrax Fillamug | t=Nixxrax Fillamug | obj=Cherry Grog | f
+
+Q 92743 | Wowhead Forever quest 92743 comments (remotettl, Meera)
+V @Badlands 56.2,44.8 | Take the hidden path up | for=#1
+V @Badlands 56.5,41.0 | Enter the crypt | for=#1
+R 40
+H #1 | Helm on dead one in chair
+
+Q 92754 | Wowhead Forever quest 92754 page (no escort)
+E no
+
+Q 93044 | Wowhead Forever quest 93044 comments (PoeWoe, Raigor)
+S 38.4,90.7 | Enter cave, keep right, go upstairs; talk to Mulara, loot crystals | t=Mulara | f
+# note: Mulara's exact spot is not in the packet; step sits at the cave entrance (38.39,90.65 over the bridge), crystals are near her upstairs.
+
+Q 93045 | Wowhead Forever quest 93045 comments (Baumkuchen)
+S 42,82 | Loot Uthek's Staff by the pond, combine with crystal | use=256057
+S 42,82 | Use the Draenethyst Staff on the skull pile
+# note: Uthek's Staff / Draenethyst Staff item IDs are not in the packet, so the second step has no use=.
+
+Q 93196 | Wowhead Forever quest 93196 comments (Murre95, eckokitten)
+S 73.8,73.8 | Use the staff on Khan Jehn's corpse in the grand hut | t=Khan Jehn | use=257517 | obj=Khan Jehn | f
+# note: the corpse can also be at 60.1,80.4 in a different hut (eckokitten); the data's kill x8 objective is wrong, it is a resurrection ritual.
+
+Q 93465 | Wowhead Forever quest 93465 comments (Zeruvi2, GhettyDots, Roxlox)
+V 76.7,76.1 | Enter the red ravine | for=#1
+H #1 | Invoker's keystone opens tower door
+# note: the tower doors are blocked by fire; kill the Burning Blade Invoker at the stone on the hill past the stables (item id not in packet), take the keystone, then climb the tower to Gimashi.
+# DONE

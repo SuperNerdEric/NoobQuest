@@ -1,0 +1,27 @@
+# Batch 084 reviewed: 25 quests
+Q 6187 | Wowhead Forever quest 6187 comments (Thottbot, Hunt3x)
+E no
+
+Q 7790 | Wowhead Forever quest 7790 comments (rarehunter122, ish88, capangel)
+S @Eastern Plaguelands 4.03,33.03 | Follow river north to the Argent Wayfinder; don't swim | f
+
+Q 8152 | Wowhead Forever quest 8152 comments (PaoloWoW)
+# note: turn-in Argent Medic is inside Light's Hope Chapel, comment gives 70.91,48.31 (pin says 80.6,57.8); data has no End.
+
+Q 8929,8930 | Wowhead Forever quest 8929 comments (mashby, Thottbot)
+S 26.0,11.5 1 | Use the Ghost Revealer on the bridge; speak to Anthion | t=Anthion Harmon | use=22115 | f
+
+Q 9124 | Wowhead Forever quest 9124 comments (3347, Thottbot, Allakhazam)
+S 15,28 | Kill non-elite crypt spiders in Terrordale for parts | obj=Crypt Fiend Parts
+# note: data objective points at the elite Nerubian Overseer in Terrorweb Tunnel; comments say Terrordale (15,28) has easy non-elite spiders.
+
+Q 9141 | Wowhead Forever quest 9141 comments (Murre95)
+# note: Dispatch Commander Metz is reportedly not in the game yet; the token comes from the Scourgestone turn-ins.
+
+Q 96622 | Wowhead Forever quest 96622 comments (Wolffange)
+S @Mount Hyjal 12.93,52.85 | Give poultice to Enho, sleeping in hammock by Ortak | obj=Poultice Delivered to Enho | f
+# note: Maruke kneels by a black worg in the small stables north of Ortak's camp; no coordinate in packet.
+
+Q 96674 | Wowhead Forever quest 96674 comments (Dippindotts, seraphim1919, Garlin)
+H #1 | Never jump while sheep follow you
+# DONE

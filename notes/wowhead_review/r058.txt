@@ -1,0 +1,26 @@
+# Batch 058 reviewed: 19 quests
+Q 3628 | Wowhead Forever quest 3628 comments (Sibachian, Thottbot, Allakhazam)
+V 48,23 | Step on the teleport rune | for=obj
+U #1 | 10757
+H #1 | Use Ward on the altar atop mountain
+
+Q 91548 | Wowhead Forever quest 91548 comments (description: Altar of Storms)
+U #1 | 246778
+
+Q 96798 | Wowhead Forever quest 96798 comments (Talamah)
+# note: Sergeant Danneth is inside the Serpent's Coil cave (/way 66.6 31.4); no cave entrance coordinate in the packet.
+
+Q 96811 | Wowhead Forever quest 96811 comments (Talamah, Tywock)
+S 66.07,19.4 | Escort Danneth out of the cave to Nethergarde Keep | f
+E
+# note: Danneth can be healed and buffed; enemies have a big aggro range.
+
+Q 3822 | Wowhead Forever quest 3822 comments (Imglo, Frei, Tomon)
+V 76.9,47.8 | Enter the bottom cave | for=#1
+R 40
+# note: Krom'Grul spawns randomly in the caves (bottom 76.9,47.8; middle 80,41; north 83,39); check bottom cave first.
+
+Q 3825 | Wowhead Forever quest 3825 comments (11246, Thottbot)
+V 75,37 | Cross the rope bridge up | for=#1
+# note: The soft dirt mound is on top of Dreadmaul Rock beside the cave; climb via the NW rope bridge.
+# DONE
