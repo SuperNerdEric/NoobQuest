@@ -4,8 +4,8 @@
 
 Every image is drawn here from shapes (8x supersampled, then reduced), so the addon ships no art copied from another
 addon. Map pins are gold and bronze, with a market stall, a zeppelin, a white route dot and two dark gold-framed
-icons; the step markers and the arrow are NoobQuest's own sky blue, unlike ShortestPathForever's gold rings and the
-client's gold arrow. Digits use DejaVu Serif Bold or Sans Bold (free licences, bundled with matplotlib). Output: uncompressed 32-bit TGA, the sizes the Lua code expects.
+icons; the step markers and the arrow are NoobQuest's own shapes in the same yellow (round badges and a notched
+arrowhead, not ShortestPathForever's notched rings or the client's arrow). Digits use DejaVu Serif Bold or Sans Bold (free licences, bundled with matplotlib). Output: uncompressed 32-bit TGA, the sizes the Lua code expects.
 """
 import math, os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -327,27 +327,27 @@ def ui_media():
     save(warning(), os.path.join(ROOT, 'nq_src', 'media', 'Warning.tga'))
 
 
-# --- NoobQuest's own step markers and arrow (sky blue, the addon's chat colour): unlike the gold notched rings and
-# the client's gold arrow ShortestPathForever draws, so the two navigations never look alike when both run.
-SKY = {'hi': (150, 228, 255, 255), 'mid': (51, 204, 255, 255), 'lo': (20, 138, 214, 255), 'deep': (10, 72, 128, 255)}
+# --- NoobQuest's own step markers and arrow, yellow like the rest of the navigation's art, in shapes of our own: not
+# the notched rings or the client's arrow ShortestPathForever draws, and never loaded from its folder.
+RIM = (255, 240, 170, 255)   # pale yellow rim
 WHITE = (255, 255, 255, 255)
 
 
 def badge():
-    """64x64 round sky-blue badge: dark outline, white rim, blue body lit from the top left, dark centre."""
+    """64x64 round yellow badge: dark outline, pale rim, gold body lit from the top left, dark centre."""
     im = canvas(64)
     d = ImageDraw.Draw(im)
     c = 32
     disc(d, c, c, 30.5, OUTLINE)
-    disc(d, c, c, 28.5, WHITE)
-    disc(d, c, c, 25.5, SKY['lo'])
+    disc(d, c, c, 28.5, RIM)
+    disc(d, c, c, 25.5, GOLD['lo'])
     top = canvas(64)
-    disc(ImageDraw.Draw(top), c, c, 25.5, SKY['mid'])
+    disc(ImageDraw.Draw(top), c, c, 25.5, GOLD['mid'])
     masked(im, top, lambda md, w, h: md.polygon([(0, 0), (w, 0), (0, h)], fill=255))
     shine = canvas(64)
-    ImageDraw.Draw(shine).arc(S(c - 23, c - 23, c + 23, c + 23), 195, 255, fill=SKY['hi'], width=2 * SS)
+    ImageDraw.Draw(shine).arc(S(c - 23, c - 23, c + 23, c + 23), 195, 255, fill=GOLD['hi'], width=2 * SS)
     im.alpha_composite(shine)
-    disc(d, c, c, 20, SKY['deep'])
+    disc(d, c, c, 20, GOLD['deep'])
     return im
 
 
@@ -385,16 +385,16 @@ def badge_star():
 
 
 def nav_arrow():
-    """64x64 sky-blue arrowhead pointing up (rotated in Lua), white-rimmed with a notched tail."""
+    """64x64 yellow arrowhead pointing up (rotated in Lua), pale-rimmed with a notched tail."""
     im = canvas(64)
     d = ImageDraw.Draw(im)
     outer = [(32, 2), (60, 58), (32, 44), (4, 58)]
     poly(d, outer, OUTLINE)
-    poly(d, [(32, 7), (55.5, 54), (32, 41), (8.5, 54)], WHITE)
+    poly(d, [(32, 7), (55.5, 54), (32, 41), (8.5, 54)], RIM)
     body = [(32, 13), (50, 49), (32, 37.5), (14, 49)]
-    poly(d, body, SKY['lo'])
-    poly(d, [(32, 13), (32, 37.5), (14, 49)], SKY['mid'])
-    poly(d, [(32, 13), (32, 24), (23, 38)], SKY['hi'])
+    poly(d, body, GOLD['lo'])
+    poly(d, [(32, 13), (32, 37.5), (14, 49)], GOLD['mid'])
+    poly(d, [(32, 13), (32, 24), (23, 38)], GOLD['hi'])
     return finish(im, 64)
 
 
