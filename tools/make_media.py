@@ -433,17 +433,36 @@ def loot():
 
 
 def gather():
-    """An open hand reaching down to pick something up: white palm and fingers."""
+    """A leafy herb sprig: white leaves on a gold stem (picking things up in the world: herbs, crates, eggs,
+    ore, books, shrines)."""
     im = badge_base()
     d = ImageDraw.Draw(im)
-    fingers = [(22.5, 15, 27), (28.5, 12.5, 26), (34.5, 13, 26), (40.5, 16, 28)]
-    for g, col in ((1.6, BLACK), (0, WHITE)):
-        for x, top, bot in fingers:
-            line(d, (x, top), (x, bot + 6), 5 + 2 * g, col)
-        line(d, (17, 31), (23, 37), 5 + 2 * g, col)                      # thumb
-        d.rounded_rectangle(S(19.5 - g, 26 - g, 43.5 + g, 46 + g), radius=(7 + g) * SS, fill=col)
-    for x, top, bot in fingers:
-        d.line([S(x + 2.5, top + 1), S(x + 2.5, 26)], fill=SHADE, width=int(0.8 * SS))
+    leaves = [((32, 18), 0, 9), ((25, 28), -50, 8), ((39, 28), 50, 8), ((25, 38), -60, 7), ((39, 38), 60, 7)]
+
+    def leaf(cx, cy, ang, ln, g, col):
+        a = math.radians(ang - 90)
+        ux, uy = math.cos(a), math.sin(a)
+        px, py = -uy, ux
+        pts = []
+        for i in range(25):
+            t = i / 24
+            w = math.sin(math.pi * t) * (ln * 0.45 + g)
+            x = cx + ux * (t - 0.5) * (2 * ln + 2 * g)
+            y = cy + uy * (t - 0.5) * (2 * ln + 2 * g)
+            pts.append((x + px * w, y + py * w))
+        for i in range(24, -1, -1):
+            t = i / 24
+            w = math.sin(math.pi * t) * (ln * 0.45 + g)
+            x = cx + ux * (t - 0.5) * (2 * ln + 2 * g)
+            y = cy + uy * (t - 0.5) * (2 * ln + 2 * g)
+            pts.append((x - px * w, y - py * w))
+        poly(d, pts, col)
+    line(d, (32, 22), (32, 50), 5.4, BLACK)
+    for (cx, cy), ang, ln in leaves:
+        leaf(cx, cy, ang, ln, 1.6, BLACK)
+    line(d, (32, 22), (32, 50), 2.6, GOLD['mid'])
+    for (cx, cy), ang, ln in leaves:
+        leaf(cx, cy, ang, ln, 0, WHITE)
     return finish(im, 64)
 
 
