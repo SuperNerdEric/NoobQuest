@@ -152,8 +152,8 @@ function GoalPin:OnAcquired(x, y, numbers, count, labels, later, look, details, 
 	elseif not numbers and not marked then
 		-- The pin's point marks the goal: the map centres the frame on it, so the pin stands on the centre and the
 		-- hit rect rises with it.
-		self.Texture:SetPoint("BOTTOM", self, "CENTER")
-		self:SetHitRectInsets(0, 0, -goalSize / 2, goalSize / 2)
+		self.Texture:SetPoint("CENTER")   -- NoobQuest: a round icon, centred on the goal
+		self:SetHitRectInsets(0, 0, 0, 0)
 	else
 		self.Texture:SetAllPoints()
 	end
@@ -277,7 +277,8 @@ function GoalPin:OnMouseEnter()
 		for i, label in ipairs(labels) do
 			local count = string.format(L["Stop %d of %d"], numbers[i], self.stopCount)
 			if i == 1 then
-				AddTitleLine(count, left)
+				AddTitleLine("NoobQuest", left)
+				GameTooltip_AddNormalLine(GameTooltip, count)
 			else
 				GameTooltip_AddNormalLine(GameTooltip, count)
 			end
@@ -286,7 +287,8 @@ function GoalPin:OnMouseEnter()
 			AddDetails(i)
 		end
 	else
-		AddTitleLine(title, left)
+		AddTitleLine("NoobQuest", left)
+		GameTooltip_AddColoredLine(GameTooltip, title, HIGHLIGHT_FONT_COLOR)
 		AddGround(1)
 		AddDetails(1)
 	end
@@ -313,11 +315,7 @@ function GoalPin:OnMouseEnter()
 		end
 	end
 	GameTooltip_AddBlankLineToTooltip(GameTooltip)
-	GameTooltip_AddNormalLine(GameTooltip, L["Right-click to clear"])
-	GameTooltip_AddNormalLine(
-		GameTooltip,
-		string.format(L["Or choose %s in the journey tracker menu."], L["Clear journey"])
-	)
+	GameTooltip_AddNormalLine(GameTooltip, L["Right-click to clear"])   -- NoobQuest: no journey tracker
 	GameTooltip:Show()
 end
 

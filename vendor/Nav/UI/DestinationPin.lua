@@ -77,7 +77,7 @@ local function Create()
 	pin.pinFile = ns.GoalPinFile()
 	ns.Art.Icon(pin.Pin, pin.pinFile, PIN_SIZE)
 	pin.Distance = pin:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-	pin.Distance:SetPoint("TOP", pin, "TOP", 0, -PIN_SIZE + 4)
+	pin.Distance:SetPoint("TOP", pin, "TOP", 0, -PIN_SIZE - 1)   -- NoobQuest: under the round icon
 	pin.Distance:SetJustifyH("CENTER")
 	pin.Step = pin:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 	pin.Step:SetPoint("TOP", pin.Distance, "BOTTOM", 0, -2)

@@ -289,10 +289,7 @@ end
 ---@param active boolean?
 ---@return string
 function ns.GoalPinFile(active)
-	if active == nil then
-		active = ns.GoalPinActive()
-	end
-	return active and ns.PIN_FILE or (ns.PIN_INACTIVE_FILE or ns.PIN_FILE)
+	return ns.NoobQuestMarker(nil, ns.JourneyGoal and ns.JourneyGoal())   -- NoobQuest: the objective icon
 end
 
 end local _, ForeverCoreHostNs = ... if type(ForeverCoreHostNs) == "table" and type(ForeverCoreHostNs.ForeverCoreHostChunks) == "table" then local chunks = ForeverCoreHostNs.ForeverCoreHostChunks chunks[#chunks + 1] = ForeverCoreHostChunk else return ForeverCoreHostChunk(...) end

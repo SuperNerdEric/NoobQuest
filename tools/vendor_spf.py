@@ -153,6 +153,35 @@ PATCHES = [
     ('UI/Arrow.lua', '\tframe.Arrow:SetAtlas("Navigation-Tracked-Arrow", true)\n',
      '\tframe.Arrow:SetTexture([[Interface\\AddOns\\NoobQuest\\Nav\\media\\Arrow]])   -- NoobQuest: own arrow\n'
      '\tframe.Arrow:SetSize(26, 26)\n'),
+    # NoobQuest: the goal pin on the world map, the minimap and the floating destination pin wears the same objective
+    # icon as the arrow, centred on the spot (a round badge, not a pin standing on its point).
+    ('UI/Art.lua', '\tif active == nil then\n\t\tactive = ns.GoalPinActive()\n\tend\n'
+     '\treturn active and ns.PIN_FILE or (ns.PIN_INACTIVE_FILE or ns.PIN_FILE)\n',
+     '\treturn ns.NoobQuestMarker(nil, ns.JourneyGoal and ns.JourneyGoal())   -- NoobQuest: the objective icon\n'),
+    ('UI/StopPin.lua', '\t\tself.Texture:SetPoint("BOTTOM", self, "CENTER")\n'
+     '\t\tself:SetHitRectInsets(0, 0, -goalSize / 2, goalSize / 2)\n',
+     '\t\tself.Texture:SetPoint("CENTER")   -- NoobQuest: a round icon, centred on the goal\n'
+     '\t\tself:SetHitRectInsets(0, 0, 0, 0)\n'),
+    ('UI/Route.lua', '\t\tif ringed ~= self.goalRinged then\n\t\t\tself.goalRinged = ringed\n',
+     '\t\tlocal goalFile = not ringed and ns.GoalPinFile() or nil   -- NoobQuest: redraw when the step\'s icon changes\n'
+     '\t\tif ringed ~= self.goalRinged or goalFile ~= self.goalFile then\n'
+     '\t\t\tself.goalRinged, self.goalFile = ringed, goalFile\n'),
+    # NoobQuest: the goal pin's tooltip is headed NoobQuest, with the step under it; no "Journey" wording, and no
+    # pointer to the journey tracker, which NoobQuest does not show.
+    ('Journey/Journey.lua', '\treturn string.format(L["Journey to %s"], place(ns.PlaceLabel(point)))\n',
+     '\treturn place(ns.PlaceLabel(point))   -- NoobQuest: no "Journey to"\n'),
+    ('UI/StopPin.lua', '\t\t\tif i == 1 then\n\t\t\t\tAddTitleLine(count, left)\n',
+     '\t\t\tif i == 1 then\n\t\t\t\tAddTitleLine("NoobQuest", left)\n'
+     '\t\t\t\tGameTooltip_AddNormalLine(GameTooltip, count)\n'),
+    ('UI/StopPin.lua', '\t\tAddTitleLine(title, left)\n\t\tAddGround(1)\n',
+     '\t\tAddTitleLine("NoobQuest", left)\n'
+     '\t\tGameTooltip_AddColoredLine(GameTooltip, title, HIGHLIGHT_FONT_COLOR)\n\t\tAddGround(1)\n'),
+    ('UI/StopPin.lua', '\tGameTooltip_AddNormalLine(GameTooltip, L["Right-click to clear"])\n'
+     '\tGameTooltip_AddNormalLine(\n\t\tGameTooltip,\n'
+     '\t\tstring.format(L["Or choose %s in the journey tracker menu."], L["Clear journey"])\n\t)\n',
+     '\tGameTooltip_AddNormalLine(GameTooltip, L["Right-click to clear"])   -- NoobQuest: no journey tracker\n'),
+    ('UI/DestinationPin.lua', '\tpin.Distance:SetPoint("TOP", pin, "TOP", 0, -PIN_SIZE + 4)\n',
+     '\tpin.Distance:SetPoint("TOP", pin, "TOP", 0, -PIN_SIZE - 1)   -- NoobQuest: under the round icon\n'),
 ]
 
 
