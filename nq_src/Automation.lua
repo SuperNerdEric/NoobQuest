@@ -68,7 +68,7 @@ local function checkOffered(ids, titles)
 	if math.floor(NQ.state.level) < (q[NQ.F.RL] or 1) then return end     -- too low: the level is the reason, it comes later
 	for _, v in ipairs(ids or {}) do if v == id then return end end
 	for _, t in ipairs(titles or {}) do if t == q[NQ.F.NAME] then return end end
-	NQ.char.skipped[id] = true
+	NQ.char.skipped[id] = "closed"
 	NQ.Print(npc .. " does not offer " .. q[NQ.F.NAME] .. " to you (a quest you did closed it) - left out, re-planning")
 	G.steps = {}
 	if G.mode == "cached" then G.Refresh() else G.Replan() end

@@ -693,6 +693,54 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('skip with a full log:', _skipfull)
 if not _skipfull.startswith('ok'): sys.exit(1)
 
+# skips are kept for good on the character: Skip says so in chat and where to undo it; the settings' Skipped quests
+# page lists them with why, and an unchecked quest is un-skipped when the page is left (planned in again)
+_unskip = L.execute('''
+local NQ, STEP = NoobQuest, NoobQuest.STEP
+local G, UI = NQ.Guide, NQ.UI
+local A, B = 2877, 2878
+local lv = NQ.state.level
+local function row(t, id) return { t, id, 1446, 50, 50, lv, 1, 0, 0, "", 1 } end
+local fails = {}
+local said, print0 = {}, NQ.Print
+NQ.Print = function(m) said[#said + 1] = m end
+local saved = NQ.char.skipped
+NQ.char.skipped = { [B] = true }   -- one from before reasons were kept
+G.mode = "live"; G.steps = { row(STEP.ACCEPT, A), row(STEP.TURNIN, A), row(STEP.ACCEPT, 2879) }
+G.Skip()
+if NQ.char.skipped[A] ~= "player" then fails[#fails + 1] = "skip reason " .. tostring(NQ.char.skipped[A]) end
+local line = said[#said] or ""
+if not (line:find("for good on this character", 1, true) and line:find("Settings > Skipped quests", 1, true)) then
+  fails[#fails + 1] = "chat line: " .. line
+end
+UI.ShowSettings(); NoobQuestSettings.scripts.OnShow(NoobQuestSettings)
+local n = UI.ShowSkipped()
+if n ~= 2 then fails[#fails + 1] = n .. " rows listed, want 2" end
+local ra
+for i = 1, n do local r = UI.SkippedRow(i); if r.qid == A then ra = r end end
+if not ra then fails[#fails + 1] = "skipped quest not listed"
+else
+  if not (ra.info.text or ""):find("you skipped it", 1, true) then fails[#fails + 1] = "why: " .. tostring(ra.info.text) end
+  if not ra.box.on then fails[#fails + 1] = "skipped quest shown unchecked" end
+  ra.box.scripts.OnClick(ra.box)   -- uncheck: still skipped until the page is left
+  if not NQ.char.skipped[A] then fails[#fails + 1] = "un-skipped before leaving the page" end
+  ra.box.scripts.OnClick(ra.box); ra.box.scripts.OnClick(ra.box)   -- checked back, then unchecked again
+  NoobQuestSettings.scripts.OnHide(NoobQuestSettings)   -- the window closes on the page
+  if NQ.char.skipped[A] then fails[#fails + 1] = "still skipped after leaving the page" end
+  if not NQ.char.skipped[B] then fails[#fails + 1] = "the checked quest was un-skipped too" end
+  if not (said[#said] or ""):find("un-skipped", 1, true) then fails[#fails + 1] = "no un-skip line: " .. tostring(said[#said]) end
+  if not NQ.Router.Busy() then fails[#fails + 1] = "no re-plan after un-skipping" end
+end
+NQ.Print = print0
+for _ = 1, 400 do if not NQ.Router.Busy() then break end runTimers(1) end
+NQ.char.skipped = saved
+G.ForceReroute()
+for _ = 1, 400 do if not NQ.Router.Busy() then break end runTimers(1) end
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('skipped quests page:', _unskip)
+if not _unskip.startswith('ok'): sys.exit(1)
+
 # Escape menu: our button goes under Options/Shop, the buttons below it move down and the menu grows by one row
 # per layout (a second layout must not grow it again)
 _menu = L.execute('''
