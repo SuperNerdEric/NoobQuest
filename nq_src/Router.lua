@@ -2711,6 +2711,37 @@ end
 R.FALLBACK_STEPS = { 40, 20, 0 }
 R.FALLBACK_QUESTS = 16  -- quests in a fallback plan (fewer: it flips between "nothing passes" and short detours)
 R.FALLBACK_BAR = 0
+
+-- Extending a plan that ran out of quests early (R.X.extend; R.X.extendFb also a fallback plan): the planner stops when
+-- no quest left beats the bar, often well short of db.lookahead. The plan is kept as it is and the greedy fills on
+-- around it with the fallback's rules and bars in turn (R.FALLBACK_STEPS), up to db.lookahead quests.
+local function questCount(route)
+	local seen, n = {}, 0
+	for _, st in ipairs(route) do
+		if st[1] ~= "dungeon" and not seen[st[2]] then seen[st[2]] = true; n = n + 1 end
+	end
+	return n
+end
+function R.ExtendPlan(route, state, ladder)
+	local db = NQ.db
+	local look = db.lookahead or 200
+	if questCount(route) >= look then return route end
+	local base = ladder[1]
+	local rules = { above = base.above + 1, below = 99, guard = min(base.guard, 5) }
+	local bar = db.minVsGrind
+	local keep = { R.dropped, R.runQuests, R.blocked }
+	for _, b in ipairs(R.FALLBACK_STEPS or { R.FALLBACK_BAR }) do
+		db.minVsGrind = min(bar or 35, b)
+		local ok, r = pcall(R.PlanWindow, state, rules, nil, { seed = route, trustSeed = true, keepDungeons = true, noDungeons = true })
+		db.minVsGrind = bar
+		if not ok then error(r) end
+		if questCount(r) > questCount(route) then route = r; keep[1], keep[3] = R.dropped, R.blocked end
+		if questCount(route) >= look then break end
+	end
+	R.dropped, R.runQuests, R.blocked = keep[1], keep[2], keep[3]
+	return route
+end
+
 function R.Plan(state)
 	R.nowPlan = false   -- (in case a plan "right now" stopped half way)
 	if R.NowOn() then return R.PlanNow(state) end
@@ -2748,6 +2779,7 @@ function R.Plan(state)
 				route = withRepaired(route, state, rules, region or nil)
 				route = R.Variants(route, state, rules, region or nil, prev)
 				if (R.LNS.iters or 0) > 0 then route = R.Improve(route, state, rules, region or nil) end
+				if R.X.extend and R.X.fallback then route = R.ExtendPlan(route, state, ladder) end
 			end
 			if #route > 0 then
 				R.lastRoute = route   -- the stops behind the steps (tests check the shared-kill pairs on it)
@@ -2778,6 +2810,7 @@ function R.Plan(state)
 			if not ok then error(route) end
 			if #route > 0 then break end
 		end
+		if #route > 0 and R.X.extendFb then route = R.ExtendPlan(route, state, ladder) end
 		if #route > 0 then
 			dbg("planning at level %.2f (%s)", state.level, R.stage)
 			R.lastRoute = route
