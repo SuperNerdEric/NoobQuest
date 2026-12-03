@@ -292,14 +292,25 @@ function UI.Update()
 	local P = NQ.Router.progress
 	status:SetText(string.format("Level %.2f  |  %s  |  %s", lv, hearthText(),
 		G.mode == "cached" and "guide route" or "live route"))
-	if NQ.Router.Busy() and P then
-		-- planning: say what it is doing and how far along
+	local busy = NQ.Router.Busy()
+	UI.firstStep = 1
+	if busy and P and not G.steps[1] then
+		-- planning with nothing to follow yet: say what it is doing and how far along
 		UI.SetLine(1, nil, string.format("Planning your route... %d%%", math.floor((P[2] or 0) * 100)))
 		UI.SetLine(2, nil, "   " .. (P[1] or "") .. (NQ.Router.stage and ("  [" .. NQ.Router.stage .. "]") or ""))
 		for i = 3, #lines do UI.SetLine(i, nil, nil) end
 		return
 	end
-	local n = math.min(#lines, NQ.db.maxSteps)
+	-- re-planning in the background: the current steps stay, one line on top says why and how far along
+	local top = 0
+	if busy and G.steps[1] then
+		top = 1
+		UI.firstStep = 2
+		UI.SetLine(1, nil, string.format("|cffffd100%s - recalculating... %d%%|r", G.replanWhy or "Updating the route",
+			math.floor(((P and P[2]) or 0) * 100)) .. (NQ.Router.stage and ("  [" .. NQ.Router.stage .. "]") or ""))
+	end
+	UI.firstStep = top + 1
+	local n = math.min(#lines, NQ.db.maxSteps) - top
 	local shown, seenObj, k = {}, {}, 1
 	-- the route to the current step takes a flight: that is what to do first, so it goes on top
 	local fly = G.FlightLine and G.FlightLine()
@@ -311,14 +322,14 @@ function UI.Update()
 		if key then seenObj[key] = true end
 		k = k + 1
 	end
-	for i = 1, #lines do
+	for i = 1, #lines - top do
 		local s = shown[i]
 		if s then
 			local verb, rest = G.Parts(s)
 			local who, hostile = G.Target(s)
-			UI.SetLine(i, s, (rest or "") .. zoneSuffix(s), verb, who, hostile)
+			UI.SetLine(i + top, s, (rest or "") .. zoneSuffix(s), verb, who, hostile)
 		else
-			UI.SetLine(i, nil, nil)
+			UI.SetLine(i + top, nil, nil)
 		end
 	end
 	if not G.steps[1] then UI.SetLine(1, nil, NQ.Router.Busy() and "Planning your route..." or "No step yet - press Re-route") end
@@ -328,7 +339,7 @@ end
 local LINK, PLAIN = "|cff66bbff", "|cffffffff"
 function UI.SetLine(i, s, rest, verb, who, hostile)
 	local b = lines[i]
-	local prefix = (i == 1 and "> " or "")
+	local prefix = (i == (UI.firstStep or 1) and "> " or "")   -- the current step (below the re-plan line if shown)
 	local useID, useName = NQ.Guide.UseItem(s)
 	local clickable = who or useID or (s and s[1] == NQ.STEP.ACCEPT and s[22] and s[22] ~= 0) or (s and NQ.Guide.ObjectSpots(s))
 	b.verb:SetText(verb and (prefix .. (clickable and LINK or PLAIN) .. verb .. "|r") or prefix)
