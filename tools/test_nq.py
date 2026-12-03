@@ -756,6 +756,47 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('abandon skipped first:', _abskip)
 if not _abskip.startswith('ok'): sys.exit(1)
 
+# a complete dungeon / elite quest in the log is just its turn-in: planned with "Allow dungeon quests" and "Include
+# elite quests" off, as long as the turn-in is outside the dungeon (it was dropped as "unsafe")
+_doneTurnin = L.execute('''
+local NQ = NoobQuest
+local R, F, FLAG = NQ.Router, NQ.F, NQ.FLAG
+local savedInc, savedPri, savedElite = NQ.db.includeDungeons, NQ.db.prioritizeDungeons, NQ.db.includeElite
+NQ.db.includeDungeons, NQ.db.prioritizeDungeons, NQ.db.includeElite = false, false, false
+local fails = {}
+local function pickQ(test)
+	local best
+	for id, q in pairs(NQ.Q) do
+		local fl = q[F.FLAGS]
+		if test(q, fl) and not NQ.HasBit(fl, FLAG.diesOnPurpose) and not NQ.HasBit(fl, FLAG.repeatable)
+			and (q[F.RACE] or 0) == 0 and (q[F.CLASS] or 0) == 0 and (not best or id < best) then best = id end
+	end
+	return best
+end
+local cases = {
+	{ "dungeon", pickQ(function(q, fl) return NQ.HasBit(fl, FLAG.dungeon) and q[F.EIN] ~= 1 end), true },
+	{ "elite", pickQ(function(q, fl) return NQ.HasBit(fl, FLAG.eliteTarget) and not NQ.HasBit(fl, FLAG.dungeon) and (q[F.NEAR] or 0) == 0 end), true },
+	{ "turn-in inside", pickQ(function(q, fl) return NQ.HasBit(fl, FLAG.dungeon) and q[F.EIN] == 1 end), false },
+}
+for _, c in ipairs(cases) do
+	local id = c[2]
+	if not id then fails[#fails + 1] = c[1] .. ": no such quest"
+	else
+		local q = NQ.Q[id]
+		local lv = math.max(q[F.QL] or 1, q[F.RL] or 1)
+		local state = { pos = NQ.state.pos, level = lv, completed = {}, log = { [id] = true }, logDone = { [id] = true }, logCount = 1 }
+		local route = R.PlanPair(state, R.Ladder()[1]) or {}
+		local turned = false
+		for _, st in ipairs(route) do if st[1] == "turnin" and st[2] == id then turned = true end end
+		if turned ~= c[3] then fails[#fails + 1] = c[1] .. " " .. id .. (turned and ": turned in" or ": no turn-in") end
+	end
+end
+NQ.db.includeDungeons, NQ.db.prioritizeDungeons, NQ.db.includeElite = savedInc, savedPri, savedElite
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('complete dungeon/elite turn-ins:', _doneTurnin)
+if not _doneTurnin.startswith('ok'): sys.exit(1)
+
 # skips are kept for good on the character: Skip says so in chat and where to undo it; the settings' Skipped quests
 # page lists them with why, and an unchecked quest is un-skipped when the page is left (planned in again)
 _unskip = L.execute('''
