@@ -54,3 +54,9 @@ Not found: GetXPExhaustion (don't use).
 |---|---|
 | hooksecurefunc(GameMenuFrame, "Layout", fn), HideUIPanel(GameMenuFrame), GameMenuFrame.buttonPool:EnumerateActive(), MainMenuFrameButtonTemplate | Blizzard_GameMenu (forever branch); used the same way by EllesmereUI on Forever. Our button is our own frame, never a pooled one (Logout/Quit stay untainted). |
 | Slider:SetOrientation / SetThumbTexture(texture), ScrollFrame:SetVerticalScroll / EnableMouseWheel, FontString:GetStringHeight | plain widget methods |
+
+## Bag glow (2026-12-02)
+Frame/texture/animation widget methods only (CreateAnimationGroup, Alpha animation, SetBlendMode, SetTexture,
+SetVertexColor, IsVisible), item buttons' GetBagID/GetID, C_Container.GetContainerItemID (pcall), hooksecurefunc on
+container frames' UpdateItems, and EllesmereUIBags' public EUI_Bags.RegisterItemOverlayIcon. No restricted APIs; the
+glows are our own child frames, nothing is written onto the secure item buttons.
