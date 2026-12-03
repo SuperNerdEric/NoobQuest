@@ -580,7 +580,8 @@ METHODS = {'lower', 'upper', 'HookScript', 'sub', 'match', 'gmatch', 'SetOwner',
            'SetOrientation', 'SetThumbTexture', 'EnumerateActive', 'EnableMouseWheel', 'SetVerticalScroll', 'Click', 'Set', 'GetItem',
            'SetContentHeight', 'SetShown', 'GetEffectiveScale', 'GetLeft',
            'CreateAnimationGroup', 'CreateAnimation', 'SetFromAlpha', 'SetToAlpha', 'SetDuration', 'SetLooping', 'Play', 'Stop',
-           'SetBlendMode', 'SetTexture', 'SetVertexColor', 'IsVisible', 'GetBagID', 'GetID'}
+           'SetBlendMode', 'SetTexture', 'SetVertexColor', 'IsVisible', 'GetBagID', 'GetID',
+           'ClearFocus', 'HasFocus', 'SetAutoFocus', 'SetMaxLetters', 'SetTextInsets'}   # EditBox (Full Route search)
 
 
 def audit(path):

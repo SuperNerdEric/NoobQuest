@@ -100,6 +100,7 @@ local function scrollArea(f, top, bottom, viewH, pad)
 		if (bar:GetValue() or 0) > range then bar:SetValue(range) end
 		if range <= 0 then bar:Hide() else bar:Show() end
 	end
+	function scroll.ScrollToTop() bar:SetValue(0) end
 	return scroll, content
 end
 
@@ -495,8 +496,12 @@ end
 -- The list can run to ~2000 lines, so it is virtual: each line's text and height are worked out once when the route
 -- changes (ritems), and only the few row frames that fit in the window exist; scrolling moves them onto the lines
 -- in view. Between route changes, every few seconds just the first lines' texts are refreshed (objective counts).
-local rpanel, rscroll, rcontent, rsub, rmeasure
-local rrows, ritems = {}, {}
+-- The search box filters the list: rall holds every line, ritems the lines shown (rall itself, or the matching steps
+-- under their zone headings, keeping their route numbers; no level-up markers). Each step's search text (plain text
+-- and zone, lower case) is made the first time a search needs it, so the window costs nothing extra unsearched.
+local rpanel, rscroll, rcontent, rsub, rmeasure, rbox
+local rrows, ritems, rall, rallH = {}, {}, {}, 0
+local rquery, rsubText = "", ""
 local R_W, R_H, R_HEAD, R_PAD = 540, 620, 44, 14
 local R_CONTENT_W = R_W - 2 * R_PAD - 12
 local R_VIEW = R_H - R_HEAD - 10
@@ -516,6 +521,7 @@ local function routeRow(i)
 	r = CreateFrame("Frame", nil, rcontent)
 	r:SetWidth(R_CONTENT_W)
 	enableLinks(r)
+	r:SetScript("OnMouseDown", function() if rbox then rbox:ClearFocus() end end)   -- a click in the list leaves the search box
 	r.bg = r:CreateTexture(nil, "BACKGROUND"); r.bg:SetAllPoints(true)
 	r.num = text(r, "GameFontHighlightSmall", "RIGHT"); r.num:SetPoint("TOPLEFT", 0, -4); r.num:SetWidth(30)
 	r.num:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
@@ -566,6 +572,51 @@ local function renderRoute()
 	for i = k + 1, #rrows do rrows[i]:Hide() end
 end
 
+-- a shown line: the line itself (unfiltered) or a stand-in at its place in the filtered list (reads through to the
+-- line, so the in-place refreshes of the first lines' texts show up)
+local function placed(it, top) return setmetatable({ top = top }, { __index = it }) end
+
+-- shows rall, or the steps matching the search (2+ letters), and the subtitle; resetScroll: back to the top
+local function applyFilter(resetScroll)
+	local q = rquery:lower():gsub("^%s+", ""):gsub("%s+$", "")
+	local h, nMatch
+	if #q < 2 then
+		ritems, h = rall, rallH
+	else
+		local out, y, zoneIt, shownZone, steps = {}, 0, nil, nil, 0
+		nMatch = 0
+		for _, it in ipairs(rall) do
+			if it.kind == "zone" then
+				zoneIt = it
+			elseif it.kind == "step" then
+				steps = steps + 1
+				if not it.find then it.find = (NQ.Guide.Plain(it.text) .. "\n" .. (it.zone or "")):lower() end
+				if it.find:find(q, 1, true) then
+					if zoneIt and zoneIt ~= shownZone then
+						out[#out + 1] = placed(zoneIt, y); y = y + zoneIt.h
+						shownZone = zoneIt
+					end
+					out[#out + 1] = placed(it, y); y = y + it.h
+					nMatch = nMatch + 1
+				end
+			end
+		end
+		ritems, h = out, y
+		rsub:SetText(nMatch .. " of " .. steps .. " steps match" .. (nMatch == 0 and "  -  |cff8a8c90Escape clears the search|r" or ""))
+	end
+	if not nMatch then rsub:SetText(rsubText) end
+	rscroll:SetContentHeight(math.max(1, h + 6))   -- (clamps the scroll offset, which re-renders)
+	if resetScroll then roff = 0; rscroll.ScrollToTop() end
+	renderRoute()
+end
+
+local function setQuery(q)
+	q = q or ""
+	if q == rquery then return end
+	rquery = q
+	if rpanel and rpanel:IsShown() then applyFilter(true) end
+end
+
 -- height of a step line's text (wrapped to the row's width)
 local function textHeight(s)
 	rmeasure:SetText(s)
@@ -599,10 +650,10 @@ function UI.UpdateRoute(force)
 	if not force and sig == lastSig then
 		if GetTime() - lastBuilt < 3 then return end
 		lastBuilt = GetTime()
-		for _, it in ipairs(ritems) do   -- the first lines' texts (objective counts); heights stay
+		for _, it in ipairs(rall) do   -- the first lines' texts (objective counts); heights stay
 			if it.num and it.kind == "step" then
 				if it.num > FRESH then break end
-				it.text = stepText(it.num, rlist[it.num])
+				it.text = stepText(it.num, rlist[it.num]); it.find = nil
 			end
 		end
 		renderRoute()
@@ -644,7 +695,7 @@ function UI.UpdateRoute(force)
 			lastZone = zone
 		end
 		local txt = stepText(i, s)
-		add({ kind = "step", num = i, text = txt, h = textHeight(txt) })
+		add({ kind = "step", num = i, text = txt, h = textHeight(txt), zone = zone })
 		-- level-up marker after the step that should bring the next level
 		local lv = listLv[i]
 		if lv and math.floor(lv) > math.floor(level) then
@@ -659,16 +710,15 @@ function UI.UpdateRoute(force)
 			level = lv
 		end
 	end
-	ritems, rlist, rminutes, rdings = items, list, minutes, dings
-	rscroll:SetContentHeight(math.max(1, y + 6))   -- (clamps the scroll offset, which re-renders)
-	renderRoute()
+	rall, rallH, rlist, rminutes, rdings = items, y, list, minutes, dings
 	if #list == 0 then
-		rsub:SetText(NQ.Router.Busy() and "Planning your route..." or "No route yet - press Re-route")
+		rsubText = NQ.Router.Busy() and "Planning your route..." or "No route yet - press Re-route"
 	else
-		rsub:SetText(#list .. " steps  -  " .. (minutes and ("about " .. duration(minutes) .. " left  -  ") or "")
+		rsubText = #list .. " steps  -  " .. (minutes and ("about " .. duration(minutes) .. " left  -  ") or "")
 			.. (dings > 0 and (string.format("level %d at the end", math.floor(level)) .. "  -  ") or "")
-			.. (cached and "guide route" or "live route"))
+			.. (cached and "guide route" or "live route")
 	end
+	applyFilter(false)   -- (the search stays on across route changes)
 	return #list, minutes, dings
 end
 
@@ -683,6 +733,26 @@ local function buildRoute()
 	title:SetText(ACCENT_HEX .. "Noob|r|cffffffffQuest|r  |cff8a8c90Full route|r")
 	rsub = text(head, "GameFontHighlightSmall"); rsub:SetPoint("TOPLEFT", R_PAD, -26); rsub:SetWidth(R_W - 80)
 	rsub:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	-- search box (right of the title): filters as you type. Enter or a click elsewhere leaves it; Escape clears the
+	-- search, and on an empty box closes the window as usual
+	rbox = CreateFrame("EditBox", nil, head, "BackdropTemplate")
+	rbox:SetSize(170, 20); rbox:SetPoint("TOPRIGHT", head, "TOPRIGHT", -44, -5)
+	flatBackdrop(rbox, C.button, C.border)
+	rbox:SetFontObject(GameFontHighlightSmall); rbox:SetTextInsets(6, 6, 0, 0)
+	rbox:SetAutoFocus(false); rbox:SetMaxLetters(60)
+	local hint = text(rbox, "GameFontHighlightSmall"); hint:SetPoint("LEFT", 6, 0); hint:SetText("Search the route")
+	hint:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	local function hintShown() hint:SetShown(not rbox:HasFocus() and (rbox:GetText() or "") == "") end
+	rbox:SetScript("OnTextChanged", function(self) setQuery(self:GetText()); hintShown() end)
+	rbox:SetScript("OnEditFocusGained", hintShown)
+	rbox:SetScript("OnEditFocusLost", hintShown)
+	rbox:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
+	rbox:SetScript("OnEscapePressed", function(self)
+		self:ClearFocus()
+		if (self:GetText() or "") ~= "" then self:SetText("") else rpanel:Hide() end
+	end)
+	rpanel:SetScript("OnMouseDown", function() rbox:ClearFocus() end)
+	rpanel:SetScript("OnHide", function() rbox:ClearFocus() end)
 	-- invisible twin of a row's text, to measure how tall each line wraps to
 	rmeasure = text(rpanel, "GameFontHighlight"); rmeasure:SetPoint("TOPLEFT", 0, 0); rmeasure:SetWidth(R_TXT_W)
 	rmeasure:SetAlpha(0)
@@ -698,6 +768,13 @@ function UI.RouteRows(off)
 	local shown = 0
 	for _, r in ipairs(rrows) do if r:IsShown() then shown = shown + 1 end end
 	return #rrows, #ritems, shown, rfirst, ritems[rfirst] and ritems[rfirst].top
+end
+
+-- (for the offline test) types q in the search box; returns the lines shown (each one's kind, num, text, top)
+function UI.RouteSearch(q)
+	if rbox then rbox:SetText(q) end
+	setQuery(q)
+	return ritems
 end
 
 function UI.ToggleRoute()
