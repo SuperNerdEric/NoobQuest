@@ -21,7 +21,10 @@ To update, delete the old `NoobQuest` folder and repeat. Your settings are kept.
 ## Releasing
 
 Automatic: every `/work` merge into main bumps the patch number in `VERSION`, tags the merge `v<VERSION>` and pushes
-the tag. `.github/workflows/release.yml` then builds the addon and publishes `NoobQuest.zip` as the Latest release.
+the tag. `.github/workflows/release.yml` then builds the addon, publishes `NoobQuest.zip` as the Latest release and
+uploads it to [CurseForge](https://www.curseforge.com/wow/addons/noobquest) (project 1849670) for the newest WoW
+Forever game version, with the merges since the previous version as the changelog. The upload uses the `CF_API_TOKEN`
+repo secret; replace it with `gh secret set CF_API_TOKEN` if the token is ever regenerated.
 Bump the minor or major number in `VERSION` by hand when you want to; `/work` continues from there.
 
 By hand (the tag must match `VERSION`):
