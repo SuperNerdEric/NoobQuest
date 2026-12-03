@@ -649,6 +649,34 @@ return "ok | " .. table.concat(out, " | ")
 print('item tooltips:', _tip)
 if not str(_tip).startswith('ok'): sys.exit(1)
 
+# Bag glow: a slot holding an item an upcoming quest uses glows, an unrelated item or an empty slot does not, and the
+# setting switches it off (and back on) through the repaint the window update runs.
+_glow = L.execute(r'''
+local UI, G, F, db = NoobQuest.UI, NoobQuest.Guide, NoobQuest.F, NoobQuest.db
+local item
+for _, row in ipairs(G.steps) do
+  local q = NoobQuest.Q[row[2]]
+  if q and type(q[F.ITEMS]) == "table" and #G.ItemUses(q[F.ITEMS][1][1]) > 0 then item = q[F.ITEMS][1][1]; break end
+end
+if not item then return "no upcoming quest item" end
+local hit, other, empty = CreateFrame("Frame"), CreateFrame("Frame"), CreateFrame("Frame")
+local function glow(h) local k = rawget(h, "kids"); return k and k[1] end
+local cf = CreateFrame
+CreateFrame = function(t, n, parent) local f = cf(t, n, parent); if parent then local k = rawget(parent, "kids") or {}; rawset(parent, "kids", k); k[#k+1] = f end; return f end
+UI.PaintBagGlow(hit, item); UI.PaintBagGlow(other, 1); UI.PaintBagGlow(empty, nil)
+CreateFrame = cf
+local g = glow(hit)
+if not (g and g:IsShown()) then return "needed item does not glow" end
+if glow(other) or glow(empty) then return "unrelated item or empty slot glows" end
+db.bagGlow = false; UI.CheckBagGlow()
+if g:IsShown() then return "still glows with the setting off" end
+db.bagGlow = true; UI.CheckBagGlow()
+if not g:IsShown() then return "no glow after switching it back on" end
+return "ok | item " .. item
+''')
+print('bag glow:', _glow)
+if not str(_glow).startswith('ok'): sys.exit(1)
+
 # Full Route window: every upcoming step of the route, starting with the overlay's current step
 _route = L.execute('''
 local UI, G = NoobQuest.UI, NoobQuest.Guide

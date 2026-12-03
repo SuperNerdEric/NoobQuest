@@ -512,6 +512,7 @@ ALLOWED = {
     'setmetatable', 'rawget', 'tinsert', 'tremove', 'coroutine.running', 'debugprofilestop',
     'C_QuestLog.GetTitleForQuestID', 'ChatEdit_InsertLink', 'IsModifiedClick',
     'hooksecurefunc', 'HideUIPanel', 'TooltipDataProcessor.AddTooltipPostCall', 'GetCursorPosition',
+    'EUI_Bags.RegisterItemOverlayIcon',   # EllesmereUIBags' public overlay painter API (bag glow)
 }
 METHODS = {'lower', 'upper', 'HookScript', 'sub', 'match', 'gmatch', 'SetOwner', 'RegisterForClicks', 'SetAttribute', 'SetMaxLines', 'GetStringWidth', 'SetColorTexture', 'RegisterEvent', 'UnregisterEvent', 'SetScript', 'SetSize', 'SetPoint', 'SetMovable', 'EnableMouse', 'RegisterForDrag',
            'StartMoving', 'StopMovingOrSizing', 'CreateFontString', 'SetText', 'Show', 'Hide', 'SetBackdrop', 'SetBackdropColor',
@@ -522,7 +523,9 @@ METHODS = {'lower', 'upper', 'HookScript', 'sub', 'match', 'gmatch', 'SetOwner',
            'GetName', 'AddLine', 'NumLines', 'IsForbidden', 'SetHyperlinksEnabled',
            'GetAlpha', 'GetFont', 'SetFont', 'GetFontString', 'GetWidth', 'GetHeight', 'GetText', 'GetParent', 'GetStringHeight',
            'SetOrientation', 'SetThumbTexture', 'EnumerateActive', 'EnableMouseWheel', 'SetVerticalScroll', 'Click', 'Set', 'GetItem',
-           'SetContentHeight', 'SetShown', 'GetEffectiveScale', 'GetLeft'}
+           'SetContentHeight', 'SetShown', 'GetEffectiveScale', 'GetLeft',
+           'CreateAnimationGroup', 'CreateAnimation', 'SetFromAlpha', 'SetToAlpha', 'SetDuration', 'SetLooping', 'Play', 'Stop',
+           'SetBlendMode', 'SetTexture', 'SetVertexColor', 'IsVisible', 'GetBagID', 'GetID'}
 
 
 def audit(path):

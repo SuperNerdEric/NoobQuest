@@ -28,6 +28,7 @@ NQ.defaults = {
 	restBonus = 0,      -- extra XP multiplier from Well-Rested stacks (0.01 per stack)
 	maxSteps = 8,       -- steps shown in the window
 	itemTooltips = true, -- item tooltips say which upcoming quests (the next `lookahead`) use the item
+	bagGlow = true,      -- those items glow in the bags (EllesmereUIBags or the client's own bags)
 	scale = 1,
 }
 

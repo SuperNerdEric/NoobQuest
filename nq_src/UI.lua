@@ -285,6 +285,7 @@ end
 
 function UI.Update()
 	if UI.UpdateQuests then UI.UpdateQuests() end
+	if UI.CheckBagGlow then UI.CheckBagGlow() end
 	if UI.UpdateRoute then UI.UpdateRoute() end
 	if not main or not main:IsShown() then return end
 	local G = NQ.Guide
@@ -752,6 +753,7 @@ local SECTIONS = {
 	{ "Display", {
 		{ "maxSteps", "Steps shown", "Steps listed in the NoobQuest window.", 3, 10, 1, tostring },
 		{ "itemTooltips", "Tag quest items", "Item tooltips name the upcoming quests that use the item." },
+		{ "bagGlow", "Glow quest items in bags", "A gold border circles bag items upcoming quests use." },
 	} },
 }
 
@@ -877,7 +879,7 @@ local function settingRow(content, y, def, controls)
 		s:SetPoint("RIGHT", value, "LEFT", -10, 0)
 		controls[#controls + 1] = function() s:SetValue(NQ.db[key]); value:SetText(fmt(NQ.db[key])) end
 	else
-		local sw = switch(row, function(on) NQ.db[key] = on end)
+		local sw = switch(row, function(on) NQ.db[key] = on; if UI.CheckBagGlow then UI.CheckBagGlow() end end)
 		sw:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -7)
 		row:SetScript("OnMouseUp", function() sw:Click() end)   -- the whole row flips the switch
 		controls[#controls + 1] = function() sw:Set(NQ.db[key]) end
@@ -1103,6 +1105,170 @@ else   -- older tooltips: the item from the tooltip's link
 			end)
 		end
 	end
+end
+
+-- ------------------------------------------------------------------ bag glow
+-- A bag item the tooltip tag would name (NQ.Guide.ItemUses) also gets a pulsing gold border with sparks circling it,
+-- so it stands out before you hover it. Painted through EllesmereUIBags' public overlay API (EUI_Bags.
+-- RegisterItemOverlayIcon) and on the client's own container frames. The glows are our own frames over the slot:
+-- nothing is written onto the (secure) item buttons. NQ.db.bagGlow switches it off.
+local GLOW = { 1, 0.82, 0.1 }
+local SPARKS, LAP = 2, 2.2          -- sparks per slot, seconds per lap
+local DOT = "Interface\\AddOns\\NoobQuest\\Nav\\media\\Dot.tga"
+local glows = setmetatable({}, { __mode = "k" })   -- host frame -> glow frame
+local items = setmetatable({}, { __mode = "k" })   -- host frame -> itemID shown in it (false: empty)
+local lit = {}                                     -- glow frames showing now, for the spark driver
+
+local function wanted(item)
+	if not (item and NQ.db and NQ.db.bagGlow ~= false and NQ.Q and NQ.Guide and NQ.Guide.started) then return false end
+	if canaccessvalue and not canaccessvalue(item) then return false end
+	item = tonumber(item)
+	local uses = item and NQ.Guide.ItemUses(item)
+	return uses ~= nil and #uses > 0
+end
+
+local driver = CreateFrame("Frame")
+local function spin(_, elapsed)   -- move every lit glow's sparks along its border, clockwise from the top left
+	local any = false
+	for g in pairs(lit) do
+		if g:IsVisible() then
+			any = true
+			g.t = ((g.t or 0) + elapsed) % LAP
+			local w, h = g:GetWidth() or 0, g:GetHeight() or 0
+			local per = 2 * (w + h)
+			if per > 0 then
+				for k, s in ipairs(g.sparks) do
+					local d = ((g.t / LAP) + (k - 1) / SPARKS) % 1 * per
+					local x, y
+					if d < w then x, y = d, 0
+					elseif d < w + h then x, y = w, d - w
+					elseif d < 2 * w + h then x, y = 2 * w + h - d, h
+					else x, y = 0, per - d end
+					s:ClearAllPoints(); s:SetPoint("CENTER", g, "TOPLEFT", x, -y)
+				end
+			end
+		end
+	end
+	if not any then driver:SetScript("OnUpdate", nil) end   -- bags closed: idle until a glow shows again
+end
+
+local function edge(g, a1, a2, horizontal)
+	local t = g:CreateTexture(nil, "OVERLAY")
+	t:SetColorTexture(GLOW[1], GLOW[2], GLOW[3], 1)
+	t:SetBlendMode("ADD")
+	t:SetPoint(a1); t:SetPoint(a2)
+	if horizontal then t:SetHeight(2) else t:SetWidth(2) end
+end
+
+local function glowFor(host)
+	local g = glows[host]
+	if g then return g end
+	g = CreateFrame("Frame", nil, host)
+	g:SetAllPoints(host)
+	edge(g, "TOPLEFT", "TOPRIGHT", true); edge(g, "BOTTOMLEFT", "BOTTOMRIGHT", true)
+	edge(g, "TOPLEFT", "BOTTOMLEFT", false); edge(g, "TOPRIGHT", "BOTTOMRIGHT", false)
+	local wash = g:CreateTexture(nil, "ARTWORK")   -- a faint gold wash over the icon
+	wash:SetAllPoints(g)
+	wash:SetColorTexture(GLOW[1], GLOW[2], GLOW[3], 0.12)
+	wash:SetBlendMode("ADD")
+	g.sparks = {}
+	for k = 1, SPARKS do
+		local s = g:CreateTexture(nil, "OVERLAY", nil, 7)
+		s:SetTexture(DOT); s:SetSize(10, 10)
+		s:SetVertexColor(1, 0.92, 0.45, 1)
+		s:SetBlendMode("ADD")
+		g.sparks[k] = s
+	end
+	local ag = g:CreateAnimationGroup()   -- the border breathes
+	local a = ag and ag:CreateAnimation("Alpha")
+	if a then
+		a:SetFromAlpha(1); a:SetToAlpha(0.45); a:SetDuration(0.8)
+		ag:SetLooping("BOUNCE")
+		g.pulse = ag
+	end
+	g:SetScript("OnShow", function() if g.pulse then g.pulse:Play() end; driver:SetScript("OnUpdate", spin) end)
+	g:SetScript("OnHide", function() if g.pulse then g.pulse:Stop() end end)
+	g:Hide()
+	glows[host] = g
+	return g
+end
+
+local function paint(host, item)
+	items[host] = item or false
+	local on = wanted(item)
+	local g = on and glowFor(host) or glows[host]
+	if not g then return end
+	if on then
+		lit[g] = true; g:Show()
+		driver:SetScript("OnUpdate", spin)   -- OnShow does not fire when the bag opens with the glow already shown
+	else lit[g] = nil; g:Hide() end
+end
+UI.PaintBagGlow = paint
+
+-- every slot painted so far, again (the route moved on, a quest was done, the setting changed)
+function UI.RefreshBagGlow()
+	for host, item in pairs(items) do paint(host, item or nil) end
+end
+
+-- EllesmereUIBags: its painter runs for every slot it draws (bags, reagent bag, bank; grid and list views)
+local function hookEllesmere()
+	if UI.eui or not (EUI_Bags and type(EUI_Bags.RegisterItemOverlayIcon) == "function") then return end
+	UI.eui = true
+	EUI_Bags.RegisterItemOverlayIcon("NoobQuest", function(btn, data)
+		local host = btn and btn._textOverlay
+		if host then paint(host, data and data.info and data.info.itemID or nil) end
+	end)
+end
+
+-- the client's own bags: each open container frame's item buttons
+local function blizzardFrame(frame)
+	if not (frame and frame.IsShown and frame:IsShown() and frame.EnumerateValidItems) then return end
+	local ok, iter, st, ctl = pcall(frame.EnumerateValidItems, frame)
+	if not ok or type(iter) ~= "function" then return end
+	for _, btn in iter, st, ctl do
+		local bag = btn.GetBagID and btn:GetBagID()
+		local slot = btn.GetID and btn:GetID()
+		local item
+		if bag and slot and C_Container and C_Container.GetContainerItemID then
+			local ok2, id = pcall(C_Container.GetContainerItemID, bag, slot)
+			if ok2 then item = id end
+		end
+		paint(btn, item)
+	end
+end
+local function blizzardFrames()
+	local frames = { ContainerFrameCombinedBags }
+	for i = 1, 13 do frames[#frames + 1] = _G["ContainerFrame" .. i] end
+	return frames
+end
+local function blizzardAll()
+	for _, fr in ipairs(blizzardFrames()) do blizzardFrame(fr) end
+end
+local function hookBlizzard()
+	if UI.blizzBags then return end
+	UI.blizzBags = true
+	for _, fr in ipairs(blizzardFrames()) do
+		fr:HookScript("OnShow", function() C_Timer.After(0, function() blizzardFrame(fr) end) end)
+		if fr.UpdateItems then pcall(hooksecurefunc, fr, "UpdateItems", blizzardFrame) end
+	end
+end
+
+local glowEvents = CreateFrame("Frame")
+glowEvents:RegisterEvent("PLAYER_LOGIN")
+glowEvents:RegisterEvent("BAG_UPDATE_DELAYED")
+glowEvents:SetScript("OnEvent", function(_, ev)
+	if ev == "BAG_UPDATE_DELAYED" then C_Timer.After(0, blizzardAll); return end
+	hookEllesmere(); hookBlizzard()
+end)
+
+-- what is needed follows the route: repaint when the upcoming quests changed (checked on each window update)
+local glowKey
+function UI.CheckBagGlow()
+	local G = NQ.Guide
+	if not (G and NQ.db) then return end
+	local key = table.concat({ tostring(NQ.db.bagGlow ~= false), tostring(G.started), G.mode or "",
+		NQ.char and NQ.char.routeIndex or 0, tostring(G.steps), #(G.steps or {}), NQ.db.lookahead or 200 }, "|")
+	if key ~= glowKey then glowKey = key; UI.RefreshBagGlow() end
 end
 
 -- show the window on login unless the player hid it
