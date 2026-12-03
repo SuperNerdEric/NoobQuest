@@ -897,6 +897,93 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('level drift re-plan:', _drift)
 if _drift != 'ok': sys.exit(1)
 
+# go steps (cave waypoints) on a live plan: Skip on one keeps it reached however far away you are (it came back and
+# the whole route was re-planned the moment you were far from the cave); a waypoint forgotten after walking away puts
+# its go steps back in front of what they lead to, without a re-plan; one no quest ahead uses is just forgotten
+_go = L.execute('''
+local NQ = NoobQuest
+local G, R, S = NQ.Guide, NQ.Router, NQ.STEP
+local fails = {}
+local id, via, other
+for qid, n in pairs(NQ.Notes) do
+  if n.viaAccept and #n.viaAccept >= 1 and NQ.Q[qid] and not NQ.state.completed[qid] and not NQ.state.log[qid] then
+    if not id then id, via = qid, n.viaAccept elseif not other and n.viaAccept[1] ~= via[1] then other = qid end
+  end
+end
+if not (id and other) then return "no quests with giver waypoints to check" end
+local saved = { steps = G.steps, mode = G.mode, pos = NQ.state.pos }
+local seen, key = R.ViaSeen(), R.ViaKey
+local function goRows()
+  local t = {}
+  for k = 1, #via do local w = via[k]; t[#t+1] = { S.GO, id, w[2], w[3], w[4], NQ.state.level, w[5], w[6], w[7], w[1], 0, k, "accept" } end
+  return t
+end
+local acc = { S.ACCEPT, id, via[1][2], via[1][3], via[1][4], NQ.state.level, via[1][5], via[1][6], via[1][7], "", 0 }
+local tin = { S.TURNIN, id, via[1][2], via[1][3], via[1][4], NQ.state.level, via[1][5], via[1][6], via[1][7], "", 0 }
+local function reset()
+  for k in pairs(seen) do seen[k] = nil end
+  NQ.char.goPinned = {}
+  local t = goRows(); t[#t+1] = acc; t[#t+1] = tin
+  G.mode = "live"; G.steps = t
+end
+NQ.state.pos = { via[1][5], via[1][6] + 5000, via[1][7] + 5000 }   -- far from every waypoint
+local function count(t, sid, k)
+  local n = 0
+  for _, s in ipairs(G.steps) do if s[1] == t and s[2] == sid and (not k or s[12] == k) then n = n + 1 end end
+  return n
+end
+-- 1. Skip on the first go step, far from the cave
+reset()
+G.Skip()
+if R.Busy() then fails[#fails+1] = "skip on a go step re-planned the route" end
+if count(S.GO, id, 1) > 0 then fails[#fails+1] = "skipped go step came back" end
+if count(S.ACCEPT, id) ~= 1 then fails[#fails+1] = "the quest's accept left the plan" end
+if NQ.char.skipped[id] then fails[#fails+1] = "skip on a go step skipped the quest" end
+G.Refresh(); G.Refresh()
+if not seen[key(via[1])] then fails[#fails+1] = "skipped waypoint forgotten when far away" end
+if count(S.GO, id, 1) > 0 or R.Busy() then fails[#fails+1] = "skipped go step back after a refresh" end
+-- 2. a waypoint reached by walking, then walked away from: its go step comes back in front of the accept, no re-plan
+reset()
+table.remove(G.steps, 1)
+R.ViaMark(id, 1, "accept")
+G.Refresh()
+if R.Busy() then fails[#fails+1] = "a forgotten waypoint re-planned the route" end
+if seen[key(via[1])] then fails[#fails+1] = "walked-away waypoint not forgotten" end
+local acc0, accAt = 0, nil
+for i, s in ipairs(G.steps) do
+  if s[1] == S.GO and s[2] == id and s[13] == "accept" then acc0 = acc0 + 1 end
+  if s[1] == S.ACCEPT and s[2] == id then accAt = i end
+end
+if acc0 ~= #via then fails[#fails+1] = "giver go steps doubled or missing: " .. acc0 end
+if not (G.steps[1][1] == S.GO and G.steps[1][2] == id and G.steps[1][12] == 1 and G.steps[1][13] == "accept")
+  or accAt ~= #via + 1 then
+  local d = {} for _, s in ipairs(G.steps) do d[#d+1] = s[1] .. ":" .. s[2] .. ":" .. tostring(s[12]) .. ":" .. tostring(s[13]) end
+  fails[#fails+1] = "go steps not put back in front of the accept (" .. table.concat(d, " ") .. ")"
+end
+-- 3. a forgotten waypoint of a quest not in the plan: nothing changes
+reset()
+R.ViaMark(other, 1, "accept")
+local n0 = #G.steps
+G.Refresh()
+if R.Busy() then fails[#fails+1] = "another quest's waypoint re-planned the route" end
+if #G.steps ~= n0 then fails[#fails+1] = "steps changed for a quest not in the plan" end
+-- 4. a pin ends once its quest is completed
+reset()
+G.ViaPin(id, 1, "accept"); R.ViaMark(id, 1, "accept")
+NQ.state.completed[id] = true
+G.Refresh()
+NQ.state.completed[id] = nil
+if seen[key(via[1])] then fails[#fails+1] = "pin kept after the quest was completed" end
+local n = 0
+while R.Busy() and n < 20000 do runTimers(1); n = n + 1 end
+for k in pairs(seen) do seen[k] = nil end
+NQ.char.goPinned = {}
+G.steps, G.mode, NQ.state.pos = saved.steps, saved.mode, saved.pos
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | quest " .. id .. ", " .. #via .. " waypoints"
+''')
+print('go steps (skip, walk away):', _go)
+if not _go.startswith('ok'): sys.exit(1)
+
 # a looted item that starts a quest: slotted into the plan being followed where it pays (no full re-plan, the steps stay
 # on screen meanwhile), left out when it does not pay; a quest already ahead on the guide route needs nothing
 _slot = L.execute('''
