@@ -119,20 +119,36 @@ PATCHES = [
     # no Journey section in the quest tracker
     ('UI/Tracker.lua', 'ns.Init(function()\n\t-- The shared column builds the section',
      'ns.Init(function()\n\tdo return end   -- NoobQuest: no Journey section in the quest tracker\n\t-- The shared column builds the section'),
-    # NoobQuest's own step markers and arrow (tools/make_media.py), looked up in our folder: ForeverCore's numbered
+    # NoobQuest's own arrow and objective icons (tools/make_media.py), looked up in our folder: ForeverCore's numbered
     # rings come from whichever ForeverCore copy is elected, which is ShortestPathForever's when it is installed, and
-    # the client's arrow atlas is the one it draws too
+    # the client's arrow atlas is the one it draws too. The icon in the arrow's centre (and on the stop pin and the
+    # compass) says what you do where it leads: NoobQuest's current step (NoobQuest.ArrowIcon, from its objective
+    # catalog), a corpse run's gravestone, or a wing on the leg to a flight master.
     ('UI/Art.lua', 'function ns.NumberFile(number)\n\treturn ForeverCore.Art.Marker(number)\nend\n',
-     'function ns.NumberFile(number)\n'
-     '\tif type(number) ~= "number" or number < 1 or number > 25 or number % 1 ~= 0 then   -- NoobQuest: own markers\n'
-     '\t\treturn nil\n'
+     '-- NoobQuest: the objective icon for where the arrow leads (Nav/media/Markers/<icon>)\n'
+     'local MARKERS = [[Interface\\AddOns\\NoobQuest\\Nav\\media\\Markers\\]]\n'
+     'function ns.NoobQuestMarker(stop, goal)\n'
+     '\tlocal icon\n'
+     '\tif (goal and goal.corpse) or (stop and stop.corpse) then\n'
+     '\t\ticon = "Corpse"\n'
+     '\telseif stop and stop.kind == "taxi" then\n'
+     '\t\ticon = "Flight"\n'
+     '\telse\n'
+     '\t\tlocal nq = rawget(_G, "NoobQuest")\n'
+     '\t\tlocal ok, got = pcall(function()\n'
+     '\t\t\treturn type(nq) == "table" and nq.ArrowIcon and nq.ArrowIcon()\n'
+     '\t\tend)\n'
+     '\t\ticon = ok and type(got) == "string" and got or nil\n'
      '\tend\n'
-     '\treturn [[Interface\\AddOns\\NoobQuest\\Nav\\media\\Markers\\]] .. number\n'
+     '\treturn MARKERS .. (icon or "Travel")\n'
      'end\n\n'
-     '-- NoobQuest: the marker for a target with no step number\n'
-     'ns.GOAL_MARKER_FILE = [[Interface\\AddOns\\NoobQuest\\Nav\\media\\Markers\\Goal]]\n'),
+     '-- NoobQuest: stop pins and the compass wear the same icon as the arrow (NoobQuest guides one stop at a time)\n'
+     'function ns.NumberFile(number)\n'
+     '\treturn ns.NoobQuestMarker()\n'
+     'end\n\n'
+     'ns.GOAL_MARKER_FILE = MARKERS .. "Travel"\n'),
     ('UI/Arrow.lua', 'local file = (stepEnd and ns.NumberFile(stepEnd.number)) or ForeverCore.Art.Diamond()\n',
-     'local file = (stepEnd and ns.NumberFile(stepEnd.number)) or ns.GOAL_MARKER_FILE\n'),
+     'local file = ns.NoobQuestMarker(stepEnd, destination)   -- NoobQuest: the objective icon\n'),
     ('UI/Arrow.lua', '\tframe.iconFile = ForeverCore.Art.Diamond()\n', '\tframe.iconFile = ns.GOAL_MARKER_FILE\n'),
     ('UI/Arrow.lua', '\tframe.Arrow:SetAtlas("Navigation-Tracked-Arrow", true)\n',
      '\tframe.Arrow:SetTexture([[Interface\\AddOns\\NoobQuest\\Nav\\media\\Arrow]])   -- NoobQuest: own arrow\n'

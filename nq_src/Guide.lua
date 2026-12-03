@@ -511,6 +511,42 @@ local function prefetch()
 	if started then prefetched = key end
 end
 
+-- The icon the navigation arrow wears for a step: what you do where it leads (Nav/media/Markers/<icon>, drawn by
+-- tools/make_media.py). An objective's comes from the catalog (Data/ObjIcons.lua: every objective and note sub-step,
+-- read and sorted by hand); the other step kinds have one each. Corpse runs and flight-master legs are the
+-- navigation's own (vendor patch in tools/vendor_spf.py).
+local STEP_ICON = {
+	[STEP.ACCEPT] = "Accept", [STEP.TURNIN] = "TurnIn", [STEP.FP] = "Flight", [STEP.FLY] = "Flight",
+	[STEP.SETHEARTH] = "Inn", [STEP.HEARTH] = "Inn", [STEP.GRIND] = "Kill", [STEP.BUY] = "Buy",
+	[STEP.DUNGEON] = "Cave", [STEP.GO] = "Cave",
+}
+function G.IconFor(s)
+	if not s then return nil end
+	if s[1] ~= STEP.OBJ then return STEP_ICON[s[1]] or "Travel" end
+	if type(s[17]) == "table" then return "Kill" end   -- reputation farm
+	local e = NQ.ObjIcon and NQ.ObjIcon[s[2]]
+	local note = s[16] ~= 0 and s[16] or nil   -- sub-step number (0 / nil: none)
+	if note then return e and e.n and e.n[note] or "Travel" end
+	local icon = e and e.o and e.o[s[15] or ""]
+	if icon then return icon end
+	-- not in the catalog (a quest added since): from what the objective's data says
+	local q = NQ.Q[s[2]]
+	for _, p in ipairs(q and q[F.OBJ] or {}) do
+		if p[12] == s[15] then
+			if (p[8] or 0) ~= 0 then return "Buy" end
+			if type(p[15]) == "table" and #p[15] > 0 then return "Gather" end
+			if p[14] == 1 then return "Kill" end
+			break
+		end
+	end
+	return "Travel"
+end
+
+-- read by the navigation's arrow (the vendored NoobQuestNav): the current step's icon
+function NQ.ArrowIcon()
+	return G.IconFor(G.steps[1])
+end
+
 -- lastNav is only set once the nav library took the destination: it refuses in combat, while it is still loading
 -- after login, on a taxi or in an instance. A refused one is sent again on the next refresh (every 2 s), so the
 -- arrow can no longer go missing until a /reload.

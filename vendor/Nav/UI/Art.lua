@@ -75,15 +75,30 @@ end
 -- the font.
 ---@param number integer?
 ---@return string?
-function ns.NumberFile(number)
-	if type(number) ~= "number" or number < 1 or number > 25 or number % 1 ~= 0 then   -- NoobQuest: own markers
-		return nil
+-- NoobQuest: the objective icon for where the arrow leads (Nav/media/Markers/<icon>)
+local MARKERS = [[Interface\AddOns\NoobQuest\Nav\media\Markers\]]
+function ns.NoobQuestMarker(stop, goal)
+	local icon
+	if (goal and goal.corpse) or (stop and stop.corpse) then
+		icon = "Corpse"
+	elseif stop and stop.kind == "taxi" then
+		icon = "Flight"
+	else
+		local nq = rawget(_G, "NoobQuest")
+		local ok, got = pcall(function()
+			return type(nq) == "table" and nq.ArrowIcon and nq.ArrowIcon()
+		end)
+		icon = ok and type(got) == "string" and got or nil
 	end
-	return [[Interface\AddOns\NoobQuest\Nav\media\Markers\]] .. number
+	return MARKERS .. (icon or "Travel")
 end
 
--- NoobQuest: the marker for a target with no step number
-ns.GOAL_MARKER_FILE = [[Interface\AddOns\NoobQuest\Nav\media\Markers\Goal]]
+-- NoobQuest: stop pins and the compass wear the same icon as the arrow (NoobQuest guides one stop at a time)
+function ns.NumberFile(number)
+	return ns.NoobQuestMarker()
+end
+
+ns.GOAL_MARKER_FILE = MARKERS .. "Travel"
 
 ---@type table<string, AtlasInfo|false>
 local infos = {}
