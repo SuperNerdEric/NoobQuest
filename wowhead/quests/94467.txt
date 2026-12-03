@@ -1,0 +1,39 @@
+# Quest 94467: Call of Fire
+https://www.wowhead.com/forever/quest=94467
+Quick facts: Level: 14 | Requires level 10 | Side: Alliance | Race: Dwarf | Class: Shaman | Start: Braldir Ashmantle | End: Brazier of the Dormant Flame | Not sharable | Difficulty: 10 12 17 21 | Added in patch 1.60.1
+Series: 1. Call of Fire 2. Call of Fire 3. Call of Fire 4. Call of Fire 5. Call of Fire
+
+## Quest text
+Defeat the Minor Manifestation of Fire, and place the Glowing Ember in the brazier atop the Shrine of Eternal Flame.
+Torch of the Dormant Flame (Provided) (1)
+Glowing Ember (1)
+
+## Map pins (wowhead)
+- Loch Modan [38]: start npc 257808 "Braldir Ashmantle" at 32,66 (2 spawns)
+- Loch Modan [38]: end object 61934 "Brazier of the Dormant Flame" at 31.9,64.5 (2 spawns)
+- Loch Modan [38]: sourcerequirement npc 5893 "Minor Manifestation of Fire" at 31.8,64.6 (2 spawns)
+- Durotar [14]: end object 61934 "Brazier of the Dormant Flame" at 38.9,58.2 (1 spawn)
+- Durotar [14]: sourcerequirement npc 5893 "Minor Manifestation of Fire" at 38.6,58.2 (2 spawns)
+
+## Description
+The fire sapta's ready, <name>. Now ye face the flame. Use it at the shrine, then climb to the peak. There, ye'll see the spirit--he'll not strike 'til ye do, but he'll know ye see him.
+Strike fast, lad. The longer ye wait, the stronger he burns. When he falls, take his glowing embers and place 'em in the brazier. Light the torch and earn the fire's favor.
+## Progress
+The brazier stands about a third your height, with charred inscriptions along its smooth metal rails. The metal shows no signs of wear from the weather, and the bowl seated at the top of it feels cool to the touch. 
+Blackrock Mountain looms in the distance, in clear view to honor from this sacred place.
+## Completion
+A white hot flame ignites within the bowl as you place the ember within. You can feel the magical effects of the sapta coursing through your body and the fire dances rhythmically before you.
+You place the top of the torch within the basin, and it immediately catches on fire. The smoke seems to drift towards the peak of the looming mountain.
+## Rewards
+You will receive:
+Torch of the Eternal Flame
+## Gains
+Upon completion of this quest you will gain:
+1,250 experience
+
+XP data: {"name": "Call of Fire", "level": 14, "reqlevel": 10, "xp": 1250, "mult": 1, "xpAtLevel": [14, 1250], "gain": 1250}
+
+## Comments (3)
+[+1] 2026-09-25 uhbeta: Its up past the quest giver.  Use the glowing ember from your inventory.
+[+1] 2026-09-27 Kimeera: Go further op the mountain, past the quest giver. Then use Fire Sapta in your inventory and kill the fire elemental and loot it. After that you can interact with the shrine and complete the quest.
+[+8] 2026-11-06 Shanody: You will get a Fire Sapta flask to drink to see the Fire elementals up top. This item is not tagged as a quest item however, so look through the regular junk in your bags.

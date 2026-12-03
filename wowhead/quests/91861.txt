@@ -1,0 +1,30 @@
+# Quest 91861: Into Fenris Keep
+https://www.wowhead.com/forever/quest=91861
+Quick facts: Level: 22 | Requires level 18 | Side: Horde | Race: Undead | Class: Paladin | Start: Charred Remains | End: Lumina Windsinger | Not sharable | Difficulty: 18 20 25 29 | Added in patch 1.60.1
+Series: 1. Diplomatic Incident 2. A Curious Pair 3. A Grim Fate 4. Into Fenris Keep 5. Lumina Windsinger 6. The Windshaper's Wrath 7. The Debt 8. A Moon-Kissed Blade 9. An Underrated Talent 10. Ott's Masterwork 11. The Moonsilver Blade
+
+## Quest text
+Investigate Fenris Keep to the north and attempt to locate the missing member of the Earthen Ring party.
+
+## Map pins (wowhead)
+- Silverpine Forest [130]: start object 566037 "Charred Remains" at 65,34.2 (2 spawns)
+- Silverpine Forest [130]: end npc 248755 "Lumina Windsinger" at 65.7,27.4 (10 spawns)
+
+## Description
+<The fact that you found only one body is a hopeful sign. Perhaps the High Elf that Trevan and Hadrec described is still alive somewhere deeper inside the nearby fortress?>
+## Completion
+You are one of the Forsaken, yes? Can you help free me? 
+Time is short for me, I am afraid. Please hurry!
+## Gains
+Upon completion of this quest you will gain:
+440 experience
+
+XP data: {"name": "Into Fenris Keep", "level": 22, "reqlevel": 18, "xp": 435, "mult": 1, "xpAtLevel": [22, 435], "gain": 440}
+
+## Comments (2)
+[+6] 2026-09-22 Visceron: The Blood Elf member is located in the basement of the Fenris Isle Castle. He will be in a cage and gives you the quest to kill Gnolls to get the key:
+  
+  [quest=91862 domain=forever]
+    > [+1] 2026-11-18 hotpotpie: If [npc=248755] isn't in the cage, someone is likely doing the escort quest [quest=96204]. She will return once the escort quest is complete
+    > [+2] 2026-11-18 Righteousimp: That's f'n Stupid
+[+1] 2026-11-18 drdoomt3: There is no one in the cage... at all.

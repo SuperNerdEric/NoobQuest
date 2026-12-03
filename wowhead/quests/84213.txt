@@ -1,0 +1,92 @@
+# Quest 84213: Rift Away
+https://www.wowhead.com/forever/quest=84213
+Quick facts: Level: 62 | Requires level 58 | Type: Elite | Side: Both | Start: Sebastian Jurgens | End: Mech Arm | Not sharable | Difficulty: 58 60 65 74 | Added in patch 1.60.1
+
+## Quest text
+Use the Distant Communication Device to send the signal to Jurgens at either Tirisfal Glades or Westfall
+Then, assist him in demonstrating the capabilities of his elecro transmitter.
+Demo the technology (1)
+Distant Communication Device (Provided) (1)
+
+## Map pins (wowhead)
+- Westfall [40]: end object 459259 "Mech Arm" at 53.1,40 (16 spawns)
+- Westfall [40]: requirement npc 212252 "Harvest Golem V000-A" at 53,47.5 (40 spawns)
+- Tirisfal Glades [85]: end object 459259 "Mech Arm" at 52.4,57.7 (13 spawns)
+- Tirisfal Glades [85]: requirement npc 212252 "Harvest Golem V000-A" at 53.1,56.6 (14 spawns)
+- Stormwind City [1519]: end object 459259 "Mech Arm" at 55.8,62 (1 spawn)
+- Undercity [1497]: requirement npc 212252 "Harvest Golem V000-A" at 31.9,12.1 (2 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+Join me in this historic experiment and witness the wonders of my invention! I've calculated two locations with suitable geothermic bioflux energy. With manual-auto-locking phasers, I'm ready to send us to the coordinates within compatible regions.
+Once you're at compatible coordinates, use this remote transponder to send the signal to me. I'll configure the warp transmitter to fold the space between here, and there.
+What I'm saying is, I'll meet you there when you say you're ready!
+## Progress
+Otherwordly technology?
+## Completion
+Jurgens has gone missing in the chaos. You see a shimmering wafer within a cylindrical crystal container. Inside are the smashed-up remains of interior workings of the golem. You reach inside, unfasten wires from the housing, and open it.
+## Rewards
+You will receive:
+Sun Shades
+Premonition and Combat Foresight
+## Gains
+Upon completion of this quest you will gain:
+200 reputation with Undercity
+200 reputation with Stormwind
+200 reputation with Orgrimmar
+200 reputation with Ironforge
+
+XP data: {"name": "Rift Away", "level": 62, "reqlevel": 58, "xp": 10550, "mult": 1, "xpAtLevel": [62, 10550]}
+
+## Comments (13)
+[-1] 2026-11-15 Badash: Confirmed it's in Forever, I've killed the golem in Westfall with the help and an Alliance shaman, now what ?
+  
+  It dropped [item=243177 domain=forever]
+[+4] 2026-11-16 Cronium: Not sure how to do this quest as a mage, there doesn't seem to be a spell to interrupt etc to remove his shield.
+[+1] 2026-11-20 deadjames: I've used the item in Westfall and only some RP happened with the doctor and SI7 agents disappearing. A second time the golem appeared but no idea how to do it. Tried to kite it to stormwind for the guards to help me, but got stuck halfway in Elwynn. 
+  
+  Used it 3 more times after and it's same as the first, the NPCs spawn, have some dialogue and disappear.
+    > [+0] 2026-11-30 Murre95: The machine that spawns next to undead "doctor"(?) has a clickable part which opens some hatch, you can then use that thing which seemed to spawn the golem the second time I tried this. Had 3 other people try it inbetween my attempts and it seems like it was the critical step. Some people claimed it had a cooldown though, so if he's spawned recently or is still alive (for example, being kited far away out of sight), I believe it won't spawn regardless.
+[+4] 2026-11-20 Rindera: To deal with the golem's massive shield, Interrupt [spell=459197] and [spell=459200]. If he does get shielded, wait for him to use [spell=459198], this spends a stack of the shield.
+  When he gets several stacks of increased armor, move him around to get rid of them.
+  Then just kill the boss but be careful of his [spell=459498] which buffs his damage and makes him cleave in front.
+  
+  The golem dropped the [item=243177] (which is a key for some reason), and the quest rewarded me the unwearable [item=208424] [s]and unusable [item=246778][/s] xD Time to figure out what is this all for.
+  
+  On the side note, this is not a warrior-exclusive quest, i did it as a hunter.
+  
+  Edit: After doing a bit of search on the tome, it might have been just a leftover from a different quest, sorry for the confusion.
+    > [+1] 2026-11-21 etomu: I got the Sun Shades, but not the tome.
+    > [+0] 2026-11-22 Andwhat: Did you guys get the shades added to your transmog?
+    > [-2] 2026-11-23 00190349124: no, cant even sell it to gain the transmog because no vendors want it
+[+1] 2026-11-22 GrumpyNPC: Completed this on my mage with the help of like 50 low level toons that were questing in westfall, which was kind of epic. I would not have been able to do this on my own because of how frequent he cast the shield stack and how long my interrupt cooldown is. In the end I looted the toy, but did not see any turn in option, so now my quest is complete but got no way to turn it in,[s] except maybe killing him again, which is not something i'm keen on doing any time soon because of how annoying it was to do it the first time.[/s] (EDIT: cant re-summon either)
+    > [+0] 2026-11-23 zingar: how did you tank him? he 3 shots my pet that tanks level 60 elites just fine. did the NPCs help?
+    > [+3] 2026-11-24 GrumpyNPC: npcs didnt help, but there were a lot of people in the area who thought it was a world boss and wanted in on the fun. Mostly low level, but there was one pally who tanked it for a bit until they got destroyed. No one was officially tanking it, people were just spamming interrupts as he ran from one victim to the next. He did drop the toy for everyone tho we were not in a group
+    > [+0] 2026-11-29 Zooka128: You can kite him basically infinitely on a mage, issue is the interrupts. He casts more than you have your counterspell off cooldown, so you 100% need at least one other person who can kick, otherwise he gets millions of HP shield.
+[+1] 2026-11-23 Fermander: FYI: If you're Alliance and try doing this in Tirisfal Glades, it won't work.  I imagine the same is true for Horde in Westfall.
+[-1] 2026-11-23 absonom: My group found this note helpful from the mob page:
+  1st phase with the shield up, interrupt 5 times to remove it.
+  2nd phase kite him to get him to shed his armor.
+  3rd phase disarm him during whirlwind or just zug.
+  
+  I was rewarded a box containing a couple potions, a scroll, and the Sun Shades. I did not get the tome - I think it might be Horde only.
+  An Ingenious Toy was lootable off the ground by everybody in the vicinity, whether they were in our group or not.
+[+1] 2026-11-24 TRSickler: I got teleported in, the golem disappeared. Used the item, got some RP then nothing happened. Do I have to swim all the way back to the quest guy in Tanaris again? I only have one more swim speed potion.
+    > [+4] 2026-11-25 h3LLguN: You can buy more Guided Buoyancy Accelerant from Rix Xizzix in Booty Bay.
+[+1] 2026-11-27 Zooka128: Did this but the mech arm didn't spawn to hand in the quest...?
+  
+  Tried respawning the guy with the communication device, waited by the mech corpse, no mech arm spawned anywhere in Westfall. Went all the way back to South Sea just to check if the hand in way there but nope.
+  
+  Got the quest completion etc. but can't actually hand it in...
+    > [+0] 2026-11-27 zingar: unrelated but how are you gathering people to beat it?
+    > [+2] 2026-11-29 Zooka128: Literally just happened to have a load of people wondering through Westfall, ended up with like 30+ low-high levels all just joined in
+[+1] 2026-11-29 Thermanshs: the rewards are bugged. The glasses require Astral Perfect Victory buff which is non-existent here and the Ingenious Toy gets added to your Keyring standing there doing nothing. I already reported that situation. Final rewards worthless. I also took a bag with consumables tho
+[+1] 2026-11-29 Rippy8787: westfall 53.4, 40.1 
+  coordinates for where i was able to click the remote to summon the guy in westfall
+  just saving here for when i actually find other people to do this with
+    > [+0] 2026-11-29 Eranta: im also stuck as none of my friends are high enough level to help. wanna group up and we go together?
+    > [+0] 2026-12-01 zingar: im in US servers horde side add Zingar 1217 i need it too
+[+1] 2026-11-30 SamuDabu: If you are too slow killing it (like we were), this message will pop from the Harvest Golem:
+  
+  Harvest Golem V000-A yells: Received [RECALL] request - dimensionally coalescing in 1 minute.
+[+3] 2026-11-30 Cheminova: I tried to kite him into stormwind, but he wont follow past entering elwynn forest.

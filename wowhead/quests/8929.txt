@@ -1,0 +1,68 @@
+# Quest 8929: In Search of Anthion
+https://www.wowhead.com/forever/quest=8929
+Quick facts: Level: 60 | Requires level 58 | Side: Alliance | Start: Deliana | Start:Deliana | End: Anthion Harmon | Not sharable | Difficulty: 58 63 72 | Added in patch 1.13.5 "The Gates of Ahn'Qiraj"
+Series: 1. Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation 2. In Search of Anthion In Search of Anthion 3. Dead Man's Plea 4. Proof of Life 5. Anthion's Strange Request 6. Anthion's Old Friend 7. Falrin's Vendetta 8. The Instigator's Enchantment
+Requires: Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation Just Compensation
+
+## Quest text
+Use the Extra-Dimensional Ghost Revealer at the entrance to Stratholme and speak with the ghost of Anthion Harmon.
+Provided item: 
+Extra-Dimensional Ghost Revealer (1)
+
+## Map pins (wowhead)
+- Ironforge [1537]: start npc 16013 "Deliana" at 43.4,52.2 (5 spawns)
+- Ironforge [1537]: start npc 230319 "Deliana" at 43.4,51.4 (7 spawns)
+- Eastern Plaguelands [139]: end npc 16016 "Anthion Harmon" at 26,11.6 (2 spawns)
+
+## Description
+Well, nothing left for us to do but try out the goblin's invention. Word has it that Anthion was mowed down by the undead legions of Stratholme as he tried to enter its gates.
+Try using the device there and find out whatever Anthion knew.
+## Completion
+Deliana had you contact me? I'll do my best to help you, but first I must ask a great favor of you.
+## Rewards
+You will receive:
+1 98
+## Gains
+Upon completion of this quest you will gain:
+6,600 experience
+
+XP data: {"name": "In Search of Anthion", "level": 60, "reqlevel": 58, "xp": 6600, "mult": 1, "xpAtLevel": [60, 6600], "gain": 6600}
+
+## Comments (12)
+[+0] 2006-12-13 8825: I just did the followup in a group with 5 casters, 3 mages, a warlock and a priest. We absolutely ripped through the mobs, we wiped once because of an unfortunate pull and still made it to the baron with a good 2 mins to spare. 
+  
+  I've never seen the baron die so quickly :)
+    > [+3] 2007-05-20 mashby: This comment is in reference to the NEXT step in the quest chain - Dead Man's Plea (https://www.wowhead.com/forever/quest=8945) - and not this one.
+[+14] 2007-05-20 mashby: All you have to do is get to the Summoning stone at Stratholme and right click the "Extra-Dimensional Ghost Revealer". Doing that will allow you to see Anthion Harmon and take you to the next step of the quest.
+  
+  Stratholme is in the North West corner of Eastern Plaugelands, roughly 30,16
+[-2] 2006-05-05 Thottbot: Its 55.18
+[+3] 2006-05-05 Thottbot: Anthion can be found at the entrance to Strat Live. At loc 31,17
+[+0] 2006-05-05 Thottbot: could someone take the 30 seconds and actually post the spot? Those number cord. dont work for soo many of us. 
+  Thank you.
+    > [+11] 2006-07-17 Thottbot: Just cut and paste the following two lines into a macro:
+    >   
+    >   [ul]
+    >     [li]/script px,py=GetPlayerMapPosition("player")
+    >   [/li]
+    >     [li]/script DEFAULT_CHAT_FRAME:AddMessage(format(" [%s] %d,%d",GetZoneText(),(px*100),(py*100)));
+    >   [/li]
+    >   [/ul]
+    >   
+    >   Only thing to know is that if the macro returns 0,0 for coordinates just pop up your map and return. That'll reset it.
+    > [+1] 2006-07-17 Thottbot: good man
+    > [-2] 2006-07-17 Thottbot: i think that so many of us should stop being lazy and do themselves a favor and download a freaking add-on that takes 10seconds and use coords. it's ez 2 do, and save u time, AND ppl wont have to bother w/ anything other than coords. its much more efficient. do it, do it.
+    > [-2] 2006-09-28 Thottbot: Some people would say that being lazy is posting two sets of numbers instead of an actual visual of where the target is.
+    >   
+    >   But they'd have to be crazy to think that, ...
+[+11] 2006-05-05 Thottbot: The guys is right in front of the main entrance to Stratholme (that's the upper left corner of EP).
+  
+  Just stand on the brigde outside.. push you little widget, and you will be able to see the NPC.
+[+4] 2006-07-17 Thottbot: Yeah, guys, it's real simple. Just stand on the bridge in front that's before the main entrance of Stratholme. Click your [Extra-Dimensional Ghost Revealer] and you'll see the guy standing ahead of you with a golden question mark above his head... easy.
+[+2] 2006-08-23 Thottbot: How do I get a Extra-Dimensional Ghost Revealer. I can't find where the quest starts to receive it can someone pls help.
+[+2] 2006-12-10 Thottbot: He is in front of the meeting Stone to Strat
+[+1] 2006-12-30 Allakhazam: Anthion should be about 15 feet in front of the meeting stone for Strat. After you pop the quest trinket, you have 10 min to find him - it's pretty easy.
+[+1] 2006-05-21 Allakhazam: This section doesnt tell you where it leads onto! 
+  
+  [quest=8945] is the infamous 45 minute baron run everyone shouts about in city chat.
+[+2] 2006-10-15 Allakhazam: As a 60 lock that is busy with my Dreadmist Armour this quest is done after you have done the wrists and belt and gloves parts of the quest. So it's not Priest exclusive.

@@ -1,0 +1,58 @@
+# Quest 95428: Clugfist's Decree
+https://www.wowhead.com/forever/quest=95428
+Quick facts: Level: 41 | Requires level 36 | Side: Horde | Start: Clugfist | End: Krom'rosh | Sharable | Difficulty: 36 37 39 44 51 | Added in patch 1.60.1
+Series: 1. Twilight Missives 2. Digging for Answers 3. The Purple Ones 4. The Purple Ones Sickening Lights 5. Twilight No More! 6. Spread the Word 7. Land of Giants 8. Might Makes Right Unworthy Champion 9. Clugfist's Decree 10. The Wayward Warrior 11. Rumblings of Discontent 12. Rise Up! 13. Death to the Executioner
+
+## Quest text
+Report to Krom'rosh in Rog'mar.
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 255829 "Clugfist" at 64.4,14.8 (2 spawns)
+- Riverglades [16591]: end npc 256418 "Krom'rosh" at 59.4,45.6 (2 spawns)
+
+## Description
+Little <race> smash Twilight good. Maybe your Horde stronger than Clugfist think.
+You free to stay in Bolder'ok. For now.
+Tell other tinies we spill blood again soon.
+## Completion
+An ogre uprising? And so soon after their own battle for freedom from the Twilight's Hammer? These warriors have nearly as bloody a history as our own. They will make for powerful allies if we can continue to gain their trust.
+You've done well, <name>. I suspect this is only the beginning of our dealings with the Bolder'ok clan.
+## Gains
+Upon completion of this quest you will gain:
+330 experience
+
+XP data: {"name": "Clugfist's Decree", "level": 41, "reqlevel": 36, "xp": 330, "mult": 1, "xpAtLevel": [41, 330], "gain": 330}
+
+## Comments (2)
+[+2] 2026-11-09 Brandodm16: This is a pre req for a Krol'dok Stronghold quest. I'm Level 44 and Clugfist does not offer a quest. Still un sure what pre reqs are required for this quest.
+    > [+5] 2026-11-10 Synch: The NPC won't interact with you until you complete a previous chain of quests in the main town, Rog'mar. Not sure if you need to complete all of them, but you definitely need at least the ones offered by [url=https://www.wowhead.com/forever/npc=256418/kromrosh]Krom'rosh[/url]. Once you do, another a new quest chain offered by an Orc Mage inside a hut in town will unlock, asking you to kill a bunch of the cultists in the zone. Then this finally unlocks the quest chains from the ogre Clugfist which will lead to the dungeon quests.
+    > [-1] 2026-11-10 Streifenkarl: I have the same issue. No quests (not a single one) for the new dungeon are available for me. I have done most of the quests in this area. Only one Twilight elite quest is missing.
+    > [+0] 2026-11-11 Incinerated: Ive done every quest in the zone and cant start the new ogre quests
+    > [+29] 2026-11-11 Dethsesh: Okay I figured this out, you need to finish the quests in the cave. [quest=94727] is the start and then it ends with [quest=95427] Once you finish that quest you get sent back to Rog Mar and then you'll get a quest called [quest=95420] to go up north to Bolderoc and Chugg will have quests for you.
+    > [+2] 2026-11-14 HrdScp: Dethsesh's comment is correct but doesn't actually tell you how to get this quest. After Land of Giants you get Might Makes Right and Unworthy Champion from Clugfist. Complete these and you finally unlock Clugfist's Decree.
+[+11] 2026-11-16 Latil: There are 4 quests for dungeon [zone=16842]: [quest=94975], [quest=94968], [quest=94972], and  [quest=94974].
+  
+  To get [quest=94974]: first you need to loot [item=267137] from [npc=259256]. This gives you: [quest=94973] which leads to [quest=94974]. To get to  [npc=259256], you need to follow the road to notheast from boss [npc=259281]. Write /tar Tunk and you will see him.
+  To complete [quest=94974], you need 4x[item=4304] and 12x[item=3575] in your inventory beforehand.
+  
+  Other 3 quests needs a quest chain:
+  [i][small](I experienced them as a one big single questline)[/small][/i]
+  
+  [ol]
+  [li] [quest=93786] and [quest=93787][/li]
+  [li] [quest=94483][/li]
+  [li] [quest=94672] and [quest=94680][/li]
+  [li] [quest=94727][/li]
+  [li] [quest=95417] and [quest=95602][/li]
+  [li]  [quest=95427][/li]
+  [li]  [quest=95420][/li]
+  [li] [quest=95425] and [quest=95424][/li]
+  [li] [quest=95428][/li]
+  
+  [li]  [quest=94744][/li]
+  [li] [quest=94745], [quest=94748], and [quest=95431] (no need for [quest=95432])[/li]
+  [li] [quest=94768][/li]
+  [li] Accept [quest=94975] (dungeon quest), and [quest=95278][/li]
+  
+  [li]Turn in [quest=95278] to get dungeon quests [quest=94968] from the same NPC, and  [quest=94972] from [npc=256710] (NPC inside the building)[/li]
+  [/ol]

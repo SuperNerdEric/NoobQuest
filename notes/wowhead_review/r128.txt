@@ -1,0 +1,45 @@
+# Batch 128 reviewed: 25 quests
+Q 6481 | Wowhead Forever quest 6481 comments (Thottbot, Storms, Bemoosed)
+V 61,92 | Enter the northwest cave | for=#1
+U #1 | 16603
+H #1 | Kill guards first, use crystal
+# note: cave entrance 61,92 is the north-western of two caves in Boulderslide Ravine; take the right fork inside to the back lake and the floating crystal on the island.
+
+Q 6523 | Wowhead Forever quest 6523 comments (Ormriss, amputec, MisterBuggie)
+E
+# note: three Grimtotem ambushers spawn when Kaya reaches the ruined camp; pull them off her. She then walks a few steps and the quest completes.
+
+Q 6542 | Wowhead Forever quest 6542 comments (Thottbot)
+T Upstairs in the right tower
+
+Q 79975 | Wowhead Forever quest 79975 comments (degre, Sifhyr, Oyvey)
+A On ledge below the dam camp
+V @Hillsbrad Foothills 87.5,47.7 | Climb wrecked wagon onto wall | for=turnin
+# note: turn-in is on Thoradin's Wall between Hillsbrad and Arathi; jump up the broken wagon at the wall (cylinder, plank, wagon, ladder), then the rocks on the right.
+
+Q 79980 | Wowhead Forever quest 79980 comments (Onsokomaru, Mypciscraze)
+T Jump down the cliff from camp
+
+Q 97446 | Wowhead Forever quest 97446 packet (page lists each kodo as 1 to inspect)
+S 46.2,59.8 1 | Inspect all four riding kodos | t=Grey Riding Kodo;Brown Riding Kodo;White Riding Kodo;Lavender Riding Kodo | f
+
+Q 97538 | Wowhead Forever quest 97538 comments (Skitball)
+H #1 | Underwater at the lake bottom
+
+Q 336 | Wowhead Forever quest 336 comments (Goldving, Thottbot)
+T Inside Stormwind Keep, first hall right
+
+Q 345 | Wowhead Forever quest 345 comments (Thottbot)
+# note: data puts Foreman Oslow at Redridge 27.05,48.64 but the Wowhead pin and comments say 32.2,48.6; check (same for quest 347 giver).
+
+Q 347 | Wowhead Forever quest 347 comments (Thottbot, Teunis, Aloradus)
+V @Redridge Mountains 20,28 | Enter Rethban Caverns | for=#1
+# note: comments give the cave entrance as 20,28 (most) or 15.4,27.9 (one Forever comment). Path starts behind Lakeshire, stay left past the gnoll camp. Only Drudgers drop the ore; tin and copper veins in the cave also give it.
+
+Q 350 | Wowhead Forever quest 350 comments (Thottbot, Allakhazam, Mypciscraze)
+A Second floor of the SI:7 building
+T Upstairs in the cheese shop
+
+Q 353 | Wowhead Forever quest 353 comments (Allakhazam, Thottbot)
+T Top floor of Algaz Station
+# DONE

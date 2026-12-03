@@ -1,0 +1,92 @@
+# Quest 8665: Genesis Boots
+https://www.wowhead.com/forever/quest=8665
+Quick facts: Level: 60 | Requires level 60 | Type: Raid | Side: Both | Class: Druid | Start: Kandrostrasz | End: Kandrostrasz | Repeatable | Sharable | Difficulty: 60 63 72 | Added in patch 1.13.5 "The Gates of Ahn'Qiraj"
+
+## Quest text
+Bring the Qiraji Bindings of Dominance, 2 Idols of Rebirth, 5 Stone Scarabs and 5 Silver Scarabs to Kandrostrasz in Ahn'Qiraj. This quest also requires Neutral faction with the Brood of Nozdormu.
+Qiraji Bindings of Dominance (1)
+2
+Idol of Rebirth (2)
+5
+Stone Scarab (5)
+5
+Silver Scarab (5)
+
+## Map pins (wowhead)
+- Ahn'Qiraj [3428]: start npc 15503 "Kandrostrasz" at ?,? (0 spawns)
+- Ahn'Qiraj [3428]: end npc 15503 "Kandrostrasz" at ?,? (0 spawns)
+- Ahn'Qiraj [3428]: sourcerequirement npc 15299 "Viscidus" at ?,? (0 spawns)
+- Ahn'Qiraj [3428]: sourcerequirement npc 15503 "Kandrostrasz" at ?,? (0 spawns)
+- Ahn'Qiraj [3428]: sourcerequirement npc 15509 "Princess Huhuran" at ?,? (0 spawns)
+- Silithus [1377]: sourcerequirement npc 15184 "Cenarion Hold Infantry" at 51.6,37.8 (15 spawns)
+- Silithus [1377]: sourcerequirement npc 15500 "Keyl Swiftclaw" at 51.8,39.4 (1 spawn)
+- (wowhead: 2 objective(s) not mapped)
+
+## Description
+Qiraji magic is strong and ancient. The most powerful qiraji wield items of such might, they'd give pause even to a dragon.
+Bring me the qiraji bindings of dominance and other minor components by and I'll create a set of powerful boots for you.
+You will find them useful in the fight against the enemy.
+## Progress
+You've acquired the items I requested, <name>?
+## Completion
+You've done well, <name>. You've proven you're no ordinary mortal.
+I give you these with the confidence they'll aid you in crushing the vile qiraji.
+## Rewards
+You will receive:
+3 96
+Genesis Boots
+## Gains
+Upon completion of this quest you will gain:
+6,600 experience
+200 reputation with Brood of Nozdormu
+
+XP data: {"name": "Genesis Boots", "level": 60, "reqlevel": 60, "xp": 6600, "mult": 1, "xpAtLevel": [60, 6600], "gain": 6600}
+
+## Comments (2)
+[-1] 2006-05-28 Allakhazam: any druid who has 3 pieces confirm whether the feral armor multiplier works on this set bonus?
+    > [+0] 2006-08-30 Allakhazam: I can't confirm it. I can however say that it -does- work on the +200 armour from Tier0, so.. why not on this one? :)
+[+3] 2020-08-25 Rothia: [b]HOW TO AQUIRE: TIER 2.5 FEET[/b]
+  
+  [ol]
+  [li]Gain Neutral reputation status with The [faction=910].[/li]
+  [li]Accept your class quest from [npc=15503] inside The Temple [zone=3428] (AQ40). He's located in a side room just beyond [npc=15263].[/li]
+  [li]Kill [npc=15299] / [npc=15509] and loot the Qiraji token: [item=20932].[/li]
+  [li]Collect the right amount/type of Idols and Scarabs needed, either buy them from the auction house or loot from trash / [object=180690]s.[/li]
+  [li]Complete the quest![/li]
+  [/ol]
+  
+  [class=2] [quest=8655] | [item=21388]
+  [ul]
+  [li]1 x [item=20932][/li]
+  [li]2 x [item=20877][/li]
+  [li]5 x [item=20861][/li]
+  [li]5 x [item=20863][/li]
+  [/ul]
+  [class=9] [quest=8660] | [item=21338]
+  [ul]
+  [li]1 x [item=20932][/li]
+  [li]2 x [item=20875][/li]
+  [li]5 x [item=20863][/li]
+  [li]5 x [item=20865][/li]
+  [/ul]
+  [class=8] [quest=8634] | [item=21344]
+  [ul]
+  [li]1 x [item=20932][/li]
+  [li]2 x [item=20874][/li]
+  [li]5 x [item=20860][/li]
+  [li]5 x [item=20862][/li]
+  [/ul]
+  [class=11] [quest=8665] | [item=21355]
+  [ul]
+  [li]1 x [item=20932][/li]
+  [li]2 x [item=20878][/li]
+  [li]5 x [item=20858][/li]
+  [li]5 x [item=20860][/li]
+  [/ul]
+  [class=7] [quest=8621] | [item=21373]
+  [ul]
+  [li]1 x [item=20932][/li]
+  [li]2 x [item=20877][/li]
+  [li]5 x [item=20861][/li]
+  [li]5 x [item=20863][/li]
+  [/ul]

@@ -84,6 +84,164 @@ def parse(path):
     return notes, unsolved, tags
 
 
+# ---- the hand review of every quest against its Wowhead Forever page: notes/wowhead_review/r###.txt (format in
+# notes/wowhead_review/README.md). Each block amends the quest's note entry (or makes one): S lines replace its steps,
+# V its waypoints, H/U per data objective (by number, 1-based in the quest's objective list), A/T the accept / turn-in
+# text, E marks an escort (P its path), D dies on purpose.
+def _xy(head, where):
+    """['@Zone', 'Name', '12.3,45.6', ...] -> (uiMap or None, x, y, rest tokens)"""
+    umap, k = None, 0
+    if head and head[0].startswith('@'):
+        name = []
+        while k < len(head) and not re.match(r'^-?[\d.]+,-?[\d.]+$', head[k]): name.append(head[k].lstrip('@')); k += 1
+        nm = ' '.join(name)
+        umap = int(nm) if nm.isdigit() else ZN.get(nm.lower())
+        if umap is None:
+            nm2 = re.sub(r'^the ', '', nm.lower())
+            umap = next((v for n, v in ZN.items() if re.sub(r'^the ', '', n) == nm2), None)
+        assert umap is not None, (where, 'unknown zone', nm)
+    m = re.match(r'^(-?[\d.]+),(-?[\d.]+)$', head[k]) if k < len(head) else None
+    assert m, (where, 'no x,y', head)
+    return umap, float(m.group(1)), float(m.group(2)), head[k + 1:]
+
+
+def _objref(ref, q, where):
+    """'#2' or an objective name -> 1-based objective number"""
+    ref = ref.strip()
+    if ref.startswith('#'):
+        i = int(ref[1:].split()[0])
+        assert 1 <= i <= len(q['objectives']), (where, 'no objective', ref)
+        return i
+    for i, o in enumerate(q['objectives'], 1):
+        if (o.get('name') or o.get('text') or '').lower() == ref.lower(): return i
+    raise AssertionError((where, 'no objective named', ref))
+
+
+def parse_review(path):
+    blocks, cur = [], None
+    for n, line in enumerate(open(path, encoding='utf-8'), 1):
+        line = line.rstrip()
+        if not line.strip() or line.lstrip().startswith('#'): continue
+        tag, rest = line[0], line[1:].strip()
+        where = f'{os.path.basename(path)}:{n}'
+        try:
+            if tag == 'Q':
+                parts = [p.strip() for p in rest.split('|', 1)]
+                cur = {'ids': [int(x) for x in parts[0].replace(' ', '').split(',')],
+                       'source': parts[1] if len(parts) > 1 else 'Wowhead Forever comments', 'where': where}
+                blocks.append(cur)
+                continue
+            assert cur, (where, 'line before any Q')
+            q = next((DB[i] for i in cur['ids'] if i in DB), None)
+            assert q, (where, 'quest not in questdb', cur['ids'])
+            parts = [p.strip() for p in rest.split('|')]
+            if tag == 'S':
+                umap, x, y, more = _xy(parts[0].split(), where)
+                st = {'text': parts[1], 'uiMap': umap, 'x': x, 'y': y, 'minutes': float(more[0]) if more else 1}
+                for p in parts[2:]:
+                    if p.startswith('t='): st['target'] = p[2:]
+                    elif p.startswith('item='): st['haveItem'] = int(p[5:])
+                    elif p.startswith('obj='):
+                        o = p[4:]
+                        st['objName'] = q['objectives'][_objref(o, q, where) - 1].get('name') or o if o.startswith('#') else o
+                    elif p.startswith('use='): st['useItem'] = int(p[4:])
+                    elif p.startswith('rep='):   # the data objective(s) this step stands in for, when obj= is the client's wording
+                        st.setdefault('_rep', []).extend(q['objectives'][_objref(r, q, where) - 1].get('name') or '' for r in p[4:].split(';') if r.strip())
+                    elif p == 'f': st['friendly'] = True
+                    elif p: raise AssertionError((where, 'unknown S field', p))
+                assert len(st['text'].split()) <= 14, (where, 'step text too long', st['text'])
+                cur.setdefault('steps', []).append(st)
+            elif tag == 'V':
+                umap, x, y, _ = _xy(parts[0].split(), where)
+                w = {'text': parts[1], 'uiMap': umap, 'x': x, 'y': y}
+                kinds, only = [], []
+                for p in parts[2:]:
+                    if p.startswith('for='):
+                        # several at once ('accept;turnin', 'accept;#2'): one waypoint per list. 'obj' = every objective;
+                        # '#2' data objective 2, 'S1' the quest's first note step = only those objectives
+                        for r in p[4:].split(';'):
+                            r = r.strip()
+                            if r.lower() in ('obj', 'accept', 'turnin'): kinds.append(r.lower())
+                            elif re.match(r'^[Ss]\d+$', r): only.append('S' + r[1:])
+                            elif r: only.append('#' + str(_objref(r, q, where)))
+                    elif p: raise AssertionError((where, 'unknown V field', p))
+                assert len(w['text'].split()) <= 8, (where, 'go text too long', w['text'])
+                if only and 'obj' not in kinds: kinds.append('obj')
+                for k in kinds or ['obj']:
+                    w2 = dict(w)
+                    if k != 'obj': w2['for'] = k
+                    elif only: w2['only'] = only
+                    cur.setdefault('via', []).append(w2)
+            elif tag == 'R': cur['viaLeash'] = int(float(rest.split()[0]))
+            elif tag == 'H':
+                cur.setdefault('hints', {})[str(_objref(parts[0], q, where))] = parts[1]
+            elif tag == 'U':
+                cur.setdefault('objUse', {})[str(_objref(parts[0], q, where))] = int(parts[1].split()[0])
+            elif tag == 'A': cur['accept'] = rest
+            elif tag == 'T': cur['turnin'] = rest
+            elif tag == 'E':
+                cur['escort'] = True
+                if parts[0].lower() == 'no': cur['escort'] = False
+                elif len(parts) > 1 and parts[1]:
+                    cur['escort'] = [_objref(r, q, where) for r in parts[1].split(';') if r.strip()]
+            elif tag == 'P':
+                umap, x, y, _ = _xy(parts[0].split(), where)
+                cur.setdefault('escortPath', []).append({'uiMap': umap, 'x': x, 'y': y})
+            elif tag == 'D': cur['diesOnPurpose'] = True
+            else: raise AssertionError((where, 'bad line', line))
+        except (AssertionError, ValueError, IndexError) as e:
+            REVIEW_ERRORS.append(f'{where}: {e}: {line}')
+    return blocks
+
+
+REVIEW_ERRORS = []
+
+
+def apply_reviews(out):
+    files = sorted(glob.glob(os.path.join(ROOT, 'notes', 'wowhead_review', 'r[0-9]*.txt')))
+    keyof = {}
+    for key, n in out.items():
+        if key.startswith('_') or n.get('match'): continue
+        for i in key.split(','): keyof[int(i)] = key
+    count = 0
+    for f in files:
+        for b in parse_review(f):
+            ids = b['ids']
+            q = next((DB[i] for i in ids if i in DB), None)
+            if not q: continue
+            dm = defmap(q)
+            for st in (b.get('steps') or []) + (b.get('via') or []) + (b.get('escortPath') or []):
+                if st['uiMap'] is None:
+                    if not dm: REVIEW_ERRORS.append(f"{b['where']}: no default map; give @zone"); continue
+                    st['uiMap'] = dm
+            olds = {keyof[i] for i in ids if i in keyof}
+            key = next((k for k in olds if set(int(x) for x in k.split(',')) == set(ids)), None)
+            if key is None:
+                key = ','.join(map(str, ids))
+                e = {}
+                for k in sorted(olds): e.update(json.loads(json.dumps(out[k])))   # covers more quests: copy theirs
+                e.setdefault('replaces', []); e.setdefault('steps', [])
+                out[key] = e
+                for i in ids: keyof[i] = key
+            e = out[key]
+            e['source'] = (e.get('source', '') + '; ' if e.get('source') and 'Wowhead review' not in e.get('source', '') else '') \
+                + 'Wowhead review: ' + b['source'] if 'Wowhead review' not in e.get('source', '') else e['source']
+            if 'steps' in b:
+                e['steps'] = b['steps']
+                rep = {o['name'] for i in ids if i in DB for o in DB[i]['objectives']
+                       if o['kind'] in ('item', 'kill', 'killcredit', 'object') and not o.get('locations') and o.get('name')}
+                rep |= {st['objName'] for st in b['steps'] if st.get('objName')}
+                rep |= {r for st in b['steps'] for r in st.pop('_rep', []) if r}
+                e['replaces'] = sorted(rep)
+            for k in ('via', 'viaLeash', 'hints', 'objUse', 'accept', 'turnin', 'escort', 'escortPath', 'diesOnPurpose'):
+                if k in b: e[k] = b[k]
+            count += 1
+    if REVIEW_ERRORS:
+        print(f'{len(REVIEW_ERRORS)} review lines skipped:')
+        for x in REVIEW_ERRORS: print('  ' + x)
+    return count
+
+
 def main():
     allnotes, allun, alltags = {}, [], {}
     for p in sorted(glob.glob(os.path.join(ROOT, 'notes', 'quest_steps', '*.txt'))):
@@ -107,7 +265,9 @@ def main():
         if n.get('diesOnPurpose'): e['diesOnPurpose'] = True
         assert n['steps'], (n['where'], 'no steps')
         out[key] = e; done.update(n['ids'])
+    nrev = apply_reviews(out)
     json.dump(out, open(path, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    print(f'{nrev} quest entries from the Wowhead review (notes/wowhead_review/r*.txt)')
     with open(os.path.join(ROOT, 'notes', 'unsolved_quests.md'), 'w', encoding='utf-8') as fh:
         fh.write('# Quests still without steps\n\nFrom notes/quest_steps (Wowhead comments + web lookups). Generated by tools/merge_quest_steps.py.\n\n')
         fh.write('"Dungeon mode" = tagged in notes/quest_steps/dungeons.txt: routed as part of that dungeon\'s run when '

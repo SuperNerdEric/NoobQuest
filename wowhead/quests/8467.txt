@@ -1,0 +1,63 @@
+# Quest 8467: Feathers for Nafien
+https://www.wowhead.com/forever/quest=8467
+Quick facts: Level: 55 | Requires level 45 | Side: Both | Start: Nafien | End: Nafien | Repeatable | Not sharable | Difficulty: 45 51 53 58 66 | Added in patch 1.13.2 "Classic"
+Requires: Deadwood of the North
+
+## Quest text
+## Progress
+While you have proven yourself to me, you may need to continue to work toward proving yourself to the suspicious brethren of my tribe. To that end, I may be able to continue assisting you.
+Some of the Deadwood furbolgs wear a distinctive headdress that may be used as a means of proof in thinning their numbers. Bring me a feather from any headdresses you acquire; for every set of five you bring me, you will earn recognition amongst the Timbermaw.
+5
+Deadwood Headdress Feather (5)
+
+## Map pins (wowhead)
+- Felwood [361]: start npc 15395 "Nafien" at 64.8,8.2 (1 spawn)
+- Felwood [361]: end npc 15395 "Nafien" at 64.8,8.2 (1 spawn)
+- Felwood [361]: sourcerequirement npc 7153 "Deadwood Warrior" at 48.4,91.4 (25 spawns)
+- Felwood [361]: sourcerequirement npc 7154 "Deadwood Gardener" at 48.4,89.4 (25 spawns)
+- Felwood [361]: sourcerequirement npc 7155 "Deadwood Pathfinder" at 48.4,89.4 (16 spawns)
+- Felwood [361]: sourcerequirement npc 7156 "Deadwood Den Watcher" at 61.4,7.4 (30 spawns)
+- Felwood [361]: sourcerequirement npc 7157 "Deadwood Avenger" at 61.4,7.4 (29 spawns)
+- Felwood [361]: sourcerequirement npc 7158 "Deadwood Shaman" at 62.6,7.6 (29 spawns)
+- Felwood [361]: sourcerequirement npc 9462 "Chieftain Bloodmaw" at 62.6,7.6 (9 spawns)
+- Felwood [361]: sourcerequirement npc 9464 "Overlord Ror" at 48.2,94.2 (9 spawns)
+- Felwood [361]: sourcerequirement npc 14342 "Ragepaw" at 48.4,92.4 (8 spawns)
+
+## Completion
+Well done, <name>! I will make sure that your deeds are known amongst my kind.
+Remember to bring any of the feathers you find to me. I will continue to accept them as long as necessary.
+## Gains
+Upon completion of this quest you will gain:
+560 experience
+
+50 reputation with Timbermaw Hold
+
+XP data: {"name": "Feathers for Nafien", "level": 55, "reqlevel": 45, "xp": 560, "mult": 1, "xpAtLevel": [55, 560], "gain": 560}
+
+## Comments (10)
+[+1] 2007-03-02 Thottbot: well according to thottbots npc lists, deadwood furbolgs do not exist
+[+6] 2007-03-02 Thottbot: You get the feathers off the dudes in the valley just to the west.&nbsp; Slow drop rate.&nbsp; Anyone know of a faster way to increase reputation with them?
+[+7] 2007-04-08 Thottbot: According to the game, they are just 2 meters down from the questgiver^^
+  But... i'm 49 and he doesn't lend me the quest... Do i need some rep with the faction be4 having the q?
+  With my main i've famed a lot of time ago, so i don't remeber^^
+[+15] 2007-05-05 Thottbot: Ok everyone the feathers are real just do what i say and you'll complete this quest...&nbsp; ok u dont get the quest..&nbsp; If u look it is a blue ? over his head ok&nbsp; (which means that it is repetable)&nbsp; ok still with me...&nbsp; which means you get the feathers and just come back and complete it...&nbsp; all right now pick up Deadwood of the North quest..&nbsp; ok then goto 62, 9 and around that area..&nbsp; do the Deadwood of the North quest and you should at least pick up 7 feathers...&nbsp; ok now you know how to do this quest and get the other one...&nbsp; Happy Hunting
+  
+  Thenoob
+[+1] 2007-05-14 Thottbot: ok. i did the deadwood to the north quest and i didn't get any feathers. So it's a terrible poor droprate. So you say i find seven doing the quest? i got none!
+[+6] 2007-05-17 Thottbot: The drop rate is mediochre...&nbsp; they are there, keep killing
+[+1] 2007-03-02 Allakhazam: Where and who is this quest giver? And can ya get this quest with an unfriendly or worse rep with the Timbermaws?
+[+6] 2006-07-26 Allakhazam: Repeatable quest.
+  
+  5 feathers = 50 reputation and 550 XP.
+[+3] 2019-12-27 Tonica: 2019 Classic does not require Timbermaw Ally, instead Deadwood of the North is required.
+    > [+1] 2020-07-09 Rhynchelma: Well spotted. Wowhead have changed it now.
+    > [+0] 2020-08-07 erlapham: I did Deadwood a while back, I'm now back in the area trying to do this quest and Nafien isn't there at all...to turn anything into
+[+9] 2021-01-21 mltsandwich: Step 1: Go into your keybindings and set a key for "Interact with Target"
+  Step 2: Create this macro
+  [code]/script SelectGossipAvailableQuest(1) 
+  /script AcceptQuest(1)
+  /script CompleteQuest() 
+  /script GetQuestReward() 
+  [/code]
+  
+  With Nafien targeted, hit your key for Interact, then hit your key for the macro. You may have to hit the macro key for each step of the quest dialog.  Still faster than clicking.

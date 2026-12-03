@@ -1,0 +1,47 @@
+# Quest 86613: Excavation Tools
+https://www.wowhead.com/forever/quest=86613
+Quick facts: Level: 18 | Requires level 13 | Side: Alliance | End: Prospector Ironband | Not sharable | Difficulty: 13 14 16 21 25 | Added in patch 1.60.1
+
+## Quest text
+Return 6 Excavation Tools to Magmar Fellhew.
+6
+Excavation Tools (Provided) (6)
+
+## Map pins (wowhead)
+- Loch Modan [38]: end npc 1344 "Prospector Ironband" at 65.8,65.6 (2 spawns)
+
+## Description
+The excavation's tools, left behind when the dwarves fled from the troggs, seem mostly untouched. Returning them to the excavators will surely aid their work.
+## Progress
+We just, uh, need to adjust our dig site and we can get this whole thing back on track!
+## Completion
+Our tools!
+When the troggs overran the camp, we had to leave most of our tools behind. This'll be a big help once we get this invasion under control and can start working again!
+## Rewards
+You will receive:
+10
+## Gains
+Upon completion of this quest you will gain:
+1,350 experience
+
+100 reputation with Ironforge
+
+XP data: {"name": "Excavation Tools", "level": 18, "reqlevel": 13, "xp": 1350, "mult": 1, "xpAtLevel": [18, 1350], "gain": 1350}
+
+## Comments (6)
+[+34] 2026-10-01 123user: [b]Quest is started by a small pickaxe-looking object up the scaffolding.[/b]
+  
+  The items themselves are found around the dig site as lootable [b]objects[/b]. They don't sparkle by default, so it's [b]difficult to actually see them[/b]. Click/hover [url=https://www.wowhead.com/forever/object=665282/excavation-tools#map]here[/url] to see all spawn points. They look exactly like the item that starts the quest, and you can even re-pick the item that starts it and it counts towards the quest.
+  
+  Complete together with [quest=297] at around level 18+ if you plan to go solo, as some of the mobs here go up to level 20 [i](and rare spawns up to 21-22)[/i].
+  
+  I found all of mine [b]from the wooden structure[/b] where the quest actually starts from, and I didn't have to fight for them at all. I found 4-5 separate spawn points for them, and I just made two trips while doing other quests in the vicinity.
+  
+  To make the picks [b]sparkle[/b] without addons, use this macro:
+  [code]/console outlineModeShowLootEffectWhenDisabled 1
+  /console graphicsOutlineMode 0[/code]
+[-5] 2026-11-05 SoapyBubbles: The quest giver did not offer me this one, only the idols - 19 human priest, haven't done anything in Thelsamar so it probably chains from there
+[+7] 2026-11-07 deviouz8: You start the quest from picking up the hammer laying on the top floor right above Prospector Ironband. On hes left claim the ramp. Check for hammer on the edge off plattform.
+[+3] 2026-11-07 Stellwrath: There are multiple unmarked pickaxe/hammer things spread around the site which start this quest.
+[+3] 2026-11-07 Killigann: Is this quest bugged?  The first time, I clicked on the pickaxe there was a cog.  After "opening" or w/e, it told me there was no loot in the object.  I did that 3x in a row, just in case.  Still no joy.   I came back a few hours later, and now the pickaxe is not even there anymore.
+[+3] 2026-11-11 Rhyagelle: The quest is not provided by a human NPC. There are no exclaimation marks over it, either. Walk up onto the scaffolding and there will be a pickaxe you can interact with. Once you pick it up, it goes into your inventory and you accept the quest from there.

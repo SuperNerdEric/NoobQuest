@@ -1,0 +1,41 @@
+# Quest 6644: Favor Amongst the Brotherhood, Lava Core
+https://www.wowhead.com/forever/quest=6644
+Quick facts: Level: 60 | Requires level 60 | Type: Dungeon | Side: Both | Start: Lokhtos Darkbargainer | End: Lokhtos Darkbargainer | Repeatable | Sharable | Difficulty: 60 63 72 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+## Progress
+The Thorium Brotherhood sympathizes with your plight, <race>. This is why Lokthos has been empowered to bargain.
+Offer 1 Lava Core and you shall be granted favor amongst the Brotherhood.
+Lava Core (1)
+
+## Map pins (wowhead)
+- Blackrock Depths [1584]: start npc 12944 "Lokhtos Darkbargainer" at ?,? (0 spawns)
+- Blackrock Depths [1584]: end npc 12944 "Lokhtos Darkbargainer" at ?,? (0 spawns)
+- Molten Core [2717]: sourcerequirement npc 11988 "Golemagg the Incinerator" at ?,? (0 spawns)
+- Molten Core [2717]: sourcerequirement npc 12057 "Garr" at ?,? (0 spawns)
+
+## Completion
+Your offering has been accepted. Favor you have gained. Continue and you shall be allowed access to the ancient trades.
+## Gains
+Upon completion of this quest you will gain:
+200 reputation with Thorium Brotherhood
+ See if you've already completed this by typing:
+ <pre class="tip
+
+XP data: {"name": "Favor Amongst the Brotherhood, Lava Core", "level": 60, "reqlevel": 60}
+
+## Comments (4)
+[+1] 2005-05-30 Allakhazam: What is the reward for lava core?
+  Why should i give this to that dwarfy?
+  Thanks for your answer.
+    > [+0] 2005-06-13 Allakhazam: You get reputation with the Thorium Brotherhood, and with enough you can buy things at the same guy in BRD that you hand in the items at. Got some pretty nice patterns fx.
+[+2] 2006-12-17 Allakhazam: i think the last patch changed something...turned in cores and it gave 500 rep/one core ..left with a bunch of them to sell :D
+    > [+0] 2021-03-04 Seaofgioy: New rep values for 2.0 patch: 10 Dark Iron Ore = 75 points 2 Core Leather = 350 points 1 Fiery/Lava Core = 500 points 1 Blood of the Mountain = 500 points
+[+1] 2006-01-16 Allakhazam: how much rep for this one?
+    > [+0] 2006-02-09 Allakhazam: 200 rep normally, 220 if youre human :)
+[+4] 2020-04-19 Smindigo: /script SelectGossipAvailableQuest(1)
+  /script CompleteQuest()
+  /script GetQuestReward()
+  
+  Where 1 is the quest's position on the hand in panel. 
+  To auto hand in the items for rep use the above macro.

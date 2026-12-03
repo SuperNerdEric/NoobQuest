@@ -1,0 +1,55 @@
+# Quest 97583: WRIGGLE.
+https://www.wowhead.com/forever/quest=97583
+Quick facts: Level: 1 | Requires level 1 | Side: Horde | Start: Excitable Slime | End: Excitable Slime | Not sharable | Difficulty: 1 4 6 | Added in patch 1.60.1
+
+## Quest text
+Purchase Nutritious Slime Sludge and return to your befriended excitable slime. If it seems tired, try dancing with it again to catch its attention.
+Nutritious Slime Sludge (1)
+
+## Map pins (wowhead)
+- Undercity [1497]: start npc 269452 "Excitable Slime" at 57.4,63.4 (65 spawns)
+- Undercity [1497]: end npc 269452 "Excitable Slime" at 57.4,63.4 (65 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+<The little slime seems delighted and is attempting to mirror your motions as you dance. It begins to look weary though.
+The little slime hovers over a bit of sludge and absorbs it, looking slightly rejuvenated.
+It seems all of this dancing has tuckered it out. Perhaps someone in the Undercity canals sells more of this nutritious sludge?>
+## Progress
+<The slime seems to regard you with interest.>
+## Completion
+<The slime shudders with newfound energy. It seems to want to follow you, now that it has associated you with food.>
+## Rewards
+You will be able to choose one of these rewards:
+Excitable Slime
+## Gains
+Upon completion of this quest you will gain:
+10 experience
+
+XP data: {"name": "WRIGGLE.", "level": 1, "reqlevel": 1, "xp": 10, "mult": 1, "xpAtLevel": [1, 10], "gain": 10}
+
+## Comments (5)
+[+31] 2026-09-23 Mottik: Buy the Nutritious Slime Sludge from Boyle, target one of the excitable slimes in the canal, spam /dance at it until it emotes back, turn in the quest for your new buddy. If you /dance at the mini pet version, it dances back at you.
+    > [+5] 2026-11-05 Force303: Confirmed working.
+    > [+1] 2026-11-06 codemourne: I had some trouble with the slimes that were farther away than the Boyle. After I returned directly to the pier, it worked instantly.
+    > [+6] 2026-11-06 JackHoneypuffs: I think spamming is not the way to go, just /dance and wait
+    > [+2] 2026-11-09 Mikat12: stand on the steps, the /dance won't work if you're floating in the water. The slimes are all along the moat area
+    > [-2] 2026-11-13 Flomp: Confirmed. Added screenshot for reference. Made macro /dance, and just spammed. Took me about 5-10min
+[+12] 2026-11-10 McKizz: [npc=4612] sells the [item=278265], which is part of the requirements to earn the [item=275682].
+  
+  [b][u]How to Acquire the [item=275682][/u][/b]
+  [ol]
+  [li]Locate [npc=4612] standing on the wooden pier at 55.4, 64.1 inside of Undercity.[/li]
+  [li]Purchase [item=278265]. A stack of 5 will cost you 26 copper, less if you have a reputation discount.[/li]
+  [li]Find an [npc=269452] inside the sludge of the canal.[/li]
+  [li]Target the [npc=269452]. [b]MAKE SURE YOU ARE STANDING ON SOLID GROUND. If you're swimming, you won't be able to do the dance emote and complete the quest.[/b][/li]
+  [li]Type /dance with the [npc=269452] targeted. You will need to do this many times. Users have reported anywhere from 4 times to 40 times.[/li]
+  [li]Once you see the text "Excitable Slime wriggles in place while facing you. Maybe you should inspect it?" then you are able to go up to the slime and select it.[/li]
+  [li]Give the [item=278265] to the slime by clicking on the slime. You do NOT need to click on the [item=278265] in your inventory. Simply have it available in your inventory.[/li]
+  [li]Right click the [item=275682] in your inventory to learn the pet.[/li]
+  [li]To summon, open your Pet Journal and click the Summon button.[/li]
+  [/ol]
+    > [+1] 2026-11-18 Coldbear: /tar excitable slime /stopcasting /dance macro and bind it to a key and you can sort of spam the key without moving. Doesn't appear it matters how close you are. I spammed that macro with a double press every 2-3 seconds and got it in about 50 dances. Careful you don't deselect him so I added a /tar command for my next 8 chars... Hmmm. Has anyone confirmed that you cannot repeat on same char?
+[+1] 2026-11-13 Divinevoid: Get the food first!  I /dance first, got the quest, came back (out of target range, and he was no longer friendly.  Abandoned quest and currently trying it again...no luck yet =/  Might just be RNG that I got the quest quick the first time, literally 2 quick tries.
+[+5] 2026-11-17 thecryptidcat: took me about 100 emotes of /dance but got it eventually. not sure if the optimal way is just /danceing once and waiting or just spamming it, but i was emoting /dance, waiting like 5 seconds, stopped, then did the emote again right after.
+[+1] 2026-11-21 Serblime: Bought the "nutritious slime sludge" from Boyle at 55.44 64.20 in the Undercity standing on a pier. You can only buy a stack of 5 for 25c and only need to feed one to the excitable sludge when it emotes - vendor the remaining 4. It is just a case of standing on solid ground, targeting an excitable sludge and spamming /dance - if your lucky RNG will be kind and it will emote after a few  dances - it took me around 60 goes. There was no obvious yellow quest mark over the excitable slime when it finally emoted but it did stop racing around. Right clicked on it, gave it 1 sludge, and completed the quest. Good luck!

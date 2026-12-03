@@ -1,0 +1,38 @@
+# Batch 132 reviewed: 25 quests
+Q 6182,6183 | Wowhead Forever quest 6182 comments (BADIMO)
+# note: comment says Mathias Shaw is upstairs in SI:7, but its coordinates (75,59) conflict with the page pin (78.4,70.6); left alone
+
+Q 6403 | Wowhead Forever quest 6403 comments (8916, desec, SpaceDrive)
+S 79.69,38.82 2 | Escort Reginald Windsor to Stormwind Keep | t=Reginald Windsor | f | obj=Reginald's March
+S 79.69,38.82 3 | Stay back while Bolvar kills the dragons
+E
+
+Q 6501 | Wowhead Forever quest 6501 comments (Allakhazam, Bethink, ljgard)
+V 57.51,49.90 | Enter Mazthoril cave | for=S1
+V 52.8,55.8 | Stand on blue rune | for=S1
+R 150
+
+Q 7791,7793,7794,7795 | Wowhead Forever quest 7791 comments (3451, Thottbot)
+A Upstairs in Duncan's Textiles
+T Upstairs in Duncan's Textiles
+
+Q 93963 | Wowhead Forever quest 93963 comments (Chindor)
+H #4 | Upstairs in Temple of the Moon
+
+Q 95065 | Wowhead Forever quest 95065 comments (123user)
+# note: Shiny Bauble and Nightcrawlers come from fishing vendors Catherine Leland (npc 5494) and Edna Mullby (npc 1286) in the Stormwind harbor/canals; no coordinates in the packet
+
+Q 97222 | Wowhead Forever quest 97222 comments (Rhynchelma, Vladkillmer)
+U #1 | 277198
+H #1 | Upstairs; place crate by locked door
+
+Q 97234 | Wowhead Forever quest 97234 comments (123user)
+T Library inside Stormwind Keep
+
+Q 97237 | Wowhead Forever quest 97237 comments (Yoshins, Cholera)
+# note: books are on shelves in the library: scroll under first row of bookshelves by the entrance, green book same row, red book second row same side, black book on table in north corner (not matched to quest item names)
+
+Q 97914 | Wowhead Forever quest 97914 comments (123user)
+# note: take the new boat from Auberdine to Stormwind (boat dock coordinates not in packet)
+
+# DONE

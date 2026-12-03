@@ -1,0 +1,88 @@
+# Quest 5044: Wisdom of Agamaggan
+https://www.wowhead.com/forever/quest=5044
+Quick facts: Level: 20 | Requires level 14 | Side: Horde | Start: Mangletooth | End: Mangletooth | Repeatable | Sharable | Difficulty: 14 16 18 23 27 | Added in patch 1.13.2 "Classic"
+Requires: Blood Shards of Agamaggan
+
+## Quest text
+## Progress
+The shaman and geomancers of the quilboar tribes <snort> call upon the strength of Agamaggan to help them in battle and in their rituals, <race>.
+If you too wish the added power of Agamaggan's blessing with your spells, then bring me 4 blood shards and Mangletooth will aid you.
+4
+Blood Shard (4)
+
+## Map pins (wowhead)
+- The Barrens [17]: start npc 3430 "Mangletooth" at 44.6,59.2 (2 spawns)
+- The Barrens [17]: end npc 3430 "Mangletooth" at 44.6,59.2 (2 spawns)
+- The Barrens [17]: sourcerequirement npc 3258 "Bristleback Hunter" at 43.4,52.2 (32 spawns)
+- The Barrens [17]: sourcerequirement npc 3260 "Bristleback Water Seeker" at 47.7,52.6 (20 spawns)
+- The Barrens [17]: sourcerequirement npc 3261 "Bristleback Thornweaver" at 44.8,51.6 (21 spawns)
+- The Barrens [17]: sourcerequirement npc 3263 "Bristleback Geomancer" at 52.4,53 (19 spawns)
+
+## Completion
+Your enemies should fear you even more, <race>. 
+Tell Mangletooth tales of your cunning in battle when next we meet--be it in this life, or the next.
+## Rewards
+You will learn:
+Wisdom of Agamaggan
+ See if you've already completed this by typing:
+ <pre class="tip
+
+XP data: {"name": "Wisdom of Agamaggan", "level": 20, "reqlevel": 14}
+
+## Comments (3)
+[+2] 2004-12-24 Allakhazam: Again, a spell instead of a quest, pay 4 blood shards for this buff.  Int +10 for 30 minutes
+[+9] 2020-04-20 Etreum: If you are a mage and have Arcane Intellect, skip it.  It won't work.
+[+1] 2026-11-22 Goldhat: After finishing [quest=878] and the follow-up[quest=5052] you can turn in the following repeatable quests:
+  
+  [table border=1]
+    [tr]
+      [td][b]Quest[/b][/td]
+      [td][b]Reward buff[/b][/td]
+      [td][b]Cost[/b][/td]
+      [td][b]Duration[/b][/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5046][/td]
+      [td]+25% Armor and 3% chance to return 8 dmg[/td]
+      [td][item=5075] x4[/td]
+      [td]10 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5045][/td]
+      [td]+25 Spirit[/td]
+      [td][item=5075] x4[/td]
+      [td]30 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5044][/td]
+      [td]+10 Intellect[/td]
+      [td][item=5075] x4[/td]
+      [td]30 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5043][/td]
+      [td]+10 Agility[/td]
+      [td][item=5075] x4[/td]
+      [td]30 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=5042][/td]
+      [td]+10 Strength[/td]
+      [td][item=5075] x4[/td]
+      [td]30 min[/td]
+    [/tr]
+  
+    [tr]
+      [td][quest=889][/td]
+      [td]+30% run speed[/td]
+      [td][item=5075] x10[/td]
+      [td]5 min[/td]
+    [/tr]
+  
+  
+  [/table]

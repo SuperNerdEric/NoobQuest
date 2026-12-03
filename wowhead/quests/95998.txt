@@ -1,0 +1,94 @@
+# Quest 95998: The Great Outdoors
+https://www.wowhead.com/forever/quest=95998
+Quick facts: Level: 6 | Requires level 4 | Side: Alliance | Races: Dwarf, Night Elf,  |  Gnome | Start: Sam Sarsaparilla | End: Sam Sarsaparilla | Sharable | Difficulty: 4 9 12 | Added in patch 1.60.1
+
+## Quest text
+Sit near Sam's Basic Campfire and wait until you receive the Boosted Rest buff.
+Sit near the campfire (1)
+Gain the Boosted Rest buff (1)
+
+## Map pins (wowhead)
+- Elwynn Forest [12]: start npc 263399 "Sam Sarsaparilla" at 44.8,63.2 (1 spawn)
+- Elwynn Forest [12]: end npc 263399 "Sam Sarsaparilla" at 44.8,63.2 (1 spawn)
+
+## Description
+Well howdy there, <class>. I can see you've got the look of an adventurer about you. Good for you. The world needs more of us restless souls, seeking fortune and glory.
+It's a big wide world out there and you'll need to learn to thrive in the wilds to be successful. Not sure how your outdoorsman skills are but I reckon I could teach you a thing or two, if you'd be apt to learn.
+Have a seat near the fire, get comfy. I'll walk you through it.
+## Progress
+Having the skills needed to survive the outdoors are critical. A well-rested and well-prepared adventurer has a much higher chance of surviving this lifestyle.
+## Completion
+So now that we've learned the basics, why don't you go and learn a tradeskill. They will also teach you the know-how to create a proper camp fixture suitable to your new profession.
+## Gains
+Upon completion of this quest you will gain:
+410 experience
+
+XP data: {"name": "The Great Outdoors", "level": 6, "reqlevel": 4, "xp": 405, "mult": 1, "xpAtLevel": [6, 405], "gain": 410}
+
+## Comments (10)
+[+3] 2026-09-20 ZekkDistor: Bugged in the beta, no matter how long you sit at his fire, you won't get the Boosted Rest buff.
+    > [+0] 2026-09-21 PryPry: Working now. Have to sit for a minute.
+    > [+0] 2026-09-22 ZekkDistor: Thanks, working indeed, looks like they're pretty on top of fixing bugs.
+    > [+4] 2026-09-24 Scottydr3: Seems broken again, doing the quest in Teldrassil, I sat for several minutes and got no buff
+    > [+1] 2026-09-25 Xitherman: Still broken today. I submitted a ticket after waiting > 8 minutes with no buff.
+    > [+1] 2026-09-30 Peladon: Still broken today
+[+3] 2026-09-26 MattHades7: Alrighty :) 
+  
+  I have tried all angles - I have tried all possible ways. 
+  
+  Rested and Not Rested 
+  
+  /sit next to the guy - closer to the fireplace - behind the fireplace - inside the tent.
+  
+  Nothing seems to work -> 3 other guys level 6 got it immediately. 
+  
+  a Level 9 warrior got the Buff.
+  
+  It seems like if you are above the required Level to get exp it won't work.
+  
+  Anyone please try at level 10 and let me know so that we can fix this for everyone else!
+    > [+2] 2026-09-30 cedricm: I'm getting the buff but not the Use the sit emote near the campfire, so the quest doesn't complete. Level 6 warlock.
+[+7] 2026-09-26 FlowLight: Was bugged for me too at level 10. Not sure if due to quest being green... I abandoned it, retook it and went INTO the tent, /sit emoji and got it instantly (Undead, in Tirisfal Glades).
+    > [+1] 2026-09-27 tegrothe: GO INTO THE TENT!
+    > [+0] 2026-10-09 jdmaddison: If it's still not working, relog and try again.
+[+3] 2026-10-01 Ironpowered: Relog helped to me (only logout don't exit!).
+  Other things may help:
+  [ul]
+  [li]Remove all buffs[/li]
+  [li]Abandon -> reaccept[/li]
+  [li]Sit down in the tent[/li]
+  [li]Do the relog, but for this time exit the game entirely[/li]
+  [/ul]
+[+3] 2026-10-20 DakMonkeyz: First I sat there for 1min, got the XP Buff objective complete, but not the sitting part.
+  
+  Abandon and retake quest and then sitting again worked. (The XP Buff objective was automatically completed after I retook the quest.)
+[+2] 2026-11-04 dvdv: Not working.
+  
+  Spam /sit
+  
+  Now working
+[+14] 2026-11-04 brunsar: Had to sit down while sitting to get credit on live
+    > [+4] 2026-11-04 trinotron: this is the fix - more upvotes please
+[+50] 2026-11-04 GodsBane: If you are bugged on the sitting part of the quest, what fixed it for me and a few other players that were struggling with this is to:
+  
+  [ol]
+  [li]Do /sit[/li]
+  [li]Do /sit again, while seated, after the sitting animation is done[/li]
+  [li]Wait 60 seconds for the other part of the quest to be done[/li]
+  [li]Turn quest in[/li]
+  [/ol]
+    > [+1] 2026-11-04 subkitten: thank you so much!
+[+1] 2026-11-05 AQL1: The conversation:
+  
+  Sam Sarsaparilla says: 
+  [quote]Go on and have a seat near the fire and we can get started.
+  All you need to start a camp of your own is a basic campfire. Cooks can generally teach you how to make one of those.
+  Once your campfire is down, you can place all sorts of camp fixtures around it.
+  Sufficiently skilled leatherworkers, for example, can place a tent like this one behind me.
+  Every trade has something they can contribute to your camp, even fishermen!
+  Then, all you need to do is have a seat near the fire and soak it all in. After a few minutes of resting, you'll gain various boons that will help you in your travels.
+  If you just sit still and rest for a few more moments, you'll gain a benefit from having rested near the tent I have set up behind me.
+  That's about the gist of it. Once you've gained your boon from resting near the fire, speak with me again.[/quote]
+[+3] 2026-11-08 OCDplayer: For completionist/OCD players, a simple warning not about this quest but about the following, which is tied to the professions you will take on your character : do NOT level up your professions past 20 and do NOT learn the first available camping recipe of your professions because these are respectively the objective and the reward for these camping quests.
+  
+  Each profession has a specific camping quest so you can go crazy and do all of them for the sake of Yogg-Saron if you want. If you realize too late (like me) you leveled up past 20, you will have to give up on your profession to unlock the corresponding camping quest.

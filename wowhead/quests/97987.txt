@@ -1,0 +1,61 @@
+# Quest 97987: Stormwind's High Order
+https://www.wowhead.com/forever/quest=97987
+Quick facts: Level: 57 | Requires level 53 | Side: Alliance | Start: Adon | End: Saera Wirraway | Not sharable | Difficulty: 53 55 60 68 | Added in patch 1.60.1
+Series: 1. River Ends 2. Rapid Escape 3. Argent Arbiter 4. Bleeding Edge 5. Stormwind's High Order
+
+## Quest text
+Speak with Saera Wirraway in Stormwind in The Park.
+
+## Map pins (wowhead)
+- Eastern Plaguelands [139]: start npc 11706 "Adon" at 58.4,17.2 (4 spawns)
+- Stormwind City [1519]: end npc 270112 "Saera Wirraway" at 78.4,48 (7 spawns)
+
+## Description
+Around the time these cliffs collapsed, I heard elvish ballistae firing. Bolts struck dangerously close to my home along the road to Quel'Thalas.
+I fled, leaving the avalanche of trees and rubble behind. I heard shouts in what could only have been shen'dorei! It was harsh even to my ear. I caught only a few words: "traitor," "blood," "enemy."
+My suggestion: take this knowledge to Saera Wirraway, a high order skyborne in Stormwind's Park. Though not of one line, we once shared a heart for answers.
+## Completion
+Are you lost?
+Ahem. These sound like the ramblings of an elixir-addled brain.
+Skyborne would have absolutely no reason to be involved with Quel'Thalas. To suggest the High Order or Windshapers could be attempting to use others for their own benefit is an insult I will hear no more of.
+Begone from my sight.
+## Rewards
+You will be able to choose one of these rewards:
+High Order Pendant
+Shen'dorei Signet
+## Gains
+Upon completion of this quest you will gain:
+6,000 experience
+
+XP data: {"name": "Stormwind's High Order", "level": 57, "reqlevel": 53, "xp": 6000, "mult": 1, "xpAtLevel": [57, 6000], "gain": 6000}
+
+## Comments (5)
+[+2] 2026-11-17 Synthetic3636: Had to look up what Saera said in English when you turn in the quest. In German the text is bugged/uninfished and says something completely different. Something like 
+  
+  "Are you lost?
+  
+  Ahem. These sound like the ramblings of an elixir-addled brain.
+  
+  The politics of the High Order and the Windshapers are far beyond your comprehension, [bugged part]
+  
+  Don't bother us with this again."
+  
+  No mention of Quel'Thalas at all. Had to look this up here just because I scratched my head as I am playing a Skyborn so...the politics of the High Order and Windshapers are in fact not beyond my comprehension :)
+  
+  Also have to say tho, kinda disappointing ending to this chain either way IMO.
+[+1] 2026-11-20 ish88: Turn-in at the bar in The Park, Stormwind. (36.7, 74.9)
+[+1] 2026-11-21 jmredmon: Turned in in SW Keep, first room on right.
+  
+  NPC exists in 2 locations, but speaks to someone after quest turn-in, which suggests it was maybe originally meant to be in the keep since this location actually has another sky elf.
+[+6] 2026-11-23 Talamah: This quest has contradictory turn-in information, the quest text describes handling in to Stormwind Park, but the map objective will show her inside Stormwind Keep, she exists at both locations and it can be turned in to either.
+  
+  /way 78.2 47.4 Saera Wirraway (Stormwind Keep)
+  /way 36.4 74.2 Saera Wirraway (Stormwind Park)
+  
+  But despite the text explicitly stating "Stormwind Park", if you hand it in to her inside Stormwind Keep she has the following to say with [npc=271918]:
+  
+  [quote][npc=270112] says: The nascent scouts who have fallen from the nest must be dealt with. Ensure this mess doesn't linger.
+  [npc=271918] says: I'll pen a missive for dispatch immediately.[/quote]
+  
+  The completion text of both this and the horde version [quest=97988] try and downplay the event, but there's clearly more going on.
+[+1] 2026-11-26 djborsch: The completion dialogue for the Horde counterpart differs based on whether you do this quest as a Skyborne or not. I am assuming the same goes for this quest, but I do not yet have a high enough level High Order Skyborne to test it.

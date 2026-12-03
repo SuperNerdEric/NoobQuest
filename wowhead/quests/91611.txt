@@ -1,0 +1,72 @@
+# Quest 91611: Deadliest Catch
+https://www.wowhead.com/forever/quest=91611
+Quick facts: Level: 56 | Requires level 50 | Type: Elite | Side: Horde | Start: Kurll | End: Kurll | Sharable | Difficulty: 50 52 54 59 67 | Added in patch 1.60.1
+
+## Quest text
+Bring a Mammoth Shark Steak to Kurll at Valormok.
+Mammoth Shark Steak (1)
+
+## Map pins (wowhead)
+- Azshara [16]: start npc 3621 "Kurll" at 21.8,52 (1 spawn)
+- Azshara [16]: end npc 3621 "Kurll" at 21.8,52 (1 spawn)
+- Azshara [16]: sourcerequirement npc 12125 "Mammoth Shark" at 82.6,84 (6 spawns)
+
+## Description
+If you wish for a true test of angling prowess, there are bigger fish than you can catch with a rod.
+Mammoth Sharks lurk in the deepest waters of the northern and southern coasts. They swim far out, right before the sea floor drops away into the great ocean.
+They are massive creatures. I would advise you to bring a hunting party. 
+If you do go after one, bring me a cut of the meat.
+## Progress
+Having doubts about the shark hunt? I can hardly blame you.
+## Completion
+By the spirits, what a catch! My hat goes off to you, <class>. You are truly a master of the sea.
+## Rewards
+You will be able to choose one of these rewards:
+A Bigger Shield
+Panic Hands
+Bad Hat
+## Gains
+Upon completion of this quest you will gain:
+5,800 experience
+
+150 reputation with Orgrimmar
+
+XP data: {"name": "Deadliest Catch", "level": 56, "reqlevel": 50, "xp": 5800, "mult": 1, "xpAtLevel": [56, 5800], "gain": 5800}
+
+## Comments (6)
+[+7] 2026-11-14 Zarathulhu: This is fully available for Horde.
+  
+  To unlock the final quest for the Bad Hat, make sure you do every quest Kurll offers in Valormok first.
+  
+  CRITICAL SCRIPT FLAG: Kurll will completely hide the fishing chains unless your character has actually learned the Fishing profession. Level 1 Apprentice Fishing is enough to see the quests. If you have 0 Fishing skill, he will not speak to you.
+  
+  Tip: The 10 Winter Squids required for the pre-quest can be purchased straight off the Auction House to skip the elite beach farm entirely.
+    > [+8] 2026-11-15 Hapus: I was able to accept this quest without completing "Gettin' Buzzed'.
+[+16] 2026-11-19 BigGsA: TIp: Buy yourself some Draught of Water Walking (new from Alchemy) allowing 30mins of water walking, including mounts on water. 
+  
+  Easier to find Shark! :)
+[+6] 2026-11-19 Eragonas: I completed this solo as a shadow priest lvl 54.
+  
+  Found on /way 86.2, 75.6
+  
+  Requirements:
+  1. Make sure you have learned the fishing profession.
+  2. (Optional) you can buy 10x Raw Winter Squid on AH
+  3. Do the quest Home on the Range
+  4. Do the quest Winter Frontier Fishery (optional: use fish previously bought)
+[+3] 2026-11-28 OldGrit: Also soloed as lvl 54 Shadow Priest.  
+  
+  Didn't use Draught of Water Walking.  No problems finding the shark though with a target macro:
+  
+  /targetexact Mammoth Shark
+  /tm !7
+  /targetlasttarget [dead]
+[+1] 2026-11-29 ElaniusCZ: Very easily soloable as 60 resto shaman, just autoattack + flameshock, while healing yourself. Takes a while, but safe way to do it :)
+[+0] 2026-11-30 hbivnm: The mob you are looking for is [npc=12125]
+  
+  Checking other comments it seems like [skill=356] is required (at level 1) to even be able to start the quest chain:
+  [ol]
+  [li][quest=91488][/li]
+  [li][quest=91610][/li]
+  [li][quest=91611][/li]
+  [/ol]

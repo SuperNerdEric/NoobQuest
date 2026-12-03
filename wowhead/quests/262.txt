@@ -1,0 +1,77 @@
+# Quest 262: The Shadowy Figure
+https://www.wowhead.com/forever/quest=262
+Quick facts: Level: 25 | Requires level 20 | Side: Alliance | Start: Sven Yorgen | End: Madame Eva | Not sharable | Difficulty: 20 21 23 28 33 | Added in patch 1.13.2 "Classic"
+Series: 1. Sven's Revenge 2. Sven's Camp 3. The Shadowy Figure 4. The Shadowy Search Continues 5. Inquire at the Inn 6. Finding the Shadowy Figure 7. Return to Sven 8. Proving Your Worth 9. Seeking Wisdom 10. The Doomed Fleet 11. Lightforge Iron 12. The Lost Ingots Lightforge Ingots 13. Blessed Arm 14. Armed and Ready 15. Morbent Fel
+
+## Quest text
+Take the book you found at Sven's farm and show it to townsfolk in Darkshire.
+Book from Sven's Farm (Provided) (1)
+
+## Map pins (wowhead)
+- Duskwood [10]: start npc 311 "Sven Yorgen" at 7.8,34 (1 spawn)
+- Duskwood [10]: end npc 265 "Madame Eva" at 75.8,45.2 (2 spawns)
+
+## Description
+I must know who was that skulker in the shadows I saw the night my family was killed!
+Please, <name>, you have shown your resourcefulness. Please find that shadowy figure. I must learn what secrets he holds!
+I do not have clues that you do not already know, but here - take the book you found at my farm. Perhaps some of the townsfolk can link this book with its owner.
+## Progress
+If you have something that belongs to the shadowy figure for whom you seek, then let me see it. I may be able to divine something of its owner.
+## Completion
+Hmm... Someone handled this book recently, someone who is driven by revenge. But the impressions left on it, at least the impressions from the original owner, are faint.
+I can tell, however, that the original owner of this book is not a native of Darkshire.
+## Gains
+Upon completion of this quest you will gain:
+510 experience
+
+25 reputation with Stormwind
+
+XP data: {"name": "The Shadowy Figure", "level": 25, "reqlevel": 20, "xp": 510, "mult": 1, "xpAtLevel": [25, 510], "gain": 510}
+
+## Comments (13)
+[+3] 2007-03-26 945: Quest completes at Madame Eva in Darkshire (75, 45).
+[+0] 2007-03-29 18629: The NPC youre looking for is called Madame Eva located @ 75,45 in Duskwood.
+[+1] 2005-10-07 Thottbot: I have this quest and its not Jitters.....he doesnt have a Question Mark above his head.
+[+14] 2005-10-07 Thottbot: You just need to talk to Madame Eva. She'll send you to talk to Clerk Daltry in the Town Hall who will send you to speak to Tavernkeep Smitty in the Inn. He'll give you clues of who the person is. Some of them are:
+  The person was in Darkshire, but moved to the west.
+  This person was very jittery.
+  
+  That last clue pretty much gave it away. You just need to go talk to Jitters at Raven Hill, on the west side of Duskwood.
+[+1] 2005-10-07 Thottbot: 17,56 or 18,56 (near wishing well)
+[+1] 2006-01-25 Thottbot: Jitters walks around the wishing well at /tloc 18,56
+[+12] 2006-03-02 Thottbot: Well found her, madam eve 76,45 in the building directly east of the tavern
+[+1] 2006-06-21 Allakhazam: You need to speak to Three people in Darkshire Madame eva, The town planner and i cant remember who the other one was but they are all in buildings around the town.
+[+1] 2006-11-26 Allakhazam: You need to speak with Madame Eva, Clerk Daltry and Tavernkeep Smitts and after that you must find the shadowy figure.
+[+1] 2005-11-27 Allakhazam: If looking for house... 75-45
+[+1] 2006-11-04 Allakhazam: You have to goto Jitters to turn in Sven's journal
+[+1] 2004-11-15 Allakhazam: This quest leads to Madame Eva in North Darkshire
+[+1] 2026-11-13 Mypciscraze: HI all
+  
+  I present You Quest Chain Start from [quest=95] from [npc=311] /way #1431 7.92 34.11, in [zone=10]. all together are 15 Quests.
+  
+  See My Video with Full Quest Chain - https://youtu.be/JZwaDQaXPLE
+  
+  Quests:
+  
+  1. [quest=95] - Interact with [object=59] /way #1431 49.63 77.89, care a lot of mobs around.
+  2. [quest=230] - Go back to [npc=311].
+  3. [quest=262] - Go to see in Darkshire [npc=265] /way #1431 75.80 45.27, inside bulding.
+  4. [quest=265] - See [npc=267] /way #1431 72.62 46.85, inside bulding.
+  5. [quest=266] - Go to inn and speak with [npc=273] /way #1431 73.83 44.50,
+  6. [quest=453] - Go to [npc=288] /way #1431 18.15 56.52,
+  7. [quest=268] - Go back to [npc=311] /way #1431 7.92 34.11,
+  
+  8. [quest=323] - finly some fight xD, You need to slay:
+  15 x [npc=1110] - Better farm outside acound buldings 
+  3 x [npc=787] - I get down to catacumb /way #1431 15.85 38.79, but over there is low number of [npc=1110].
+  3 x [npc=785] - I get down to catacumb /way #1431 15.85 38.79, but over there is low number of [npc=1110].
+  
+  9. [quest=269] - You need to go to Stormwind City and speak with [npc=1212] /way #1453 50.11 46.12, in Cathedral of Light.
+  10. [quest=270] - You need to go to [zone=11] to see [npc=1217] /way #1437 10.62 60.57, inside Tavern.
+  11. [quest=321] - Interact with [object=2734] /way #1437 12.04 64.02, Care a lot of murlocs around.
+  12. [quest=324] - Loot from Murlocs 5 [item=2702] - is very low drop rate ...... then go back to [npc=1217].
+  13. [quest=322] - Go to see in Stormwind City [npc=1416] /way #1453 59.673 3.74, inside bulding,
+  14. [quest=325] - Go back to [npc=311] /way #1431 7.92 34.11,
+  15. [quest=55] - Slay [npc=1200] He is inside house 2nd floor /way 17.29 33.84, He have barrier use on him [item=7297] to remove it and kill him much faster with barrier is very hard to slay him.
+  
+  Hope That Help You :)

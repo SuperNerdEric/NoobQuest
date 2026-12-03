@@ -1,0 +1,52 @@
+# Quest 94858: All That's Left
+https://www.wowhead.com/forever/quest=94858
+Quick facts: Level: 40 | Requires level 36 | Side: Alliance | Start: Farmer Elbrim | End: Farmer Elbrim | Sharable | Difficulty: 36 38 43 49 | Added in patch 1.60.1
+Series: 1. What We Lost 2. All That's Left
+
+## Quest text
+Find Farmer Elbrim's family's possessions in the nearby barn and return them to him.
+Discarded Doll (1)
+Damaged Locket (1)
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 258697 "Farmer Elbrim" at 52.6,42.4 (2 spawns)
+- Riverglades [16591]: end npc 258697 "Farmer Elbrim" at 52.6,42.4 (2 spawns)
+- Riverglades [16591]: sourcerequirement npc 259258 "Converted Farmer" at 53.5,44.9 (2 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+There was one more thing I wanted to talk to you about, friend.
+When the Twilight's Hammer attacked, I put everyone who couldn't defend themselves in the barn to hide. I thought they would be safe. I thought...
+<Elbrim's voice cracks as he recounts what happened.>
+If you could do me one last kindness, will you go see what's left of my family? They should be buried here at home with me. I just don't have the heart to check myself.
+## Progress
+I'm not holding out hope that there's much left, but I need to know.
+## Completion
+Thank you, <name>. We can all rest together now.
+If you don't mind, I'd like to be alone for a while. I'm sure there are other families waiting for an adventurer like you. Maybe you'll even get there on time next time.
+## Gains
+Upon completion of this quest you will gain:
+2,350 experience
+
+100 reputation with Brotherhood of the Horse
+
+XP data: {"name": "All That's Left", "level": 40, "reqlevel": 36, "xp": 2350, "mult": 1, "xpAtLevel": [40, 2350], "gain": 2350}
+
+## Comments (8)
+[+12] 2026-11-09 teejx: The Damage Locket portion of this quest is possibly bugged in a group, it drops from Converted Farmer but only 1 drops and it is not shared in your group. The farmer is on a short respawn, and when killed a second time drops the locket again.
+    > [+2] 2026-11-12 OdinTGE: I don't know if it's a bug, or intended, but yes: The farmer drops 1 locket. If you're in a group, only one person will get it.
+    > [-2] 2026-11-13 lielys: in a group of 5 currently waiting on farmer respawn, doesnt seem intentional since the quest before allowed us to share mementos placed on graves
+    > [+3] 2026-11-25 KevTheGreat: Not true anymore, drops for everyone
+    > [+0] 2026-12-02 Inkadog: Just posting to confirm KevTheGreat's comment - it does drop for everyone in the party now.
+[+5] 2026-11-13 Candy78: Respawns in about 3 minutes after being killed
+    > [+4] 2026-11-15 Steelbane1: ok so there are 2 parts.. both in same spot in the farmhouse, 1 on ground 1 off a named farmer.
+[+3] 2026-11-16 flytone: The doll is also in the barn, right behind the Farmer next to the wall.
+[+1] 2026-11-18 mordrid10100: 53.7, 45.0 - Barn
+[+1] 2026-11-18 PowPowPowell: Seems completly bugged killed the Farmer maybe 5 times no locket
+    > [+1] 2026-11-18 Huginn94: It's not bugged, RestedXP is wrong, there's a quest you need to pick up to get the locket.
+[+1] 2026-11-24 MoonslayerLB: I think soon as I entered the barn and started fighting, and saw the tooltip on the target mob, I realized the implications. Powerful yet tragic storytelling. The completion dialogue was crushing.
+[+5] 2026-11-25 dotdissent: [quote]"If you don't mind, I'd like to be alone for a while. I'm sure there are other families waiting for an adventurer like you. Maybe you'll even get there on time next time."[/quote]
+  
+  :(
+    > [+0] 2026-11-26 Chonar: I mean geez Elbrim, I know you're mouning, but no need to take it out on me like that, yknow?
+[+1] 2026-11-29 Rhurin: The environmental storytelling around the farm is really brilliant and dark. There are two small graves with dolls put in front of them, a small dog house with a skeleton inside, and this quest confirms the rest of his family ended up with a similar fate. This guy has really lost everything. Genuinely made me emotional, we need more of this.

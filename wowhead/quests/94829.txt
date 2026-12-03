@@ -1,0 +1,55 @@
+# Quest 94829: What We Lost
+https://www.wowhead.com/forever/quest=94829
+Quick facts: Level: 40 | Requires level 36 | Side: Alliance | Start: Farmer Elbrim | End: Farmer Elbrim | Sharable | Difficulty: 36 38 43 49 | Added in patch 1.60.1
+Series: 1. What We Lost 2. All That's Left
+
+## Quest text
+Collect 5 Farmers' Mementos from Twilight Raiders and place them on the graves west of Elbrim's Farm.
+5
+Farmers' Mementos (5)
+Mementos buried (5)
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 258697 "Farmer Elbrim" at 52.6,42.4 (2 spawns)
+- Riverglades [16591]: end npc 258697 "Farmer Elbrim" at 52.6,42.4 (2 spawns)
+- Riverglades [16591]: requirement object 621813 "Loose Soil" at 48.6,43.8 (8 spawns)
+- Riverglades [16591]: sourcerequirement npc 256952 "Twilight Raider" at 44,47 (73 spawns)
+
+## Description
+If you've come to demand more of our crop, you're too late. No doubt you saw my farm. Destroyed. All of it.
+Good folk toiled in these fields for years to feed troops and civilians alike. But when those cultists arrived, where was the military? Where was our promised protection after all the rations they'd taken from us?
+If you've any sense of decency, I beg you. The least we can do is recover their belongings from those cursed raiders. Let my people rest with their kin in the graveyard to the west.
+## Progress
+Every minute those Twilight Raiders defile my home is an insult to its memory. Get rid of them, and take back what is ours.
+## Completion
+It won't bring these folks back, but it does my heart good to know their souls are put to rest.
+## Gains
+Upon completion of this quest you will gain:
+2,350 experience
+
+100 reputation with Brotherhood of the Horse
+
+XP data: {"name": "What We Lost", "level": 40, "reqlevel": 36, "xp": 2350, "mult": 1, "xpAtLevel": [40, 2350], "gain": 2350}
+
+## Comments (5)
+[+5] 2026-11-11 absoluter: The graves are at 48.43, not on the side nearest the house.
+  
+  /way 48.43
+[+27] 2026-11-12 Bairead: The Graveyard is at 48, 43.
+  
+  You require [item=266148] dropped from [battle-pet=256952] patrolling the area to interact with the graves.
+    > [+0] 2026-11-13 Zenawi: The NPC respawns every 5–6 minutes, and each patch of Loose Soil currently consumes one Farmers' Mementos from your inventory upon use. However, I could imagine Blizzard changing this in the future so that you only need one for all patches of Loose Soil.
+    > [+2] 2026-11-15 capangel: /way #2548 48.33 43.82 Riverglades. - graveyard
+[+1] 2026-11-15 HarvHR: Once grabbing the mementos, head WEST of where Farmer Elbrim is until you reach the crypt. The graves are intractable around this.
+  
+  e: Clearly I was too sleep deprived to work out a compass
+    > [+2] 2026-11-20 Iimes: *west, you have to go west
+[+1] 2026-12-01 GibbleFenwick: [b]FYI[/b] You may be wondering why you can't interact with any of the graves in the little graveyard attached to the immediate west of his farm.
+  That's because blizzard in their infinite(simal) "wisdom" decided to use a [i]different[/i] graveyard to the west. :facepalm:
+  A larger graveyard further to the west with a small crypt. Where soil in front of various graves can be interacted with.
+  FFS blizzard - why? :(
+  Get rid of the little attached graveyard and STOP trying to [u]trick[/u] players.
+  
+  There's a MASSIVE difference between challenge and trolling.
+  This is too much troll in an area lacking in challenge.
+[+1] 2026-12-01 DiamondOrPoor78: The momentos drop 100% of the time if you have the quest which is great

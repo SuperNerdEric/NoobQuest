@@ -1,0 +1,36 @@
+# Batch 187 reviewed: 39 quests
+Q 96996 | Wowhead Forever quest 96996 comments (Corenna)
+S @Zephras Isle 53.6,81.3 1 | Click the Empyrean Galestrider | obj=Empyrean Galestrider | f
+S @Zephras Isle 53.7,81.3 1 | Click the Stormy Galestrider | obj=Stormy Galestrider | f
+S @Zephras Isle 53.7,81.3 1 | Click the Umber Galestrider | obj=Umber Galestrider | f
+T Talk to Genn again to pick mount
+
+Q 97205 | Wowhead Forever quest 97205 page text (Learn Apprentice Riding from Genn)
+S @Zephras Isle 53.83,81.33 1 | Learn Apprentice Riding from Genn Fairweather | obj=Genn Fairweather | f
+
+Q 99203 | Wowhead Forever quest 99203 page text (Learn Journeyman Riding from Genn)
+S @Zephras Isle 53.83,81.33 1 | Learn Journeyman Riding from Genn Fairweather | obj=Genn Fairweather | f
+
+Q 99216 | Wowhead Forever quest 99216 page text and quest 96996 comments (Corenna)
+S @Zephras Isle 54.1,80.6 1 | Click the Swift Empyrean Galestrider | obj=Swift Empyrean Galestrider | f
+S @Zephras Isle 54.0,80.7 1 | Click the Swift Stormy Galestrider | obj=Swift Stormy Galestrider | f
+S @Zephras Isle 54.1,80.5 1 | Click the Swift Umber Galestrider | obj=Swift Umber Galestrider | f
+T Talk to Genn again to pick mount
+
+Q 97029 | Wowhead Forever quest 97029 comments (Yakiniku, BreCee)
+# note: quest only appears after looting the Ancient Hilt in Ruins of Ban'aethal (Altairus' lair, 58.1,24.0) using a Night Watchman's Torch (item 280612); it is a separate prerequisite
+
+Q 86615 | Wowhead Forever quest 86615 comments (Tygg1, Sallara, Darkhonors)
+H #1 | Steam tank room, back left corner
+
+Q 86747 | Wowhead Forever quest 86747 page text (Severed Legashi Horn x5)
+S @Azshara 61.4,25.1 5 | Kill Legashi Satyr for 5 Severed Legashi Horns | t=Legashi Satyr
+
+Q 90750 | Wowhead Forever quest 90750 comments (Okiwari)
+S @Mount Hyjal 15.0,51.0 1 | Talk to the peasant carrying wood | t=Peasant | f
+
+Q 91696 | Wowhead Forever quest 91696 comments (Dosphal, Murre95)
+S @Mount Hyjal 31.5,58.6 8 | Escort the Matriarch out of Deadwood Den | t=Barkskin Matriarch | f
+E
+# note: very slow escort (about 8 minutes); it ends when she walks just outside the cave
+# DONE

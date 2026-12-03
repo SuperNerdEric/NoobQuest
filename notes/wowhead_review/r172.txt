@@ -1,0 +1,21 @@
+# Batch 172 reviewed: 17 quests
+Q 97891 | Wowhead Forever quest 97891 comments (jahf, Artio)
+V @Undercity 49,59 | Take the side path | for=turnin
+
+Q 962 | Wowhead Forever quest 962 comments (cpl0311, Thottbot, Chandrialla)
+V @Thunder Bluff 30.9,30.9 | Enter the cave | for=accept;turnin
+A Cave under Spirit Rise
+T Cave under Spirit Rise
+
+Q 1486,1487 | Wowhead Forever quest 1486/1487 comments (Thranduel, hawkswin, Stephen3337, Oceandust)
+V 50.4,35.5 | Climb the mountain ramp | for=accept;turnin
+V 46,33.3 | Drop down to left eye | for=accept;turnin
+A Cave in left eye of face
+T Cave in left eye of face
+
+Q 6981 | Wowhead Forever quest 6981 comments (Phreeze83, geekySmurfer, Thottbot)
+S 62.98,37.2 | Talk to Sputtervalve about the shard | t=Sputtervalve | f | obj=Sputtervalve
+V 48.4,29.96 | Climb the hill path | for=turnin
+V 47.85,31.67 | Follow the path up | for=turnin
+T Hut on top of mountain
+# DONE

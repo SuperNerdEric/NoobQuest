@@ -1,0 +1,44 @@
+# Quest 92873: Proof of Concept
+https://www.wowhead.com/forever/quest=92873
+Quick facts: Level: 41 | Requires level 35 | Side: Horde | Start: Orgrul | End: Orgrul | Not sharable | Difficulty: 35 37 39 44 51 | Added in patch 1.60.1
+Series: 1. Brutal Politics 2. Magram Alliance Assault on the Kolkar 3. Broken Tears 4. A Conqueror's Crown 5. Valley of Bones 6. Mountain of Bones Outcast Necromancers 7. Corrupting Tears 8. Proof of Concept 9. No Mercy for the Weak Bone Raising 10. Bristleback Retreat 11. Long-Term Solutions Threat of Starvation 12. Return to Orgrul 13. Khan Jehn
+
+## Quest text
+Maintain your reputation with the Magram Clan, then bring 426 Well Cursed Bones from a successful ritual back to Orgrul.
+426
+Well Cursed Bone (426)
+Magram Clan Centaur (Honored)
+Provided item: 
+Rudimentary Necromancy Staff (1)
+
+## Map pins (wowhead)
+- Shen'dralas [16651]: start npc 253136 "Orgrul" at 35.6,12.8 (2 spawns)
+- Shen'dralas [16651]: end npc 253136 "Orgrul" at 35.6,12.8 (2 spawns)
+- Desolace [405]: sourcerequirement npc 253360 "Nascent Undead Ravager" at 68.4,84.4 (3 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+We already know these crystals are capable of more than sundering the ground--the Gelkis have proven that they can be twisted for necromantic power. Do you remember the bones I had you collect? I assembled them as best I could just up the hill. There was enough for two workable skeletons.
+<Orgrul hands you a newly made staff.>
+I will deliver the Necrokhan's staff while you play with your new toy. Return only once you can prove that you know how to use it.
+## Progress
+Despite your aid thus far, if you are unable to raise the dead then your usefulness with the Magram has come to an end.
+## Completion
+I can see a new fire burn brightly in your eyes, outsider. You have demonstrated your ability to create your own armaments, summon minions to do your bidding, and most importantly to assert your dominance when they refuse to follow your command.
+A shame you have no centaur blood in you. You would be well on your way to become the next Khan.
+## Rewards
+You will be able to choose one of these rewards:
+Blade of the Magram Clan
+Staff of Revelations
+Desperate Barrier
+## Gains
+Upon completion of this quest you will gain:
+2,450 experience
+
+500 reputation with Magram Clan Centaur
+
+XP data: {"name": "Proof of Concept", "level": 41, "reqlevel": 35, "xp": 2450, "mult": 1, "xpAtLevel": [41, 2450], "gain": 2450}
+
+## Comments (2)
+[+6] 2026-11-12 Poms: You must use the Rudimentary Necromancy Staff at /way 68.4, 84.6. In desolace, 2 undead spawn and is enough to get the 426 bones. Undead are lvl 41
+[+1] 2026-12-01 Jemikwa: The skeletons are around the corner from Orgrul back in Desolace. They're sitting next to each other by a mountain bordering Shen'dralas. Killing both of them retrieves all 426 bones.

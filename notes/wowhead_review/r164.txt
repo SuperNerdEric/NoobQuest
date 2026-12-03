@@ -1,0 +1,38 @@
+# Batch 164 reviewed: 25 quests
+Q 5088 | Wowhead Forever quest 5088 comments (Tankme, Ekirix, Potawto)
+V 31.2,37 | Take the ramp up | for=obj
+U #1 | 12785
+
+Q 5147 | Wowhead Forever quest 5147 comments (13910, dendromecion, ataylor)
+V 31.2,37 | Take the ramp up | for=obj
+
+Q 5151 | Wowhead Forever quest 5151 comments (10574, Ormriss, Thottbot)
+S 22.8,24.5 | Open the panther cage with the key | use=12942
+
+Q 6627 | Wowhead Forever quest 6627 comments (5340, Aracai, 2998)
+S @Stonetalon Mountains 78.8,45.7 | Talk to Braug, answer Neltharion, talk again | t=Braug Dimspirit | obj=Braug Dimspirit | f
+
+Q 6628 | Wowhead Forever quest 6628 comments (5097, Stza, Tankme)
+S @Undercity 57.8,65.4 | Talk to Parqual, answer Ner'zhul, talk again | t=Parqual Fintallas | obj=Parqual Fintallas | f
+
+Q 98070 | Wowhead Forever quest 98070 comments (BowWow, DoctorJohnMD)
+V 27.5,49.5 | Enter the cave | for=#3
+
+# note: 98069 Stolen Freewind Supplies - description says supplies are at the cliff base and inside the same cave (entrance 27.5,49.5 per quest 98070 comment); no comments of its own
+
+Q 264 | Wowhead Forever quest 264 comments (Thottbot, Forolden, Stoichkov)
+T Click the candlelit tomb, not the pendant
+
+Q 1064 | Wowhead Forever quest 1064 comments (Allakhazam)
+V 30,30 | Enter the Pools of Vision | for=turnin
+
+Q 1067 | Wowhead Forever quest 1067 comments (Allakhazam; entrance coords from quest 1064)
+V 30,30 | Enter the Pools of Vision | for=turnin
+
+Q 1086 | Wowhead Forever quest 1086 comments (WokkaD, MorsGladius, Allakhazam)
+U #2 | 5638
+
+Q 1136 | Wowhead Forever quest 1136 comments (sinjin, CruJones033, 10258)
+S @Alterac Mountains 37.5,67.2 | Use Fresh Carcass at the Flame of Uzel | use=5810 | t=Frostmaw
+
+# DONE

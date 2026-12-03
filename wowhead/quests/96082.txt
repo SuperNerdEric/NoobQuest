@@ -1,0 +1,43 @@
+# Quest 96082: Doctor's Orderly
+https://www.wowhead.com/forever/quest=96082
+Quick facts: Level: 40 | Requires level 36 | Side: Alliance | Start: Brother Lowley | End: Brother Lowley | Not sharable | Difficulty: 36 38 43 49 | Added in patch 1.60.1
+
+## Quest text
+Bandage up 3 Wounded Soldiers for Brother Lowley.
+Wounded Soldier treated (3)
+Makeshift Bandages (Provided) (1)
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 263613 "Brother Lowley" at 65.4,79 (1 spawn)
+- Riverglades [16591]: end npc 263613 "Brother Lowley" at 65.4,79 (1 spawn)
+- Riverglades [16591]: requirement npc 263614 "Wounded Soldier" at 65.4,79 (3 spawns)
+
+## Description
+I will fashion the cloth you've given me into bandages. In the meantime, please take these ones that I have already made, and dress the wounds of the soldiers who need it. It should be a matter of basic first aid.
+Your assistance here is both necessary, and highly appreciated. I simply cannot be everywhere at once.
+## Progress
+How fare the soldiers?
+## Completion
+Good work. That will suffice for now.
+At least until their wounds re-open, or new soldiers get brought in...
+<Brother Lowley rubs his temples for a moment before re-adopting his stoic demeanor.>
+## Gains
+Upon completion of this quest you will gain:
+1,550 experience
+
+75 reputation with Brotherhood of the Horse
+
+XP data: {"name": "Doctor's Orderly", "level": 40, "reqlevel": 36, "xp": 1550, "mult": 1, "xpAtLevel": [40, 1550], "gain": 1550}
+
+## Comments (4)
+[+4] 2026-11-10 Cryv: Itt seems the quest is a little buggy.
+  You cannot target the wounded soldiers with the Makeshift Bandages- but you can target yourself with them.
+  
+  Step on the wounded soldiers, use the Makeshift Bandages on yourself and the soldiers will be healed
+    > [+1] 2026-11-17 satinique: Seems to have been fixed :) I was able to target them on their beds, and use the item on them :)
+    > [+0] 2026-12-02 FalconRunner11: I still had to do this. I tried relogging, dropping the quest and picking it up again, and disabling all my addons. Nothing worked. It only worked when I stood on top of a Wounded Soldier, (with no target) used the bandages, then moused over my own character model and clicked on myself.
+[-1] 2026-11-17 satinique: I know you only require 3 for the quest, but with 5 there, I had to heal them all!
+[+3] 2026-11-23 Illuminance: [quest=96081] is a prerequisite (20 Mageweave Cloth turn-in)
+[+1] 2026-11-30 Pomodorosan: This quest is funny. The bandage can be used without a target and then swapped to the wounded soldier to cure them. There's no range limit on the bandage - only the 200 render distance. There's also no line of sight requirement.
+  
+  One could be a little rascal and hide in the keep nearby and bandage the soldiers over and over, making it harder for others to complete the quest.

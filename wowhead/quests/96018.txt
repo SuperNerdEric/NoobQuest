@@ -1,0 +1,68 @@
+# Quest 96018: Powering the Pylons
+https://www.wowhead.com/forever/quest=96018
+Quick facts: Level: 43 | Requires level 35 | Side: Both | Start: Mordent Evenshade | End: Mordent Evenshade | Not sharable | Difficulty: 35 39 41 46 53 | Added in patch 1.60.1
+Series: 1. Strange Pylons 2. Fragments of the Pylons 3. Powering the Pylons 4. A Brief History Lesson 5. Meeting the Magister
+
+## Quest text
+Acquire the Mana Sieve from within the temple in Shen'dralas and use it to collect Ancient Mana Crystals. Once you have acquired enough mana, empower the pylons and return to Mordent Evenshade.
+Mana Sieve (1)
+Western pylon repaired (1)
+Eastern pylon repaired (1)
+Pile of Pylon Parts (Provided) (1)
+Coalesced Mana Crystal (1)
+
+## Map pins (wowhead)
+- Shen'dralas [16651]: start npc 253471 "Mordent Evenshade" at 35,46.4 (2 spawns)
+- Shen'dralas [16651]: end npc 253471 "Mordent Evenshade" at 35,46.4 (2 spawns)
+- (wowhead: 4 objective(s) not mapped)
+
+## Description
+You may have seen the floating sparks of mana scattered throughout Shen'dralas. This is a new phenomenon, likely the result of the damage the pylons have endured.
+We need this mana back in a semicrystallized form. We can accomplish this by using the Mana Sieve found within the temple. Borrow the sieve and collect any floating mana orbs you find.
+The temple's denizens will not appreciate their precious artifact being borrowed without their consent, but they will understand in time.
+## Progress
+It is good to see you again, <name>.
+## Completion
+I see you have successfully repaired the pylons--how could I not notice?
+<Mordent gestures up and toward the skies, his gaze briefly followed in that direction as well. As his attention returns to you, he lofts his brow as he takes note of your seemingly lesser levels of enthusiasm.>
+## Gains
+Upon completion of this quest you will gain:
+3,600 experience
+
+XP data: {"name": "Powering the Pylons", "level": 43, "reqlevel": 35, "xp": 3600, "mult": 1, "xpAtLevel": [43, 3600], "gain": 3600}
+
+## Comments (10)
+[+138] 2026-11-10 Jahikoi: Step 1: Go into the big temple and on the top floor, grab the mana sieve.
+  Step 2: Grab 8 mana from the arcane balls around shendralar (that previously hurt you)
+  Step 3: Use the OTHER quest item you got w/ 4 of the mana to repair it
+    > [+12] 2026-11-10 cipriani2k: Pylons located at: 43, 35 and 73, 24
+    > [+2] 2026-11-11 Syncness: Stand in the explosion to loot the arcane ball thing. This seems like a pre-req to unlock quests in the area.
+[+17] 2026-11-12 Sevenfm: [item=271882] is usable while in stealth, making the 2x [npc=252711]s near the Western Pylon and 3x ( ! ) by the Eastern Pylon much less threatening.
+    > [+1] 2026-11-12 Fermander: Great tip, thanks
+[+3] 2026-11-12 nyczbar42: [quote]
+  /way 46.1 78.0 - Mana Slave
+  /way 43.5 34.2 - Western Pylon
+  /way 73.0 23.3 - Eastern Pylon
+  [/quote]
+[+87] 2026-11-12 iriecolorado: 1. Get the quest
+  2. Go to /way 46.09, 78.14 and pick up the Mana Sieve on the top floor.
+  3. Go to the arcane orbs that are producing the mini arcane explosions and stand in the explosions to collect the Coalesced Mana Crystals
+  4. Go to /way 43.5 34.2 - Western Pylon and /way 73.0 23.3 - Eastern Pylon and use the Pile of Pylon Parts to repair the pylons.
+    > [+5] 2026-11-18 skyline33: ETA: UNSTABLE MANA RIFT: neutral orb that quickly spawns orbs you walk through. get 8 (is step 3) .level 42 and the worst quest I have come across. Explains nothing and markers in all the wrong order
+    > [+0] 2026-11-28 Aisenfaire: There is an Unstable Mana Rift right there at /way 37.6, 46.3. Don't attack it. Just run around looting the orbs it throws out until you have 8 (4 needed for each pylon). If it isn't there, try the other spots: https://www.wowhead.com/forever/npc=264149/unstable-mana-rift
+[+17] 2026-11-14 hbivnm: Each pylon needs 4 [item=255667] gathered from orbs created by [npc=264149]
+  [code]
+  /way #2652 46.2 78.0 Mana Sieve (Top floor)
+  /way #2652 43.6 34.8 Western pylon
+  /way #2652 73.5 23.0 Eastern pylon
+  [/code]
+[+8] 2026-11-17 msciwoj: One point of caution - the respawn timer on the Pylon Protectors is EXTREMELY short. Something like 20-30 seconds. I was not able to keep 2 of them dead at the same time while only pulling one at the time (which is possible, but it kinda doesn't make sense because they respawn immediately). I suppose it is good for XP because you can just continue to kill them but they drop no loot.
+[+59] 2026-11-18 nicenoob: Just my own opinion here and some feedback for the quest designers.
+  I hate it when the quest is poorly explained and the quest markers are confusing.
+  You shouldnt have to come to Wowhead to figure out what it is you have to do.
+    > [+9] 2026-11-18 skyline33: The very least would be the 1st marker being in the temple! I cleared the nearest pylon and adds respawn ASAP....
+[+5] 2026-11-25 Chillrogg: The mana sieve is on the second floor of the giant temple at /way 46.26, 78.03. Go into the giant temple, up the stairs, take a right and you'll see a giant silver bowl of glowy water.
+[+1] 2026-11-25 eXe9: To collect the Coalesced Mana Crystals, you have to stand in/catch the blue orbs/clouds flying from the Unstable Mana Rifts scattered around the area. You need 4 for each pylon
+[+3] 2026-11-30 mysticalos: For those color blind like me, stairs inside temple are at 48.1, 80.9
+  
+  it may sound stupid, but it took me 10 minutes to find them because the color contrast in temple was very hard to tell stairs from wall

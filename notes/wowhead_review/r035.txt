@@ -1,0 +1,40 @@
+# Batch 035 reviewed: 37 quests
+Q 6395 | Wowhead Forever quest 6395 comments (6001, Thottbot, WokkaD)
+H #1 | Click the mound, fenced graveyard
+Q 8464 | Wowhead Forever quest 8464 comments (Thottbot, Allakhazam)
+H #3 | Ursa on the hilltop ridge
+Q 8481 | Wowhead Forever quest 8481 comments (Tetris, Thottbot, Allakhazam)
+S @Winterspring 67.2,35.8 1 | Plant the torch at High Chief Winterfall's cave mouth | use=21144
+S @Winterspring 67.2,35.8 4 | Kill Xandivious, then loot the essence bag by his corpse | t=Xandivious
+# note: needs Timbermaw Hold Exalted to get it; Xandivious is a 62 elite, drops a lootable bag not a corpse loot.
+Q 79976 | Wowhead Forever quest 79976 comments (Onsokomaru, Mypciscraze)
+V @Hillsbrad Foothills 87.6,47.9 | Climb the wagon onto the wall | for=accept
+Q 917 | Wowhead Forever quest 917 comments (2759, Thottbot, Allakhazam, PPSF)
+V 57,32 | Enter Shadowthread Cave | for=obj
+R 60
+Q 920 | Wowhead Forever quest 920 comments (Thottbot)
+T Top room of Aldrassil
+Q 921 | Wowhead Forever quest 921 comments (Boxofbeer, Allakhazam)
+A Top room of Aldrassil
+U #1 | 5185
+H #1 | Stand in the moonwell
+T Top room of Aldrassil
+Q 3521 | Wowhead Forever quest 3521 comments (Thottbot, Allakhazam)
+S 57.7,37.6 | Pick 4 Moonpetal Lilies around the pond | obj=Moonpetal Lily | item=10641
+Q 3522 | Wowhead Forever quest 3522 comments (Spilledstars, Thottbot)
+T Up gully west of spider cave
+Q 4495 | Wowhead Forever quest 4495 comments (Thottbot, Allakhazam, Boxofbeer)
+T Up gully west of spider cave
+Q 753 | Wowhead Forever quest 753 comments (Thottbot)
+H #1 | Click the jugs by the well
+Q 781 | Wowhead Forever quest 781 comments (Thottbot, Allakhazam, cathtail)
+S 58,85 2 | Enter cave, click the Dirt-stained Map on floor | item=4850
+Q 3376 | Wowhead Forever quest 3376 comments (Thottbot, Allakhazam)
+H #1 | In the biggest tent
+# note: comments (several, high votes) place Sharptusk at about 64,77 while the data point is 61,78; verify in game.
+Q 3906 | Wowhead Forever quest 3906 comments (Cheezypoofs25, Thottbot)
+A Only offers when he stands still
+T Only when he stands still
+# note: 6031 Runecloth objective is a vendor in Darnassus on a Horde quest; needs Timbermaw Friendly, vendor location should be checked.
+# note: 8960 Ghost Revealer step has no item ID in the packet, so no use= added.
+# DONE

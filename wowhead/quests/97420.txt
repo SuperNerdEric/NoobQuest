@@ -1,0 +1,39 @@
+# Quest 97420: Reduce, Reuse, Reconcile
+https://www.wowhead.com/forever/quest=97420
+Quick facts: Level: 36 | Requires level 31 | Side: Alliance | Start: Gnaz Blunderflame | End: Gnaz Blunderflame | Sharable | Difficulty: 31 32 34 39 45 | Added in patch 1.60.1
+
+## Quest text
+Acquire 4 Drums of Crude Oil from the Venture Co. operations at Lake Nazferiti, then return to Knaz Blunderflame in Stranglethorn Vale.
+4
+Drum of Crude Oil (4)
+
+## Map pins (wowhead)
+- Stranglethorn Vale [33]: start npc 2687 "Gnaz Blunderflame" at 51,35.2 (2 spawns)
+- Stranglethorn Vale [33]: end npc 2687 "Gnaz Blunderflame" at 51,35.2 (2 spawns)
+- Stranglethorn Vale [33]: sourcerequirement npc 1097 "Venture Co. Mechanic" at 42.4,18.4 (7 spawns)
+- Stranglethorn Vale [33]: sourcerequirement object 665153 "Drum of Crude Oil" at 42.7,18.7 (4 spawns)
+
+## Description
+I have a favor to ask of someone, and you look helpful!
+You see this baby here? Ain't she a beaut? This is my newest racer, designed and built all by myself, because SOMEONE wouldn't help. I plan on taking this to the races in Thousand Needles, but it needs a little extra kick.
+Now, I'm too handsome to be a goblin, and I know better than to trust their tech, but I know the Venture Co struck liquid gold over at the lake. I'm sure they won't mind if you, erm, borrowed some? They won't even notice!
+## Progress
+Well, hello again! Any luck with the oil?
+## Completion
+Wowee! This can make enough rocket fuel to propel me all the way to the raceway! Well, not really, that would be impossible given the ocean and all... but I can probably drive this thing the rest of the way once I get it shipped over to Kalimdor!
+Thanks, friend! I don't have much to offer for a reward, but maybe we can race together sometime?
+## Gains
+Upon completion of this quest you will gain:
+2,800 experience
+
+XP data: {"name": "Reduce, Reuse, Reconcile", "level": 36, "reqlevel": 31, "xp": 2800, "mult": 1, "xpAtLevel": [36, 2800], "gain": 2800}
+
+## Comments (4)
+[+3] 2026-10-09 Rakaaria: Reduce, reuse, ecyce
+[+1] 2026-11-17 deviouz8: These drops from Venture Co. Mechanic. They are at the middel lake where you do other quest for crystal and blueprint. Alot of them at the Rigg.
+[+5] 2026-11-19 123user: These [i]also[/i] spawn as separate [b]objects[/b]. They look like [b]barrels[/b]. I found some [b]in the structure[/b] itself, but [b]also underwater below the structure[/b]. If there aren't a lot of mobs around or if you're doing this in a group, make sure you look for those!
+  
+  If the barrels don't sparkle by default, you can use this macro to make them more visible:
+  [code]/console outlineModeShowLootEffectWhenDisabled 1
+  /console graphicsOutlineMode 0[/code]
+[+1] 2026-12-02 mysticalos: Get up to npc to start quest at 49.8, 38.3

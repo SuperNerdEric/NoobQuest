@@ -1,0 +1,52 @@
+# Quest 2399: The Sprouted Fronds
+https://www.wowhead.com/forever/quest=2399
+Quick facts: Level: 10 | Requires level 4 | Side: Alliance | Start: Sprouted Frond | End: Sprouted Frond | Sharable | Difficulty: 4 6 8 13 16 | Added in patch 1.13.2 "Classic"
+Requires: The Shimmering Frond
+
+## Quest text
+## Completion
+The fronds Denalan planted within his garden have sprouted and grown. They tremble, eager to be picked....
+
+## Map pins (wowhead)
+- Teldrassil [141]: start object 7510 "Sprouted Frond" at 60.8,68.5 (2 spawns)
+- Teldrassil [141]: end object 7510 "Sprouted Frond" at 60.8,68.5 (2 spawns)
+- Darkshore [148]: start object 7510 "Sprouted Frond" at 33.8,81.9 (39 spawns)
+- Darkshore [148]: end object 7510 "Sprouted Frond" at 33.8,81.9 (39 spawns)
+
+## Rewards
+You will receive:
+5
+Sprouted Frond
+## Gains
+Upon completion of this quest you will gain:
+90 experience
+
+10 reputation with Darnassus
+
+XP data: {"name": "The Sprouted Fronds", "level": 10, "reqlevel": 4, "xp": 85, "mult": 1, "xpAtLevel": [10, 85], "gain": 90}
+
+## Comments (10)
+[+0] 2004-12-11 Allakhazam: This quest should actually be nested under shimmering frond.
+[+1] 2005-01-05 Allakhazam: Yeah, this quest exists. The Shimmering Frond starts in a harpy's nest or something, waaaay north of the glade. You should see a big pink light surrounding a palm-like tree. You just run your mouse over the tree to see the gear for the quest, and right click to get it.... easy.
+[+5] 2005-02-21 Allakhazam: This quest is given by opening a sprouted frond after Denalan plants the Shimmering Frond.
+  
+  The reward is immediate.
+  
+  The quest should be linked to the following prereq quest:
+  Quest: The Shimmering Frond
+  [quest=931] Mobs:
+  Denalan at Lake Al'Ameth
+  [npc=2080]
+[-4] 2004-12-11 Allakhazam: Does this quest even exist?
+[+3] 2005-01-31 Allakhazam: Well I found the shimmering frond, but no sprouted frond. the loc of the shimmering one (in harpy camp) is 65,102  35,28, on a hill full of harpies. I found the Glowing Fruit one in Gnarlpine at loc 65,101  42,75. Anyone got a loc on the Sprouted one?
+    > [+1] 2007-03-03 Allakhazam: When he plants the sprout, you can right click on one of the small trees in the box, that is the quest..
+[+25] 2019-08-08 Drejjmit: Had to wait for another person to make him plant a seed. My seed didn't spawn any Sprouted Frond.
+[+74] 2019-08-27 Kraxiloth: This quest is somewhat bugged. Upon turning in the pre-quest The Shimmering Frond, Denalan will run over to his planter and plant some seeds. Three sprouts will spring, and you need to click one of them for the quest. The problem is that the moment someone else turns in a quest to Denalan, it removes everything else in the planter and instead sets it to the stage that person is in the chain.
+  
+  The only remedy is to wait for someone else to turn in the pre-quest and get one of the three sprouts before they despawn.
+    > [+4] 2019-09-08 sivla: This is a real strange buggy quest in classic. I mean really strange. I started this quest completed it, ran back a few minutes later to empty my bags and get the 5 fronds quest reward, well I got the reward, but strangely the map claims the same npc as the exact same quest, that I just completed not more than 2 minutes previously, however the npc has no quest. The trouble is I have brought a human here so I can race rep grind for the cat mount, so every quest the night elves give is imperative..i just happen to remember them all, i just dont want the endless grind later.
+    > [+2] 2019-12-27 KrakenDes: I had the same issue where it was saying I still had a quest there after I turned it in. A /reload fixed it.
+[+6] 2019-09-05 grafspe806: Well since i was in this area on night 1 of classic launch there was tons and tons of ppl around this guy and it was a pain. I thought there was more quests with him and didnt find out till i downloaded the add on Questie  and saw that i still needed this one.  I had to do what other ppl here suggested just wait around till some one else completed this and it happened while i was typing this out . Wish this could get fixed in future
+[+0] 2019-11-27 LaffiBoozegnome: Prequest: Strange Fronded Plant, found at 34.7 28.8.
+[+1] 2026-11-21 ragectl: This quest still has issues if other players are handing in quests. If another player hands in the earlier quest to spawn boglings then the plants will despawn until someone hands in a quest to plant the seeds again. 
+  This can all be completed at the planter boxes with Denalan, if the quest marker appears above the plants in the planter boxes.

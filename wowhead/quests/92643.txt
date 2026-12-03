@@ -1,0 +1,33 @@
+# Quest 92643: The Turncoat
+https://www.wowhead.com/forever/quest=92643
+Quick facts: Level: 11 | Requires level 6 | Side: Both | Race: High Order Skyborne | Start: Talaanis Shadowsong | End: Dead Cultist | Sharable | Difficulty: 6 7 9 14 17 | Added in patch 1.60.1
+Series: 1. The High Elder's Request 2. The Turncoat Al'Aketh Assassins 3. Unfortunate News 4. The Cult's True Plans 5. Desperate Times 6. Prepare for Battle 7. Making Our Move
+
+## Quest text
+Find the cultist turncoat at the house just inside the highlands northwest of Valanaar.
+Find the secluded house in Shen'dar Highlands (1)
+Find the Al'Aketh Turncoat (1)
+
+## Map pins (wowhead)
+- Zephras Isle [16593]: start npc 252476 "Talaanis Shadowsong" at 66.2,76.6 (2 spawns)
+- Zephras Isle [16593]: end npc 253372 "Dead Cultist" at 56,58.8 (1 spawn)
+- Zephras Isle [16593]: requirement npc 253372 "Dead Cultist" at 56,58.8 (1 spawn)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+There is a turncoat amongst the Al'Aketh. They claim to know the cult's true intentions for the island and want to come in, but will only do so with assurances of protection.
+This defector is hiding at a secluded residence just northwest of Valanaar inside the highlands. I need someone who can discreetly go there, find the traitor, and escort him back to us. This might be a trap, but if this information is as important as this traitor claims, it's worth some risk.
+## Completion
+<This man is clearly dead, killed by the assassins that you fought outside the house. As you kneel down to inspect the body you notice the glinting reflection of something shiny...>
+## Gains
+Upon completion of this quest you will gain:
+660 experience
+
+50 reputation with Windshapers
+50 reputation with High Order
+
+XP data: {"name": "The Turncoat", "level": 11, "reqlevel": 6, "xp": 660, "mult": 1, "xpAtLevel": [11, 660], "gain": 660}
+
+## Comments (1)
+[+25] 2026-09-21 WoWClassic: The place is swarming with level 9 mobs, so expect that, nevertheless, the guy you are looking for is the Dead Cultist located inside the house at coords:
+  /way 56 58.8

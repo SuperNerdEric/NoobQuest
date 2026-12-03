@@ -1,0 +1,11 @@
+# Batch 027 reviewed: 8 quests
+Q 8419,8420 | Wowhead Forever quest 8420 comments (Thottbot, Allakhazam) and map pins
+# note: data places Felcloth at a Winterspring vendor; satyrs in Felwood drop it (also on the auction house). Felcloth item ID is not in the packet.
+S @Felwood 35.4,66.8 5 | Kill Jadefire satyrs for Felcloth | t=Jadefire Felsworn;Jadefire Rogue;Jadefire Shadowstalker | obj=Felcloth
+
+Q 65593 | Wowhead Forever quest 65593 comments (nuclearfrisson, HellRaven)
+H #1 | Upstairs in the house, far corner
+
+Q 65597 | Wowhead Forever quest 65597 page (Lovers' Hearts provided item 190181)
+S @Undercity 86.3,26.3 3 | Stand on the circle; use the Hearts; kill the Incubus. | t=Summoned Incubus | use=190181 | obj=Lovers' Hearts
+# DONE

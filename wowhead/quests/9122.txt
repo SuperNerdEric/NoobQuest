@@ -1,0 +1,71 @@
+# Quest 9122: The Dread Citadel - Naxxramas
+https://www.wowhead.com/forever/quest=9122
+Quick facts: Level: 60 | Requires level 60 | Side: Both | Start: Archmage Angela Dosantos | End: Archmage Angela Dosantos | Sharable | Difficulty: 60 63 72 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+Archmage Angela Dosantos at Light's Hope Chapel in the Eastern Plaguelands wants 2 Arcane Crystals, 1 Nexus Crystal and 30 gold pieces. You must also be Revered with the Argent Dawn.
+2
+Arcane Crystal (2)
+Nexus Crystal (1)
+Argent Dawn (Revered)
+Required money: 30 (1)
+
+## Map pins (wowhead)
+- Eastern Plaguelands [139]: start npc 16116 "Archmage Angela Dosantos" at 81.4,58.2 (2 spawns)
+- Eastern Plaguelands [139]: end npc 16116 "Archmage Angela Dosantos" at 81.4,58.2 (2 spawns)
+- (wowhead: 3 objective(s) not mapped)
+
+## Description
+In the thick of Plaguewood lies the entrance to the dread citadel of Naxxramas. Previously, all attempts to enter had been stymied by the magical wards placed upon the rune portal. That is, until now.
+We have devised a way to gain entry via a permanent arcane cloaking of sorts - an old cantrip of the Kirin Tor with a few modifications of my own. With that said, the cloaking is costly. Since your dedication to the cause of the Dawn is admirable, we are willing to incur some of those costs.
+## Progress
+None have entered Naxxramas and lived to tell the tale.
+## Completion
+You will feel a slight tingle, <name>. That sensation means it's working. Once complete, you will be able to enter Naxxramas by stepping upon the rune portal in Plaguewood.
+## Gains
+Upon completion of this quest you will gain:
+200 reputation with Argent Dawn
+ See if you've already completed this by typing:
+ <pre class="tip
+
+XP data: {"name": "The Dread Citadel - Naxxramas", "level": 60, "reqlevel": 60}
+
+## Comments (20)
+[-6] 2006-06-18 Thottbot: whatever...where did u get the quest?, it's a chain or something like that?
+[+15] 2006-06-18 Thottbot: It's an attument quest. Let you go into Naxx - the new 40man raid instance.
+[+24] 2006-06-18 Thottbot: Naxx is located at 39,25 in EPL part of plaguewood near the eastern gates.
+[-3] 2006-07-25 Thottbot: Exalted is free, not cheaper.
+[+8] 2006-08-30 Thottbot: i believe free is still cheaper
+[+10] 2006-08-30 Thottbot: You can start the quest at honoured, but I seriously reccommend doing it at revered. At honored it'll set you back about 300g. At revered it's far less costly. The price reduction for exhalted isn't really worth your time.
+[+1] 2006-10-06 Thottbot: If you do Naxx attunement at Honored instead of Revered, you're either someone who buys gold or a complete moron.
+  
+  It's more than 60% cheaper to do it at revered.
+[+5] 2006-10-06 Thottbot: When you are Exalted with Argent Dawn its free ;)
+  revered is cheaper than honored but you still have to get a couple of things and pay some sweet cashish!
+[+4] 2006-11-11 Thottbot: Do we receive AD rep at completion of this quest?
+[+7] 2006-11-11 Thottbot: thanks. 
+  
+  I was wondering if it worths doing the quest at revered or to wait at exalted.&nbsp; I'm only missing about 3600 points before hitting exalted and only a few in the guild are attuned to naxx instance and we only have done 2 first boss in bwl and not begun AQ40 yet so...
+  
+  I don't know when we'll do naxx or if I could get opportunitues to do it at the moment with 7/8 items set from MC and 1 item set from Onyxia.
+[-5] 2007-03-01 Thottbot: you know you can get the quest when your also friendly with AD but it has it requires 60g not including buying nexus and arcone crystals
+[+1] 2007-03-01 Thottbot: you know you can get the quest when your also friendly with AD *but it* requires 60g not including buying nexus and arcane* crystals
+[+14] 2007-03-19 Thottbot: You can pick up the quest friendly but to turn it in requires honored
+[+7] 2007-04-03 Thottbot: It allows you enter the Naxxramas instance, without doing this quest you can't get in...
+[+1] 2006-08-04 Allakhazam: You can't access the guy who teaches patterns without killing a good ten to fifteen pulls in the deathknight wing. Good luck if you don't have a bleeding edge raiding guild. The patterns require mats that are only obtainable in naxx anyway.
+[+1] 2006-12-13 Allakhazam: Whats the attunement quest for Nax called ? I have done this quest where i needed to turn in 1 nexus crystal + 2 arcane crystals +30G at LHC. Is that it ?
+  
+  [i][small]Edited, Dec 13th 2006  2:10pm by BlizzardDK[/small][/i]
+[+1] 2006-08-02 Allakhazam: I would like to enter nax just to see the tailor mater.  Can I do this with out a raid and how close to the entrance is this master tailor?
+  
+  thanks
+[+1] 2006-12-28 Allakhazam: Can anyone confirm that this quest gives 21k AD rep? That number seems a bit high.
+    > [+0] 2006-12-30 Allakhazam: If you mean the "Faction: Argent Dawn, 21000" information supplied about, I belive it refers to the fact that you NEED that much Faction for this quest, not that you will receive that much Faction.
+[-1] 2006-10-19 Allakhazam: I am having some problems with this quest.  I hit revered yesterday, but it still gives me the honored quest--same with the armaments of dawn.  Is there something else I need to do?  Any help is appreciated.
+  
+  EDIT:  Bah, ignore this post.
+  
+  [i][small]Edited, Oct 20th  2006 at  2:10pm PDT by ManaGoddess[/small][/i]
+    > [+0] 2006-11-27 Allakhazam: i got revered on friday (1 point above limit) and the guy gave me the correct quest... Try to get more reputation or come back another time
+[+1] 2020-11-30 promaori: [db=classic]Nice on the eyes script to verify whether you're attuned - all three quests are completed if you hand in one of them.
+  [code]/script local cName=UnitName("player");if IsQuestFlaggedCompleted(9123) then print(cName,"is attuned to Naxx");else print(cName,"is not attuned to Naxx");end[/code]

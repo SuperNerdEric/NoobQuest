@@ -1,0 +1,98 @@
+# Quest 96081: Wound Dressings
+https://www.wowhead.com/forever/quest=96081
+Quick facts: Level: 40 | Requires level 36 | Side: Alliance | Start: Brother Lowley | End: Brother Lowley | Sharable | Difficulty: 36 38 43 49 | Added in patch 1.60.1
+
+## Quest text
+Gather 20 Mageweave Cloth for Brother Lowley at Farholde Keep.
+20
+Mageweave Cloth (20)
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 263613 "Brother Lowley" at 65.4,79 (1 spawn)
+- Riverglades [16591]: end npc 263613 "Brother Lowley" at 65.4,79 (1 spawn)
+- Riverglades [16591]: sourcerequirement npc 254560 "Twilight Shadowmancer" at 47.9,50 (35 spawns)
+- Riverglades [16591]: sourcerequirement npc 255769 "Redridge Brute" at 22.5,63.8 (61 spawns)
+- Riverglades [16591]: sourcerequirement npc 255770 "Redridge Mystic" at 18.3,70.8 (31 spawns)
+- Riverglades [16591]: sourcerequirement npc 255772 "Redridge Trapper" at 20.9,66.1 (61 spawns)
+- Riverglades [16591]: sourcerequirement npc 255774 "Redridge Scout" at 20.2,70.4 (47 spawns)
+- Riverglades [16591]: sourcerequirement npc 255849 "Bolder'ok Magus" at 66.4,19.7 (12 spawns)
+- Riverglades [16591]: sourcerequirement npc 255850 "Bolder'ok Brute" at 66.5,19.5 (22 spawns)
+- Riverglades [16591]: sourcerequirement npc 255906 "Snargl" at 16,73.2 (3 spawns)
+- Riverglades [16591]: sourcerequirement npc 256383 "Meadowsbrook Farmhand" at 46.1,82 (24 spawns)
+- Riverglades [16591]: sourcerequirement npc 256410 "Reginald Holmsby" at 46.2,82.2 (2 spawns)
+- Riverglades [16591]: sourcerequirement npc 256433 "Woodworker" at 41.2,65 (31 spawns)
+- Riverglades [16591]: sourcerequirement npc 256434 "Turner's Mill Lumberjack" at 41.8,64.4 (41 spawns)
+- Riverglades [16591]: sourcerequirement npc 256749 "Rog'mar Trainee" at 60.2,33.2 (23 spawns)
+- Riverglades [16591]: sourcerequirement npc 256795 "Twilight Fanatic" at 28.7,41.6 (26 spawns)
+- Riverglades [16591]: sourcerequirement npc 256797 "Twilight Corrupter" at 27.6,40.7 (32 spawns)
+- Riverglades [16591]: sourcerequirement npc 256798 "Twilight Neophyte" at 47.9,50 (44 spawns)
+- Riverglades [16591]: sourcerequirement npc 256799 "Twilight Champion" at 25.9,43.9 (42 spawns)
+- Riverglades [16591]: sourcerequirement npc 256800 "Twilight Enforcer" at 27,42.8 (19 spawns)
+- Riverglades [16591]: sourcerequirement npc 256892 "Kargra the Blind" at 26.6,47.8 (1 spawn)
+- Riverglades [16591]: sourcerequirement npc 256899 "Chogg'Zac" at 45,50.5 (5 spawns)
+- Riverglades [16591]: sourcerequirement npc 256952 "Twilight Raider" at 44,47 (73 spawns)
+- Riverglades [16591]: sourcerequirement npc 257034 "Mad Marrius" at 45.6,55.8 (2 spawns)
+- Riverglades [16591]: sourcerequirement npc 257080 "Cavalry Guard" at 57.6,65.3 (7 spawns)
+- Riverglades [16591]: sourcerequirement npc 257861 "Admiral Lamora" at 90.5,29.9 (5 spawns)
+- Riverglades [16591]: sourcerequirement npc 257901 "Eastsea Buccaneer" at 88.8,26.8 (30 spawns)
+- Riverglades [16591]: sourcerequirement npc 257910 "Eastsea Musketeer" at 87.3,38.1 (58 spawns)
+- Riverglades [16591]: sourcerequirement npc 257915 "Eastsea Raider" at 78.9,32.7 (21 spawns)
+- Riverglades [16591]: sourcerequirement npc 257916 "Eastsea Bombardier" at 78.9,32.7 (31 spawns)
+- Riverglades [16591]: sourcerequirement npc 257926 "Farholde Scout" at 45,64.2 (28 spawns)
+- Riverglades [16591]: sourcerequirement npc 258032 "Twilight Forgemaster" at 28.9,45.6 (10 spawns)
+- Riverglades [16591]: sourcerequirement npc 258963 "Hurley" at 41.4,64.4 (7 spawns)
+- Riverglades [16591]: sourcerequirement npc 259052 "Rog'mar Poacher" at 58.2,61 (32 spawns)
+- Riverglades [16591]: sourcerequirement npc 259056 "Komuk" at 70.6,32.6 (12 spawns)
+- Riverglades [16591]: sourcerequirement npc 259258 "Converted Farmer" at 53.5,44.9 (2 spawns)
+- Riverglades [16591]: sourcerequirement npc 259758 "Gul'gash" at 84.3,24.7 (19 spawns)
+- Riverglades [16591]: sourcerequirement npc 259801 "Mosh'gra" at 62.6,35.9 (5 spawns)
+- Riverglades [16591]: sourcerequirement npc 260023 "Farholde Ambusher" at 75.6,34.2 (7 spawns)
+- Riverglades [16591]: sourcerequirement npc 260211 "Scoutmaster Vargas" at 75.4,34.2 (11 spawns)
+- Riverglades [16591]: sourcerequirement npc 260968 "Twilight Mauler" at 68.9,31.2 (24 spawns)
+- Riverglades [16591]: sourcerequirement npc 260969 "Twilight Instigator" at 73.8,24.3 (13 spawns)
+- Riverglades [16591]: sourcerequirement npc 260973 "Klunk" at 74,26.8 (2 spawns)
+- Riverglades [16591]: sourcerequirement npc 260995 "Ogre Miner" at 26.4,35.2 (11 spawns)
+- Riverglades [16591]: sourcerequirement npc 260996 "Twilight Subjugator" at 26.8,34.8 (8 spawns)
+- Riverglades [16591]: sourcerequirement npc 261497 "Twilight Firecaller" at 76.5,26.9 (13 spawns)
+- Riverglades [16591]: sourcerequirement npc 261710 "Twilight Brute" at 47.7,47.8 (9 spawns)
+- Riverglades [16591]: sourcerequirement npc 261711 "Empowered Brute" at 48.5,48.3 (18 spawns)
+- Riverglades [16591]: sourcerequirement npc 262169 "Twilight Ritualist" at 47.3,50 (20 spawns)
+- Riverglades [16591]: sourcerequirement npc 263071 "Blademaster Kaijo" at 57.4,36.7 (14 spawns)
+- Riverglades [16591]: sourcerequirement npc 263749 "Gronok the Butcher" at 67.6,19.2 (6 spawns)
+- Riverglades [16591]: sourcerequirement npc 270667 "Farholde Priest" at 45,64.2 (13 spawns)
+- Riverglades [16591]: sourcerequirement npc 271008 "Rog'mar Shaman Initiate" at 55,35.6 (2 spawns)
+- Riverglades [16591]: sourcerequirement npc 272228 "Harvest Sentry" at 54.2,77.8 (20 spawns)
+- Riverglades [16591]: sourcerequirement object 2857 "Solid Chest" at 46,66.2 (21 spawns)
+- Riverglades [16591]: sourcerequirement object 4149 "Solid Chest" at 91.1,39.4 (29 spawns)
+
+## Description
+If there is one thing a fighting force always needs, it's bandages. Unfortunately, Farholde has no reliable way to manufacture cloth. Thus, we depend on imports from the goblins or, if we are lucky, what we can take back from the orcs.
+Currently, our supply of quality cloth is running low. I will have to start making bandages of old shirts before long. If you have the means to aid us, you would be saving many lives.
+## Progress
+Any luck procuring the cloth I requested?
+## Completion
+Thank you, <name>. You and I will put these to good use shortly.
+## Gains
+Upon completion of this quest you will gain:
+1,550 experience
+
+100 reputation with Brotherhood of the Horse
+
+XP data: {"name": "Wound Dressings", "level": 40, "reqlevel": 36, "xp": 1550, "mult": 1, "xpAtLevel": [40, 1550], "gain": 1550}
+
+## Comments (3)
+[+38] 2026-11-09 Nineties: Turning in the 20 mageweave for this quest unlocks a followup chain at Sister Rowland at the chapel:
+  
+  [quest=96082]  - 1.550 experience
+  [quest=96083] - 320 experience
+  [quest=96084] - 3.150 experience
+  [quest=96085] - (Elite turtle) 4.300 experience + 3 superior healing potions
+    > [+13] 2026-11-11 VictorVolts: I don't have the quest available, im neutral atm tho, does it require friendly?
+    > [+3] 2026-11-16 NalikaOne: I am Neutral with the Brotherhood of the Horse and could pick the quest up. I was handing in the following quests, one of them might have unlocked this one: Foreman's Plight, WANTED: Blademaster Kaijo, Saving Sunnydale, Field Marshal's Log, Scraps of Knowledge, Curious Trinkets, An Unsettling Discovery
+    > [+2] 2026-11-18 fenixx: What NalikaOne said, this is the same for me and my friend. We are Neutral and were able to pick this up but had also just turned in a ton of other quests right before this one popped up.
+    > [+0] 2026-11-21 nihiru: @NalikaOne I can narrow it down further: Foreman's Plight, Saving Sunnydale, Scraps of Knowledge, Curious Trinkets. [I didn't complete the other ones you mentioned but I was able to see this quest]
+    > [+0] 2026-11-21 Gataru: Quick correction, the chain actually starts at Brother Lowley, not Sister Rowland. The first quest is picked up right after turning in the mageweave cloth. The second quest is at Sister Rowland.
+[+14] 2026-11-17 satinique: When you've got the 20 Mageweave in your bags, the yellow ? doesn't show on the main map (only the minimap when you get closer), but it hands into Brother Lowley at /way 65.4, 79, in the building there at Farholde Keep.
+    > [+0] 2026-11-17 Jansi: Sick, thank you
+[-1] 2026-11-24 Asubatsu: This quest did not become available until certain quests are completed (can't say for sure, turned in 8 at once), or requires friendly rep.
+    > [+2] 2026-11-26 NocturnXX: I could accept the quest at Neutral after doing the Sunnyglade quests

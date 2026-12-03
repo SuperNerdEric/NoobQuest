@@ -1,0 +1,94 @@
+# Quest 93510: Wake Memories
+https://www.wowhead.com/forever/quest=93510
+Quick facts: Level: 58 | Requires level 54 | Side: Both | Start: Veteran of the Third War | End: Weathered Anchor | Not sharable | Difficulty: 54 56 61 69 | Added in patch 1.60.1
+
+## Quest text
+Find the anchor on Lake Everstill the War Veteran remembers from childhood.
+Embroidered Scabbard (Provided) (1)
+
+## Map pins (wowhead)
+- Mount Hyjal [616]: start npc 255038 "Veteran of the Third War" at 8.8,46.4 (2 spawns)
+- Redridge Mountains [44]: end object 654126 "Weathered Anchor" at 30.3,57.1 (2 spawns)
+
+## Description
+It's a heavy thing to stand in Hyjal, where so many companions met their unnatural ends. The land itself echoes with grief. Craters filled with ash, memories too bitter to forget.
+Yet you carry a spark from the Eastern Kingdoms, a warmth that defies this gloom! My childhood friend Tobin enlisted alongside me, and though I hold hope, I fear for what remains of his soul.
+We'd spend afternoons skipping stones as kids across Lake Everstill in Redridge. Look for a shoreline anchor, and honor our pastime?
+## Progress
+Rust is taking over the anchor, but it's still intact and firmly stuck in the mud.
+## Completion
+On the shore of the lake you find a muddy anchor slowly being reclaimed by rust.
+## Rewards
+You will receive:
+1 70 50
+## Gains
+Upon completion of this quest you will gain:
+6,200 experience
+
+XP data: {"name": "Wake Memories", "level": 58, "reqlevel": 54, "xp": 6200, "mult": 1, "xpAtLevel": [58, 6200], "gain": 6200}
+
+## Comments (16)
+[+9] 2026-11-17 PeterPool: Is it currently bugged for the horde?
+    > [-1] 2026-11-18 encolol: i just afked next to the npc, going for a smoke. After i came back, the quest was completed. no interaction in chat or anything, maybe kinda buggy.
+    > [+0] 2026-11-25 Gaxus: I could do quest chain Praise. But not Wake memories as its bugged in redridge. bring the veteran up with scabbard, tell him I want to show a memory then nothing happens.
+    > [+2] 2026-11-28 Aisbenger: just /reload worked
+[+4] 2026-11-18 sokall: It's an anchor next to a boat on Lake Everstill in Redridge
+  /way Redridge Mountains 30.47 56.91
+    > [+5] 2026-11-18 PeterPool: I was there, I clicked the item, the ghost spawned, but it wouldn't complete the quest.
+[+2] 2026-11-18 Paiks: Similar to others here, I got the same problem not being able to turn in the quest (as Horde, not sure if it matters).
+  After a minute, the system gave me the option to swap to another layer. On that layer, it suddenly worked for me.
+[+2] 2026-11-20 Freak2679: So I couldn't turn it in after talking to the Veteran, did a layer swap and the quest was intanstly done. Could accept the follow up from the anchor on the floor.
+[+6] 2026-11-21 Eyri: What the claude
+  This was also bugged for me, and while I was alt-tabbed posting this, someone else came and activated their quest item which is when it completed for me.
+[+1] 2026-11-21 Slickius: Possible fix: Stand on the anchor and complete a /reload. This will allow you to complete the quest. Give it a try, as this worked for me.
+    > [+0] 2026-11-28 Aisbenger: yeah perfect, worked for me
+    > [+2] 2026-11-29 Rhase: Does not work 100% of the time, did not work for me
+    > [+0] 2026-12-01 ChipWhitehouse: Did NOT work for me...
+[+1] 2026-11-23 Woze: Is this a chain with some notable reward? Not sure if this is worth it at all for Horde.
+[+3] 2026-11-26 TheMPC: This quest leads to [url=https://www.wowhead.com/forever/quest=92102/praise]Praise[/url]
+[+3] 2026-11-27 Ryor: So, I try to find solution for this quest and thats what I do and its work
+  
+  After came to redringe just go to lake, there is destroyed boat and anchor. Use quest item and them Veteran will spawn, talk with him (make sure to conversation pop up, do not target anchor), 
+  He will want you to keep him company while he revisits his memories. I just sit with him on boat then two ghosts of boys will appear, and after a moment, they will begin skipping stones on the river. After a few seconds, it will be possible to complete the quest.
+    > [-2] 2026-11-30 killeman87: its basic what you have too do, i just did it, you ask him too show memory, you see 2 kids skipping rocks and after that its done and you get the next quest.
+[+5] 2026-11-28 mohaa: i changed my layer and it completed ( near the boat )
+[+1] 2026-11-28 Mobster155: Still bugged for the horde. 
+  
+  Changing layer works if you standing near NPC- completed.
+[+3] 2026-11-28 mmarwyn: You get either this quest, or [quest=92101], which sends you to Thousand Needles.
+  
+  It doesn't seem to be divided by faction - my (unconfirmed) theory is that you get sent to the continent that your race's starting zone is on.
+[+3] 2026-11-29 Rhase: I was in party and the person I was with got it instantly and easily. I had to #$%^ around and it eventually just magically worked. Nothing in particular triggered it. Not reloading UI, not leaving party, not exiting and reloading. I think you just have to sit there and wait if it's bugged. Yet another one of those quests with an awkward hidden "respawn" is my guess.
+[+3] 2026-11-29 SKSPlays: Its bugged a bit. One you click on the satchel, talk to him sitting on the boat, then just sit there and wait a bit. Eventually youll see some splashes out in the water and about 2 mins after I guess he takes it in. The anchor on the ground will catch up and let you turn it in.
+[+1] 2026-11-29 Talamah: When freshly spawning after interacting with the anchor, or using [item=274795] and asking the veteran to share his memory, a small scripted scene plays out between the two level 15 childhood friends.
+  
+  [quote]Jaston Valarias says: Found the perfect stone ... bet ya I can make it to the other side of the lake with this one!
+  Tobin Wheeldon says: Sure sure, you say that every time!
+  Jaston Valarias says: Watch me! I'm telling you!
+  Tobin Wheeldon laughs.
+  Jaston Valarias laughs.[/quote] 
+  
+  Part of the following chain:
+  
+  1. [quest=92100]
+  2. [quest=96550]
+  
+  [i]For Kalimdor races [race=4] [race=2] [race=6] [race=8] [race=96]:[/i]
+  3. [quest=92101]
+  4. [quest=92102]
+  
+  [i]For Eastern Kingdoms races: [race=1] [race=3] [race=7] [race=5] [race=95]:[/i]
+  [b]3. [quest=93510]  - You are here[/b]
+  4. [quest=93551]
+  
+  5. [quest=93567]
+  6. [quest=96558]
+  7. [quest=96561]
+[+1] 2026-12-02 FreddyStaal: Just completed the quest. 
+  
+  1. Walk up to the anchor
+  2. Click the scabbard
+  3. Talk with the Veteran 
+  4. See the memory of two boys skipping rocks in the water. 
+  
+  Took maybe 2-3 minutes of skipping before the quest completed.

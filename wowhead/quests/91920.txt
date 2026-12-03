@@ -1,0 +1,51 @@
+# Quest 91920: Wild Eyes
+https://www.wowhead.com/forever/quest=91920
+Quick facts: Level: 11 | Requires level 10 | Side: Horde | Start: Quinn Yorick | End: Apothecary Renferrel | Sharable | Difficulty: 10 14 17 | Added in patch 1.60.1
+Series: 1. Lost Deathstalkers 2. Wild Hearts 3. Return to Quinn 4. Wild Eyes 5. Return to Quinn (Again)
+
+## Quest text
+Gather 3 murloc eyes and bring them to Apothecary Renferrel at the Sepulcher.
+3
+Murloc Eye (3)
+
+## Map pins (wowhead)
+- Silverpine Forest [130]: start npc 1951 "Quinn Yorick" at 53.4,12.6 (1 spawn)
+- Silverpine Forest [130]: end npc 1937 "Apothecary Renferrel" at 42.8,40.8 (1 spawn)
+- Silverpine Forest [130]: sourcerequirement npc 1767 "Vile Fin Shredder" at 56.2,28 (29 spawns)
+- Silverpine Forest [130]: sourcerequirement npc 1768 "Vile Fin Tidehunter" at 56.2,27.9 (30 spawns)
+- Silverpine Forest [130]: sourcerequirement npc 1908 "Vile Fin Oracle" at 70.5,16.3 (27 spawns)
+- Silverpine Forest [130]: sourcerequirement npc 1909 "Vile Fin Lakestalker" at 65.2,18.4 (60 spawns)
+- Silverpine Forest [130]: sourcerequirement npc 1957 "Vile Fin Shorecreeper" at 76.4,30.3 (20 spawns)
+- Silverpine Forest [130]: sourcerequirement npc 1958 "Vile Fin Tidecaller" at 75.2,31.2 (17 spawns)
+
+## Description
+I wouldn't dare to question the effectiveness of Apothecary Renferrel's formulae, however I would be lying if I said that the potion made any noticeable difference.
+Along the shore of Lake Lordamere are a swarm of murlocs, and of note, murlocs have eyes. I suspect the apothecary's willingness to try new things is suppressed by his recent obsession with hearts. Bring him a few.
+If my choice is to inevitably die a second death or have Renferrel kill me for questioning his methods, I choose the latter.
+## Progress
+Oh. You're back?
+## Completion
+The potion didn't work? Of course it didn't work. You brought me insufficient hearts. The recipe clearly calls for six. You brought three.
+However, I confess I hadn't considered applications for murloc parts until now...
+<Renferrel takes the eyes.>
+I can afford to sacrifice a few of my own hearts to get your Deathstalker's strength back.
+## Rewards
+You will receive:
+Recipe: Minor Discolored Healing Potion
+Minor Discolored Healing Potion
+## Gains
+Upon completion of this quest you will gain:
+440 experience
+
+50 reputation with Undercity
+
+XP data: {"name": "Wild Eyes", "level": 11, "reqlevel": 10, "xp": 440, "mult": 1, "xpAtLevel": [11, 440], "gain": 440}
+
+## Comments (2)
+[+26] 2026-11-05 Lopahl: This quest is a part of a series.  The quest  "Return to Quinn", which you pick up in The Sepulcher is required before you can do this quest.  The addon Questie shows it too soon.
+    > [+2] 2026-11-06 Dedipapyrus: Thanks for reporting this, and for tracking down the missing prerequisite!
+    > [+0] 2026-11-07 orcba: "TOO SOON" -- Ragnaros
+    > [+0] 2026-11-07 Angrytacoo: Thank you. I was very confused why I couldn't pick it up at first.
+[+2] 2026-11-17 Melandroso: There is something wrong with this quest. First, the tooltip on the mobs does not show that the item drops. Second, looting one [item=730], completes the 3/3 requirements, but despite the quest looking complete, you cannot turn it in. However, even though the quest looks complete, you can still loot more [item=730], and once you have three of them, you can turn the quest in.
+    > [+0] 2026-11-22 Drilling4mana: The Murloc Eye isn't unique to this quest, it's a crafting material used in several recipes. You can technically buy all the eyes you need.
+    > [+0] 2026-12-02 sporklife: Can confirm this issue.

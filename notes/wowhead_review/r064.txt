@@ -1,0 +1,43 @@
+# Batch 064 reviewed: 39 quests
+Q 4762 | Wowhead Forever quest 4762 comments (5969, 12560, SpareSimian, Allakhazam)
+U #1 | 12350
+H #1 | Jump off bridge, swim into falls
+
+Q 4763 | Wowhead Forever quest 4763 comments (Esthite, Aszun1, Boxofbeer, Thottbot)
+U #5 | 12346
+H #1 | Loot basket beside his corpse
+S 52.3,33.4 | Use the filled bowl at the northern bonfire | t=Xabraxxis | use=12346
+
+Q 4812 | Wowhead Forever quest 4812 comments (nygeek, Thottbot, 5969)
+U #1 | 14338
+S 47.3,48.7 | Pour the water tube over the red crystal | use=14338
+T Click the red crystal
+
+Q 4813 | Wowhead Forever quest 4813 comments (nygeek, Thottbot)
+A Click the red crystal
+# note: only offered right after As Water Cascades; dying or hearthing on the way back fails it
+
+Q 5321 | Wowhead Forever quest 5321 comments (arccelgor, jespa, Silvander, spamasu, Commanderchoco)
+E
+U #1 | 13536
+P 41.7,89.8
+# note: escort now ends at the road fork near 41.7,89.8 in Darkshore; entering Ashenvale fails it. Turn in at Maestra's Post before the timer (horn timer); blow the horn when he sleeps; stay off the road to skip the two ambushes
+
+Q 5713 | Wowhead Forever quest 5713 comments (40801, Thottbot, LadyJessa, Killaks)
+E
+# note: defend Aynasha through 3 waves (last is Marosh the Devious), then wait about a minute for completion
+
+Q 97894 | Wowhead Forever quest 97894 comments (123user)
+# note: boat to Auberdine leaves from the southernmost dock in Stormwind Harbor; no coordinates on the page
+
+Q 98028 | Wowhead Forever quest 98028 comments (123user, HushGlowie)
+S 59,22 | Combine 20 fragments, use amulet at Fathom Stone | t=Baron Marinous | item=279275 | use=279277
+
+# note: 98042 needs The Master's Glaive (944) done first (StirlingDC); the tome is next to that quest's spot
+
+Q 98910,98911,98912 | Wowhead Forever quests 98910-98912 pages (no comments)
+S @The Barrens 65,34.6 | Reach Friendly with Darkspear Raiders, see Creeg | t=Creeg Bothunk | f
+
+Q 98913,98914,98915 | Wowhead Forever quests 98913-98915 pages (no comments)
+S @The Barrens 63.4,58.8 | Reach Friendly with Theramore Expeditionary Force, see Bryanna | t=Bryanna Embreeze | f
+# DONE

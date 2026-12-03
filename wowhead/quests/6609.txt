@@ -1,0 +1,86 @@
+# Quest 6609: I Got Nothin' Left!
+https://www.wowhead.com/forever/quest=6609
+Quick facts: Level: 45 | Requires level 35 | Side: Alliance | Profession: Fishing | Start: Grimnur Stonebrand | End: Nat Pagle | Sharable | Difficulty: 35 41 43 48 55 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+Travel to Kalimdor, to the coastal city of Theramore. From there you must search for an island, south of the main town. Nat Pagle awaits your arrival!
+
+## Map pins (wowhead)
+- Ironforge [1537]: start npc 5161 "Grimnur Stonebrand" at 48.2,6.6 (4 spawns)
+- Dustwallow Marsh [15]: end npc 12919 "Nat Pagle" at 58.4,60 (2 spawns)
+
+## Description
+I'm a dwarf fer cryin' out loud, <lad/missy>! I ain't been designed to fish! I mean look at me! I'm practically made outta stone.
+I got nothin' left - ye tapped me out. I've taught ye all I know, flipflop!
+Don't ye get it? Ah, fine. I got an ol' friend over on Kalimdor who can help ye out. 'Is name be Nat Pagle, a fine lad. Find him on the islands south o' Theramore. Git goin'!
+## Completion
+I've always got room on my island for visitors... I reckon...
+## Gains
+Upon completion of this quest you will gain:
+970 experience
+
+XP data: {"name": "I Got Nothin' Left!", "level": 45, "reqlevel": 35, "xp": 970, "mult": 1, "xpAtLevel": [45, 970], "gain": 970}
+
+## Comments (27)
+[+2] 2005-09-30 Thottbot: His name is Grimnur Stonebrand in Forlorn Cavern
+[+4] 2005-09-30 Thottbot: You can only get this quest if you got 225 in fishing and you are L40 or higher.
+[+2] 2005-09-30 Thottbot: Thanks for the posts but I have a preliminary question. I'm at 150 (level 58 - I started late) and every fishing trainer I've tried won't give me any further training (i.e. 150-225).
+  
+  I guess there wouldn't be any point in trying this quest without 225 fishing, right?
+  
+  Que pasa? Obviously I'm missing something painfully obvious...
+    > [+1] 2006-07-19 Thottbot: I also leveled my fishing from 219 to 225 standing next to Pat Nagle, but it is not necessary to log out for him to give you the Artisan quest immediately. As soon as you hit 225, just right click on him and he will offer it like any other quest giver.
+[+7] 2005-09-30 Thottbot: Nat Pagle is DUE [b]WEST[/b].&nbsp; I say WEST from the docs. 
+  Duskwallow Marsh 58, 59. 
+  On a small island just off shore and completely across the bay.&nbsp;
+[-1] 2005-09-30 Thottbot: 58 59
+[+1] 2005-09-30 Thottbot: I got fishing quest from Nat Pagle yesterday at lvl 39 with 225 in fishing skill. Maybe Blizzard changed lvl from 40 to 35 in last patch.
+[+3] 2005-11-05 Thottbot: Hilamonsta is correct - I went directly to Nat at about 216, then skilled up to 225 standing right next to him and at 225, he gave me the quest. He's on a small island off the coast across the harbor from Theramore Island.
+  
+  Interesting that I used a +75 fishing lure and had so-so luck, then tried a +50 with the same result. Got talking on the phone, the lure ran out and I ended up just fishing with the pole alone while I was on the phone. Caught a lot more with no lures at all than either the +50 or the +75. What's that all about?
+  
+  On the other hand, with no lures, all I got in the Verdantis River was a bunch of "Your fish got away." errors. Threw a lure on and caught the Ahi almost immediately.
+  
+  Something is not exactly right because I've had the same "no lure catches more fish" issue with an alt in Menethil Harbor. Is the Fishing skill bugged, I wonder?
+[+92] 2006-01-17 Thottbot: I have studied fishing EXTENSIVELY.&nbsp; I've created spreadsheets on it and have analyzed the data from over 5,000 casts.&nbsp; Here's the short version of what I've learned....
+  
+  Fishing lures only allow you to fish in zones you do not have sufficient base skill, and when you do have the base skill they only reduce the probablility of getting a "Your fish got away." message.&nbsp; They [b]DO NOT[/b] increase your chance of catching any particular item.&nbsp; That is on a purely random schedule after the program determines that the fish did not get away.
+  
+  There is a minimum skill level at which you can fish any zone.&nbsp; If you're below that level, you won't catch a thing.&nbsp; Lures can help you get up to that level.&nbsp; Once you hit the minimum, up to about 50 points above the minimum, the number of "Your fish got away." messages will decrease as your skill increases.&nbsp; After you're 50 points above the zone minimum [b]lures make no difference at all[/b].
+  
+  I hear a lot of people talking about doing better with or without lures.&nbsp; Most people just haven't gathered enough data for their observations to be statistically significant.
+  
+  Try tracking two thousand casts, and write down the results of all of them.&nbsp; It's pretty tedious.&nbsp; I did it mostly to ward off the boredom while fishing, and found out some interesting behaviors of the program.
+[+7] 2006-03-31 Thottbot: The lvl is changed in all three 2ndary profession to lvl 35 to get quest. (fishing, first aid and cooking)
+[+3] 2006-05-07 Thottbot: Ok I dont know about you others but the information concering finding Nat was totally wrong on all counts.&nbsp; I followed each of the above. (no co-ords i dont have map) and I never found anything.&nbsp; Lucky that I did General and asked because I would have been there all day.
+  
+  SO if you want to find Nat.&nbsp; Once you land on the Dock go left down the dock and at the end turn right facing inland jump and swim towards the grouping of 3.&nbsp; He is behind the one island standing on an inlet and if you have the quest he will have gold Question mark on his head.
+  
+  Good Luck.
+[+2] 2006-05-07 Thottbot: From the middle of theremore island on the west side swim out west and a little south direction, he's on a little island, not the first one you come to.
+[+2] 2006-05-07 Thottbot: You don't need to be L40.&nbsp; I got the quest from Nat Pagle at L35.
+[+2] 2006-06-12 Thottbot: started in IF at 47,5
+[+2] 2006-06-12 Thottbot: Just like every other profession, you must be 35 to get in the 225-300 range.&nbsp; Thanks for the input on the 5k casts!
+[+2] 2006-08-24 Thottbot: I'm standing infront of Nat Pagle and have fishing skill of 225/225 and am lvl 60 but am unable to pick up any quest.
+  Is there something I am meant to do?
+[+2] 2007-02-23 Thottbot: Also level 60 with skill = 225, should've done this a long time ago. Now can't get quest from IF trainer or from Nat Pagle.&nbsp; Has anyone had this problem and how was is it solved?
+[+2] 2007-02-23 Thottbot: So..... how's the drop rate... ?
+[+1] 2005-05-17 Allakhazam: You can ONLY get the quest from him if you already have 225 in fishing.
+[+6] 2005-09-17 Allakhazam: Nat Pagle is DUE WEST.   I say WEST from the docs.
+  Duskwallow Marsh 58, 59.
+  On a small island just off shore and completely across the bay.
+[+3] 2005-09-27 Allakhazam: I didn't have to do this quest to get the one from Nat Pagle.
+[+8] 2005-10-26 Allakhazam: along with having fishing 225 you must also be lvl 35 or higher.
+[+1] 2005-11-28 Allakhazam: nat located at 58:59
+[-1] 2006-06-01 Allakhazam: I'm lvl60 with 212skill fishing, but this guy dont have quest to me +_+
+  I want make this to get +225fishing skill, but i cant get this quest... wtf? blizz changed this?
+    > [+0] 2006-09-02 Allakhazam: You ansvered your question:)  212 != 225
+    >   But 225 fishing is required.
+    > [-1] 2006-10-22 Allakhazam: I COULDN'T GET IT TILL I HIT 225 FISHING......CURRENTLY WORKING ON THE QUEST NOW :)
+[+1] 2006-02-28 Allakhazam: If you are on your way past IF it wont do you any harm to pick this quest up afterall xp is XP ;0)
+    > [+0] 2006-04-13 Allakhazam: do you have to be lvl 35?
+[+3] 2005-03-28 Allakhazam: And go directly to Nat.
+[+3] 2021-05-24 Contmotore: Horde counterpart is [quest=6608]
+[+1] 2026-11-16 Jamdrizzle: Optional Breadcrumb quest for Fishing quest allowing skill up to 300. Not strictly necessary.
+  
+  Fishing quest is here - [quest=6607 domain=forever]

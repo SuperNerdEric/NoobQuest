@@ -1,0 +1,41 @@
+# Batch 072 reviewed: 37 quests
+Q 98319 | Wowhead Forever quest 98319 comments (Radon, Annad, wngg)
+V 42.5,54.4 | Enter the Grizzled Den cave | for=obj
+R 60
+
+Q 98321 | Wowhead Forever quest 98321 comments (wngg)
+V 42.5,54.4 | Enter the Grizzled Den cave | for=obj
+R 60
+
+Q 98326 | Wowhead Forever quest 98326 comments (herztequila, pixit, Chloedancer)
+V 42.5,54.4 | Enter the Grizzled Den cave | for=obj
+H #1 | Stay left, then left at fork
+# note: the fork waypoint was an estimate (no coordinate in the comments): a hint instead
+R 80
+
+Q 99207 | Wowhead Forever quest 99207 (data lists a bogus kill objective)
+S 49.1,48.1 | Learn Journeyman Riding from Binjy | t=Binjy Featherwhistle | f
+
+Q 99209 | Wowhead Forever quest 99209 (data lists a bogus kill objective)
+S 63.8,50.1 | Learn Journeyman Riding from Ultham | t=Ultham Ironhorn | f
+
+Q 99210 | Wowhead Forever quest 99210 (inspect rams, not kill)
+S 64.2,50.4 | Inspect the Swift Gray Ram | t=Swift Gray Ram | f
+S 64.5,50.3 | Inspect the Swift Brown Ram | t=Swift Brown Ram | f
+S 63.7,50.5 | Inspect the Swift White Ram | t=Swift White Ram | f
+
+Q 99212 | Wowhead Forever quest 99212 (inspect mechanostriders, not kill)
+S 49.1,48.0 | Inspect the Swift White Mechanostrider | t=Swift White Mechanostrider | f
+S 49.1,47.9 | Inspect the Swift Yellow Mechanostrider | t=Swift Yellow Mechanostrider | f
+S 49.1,47.9 | Inspect the Swift Green Mechanostrider | t=Swift Green Mechanostrider | f
+
+Q 827 | Wowhead Forever quest 827 comments (42201, Thottbot)
+V 55,10 | Enter Skull Rock cave | for=obj
+R 60
+
+Q 835 | Wowhead Forever quest 835 comments (Allbetter, 44648)
+V 49.7,28.6 | Take the eastbound trail | for=obj
+V 51.8,27.4 | Go through the tunnel | for=obj
+R 60
+
+# DONE

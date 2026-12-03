@@ -1,0 +1,12 @@
+# Batch 056 reviewed: 9 quests
+Q 5160 | Wowhead Forever quest 5160 comments (Thottbot, sketched, Allakhazam)
+V @Winterspring 57,50 | Enter the Mazthoril cave | for=turnin
+V @Winterspring 52,56 | Step on the blue rune | for=turnin
+R 150
+# note: Haleh is only reachable by the blue rune at the back of the cave (or a cliff-jump trick); the rune in the cave sends you to her.
+
+Q 6502 | Wowhead Forever quest 6502 comments (ollitrop, 3996)
+V @Winterspring 57,50 | Enter the Mazthoril cave | for=accept;turnin
+V @Winterspring 52,56 | Step on the blue rune | for=accept;turnin
+R 150
+# DONE

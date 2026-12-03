@@ -1,0 +1,65 @@
+# Quest 96674: Ewe Wandered Off
+https://www.wowhead.com/forever/quest=96674
+Quick facts: Level: 56 | Requires level 54 | Side: Alliance | Start: Mirt | End: Mirt | Sharable | Difficulty: 54 59 67 | Added in patch 1.60.1
+
+## Quest text
+Capture and return 6 Escaped Sheep.
+Escaped Sheep (6)
+
+## Map pins (wowhead)
+- Mount Hyjal [616]: start npc 248419 "Mirt" at 15.8,52.8 (2 spawns)
+- Mount Hyjal [616]: end npc 248419 "Mirt" at 15.8,52.8 (2 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+<Mirt's eyes grow wide as you approach.>
+Whoa, who are you? My mom said there was a new person here. She said you killed a lot of Scourge and are super strong! Have you ever fought a bear? *gasp* A DRAGON!? I--
+<Mirt looks behind himself, then looks bashful.>
+Maybe... you could help me? I was supposed to be watching the sheep but they got out when I was making mud dragons. They are over on THAT side. I'm not allowed to go over there. Mom says they might hurt me. Could you go find the sheep?
+## Progress
+PLEASE don't tell my mom! She would be so mad if she found out I was off playing instead of watching the sheep.
+I know I'm supposed to watch them, but the sheep are so BORING. I wish I had anyone other than sheep to play with.
+<Mirt kicks the dirt.>
+Oh, hey do you wanna see my sword stick? It's really cool. I found it yesterday.
+## Completion
+The sheep! YES! Now I won't get in trouble! Thanks for finding them all.
+<Mirt smiles and seems satisfied with the returned sheep.>
+Oh, is that a real weapon? Can I see it? Where did you come from, anyway? Does it smell different there? Are you gonna stay here forever? What does snow look like? Have you ever seen a dragon??
+## Rewards
+You will receive:
+Wool-Stitched Waistband
+## Gains
+Upon completion of this quest you will gain:
+2,900 experience
+
+XP data: {"name": "Ewe Wandered Off", "level": 56, "reqlevel": 54, "xp": 2900, "mult": 1, "xpAtLevel": [56, 2900], "gain": 2900}
+
+## Comments (12)
+[+2] 2026-11-14 crash33: Can be kinda buggy handing them in-
+  
+  You get a buff when you grab a sheep, the more sheep you grab the longer the buff is.
+  
+  When you bring them in it seems to help if the sheep are close to you when you pass the threshold into the fenced area. 
+  
+  You can bring more than one sheep in at a time.
+[+3] 2026-11-14 Gossleer: in cat form is bugged
+    > [+2] 2026-11-20 LimeScout: Travel form, too. Gathered all 6 sheep, ran back to the pen and the sheep disappeared, but no quest credit happened. Did it again but dropped form just as I got to the pen, and it worked.
+    > [-4] 2026-11-24 Amallah: If you jumped, that's why. It's bugged where if you jump, you lose the stacks even though the sheep are still following you to the pen.
+[+30] 2026-11-14 Dippindotts: Currently bugged, you lose the buff if you jump. Can complete, but do not jump!
+    > [+3] 2026-11-22 yuyuy193: you also can't walk over the log in the middle of the fence to save time you have to go around, if you lose the buff you lose credit so keep that in mind
+[+3] 2026-11-15 Tonst3r2: Mine was bugged for w/e combination of the other reason. Even trying without jumping still no credit.
+  
+  I re-logged. Didn't abandon it or anything, just re-logged at the inkeeper. 
+  
+  Did it again, pure regular running, no jumping, no mount, waited near the fence and they just waddled in without ME actually going past the fence.
+  
+  Completed /cheer
+[+1] 2026-11-16 Honeybadger: Quest became available after Blight No More turn in. I also finished Final Death & Disturbed Grave before that.
+[+2] 2026-11-18 Eyri: What the claude
+[+6] 2026-11-18 seraphim1919: Only bugs out if you jump. You get a buff when you slap a sheep, jumping wrecks the buff, just slap the sheep and take 'em back no jumping.
+    > [+1] 2026-11-21 Liukus: I confirmed not having feet on the ground ruins the buff. I had 6 sheep, mounted, no issues. I then ran over one of the pumpkins which rose me into the air, fell from the pumpkin back down and all 6 stacks of the buff gone. Did again, mounted, no jumping, no random doodads, no issues.
+[+1] 2026-11-21 shweepheap: Only worked when I brought all 6 into the pen, seemed to vanish if I went over the broken palisade wall. Really jank.
+[+1] 2026-11-21 Albork: If you walk, don't run, into the pen with the sheep, it should work. I guess the sheep have to be right on top of you for them to count.
+[+3] 2026-11-23 Felwyn: DONT JUMP or they do not count at all!
+[+1] 2026-11-27 Garlin: Click on 6 sheeps, dont jump, dont go over any obstacle, otherwise you loose stacks. You need to run back to quests npcs and there is a fenced area with scarevrow and crops. Just enter it and its done
+[+5] 2026-11-29 Talamah: The sheep are returned at /way 15.88 52.61

@@ -1,0 +1,60 @@
+# Quest 94680: Twilight Missives
+https://www.wowhead.com/forever/quest=94680
+Quick facts: Level: 41 | Requires level 36 | Side: Horde | Start: Tran'gul | End: Tran'gul | Sharable | Difficulty: 36 37 39 44 51 | Added in patch 1.60.1
+Series: 1. Twilight Missives 2. Digging for Answers 3. The Purple Ones 4. The Purple Ones Sickening Lights 5. Twilight No More! 6. Spread the Word 7. Land of Giants 8. Might Makes Right Unworthy Champion 9. Clugfist's Decree 10. The Wayward Warrior 11. Rumblings of Discontent 12. Rise Up! 13. Death to the Executioner
+
+## Quest text
+Retrieve 3 Twilight Missives from Twilight Shadowmancers in Sunnyglade for Tran'gul in Rog'mar.
+3
+Twilight Missive (3)
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 256710 "Tran'gul" at 59.4,44 (2 spawns)
+- Riverglades [16591]: end npc 256710 "Tran'gul" at 59.4,44 (2 spawns)
+- Riverglades [16591]: sourcerequirement npc 254560 "Twilight Shadowmancer" at 47.9,50 (35 spawns)
+
+## Description
+There have always been small pockets of Twilight's Hammer cultists here and there, but never have I seen them in such numbers. They seem emboldened by someone, or something, to expand their influence.
+I would know more of these cultists and what they seek. Their shadowmancers are blessed by the dark powers and are likely the most trusted within their order to lead attacks of this scale.
+Bring me anything you find off their corpses that we may glean knowledge into their campaign.
+## Progress
+Slay the Twilight Shadowmancers and search their corpses. With luck, they will have the information we seek.
+## Completion
+These missives tell of disturbing news, <name>. These are no mere stragglers aimlessly biting at our heels like rabid animals. The Twilight's Hammer is here for a reason. They are searching for something.
+## Gains
+Upon completion of this quest you will gain:
+2,450 experience
+
+XP data: {"name": "Twilight Missives", "level": 41, "reqlevel": 36, "xp": 2450, "mult": 1, "xpAtLevel": [41, 2450], "gain": 2450}
+
+## Comments (5)
+[+3] 2026-11-11 Arias1101: It would seem it is required to finish Krom'Rosh quests for this quest giver to be enabled
+[+1] 2026-11-12 Ekilon: I think it start to give me quest after i completed Fuzzle escort in Sunnyglade
+[+3] 2026-11-12 jamesrod32: PRE-Required quest:  [url=https://www.wowhead.com/forever/quest=94483/show-them-how-its-done]Show them how its done[/url]
+[+3] 2026-11-14 Blackford: These only drop from Twilight Shadowmancers and seem to have a pretty low drop rate.
+[+2] 2026-11-16 Latil: There are 4 quests for dungeon [zone=16842]: [quest=94975], [quest=94968], [quest=94972], and  [quest=94974].
+  
+  To get [quest=94974]: first you need to loot [item=267137] from [npc=259256]. This gives you: [quest=94973] which leads to [quest=94974]. To get to  [npc=259256], you need to follow the road to notheast from boss [npc=259281]. Write /tar Tunk and you will see him.
+  To complete [quest=94974], you need 4x[item=4304] and 12x[item=3575] in your inventory beforehand.
+  
+  Other 3 quests needs a quest chain:
+  [i][small](I experienced them as a one big single questline)[/small][/i]
+  
+  [ol]
+  [li] [quest=93786] and [quest=93787][/li]
+  [li] [quest=94483][/li]
+  [li] [quest=94672] and [quest=94680][/li]
+  [li] [quest=94727][/li]
+  [li] [quest=95417] and [quest=95602][/li]
+  [li]  [quest=95427][/li]
+  [li]  [quest=95420][/li]
+  [li] [quest=95425] and [quest=95424][/li]
+  [li] [quest=95428][/li]
+  
+  [li]  [quest=94744][/li]
+  [li] [quest=94745], [quest=94748], and [quest=95431] (no need for [quest=95432])[/li]
+  [li] [quest=94768][/li]
+  [li] Accept [quest=94975] (dungeon quest), and [quest=95278][/li]
+  
+  [li]Turn in [quest=95278] to get dungeon quests [quest=94968] from the same NPC, and  [quest=94972] from [npc=256710] (NPC inside the building)[/li]
+  [/ol]

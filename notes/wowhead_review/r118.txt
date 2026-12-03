@@ -1,0 +1,52 @@
+# Batch 118 reviewed: 16 quests
+Q 3367 | Wowhead Forever quest 3367 comments (nerji, Oceandust, Allakhazam, Thottbot)
+S 74.5,19.4 | Escort Dorius to the Loch Modan gate | t=Dorius Stonetender | obj=Dorius Escort | f
+T Pick up the dropped letter
+E
+
+Q 3372 | Wowhead Forever quest 3372 comments (5526, Thottbot, Allakhazam)
+V 24,32 | Take the path up the hill | for=#1
+H #1 | Stand on artifact in the lava
+A Underground, in the Slag Pit
+T Altar beside him, underground
+# note: the Slag Pit is reached by dropping down a hole under a crane SE of Thorium Point (no coordinate in the packet); the area is full of elites.
+
+Q 3377 | Wowhead Forever quest 3377 comments (none; page text only)
+S 29.6,26.3 | Talk to Zamael and hear his whole story | t=Zamael Lunthistle | obj=Zamael Lunthistle | f
+
+Q 3378 | Wowhead Forever quest 3378 comments (lpcrazy88, Thottbot, Allakhazam)
+T Upstairs in the Temple of the Moon
+
+Q 3441 | Wowhead Forever quest 3441 comments (Thottbot, Allakhazam, Rhase)
+S 39.1,39.0 | Talk to him again; click every dialogue option | t=Kalaran Windblade | obj=Kalaran Windblade | f
+
+Q 3453 | Wowhead Forever quest 3453 comments (8714, Neverdies, Rhase)
+S 39.1,39.0 1 | Stay beside Kalaran while he makes the torch | t=Kalaran Windblade | obj=Kalaran Windblade | f
+E
+
+Q 3454 | Wowhead Forever quest 3454 comments (8714, Thottbot, Allakhazam)
+T Click floating torch in green glow
+
+Q 3463 | Wowhead Forever quest 3463 comments (Thottbot, Allakhazam, Nineties, Dysxeli)
+U #1 | 10515
+U #2 | 10515
+U #3 | 10515
+U #4 | 10515
+H #1 | Top platform brazier; equip torch
+H #2 | Top platform brazier; equip torch
+H #3 | Top platform brazier; equip torch
+H #4 | Top platform brazier; equip torch
+
+Q 3481 | Wowhead Forever quest 3481 comments (Ormriss, Thottbot, Allakhazam)
+A Click the chest beside Kalaran
+T Click the chest again
+
+Q 3566 | Wowhead Forever quest 3566 comments (vikn, Thottbot, Allakhazam, Scycth)
+S 41.3,25.4 | Click the altar to summon Lathoric and Obsidion | f
+
+Q 4449 | Wowhead Forever quest 4449 comments (45595, Thottbot, Allakhazam)
+A Click outhouse on hill above digsite
+T Click the outhouse again
+# note: silk cloth is better farmed at Angor Fortress in the Badlands (comments, around 44,30) than from the Searing Gorge dwarves.
+
+# DONE

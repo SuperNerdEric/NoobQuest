@@ -1,0 +1,32 @@
+# Batch 110 reviewed: 61 quests
+Q 93739 | Wowhead Forever quest 93739 comments (Xatorius, Dejavou)
+S 32.3,35.8 1 | Talk to Nazgrel in Grommash Hold | t=Nazgrel | obj=Nazgrel | f
+S 32.3,35.8 1 | Receive Nazgrel's instructions | t=Nazgrel | obj=Advisor Nazgrel's Instructions | item=285357 | f
+S 34.3,36.3 1 | Talk to Vol'jin | t=Vol'jin | obj=Vol'jin | f
+S @Thunder Bluff 60.3,51.7 1 | Talk to Cairne Bloodhoof | t=Cairne Bloodhoof | obj=Cairne Bloodhoof | f
+S @Undercity 58.0,91.8 1 | Talk to Lady Sylvanas Windrunner | t=Lady Sylvanas Windrunner | obj=Lady Sylvanas Windrunner | f
+
+Q 96994 | Wowhead Forever quest 96994 comments (slumberlust, Iriarte)
+S 69.7,12.4 1 | Inspect the Brown Riding Wolf | t=Brown Riding Wolf | obj=Brown Riding Wolf | f
+S 69.6,12.1 1 | Inspect the Dire Riding Wolf | t=Dire Riding Wolf | obj=Dire Riding Wolf | f
+S 69.5,12.6 1 | Inspect the Timber Riding Wolf | t=Timber Riding Wolf | obj=Timber Riding Wolf | f
+S 69.5,11.9 1 | Inspect the Black Riding Wolf | t=Black Riding Wolf | obj=Black Riding Wolf | f
+
+Q 99215 | Wowhead Forever quest 99215 (no comments; same wolf-inspection design as 96994)
+S 69.2,12.2 1 | Inspect the Swift Brown Wolf | t=Swift Brown Wolf | obj=Swift Brown Wolf | f
+S 69.2,12.5 1 | Inspect the Swift Gray Wolf | t=Swift Gray Wolf | obj=Swift Gray Wolf | f
+S 69.2,12.0 1 | Inspect the Swift Timber Wolf | t=Swift Timber Wolf | obj=Swift Timber Wolf | f
+
+Q 97194,99204 | Wowhead Forever quests 97194 and 99204 quest text (no comments)
+S 69.4,13.1 1 | Learn riding from Kildar | t=Kildar | obj=Kildar | f
+
+Q 97200,99201 | Wowhead Forever quests 97200 and 99201 quest text (no comments)
+S @Durotar 55.3,75.5 1 | Learn riding from Xar'Ti | t=Xar'Ti | obj=Xar'Ti | f
+
+Q 97249 | Wowhead Forever quest 97249 comments (Orwaa, Aimeey)
+T Behind Grommash Hold, past the buildings
+
+Q 5725 | Wowhead Forever quest 5725 comments (jam5158, TheNerdlyKnight)
+V @Undercity 52.4,64.1 | Take the stairs down | for=accept;turnin
+# note: Undercity entrance to the Royal Quarter / Apothecarium is at 52.36,64.12; Varimathras is at the bottom.
+# DONE

@@ -1,0 +1,12 @@
+# Batch 042 reviewed: 11 quests
+Q 1012 | Wowhead Forever quest 1012 comments (Lythoras, fabflippintastic, Thottbot)
+V 75.7,75.3 | Enter the Dor'Danil Barrow Den | for=obj
+R 150
+Q 1016 | Wowhead Forever quest 1016 comments (Thottbot, Xamaras)
+S 47.0,70.0 0.5 | Use the Divining Scroll once you hold 5 Intact Bracers. | item=5455 | use=5456
+Q 1017 | Wowhead Forever quest 1017 comments (Lillybee, RobAz, PsyrenY)
+V @The Barrens 51.1,22.7 | Take the ridge path up | for=obj
+R 60
+H #1 | On the peak, not the cave
+# note: 1017 enter the Barrens through the broken fence east of the guarded gate (no coordinates in packet)
+# DONE

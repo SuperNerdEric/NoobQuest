@@ -1,0 +1,21 @@
+# Batch 024 reviewed: 14 quests
+Q 4961 | Wowhead Forever quest 4961 comments (Thottbot, Allakhazam, Wownomo, winphreak, virtueavatar)
+# note: 3 minute timer starts on accept; Tabetha walks out and summons the demon. Kill it, then turn in before the timer ends.
+A Clear nearby mobs first
+T Turn in before timer ends
+E
+
+Q 4962 | Wowhead Forever quest 4962 comments (Thottbot, bjg123, xgrtl)
+U #1 | 12647
+H #1 | Use ruby as it dies
+
+Q 4963 | Wowhead Forever quest 4963 comments (Thottbot, Allakhazam)
+U #1 | 12646
+H #1 | Use emerald as it dies
+
+Q 4964 | Wowhead Forever quest 4964 comments (none relevant; objective is waiting for Menara)
+S 62.5,35.5 | Wait for Menara Voidrender to finish your item | t=Menara Voidrender | obj=Menara Voidrender | f
+
+Q 4975 | Wowhead Forever quest 4975 comments (none relevant; objective is waiting for Menara)
+S 62.5,35.5 | Wait for Menara Voidrender to finish your item | t=Menara Voidrender | obj=Menara Voidrender | f
+# DONE

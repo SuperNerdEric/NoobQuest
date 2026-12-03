@@ -1,0 +1,83 @@
+# Batch 186 reviewed: 70 quests
+
+Q 92683 | Wowhead Forever quest 92683 comments (justtusk, natassja72, Xyain)
+U #1 | 253666
+
+Q 92693 | Wowhead Forever quest 92693 comments (Oceandust)
+S 46.7,82.0 | Talk to Aamelia when ready to confront the bandits | t=Aamelia Windfield | f | obj=Aamelia Windfield
+S 47.8,77.8 | Follow Aamelia and kill Ferauu the Bludgeon | t=Ferauu the Bludgeon | obj=Ferauu the Bludgeon
+E
+
+Q 92708 | Wowhead Forever quest 92708 comments (Loxworth, delilahxo)
+S 59.1,79.8 1 | Stand still and listen to Ayessa's whole speech | t=Ayessa Dawnsinger | f | obj=Ayessa Dawnsinger
+
+Q 92709 | Wowhead Forever quest 92709 comments (Starlynk)
+S 66.6,79.9 1 | Stand still and listen to Elaadrin's whole speech | t=Elaadrin Evengale | f | obj=Elaadrin Evengale
+
+Q 92727 | Wowhead Forever quest 92727 (end is an object)
+T Click the Bloodstained Satchel
+
+Q 92840 | Wowhead Forever quest 92840 comments (jdmaddison, AvalonHarbor)
+U #1 | 254584
+
+Q 92849 | Wowhead Forever quest 92849 comments (saillaw, dreamgarden, neysa01)
+V 51.44,68.99 | Enter the cave | for=#1
+E
+
+Q 92850 | Wowhead Forever quest 92850 comments (WoWClassic, Wownomo)
+V 51.44,68.99 | Enter the cave | for=#1
+
+Q 93161 | Wowhead Forever quest 93161 comments (S4rd0nyx, kalarel)
+S 58.1,24.0 2 | When the dragon sleeps, grab the Ancient Hilt (torch needed). | use=280612
+S 65.8,74.4 1 | Bring the Ancient Hilt to Ealaane Nimbuswalker. | t=Ealaane Nimbuswalker | f
+
+Q 93318 | Wowhead Forever quest 93318 (object giver)
+A Click the bounty board
+
+Q 93737 | Wowhead Forever quest 93737 comments (Vashthalas, KiLLi4N)
+S 59.1,73.0 | Listen to Riaani Nightwind | t=Riaani Nightwind | f | obj=Riaani Nightwind
+V 51.5,69.1 | Enter the cave | for=#2
+H #3 | At the lake bottom
+
+Q 93746 | Wowhead Forever quest 93746 comments (Xatorius, mcsch, Arkwolf)
+S 59.9,56.9 | Talk to Belathaan Brightwish, then kill the Living Storms | t=Belathaan Brightwish | obj=Belathaan Brightwish
+
+Q 93835 | Wowhead Forever quest 93835 comments (Comeuppance, Aisenfaire, PulsarStar)
+H #1 | Wait at edge for wind bridge
+# note: after the wind bridge, talk to Elaadrin/Ayessa on the far platform; do not take the portal up the ramp (it returns to Valanaar).
+
+Q 93926 | Wowhead Forever quest 93926 comments (troelala)
+T Interact with the corpse by the road
+
+Q 93927 | Wowhead Forever quest 93927 comments (lionette, Pyrassic22, Waldrick)
+H #1 | Top floor of the tower
+H #3 | Body on tower ground floor
+H #4 | Body on tower ground floor
+
+Q 93958 | Wowhead Forever quest 93958 comments (kalarel)
+T Up the ramp inside the sanctum
+
+Q 94485 | Wowhead Forever quest 94485 comments (Etann)
+H #1 | Hanging on tree sides
+
+Q 94488 | Wowhead Forever quest 94488 comments (mariemo55)
+H #1 | Outside the cave, not inside
+
+Q 94489 | Wowhead Forever quest 94489 comments (Aisenfaire, GTMistral, sersch1988)
+V 63.7,36.2 | Enter the cave | for=obj
+R 60
+H #1 | Right after the cave entrance
+
+Q 94568 | Wowhead Forever quest 94568 comments (Pandalishus)
+S 66.2,76.5 | Talk to Talaanis, then talk again about the crystal | t=Talaanis Shadowsong | f | obj=Talaanis Shadowsong
+
+Q 94896 | Wowhead Forever quest 94896 comments (DolfanG, Neeeky, S4rd0nyx)
+H #1 | Several boxes up the stairs
+
+Q 94946 | Wowhead Forever quest 94946 comments (Momodormu, dreamgarden)
+S 65.8,83.3 4 | Board the skycutter ship at the small dock | f
+
+Q 95349 | Wowhead Forever quest 95349 comments (Calamitor, GinaDaQueen, chuck4charlie)
+S 57.93,80.74 4 | Board the skycutter ship at the small dock | f
+
+# DONE

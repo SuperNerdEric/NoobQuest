@@ -1,0 +1,19 @@
+# Batch 145 reviewed: 15 quests
+
+Q 2641 | Wowhead Forever quest 2641 comments (1908, mashby, Thottbot)
+H #1 | Underwater at lake bottom
+
+Q 2873 | Wowhead Forever quest 2873 comments (Sueka, Thottbot, Allakhazam)
+V @Tanaris 68.5,41.4 | Enter the cave | for=obj
+H #1 | Upstairs in the two-story house
+
+Q 2875 | Wowhead Forever quest 2875 comments (Sueka, Thottbot)
+V @Tanaris 68.5,41.4 | Enter the cave | for=obj
+
+Q 2954 | Wowhead Forever quest 2954 comments (Thottbot, Allakhazam, Kouz, TurtleTaud, Falar)
+A Click the Uldum Pedestal
+S @Tanaris 37.6,81.4 | Click pedestal, then talk through the spirit's dialogue | t=Stone Watcher of Norgannon | obj=Stone Watcher of Norgannon | f
+T Click the pedestal, not the spirit
+# note: the giant elites near the pedestal can be avoided by hugging the left side facing the Uldum door.
+
+# DONE

@@ -1,0 +1,63 @@
+# Quest 94748: Break Their Chains
+https://www.wowhead.com/forever/quest=94748
+Quick facts: Level: 44 | Requires level 38 | Side: Horde | Start: Da'grosh | End: Da'grosh | Sharable | Difficulty: 38 40 42 47 54 | Added in patch 1.60.1
+
+## Quest text
+Rescue 5 Rog'mar Scouts within the Twilight's Shroud for Da'grosh.
+Rog'mar Scout rescued (5)
+5
+Twilight Key (5)
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 258570 "Da'grosh" at 33.4,38 (1 spawn)
+- Riverglades [16591]: end npc 258570 "Da'grosh" at 33.4,38 (1 spawn)
+- Riverglades [16591]: sourcerequirement npc 256799 "Twilight Champion" at 25.9,43.9 (42 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+Those Twilight's Hammer dogs caught us before we could properly begin our attack. I was able to fight my way out, but my warriors were not so lucky. They were dragged off by the cult's champions and imprisoned in the fortress to the west.
+Orcs do not belong in cages, <class>. Free my brothers and sisters, and we will show these mongrels a real fight.
+## Progress
+The Twilight Champions likely hold the keys to my warrior's cages. Slay them and free our people.
+## Completion
+Good work, <class>. 
+My warriors are in no condition to fight and have returned to Rog'mar. But you and I are not done here yet.
+## Gains
+Upon completion of this quest you will gain:
+3,750 experience
+
+XP data: {"name": "Break Their Chains", "level": 44, "reqlevel": 38, "xp": 3750, "mult": 1, "xpAtLevel": [44, 3750], "gain": 3750}
+
+## Comments (3)
+[+1] 2026-11-14 Blackford: The scouts are located in cages scattered across Twilight's Shroud. The keys needed to unlock their cages drop from [url=https://www.wowhead.com/forever/npc=256799/twilight-champion]Twilight Champions,[/url] around a 50% drop rate.
+[+2] 2026-11-17 Latil: There are 4 quests for dungeon [zone=16842]: [quest=94975], [quest=94968], [quest=94972], and  [quest=94974].
+  
+  To get [quest=94974]: first you need to loot [item=267137] from [npc=259256]. This gives you: [quest=94973] which leads to [quest=94974]. To get to  [npc=259256], you need to follow the road to notheast from boss [npc=259281]. Write /tar Tunk and you will see him.
+  To complete [quest=94974], you need 4x[item=4304] and [item=3575] in your inventory beforehand.
+  
+  Other 3 quests needs a quest chain:
+  [i][small](I experienced them as a one big single questline)[/small][/i]
+  
+  [ol]
+  [li] [quest=93786] and [quest=93787][/li]
+  [li] [quest=94483][/li]
+  [li] [quest=94672] and [quest=94680][/li]
+  [li] [quest=94727][/li]
+  [li] [quest=95417] and [quest=95602][/li]
+  [li]  [quest=95427][/li]
+  [li]  [quest=95420][/li]
+  [li] [quest=95425] and [quest=95424][/li]
+  [li] [quest=95428][/li]
+  
+  [li]  [quest=94744][/li]
+  [li] [quest=94745], [quest=94748], and [quest=95431] (no need for [quest=95432])[/li]
+  [li] [quest=94768][/li]
+  [li] Accept [quest=94975] (dungeon quest), and [quest=95278][/li]
+  
+  [li]Turn in [quest=95278] to get dungeon quests [quest=94968] from the same NPC, and  [quest=94972] from [npc=256710] (NPC inside the building)[/li]
+  [/ol]
+[+1] 2026-12-01 DoctorJohnMD: Are you confused why there are cages you can't seem to unlock?
+  
+  You have to unlock cages that match your faction. 
+  
+  i.e. if you're Horde and the scout is Alliance, you can't unlock the cage.

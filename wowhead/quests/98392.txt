@@ -1,0 +1,43 @@
+# Quest 98392: Darkness in the Glade
+https://www.wowhead.com/forever/quest=98392
+Quick facts: Level: 12 | Requires level 6 | Side: Alliance | Races: Dwarf, Night Elf,  |  High Order Skyborne | Start: Sentinel Arynia Cloudsbreak | End: Sentinel Arynia Cloudsbreak | Sharable | Difficulty: 6 8 10 15 18 | Added in patch 1.60.1
+Series: 1. The Enchanted Glade 2. Darkness in the Glade 3. The Oracle Tree 4. Teldrassil 5. Grove of the Ancients
+
+## Quest text
+Collect Hatescreech's Amulet, Windmistress Gaedress' Amulet, and Witchmother Arysa's Amulet for Sentinel Arynia Cloudsbreak in the Oracle Glade.
+Hatescreech's Amulet (1)
+Windmistress Gaedress' Amulet (1)
+Witchmother Arysa's Amulet (1)
+
+## Map pins (wowhead)
+- Teldrassil [141]: start npc 3519 "Sentinel Arynia Cloudsbreak" at 38.2,34.4 (1 spawn)
+- Teldrassil [141]: end npc 3519 "Sentinel Arynia Cloudsbreak" at 38.2,34.4 (1 spawn)
+- Teldrassil [141]: sourcerequirement npc 272034 "Hatescreech" at 35,39.2 (4 spawns)
+- Teldrassil [141]: sourcerequirement npc 272044 "Windmistress Gaedress" at 33.1,36.1 (4 spawns)
+- Teldrassil [141]: sourcerequirement npc 272046 "Witchmother Arysa" at 34.2,27.9 (8 spawns)
+
+## Description
+These belts... look closely at the leather, <name>. Do you see the taint running through the fibers?
+I have a suspicion as to its origin, but we will need further proof to be sure.
+Venture back out into the harpies' nests to the west and take out their leaders. If their necklaces carry the same darkness as these belts, we'll have our answer.
+## Progress
+Have you wrested the amulets from the harpies' leaders?
+## Completion
+<Arynia investigates the amulets.>
+Do you see the foul green swirls within the gems? This is indeed fel moss corruption at work.
+I have heard similar reports from Shadowglen and elsewhere in the boughs of this substance turning our very world against us.
+I will inform my superiors of this at once.
+## Gains
+Upon completion of this quest you will gain:
+910 experience
+
+XP data: {"name": "Darkness in the Glade", "level": 12, "reqlevel": 6, "xp": 910, "mult": 1, "xpAtLevel": [12, 910], "gain": 910}
+
+## Comments (1)
+[+2] 2026-10-06 123user: Ideally you start with [npc=272046], then [npc=272044] and finish with [npc=272034]. If you kill the mob in the middle first, you're going to be backtracking a lot.
+  
+  [ul][li][b]Arysa[/b] heals and casts Lightning Bolts. Save your interrupts for the heal.[/li]
+  [li][b]Gaedress[/b] casts a 4 second stun, but it can be outranged by simply walking back a few steps.[/li]
+  [li][b]Hatescreech[/b] uses a berserk-type ability increasing their attack speed by 20%. Burst them down at this stage.[/li][/ul]
+  
+  The [object=6752] near Arysa only starts a [url=https://www.wowhead.com/forever/quest=931/the-shimmering-frond#map]quest[/url] if you've already finished [quest=918] and [quest=919].

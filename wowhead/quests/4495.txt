@@ -1,0 +1,81 @@
+# Quest 4495: A Good Friend
+https://www.wowhead.com/forever/quest=4495
+Quick facts: Level: 4 | Requires level 2 | Side: Alliance | Start: Dirania Silvershine | End: Iverron | Sharable | Difficulty: 2 7 9 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+Find Iverron by the cave to the north.
+
+## Map pins (wowhead)
+- Teldrassil [141]: start npc 8583 "Dirania Silvershine" at 60.8,42 (1 spawn)
+- Teldrassil [141]: end npc 8584 "Iverron" at 54.6,33 (1 spawn)
+
+## Description
+A friend of mine named Iverron usually visits me at the same time every day. The strange thing is that he hasn't been by today at all -- he's several hours late, in fact.
+I admit, I am a little worried, <name>. Iverron spends a lot of time over by the cave to the north, and I'm sure you know how dangerous it is there -- spiders, everywhere!
+If you happen to be going that way, though, will you keep an eye out for him?
+## Completion
+I'm so glad you found me, <name>. How did you know I was here?
+## Gains
+Upon completion of this quest you will gain:
+270 experience
+
+75 reputation with Darnassus
+
+XP data: {"name": "A Good Friend", "level": 4, "reqlevel": 2, "xp": 270, "mult": 1, "xpAtLevel": [4, 270], "gain": 270}
+
+## Comments (25)
+[+18] 2006-12-11 9167: Iverron's most common coordinates are 55, 33.  He can be found in a small valley west of the spider cave where he is sitting down.
+[+0] 2007-02-27 10936: Complete Quest Text (from Iverron):
+  
+  "I'm so glad you found me, <name>. How did you know I was here?"
+[+4] 2005-10-20 Thottbot: 54.6 // 33.0
+  
+  exact location...
+[+71] 2005-10-20 Thottbot: For those without tloc, he's in the valley just west of the spider cave entrance.&nbsp;
+[+2] 2005-10-20 Thottbot: Thank you very much tobias :)
+[+13] 2006-05-27 Thottbot: 54.32 :D
+[+3] 2006-07-03 Thottbot: I had a hard time finding him at first but run up the gully to the west (your left if facing the cave) and you should see him sitting there.
+[+2] 2006-08-08 Thottbot: I gained 270 xp from this quest at level 5.
+[+6] 2006-09-14 Thottbot: his location is, 55,33
+[-1] 2006-09-14 Thottbot: will post em when i see him
+[+25] 2006-10-20 Thottbot: I found him at 53,33.
+  
+  Despite what the quest giver says, looking around the cave didn't help. 
+  
+  Me and a friend went around the whole cave system about ten times before we gave up, ran outside then saw him on the minimap. [i]He was nestled in a little valley to the west of the cave, for those of you who don't have Cosmos.[/i]
+    > [+0] 2007-01-01 Thottbot: Exactly where you said, thank you.
+[+2] 2007-01-01 Thottbot: Are you able to get those co-ords normally without n e addons or UI changes?
+[+2] 2007-01-01 Thottbot: Use this code:
+  
+  /script px,py=GetPlayerMapPosition("player") 
+  /script DEFAULT_CHAT_FRAME:AddMessage(format("[ %s ] %s , %s",GetZoneText(),(px*100),(py*100)))
+  
+  Good luck!
+[+1] 2007-03-15 Thottbot: i just wanted to say that the coordinates for me were at 54,33
+[+1] 2005-09-16 Allakhazam: thx 4 help guys
+[+1] 2006-07-24 Allakhazam: hi all,
+    I'm new to WOW and this forum. Just wondering, what exactly is 54:32? is that co-ordinate? how and where can i see that?
+  
+  thanks..
+[+5] 2004-09-12 Allakhazam: He's not in the spider cave. As you approach the cave you will see a path to the left on your mini-map. He is back there sitting down.
+    > [+0] 2006-06-01 Allakhazam: Thanks!  I searched all through the cave looking for him.
+[+1] 2006-06-01 Allakhazam: All four parts of this quest I got  270-90-360-450.  goodstuff.
+[+1] 2007-01-28 Allakhazam: Titans
+  ------
+  Quest Giver: Dirania Silvershine 60 41
+  Related Mob: Iverron 54 32
+[+1] 2005-04-08 Allakhazam: does he just sit there or do you have to search for him
+[+1] 2006-02-06 Allakhazam: is it over by the graveyard?
+[+1] 2005-08-19 Allakhazam: Iverron: outside of the cave, 54:32 cosmos.
+  Cave: 56:32 cosmos.
+    > [+0] 2006-07-24 Allakhazam: hi all,
+    >     I'm new to WOW and this forum. Just wondering, what exactly is 54:32? Is that co-ordinate? If so, where can I see that? Do I have to activate anything?
+[+1] 2005-04-10 Allakhazam: where is the cave? i cant find it
+[+1] 2006-02-06 Allakhazam: where is the cave from shadowglen?
+[+3] 2019-08-11 Boxofbeer: To complete the quest you need to find [b][npc=8584][/b] and speak to him.
+  There is a cave full of spiders north of Shadowglen. West of the entrance is a small passage.
+  Get there, you will find [b][npc=8584][/b] there sitting on the grass. Turn in the quest.
+  
+  [quote][b][npc=8584][/b] location - a small passage west of the spider cave.
+  NPC location coordinates are [b]54 32[/b][/quote]
+  [b][quest=4495][/b] - www.youtube.com/watch?v=HQ8oj-R2yIY

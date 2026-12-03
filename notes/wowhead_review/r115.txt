@@ -1,0 +1,101 @@
+# Batch 115 reviewed: 74 quests
+Q 94963 | Wowhead Forever quest 94963 comments (Kenru, Olivinee, Romanov420)
+S 41.6,47.7 | Escort Fuzzle west out of town; kill his ambushers | obj=Help Fuzzle escape Sunnyglade.
+E
+
+Q 94992 | Wowhead Forever quest 94992 comments (vikingskeebu)
+S 54.8,73 | Escort the lost horse to Wheeler's Grange | f
+E
+
+Q 95123 | Wowhead Forever quest 95123 comments (archimon1234, Precedex)
+H #1 | Check basement of roofless house
+
+Q 95124 | Wowhead Forever quest 95124 comments (Mals)
+H #1 | Upper deck of eastern ship
+H #2 | Chest in lowest deck
+
+Q 95162 | Wowhead Forever quest 95162 comments (allebei, Trollina)
+S 70.1,31.5 | Kill Mature Paletusks for Boar Meat | t=Mature Paletusk | item=769
+# note: data objective point is placed in Elwynn Forest; Boar Meat drop rate is very low (about 20%)
+
+Q 95163 | Wowhead Forever quest 95163 comments (thaantz, Pingding)
+U #1 | 268521
+
+Q 95165 | Wowhead Forever quest 95165 comments (IKLFax)
+H #1 | Second floor, near cannons
+H #2 | Second floor, near cannons
+H #3 | Second floor, near cannons
+
+Q 95181 | Wowhead Forever quest 95181 comments (Struckd)
+# note: quest has no giver location; comment says it was removed from the game
+
+Q 95261 | Wowhead Forever quest 95261 comments (awhelchel, yvesicle)
+V 76.8,26.7 | Enter the cave | for=#2
+
+Q 95267 | Wowhead Forever quest 95267 comments (deviousdw, Daiton, BashLad)
+S 74,72 | Throw the bait at the fresh wreckage | use=268647
+# note: keep Big Ball o' Bait in bags until turn-in (BashLad)
+
+Q 95326 | Wowhead Forever quest 95326 comments (Lawdie)
+H #1 | Spawns inside the house
+
+Q 95424 | Wowhead Forever quest 95424 comments (Seeigh)
+V 76.8,26.7 | Enter the cave | for=#2
+
+Q 95425 | Wowhead Forever quest 95425 comments (Raziid)
+V 76,26 | Enter the cave | for=obj
+H #1 | Left-side pocket of the cave
+
+Q 95427 | Wowhead Forever quest 95427 comments (remotettl, Bezsens, Nobaz)
+V 50,46 | Enter the cave | for=obj
+
+Q 95432 | Wowhead Forever quest 95432 comments (FlyingToaster, MojoGaming)
+S 26.5,35.6 | Talk to Ogre Miners to recruit them | t=Ogre Miner | obj=Ogre Miner | f
+# note: many miners turn hostile; walk away until friendly again and retry
+
+Q 95562 | Wowhead Forever quest 95562 comments (Annaillesa, frostshady)
+V 50,46 | Enter the cellar | for=accept
+V 50,46 | Enter the cellar | for=obj
+V 50,46 | Enter the cellar | for=turnin
+
+Q 95601 | Wowhead Forever quest 95601 comments (none; cave entrance from 95562, 95427)
+V 50,46 | Enter the cave | for=accept
+V 50,46 | Enter the cave | for=obj
+
+Q 95602 | Wowhead Forever quest 95602 comments (BabyT, numbah)
+V 50,46 | Enter the cave | for=obj
+H #1 | Click the circle, not the ogre
+# note: cannot click circles while shapeshifted
+
+Q 95603 | Wowhead Forever quest 95603 comments (Lolakiaz, Matthieu81)
+V 61.47,84.83 | Enter the church | for=obj
+H #1 | Up the spiral staircase
+
+Q 95613 | Wowhead Forever quest 95613 comments (yvesicle)
+S 62.5,85.9 | Buy 5 Holy Candles from Marla Bell | t=Marla Bell | f | obj=Holy Candle
+
+Q 95642 | Wowhead Forever quest 95642 comments (cipriani2k, Novigbi, Crakjack)
+S 50,46 1 | Enter the cave under Sunnyglade
+S 45.2,51.5 8 | Kill cultists; use Crystal Catalyst on corpses | t=Twilight Ritualist;Empowered Brute | use=269990
+S 45.2,51.5 1 | Use the Catalyst on Twilight Ritual Circles | use=269990
+
+Q 95643 | Wowhead Forever quest 95643 comments (Crakjack)
+V 50,46 | Enter the cave | for=accept
+V 50,46 | Enter the cave | for=obj
+V 50,46 | Enter the cave | for=turnin
+
+Q 95934 | Wowhead Forever quest 95934 comments (Mals, Meshan, ExForse)
+V 30,70 | Enter the cave | for=obj
+H #1 | Top of cave, click the stone
+
+Q 95935,95936 | Wowhead Forever quest 95935 comments (ExForse, rufuswright)
+V 30,70 | Enter the cave | for=obj
+H #1 | Drop through hole near cave top
+
+Q 95943 | Wowhead Forever quest 95943 comments (Draiontv, Biomatrix, cEighteen)
+H #1 | Crate on the broken cart
+
+Q 95955 | Wowhead Forever quest 95955 comments (Nystedt, Blackford)
+U #1 | 271639
+
+# DONE

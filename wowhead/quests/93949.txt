@@ -1,0 +1,48 @@
+# Quest 93949: Bugged
+https://www.wowhead.com/forever/quest=93949
+Quick facts: Level: 8 | Requires level 6 | Side: Both | Race: High Order Skyborne | Start: Valennia Stormfist | End: Valennia Stormfist | Sharable | Difficulty: 6 11 14 | Added in patch 1.60.1
+
+## Quest text
+Kill Skyhoppers in Valanaar until you've eliminated 8 Enchanted Skyhoppers.
+Enchanted Skyhopper Exterminated (8)
+
+## Map pins (wowhead)
+- Zephras Isle [16593]: start npc 252383 "Valennia Stormfist" at 66.2,76.6 (1 spawn)
+- Zephras Isle [16593]: end npc 252383 "Valennia Stormfist" at 66.2,76.6 (1 spawn)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+We've been bugged.
+It's skyhopper season in the lowlands, which means the pests are everywhere. One of the High Order mages reported that one of the insects that they killed had an enchantment of some kind placed upon it. When we inspected it closely it seems to be some sort of listening spell.
+We suspect that the cult is using these enchanted insects as spies. Go and exterminate them for us. You won't be able to tell which are enchanted by looking at them, so you'll just have to kill them all.
+## Completion
+I'm sure there are more of these critters around Valanaar, but every enchanted skyhopper we stomp out makes the city just a tiny bit safer.
+## Rewards
+You will receive:
+2 25
+## Gains
+Upon completion of this quest you will gain:
+700 experience
+
+XP data: {"name": "Bugged", "level": 8, "reqlevel": 6, "xp": 700, "mult": 1, "xpAtLevel": [8, 700], "gain": 700}
+
+## Comments (7)
+[+12] 2026-09-21 Ashkir: These are not random. Look for skyhoppers near areas listening to people. Such as the tower or the inn, it will always be enchanted.
+    > [+0] 2026-09-26 Sondaz: I cannot find these. I have found 2 in the last 20 minutes.
+    > [+2] 2026-09-28 AlienUA: I was just killing everyone, killed about 20 until I found the 8 needed for the quest.
+    > [+5] 2026-09-29 dirtnap71: It's all random. Just go around and kill Skyhoppers
+    > [+0] 2026-10-12 Powdercake: Yeah I don't think this is true. I killed one in the inn with no credit, and one in a field that gave credit. I think it is random.
+    > [+0] 2026-11-18 Morte: ^Very precise comment. Look for these who are next to NPC's. Looked forever and this helped
+[+8] 2026-09-25 Grimbauldus: Helpful macro :)
+  
+  /target skyhopper
+  /tm 1
+    > [+1] 2026-09-28 MajorlyCool: Awesome, thank you! The target marking really helped a lot. I also sent my pet to attack if I still couldn't see it.
+[+5] 2026-10-03 Saphrea: If you're an idiot like me and couldn't figure out what Skyhoppers were, no, they are not anything akin to helicopters (so don't look for them in the sky... give me a break, ok). They are little bugs (like grasshoppers) that are all over the town. Yes, the macro /target Skyhopper is very useful!
+[+9] 2026-11-07 Haggersta: Found most of mine in buildings.  The word "enchanted" was not part of the name.  Confusing quest info.
+    > [+4] 2026-11-07 ViddWizard: Also Confirmed... I had to just kill random Skyhopper and ZERO of them were labeled as "enchanted"
+[+1] 2026-11-09 fosley: This quest requires killing specific Skyhoppers, which are small, blue grasshoppers on the ground. But we're in the sky, so they're on the ground in the sky, hence "skyhoppers". (Really, they're enormous, blue grasshoppers compared to Earth versions, but they're small in comparison to other WoW enemies.)
+  
+  Importantly, only some Skyhoppers count. Specifically, those with creature ID 251727, not the common 251314. I can find zero way to differentiate them, except with addons. I think AllTheThings does it for me. The models look identical, the names are identical, there are no buffs on either version to track, and they're both located all over the place. [i]If you don't have addons, just kill all of them.[/i]
+[+3] 2026-11-10 Herwr: A combination of suggestions helped me with this one. First: kill them all. Lol Second: kill the ones inside buildings or right at entrances. I went building to building and found 2-3 per building, yet not all were "enchanted." I think I went into a total of four buildings. Also, be sure to go upstairs.
+[+1] 2026-11-30 Skezy: Just skip, the quest mobs give no xp, its not part of a chain and quest gives very little xp just a bunch of running around for no reason. Hard skip for me on any other toon I play.

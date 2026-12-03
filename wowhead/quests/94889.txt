@@ -1,0 +1,43 @@
+# Quest 94889: Carving a Path
+https://www.wowhead.com/forever/quest=94889
+Quick facts: Level: 44 | Requires level 38 | Side: Alliance | Start: Sergeant Riftan | End: Sergeant Riftan | Sharable | Difficulty: 38 40 42 47 54 | Added in patch 1.60.1
+
+## Quest text
+Defeat 8 Twilight Fanatics, 8 Twilight Corrupters, and 8 Twilight Champions within the Twilight's Shroud for Sergeant Riftan.
+Twilight Fanatic slain (8)
+Twilight Corrupter slain (8)
+Twilight Champion slain (8)
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 258023 "Sergeant Riftan" at 30.6,49 (6 spawns)
+- Riverglades [16591]: end npc 258023 "Sergeant Riftan" at 30.6,49 (6 spawns)
+- Riverglades [16591]: requirement npc 256795 "Twilight Fanatic" at 28.7,41.6 (26 spawns)
+- Riverglades [16591]: requirement npc 256797 "Twilight Corrupter" at 27.6,40.7 (32 spawns)
+- Riverglades [16591]: requirement npc 256799 "Twilight Champion" at 25.9,43.9 (42 spawns)
+
+## Description
+It seems every day the Twilight's Hammer are drawing more into their order, while we haven't heard so much as a word from Stormwind. Sooner or later we'll be overrun.
+I don't care what a bureaucrat like Amberhall says. I'm not abandoning this position while an army amasses in our own homeland. If we leave now, we'll only have to deal with these cultists again later. Only next time, on our doorstep.
+If your orders are to babysit me anyway, at least make yourself useful and help me cull these zealots.
+## Completion
+If I wasn't required here, I'd charge into that death trap myself. As it stands, however, you do well in my stead.
+## Rewards
+You will receive:
+30
+## Gains
+Upon completion of this quest you will gain:
+3,750 experience
+
+100 reputation with Brotherhood of the Horse
+
+XP data: {"name": "Carving a Path", "level": 44, "reqlevel": 38, "xp": 3750, "mult": 1, "xpAtLevel": [44, 3750], "gain": 3750}
+
+## Comments (1)
+[+1] 2026-11-22 hiderplo: Prerequisites:
+  [table border=1 width=400]
+  [tr]
+  [td colspan=2 align=center][quest=94879][/td]
+  [/tr][tr]
+  [td colspan=2 align=center][quest=94886][/td]
+  [/tr]
+  [/table]

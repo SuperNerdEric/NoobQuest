@@ -1,0 +1,27 @@
+# Batch 048 reviewed: 32 quests
+Q 89038 | Wowhead Forever quest 89038 comments (Mycatch, MrSigy, capangel)
+V 53.5,78.5 | Climb the cliff here | for=obj
+R 120
+# note: alternate cliff climb at 45.2,91.8 (hard climb); item sits on a high rise surrounded by nagas
+
+Q 89053 | Wowhead Forever quest 89053 comments (Murre95, capangel)
+T Click Saria's Knapsack bag
+# note: after turn-in Saria summons an enemy at a nearby monument that must be killed
+
+Q 89470 | Wowhead Forever quest 89470 comments (LeemoXD)
+A Click Saria's Knapsack bag
+
+Q 91497,91538 | Wowhead Forever quest 91497 comments (hps123)
+A Click the Sin'dorei Tome of Summoning
+
+Q 91500 | Wowhead Forever quest 91500 comments (Problems, Eques, OmegaDgn)
+A Click the Sin'dorei Tome of Summoning
+S 59.5,31.4 | Dismount, stand mid-circle, use Seals of the Sin'dorei | use=249390
+
+Q 91568 | Wowhead Forever quest 91568 comments (Corvinhead, BowWow)
+U #1 | 246683
+H #1 | Click sand mounds on beach
+
+Q 91608 | Wowhead Forever quest 91608 comments (darkdeception)
+S 18.5,54.0 7.5 | Click wasp nests in trees to aim. | obj=Wild Honey | use=238501
+# DONE

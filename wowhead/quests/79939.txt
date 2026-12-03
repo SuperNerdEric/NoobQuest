@@ -1,0 +1,39 @@
+# Quest 79939: The Broken Hammer
+https://www.wowhead.com/forever/quest=79939
+Quick facts: Level: 40 | Requires level 35 | Side: Alliance | Race: Dwarf | Class: Paladin | Start: Broken Warhammer | End: Katherine the Pure | Not sharable | Difficulty: 35 36 38 43 49 | Added in patch 1.60.1
+Series: 1. Battle at the Mannoroc Coven 2. The Broken Hammer 3. A Lost Brother
+
+## Quest text
+Recover clues about the recent battle at Mannoroc Coven, and return the Broken Warhammer to Katherine the Pure in Stormwind.
+Broken Hammer (Provided) (1)
+Torn Letter (1)
+Return to Katherine the Pure (1)
+
+## Map pins (wowhead)
+- Desolace [405]: start object 423703 "Broken Warhammer" at 52.7,84.8 (1 spawn)
+- Desolace [405]: sourcerequirement npc 4668 "Burning Blade Summoner" at 51.2,81.7 (20 spawns)
+- Desolace [405]: sourcerequirement npc 4705 "Burning Blade Invoker" at 79.6,78.7 (14 spawns)
+- Desolace [405]: sourcerequirement npc 217392 "Flameseer Dubelen" at 56.4,21.8 (6 spawns)
+- Stormwind City [1519]: end npc 5492 "Katherine the Pure" at 48.6,49.2 (3 spawns)
+- Stormwind City [1519]: requirement npc 5492 "Katherine the Pure" at 48.6,49.2 (3 spawns)
+
+## Description
+<An ornate broken warhammer lies surrounded by dead Burning Blade Cultists and Scarlet Crusade warriors. A fight clearly happened here, and fairly recently. You also recognize this as the weapon of a paladin of the Order of the Silver Hand. 
+While you've seen many hammers like this one, the quality and worksmanship of this weapon is fairly unique. You should search the area for clues, and return to Katherine with the broken hammer.>
+## Progress
+What is it you have there, my friend?
+## Completion
+<Katherine sighs heavily> Yes <name>, I do know of this weapon. I'd assumed its owner had died long ago.
+## Gains
+Upon completion of this quest you will gain:
+2,350 experience
+
+XP data: {"name": "The Broken Hammer", "level": 40, "reqlevel": 35, "xp": 2350, "mult": 1, "xpAtLevel": [40, 2350], "gain": 2350}
+
+## Comments (1)
+[+19] 2026-11-11 Stickcorporation: Confirmed on WoW: Forever: I looted [item=216956] from a [npc=4668] while on this quest. This is the Torn Letter required for the turn-in.
+    > [+0] 2026-11-11 shipwreck: [s]I'm currently unable to find information about how this quest starts. I found what I believe to be the Hammer's spawn location at 52,7, 84.8 in Desolace, but it isn't lootable. The details on this page indicate the quest is available at 35, and my character is 37.[/s] Thank you LightningIV!
+    > [+9] 2026-11-11 LightningIV: You have to complete the quest line starting with, https://www.wowhead.com/forever/quest=78088/a-strange-artifact before you can loot the hammer.
+    > [+0] 2026-11-14 Alucarddp: Confirmed on WoW Forever: The Torn Letter required for "The Broken Hammer" drops from Burning Blade Summoners at Mannoroc Coven in Desolace. took about 10 kills could drop from other mobs i got mine from the Summoner
+    > [+0] 2026-11-17 Insaniak: The summoner is the only mob that drops the letter according to the tooltip.
+    > [+0] 2026-11-21 PaladinLW: Confirmed I killed a few other mobs, then found a summoner outside of the blue circle quest area and it dropped the first time.

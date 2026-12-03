@@ -1,0 +1,23 @@
+# Batch 063 reviewed: 18 quests
+Q 2078 | Wowhead Forever quest 2078 comments (Thottbot, Allakhazam, entropicdragon, Icemelt)
+S 55.8,18.3 | Use the key on the robot | t=The Threshwackonator 4100 | use=7442
+S 56.6,13.5 | Lead it to Gelkak, then kill it | t=The Threshwackonator 4100 | obj=The Threshwackonator 4100
+E
+# note: robot turns hostile near Gelkak (about 56.5,14.5); it is an elite, must be killed to complete
+
+Q 2118 | Wowhead Forever quest 2118 comments (Aloradus, lenzius, Khayos, Thottbot)
+U #1 | 7586
+# note: data says kill x8 but the quest is one capture: use the trap near a Rabid (grey) Thistle Bear; it can be turned in without the bear
+
+Q 2139 | Wowhead Forever quest 2139 comments (Catoria, Solaire, Thottbot, Aloradus)
+V 52.4,35.8 | Take the path up the slope | for=obj
+V 52,37.5 | Enter the den cave | for=obj
+R 40
+
+Q 4681 | Wowhead Forever quest 4681 comments (Thottbot, Allakhazam, Boxofbeer)
+H #1 | Underwater, click turtle's head
+
+Q 4740 | Wowhead Forever quest 4740 comments (Allara, Airiq49, LumiyaSpellsong, Cwypt)
+E no
+H #1 | Clear camp, stand by fire
+# DONE

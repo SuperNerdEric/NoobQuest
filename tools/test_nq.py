@@ -309,6 +309,63 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | 
 print('shared kills:', _share)
 if not _share.startswith('ok'): sys.exit(1)
 
+# escorts (Wowhead review): once accepted, nothing is slotted in before the escort's objective stops but monsters
+# right on its path; cave waypoints for the giver / turn-in / only some objectives (viaAccept, viaTurnin, viaOnly)
+_esc = L.execute('''
+local NQ = NoobQuest
+local R, F = NQ.Router, NQ.F
+local fails = {}
+-- an escort quest of this faction outside dungeons: its objective stops are chained, with a path
+local eid
+for id, q in pairs(NQ.Q) do
+  if R.IsEscort(id, q) and #(q[F.OBJ] or {}) > 0 and R.W(q[F.S]) and R.W(q[F.OBJ][1]) then eid = id; break end
+end
+if not eid then return "no escort quest to check" end
+local q = NQ.Q[eid]
+local stops = R.QuestStops(eid, q, false, false, R.W(q[F.S]))
+local chained = 0
+for _, st in ipairs(stops) do
+  if st.chain then chained = chained + 1; if not (st.epath and #st.epath >= 2) then fails[#fails+1] = "chained stop without a path" end end
+end
+if chained == 0 then fails[#fails+1] = "escort " .. eid .. " has no chained stops" end
+-- a route of the escort alone, then another quest's hunt far off its path and one right on it
+local route = R.InsertStops({}, stops, R.W(q[F.S]))
+if not route then return "escort stops could not be placed" end
+local ci
+for i, st in ipairs(route) do if st.chain then ci = i; break end end
+local c = route[ci]
+local a, b = c.epath[1], c.epath[#c.epath]
+local function hunt(id, x, y)
+  local op = { 0, 0, 0, a[1], x, y, 0, 0, 0, "", "", "x", "Test Boar", 1 }
+  return { "obj", id, R.W(op), 30, op }
+end
+local mx, my = (a[2] + b[2]) / 2, (a[3] + b[3]) / 2
+local on, off = hunt(-1, mx + 5, my), hunt(-2, mx + 900, my + 900)
+if not R.AlongEscort(on, on[3], c) then fails[#fails+1] = "a hunt on the path is not allowed into the escort" end
+if R.AlongEscort(off, off[3], c) then fails[#fails+1] = "a hunt far off the path is allowed into the escort" end
+local r2 = R.InsertStops(route, { off }, R.W(q[F.S]))
+if r2 then
+  for i, st in ipairs(r2) do
+    if st[2] == -2 and r2[i + 1] and r2[i + 1].chain then fails[#fails+1] = "a hunt off the path went into the escort" end
+  end
+end
+-- waypoint lists
+local nAcc, nOnly = 0, 0
+for id, n in pairs(NQ.Notes) do
+  if n.viaAccept then nAcc = nAcc + 1; if R.ViaList(id, "accept") ~= n.viaAccept then fails[#fails+1] = "viaAccept " .. id end end
+  if n.viaOnly and n.via then
+    nOnly = nOnly + 1
+    if R.ViaList(id, nil, "no such objective") then fails[#fails+1] = "viaOnly " .. id .. " applies to other objectives" end
+    local k = next(n.viaOnly)
+    if R.ViaList(id, nil, k) ~= n.via then fails[#fails+1] = "viaOnly " .. id .. " misses its objective" end
+  end
+end
+return (#fails == 0 and "ok" or table.concat(fails, "; "))
+  .. string.format(" | escort %d: %d chained stops; %d giver waypoint lists, %d scoped", eid, chained, nAcc, nOnly)
+''')
+print('escorts and scoped waypoints:', _esc)
+if not _esc.startswith('ok'): sys.exit(1)
+
 # quest links: step lines and the quest log panel carry |Hquest links; plain text strips them
 _links = L.execute('''
 local G, UI = NoobQuest.Guide, NoobQuest.UI

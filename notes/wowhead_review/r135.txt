@@ -1,0 +1,11 @@
+# Batch 135 reviewed: 14 quests
+Q 328 | Wowhead Forever quest 328 comments (Goldving, 13054)
+S 45,8 1 | Enter the Kurzen cave; keep right down the tunnel.
+S 49.6,7.6 1 | Open the locked strongbox among the crates.| use=2719
+Q 348 | Wowhead Forever quest 348 comments (4413, Allakhazam, Thottbot)
+S 33.5,66 3 | Kill gorillas for 10 Gorilla Fangs.| t=Elder Mistvale Gorilla;Silverback Gorilla
+S 34,61 1 | Give 10 Gorilla Fangs to Witch Doctor Unbagwa.| t=Witch Doctor Unbagwa | f
+S 35,60.9 3 | Kill Mokk the Savage and loot his heart.| t=Mokk the Savage | obj=Heart of Mokk
+V 34,62 | Take the path up | for=S2;S3
+# note: fangs are handed over at Unbagwa's cave; 3 gorilla waves follow (the last has Mokk). Kill and loot Mokk first; looting him completes it even if you die.
+# DONE

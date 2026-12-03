@@ -1,0 +1,18 @@
+# Batch 146 reviewed: 15 quests
+Q 3520 | Wowhead Forever quest 3520 comments (Thottbot, Dzerro, cheheze, 874940)
+U #1 | 10699
+# note: kill a screecher (or use on a fresh corpse), use the bramble on the body, then click the spirit; do not skin first.
+
+Q 4507 | Wowhead Forever quest 4507 comments (11833, Thottbot, Allakhazam, 238558)
+V @Un'Goro Crater 50,78 | Enter the hive, keep right | for=obj
+S @Un'Goro Crater 44,81 | Use the lure on the crystal, then fight outside | use=11833
+# note: hive entrance given as 50,78 (Thottbot) or 49,81 (Allakhazam); crystal room is the far NW chamber at 44,81. Three waves, the last with the queen; the lure is consumed (abandon and retake to get another).
+
+Q 5801,5802 | Wowhead Forever quest 5801 comments (Camaris, 8825, Thottbot, Allakhazam)
+V @Un'Goro Crater 53,42.8 | Take the ramp up the ridge | for=obj
+U #1 | 14644
+# note: forge at the edge of the lava lake on top (spots reported near 48.5,48.4 and 48,47); elite Blazerunner nearby.
+
+Q 8365,8366 | Wowhead Forever quest 8365 comments (Thottbot, Sueka, Allakhazam)
+V 68.5,41.4 | Enter the cave to the cove | for=obj
+# DONE

@@ -1,0 +1,20 @@
+# Batch 045 reviewed: 9 quests
+Q 6462 | Wowhead Forever quest 6462 comments (Naazgur, 1646, Thottbot)
+V 38.6,30.7 | Enter Thistlefur Hold cave | for=obj
+R 60
+
+Q 6482 | Wowhead Forever quest 6482 comments (Thottbot, 31075, HighFive, Gadget254)
+V 38.6,30.7 | Enter Thistlefur Hold cave | for=accept
+R 60
+A Caged bear, first passage on the left
+E
+P 38.6,30.7
+
+Q 6544 | Wowhead Forever quest 6544 comments (munix, gamedisciple, Hunakoa)
+E
+# note: clear the path and the outpost house before accepting; four elves spawn inside after Torek enters
+
+Q 6571 | Wowhead Forever quest 6571 comments (6093, DoctorJohnMD, Ormriss)
+H #1 | Give Pixel a Deadly Blunderbuss
+H #3 | Click the small green jar
+# DONE

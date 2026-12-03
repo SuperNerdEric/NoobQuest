@@ -1,0 +1,66 @@
+# Quest 96222: Khan Hratha
+https://www.wowhead.com/forever/quest=96222
+Quick facts: Level: 42 | Requires level 35 | Type: Elite | Side: Both | Start: Umarak | End: Umarak | Sharable | Difficulty: 35 38 40 45 52 | Added in patch 1.60.1
+
+## Quest text
+Bring the Maraudine Key Fragment to Umarak in the Desolace.
+Maraudine Key Fragment (1)
+War Horn Mouthpiece (1)
+
+## Map pins (wowhead)
+- Desolace [405]: start npc 253066 "Umarak" at 43.4,78.8 (2 spawns)
+- Desolace [405]: end npc 253066 "Umarak" at 43.4,78.8 (2 spawns)
+- Desolace [405]: sourcerequirement npc 5402 "Khan Hratha" at 29.8,52.8 (8 spawns)
+- Desolace [405]: sourcerequirement npc 4654 "Maraudine Scout" at 30,62.4 (39 spawns)
+- Desolace [405]: sourcerequirement npc 4655 "Maraudine Wrangler" at 39.6,61.4 (26 spawns)
+- Desolace [405]: sourcerequirement npc 4656 "Maraudine Mauler" at 30.3,54 (38 spawns)
+- Desolace [405]: sourcerequirement npc 4657 "Maraudine Windchaser" at 32,59.8 (28 spawns)
+- Desolace [405]: sourcerequirement npc 4658 "Maraudine Stormer" at 30.4,50.8 (8 spawns)
+- Desolace [405]: sourcerequirement npc 4659 "Maraudine Marauder" at 34.8,57.7 (10 spawns)
+- Desolace [405]: sourcerequirement npc 6069 "Maraudine Khan Guard" at 29.6,52.6 (5 spawns)
+- Desolace [405]: sourcerequirement npc 6070 "Maraudine Khan Advisor" at 29.6,52.4 (5 spawns)
+
+## Description
+While war rages throughout the region, the Maraudine centaur stand unchallenged in the Valley of Spears. I worry that they will grow callous in time and stir further unrest if the other clans continue to turn a blind eye to their presence.
+Khan Hratha possesses a Maraudine Key Fragment, and I wish to have it as a negotiation tactic. Find a war horn mouthpiece from the centaur there and use it to challenge him atop the highest peak.
+Bring the key to me, and I will have a proposition for you.
+## Progress
+Is Khan Hratha dead? Do you have the key fragment?
+## Completion
+With Khan Hratha slain and the key fragment away from the Valley of Spears, you have done well to disrupt that clan's strength--all without drawing attention from the more pressing war at hand.
+I suspect the Maraudine will come looking for this before long, but the death of their khan ought to delay any aggressive tactics for a short time.
+I have some goods I scavenged that you can pick from, and some carved totems to aid in your own negotiations.
+## Rewards
+You will be able to choose one of these rewards:
+Kolkar Marauder Chain
+Traitor's Finger
+Kolkar Hunter's Belt
+Ceremonial Centaur Blanket
+You will also receive:
+1 15
+10
+Carved Centaur Totem
+## Gains
+Upon completion of this quest you will gain:
+4,300 experience
+
+XP data: {"name": "Khan Hratha", "level": 42, "reqlevel": 35, "xp": 4300, "mult": 1, "xpAtLevel": [42, 4300], "gain": 4300}
+
+## Comments (5)
+[+8] 2026-11-09 remotettl: you need horn to summon him. drops from mobs around. drop chances are low.
+  once you summon him, 3 waves of mobs comes. 
+  2 -3 -4 with last him also. he hits hard so bring some heals and tank.
+[+35] 2026-11-12 Mike21daisu: To complete this quest, you have to get [item=6074] by killing random [b]Maraudine[/b] mobs in the [b]Valley of Spears[/b]. Once you have the item, head over to [b]29.7, 53.5[/b] in [b]Valley of Spears[/b] and use [item=6074] on the tip of the large horn. Once you do that, waves of mobs will start coming:
+  
+  [ul]
+  [li][b]Wave 1[/b]: 2 melee mobs[/li]
+  [li][b]Wave 2[/b]: 2 melee mobs + 1 caster[/li]
+  [li][b]Wave 3[/b]: 2 melee mobs + 1 caster + [npc=5402][/li]
+  [/ul]
+  
+  The melee mobs have an interrupt. The caster has a heal. If you die, the quest will NOT fail and [npc=5402] will still be there with the rest of the mobs, but I think he'll only stay there for 10 or so minutes.
+  
+   Defeat [npc=5402] and loot [item=6077].
+[+4] 2026-11-20 evylz: Got the horn. Summoned. The boss spawned with 2 melees and 1 caster directly behind the first wave. So no time to heal in between. I died and came back. 6 enemies were still left and stacked on top of the boss who has 6k hp. I tried again (level 45 arms warrior). Got close but wiped with boss at 1/5th hp and one melee left. They despawned as I ran back. Killed another 50 centaur to try to get another horn but not dropping. Not sure if bugged if failed despawn or if just unlucky. Quest not really worth the time imo unless you have group or a busted spec.
+[+3] 2026-11-21 Zhanrock: Turn in isn't marked on the map but it's the same guy at 43.5 / 79.0.
+[+1] 2026-11-30 Jemina: I don't know how it was for you, but I had to kill the whole camp twice for the horn to drop.

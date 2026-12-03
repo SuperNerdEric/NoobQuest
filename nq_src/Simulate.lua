@@ -343,7 +343,7 @@ function S.Build(opts)
 						emit(row)
 					end
 				elseif t == STEP.GO then
-					NQ.Router.ViaMark(row[2], row[12] or 1)
+					NQ.Router.ViaMark(row[2], row[12] or 1, row[13])
 					emit(row)
 				end
 			end

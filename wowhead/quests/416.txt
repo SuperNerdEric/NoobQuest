@@ -1,0 +1,86 @@
+# Quest 416: Rat Catching
+https://www.wowhead.com/forever/quest=416
+Quick facts: Level: 11 | Requires level 10 | Side: Alliance | Start: Mountaineer Kadrell | End: Mountaineer Kadrell | Sharable | Difficulty: 10 14 17 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+Bring 12 Tunnel Rat Ears to Mountaineer Kadrell in Thelsamar.
+12
+Tunnel Rat Ear (12)
+
+## Map pins (wowhead)
+- Loch Modan [38]: start npc 1340 "Mountaineer Kadrell" at 32.8,49.6 (13 spawns)
+- Loch Modan [38]: end npc 1340 "Mountaineer Kadrell" at 32.8,49.6 (13 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+We have a real infestation problem to the west. Tunnel rat kobolds have moved into the foothills, setting up dens and fouling our land with their filth!
+We want them eliminated. Hunt them, bring me their ears and earn their bounty.
+You can find tunnel rat kobolds and their dens west of Thelsamar, littered along the mountainside.
+## Progress
+Hail, <name>. How goes the rat catching?
+## Completion
+Ugh! When I asked for those ears I didn't realize they'd smell so bad!
+Here's your reward, <name>. Well done.
+## Rewards
+You will be able to choose one of these rewards:
+Burnt Hide Bracers
+Cavalier's Boots
+You will also receive:
+4
+## Gains
+Upon completion of this quest you will gain:
+880 experience
+
+100 reputation with Ironforge
+
+XP data: {"name": "Rat Catching", "level": 11, "reqlevel": 10, "xp": 880, "mult": 1, "xpAtLevel": [11, 880], "gain": 880}
+
+## Comments (20)
+[+0] 2006-12-08 7714: They are really kobolds and can be found north of Thelsamer. Their defense is pretty high and they will run away.
+[+0] 2007-04-27 Kaynos: This is one of the suckiest quest there is.  Drop rate is patheticly low, something around 1 in 5.
+    > [+0] 2026-10-03 drpimento: even less. I've killed 11 no drop
+[+9] 2007-05-01 38279: found a large group at 37, 27
+[+8] 2005-09-25 Thottbot: location is 25,25
+  
+  Peace
+[+8] 2005-12-07 Thottbot: Found some around 27,44
+[+4] 2006-02-18 Thottbot: ?
+  
+  That's not that far, and they are there.&nbsp; It's not east, it's on the western side man.&nbsp;
+[+8] 2006-05-02 Thottbot: Drop rate is horrible for me, this quest might take a while (took me an hour)&nbsp; Also the quest gives 875XP not 90XP
+[+0] 2006-05-02 Thottbot: 875 also.
+[+32] 2006-06-07 Thottbot: A camp of them can be found at:
+  
+  24, 31
+  
+  Make a macro with this:
+  
+  /script px,py=GetPlayerMapPosition("player")
+  /script DEFAULT_CHAT_FRAME:AddMessage(format("[ %s ] %i , %i",GetZoneText(),px*100,py*100)); 
+  
+  It will tell you your cords without having a mod installed.
+    > [+0] 2006-08-19 Thottbot: great co-ords
+    > [+1] 2007-05-11 Thottbot: very nice macro
+[+1] 2006-07-14 Thottbot: I did this one as a lvl 19 pally just for the heck of it, and it still took me a good half hour and about 40-50 kills for me to get all 12 ears.&nbsp; If your interested in a little bit more of a challenge, I'd say head over to Silver Stream Mine.&nbsp; You can also do another quest in here so you can knock out two for one.....
+[+2] 2006-07-14 Thottbot: a good place to do it is at (25,31)... that place took me about 10 mins to get all 12 ears.
+[+7] 2006-09-25 Thottbot: 35,19 in the caved. Drop rate almost 100% inside.
+[-1] 2007-01-12 Thottbot: Anyone who says they got great drop rates on this quest is either extremely lucky or just lying. Perhaps 1 in 4 drops an ear, so prepare to grind on these for awhile.
+[+3] 2004-12-01 Allakhazam: Or you can go west out of thelsmar (sp) and hit that little camp about 30 seconds out of town. They spread out a bit and are closer to the town in case you die
+[+1] 2006-03-16 Allakhazam: Yellow quest gave 875 experience.
+  There is a hut they roam around about 27, 38.  Very short walk North West of Thelsamar.
+[+4] 2005-12-17 Allakhazam: The drop rate for ears by higher level Tunnel Rats (Digger, Geomancer and Surveyor) are significantly lower.  So, stick with the low end Tunnel Rats (Tunnel Rat Scouts appear to have the highest drop rate).
+  
+  In addition to the places mentioned below, Tunnel Rat camps on the western side of the road are also good places to hunt for the ears.
+  
+  Edited, Sat Dec 17 07:50:10 2005
+    > [+0] 2026-11-14 pooman420: Thank you, guy from 2005, this was very helpful. I hope life has treated you well these past 21 years.
+[-1] 2004-09-10 Allakhazam: The best place to hunt these rats are in the northwest next to the dam.  They are pretty spread out and easy to eat one single.
+[+1] 2004-12-06 Allakhazam: I killed about two dozen near town and got no ears, killed 4 by the dam and got 2 ears.
+    > [-3] 2005-06-09 Allakhazam: Well it took a while, but I got all my ears right next to Theslamar (sp?). 
+    >   
+    >   Bunnyfufu Lvl 14 Gnome Warrior on Bloodscalp
+    >   
+    >   and..
+[+1] 2007-04-29 Allakhazam: Went just west of Thelsmar and then North.  Every rat I killed dropped ears, so i'm either lucky or everyone else was looking in the wrong spot.  Human Warrior Lvl 21, completed this in approx 2 minutes. :)
+[+1] 2006-09-14 Allakhazam: The droprate on the ears is friggin low, don't know how much time i have to spend killing the mobs until i get all of them.
+  Killed almost 20 so far on my mage and got 1!

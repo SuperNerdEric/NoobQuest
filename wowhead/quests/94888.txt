@@ -1,0 +1,53 @@
+# Quest 94888: No Soldier Left Behind
+https://www.wowhead.com/forever/quest=94888
+Quick facts: Level: 44 | Requires level 38 | Side: Alliance | Start: Sergeant Riftan | End: Sergeant Riftan | Sharable | Difficulty: 38 40 42 47 54 | Added in patch 1.60.1
+
+## Quest text
+Rescue 5 Farholde Scouts within the Twilight's Shroud for Sergeant Riftan.
+Farholde Scouts rescued (5)
+5
+Twilight Key (5)
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 258023 "Sergeant Riftan" at 30.6,49 (6 spawns)
+- Riverglades [16591]: end npc 258023 "Sergeant Riftan" at 30.6,49 (6 spawns)
+- Riverglades [16591]: sourcerequirement npc 256799 "Twilight Champion" at 25.9,43.9 (42 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+If Amberhall is so impatient for her report, it would have been nice if she sent more than one <class>. Must be hard work hiding in her ivory tower.
+Look, every attempt to contact Farholde Keep ends with our runners being captured by Twilight scouts. I can't afford to risk any more troops going into that fortress, but we can't keep my people imprisoned in there either.
+You want us to return? Help me rescue my soldiers first. You should be able to find the keys to their cages off their champions' corpses.
+## Progress
+If you run into any horde captives, let them rot in their cells. One less headache to worry about.
+## Completion
+A single soldier can be the difference between us maintaining this position and the entire valley being overrun. It seems you may just be that soldier.
+## Gains
+Upon completion of this quest you will gain:
+3,750 experience
+
+100 reputation with Brotherhood of the Horse
+
+XP data: {"name": "No Soldier Left Behind", "level": 44, "reqlevel": 38, "xp": 3750, "mult": 1, "xpAtLevel": [44, 3750], "gain": 3750}
+
+## Comments (6)
+[+1] 2026-11-14 ipanema: They are scattered around the camp in large steel cages.
+  
+  Some are next to the worg pens, some are next to buildings and some are into the first big building you encounter in the camp (guarded by an elite orgre)
+[+1] 2026-11-16 muzza263: scattered around the camp, /way 27, 44
+[+13] 2026-11-16 capangel: A cage can be reopened after 60 sec
+  There is an easy one at /way #2548 29.24 45.37 Riverglades - cage
+  There is an entrance in the fence 10 m from it and only 1 mob next to the cage.
+  After killing this mob, you can open the cage 5 times at 1 min interval without the mob repoping.
+[+2] 2026-11-18 TattersAU: There is also a horde version of this quest that have their own cages, if you cant open a cage its probably horde sided - go find another one.
+[+3] 2026-11-20 Shoethief: 26.9, 48.0 - there is a quest "A Small Favour" where you have to capture a void walker at the top of the tower. About half way up the tower there is 1 cage there with a solder that respawns every 60 seconds and  only 1 mob. Just do this quest on your way to complete 'A Small Favour'
+[+5] 2026-11-22 hiderplo: Get the [item=265821]'s from [npc=256799]
+  
+  Prerequisites:
+  [table border=1 width=400]
+  [tr]
+  [td colspan=2 align=center][quest=94879][/td]
+  [/tr][tr]
+  [td colspan=2 align=center][quest=94886][/td]
+  [/tr]
+  [/table]

@@ -1,0 +1,49 @@
+# Quest 92100: Anywhere But Here
+https://www.wowhead.com/forever/quest=92100
+Quick facts: Level: 58 | Requires level 54 | Side: Both | Start: Veteran of the Third War | End: Embroidered Scabbard | Not sharable | Difficulty: 54 56 61 69 | Added in patch 1.60.1
+
+## Quest text
+Find the Veteran of the Third War's scabbard near Elderwild.
+
+## Map pins (wowhead)
+- Mount Hyjal [616]: start npc 255009 "Veteran of the Third War" at 20.4,59 (87 spawns)
+- Mount Hyjal [616]: end object 654121 "Embroidered Scabbard" at 8.8,46.5 (2 spawns)
+
+## Description
+<A spirit materializes before you, recovering from a full-body yawn.>
+You have no ranks with you... and you are not dressed as a soldier. We repelled Archimonde then?
+It's been so long. I had almost forgotten what I once was, but you... you must be one of the first to walk these craters in years.
+<The veteran glances at his surroundings.>
+Let us continue our conversation at an overlook with a view I remember vividly, just west of here. Long ago, I left my scabbard to rest there.
+## Completion
+You see a well-worn, embroidered leather scabbard lying inconspicuously on the stone.
+## Rewards
+You will receive:
+1 27 88
+## Gains
+Upon completion of this quest you will gain:
+4,650 experience
+
+XP data: {"name": "Anywhere But Here", "level": 58, "reqlevel": 54, "xp": 4650, "mult": 1, "xpAtLevel": [58, 4650], "gain": 4650}
+
+## Comments (2)
+[+14] 2026-11-12 Senthri: This quest giver can spawn  when you kill  [battle-pet=249247]
+    > [+0] 2026-11-23 LGBT: Might take a few kills to make questgiver spawn. He stays up for about two minutes, anyone can grab the quest.
+[+1] 2026-11-29 Talamah: The [object=654121] to hand this in can be found at /way 8.8 46.5
+  
+  This starts the chain:
+  
+  [b]1. [quest=92100] - This quest[/b]
+  2. [quest=96550]
+  
+  [i]For Kalimdor races [race=4] [race=2] [race=6] [race=8] [race=96]:[/i]
+  3. [quest=92101]
+  4. [quest=92102]
+  
+  [i]For Eastern Kingdoms races: [race=1] [race=3] [race=7] [race=5] [race=95]:[/i]
+  3. [quest=93510]
+  4. [quest=93551]
+  
+  5. [quest=93567]
+  6. [quest=96558]
+  7. [quest=96561]

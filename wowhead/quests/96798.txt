@@ -1,0 +1,39 @@
+# Quest 96798: Into the Darkness
+https://www.wowhead.com/forever/quest=96798
+Quick facts: Level: 54 | Requires level 45 | Side: Alliance | Start: Lieutenant Connar | End: Sergeant Danneth | Sharable | Difficulty: 45 50 52 57 65 | Added in patch 1.60.1
+
+## Quest text
+Find Sergeant Danneth somewhere in the Serpent's Coil caverns southeast of Nethergarde Keep.
+
+## Map pins (wowhead)
+- Blasted Lands [4]: start npc 266524 "Lieutenant Connar" at 66,19.4 (2 spawns)
+- Blasted Lands [4]: end npc 266508 "Sergeant Danneth" at 66.6,31.4 (14 spawns)
+
+## Description
+Sergeant Danneth was last seen on patrol with his squad near Serpent's Coil, just south of Nethergarde Keep. One of the members of his squad stumbled back into the keep, badly wounded and claiming that the entire squad was killed or captured. That soldier died a few hours later, unfortunately.
+We don't have confirmation that Danneth is dead, but chances aren't good. I can't spare the men to push into the cult's lair, but if you wanted to go and look for the man, I'd not refuse the aid.
+## Completion
+Th-thank you, <class>. I don't think I'd have lasted long in this place alone. 
+I'm still too weak to fight, but if you are up to do the heavy lifting then we might be able to punch through these bastards and make it back to the keep.
+## Rewards
+You will receive:
+1 52 62
+## Gains
+Upon completion of this quest you will gain:
+5,450 experience
+
+100 reputation with Kirin Tor
+
+XP data: {"name": "Into the Darkness", "level": 54, "reqlevel": 45, "xp": 5450, "mult": 1, "xpAtLevel": [54, 5450], "gain": 5450}
+
+## Comments (2)
+[+3] 2026-11-13 wellwisherelf: Next step is an escort back to Nethergarde keep
+[+1] 2026-11-23 Talamah: Part of the chain:
+  
+  [quest=96797]
+  [b][quest=96798] - This quest[/b]
+  [quest=96811]
+  [quest=96799]
+  [quest=96812]
+  
+  [npc=266508] spawns inside the Serpent's Coil cave at /way 66.6 31.4

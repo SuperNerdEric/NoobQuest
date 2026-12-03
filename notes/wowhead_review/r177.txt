@@ -1,0 +1,17 @@
+# Batch 177 reviewed: 11 quests
+Q 5944 | Wowhead Forever quest 5944 comments (Gulanga, mayliarnette, Eladmir, AnT1hem, crash90)
+S 53.9,24.4 3 | Follow Taelan to the tower; stay close, do not release | obj=Redemption? | f
+E
+T Tirion by the tower after the fight
+# note: Needs the Scarlet disguise from Scarlet Subterfuge to accept. Taelan must survive the 4 Crimson Elite patrol outside the gate, so help kill his target. At the tower he dies on script; if you die, do not release until the quest completes.
+
+Q 6023 | Wowhead Forever quest 6023 comments (35468, xLunacyx)
+H #2 | Top of tower, may walk down
+
+Q 6025 | Wowhead Forever quest 6025 comments (hampst0r, Killaks, 35468)
+H #1 | Climb to the top of tower
+
+Q 6389,6390 | Wowhead Forever quest 6389 comments (Thottbot, Allakhazam, Ripture)
+A Click the crate inside the mill
+S 48.3,32 1 | Click the crate, then click the barrel on it | use=15044
+# DONE

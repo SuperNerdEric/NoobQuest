@@ -1,0 +1,40 @@
+# Quest 92609: Feathers in Flight
+https://www.wowhead.com/forever/quest=92609
+Quick facts: Level: 57 | Requires level 54 | Side: Horde | Start: Zet'gan | End: Zet'gan | Sharable | Difficulty: 54 55 60 68 | Added in patch 1.60.1
+
+## Quest text
+Gather 9 Hyjal Owl Feathers for Zet'gan.
+9
+Hyjal Owl Feather (9)
+
+## Map pins (wowhead)
+- Mount Hyjal [616]: start npc 244511 "Zet'gan" at 13.8,54.8 (2 spawns)
+- Mount Hyjal [616]: end npc 244511 "Zet'gan" at 13.8,54.8 (2 spawns)
+- Mount Hyjal [616]: sourcerequirement npc 249053 "Hyjal Owl" at 69.2,63.6 (118 spawns)
+- Mount Hyjal [616]: sourcerequirement npc 261914 "Tainted Hyjal Owl" at 74.2,77.9 (15 spawns)
+- Mount Hyjal [616]: sourcerequirement object 577746 "Hyjal Owl Nest" at 29,81 (13 spawns)
+
+## Description
+We been tryin' ta leave many a time, but keep gettin' pulled back ta defend our brothas an' sistas. Wit our defenses dwindlin', it's time we get ta restockin'.
+Today we be needin' arrows. Lots an' lots o' dem.
+Find dem big, beautiful birds and bring us back dem long feathers for da straight shootin' arrows.
+## Progress
+You be findin' dem nice, long feathers now, hm?
+## Completion
+Dem do just fine.
+## Rewards
+You will receive:
+Cremation Longbow
+## Gains
+Upon completion of this quest you will gain:
+6,000 experience
+
+XP data: {"name": "Feathers in Flight", "level": 57, "reqlevel": 54, "xp": 6000, "mult": 1, "xpAtLevel": [57, 6000], "gain": 6000}
+
+## Comments (2)
+[+12] 2026-11-15 allebei: The drop chance from [npc=249053] is not the best, but you can also loot feathers from [object=577746] which are located near the quest area. They might be a little bit difficult to spot, but the feathers are guaranteed to drop
+    > [+0] 2026-11-15 Nitemareluna: Nests are in the smaller trees, just above character height.
+[+10] 2026-11-23 Czaatom: Ignore the Owls. The droprate for them is horrible, and they are fairly scarce for the amount needed.
+  Instead, gather the nests from the smaller trees along the mountain path were the owls roam. The Trees in the area come in pairs, a large tree and a smaller, brown leafed tree. There is no real way to tell visibly whether a small tree also contains a nest other then hovering over every single one. Luckily, almost every second one does carry one.
+  The nest is at about head height, so dont hover over the ground as for many other nest quests.
+  Nests have a 100% dropchance for Feathers.

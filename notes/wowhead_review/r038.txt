@@ -1,0 +1,37 @@
+# Batch 038 reviewed: 22 quests
+
+Q 537 | Wowhead Forever quest 537 comments (Thottbot, Allakhazam, Veraldis)
+H #2 | Inside the house, ground floor
+
+Q 551 | Wowhead Forever quest 551 comments (Allakhazam)
+S @Alterac Mountains 39.2,14.3 | Open the worn chest beside Nagaz | item=3706
+
+Q 92432,92434,97287 | Wowhead Forever quest 92432 comments (Howardmeis, ReclaimFiretree, Rayvinn)
+T Outside the city, by dungeon entrance
+
+Q 92434 | Wowhead Forever quest 92434 comments (Wowhead objective text)
+S @Silverpine Forest 68.6,45.1 | Find the sewer way into Dalaran by the lake | obj=Image of Archmage Modera
+# note: data objective "kill Image of Archmage Modera x8" looks wrong; the real objective is "Find a way into Dalaran along the Lordamere Lake" (unmapped on Wowhead), turn-in is Modera's image outside the dungeon entrance.
+
+Q 92459 | Wowhead Forever quest 92459 comments (quest text)
+T Violet Citadel, inside Dalaran
+
+Q 93680 | Wowhead Forever quest 93680 comments (Pangenez, lifted)
+H #1 | Chest by stairs, ground floor
+
+Q 95534 | Wowhead Forever quest 95534 comments (Arleos1, Killigann, Intorp, Trogor)
+S 60.96,46.91 2 | Deal fire damage on both bellows to summon elemental
+# note: fire damage (spell, trap, dynamite, fire wand) must hit both Strahnbrad forge bellows; flare appears when it works; elemental then lands between them. Syndicate mobs aggro easily here.
+
+Q 99191,99192,99193 | Wowhead Forever quest 99191 comments (123user)
+A Inside Dalaran, near skyboat platform
+
+Q 642 | Wowhead Forever quest 642 comments (4814, geekySmurfer, Thottbot, Allakhazam)
+V 80.98,39.99 | Take the path behind the tree | for=turnin
+V 81,36 | Enter the cave | for=turnin
+T Back of cave, high ledge
+
+# note: 545 Dalaran Patrols - comments say the real way to the mobs is a ramp from the snowy mountains at 29,67 (not the city steps); left alone, unclear which spawns still exist.
+# note: 640 The Broken Sigil - data flag "escort" looks wrong, it is a kill/loot quest for Stromgarde defenders (not an escort).
+# note: 644 Sigil of Trollbane - comments mention a wall breach at 23,55.5 as a shortcut into Stromgarde; optional, not added.
+# DONE

@@ -1,0 +1,43 @@
+# Quest 97977: Nature's Call
+https://www.wowhead.com/forever/quest=97977
+Quick facts: Level: 3 | Requires level 1 | Side: Alliance | Races: Dwarf, Night Elf,  |  High Order Skyborne | Start: Tarindrella | End: Tarindrella | Sharable | Difficulty: 1 6 8 | Added in patch 1.60.1
+
+## Quest text
+Collect 4 Gnarlpine Totems and bring them to Tarindrella.
+4
+Gnarlpine Totem (4)
+
+## Map pins (wowhead)
+- Teldrassil [141]: start npc 1992 "Tarindrella" at 57.8,45 (1 spawn)
+- Teldrassil [141]: end npc 1992 "Tarindrella" at 57.8,45 (1 spawn)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+The Gnarlpine furbolg would not turn on their ancient allies so readily. We must learn more of their plight.
+Search their abandoned homes for totems. If any survived the chaos of their departure, their engravings may tell us more of what happened here.
+You'll find their camps along the western edge of the glen, though the grell and grellkin may have scattered them beyond.
+## Progress
+Don't worry about any larger totems you might find. I wouldn't know what to do with them if you found a way to get them!
+## Completion
+Oh, it's even worse than I thought.
+These engravings tell us that the Gnarlpine began having nightmares of being wiped out by some great shadow. Before long, that fear turned to rage--and the shadow to their former elven friends. To be aware of your own mind slipping away from you...
+Our only hope is that this may help us better understand what is happening on Teldrassil. Thank you for your aid, <name>.
+## Rewards
+You will receive:
+50
+## Gains
+Upon completion of this quest you will gain:
+250 experience
+
+100 reputation with Darnassus
+
+XP data: {"name": "Nature's Call", "level": 3, "reqlevel": 1, "xp": 250, "mult": 1, "xpAtLevel": [3, 250], "gain": 250}
+
+## Comments (2)
+[+8] 2026-09-23 forevermore: totems are located by the abandoned furbolg houses where grellkins are spawning
+[+3] 2026-11-08 Balrogz: The totems may not be sparkling when you approach them (by the Grelkin houses).  See the screenshots for examples.
+  
+  To make quest objectives sparkle without using an add-on, type the following lines, one at a time, in your chat window:
+  
+  /console outlineModeShowLootEffectWhenDisabled 1
+  /console graphicsOutlineMode 0

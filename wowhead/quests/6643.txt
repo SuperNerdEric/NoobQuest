@@ -1,0 +1,35 @@
+# Quest 6643: Favor Amongst the Brotherhood, Fiery Core
+https://www.wowhead.com/forever/quest=6643
+Quick facts: Level: 60 | Requires level 60 | Type: Dungeon | Side: Both | Start: Lokhtos Darkbargainer | End: Lokhtos Darkbargainer | Repeatable | Sharable | Difficulty: 60 63 72 | Added in patch 1.13.2 "Classic"
+
+## Quest text
+## Progress
+Woe unto those that tempt fate inside the Molten Core. Death comes swiftly - the punishment dealt without mercy.
+Many of the Brotherhood have been lost in their search for Fiery Cores.
+Offer 1 Fiery Core and you shall be granted favor amongst the Brotherhood.
+Fiery Core (1)
+
+## Map pins (wowhead)
+- Blackrock Depths [1584]: start npc 12944 "Lokhtos Darkbargainer" at ?,? (0 spawns)
+- Blackrock Depths [1584]: end npc 12944 "Lokhtos Darkbargainer" at ?,? (0 spawns)
+- (wowhead: 1 objective(s) not mapped)
+
+## Completion
+Your offering has been accepted. Favor you have gained. Continue and you shall be allowed access to the ancient trades.
+## Gains
+Upon completion of this quest you will gain:
+200 reputation with Thorium Brotherhood
+ See if you've already completed this by typing:
+ <pre class="tip
+
+XP data: {"name": "Favor Amongst the Brotherhood, Fiery Core", "level": 60, "reqlevel": 60}
+
+## Comments (3)
+[+3] 2006-02-02 Allakhazam: 200 Rep (220 if you are human)
+[+1] 2006-01-16 Allakhazam: any rep return info on this one?
+[+3] 2020-04-19 Smindigo: /script SelectGossipAvailableQuest(x)
+  /script CompleteQuest()
+  /script GetQuestReward()
+  
+  Where x is the quest's position on the hand in panel. 
+  To auto hand in the items for rep use the above macro.

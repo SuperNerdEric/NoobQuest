@@ -1,0 +1,45 @@
+# Batch 108 reviewed: 54 quests
+Q 772 | Wowhead Forever quest 772 comments (Thottbot, Allakhazam, Shamander, Gorgoth209)
+S 47.5,58 1 | Drink Water of the Seers at the tribal fire | use=4823
+T Inside the small cave
+
+Q 775,98430,99082 | Wowhead Forever quest 775 comments (Thottbot, Allakhazam) and quest 99082 description
+T Atop central mesa; take lift
+
+Q 98430 | Wowhead Forever quest 98430 comments (ragedaug)
+E
+
+Q 96241 | Wowhead Forever quest 96241 comments (Kayak, Lunara, KnightTime)
+U #1 | 273015
+H #1 | Use on dead tauren on ground
+
+Q 97204,99202 | Wowhead Forever quest 97204 page (learn riding skill from trainer)
+S 46.8,62.0 | Learn the riding skill from Kar Stormsinger | t=Kar Stormsinger | obj=Kar Stormsinger | f
+
+Q 98424 | Wowhead Forever quest 98424 comments (TheDogORB, Manbearcow, Didding)
+V 58.3,52.6 | Enter the mine | for=obj
+H #1 | On a crate before the bridge
+H #3 | Jump off bridge; on a stool
+
+Q 98427 | Wowhead Forever quest 98427 comments (Didding, Manbearcow, scharky)
+V 58.3,52.6 | Enter the mine | for=obj
+
+Q 99108 | Wowhead Forever quest 99108 page (text asks for 3 defeats, data says 8)
+S 48.7,63.7 | Beat 3 Novice Warriors in the arena | t=Novice Warrior | obj=Novice Warrior
+
+Q 99411 | Wowhead Forever quest 99411 comments (Stigma666, Jehanna)
+S 48.1,66.4 | Use Tender Strider Meat near Kyle in the village | t=Kyle the Frenzied | obj=Kyle the Frenzied | use=287505 | f
+
+Q 650 | Wowhead Forever quest 650 comments (Thottbot 20,48 path, Allakhazam)
+V @The Hinterlands 20,48 | Take the hidden path up | for=turnin
+
+Q 1435 | Wowhead Forever quest 1435 comments (Silverado, Allakhazam)
+U #1 | 6436
+H #1 | Use gem at under 10% health
+
+Q 3505 | Wowhead Forever quest 3505 comments (Kairar, 6696)
+T Click the tome in stone circle
+
+# note: quests 96982 and 99217 (choose a riding kodo) list three objectives x8 in the data; Wowhead shows 1 each and you only inspect one kodo of your choice, then return to Harb Clawhoof.
+# note: quest 3504 (Betrayed from Belgrom) is reportedly no longer given in Forever; the chain starts at Ag'tor Bloodfist with 3505.
+# DONE

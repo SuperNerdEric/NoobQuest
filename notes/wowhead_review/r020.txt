@@ -1,0 +1,47 @@
+# Batch 020 reviewed: 29 quests
+# note: 98471 has no location on the page for Elaadrin Evengale (cliffs overlooking The Uplands, Alterac Mountains); no coordinate in packet.
+# note: 9299-9304 Keeper of the Rolls is a removed Scourge Invasion NPC; nothing routable to add.
+
+Q 1471 | Wowhead Forever quest 1471 comments (Thottbot, Allakhazam)
+S @Undercity 86.4,26.5 3 | Stand on the circle below; use the Runes; kill the Voidwalker. | t=Summoned Voidwalker | obj=Summoned Voidwalker | use=6284
+
+Q 1472 | Wowhead Forever quest 1472 comments (Allakhazam)
+T Upper level of the temple
+
+Q 1473 | Wowhead Forever quest 1473 comments (Thottbot, Allakhazam)
+H #1 | Small chest inside the tower
+
+Q 1474 | Wowhead Forever quest 1474 comments (Thottbot, Allakhazam)
+S @Undercity 84.9,26.3 3 | Stand on the circle; use the Pure Hearts; kill the Succubus. | t=Summoned Succubus | obj=Summoned Succubus | use=6286
+
+Q 1478 | Wowhead Forever quest 1478 comments (Bemoosed)
+A Upstairs in the inn, far east
+
+Q 1501 | Wowhead Forever quest 1501 comments (Thottbot, Allakhazam)
+V @Durotar 55,10 | Enter the Skull Rock cave | for=obj
+R 60
+H #1 | Keep right; chest on back ledge
+
+Q 1504 | Wowhead Forever quest 1504 comments (Thottbot)
+S @Orgrimmar 49.5,50.0 3 | Stand on the circle; use the Glyphs; kill the Voidwalker. | t=Summoned Voidwalker | obj=Summoned Voidwalker | use=7464
+
+Q 1508 | Wowhead Forever quest 1508 comments (Thottbot, Allakhazam)
+T Right of the wind rider bridge
+
+Q 1512 | Wowhead Forever quest 1512 comments (Allakhazam)
+A Inside quilboar hut, guarded by elite
+
+Q 1513 | Wowhead Forever quest 1513 comments (Thottbot)
+S @Orgrimmar 49.5,50.0 3 | Stand on the circle; use the Pendant; kill the Succubus. | t=Summoned Succubus | obj=Summoned Succubus | use=6626
+
+Q 1515 | Wowhead Forever quest 1515 comments (Thottbot, Allakhazam)
+T Inside quilboar hut, guarded by elite
+
+Q 1598 | Wowhead Forever quest 1598 comments (Thottbot, Allakhazam)
+H #1 | Pile right of tent entrance
+
+Q 1599 | Wowhead Forever quest 1599 comments (Thottbot, Allakhazam)
+V 27,80 | Enter the Frostmane cave | for=obj
+R 60
+
+# DONE

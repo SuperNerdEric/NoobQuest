@@ -1,0 +1,387 @@
+# Quest 940: Teldrassil
+https://www.wowhead.com/forever/quest=940
+Quick facts: Level: 11 | Requires level 6 | Side: Alliance | Start: Sentinel Arynia Cloudsbreak | Start:Oracle Tree Bark | End: Arch Druid Fandral Staghelm | Not sharable | Difficulty: 6 7 9 14 17 | Added in patch 1.13.2 "Classic"
+Series: 1. The Enchanted Glade 2. Darkness in the Glade 3. The Oracle Tree 4. Teldrassil 5. Grove of the Ancients
+
+## Quest text
+Deliver the Inscribed Bark to Arch Druid Fandral Staghelm in Darnassus.
+Inscribed Bark (Provided) (1)
+
+## Map pins (wowhead)
+- Teldrassil [141]: start npc 3519 "Sentinel Arynia Cloudsbreak" at 38.2,34.4 (1 spawn)
+- Teldrassil [141]: start object 673378 "Oracle Tree Bark" at 37,34.1 (1 spawn)
+- Darnassus [1657]: end npc 3516 "Arch Druid Fandral Staghelm" at 34.8,8.8 (4 spawns)
+
+## Description
+The forest whispers of your feats of valor, <name>. As I felt the harpies forced from their nests, a greater calm spread across the forest, its creatures once again feeling safe. I have feared sending another messenger to the Arch Druid, but I know that you will see my message safely to him.
+Deliver this to him and know that the forest will see you safely along its paths to the forest of stone.
+## Progress
+Hmm... You come with the spirit of the forest strongly within you, <class>. What business do you have with the Arch Druid of the Kaldorei?
+## Completion
+I wondered why the Oracle Tree had not communicated with me for so long... It seems that some problems are lessened while others grow to greater concerns.
+I fear my work on Teldrassil shall never be completed, and our immortality never restored.
+Nonetheless, you have done the Oracle Tree's task well, and should be rewarded for your diligence.
+## Rewards
+You will receive:
+Forest Oracle's Cloak
+## Gains
+Upon completion of this quest you will gain:
+440 experience
+
+50 reputation with Darnassus
+
+XP data: {"name": "Teldrassil", "level": 11, "reqlevel": 6, "xp": 440, "mult": 1, "xpAtLevel": [11, 440], "gain": 440}
+
+## Comments (9)
+[+4] 2007-04-23 45746: Location 34,8
+  
+  Go to Darnassus, and go to the Cenarion Enclave, from there go up to the tall building. The NPC is right at the top. This completes the quest and you can do the next one.
+[+33] 2005-09-26 Thottbot: The arch druid is at the top of the highest tree in the Cenarion Enclave in Darnassus.&nbsp; His coordinates are approx 34,8
+[+1] 2006-10-08 Allakhazam: After you come off the bridge go stright,, go into the tree stright ahead.  all the way up to the landing go out the door and keep going up. you'll find him.
+[+2] 2004-12-10 Allakhazam: Where is this guy located? I can't find him.
+[+1] 2005-03-17 Allakhazam: R any of u a druid because if u got bear form u would no were he is hes in th curuling enclave in Daraanus at the top
+[+7] 2005-08-22 Allakhazam: No coins gained, but gained enough experience (440) to push me over into 10.  Also gained a slight Darnassus increase.  Not bad for being a messenger girl...
+[+1] 2006-07-09 Allakhazam: He is in Cenarion Enclave at the very top of a tree. Coordinates 34,9.
+[+2] 2005-01-20 Allakhazam: Which guy? Do you mean where is the arch druid, or where is the sentinal?
+  The sentinal is right next to the moon pool in Oracle Glade. The Arch Druid is in the top floor of a building in the Cenurian Enclave of Darnassus. You cross the bridge over to the CE and go inside a building with a spiraly ramp going up. There is a room with Maergol or something like that. He's a druid quest npc. Anyways, you hang a left and go out the door then a right and up the ramp all the way to the top. The snobby Arch Druid is up there.
+[-7] 2026-09-25 Rothia: [u][b]Change Log[/b][/u]
+  [small]Posted by Kaivax | Community Manager | Blizzard Forums | 2026-09-25[/small]
+  
+  Today, we updated the WoW Forever Beta with a new build that includes the following updates.
+  
+  [b]► Bugfixes[/b]
+  ○ Fixed a bug with casters not playing their precast animations and sometimes standing while casting.
+  ○ Changed the sound effect that plays while jumping in water to be more aesthetically pleasing.
+  ○ Adjusted [url=https://www.wowhead.com/forever/race=1/human]Human[/url] death sounds.
+  ○ Fixed an issue where attempting to craft items or cast spells was causing players to stand up while waiting to obtain their Campfire buff.
+  ○ Players may now buff each other, cast, and craft while waiting for their Campfire buffs.
+  ○ Players may now obtain a Campfire buff if they are sitting, sitting in a chair, sleeping, lying down, or using the kneeling emote.
+  ○ Resolved an issue where [url=https://www.wowhead.com/forever/npc=256736/huey-sunnydale]Huey Sunnydale[/url]’s legs failed to render properly.
+  ○ Fixed an issue that made a Season of Discovery rune ability visible.
+  ○ Fixed an issue where Pet Happiness was not decreasing once your pet was at max loyalty.
+  ○ Fixed an issue causing the [url=https://www.wowhead.com/forever/zone=1497/undercity]Undercity[/url] Canal ooze to be much brighter than intended.
+  ○ Removed a setting that could disable fog in an unintended manner.
+  ○ Resolved a water display issue and fixed various other display artifacts on Mac.
+  ○ Fixed a memory leak causing gradual performance degradation for some players.
+  ○ Fixed an issue where in-game mail could ignore surnames.
+  
+  [b]► Classes[/b]
+  ○ If you have not recently changed your talents, the cost is now 1 silver to re-spec. This is temporary for the Beta only. After your first talent reset, the subsequent cost will be much higher, but it will drop to 1 silver after 1 hour has passed.
+  ┌
+  └
+  [table border=1 width=100% cellspacing=1 cellpadding=5]
+  [tr]
+  [td]
+  [b][class=11][/b]
+  
+  ■ [skill=574]
+  [spell=9912] base damage increased ~50%.
+  [spell=9910] will now dynamically update its values based on the caster’s spell power. If the caster cannot be found or is too far away, [spell=9910] reverts to its base values.
+  
+  ■ [b][skill=134][/b]
+  [spell=409828] has been renamed [url=https://www.wowhead.com/forever/spell=407995/primal-bite]Primal Bite[/url]. Its signature debuff has been removed, so the former name no longer accurately represented the ability.
+  All talents referencing [spell=409828] now reference [url=https://www.wowhead.com/forever/spell=407995/primal-bite]Primal Bite[/url].
+  The Primal Fury talent has been renamed and the icon replaced with the original [spell=16953] name and icon.
+  Fixed a bug where [spell=1238122] (Cat) could be cast on allies.
+  
+  ■ [skill=573]
+  Corrected an issue and now [spell=1238215] can land critical hits.
+  Corrected an issue and now [spell=25299] can land critical hits.
+  Corrected an issue and now [spell=9863] can land critical hits.
+  [/td]
+  [/tr]
+  [/table]
+  ┌
+  └
+  [table border=1 width=100% cellspacing=1 cellpadding=5]
+  [tr]
+  [td]
+  [b][class=3][/b]
+  ■ Pets
+  [spell=24597] Attack Power bonus reduced 40%.
+  [spell=1264488] ability now properly available to [pet=24] pets.
+  [spell=1515] no longer works on Beasts that are higher than the Hunter’s level.
+  
+  ■ [skill=163]
+  Talenting out of Lone Wolf will no longer cause the Hunter to have -4% damage while their pet is active.
+  
+  ■ [skill=51]
+  Corrected an issue and now Lacerating Strikes can land critical hits.
+  Strider Kick now increases movement speed by 30% for 3 seconds.
+  [/td]
+  [/tr]
+  [/table]
+  ┌
+  └
+  [table border=1 width=100% cellspacing=1 cellpadding=5]
+  [tr]
+  [td]
+  [b][class=8][/b]
+  
+  ■ [skill=237]
+  [spell=25345] no longer checks line of sight on each missile, just once at the beginning of the channel. So targets moving out of line of sight during the channel will not prevent the missiles.
+  
+  ■ [skill=8]
+  [spell=11078] buff duration has been increased to 30 seconds (was 20 seconds).
+  [spell=400624] buff duration has been increased to 20 seconds (was 15 seconds).
+  [spell=11119] no longer double dips on % damage increase modifiers.
+  
+  [quote][small][i][b]Developers’ notes: Wake of Fire was difficult to make proper use of while leveling, due to the [url=https://www.wowhead.com/forever/class=8/mage]Mage[/url] needing to restore mana between combat. The increased duration should help smooth out the experience.[/b][/i][/small][/quote]
+  [/td]
+  [/tr]
+  [/table]
+  ┌
+  └
+  [table border=1 width=100% cellspacing=1 cellpadding=5]
+  [tr]
+  [td]
+  [b][class=2][/b]
+  
+  ■ [skill=267]
+  [spell=407627]: Holy threat increase increased to 60% (was 90%).
+  
+  ■ [skill=594]
+  [spell=1310902] removed from the Talent Tree.
+  [spell=1310911]’s tooltip has been reorganized to make it more clear that the damage component is the only version that returns some of the Mana cost.
+  [spell=5923] now increases the Critical Strike chance of [spell=10333] by 15% and retains all of its old effects.
+  - Fixed a bug causing the [spell=19943] cast animation to not play at the end of the spell cast.
+  - Fixed various issues with [spell=20924].
+  - Fixed an issue where [spell=20924] would fail to apply its increased damage effect to some targets.
+  - Fixed an issue where [spell=20924]’s Z axis wasn’t functioning consistently.
+  - Fixed an issue where [spell=20924] could pull targets vertically above or below the caster.
+  
+  ■ [skill=184]
+  [spell=20049] now activates off of non-periodic critical strikes.
+  [spell=20049]’s maximum stacks lowered to 3 (was 5).
+  Two-Handed Weapon Specialization’s damage increase reduced to 2/4/6% (was 3/6/9%).
+  [spell=1311087] now increases the damage of [url=https://www.wowhead.com/forever/spell=17143/holy-strike]Holy Strike[/url] by 20% (was 10%).
+  [spell=1310735] now additionally reduces the Mana cost of your Seal spells by 20%.
+  [spell=10301] will now dynamically update its values based on the caster’s spell power.
+  [spell=10333]’s % of weapon damage per rank changed to 25%/29%/32%/36%/39%/43%/46%/50% (was 25%/25%/30%/30%/35%/35%/40%/40%).
+  Fixed a bug with [spell=1311705], causing it to have a higher than intended chance to activate.
+  [spell=10333]’s cooldown lowered to 10 seconds (was 12 seconds).
+  
+  [quote][small][i][b]Developers’s notes: 
+  This increases [url=https://www.wowhead.com/forever/spell=17143/holy-strike]Holy Strike[/url]’s damage at all points while leveling, and increases how much it contributes to your rotation. Early ranks of Holy Strike didn’t always feel like an upgrade when purchasing a new rank, and we wanted to adjust that.
+  
+  Even though there are sometimes cases where talents feel ‘required’ by classes, like Relentless Strikes for Rogues, having one that reduces the cooldown of a core ability so early on in a healing talent tree made this feel like a talent that was required. So we’ve removed it and made its behavior baseline.[/b][/i][/small][/quote]
+  [/td]
+  [/tr]
+  [/table]
+  ┌
+  └
+  [table border=1 width=100% cellspacing=1 cellpadding=5]
+  [tr]
+  [td]
+  [b][class=5][/b]
+  
+  ■ [skill=56]
+  - Corrected an issue and now [spell=25315] can land critical hits.
+  - [spell=10901] can now always overwrite an existing Power Word: Shield on a target that does not have Weakened Soul.
+  
+  → [race=7]
+  - Corrected an issue and now [spell=1277640] can land critical hits.
+  - [spell=1277455] now has a cast visual. The casting visual is now more Holy oriented than Arcane and the sounds have been updated to match.
+  → [race=4]
+  - Starshards now correctly gains resistance to spell pushback from the Twilight Focus talent.
+  → [race=5]
+  - [spell=1277328] no longer breaks Crowd Control that breaks on damage.
+  - [spell=1277328]’s tooltip now correctly displays that the Mana gained from the ability scales with Spirit.
+  [/td]
+  [/tr]
+  [/table]
+  ┌
+  └
+  [table border=1 width=100% cellspacing=1 cellpadding=5]
+  [tr]
+  [td]
+  [b][class=4][/b]
+  
+  ■ [skill=39]
+  - [spell=6770] now correctly flags the [class=4] for PvP when used on a target that is PvP flagged.
+  [/td]
+  [/tr]
+  [/table]
+  ┌
+  └
+  [table border=1 width=100% cellspacing=1 cellpadding=5]
+  [tr]
+  [td]
+  [b][class=7][/b]
+  
+  [spell=25909] Totem, [spell=8512], and [spell=25359] no longer stack together even if used by different [class=7]s in the same group.
+  
+  ■ [skill=375]
+  Swapped the positions of the [spell=16089] (Row 3) and [spell=16578] (Row 6) talents.
+  [spell=1238300] damage on ranks 1 and 2 increased to be about 10% more base damage than the [spell=15208] rank learned around the same level.
+  [spell=15208]: Damage on ranks 3 and 4 increased to make these spells always upgrades over previous ranks (despite changing cast times).
+  
+  ■ [skill=373]
+  [spell=425336] (Row 7) no longer increases the Shaman’s Spell Casting Speed.
+  [spell=10614], Buff from this spell now displays as [i]“Windfury Totem”[/i] instead of [i]“Windfury Totem Passive”[/i].
+  [spell=16387]: 
+  ○ Buff from this spell now displays as [i]“Flametongue Totem”[/i] instead of [i]“Flametongue Totem Effect”[/i].
+  ○ no longer has a duration and is instantly replaced when placing another totem.
+  ○ is no longer able to be stacked by repeatedly casting [spell=16387].
+  ○ no longer stacks with [spell=16342].
+  ○ no longer stacks with [spell=8512].
+  
+  ■ [skill=374]
+  ○ Corrected an issue and now [spell=1239243] can land critical hits.
+  
+  [quote][small][i][b]Developers’ notes:
+  Critical Strike damage increases early on in trees are exciting for other specializations, but its not as exciting for the core specialization while leveling, since they don’t have enough critical strike chance to really appreciate it. So we’re moving one of the better talents for Elemental Shaman functionality, earlier in the tree, to allow them to feel like they’re hitting important progression moments (something Elemental has lacked in the early levels). We understand that this affects Enhancement Shaman’s critical strike damage with spells, but we will use this room created to add more to Enhancement Shaman in the future.
+  
+  Rage of the Far Seer’s spell casting speed was not necessary to include for the core functionality of this ability. So we removed it.[/b][/i][/small][/quote]
+  [/td]
+  [/tr]
+  [/table]
+  ┌
+  └
+  [table border=1 width=100% cellspacing=1 cellpadding=5]
+  [tr]
+  [td]
+  [b][class=9][/b]
+  
+  ■ [skill=355]
+  Tooltip of [spell=11689] has been updated to correctly display the amount of Life converted, and only states that it scales with [spell=13368].
+  
+  ■ Demons
+  [spell=5108] [spell=19443] now correctly scales with 10% of the [class=9]’s spell healing.
+  [/td]
+  [/tr]
+  [/table]
+  ┌
+  └
+  [table border=1 width=100% cellspacing=1 cellpadding=5]
+  [tr]
+  [td]
+  [b][class=1][/b]
+  
+  ■ [skill=257]
+  ○ [spell=11597]: Corrected the threat values on all ranks, including a small increase to[spell=27674] generated from Attack Power.
+  ○ Swapped the positions of the [spell=16538] (Row 5) and [spell=29787] (Row 6) talents.
+  
+  ■ [skill=26]
+  ○ [spell=1289682]’s chance to activate increased to 4/8/12/16/20% (was 2/4/6/8/10%).
+  ○ [spell=1289682] only activates off of Main Hand melee attacks. This includes Cleave and Heroic Strike.
+  ○ [spell=11605]’s cooldown has been increased to 18 seconds (was 15 seconds).
+  ○ [spell=12862] now reduces the cooldown of Slam by 1.5/3 seconds.
+  
+  [quote][small][i][b]Developers’ notes:
+  ○ We wanted to give players Focused Rage sooner to smooth out progression, as opposed to more damage from Bastion. This should smooth out some of the feeling while leveling as Protection before obtaining Shield Slam.[/b][/i][/small][/quote]
+  [/td]
+  [/tr]
+  [/table]
+  ┌
+  └
+  [b]► Races[/b]
+  
+  → [race=7]
+  Changed [url=https://www.wowhead.com/forever/spell=1259821/eureka]Eureka[/url] on every class to a 10% discount on Mana, Rage, or Energy abilities.
+  
+  → [race=1]
+  Changed the [url=https://www.wowhead.com/forever/spell=1259718/will-to-survive]Will to Survive[/url] visual to match Dispel Magic instead of Will of the Forsaken.
+  
+  → [race=6]
+  [spell=20552] now has a player-level requirement for every Herb. The level required is equal to the Herb’s level required to pick it divided by 5. Herbs that require a higher than 300 Herbalism skill to pick can be Cultivated at player level 60.
+  
+  → [race=5]
+  [spell=1260198] no longer breaks CC or activates from spells and abilities that don’t have a damage component to them.
+  
+  [b][i][small]Developers’ notes:
+  ○ This means that Shadow Word: Pain activates it on cast, but not on periodic damage. Distract won’t activate it, you can’t pull Rogues and Druids out of Stealth with Distract and it activating, and you won’t activate it off of Pickpocketing. Spells like Polymorph already didn’t get broken by Touch of the Grave, but Polymorph will no longer be able to activate it.[/small][/i][/b]
+  
+  [b]► Cooldown Manager[/b]
+  The Cooldown Manager in World of Warcraft: Forever is intended to enhance gameplay by pulling critical information from the buff bar or action bar and placing it in a fully customizable location. By default, the Cooldown Manager is disabled, and it can be enabled in Options under the Gameplay Enhancement settings.
+  [class=11], [class=8], [class=5], [class=1], and [class=9] are available for testing the Cooldown Manager.
+  Additional classes will become testable in future updates.
+  The most desired feedback for this feature is currently: spells that you wish were tracked by default.
+  The Cooldown Manager does not yet support spell ranks. This will be resolved in a future Beta update.
+  
+  [b]► Gamepad Support[/b]
+  Class specific flyouts have been added to the action bar interface of some classes.
+  Shapeshift flyout for Druids.
+  Pet control and pet spell flyouts for Hunters and Warlocks.
+  Aura flyout for Paladins.
+  Stance flyout for [url=https://www.wowhead.com/forever/class=1/warrior]Warrior[/url]s.
+  The pet bar no longer replaces the bottom gamepad action bar for Hunters and Warlocks.
+  New options have been added to the Gamepad (Alpha) section of the game options.
+  Use Compact Action Bar: Replaces the normal gamepad action bar layout with one that only shows the currently active action bar at any given time.
+  Fixed Party Targeting: While in a non-raid party, rather than having the directional pad act as directions in the party interface, each button on the directional pad is assigned to a specific party member.
+  Swap Target Modifier Sides: Swaps sides of the friendly and hostile targeting modifiers, putting friendly targeting on the right and hostile on the left.
+  Swap Friendly Target Action Sides: Swaps the directional pad and face button actions when using the friendly targeting modifier.
+  Swap Hostile Target Action Sides: Swaps the directional pad and face button actions when using the hostile targeting modifier.
+  Fixed an issue preventing edit mode layouts from being applied while the gamepad UI is enabled.
+  Updated Map and Quest Log bindings.
+  New hover functionality for POI pins.
+  Updated support for Compact Raid Frame Manager and Role Poll Frames.
+  
+  [b]► Items[/b]
+  A handful of [spell=266] and [spell=264] were not correctly consuming or using ammunition. They have been corrected.
+  A number of quests have had their rewards updated to be the correct item level.
+  A small number of early caster rewards have been adjusted.
+  [skill=228] no longer gain any additional damage from the user’s spell damage.
+  Wizard Oil:
+  ○ [item=20744] has been reverted to Classic Era value of 8 spell power.
+  ○ [item=20746] to 16.
+  ○ [item=20750] to 24.
+  ○ [spell=25129] remains unchanged.
+  
+  [b]► Quests[/b]
+  Resolved an issue where several dungeon quests were shareable, which granted the receiving player a quest item when shared.
+  Dalaran - Faction adjustments. Spawns are now present in the area just outside the city entrance.
+  
+  [url=https://www.wowhead.com/forever/zone=1/dun-morogh]Dun Morogh[/url]
+  ○ Snow Leopard Prowler has a much faster respawn time.
+  ○ Resolved an issue where some players were unable to loot the rifle for “Treacherous Cold”.
+  
+  [zone=12]
+  ○ The quest “Book Return” now properly removes the extra Book Bag from the player’s inventory when the quest is completed.
+  ○ Increased the amount of crates for the quest “Stolen Enchanting Supplies”.
+  ○ Murloc camps around Crystal Lake should respawn more quickly. Mrrglrlrlrmgrr!
+  ○ Mother Fang respawns a bit more slowly, and does not always drop a green item.
+  ○ Shinyfinder Narf respawns more quickly. The quest item may now be looted by all party members.
+  ○ Nimsy now respawns more quickly.
+  ○ You can now learn skinning from Helene Peltskinner even while you have a quest with her.
+  ○ Increased the amount of supply spawns for “Stolen Enchanting Supplies”.
+  ○ Jasperlode Mine and Fargodeep Mine are a little more deadly than intended for solo players, so we’re taking their candles away. We do not anticipate any fallout from this theft.
+  
+  [zone=16593]
+  ○ The High Order Skyborne quest “Catching Wind” has been redesigned and adjustments were made to the spawns at the Overlook Standing Stones in Shen’dar Highlands.
+  ○ The druids of Nightclaw Cavern now award credit for “Wounds of Betrayal” properly when healed.
+  ○ “A Firm Response” no longer fails to grant credit to players.
+  
+  [url=https://www.wowhead.com/forever/zone=14/durotar]Durotar[/url] - Reduced the respawn time for the escort NPC for “Lost in the Shadows”.
+  [url=https://www.wowhead.com/forever/zone=215/mulgore]Mulgore[/url] - Water Pitchers now respawn faster for the quest “A Humble Task”.
+  [url=https://www.wowhead.com/forever/zone=1377/silithus]Silthus[/url] - Khonsu’s arrival has been removed from the beta phase, and in the future will return to Azeroth once more.
+  [url=https://www.wowhead.com/forever/zone=130/silverpine-forest]Silverpine Forest[/url] - Pyrewood Village worgen respawn more quickly.
+  [url=https://www.wowhead.com/forever/zone=141/teldrassil]Teldrassil[/url] - The objective count for the quest “Bounty: Gnarlpine Furbolg” has been reduced to 15 (was 20).
+  [zone=1497] - The Skyborne quest “Exploring the Horde” now completes the objective to talk with [npc=10181]. Dark Lady watch over you
+  [zone=40] - Increased the spawn rate of the Defias Messenger.
+  
+  [b]► User Interface[/b]
+  Updated the Nameplate selection display.
+  Personal Resource Display textures are updated.
+  
+  [table border=1 width=100% cellspacing=1 cellpadding=5]
+  [tr]
+  [td]
+  [u][b]New to this build - Known Issues[/b][/u]
+  Banes and Curses do not properly track if you drop your target and re-acquire a target with an existing bane or curse.
+  [url=https://www.wowhead.com/forever/item=5509/healthstone]Healthstone[/url] cooldown cannot be tracked.
+  [class=5] tracks all spells by default.
+  [spell=1239700] cannot be tracked.
+  Mana gem requires an additional spell to be cast by the mage to properly begin tracking its cooldown.
+  Creating or changing party composition may transfer players to a different world instance. We’re working on improvements and will provide an update soon.
+  Pet cooldowns cannot be tracked.
+  Item enhancements (such as [spell=461636] or [class=4] [skill=40]) cannot be tracked
+  The minimap in Stormwind has display issues and will be fixed in a later build.
+  Personal Resource Display doesn’t show [resource=4].
+  Our full Known Issues post is here.
+  [/td]
+  [/tr]
+  [/table]
+  ┌
+  └
+  [small]Blizzard:https://eu.forums.blizzard.com/en/wow/t/wow-forever-beta-development-notes-%E2%80%93-updated-24-september/631316[/small]

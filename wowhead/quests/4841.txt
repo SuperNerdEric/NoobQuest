@@ -1,0 +1,71 @@
+# Quest 4841: Pacify the Centaur
+https://www.wowhead.com/forever/quest=4841
+Quick facts: Level: 25 | Requires level 23 | Side: Horde | Start: Cliffwatcher Longhorn | End: Cliffwatcher Longhorn | Sharable | Difficulty: 23 28 33 | Added in patch 1.13.2 "Classic"
+Series: 1. Message to Freewind Post 2. Pacify the Centaur
+
+## Quest text
+Kill 12 Galak Scouts, 10 Galak Wranglers, and 6 Galak Windchasers, and then return to Cliffwatcher Longhorn in Freewind Post.
+Galak Scout slain (12)
+Galak Wrangler slain (10)
+Galak Windchaser slain (6)
+
+## Map pins (wowhead)
+- Thousand Needles [400]: start npc 10537 "Cliffwatcher Longhorn" at 45.6,50.6 (2 spawns)
+- Thousand Needles [400]: end npc 10537 "Cliffwatcher Longhorn" at 45.6,50.6 (2 spawns)
+- Thousand Needles [400]: requirement npc 4093 "Galak Wrangler" at 42.3,37.4 (56 spawns)
+- Thousand Needles [400]: requirement npc 4094 "Galak Scout" at 43.1,36.8 (54 spawns)
+- Thousand Needles [400]: requirement npc 4096 "Galak Windchaser" at 44.4,36.4 (67 spawns)
+
+## Description
+<name>, I entreat you to hunt these centaur down. They shall feel the wrath of our revenge. Attack the centaur camp to the north of Freewind Post! Let wrath guide your hand!
+## Progress
+Come now <name>, I know you haven't killed your share yet. Hunt them down, and I shall give you a reward for my gratitude.
+## Completion
+For my gratitude, this is for you, <name>.
+## Rewards
+You will receive:
+18
+## Gains
+Upon completion of this quest you will gain:
+2,000 experience
+
+100 reputation with Thunder Bluff
+
+XP data: {"name": "Pacify the Centaur", "level": 25, "reqlevel": 23, "xp": 2000, "mult": 1, "xpAtLevel": [25, 2000], "gain": 2000}
+
+## Comments (13)
+[+33] 2007-01-12 11932: COORDINATES: 48, 43
+  
+  I headed directly north of Freewind Post and found of camp of Galak Scouts, Wranglers and Windchasers. Theyre in a camp along the northern barrier of the map. Wranglers and Windchasers were plentiful while Scouts were a little rarer.
+  
+  Theyre pretty well spaced out so you can easily move west through the camp slaughtering as you go.
+  
+  The windchasers have the ability to heal themselves and other centaurs so you may want to focus on these first. They also have a whirlwind spell which will render you immobile so be cautious.
+  
+  The wrangles have the ability to net you so be wary of that.
+  
+  I had the best luck finding scouts by looking at the entrances/exits to the camp. Scouts seem to serve as the guards for the camp.
+[+43] 2005-10-07 Thottbot: 41,41
+[+12] 2005-12-19 Thottbot: loc=41,41
+[+6] 2006-05-14 Thottbot: There do seem to be far less scouts than the other types but the rapid res time should ensure you will be able to clear up here without too hard a search.
+[+4] 2006-06-19 Thottbot: Confirmed 41,41
+[+0] 2006-10-07 Thottbot: I don't have cosmos. Can someone tell me by the map where these things are? I would appreciate it. Thanks :-)
+[+21] 2006-12-19 Thottbot: It's not a super secret coord system.. It's just the % over and down on the zone.
+  
+  for example:
+  41, 41 = 41% down from the top of the 1k needles map, and 41% right from the left edge of that map (the map you see when you press M). Yes, it's (X,Y) from middle school.
+  
+  Also, blizzard provides those coords, the mods just show them visibly. There are tons of mods that do it. Some ones with small footprints imho are titanbar or fubar (google it or search wowinterface.com). Just get a location plugin for one of those mods (plugins are reallys imple, you don't even have to put them in 1 folder, just put the folders that you download into [Insert your harddrive and wow install destination, by default C:/Program Files]/World of Warcraft/Interface/Addons/ folder.
+  
+  Got it?
+[+11] 2004-12-08 Allakhazam: After you receive this quest head for the lifts and go down.  Head north and you'll find the first encampment of Centaurs.  Just go in and start your murder spree. It shouldn't take too long you get your quota of Centuars. 
+  
+  My result:
+  You gain 2000 experience.
+  Your reputation with Thunder Bluff has increased.
+  Received 18 Silver.
+[-1] 2004-12-19 Allakhazam: coolness, thanks mr info maaan! =P
+[+1] 2006-11-30 Allakhazam: The Windchasers heal themselves. Mana Burn came in very handy on my shadow priest.
+[+1] 2006-01-03 Allakhazam: Loc  =  45,44.
+[+1] 2006-07-15 Allakhazam: This area is a great place to grind. I'm a lvl 28 Druid, and have no problem soloing one centaur after the other, with minimal heals required.
+[+1] 2026-11-10 Sokaris84: While it says there is no follow on, this seems to be a pre-req for [quest=5064 domain=forever]

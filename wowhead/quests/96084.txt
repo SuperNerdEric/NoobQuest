@@ -1,0 +1,44 @@
+# Quest 96084: Something's in the Water
+https://www.wowhead.com/forever/quest=96084
+Quick facts: Level: 40 | Requires level 36 | Side: Alliance | Start: Sister Rowland | End: Sister Rowland | Not sharable | Difficulty: 36 38 43 49 | Added in patch 1.60.1
+
+## Quest text
+Collect a sample of drinking water from the plains for Sister Rowland at the chapel in Farholde Keep.
+Filled Freshwater Phial (1)
+Provided item: 
+Empty Phial (1)
+
+## Map pins (wowhead)
+- Riverglades [16591]: start npc 262031 "Sister Rowland" at 61.8,83.2 (1 spawn)
+- Riverglades [16591]: end npc 262031 "Sister Rowland" at 61.8,83.2 (1 spawn)
+- (wowhead: 1 objective(s) not mapped)
+
+## Description
+I will spare you the grisly details, but these soldiers are violently ill. The nature of their sickness leads me to believe there is an issue with either their food or their water.
+I've already checked the crops coming in from the nearby farms, so this only leaves the water, which comes from the local rivers. The best place to collect a sample is from the pools in the plains to the north. Nearly every river runs through the area, so it would be wise to check for contamination there.
+## Progress
+Without knowing the root cause of their illness, I can only do so much to treat these people.
+## Completion
+This looks... disgusting. What could be causing this sort of contamination?
+## Gains
+Upon completion of this quest you will gain:
+3,150 experience
+
+100 reputation with Brotherhood of the Horse
+
+XP data: {"name": "Something's in the Water", "level": 40, "reqlevel": 36, "xp": 3150, "mult": 1, "xpAtLevel": [40, 3150], "gain": 3150}
+
+## Comments (5)
+[+22] 2026-11-10 Burfman: Freshwater spout found at 62.00, 56.20.
+  
+  Fill flask here.
+    > [+2] 2026-11-16 Murre95: Adding that it's at the bottom of the... pond or whatever you'd call the water there.
+    > [+5] 2026-11-17 LilyGrace: /way Riverglades 62.00, 56.20 Freshwater Spout
+[+1] 2026-11-11 Voofy: How is this quest started? I've completed the three previous quests in the chain for Sister Rowland, but this quest isn't offered to me?
+    > [+9] 2026-11-12 SkodeX: You need to do the Quest in Farholde Keep where you provide 20 Mageweave CLoth - after this questchain, you will get the quest from Sister Rowland
+    > [+2] 2026-11-12 Voofy: Thank you, that did it.
+[+4] 2026-11-12 LapisVR: North of broken watchtower in middle of the map in the biggest pond. Bubbles comes up from it
+[+1] 2026-11-18 WoWTomika: the next quest is:
+  
+  [url=https://www.wowhead.com/forever/quest=96085/upstream-contamination]Upstream Contamination[/url]
+[+1] 2026-11-21 hyperanthony: Note the error string when using the quest item notes a 'Freshwater Fissure' but the actual object in the world is labeled a 'Freshwater Spout'
