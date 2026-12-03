@@ -2702,11 +2702,16 @@ function R.Plan(state)
 		local base = ladder[1]
 		local rules = { above = base.above + 1, below = 99, guard = min(base.guard, 5) }
 		local bar, look = db.minVsGrind, db.lookahead
-		db.minVsGrind, db.lookahead = min(bar or 35, R.FALLBACK_BAR), R.FALLBACK_QUESTS
-		R.stage = "all zones, any quest that gives XP"
-		local ok, route = pcall(R.PlanPair, state, rules, nil)
-		db.minVsGrind, db.lookahead = bar, look
-		if not ok then error(route) end
+		-- progressive (R.FALLBACK_STEPS, experiment): each bar in turn, the first that finds quests wins
+		local ok, route = true, {}
+		for _, b in ipairs(R.FALLBACK_STEPS or { R.FALLBACK_BAR }) do
+			db.minVsGrind, db.lookahead = min(bar or 35, b), R.FALLBACK_QUESTS
+			R.stage = "all zones, any quest that gives XP"
+			ok, route = pcall(R.PlanPair, state, rules, nil)
+			db.minVsGrind, db.lookahead = bar, look
+			if not ok then error(route) end
+			if #route > 0 then break end
+		end
 		if #route > 0 then
 			dbg("planning at level %.2f (%s)", state.level, R.stage)
 			R.lastRoute = route

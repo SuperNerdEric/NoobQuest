@@ -92,10 +92,13 @@ def numeric(part):
     (lookahead), lns<N> (ruin-and-recreate per plan), H<N> (score horizon, hours), k<N> (in the world every kill and
     objective takes N% of the planner's time, and grinding runs at the matching pace: a slower or faster killer)"""
     import re
-    m = re.fullmatch(r'(minVs|g|look|lns|H|k|fb)(\d+(?:\.\d+)?)', part)
+    m = re.fullmatch(r'fbp(\d+(?:_\d+)*)', part)   # progressive fallback: bars in turn, e.g. fbp40_20_0
+    if m: return {'x': {'fallback': True}, 'lua': 'NoobQuest.Router.FALLBACK_STEPS = {' + m.group(1).replace('_', ',') + '}'}
+    m = re.fullmatch(r'(minVs|g|look|lns|H|k|fb|fq)(\d+(?:\.\d+)?)', part)
     if not m: raise KeyError(f'unknown variant {part}')
     k, n = m.group(1), float(m.group(2))
     if k == 'minVs': return {'db': {'minVsGrind': n}}
+    if k == 'fq': return {'lua': f'NoobQuest.Router.FALLBACK_QUESTS = {int(n)}'}   # quests in a fallback plan
     if k == 'fb': return {'x': {'fallback': True}, 'lua': f'NoobQuest.Router.FALLBACK_BAR = {n}'}   # fallback, its bar N
     if k == 'k': return {'lua': f'NoobQuest.Sim.WORK_REAL = {n / 100}; NoobQuest.Sim.GRIND_REAL = {100 / n}'}
     if k == 'g': return {'lua': f'NoobQuest.Sim.GRIND_REAL = {n / 100}'}
