@@ -4,8 +4,9 @@
 
 Every image is drawn here from shapes (8x supersampled, then reduced), so the addon ships no art copied from another
 addon. Map pins are gold and bronze, with a market stall, a zeppelin, a white route dot and two dark gold-framed
-icons; the step markers and the arrow are NoobQuest's own shapes in the same yellow (round badges and a notched
-arrowhead, not ShortestPathForever's notched rings or the client's arrow). Digits use DejaVu Serif Bold or Sans Bold (free licences, bundled with matplotlib). Output: uncompressed 32-bit TGA, the sizes the Lua code expects.
+icons; the arrow is a notched yellow arrowhead and its centre wears an objective icon (white, gold and black: what
+you do where it leads), not ShortestPathForever's notched rings or the client's arrow. Glyphs use DejaVu Serif Bold
+and Sans Bold (free licences, bundled with matplotlib). Output: uncompressed 32-bit TGA, the sizes the Lua code expects.
 """
 import math, os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -327,54 +328,290 @@ def ui_media():
     save(warning(), os.path.join(ROOT, 'nq_src', 'media', 'Warning.tga'))
 
 
-# --- NoobQuest's own step markers and arrow, yellow like the rest of the navigation's art, in shapes of our own: not
-# the notched rings or the client's arrow ShortestPathForever draws, and never loaded from its folder.
-RIM = (255, 240, 170, 255)   # pale yellow rim
+# --- NoobQuest's own arrow (yellow, a notched arrowhead) and objective icons: not the notched rings or the client's
+# arrow ShortestPathForever draws, and never loaded from its folder.
+RIM = (255, 240, 170, 255)   # the arrow's pale yellow rim
+
+
+# Objective icons for the arrow's centre, the stop pin and the compass: what you do where the arrow leads.
+# White, gold and black only. Names must match tools/build_nq.py ICONS.
+BLACK = (16, 12, 10, 255)
+INK = (34, 26, 22, 255)          # the badge's black centre, a touch lifted so the outline reads against it
 WHITE = (255, 255, 255, 255)
+SHADE = (214, 214, 214, 255)     # white's shaded side (minor gradient)
 
 
-def badge():
-    """64x64 round yellow badge: dark outline, pale rim, gold body lit from the top left, dark centre."""
+def badge_base():
+    """64x64 objective icon base: gold ring, black outline, black centre the symbol sits on."""
     im = canvas(64)
     d = ImageDraw.Draw(im)
     c = 32
-    disc(d, c, c, 30.5, OUTLINE)
-    disc(d, c, c, 28.5, RIM)
-    disc(d, c, c, 25.5, GOLD['lo'])
+    disc(d, c, c, 31.5, BLACK)
+    disc(d, c, c, 30, GOLD['lo'])
     top = canvas(64)
-    disc(ImageDraw.Draw(top), c, c, 25.5, GOLD['mid'])
+    disc(ImageDraw.Draw(top), c, c, 30, GOLD['mid'])
     masked(im, top, lambda md, w, h: md.polygon([(0, 0), (w, 0), (0, h)], fill=255))
     shine = canvas(64)
-    ImageDraw.Draw(shine).arc(S(c - 23, c - 23, c + 23, c + 23), 195, 255, fill=GOLD['hi'], width=2 * SS)
+    ImageDraw.Draw(shine).arc(S(c - 29, c - 29, c + 29, c + 29), 195, 255, fill=GOLD['hi'], width=int(1.5 * SS))
     im.alpha_composite(shine)
-    disc(d, c, c, 20, GOLD['deep'])
+    disc(d, c, c, 27, BLACK)
+    disc(d, c, c, 26, INK)
     return im
 
 
-def sans(px):
+def line(d, a, b, w, col):
+    d.line([S(*a), S(*b)], fill=col, width=int(w * SS))
+    for x, y in (a, b):
+        disc(d, x, y, w / 2, col)
+
+
+def icon_font(px, serif=False):
     import matplotlib
-    return ImageFont.truetype(os.path.join(os.path.dirname(matplotlib.__file__), 'mpl-data', 'fonts', 'ttf',
-                                           'DejaVuSans-Bold.ttf'), px)
+    name = 'DejaVuSerif-Bold.ttf' if serif else 'DejaVuSans-Bold.ttf'
+    return ImageFont.truetype(os.path.join(os.path.dirname(matplotlib.__file__), 'mpl-data', 'fonts', 'ttf', name), px)
 
 
-def badge_number(n):
-    im = badge()
+def glyph(text, col, px=34, dy=0):
+    im = badge_base()
     d = ImageDraw.Draw(im)
-    text = str(n)
-    f = sans((27 if len(text) == 1 else 20) * SS)
-    box = d.textbbox((0, 0), text, font=f, stroke_width=int(1.4 * SS))
+    f = icon_font(px * SS)
+    box = d.textbbox((0, 0), text, font=f, stroke_width=int(1.8 * SS))
     w, h = box[2] - box[0], box[3] - box[1]
-    d.text((32 * SS - w / 2 - box[0], 32 * SS - h / 2 - box[1]), text, font=f, fill=WHITE,
-           stroke_width=int(1.4 * SS), stroke_fill=OUTLINE)
+    d.text((32 * SS - w / 2 - box[0], (32 + dy) * SS - h / 2 - box[1]), text, font=f, fill=col,
+           stroke_width=int(1.8 * SS), stroke_fill=BLACK)
     return finish(im, 64)
 
 
-def badge_star():
-    """The badge for a target with no step number: a white four-point star."""
-    im = badge()
+def accept():
+    return glyph('!', GOLD['mid'], 36)
+
+
+def turnin():
+    return glyph('?', GOLD['mid'], 34)
+
+
+def kill():
+    """Two crossed swords: white blades, gold crossguards, grips and pommels."""
+    im = badge_base()
     d = ImageDraw.Draw(im)
-    c, R, r = 32, 13, 4.5
-    for grow, col in ((1.8, OUTLINE), (0, WHITE)):
+    swords = []
+    for flip in (1, -1):
+        tip, base = (32 + flip * 15, 14), (32 - flip * 9.5, 40)
+        ux, uy = base[0] - tip[0], base[1] - tip[1]
+        n = math.hypot(ux, uy); ux, uy = ux / n, uy / n
+        px, py = -uy, ux
+        guard = (base[0] + ux * 0.5, base[1] + uy * 0.5)
+        grip = (base[0] + ux * 7, base[1] + uy * 7)
+        pommel = (base[0] + ux * 9.5, base[1] + uy * 9.5)
+        swords.append((tip, base, guard, grip, pommel, px, py))
+    for tip, base, guard, grip, pommel, px, py in swords:   # every outline first, so the blades cross cleanly
+        line(d, tip, base, 8.4, BLACK)
+        line(d, (guard[0] + px * 7, guard[1] + py * 7), (guard[0] - px * 7, guard[1] - py * 7), 6.6, BLACK)
+        line(d, base, grip, 6, BLACK)
+        disc(d, pommel[0], pommel[1], 4.6, BLACK)
+    for tip, base, guard, grip, pommel, px, py in swords:
+        line(d, tip, base, 5, WHITE)
+        line(d, (guard[0] + px * 6, guard[1] + py * 6), (guard[0] - px * 6, guard[1] - py * 6), 3.4, GOLD['mid'])
+        line(d, base, grip, 2.8, GOLD['lo'])
+        disc(d, pommel[0], pommel[1], 3, GOLD['mid'])
+    return finish(im, 64)
+
+
+def loot():
+    """A tied sack: white bag, gold cord."""
+    im = badge_base()
+    d = ImageDraw.Draw(im)
+    for g, col in ((1.6, BLACK), (0, WHITE)):
+        d.ellipse(S(19 - g, 25 - g, 45 + g, 49 + g), fill=col)
+        poly(d, [(26 - g, 17 - g), (38 + g, 17 - g), (35 + g, 27), (29 - g, 27)], col)
+    shade = canvas(64)
+    ImageDraw.Draw(shade).ellipse(S(19, 25, 45, 49), fill=SHADE)
+    masked(im, shade, lambda md, w, h: md.rectangle((w // 2 + 4 * SS, 0, w, h), fill=255))
+    d.rectangle(S(26.5, 25, 37.5, 28.5), fill=BLACK)
+    d.rectangle(S(27.5, 25.8, 36.5, 27.7), fill=GOLD['mid'])
+    return finish(im, 64)
+
+
+def gather():
+    """An open hand reaching down to pick something up: white palm and fingers."""
+    im = badge_base()
+    d = ImageDraw.Draw(im)
+    fingers = [(22.5, 15, 27), (28.5, 12.5, 26), (34.5, 13, 26), (40.5, 16, 28)]
+    for g, col in ((1.6, BLACK), (0, WHITE)):
+        for x, top, bot in fingers:
+            line(d, (x, top), (x, bot + 6), 5 + 2 * g, col)
+        line(d, (17, 31), (23, 37), 5 + 2 * g, col)                      # thumb
+        d.rounded_rectangle(S(19.5 - g, 26 - g, 43.5 + g, 46 + g), radius=(7 + g) * SS, fill=col)
+    for x, top, bot in fingers:
+        d.line([S(x + 2.5, top + 1), S(x + 2.5, 26)], fill=SHADE, width=int(0.8 * SS))
+    return finish(im, 64)
+
+
+def talk():
+    """A speech bubble: white, with three black dots."""
+    im = badge_base()
+    d = ImageDraw.Draw(im)
+    for g, col in ((1.6, BLACK), (0, WHITE)):
+        d.ellipse(S(15 - g, 17 - g, 49 + g, 41 + g), fill=col)
+        poly(d, [(22 - g, 36), (31 + g, 39), (17 - g * 1.4, 49 + g * 1.2)], col)
+    for x in (24, 32, 40):
+        disc(d, x, 29, 2.6, BLACK)
+    return finish(im, 64)
+
+
+def use():
+    """A cog: white teeth and rim, black hub with a gold centre."""
+    im = badge_base()
+    d = ImageDraw.Draw(im)
+    c, n = 32, 8
+    for g, col in ((1.6, BLACK), (0, WHITE)):
+        for i in range(n):
+            a = math.radians(360 / n * i + 360 / n / 2)
+            ux, uy, px, py = math.cos(a), math.sin(a), -math.sin(a), math.cos(a)
+            r0, r1, hw = 11, 17.5 + g, 3.4 + g
+            poly(d, [(c + ux * r0 + px * (hw + 1), c + uy * r0 + py * (hw + 1)), (c + ux * r1 + px * hw, c + uy * r1 + py * hw),
+                     (c + ux * r1 - px * hw, c + uy * r1 - py * hw), (c + ux * r0 - px * (hw + 1), c + uy * r0 - py * (hw + 1))], col)
+        disc(d, c, c, 13 + g, col)
+    disc(d, c, c, 6.4, BLACK)
+    disc(d, c, c, 3.6, GOLD['mid'])
+    return finish(im, 64)
+
+
+def explore():
+    """A flag on a pole: white pole, gold pennant."""
+    im = badge_base()
+    d = ImageDraw.Draw(im)
+    flag = [(25, 15), (46, 20.5), (25, 27.5)]
+    poly(d, [(23.5, 12.5), (50, 20.5), (23.5, 30.5)], BLACK)
+    line(d, (24, 13), (24, 49), 5.2, BLACK)
+    poly(d, flag, GOLD['mid'])
+    poly(d, [(25, 21), (46, 20.5), (25, 27.5)], GOLD['lo'])
+    line(d, (24, 14), (24, 48), 2.8, WHITE)
+    d.ellipse(S(17, 46.5, 31, 50.5), fill=BLACK)
+    d.ellipse(S(18.5, 47.3, 29.5, 49.7), fill=WHITE)
+    return finish(im, 64)
+
+
+def escort():
+    """A shield: white field with a gold cross."""
+    im = badge_base()
+    d = ImageDraw.Draw(im)
+
+    def shield(g):
+        pts = [(18 - g, 15 - g), (46 + g, 15 - g), (46 + g, 29)]
+        for i in range(17):
+            t = i / 16
+            a = math.pi * t
+            pts.append((32 + (14 + g) * math.cos(a), 29 + (21 + g) * math.sin(a)))
+        pts.append((18 - g, 29))
+        return pts
+    poly(d, shield(1.8), BLACK)
+    poly(d, shield(0), WHITE)
+    right = canvas(64)
+    poly(ImageDraw.Draw(right), shield(0), SHADE)
+    masked(im, right, lambda md, w, h: md.rectangle((32 * SS, 0, w, h), fill=255))
+    d.rectangle(S(29.5, 18, 34.5, 45), fill=GOLD['mid'])
+    d.rectangle(S(21, 25.5, 43, 30.5), fill=GOLD['mid'])
+    return finish(im, 64)
+
+
+def cave():
+    """A rock hill with a black cave mouth: white rock, gold ground line."""
+    im = badge_base()
+    d = ImageDraw.Draw(im)
+    hill = [(12, 46), (19, 28), (27, 19), (35, 17), (44, 24), (52, 46)]
+    poly(d, [(x + (1.8 if x > 32 else -1.8), y - 1.8) for x, y in hill], BLACK)
+    poly(d, hill, WHITE)
+    poly(d, [(35, 17), (44, 24), (52, 46), (40, 46)], SHADE)
+    d.pieslice(S(21, 29, 43, 59), 180, 360, fill=BLACK)
+    d.rectangle(S(21, 43.5, 43, 46), fill=BLACK)
+    d.rectangle(S(12, 45, 52, 48.5), fill=BLACK)
+    d.rectangle(S(13.5, 45.8, 50.5, 47.7), fill=GOLD['mid'])
+    return finish(im, 64)
+
+
+def corpse():
+    """A gravestone: white stone with a black cross carved in it, on gold ground."""
+    im = badge_base()
+    d = ImageDraw.Draw(im)
+    for g, col in ((1.8, BLACK), (0, WHITE)):
+        d.pieslice(S(20 - g, 13 - g, 44 + g, 37 + g), 180, 360, fill=col)
+        d.rectangle(S(20 - g, 25, 44 + g, 46 + g), fill=col)
+    right = canvas(64)
+    rd = ImageDraw.Draw(right)
+    rd.pieslice(S(20, 13, 44, 37), 180, 360, fill=SHADE)
+    rd.rectangle(S(20, 25, 44, 46), fill=SHADE)
+    masked(im, right, lambda md, w, h: md.rectangle((36 * SS, 0, w, h), fill=255))
+    d.rectangle(S(30, 18.5, 34, 39), fill=BLACK)
+    d.rectangle(S(24.5, 23.5, 39.5, 27.5), fill=BLACK)
+    d.rectangle(S(13, 45, 51, 49), fill=BLACK)
+    d.rectangle(S(14.5, 45.8, 49.5, 48), fill=GOLD['mid'])
+    return finish(im, 64)
+
+
+def flight():
+    """A raised wing: stacked white feathers fanning out from a gold-edged shoulder."""
+    im = badge_base()
+    d = ImageDraw.Draw(im)
+    root = (21, 40)
+    feathers = [((22, 33), (47, 13), 8.5), ((23, 37), (51, 24), 8), ((24, 41), (50, 34), 7.5), ((24, 44), (44, 43), 7)]
+    for a, b, w in feathers:
+        line(d, a, b, w + 3.2, BLACK)
+    d.ellipse(S(11.5, 26.5, 32.5, 49.5), fill=BLACK)
+    for i, (a, b, w) in enumerate(feathers):
+        line(d, a, b, w, WHITE if i % 2 == 0 else SHADE)
+    for a, b, w in feathers[1:]:   # the gap that shows each feather under the one above
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        n = math.hypot(dx, dy)
+        px, py = dy / n, -dx / n
+        off = w / 2 + 0.2
+        d.line([S(a[0] + 6 + px * off, a[1] + 6 * dy / dx + py * off), S(b[0] - 2 + px * off, b[1] - 2 * dy / dx + py * off)],
+               fill=BLACK, width=int(1.1 * SS))
+    d.ellipse(S(13, 28, 31, 48), fill=WHITE)
+    d.arc(S(13, 28, 31, 48), 150, 290, fill=GOLD['mid'], width=int(2.6 * SS))
+    return finish(im, 64)
+
+
+def inn():
+    """A house: white walls under a gold roof, black door."""
+    im = badge_base()
+    d = ImageDraw.Draw(im)
+    poly(d, [(32, 12), (51, 29), (13, 29)], BLACK)
+    d.rectangle(S(17.5, 26, 46.5, 48), fill=BLACK)
+    d.rectangle(S(19.5, 27, 44.5, 46.2), fill=WHITE)
+    d.rectangle(S(33, 27, 44.5, 46.2), fill=SHADE)
+    poly(d, [(32, 15), (47, 28), (17, 28)], GOLD['mid'])
+    poly(d, [(32, 15), (47, 28), (32, 28)], GOLD['lo'])
+    d.rounded_rectangle(S(27.5, 34, 36.5, 46.5), radius=3 * SS, fill=BLACK)
+    disc(d, 34.4, 40.5, 0.9, GOLD['mid'])
+    return finish(im, 64)
+
+
+def buy():
+    """A gold coin with a white sheen and a black-edged rim."""
+    im = badge_base()
+    d = ImageDraw.Draw(im)
+    disc(d, 32, 32, 16.5, BLACK)
+    disc(d, 32, 32, 15, GOLD['lo'])
+    top = canvas(64)
+    disc(ImageDraw.Draw(top), 32, 32, 15, GOLD['mid'])
+    masked(im, top, lambda md, w, h: md.polygon([(0, 0), (w, 0), (0, h)], fill=255))
+    disc(d, 32, 32, 11, BLACK)
+    disc(d, 32, 32, 10, GOLD['mid'])
+    f = icon_font(15 * SS, serif=True)
+    box = d.textbbox((0, 0), 'G', font=f)
+    w, h = box[2] - box[0], box[3] - box[1]
+    d.text((32 * SS - w / 2 - box[0], 32 * SS - h / 2 - box[1]), 'G', font=f, fill=BLACK)
+    ImageDraw.Draw(im).arc(S(19, 19, 45, 45), 200, 250, fill=WHITE, width=int(1.8 * SS))
+    return finish(im, 64)
+
+
+def travel():
+    """The generic target: a white four-point star."""
+    im = badge_base()
+    d = ImageDraw.Draw(im)
+    c, R, r = 32, 15, 5
+    for grow, col in ((1.8, BLACK), (0, WHITE)):
         pts = []
         for i in range(8):
             a = math.radians(-90 + 45 * i)
@@ -382,6 +619,11 @@ def badge_star():
             pts.append((c + rad * math.cos(a), c + rad * math.sin(a)))
         poly(d, pts, col)
     return finish(im, 64)
+
+
+OBJECTIVE_ICONS = {'Accept': accept, 'TurnIn': turnin, 'Kill': kill, 'Loot': loot, 'Gather': gather, 'Talk': talk, 'Use': use,
+         'Explore': explore, 'Escort': escort, 'Cave': cave, 'Corpse': corpse, 'Flight': flight, 'Inn': inn,
+         'Buy': buy, 'Travel': travel}
 
 
 def nav_arrow():
@@ -399,10 +641,14 @@ def nav_arrow():
 
 
 def nav_markers(media):
-    """NoobQuest's step markers and arrow, under Nav/media where only our copy looks them up."""
-    for n in range(1, 26):
-        save(badge_number(n), os.path.join(media, 'Markers', f'{n}.tga'))
-    save(badge_star(), os.path.join(media, 'Markers', 'Goal.tga'))
+    """NoobQuest's objective icons and arrow, under Nav/media where only our copy looks them up."""
+    folder = os.path.join(media, 'Markers')
+    if os.path.isdir(folder):
+        for f in os.listdir(folder):   # numbered badges from an older build
+            if f.endswith('.tga') and os.path.splitext(f)[0] not in OBJECTIVE_ICONS:
+                os.remove(os.path.join(folder, f))
+    for name, draw in OBJECTIVE_ICONS.items():
+        save(draw(), os.path.join(folder, f'{name}.tga'))
     save(nav_arrow(), os.path.join(media, 'Arrow.tga'))
 
 

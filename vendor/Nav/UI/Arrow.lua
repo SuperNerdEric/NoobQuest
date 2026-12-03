@@ -246,7 +246,7 @@ end
 -- shows for it. A target with no step number (a corpse run, a leg with no stop) wears ForeverCore's ring and diamond
 -- (#817).
 local function StepIcon()
-	local file = (stepEnd and ns.NumberFile(stepEnd.number)) or ns.GOAL_MARKER_FILE
+	local file = ns.NoobQuestMarker(stepEnd, destination)   -- NoobQuest: the objective icon
 	if frame.iconFile ~= file then
 		frame.iconFile = file
 		ns.Art.Icon(frame.Icon, file, STEP_SIZE)

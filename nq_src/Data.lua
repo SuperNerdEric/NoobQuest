@@ -63,6 +63,8 @@ function NQ.LoadData(faction, race)
 	if L.Walks then L.Walks(NQ.Walks) end
 	NQ.Notes = {}   -- hand-written sub-steps for quests whose data alone gives vague steps (Data/Notes.lua)
 	if L.Notes then L.Notes(NQ.Notes) end
+	NQ.ObjIcon = {}   -- the arrow's icon per objective / note sub-step (Data/ObjIcons.lua; Guide.ArrowIcon reads it)
+	if L.ObjIcons then L.ObjIcons(NQ.ObjIcon) end
 	NQ.DungeonChain = {}   -- dungeon quests and quests whose chain leads to one (kept when the log is full)
 	if L["DungeonChain_" .. f] then L["DungeonChain_" .. f](NQ.DungeonChain) end
 	NQ.Route = {}

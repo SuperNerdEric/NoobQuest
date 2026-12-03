@@ -144,7 +144,7 @@ if PROG:
         L.execute(f'P.prog[{qid}] = P.prog[{qid}] or {{}}; table.insert(P.prog[{qid}], {{text = "{text}", numFulfilled = {have}, numRequired = {need}, finished = {str(have == need).lower()}}})')
 L.execute('HAVE = {}; C_Item.GetItemCount = function(id) return HAVE[id] or 0 end')
 
-order = ['Data/World.lua', 'Data/Quests_H.lua', 'Data/Quests_A.lua', 'Data/Notes.lua', 'Data/Walks.lua', f'Data/Route_H_{race}.lua', f'Data/Route_A_{race}.lua', 'Data.lua', 'Core.lua', 'Travel.lua', 'Router.lua', 'Guide.lua', 'Automation.lua', 'UI.lua']
+order = ['Data/World.lua', 'Data/Quests_H.lua', 'Data/Quests_A.lua', 'Data/Notes.lua', 'Data/ObjIcons.lua', 'Data/Walks.lua', f'Data/Route_H_{race}.lua', f'Data/Route_A_{race}.lua', 'Data.lua', 'Core.lua', 'Travel.lua', 'Router.lua', 'Guide.lua', 'Automation.lua', 'UI.lua']
 t0 = time.time()
 for f in order:
     p = os.path.join(ADDON, f)
@@ -1181,9 +1181,39 @@ G.mode = "live"
 if #cands == 0 then got[#got+1] = "no item-started quest near this level" end
 return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. table.concat(got, "; ")
 ''')
+# the arrow's objective icon: every step of the guide route (and the live plan) gets one, and every objective step's comes from the
+# catalog (data/objective_icons.json), not the fallback for quests it does not know
+_icons = L.execute('''
+local G, STEP, NQ = NoobQuest.Guide, NoobQuest.STEP, NoobQuest
+local ok = { Accept=1, TurnIn=1, Kill=1, Loot=1, Gather=1, Talk=1, Use=1, Explore=1, Escort=1, Cave=1, Corpse=1,
+  Flight=1, Inn=1, Buy=1, Travel=1 }
+local n, miss, count = 0, {}, {}
+local rows = {}
+for _, s in ipairs(NQ.Route) do rows[#rows+1] = s end
+for _, s in ipairs(G.steps) do rows[#rows+1] = s end
+for _, s in ipairs(rows) do
+  local icon = G.IconFor(s)
+  if not ok[icon] then miss[#miss+1] = "bad icon " .. tostring(icon) end
+  n = n + 1; count[icon] = (count[icon] or 0) + 1
+  if s[1] == STEP.OBJ and type(s[17]) ~= "table" then
+    local e = NQ.ObjIcon[s[2]]
+    local note = s[16] ~= 0 and s[16] or nil
+    local from = e and (note and e.n and e.n[note] or not note and e.o and e.o[s[15] or ""])
+    if not from then miss[#miss+1] = s[2] .. (note and (" N" .. note) or (" " .. tostring(s[15]))) end
+  end
+end
+local parts = {}
+for k, v in pairs(count) do parts[#parts+1] = k .. " " .. v end
+table.sort(parts)
+return n .. " steps: " .. table.concat(parts, ", ") .. (#miss > 0 and (" | NOT IN CATALOG: " .. table.concat(miss, "; ")) or "")
+''')
+print('arrow icons:', _icons)
+if 'NOT IN CATALOG' in _icons: sys.exit(1)
+
 print('looted quest items:', _slot)
 if not _slot.startswith('ok'): sys.exit(1)
 _w = NQ.Travel.stats
 _n = sum(_w[k] for k in ('exact', 'anchors', 'snapped', 'network', 'formula')) or 1
 print('baked walks: ' + ', '.join(f"{k} {100 * _w[k] / _n:.0f}%" for k in ('exact', 'anchors', 'snapped', 'network', 'formula'))
       + f' of {_n} distinct walks')
+
