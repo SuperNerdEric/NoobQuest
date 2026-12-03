@@ -410,6 +410,52 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. NQ.Q[id][
 print('steps before the accept:', _pend)
 if not _pend.startswith('ok'): sys.exit(1)
 
+# skipping a quest still in a full log: the route counted on its turn-in to free the slot for the next pickup, so an
+# Abandon step for it goes first (Tooga's Quest skipped at 40/40 left "Accept Dunemaul Dues" -> "quest log full")
+_skipfull = L.execute('''
+local NQ, STEP = NoobQuest, NoobQuest.STEP
+local G = NQ.Guide
+local A, B = 2877, 2878
+local lv = NQ.state.level
+local function row(t, id) return { t, id, 1446, 50, 50, lv, 1, 0, 0, "", 1 } end
+local function list() return { row(STEP.OBJ, A), row(STEP.TURNIN, A), row(STEP.ACCEPT, B), row(STEP.TURNIN, B) } end
+local fails = {}
+P.log[A] = "accepted"; NQ.RefreshLog(A)
+-- room to spare: nothing to abandon
+G.mode = "live"; G.steps = list(); NQ.state.logCount = 30
+G.Skip()
+if G.steps[1] and G.steps[1][1] == STEP.ABANDON then fails[#fails + 1] = "abandon suggested with room in the log" end
+-- full log: the pickup after the skipped turn-in would be one too many
+NQ.char.skipped[A] = nil
+G.steps = list(); NQ.state.logCount = NQ.LOG_CAP
+G.Skip()
+local s = G.steps[1]
+if not (s and s[1] == STEP.ABANDON and s[2] == A and s[10] == "skipped") then fails[#fails + 1] = "no abandon step first"
+elseif not G.Plain(G.Describe(s)):find("needs its quest log slot", 1, true) then fails[#fails + 1] = "text: " .. G.Plain(G.Describe(s)) end
+if not (G.steps[2] and G.steps[2][1] == STEP.ACCEPT and G.steps[2][2] == B) then fails[#fails + 1] = "accept not next" end
+G.Refresh()
+local n = 0
+for _, st in ipairs(G.steps) do if st[1] == STEP.ABANDON then n = n + 1 end end
+if n ~= 1 then fails[#fails + 1] = n .. " abandon steps after a refresh" end
+-- abandoned in game: the step goes
+P.log[A] = nil; NQ.RefreshLog(); NQ.state.logCount = NQ.LOG_CAP - 1; G.Refresh()
+if G.steps[1] and G.steps[1][1] == STEP.ABANDON then fails[#fails + 1] = "abandon step kept after abandoning" end
+-- Skip on the abandon step keeps the quest: not suggested again
+NQ.char.skipped[A] = nil
+P.log[A] = "accepted"; NQ.RefreshLog(A)
+G.steps = list(); NQ.state.logCount = NQ.LOG_CAP
+G.Skip(); G.Skip()
+if G.steps[1] and G.steps[1][1] == STEP.ABANDON then fails[#fails + 1] = "abandon step back after keeping it" end
+if not NQ.char.keepInLog[A] then fails[#fails + 1] = "not marked kept" end
+NQ.char.keepInLog[A] = nil; NQ.char.skipped[A] = nil; NQ.char.skipped[B] = nil
+P.log[A] = nil; NQ.RefreshLog()
+G.ForceReroute()
+for _ = 1, 400 do if not NQ.Router.Busy() then break end runTimers(1) end
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('skip with a full log:', _skipfull)
+if not _skipfull.startswith('ok'): sys.exit(1)
+
 # Escape menu: our button goes under Options/Shop, the buttons below it move down and the menu grows by one row
 # per layout (a second layout must not grow it again)
 _menu = L.execute('''
