@@ -1,5 +1,5 @@
 {
- "_about": "Hand-written sub-steps for quests whose data alone gives vague steps. Each step: text (< 20 words), uiMap, x, y (map %), minutes (work at that spot), haveItem (step done once the bags hold it) and/or objName (done when that client objective is finished). 'replaces' = objective names these steps stand in for. Sources noted per quest. Keys are quest IDs (comma-separated) or a label with 'match': {name, objective} - the notes then attach to every quest (both factions, every variant) with that name and objective. Optional: 'turnin' (text added to the turn-in step), 'accept' (text added to the accept step), 'diesOnPurpose' (completing it means dying: never routed on Hardcore realms; clears the 'unknown objectives' flag the item would otherwise set). Maps without offline bounds (Shen'dralas) are placed in game. Optional per step: target ('A;B' NPC names the clickable verb targets and marks), friendly (true = star instead of skull). Optional 'via': waypoints {text, uiMap, x, y} (a cave entrance far from the spot right above the objective). Each becomes its own 'go' step before the objective: a checkpoint (not quest progress) reached within 15 yards, each after the one before it on that quest's path. Reached waypoints are shared by every quest using the same point and reset once the player is more than 80 yards from every path through them (waypoints, then objective). Both routers travel to the first one and charge the walk through the rest to the objective and back out as work. Optional per step: useItem (item ID; clicking the step's verb uses that item, after targeting 'target' if set). Steps that name the quest's provided item after a use-verb (Use/Throw/Drink/Open/Plant... the Pouch of Tomb Dust) get it automatically; useItem 0 turns that off.",
+ "_about": "Hand-written sub-steps for quests whose data alone gives vague steps. Each step: text (< 20 words), uiMap, x, y (map %), minutes (work at that spot), haveItem (step done once the bags hold it) and/or objName (done when that client objective is finished). 'replaces' = objective names these steps stand in for. Sources noted per quest. Keys are quest IDs (comma-separated) or a label with 'match': {name, objective} - the notes then attach to every quest (both factions, every variant) with that name and objective. Optional: 'turnin' (text added to the turn-in step), 'accept' (text added to the accept step), 'diesOnPurpose' (completing it means dying: never routed on Hardcore realms; clears the 'unknown objectives' flag the item would otherwise set). Maps without offline bounds (Shen'dralas) are placed in game. Optional per step: target ('A;B' NPC names the clickable verb targets and marks), friendly (true = star instead of skull). Optional 'via': waypoints {text, uiMap, x, y} (a cave entrance far from the spot right above the objective). Each becomes its own 'go' step before the objective: a checkpoint (not quest progress) reached within 15 yards, each after the one before it on that quest's path. Reached waypoints are shared by every quest using the same point and reset once the player is more than 80 yards from every path through them (waypoints, then objective). Both routers travel to the first one and charge the walk through the rest to the objective and back out as work. Optional per step: useItem (item ID; clicking the step's verb uses that item, after targeting 'target' if set). Steps that name the quest's provided item after a use-verb (Use/Throw/Drink/Open/Plant... the Pouch of Tomb Dust) get it automatically; useItem 0 turns that off. Optional per step: 'along' {uses, cooldown (s), awayFrom {uiMap, x, y}, yards, place} - the step is using its item `uses` times, `cooldown` seconds apart, anywhere in that zone at least `yards` from awayFrom (outside a town): the router does it while the route is out there anyway (the step's x, y is the spot used when it is not), and the window pins a 'Use <item> <place> (n/N)' line on top while the quest is in the log; needs an item to use and an objName.",
  "1219": {
   "source": "player report 2026-12-02",
   "replaces": [],
@@ -6080,16 +6080,27 @@
   ]
  },
  "97536": {
-  "source": "Wowhead Forever quest 97536 (objective 'Experimental Refuse discarded (5)'; the crate has a 30 s cooldown) and comments: go about 100 yards out of Gadgetzan and drop it at your feet, away from other dumped trash; QuestieDB lists no objective. Spot: open desert east of the walls, toward the Steamwheedle Port road",
+  "source": "Wowhead Forever quest 97536 (objective 'Experimental Refuse discarded (5)'; the crate has a 30 s cooldown) and comments: go about 100 yards out of Gadgetzan and drop it at your feet, away from other dumped trash; QuestieDB lists no objective. Spot: open desert east of the walls, toward the Steamwheedle Port road. Done along the way: town centre about 51.6,28.6 (the walls reach ~140 yd out), so 'outside' = 220+ yd from it; the spot (55.5,28.0) is only used when the route goes nowhere else out in Tanaris",
   "replaces": [],
   "steps": [
    {
     "text": "Leave Gadgetzan and use the Crate of Radioactive Refuse 5 times.",
     "uiMap": 1446,
-    "x": 55.0,
+    "x": 55.5,
     "y": 28.0,
     "minutes": 2.5,
-    "objName": "Experimental Refuse discarded"
+    "objName": "Experimental Refuse discarded",
+    "along": {
+     "uses": 5,
+     "cooldown": 30,
+     "awayFrom": {
+      "uiMap": 1446,
+      "x": 51.6,
+      "y": 28.6
+     },
+     "yards": 220,
+     "place": "outside Gadgetzan"
+    }
    }
   ]
  }

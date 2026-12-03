@@ -343,6 +343,67 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('use-item steps:', _use)
 if not _use.startswith('ok'): sys.exit(1)
 
+# items used along the way (Gnomish Garbage: drop the Crate of Radioactive Refuse 5 times, 30 s apart, out of
+# Gadgetzan). Router: no stop of its own when the route is out in Tanaris anyway, the old spot and waits when not.
+# Window: a pinned line on top - greyed in town / on cooldown, a click uses the crate when ready, gone when done.
+_along = L.execute('''
+local NQ = NoobQuest
+local R, G, UI = NQ.Router, NQ.Guide, NQ.UI
+local fails = {}
+local ns = NQ.Notes[97536] and NQ.Notes[97536].steps[1]
+if not (ns and ns[15]) then return "no along note for 97536" end
+local town = { 1, -7112, -3828, 1446, 52.3, 26.89 }    -- Jhordy Lapforge, inside Gadgetzan
+local out = { 1, -7191, -4600, 1446, 63.6, 29.6 }      -- open desert ~800 yd east (toward Steamwheedle Port)
+local function stops()
+	local p = { ns[2], ns[3], ns[4], ns[5], ns[6], ns[7], ns[8], 0, 0, "", "", ns[10] }
+	local s = R.AlongStop({ "obj", 97536, R.W(p), ns[8], p, note = 1 }, 97536, ns)
+	return { { "accept", 97536, town, 5 }, s, { "turnin", 97536, town, 5 } }
+end
+local function find(r) for _, st in ipairs(r) do if st[1] == "obj" and st[2] == 97536 then return st end end end
+-- 1) the route already goes out into Tanaris: done there, only the uses (the leg back covers the cooldowns)
+local r1 = R.InsertStops({ { "obj", 1, out, 60 }, { "obj", 2, town, 60 } }, stops(), town, 1)
+local a = r1 and find(r1)
+if not (a and a.alongAt) then fails[#fails+1] = "not placed along the way"
+elseif a[4] > 60 then fails[#fails+1] = "along work " .. a[4] .. " s" end
+-- 2) the route stays in town: the old spot, waiting out the cooldowns there
+local r2 = R.InsertStops({ { "obj", 2, town, 60 } }, stops(), town, 1)
+local b = r2 and find(r2)
+if not b or b.alongAt then fails[#fails+1] = "town-only route used along"
+elseif b[4] < 120 then fails[#fails+1] = "fallback work " .. b[4] .. " s" end
+-- 3) the pinned line, never a step of its own
+local ok, steps = pcall(R.ToSteps, r1, { pos = town, level = 45, completed = {}, log = {}, logDone = {}, logCount = 0 })
+if not ok then fails[#fails+1] = "ToSteps: " .. tostring(steps)
+else for _, s in ipairs(steps) do if s[1] == NQ.STEP.OBJ and s[2] == 97536 then fails[#fails+1] = "along stop got a step" end end end
+local st, saved = NQ.state, { NQ.state.pos, C_Container.GetItemCooldown }
+st.log[97536] = true
+st.progress = st.progress or {}
+st.progress[97536] = { { low = "experimental refuse discarded: 2/5", text = "Experimental Refuse discarded: 2/5", have = 2, need = 5, finished = false } }
+local function line() UI.Update(); return NoobQuestStepButton1, (NoobQuestStepButton1.rest.text or "") end
+st.pos = town
+local btn, txt = line()
+if not txt:find("leave town first", 1, true) then fails[#fails+1] = "in town: " .. txt end
+if (btn.attr or {}).type ~= nil then fails[#fails+1] = "in town but clickable" end
+st.pos = out
+btn, txt = line()
+if not (txt:find("(2/5)", 1, true) and txt:find("outside Gadgetzan", 1, true)) then fails[#fails+1] = "ready text: " .. txt end
+if (btn.attr or {}).macrotext ~= "/use item:278194" then fails[#fails+1] = "ready click: " .. tostring((btn.attr or {}).macrotext) end
+C_Container.GetItemCooldown = function() return GetTime() - 10, 30, 1 end
+btn, txt = line()
+if not txt:find("ready in 20 s", 1, true) then fails[#fails+1] = "cooldown: " .. txt end
+C_Container.GetItemCooldown = saved[2]
+st.pos = { 1, -7191, -4600, 1440, 50, 50 }   -- another zone: no line
+if #G.AlongLines() ~= 0 then fails[#fails+1] = "line outside the zone" end
+st.pos = out
+st.progress[97536][1].have, st.progress[97536][1].finished = 5, true
+if #G.AlongLines() ~= 0 then fails[#fails+1] = "line after 5/5" end
+st.log[97536], st.progress[97536], st.pos = nil, nil, saved[1]
+NQ.char.noteDone["97536:1"] = nil
+UI.Update()
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | along %.0f s, at the spot %.0f s", a and a[4] or -1, b and b[4] or -1)
+''')
+print('along-the-way items:', _along)
+if not _along.startswith('ok'): sys.exit(1)
+
 # collapsed quest log header: its quests are missing from the listing but still in the log - their objectives
 # must not count as done (Skulk Rock Clean-up showed only "Turn in" while the kills were 0/10)
 _col = L.execute('''

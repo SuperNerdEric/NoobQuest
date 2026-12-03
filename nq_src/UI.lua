@@ -309,6 +309,14 @@ function UI.Update()
 		UI.SetLine(1, nil, string.format("|cffffd100%s - recalculating... %d%%|r", G.replanWhy or "Updating the route",
 			math.floor(((P and P[2]) or 0) * 100)) .. (NQ.Router.stage and ("  [" .. NQ.Router.stage .. "]") or ""))
 	end
+	-- pinned: items to use along the way (crates to drop out of town ...) while their quest is open; the click uses the
+	-- item, greyed with the reason while it cannot be used. The steps below (and the arrow) keep to the route.
+	for _, a in ipairs(G.AlongLines and G.AlongLines() or {}) do
+		if top >= #lines - 1 then break end
+		top = top + 1
+		UI.SetLine(top, a.step, a.ready and a.text or ("|cff888888" .. G.Plain(a.text) .. " - " .. a.why .. "|r"),
+			"Use", nil, false, not a.ready)
+	end
 	UI.firstStep = top + 1
 	local n = math.min(#lines, NQ.db.maxSteps) - top
 	local shown, seenObj, k = {}, {}, 1
@@ -332,17 +340,20 @@ function UI.Update()
 			UI.SetLine(i + top, nil, nil)
 		end
 	end
-	if not G.steps[1] then UI.SetLine(1, nil, NQ.Router.Busy() and "Planning your route..." or "No step yet - press Re-route") end
+	if not G.steps[1] then UI.SetLine(UI.firstStep, nil, NQ.Router.Busy() and "Planning your route..." or "No step yet - press Re-route") end
 end
 
 -- one line: verb (a link-coloured secure button when there is an NPC to target) + rest of the text
 local LINK, PLAIN = "|cff66bbff", "|cffffffff"
-function UI.SetLine(i, s, rest, verb, who, hostile)
+local GREY = "|cff888888"
+-- off: shown but not clickable (a pinned item that cannot be used right now)
+function UI.SetLine(i, s, rest, verb, who, hostile, off)
 	local b = lines[i]
 	local prefix = (i == (UI.firstStep or 1) and "> " or "")   -- the current step (below the re-plan line if shown)
 	local useID, useName = NQ.Guide.UseItem(s)
+	if off then s, who, useID = nil, nil, nil end
 	local clickable = who or useID or (s and s[1] == NQ.STEP.ACCEPT and s[22] and s[22] ~= 0) or (s and NQ.Guide.ObjectSpots(s))
-	b.verb:SetText(verb and (prefix .. (clickable and LINK or PLAIN) .. verb .. "|r") or prefix)
+	b.verb:SetText(verb and (prefix .. (off and GREY or clickable and LINK or PLAIN) .. verb .. "|r") or prefix)
 	b.rest:SetText(rest or "")
 	if InCombatLockdown() then layoutPending = true; return end   -- secure button: size and macro after combat
 	local w = verb and (b.verb:GetStringWidth() + 2) or (prefix ~= "" and b.verb:GetStringWidth() or 1)

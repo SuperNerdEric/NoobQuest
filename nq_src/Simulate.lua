@@ -302,6 +302,11 @@ function S.Build(opts)
 				if state.level >= toLevel then break end
 				local t = row[1]
 				if KIND[t] then
+					-- stops done along the way have no step row (the window pins a line): do them where they fall
+					while route and route[si] and route[si].alongAt do
+						if not (turned >= S.COMMIT) then walk(route[si]) end
+						si = si + 1
+					end
 					local stop = route and route[si]
 					si = si + 1
 					if not stop then break end
