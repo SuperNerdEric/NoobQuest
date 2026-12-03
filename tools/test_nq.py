@@ -731,6 +731,22 @@ else
   if not (said[#said] or ""):find("un-skipped", 1, true) then fails[#fails + 1] = "no un-skip line: " .. tostring(said[#said]) end
   if not NQ.Router.Busy() then fails[#fails + 1] = "no re-plan after un-skipping" end
 end
+-- Clear all skips: every listed quest unchecked, all un-skipped when the page is left
+for _ = 1, 400 do if not NQ.Router.Busy() then break end runTimers(1) end
+NQ.char.skipped[A] = "player"; NQ.char.skipped[2879] = "closed"
+UI.ShowSettings(); NoobQuestSettings.scripts.OnShow(NoobQuestSettings)
+local m = UI.ShowSkipped()
+local clr = UI.SkippedClearButton()
+if not (clr and clr.shown) then fails[#fails + 1] = "no Clear all skips button" else
+  clr.scripts.OnClick(clr)
+  for i = 1, m do if UI.SkippedRow(i).box.on then fails[#fails + 1] = "row " .. i .. " still checked after Clear all" end end
+  if not NQ.char.skipped[A] then fails[#fails + 1] = "cleared before leaving the page" end
+  NoobQuestSettings.scripts.OnHide(NoobQuestSettings)
+  if next(NQ.char.skipped) then fails[#fails + 1] = "skips left after Clear all" end
+  UI.ShowSettings(); NoobQuestSettings.scripts.OnShow(NoobQuestSettings)
+  if UI.ShowSkipped() ~= 0 or clr.shown then fails[#fails + 1] = "empty page still lists quests or shows Clear all" end
+  NoobQuestSettings.scripts.OnHide(NoobQuestSettings)
+end
 NQ.Print = print0
 for _ = 1, 400 do if not NQ.Router.Busy() then break end runTimers(1) end
 NQ.char.skipped = saved
