@@ -5,6 +5,7 @@ format). No routing logic lives here. Then python -I build_nq.py packs them into
 
 Usage: python -I build_routes.py [--lns 30] [--jobs N] [--only Orc,Human] [--no-dungeons | --dungeons-only] [--to 60]
        [--suffix _try] [--debug]   (--suffix writes experiment files build_nq.py ignores; --debug prints the router's [route] lines)
+       [--variant NAME]   (a planner variant as tools/bench_router.py names them, e.g. wK+warm+minVs57: test builds only)
 """
 import json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -55,16 +56,20 @@ def sources(fac):
 
 
 def build(job):
-    fac, race, dungeons, lns, to, debug, code = job
+    fac, race, dungeons, lns, to, debug, code, var = job
     from lupa import luajit21
     L = luajit21.LuaRuntime(unpack_returned_tuples=True)
     L.execute(STUBS)
     for c in code: L.execute(c)
+    if var:   # a planner variant (tools/bench_router.py): its Lua, R.X switches; its settings go in opts.db
+        for c in var['lua']: L.execute(c)
+        X = L.eval('NoobQuest.Router.X')
+        for k, v in var['x'].items(): X[k] = v
     tag = f"{race}{'_D' if dungeons else ''}"
     logs = []
     opts = L.table_from({'faction': 'Horde' if fac == 'H' else 'Alliance', 'race': race, 'dungeons': dungeons, 'lns': lns,
                          'toLevel': to, 'seed': sum(map(ord, tag)), 'debug': debug,
-                         'log': lambda m: logs.append(m)})
+                         'log': lambda m: logs.append(m), **({'db': L.table_from(var['db'])} if var and var['db'] else {})})
     if debug: L.globals().print = lambda *a: print(tag, *a, flush=True)
     t0 = time.time()
     rows, summary = L.eval('NoobQuest.Sim.Build')(opts)
@@ -89,10 +94,15 @@ def main():
     lns, jobs_n, to = int(opt('--lns', 30)), int(opt('--jobs', os.cpu_count() or 4)), float(opt('--to', 60))
     only = [x for x in opt('--only', '').split(',') if x]
     suffix, debug = opt('--suffix', ''), '--debug' in args
+    var = None
+    if opt('--variant', ''):
+        sys.path.insert(0, HERE)
+        import bench_router
+        var = bench_router.variant(opt('--variant', ''))
     variants = [False] if '--no-dungeons' in args else [True] if '--dungeons-only' in args else [False, True]
     # dungeon routes plan two alternatives per window: start them first so they do not finish last
     code = {f: sources(f) for f in ('H', 'A')}
-    jobs = [(f, r, d, lns, to, debug, code[f]) for d in reversed(variants) for f, r in RACES if not only or r in only]
+    jobs = [(f, r, d, lns, to, debug, code[f], var) for d in reversed(variants) for f, r in RACES if not only or r in only]
     print(f'{len(jobs)} routes, {jobs_n} at a time, ruin-and-recreate {lns} per plan', flush=True)
     t0, failed = time.time(), False
     with ProcessPoolExecutor(jobs_n) as ex:
