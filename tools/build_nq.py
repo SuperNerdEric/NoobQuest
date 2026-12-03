@@ -380,10 +380,24 @@ def write_notes():
             assert len(st['text'].split()) < 20, ('note step text must stay under 20 words', st['text'])
             ui = use_item(st['text'], q, st.get('useItem'))
             assert not st.get('useItem') or ui[1], ('useItem not in data/items.json', key, st['useItem'])
-            steps.append([st['text'], st['uiMap'], st['x'], st['y'], z['continent'], round(wx), round(wy),
-                          round(st.get('minutes', 1) * 60), st.get('haveItem') or 0, st.get('objName') or '',
-                          st.get('target') or '', 0 if st.get('friendly') else 1,   # [11] NPC(s) to target, [12] hostile
-                          *ui])   # [13], [14]: item the step uses (the verb click uses it), its name
+            row = [st['text'], st['uiMap'], st['x'], st['y'], z['continent'], round(wx), round(wy),
+                   round(st.get('minutes', 1) * 60), st.get('haveItem') or 0, st.get('objName') or '',
+                   st.get('target') or '', 0 if st.get('friendly') else 1,   # [11] NPC(s) to target, [12] hostile
+                   *ui]   # [13], [14]: item the step uses (the verb click uses it), its name
+            al = st.get('along')
+            if al:
+                # [15] done along the way: use the item `uses` times, `cooldown` s apart, anywhere in zone `awayFrom.uiMap`
+                # at least `yards` from awayFrom (a town): {uses, cooldown, uiMap, continent, worldX, worldY, yards, place}.
+                # The router does it while the route is out there anyway (the step's own x, y: the spot if not);
+                # the window pins a line for it while the quest is in the log
+                assert ui[0] and st.get('objName'), ('along steps need an item to use and an objName', key)
+                az, ax, ay = note_world(al['awayFrom'])
+                fx, fy = round(wx), round(wy)
+                assert z['continent'] == az['continent'] and math.hypot(fx - ax, fy - ay) > al['yards'], \
+                    ('along fallback spot must lie outside the town radius', key)
+                row.append([al['uses'], al['cooldown'], al['awayFrom']['uiMap'], az['continent'], round(ax), round(ay),
+                            al['yards'], al.get('place') or ''])
+            steps.append(row)
         # 'via': waypoints walked to, in order, before the quest's objectives (cave entrances the arrow would miss):
         # {text, uiMap, x, y, continent, worldX, worldY}; each is done once the player stands within a few yards of it
         via = []

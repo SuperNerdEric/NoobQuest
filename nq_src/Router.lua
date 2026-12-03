@@ -367,6 +367,30 @@ local function viaStop(id, p, work)
 	return via.pts[k], work + 2 * yd * VIA_PATH / VIA_RUN
 end
 
+-- note steps done along the way (Data/Notes.lua step[15] 'along' = {uses, cooldown, uiMap, continent, worldX, worldY,
+-- yards, place}): use the item `uses` times, `cooldown` s apart, anywhere in that zone at least `yards` from the town
+-- point. Insertion also tries every position right after a stop already out there: no walk (the player is there
+-- anyway), work = the uses plus the cooldown waits the next leg does not cover. Otherwise the step's own spot, waiting
+-- out every cooldown there. stop.along = {usesLeft, cooldown, uiMap, continent, worldX, worldY, yards}
+local ALONG_CAST = 3   -- seconds per use (cast, loot / drop animation)
+function R.AlongStop(s, id, st)
+	local a = st[15]
+	local _, _, o = NQ.ObjProgress(id, st[10])
+	local left = max(1, a[1] - (o and o.have or 0))
+	s.along = { left, a[2], a[3], a[4], a[5], a[6], a[7] }
+	s[4] = s[4] - st[8] + left * ALONG_CAST + (left - 1) * a[2]   -- at the spot: every use, every wait
+	return s
+end
+-- is world point p out in the stop's area (the zone, away from the town)?
+function R.AlongIn(a, p)
+	if not p or p[1] ~= a[4] or (p[4] and p[4] ~= a[3]) then return false end
+	return sqrt((p[2] - a[5]) ^ 2 + (p[3] - a[6]) ^ 2) >= a[7]
+end
+-- work when done from a stop already in the area, with `leg` seconds of travel after it (cooldowns run meanwhile)
+function R.AlongWork(a, leg)
+	return a[1] * ALONG_CAST + max(0, (a[1] - 1) * a[2] - (leg or 0))
+end
+
 local function objStops(id, q, ref, out)
 	local objs = q[F.OBJ] or {}
 	local per = (q[F.WORK] or 60) / max(1, #objs)
@@ -384,7 +408,9 @@ local function objStops(id, q, ref, out)
 			if not NQ.char.noteDone[id .. ":" .. k] then
 				local p = { st[2], st[3], st[4], st[5], st[6], st[7], st[8], 0, 0, "", "", st[10] }
 				local tp, work = viaStop(id, p, st[8])
-				out[#out + 1] = { "obj", id, tp, work, p, note = k }
+				local s = { "obj", id, tp, work, p, note = k }
+				if st[15] then R.AlongStop(s, id, st) end
+				out[#out + 1] = s
 			end
 		end
 	end
@@ -573,9 +599,31 @@ local function insertStops(route, stops, pos, lo0, hi0)
 				end
 			end
 		end
+		-- done along the way: right after any stop already out in the area, no walk; only the uses and the cooldown
+		-- waits the next leg does not cover
+		local alongAt
+		if sp.along then
+			for i = lo, #r + 1 do
+				if not (hi and i > hi) and not (r[i] and r[i].glued) then
+					local prev = i > 1 and r[i - 1][3] or pos
+					if R.AlongIn(sp.along, prev) then
+						local nxt = r[i] and r[i][3]
+						local v = i >= mountAt and spd(NQ.Travel.MOUNT_LEVEL) or nil
+						local c = R.AlongWork(sp.along, nxt and Seconds(prev, nxt, v) or 0)
+						tick()
+						if not bestC or c < bestC then bestI, bestC, bestP, bestW, alongAt = i, c, nil, nil, prev end
+					end
+				end
+			end
+		end
 		if not bestI or bestC >= huge then return nil end
 		local st = sp
 		if sp.alts then st = { sp[1], sp[2], W(bestP), sp[4], bestP } end
+		if alongAt then
+			st = {}
+			for k, v in pairs(sp) do st[k] = v end
+			st[3], st[4], st.alongAt = alongAt, bestC, true   -- where the player already is; shown as the pinned line only
+		end
 		if bestW then
 			st = {}
 			for k, v in pairs(sp) do st[k] = v end
@@ -591,6 +639,7 @@ local function insertStops(route, stops, pos, lo0, hi0)
 	end
 	return r, add, first, lo - 1
 end
+R.InsertStops = insertStops
 
 -- walking in and out past dangerous monsters (within 250 yd of the quest's spots): extra seconds at level L.
 -- Normal monsters 3+ levels above us and elites from 3 below us up cost seconds each (detours, pulls), capped per quest.
@@ -741,8 +790,9 @@ local function improve(route, pos, ok)
 			local st = route[i]
 			-- dungeon runs and the stops of dungeon quests keep the order insertion gave them; so do both stops of a
 			-- shared-kill pair (moving either one would cost the discount the plan was built on)
+			-- a stop done along the way belongs where the route is out in its area (its point is the stop before it)
 			local fixed = st[1] == "dungeon" or (NQ.Q[st[2]] and R.DungeonOf(NQ.Q[st[2]]))
-				or st.glued or (route[i + 1] and route[i + 1].glued)
+				or st.glued or (route[i + 1] and route[i + 1].glued) or st.alongAt
 			local prev = i > 1 and route[i - 1][3] or pos
 			local nxt = route[i + 1] and route[i + 1][3]
 			local gain = leg(prev, st[3]) + leg(st[3], nxt) - leg(prev, nxt)
@@ -2023,7 +2073,8 @@ function R.ToSteps(route, state)
 		end
 		row[23] = clock[i] and clock[i][1] / 60   -- [23] minutes from now to the end of this stop (as planned)
 		row[24] = clock[i] and clock[i][3]        -- [24] projected level after this stop
-		steps[#steps + 1] = row
+		-- done along the way: no step of its own (the arrow keeps to the route); the window pins a line for it instead
+		if not st.alongAt then steps[#steps + 1] = row end
 	end
 	-- flight paths: the first time the route comes within FP_RADIUS yards of an own-faction (or neutral) flight master
 	-- we do not know, pick it up there (the guide builder walks these too)

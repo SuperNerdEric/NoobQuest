@@ -79,6 +79,42 @@ function G.UseItem(s)
 	end
 end
 
+-- note steps done along the way (Data/Notes.lua step[15]: use an item N times, a cooldown apart, out in an area): one
+-- pinned line each while its quest is in the log, the step is not done and the player is in that zone. The route does
+-- not stop for it (Router: stop.alongAt), so the line never takes the arrow. Each entry:
+-- {step = a pseudo step for the window (UseItem finds the item), text, ready (true / false), why}
+function G.AlongLines()
+	local out, st, pos = {}, NQ.state, NQ.state.pos
+	for id in pairs(st.log or {}) do
+		local note = NQ.Notes[id]
+		if note and not st.logDone[id] and not st.completed[id] then
+			for k, ns in ipairs(note.steps) do
+				local a = ns[15]
+				if a and not NQ.Router.NoteStepDone(id, k, ns) and pos and pos[4] == a[3] then
+					local _, _, o = NQ.ObjProgress(id, ns[10])
+					local have = o and o.have or 0
+					local text = "|cffffff00" .. (ns[14] ~= "" and ns[14] or "the quest item") .. "|r " .. a[8]
+						.. " (" .. have .. "/" .. a[1] .. ")"
+					local why
+					if pos[1] == a[4] and math.sqrt((pos[2] - a[5]) ^ 2 + (pos[3] - a[6]) ^ 2) < a[7] then
+						why = "leave town first"
+					else
+						local start, dur = 0, 0
+						if C_Container and C_Container.GetItemCooldown then start, dur = C_Container.GetItemCooldown(ns[13]) end
+						local left = (start or 0) > 0 and (dur or 0) > 0 and (start + dur - GetTime()) or 0
+						if left > 0.5 then why = "ready in " .. math.ceil(left) .. " s" end
+					end
+					local s = { STEP.OBJ, id, ns[2], ns[3], ns[4], st.level, ns[5], ns[6], ns[7], "", 0, 0, 0, "", ns[10] }
+					s[16] = k
+					out[#out + 1] = { step = s, text = text, ready = not why, why = why }
+				end
+			end
+		end
+	end
+	table.sort(out, function(x, y) return x.step[2] < y.step[2] end)
+	return out
+end
+
 -- point the arrow at the nearest spawn of the step's object
 function G.NavigateNearest(s)
 	local spots, name = G.ObjectSpots(s)
