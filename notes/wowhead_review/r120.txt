@@ -1,0 +1,50 @@
+# Batch 120 reviewed: 37 quests
+Q 92873 | Wowhead Forever quest 92873 comments (Poms, Jemikwa)
+S @Desolace 68.4,84.6 2 | Use the staff, then kill both raised skeletons | t=Nascent Undead Ravager | obj=Well Cursed Bone | use=254870
+
+Q 93058 | Wowhead Forever quest 93058 comments (caphunt)
+S 49.3,34.0 4 | Free 5 Gelkis Captives | t=Gelkis Captive | obj=Gelkis Captive | f
+# note: objective reads "rescued", so captives are friendly to Gelkis; unsure whether it is a click or a kill
+
+Q 93062 | Wowhead Forever quest 93062 comments (Corvinhead)
+S 45.6,32.0 6 | Click skeleton hands to dispel 8 failed summons, Valley of Bones. | use=258661
+
+Q 93122 | Wowhead Forever quest 93122 comments (Charminn)
+# note: data puts the Outcast Hideaway objective on Mordent's spot (35.04,46.62); the comment places it near 29,71
+S 29,71 2 | Investigate the Outcast Hideaway tent | obj=Investigate the Outcast Hideaway | f
+S 60,54 2 | Investigate the Magram Front tent | f
+
+Q 93125 | Wowhead Forever quest 93125 comments (Borbolda, Robotusch, Holt59, DisgruntledUser)
+S 34.1,77.9 6 | Escort Rokren out, killing necromancer ambushes on the way | t=Rokren | f
+E
+# note: needs Checking Things Out (93122) done first; Rokren sprints along the lake and ambushes spawn three times
+
+Q 93341 | Wowhead Forever quest 93341 comments (lifted)
+H #1 | Blue brazier inside stone building
+
+Q 93606 | Wowhead Forever quest 93606 comments (hbivnm)
+S 67.2,60.8 4 | Collect 5 Vibrant Flowers in the Forlorn Gardens.
+S 67.2,60.8 0.5 | Combine the flowers into a Benevolent Bouquet. | item=260244 | use=260245
+
+Q 96018 | Wowhead Forever quest 96018 comments (Jahikoi, iriecolorado, Sevenfm)
+S 46.1,78.1 2 | Grab the Mana Sieve on the temple's top floor.
+S 43.0,40.0 5 | Stand in arcane orb blasts for 8 mana crystals.
+S 43.0,35.0 1 | Empower the western pylon. | use=271882
+S 73.0,24.0 1 | Empower the eastern pylon. | use=271882
+
+Q 96060 | Wowhead Forever quest 96060 comments (Autlos, Murre95)
+S 44.3,55.0 6 | Weaken 8 beasts below 25%, then use Phantasmal Blade. | t=Prowler;Bear;Blind Screecher | use=271992
+
+Q 99257 | Wowhead Forever quest 99257 comments (Skywardlulz)
+E no
+
+Q 99258 | Wowhead Forever quest 99258 comments (Korvid7, Antaeus93)
+U #1 | 286648
+H #1 | Lure it to temple guards
+
+Q 1126 | Wowhead Forever quest 1126 comments (4629, guargumon, musclemonkeh)
+S 60.4,52.6 2 | Open the pod on top of the tower | obj=Silithid Goo
+S 60.2,52.5 3 | Kill one Ambusher, loot the object, then jump off | t=Hive'Ashi Ambusher | obj=Encrusted Silithid Object
+# note: the Silithid Goo count of 9999999 is junk; only the Encrusted Silithid Object (dropped by an Ambusher after opening the pod) completes the quest
+
+# DONE

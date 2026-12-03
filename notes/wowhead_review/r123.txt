@@ -1,0 +1,24 @@
+# Batch 123 reviewed: 23 quests
+Q 422 | Wowhead Forever quest 422 comments (2993, Thottbot, Allakhazam)
+H #1 | Upstairs in the farmhouse, back room
+
+Q 424 | Wowhead Forever quest 424 comments (Dalka, 17907, Thottbot)
+V 56,45 | Enter the mine | for=obj
+R 60
+
+Q 430 | Wowhead Forever quest 430 comments (39479, Thottbot, Allakhazam)
+T Upstairs in the house
+
+Q 435 | Wowhead Forever quest 435 comments (Jaunter, Allakhazam)
+E
+
+Q 442 | Wowhead Forever quest 442 comments (5365, Thottbot)
+H #1 | Second floor of the castle
+
+Q 444 | Wowhead Forever quest 444 comments (Thottbot, Allakhazam)
+T Top of the green stairs
+
+Q 446 | Wowhead Forever quest 446 comments (Thottbot)
+A Top of the green stairs
+# note: Bethor's Potion (Q 446 reward) removes Thule's hex in Q 442; no item ID in the packet, so no use step.
+# DONE

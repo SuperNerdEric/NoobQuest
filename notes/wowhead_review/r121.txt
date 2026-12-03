@@ -1,0 +1,43 @@
+# Batch 121 reviewed: 21 quests
+Q 8279 | Wowhead Forever quest 8279 comments (Thottbot)
+V 66.0,70.0 | Enter Ortell's cave | for=accept;turnin
+
+Q 8282 | Wowhead Forever quest 8282 comments (Thottbot)
+V 41.0,91.0 | Take the ramp up the mountain | for=obj
+
+Q 8283 | Wowhead Forever quest 8283 comments (Thottbot, Allakhazam)
+V 41.0,91.0 | Take the path up the mountain | for=obj
+T Top of the watchtower
+
+Q 8285 | Wowhead Forever quest 8285 comments (Thottbot)
+V 66.0,70.0 | Enter Ortell's cave | for=turnin
+
+Q 8286 | Wowhead Forever quest 8286 comments (Allakhazam)
+S @Tanaris 64.5,49.9 | Walk up to Anachronos, do not attack | t=Anachronos | obj=Anachronos | f
+S @Tanaris 64.5,49.9 | Stand in front of him until discovered | obj=Discover the Brood of Nozdormu. | f
+# note: the data has a kill objective for Anachronos, but it is an explore quest; just stand at the spot.
+
+Q 8287 | Wowhead Forever quest 8287 comments (Allakhazam)
+V 66.0,70.0 | Enter Ortell's cave | for=accept
+T Back of the main building
+
+Q 8304 | Wowhead Forever quest 8304 comments (tokelazor, Thottbot)
+S 40.8,88.9 | Talk to Frankal Stonebridge | t=Frankal Stonebridge | obj=Frankal Stonebridge | f
+S 41.3,88.5 | Talk to Rutgar Glyphshaper | t=Rutgar Glyphshaper | obj=Rutgar Glyphshaper | f
+# note: both are friendly dwarves to talk to, not to kill; click through the whole conversation.
+
+Q 8306 | Wowhead Forever quest 8306 comments (Thottbot, Allakhazam)
+V 55.0,87.0 | Enter the Hive'Regal tunnel | for=S1
+S 51.8,99.4 | Kill Mistress Natalia Mar'alith | t=Mistress Natalia Mar'alith | obj=Mistress Natalia Mar'alith
+R 150
+
+Q 8309 | Wowhead Forever quest 8309 comments (Thottbot, Allakhazam)
+V 48.0,25.0 | Enter the Hive'Ashi tunnel | for=#1
+V 27.0,65.0 | Enter the Hive'Zora tunnel | for=#2
+V 55.0,87.0 | Enter the Hive'Regal tunnel | for=S1
+U #1 | 20453
+U #2 | 20453
+S 52.0,99.5 | Use the kit on the Hive'Regal crystal | use=20453 | obj=Hive'Regal Rubbing
+R 150
+
+# DONE

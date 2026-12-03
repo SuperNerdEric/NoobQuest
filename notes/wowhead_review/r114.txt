@@ -1,0 +1,49 @@
+# Batch 114 reviewed: 65 quests
+# note: 93971 Farholde Scouting Report item (263930) drops from a level 45 elite patrolling the south road from the central crossroads to Farholde Keep (npc 257079); the packet has no coordinate for it
+Q 94481 | Wowhead Forever quest 94481 comments (awhelchel, galadon)
+U #1 | 265066
+Q 94533 | Wowhead Forever quest 94533 comments (Nomadina); cave entrance from quest 94679 comment (dreamgarden)
+V 16.71,72.48 | Enter Snargl's cave | for=#1
+R 40
+Q 94679 | Wowhead Forever quest 94679 comments (dreamgarden, bakchoybob)
+V 16.71,72.48 | Enter Snargl's cave | for=#1
+R 40
+Q 94556 | Wowhead Forever quest 94556 comments (Zwyk, erre94, holdingpp)
+E
+Q 94617 | Wowhead Forever quest 94617 comments (sersch1988, dirtyscarab)
+H #1 | Sootfur is inside the cave
+Q 94618 | Wowhead Forever quest 94618 comments (Ryack, Syphex)
+E
+Q 94727 | Wowhead Forever quest 94727 comments (meeaboo, doBRoDuSHKo, nerdfighter, RomainRD)
+V 50.0,46.0 | Take the cellar stairs down | for=#1
+R 40
+H #1 | Attack Clubtoe, then talk to him
+Q 94748 | Wowhead Forever quest 94748 comments (Blackford, DoctorJohnMD)
+U #1 | 265821
+H #1 | Open cages with Twilight Key
+Q 94829 | Wowhead Forever quest 94829 comments (Bairead, capangel, GibbleFenwick, Zenawi)
+S 43.1,46.2 5 | Kill Twilight Raiders for 5 Farmers' Mementos. | t=Twilight Raider | item=266148
+S 48.4,43.8 2 | Use mementos on Loose Soil in the west graveyard. | use=266148
+Q 94843 | Wowhead Forever quest 94843 comments (LapisVR, deffar); item from packet
+S 38.0,63.0 4 | Plant 5 saplings on Loamy Soil mounds up the hill. | use=266161
+Q 94857 | Wowhead Forever quest 94857 comments (promaori)
+T Hurley is on the wagon's back
+Q 94861 | Wowhead Forever quest 94861 comments (Murre95, CottonAndy)
+S 46.1,71.0 2 | Follow Hurley to Curly. | f
+S 46.1,71.0 2 | Kill the Hungry Crocolisks while Hurley frees Curly. | t=Hungry Crocolisk
+E
+Q 94879 | Wowhead Forever quest 94879 comments (CritchicEmma)
+H #1 | On crates inside ruined houses
+Q 94884 | Wowhead Forever quest 94884 comments (Crakjack); entrance also in quest 94727 comments
+V 50.0,46.0 | Take the cellar stairs down | for=accept
+R 40
+Q 94888 | Wowhead Forever quest 94888 comments (capangel, hiderplo)
+S 25.5,42.0 4 | Kill Twilight Champions for cage keys. | t=Twilight Champion | item=265821
+S 29.24,45.37 5 | Free scouts from the cage here; it refills every 60s. | use=265821
+Q 94907 | Wowhead Forever quest 94907 comments (muzza263, capangel, ScrubExpress)
+U #1 | 268646
+H #1 | Top of tower: click portal
+Q 94927 | Wowhead Forever quest 94927 comments (best4bond, xoqt, Murre95)
+S 67.0,31.0 10 | Escort Dunston out of Bolder'ok.
+E
+# DONE

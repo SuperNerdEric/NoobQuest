@@ -1,0 +1,17 @@
+# Batch 125 reviewed: 29 quests
+Q 91920 | Wowhead Forever quest 91920 comments (Lopahl, Melandroso; map pins show Vile Fin murlocs at Lake Lordamere, data wrongly points to Westfall)
+S @Silverpine Forest 56.2,28 | Kill Vile Fin murlocs for 3 Murloc Eyes | t=Vile Fin Shredder;Vile Fin Tidehunter;Vile Fin Oracle;Vile Fin Lakestalker;Vile Fin Shorecreeper;Vile Fin Tidecaller | item=730 | obj=Murloc Eye
+# note: needs the quest Return to Quinn (from the Sepulcher) done first. Eyes drop 2 at a time; turn-in only works once 3 are in the bags.
+Q 95883 | Wowhead Forever quest 95883 comments (123user; cave entrance from quest 95884 comments Griffonrook)
+V 60.4,74.8 | Enter Beren's Peril cave | for=accept;obj;turnin
+R 60
+Q 95884 | Wowhead Forever quest 95884 comments (aminking, Griffonrook)
+V 60.4,74.8 | Enter Beren's Peril cave | for=obj;turnin
+R 60
+Q 95885 | Wowhead Forever quest 95885 comments (123user, badfreddyboy)
+U #2 | 210713
+V 60.4,74.8 | Enter Beren's Peril cave | for=accept;obj;turnin
+R 60
+# note: using the Tortured Soul at the Offering Stone summons a level 20 elite right away; kill it to finish.
+# note: 1073 minor mana potion objective is located at Elwynn Forest vendor, far from Ironforge; existing note only covers the elixirs.
+# DONE
