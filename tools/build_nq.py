@@ -98,6 +98,27 @@ def use_item(text, q, explicit=None):
     return [0, '']
 
 
+# item objectives looted from an object only by using the quest's provided item there, where the two names share no
+# word (hand-checked: Sign of the Earth at the pillars, Drawing Kit on the runes, Jaron's Pick at the dig spots,
+# Glowing Crystal Prison on the Doomguard, Transcription Kit at the glyphs, Demon Summoning Torch at the cave,
+# Blood Stained Pike on Goraluk's corpse)
+OBJ_USE = {717, 793, 3449, 5245, 7583, 8309, 8481, 5127}
+OBJ_NO_USE = {2359}   # Klaven's Tower: the journal comes out of the Duskwood Chest (Kearnen's Journal only shares a word)
+
+
+def _words(name):
+    return {w.rstrip('s') for w in re.findall(r"[a-z']+", name.lower()) if not w.endswith("'s") and w not in ('of', 'the', 'a', 'an')}
+
+
+def filled_from(q, o):
+    """an item objective you get by using the provided item at an object: the item turns into the objective item
+    (Untapped -> Tapped Dowsing Widget, Empty -> Filled Sampler, Empty Termite Jar -> Plagueland Termites), or OBJ_USE.
+    A provided item merely mentioned ("Use an Evergreen Pouch with ... Un'Goro Soil") doesn't count."""
+    pid = (q.get('items') or {}).get('provided')
+    if not pid or int(q['id']) in OBJ_NO_USE: return False
+    return int(q['id']) in OBJ_USE or bool(_words(item_name(pid)) & _words(o.get('name') or ''))
+
+
 def giver_name(givers):
     """name of the giver whose spawn the row uses (the first with spawns); '' for objects/items"""
     g = next((g for g in givers if g.get('spawns')), None)
@@ -149,8 +170,11 @@ def quest_rows(fac):
                 if not b and o.get('objects') and not o.get('mobs'):
                     p.append([pt(c) for c in (o.get('locations') or [])[:10] if pt(c) and pt(c)[3] >= 0])
                 # [16], [17]: item the objective is done with (explore/object/kill credit: "Using the Bamboo Cage Key,
-                # free ...", "Stab a Devilsaur with the Devilsaur Barb") - the verb click uses it
-                ui = use_item(q['objectivesText'], q) if not b and o['kind'] in ('explore', 'object', 'killcredit') else [0, '']
+                # free ...", "Stab a Devilsaur with the Devilsaur Barb"; an item you get by using the provided one at an
+                # object: "Use the untapped dowsing widget near the pool" -> Tapped Dowsing Widget) - the verb click uses it
+                done_with = o['kind'] in ('explore', 'object', 'killcredit') or (
+                    o['kind'] == 'item' and o.get('objects') and not o.get('mobs') and filled_from(q, o))
+                ui = use_item(q['objectivesText'], q) if not b and done_with else [0, '']
                 if ui[0]:
                     if len(p) < 15: p.append(0)
                     p += ui
