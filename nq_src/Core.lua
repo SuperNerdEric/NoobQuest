@@ -22,7 +22,7 @@ NQ.defaults = {
 	homeUntil = 10,     -- below this level: quests in the safe region first (no zeppelins, no walking through high zones)
 	safeMargin = 3,     -- safe region: zones whose minimum level is at most ours + this (cities always)
 	lookahead = 200,    -- quests planned ahead (follow-ups that open inside the plan count too)
-	minVsGrind = 35,    -- plan a quest only if its XP per minute (travel included) beats this % of grinding's
+	minVsGrind = 57,    -- plan a quest only if its XP per minute (travel included) beats this % of grinding's
 	repMaxMin = 90,     -- plan a reputation objective only if its kills take at most this many minutes (0: none)
 	useCached = true,   -- follow the precomputed route while it fits; re-route otherwise
 	debugRoute = true,  -- chat lines when re-routing: the repaired guide route vs a fresh plan, which won and why (/nq debug)
@@ -327,6 +327,12 @@ function handlers.ADDON_LOADED(name)
 	NoobQuestDB.horizon = nil   -- the plan's time cap is gone: it plans lookahead quests, or until none is left
 	if NoobQuestDB.version < 3 then NoobQuestDB.version = 3 end
 	NoobQuestDB.logcap = nil    -- the quest log size is fixed by the game (NQ.LOG_CAP), no longer a setting
+	-- v4: the weak-quest bar's default went from 35% to 57% (with kill time by level and the quest fallback): a saved
+	-- value still at the old default moves with it; one the player chose stays
+	if NoobQuestDB.version < 4 then
+		if NoobQuestDB.minVsGrind == 35 then NoobQuestDB.minVsGrind = NQ.defaults.minVsGrind end
+		NoobQuestDB.version = 4
+	end
 	if type(NoobQuestDB.avoidDanger) ~= "number" then NoobQuestDB.avoidDanger = NQ.defaults.avoidDanger end   -- was a checkbox briefly
 	-- the level ranges were two separate sliders each and could cross (an empty range): put them back in order
 	local db = NoobQuestDB

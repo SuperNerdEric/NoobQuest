@@ -9,12 +9,14 @@ NQ.Router = R
 local F, FLAG = NQ.F, NQ.FLAG
 local huge, floor, max, min, sqrt = math.huge, math.floor, math.max, math.min, math.sqrt
 local HasBit = NQ.HasBit
--- Experiment switches (tools/bench_router.py variants, notes/router_plan.md): all off in game, and off means the planner
--- behaves exactly as without them. short: shortlist size; hubs: hub bundles judged together (top N grid cells);
+-- Planner switches (tools/bench_router.py variants, notes/router_plan.md, notes/router_experiments.md). On in game:
+-- warm (re-plan from the previous plan too), killLvl (kills take time by monster level, R.KillSeconds), fallback (any
+-- quest that gives XP instead of a grind step, R.FALLBACK_STEPS). The rest are experiments, off in game, and off means
+-- the planner behaves exactly as without them. short: shortlist size; hubs: hub bundles judged together (top N grid cells);
 -- urgency: rank boost for quests about to leave their window; bar / profit: re-plan with a bar or a profit pick at
 -- that share of the plan's own projected XP/s; pilot: N plans each opening with one of the top hubs; warm: re-plan
 -- from the previous plan too; tailOwn / smooth: score variants; lnsWorst / lnsHub: extra ruin moves.
-R.X = {}
+R.X = { warm = true, killLvl = true, fallback = true }
 R.picks = {}   -- what the greedy loop took, by kind (single / dungeon / hub / pilotHub): counts for the benchmark
 -- Time-budgeted slices: a planning coroutine yields once its slice has run SLICE_MS (checked every CHECK ticks), and
 -- R.Run resumes it every frame, so a frame never carries more than about SLICE_MS of planning.
@@ -437,7 +439,7 @@ function R.AlongWork(a, leg)
 	return a[1] * ALONG_CAST + max(0, (a[1] - 1) * a[2] - (leg or 0))
 end
 
--- Kill time by monster level (R.X.killLvl; the benchmark world: Sim.KILL_LVL). The quest data charges every kill a flat
+-- Kill time by monster level (R.X.killLvl, on; the simulated world: Sim.KILL_LVL). The quest data charges every kill a flat
 -- 30 s whatever the monster's level. Here a kill is: a fixed part (find, walk to and loot the next monster), the fight,
 -- and the rest it costs afterwards. The fight scales with the monster's health against a same-level monster's (a
 -- character's damage keeps pace with same-level health: same-level kills take about as long at every level), the rest
@@ -2693,8 +2695,11 @@ function R.Improve(route, state, rules, region)
 	return best
 end
 
-R.FALLBACK_QUESTS = 8   -- quests in a fallback plan (instead of a grind step)
-R.FALLBACK_BAR = 0      -- the fallback's bar against grinding (% of grinding's XP a minute, as db.minVsGrind)
+-- the fallback (R.X.fallback): bars tried in turn (% of grinding's XP a minute, as db.minVsGrind, never above it): the
+-- best quests left first, anything that gives XP last. FALLBACK_BAR: the one bar when FALLBACK_STEPS is nil.
+R.FALLBACK_STEPS = { 40, 20, 0 }
+R.FALLBACK_QUESTS = 16  -- quests in a fallback plan (fewer: it flips between "nothing passes" and short detours)
+R.FALLBACK_BAR = 0
 function R.Plan(state)
 	R.nowPlan = false   -- (in case a plan "right now" stopped half way)
 	if R.NowOn() then return R.PlanNow(state) end
@@ -2752,7 +2757,7 @@ function R.Plan(state)
 		local base = ladder[1]
 		local rules = { above = base.above + 1, below = 99, guard = min(base.guard, 5) }
 		local bar, look = db.minVsGrind, db.lookahead
-		-- progressive (R.FALLBACK_STEPS, experiment): each bar in turn, the first that finds quests wins
+		-- progressive (R.FALLBACK_STEPS): each bar in turn, the first that finds quests wins
 		local ok, route = true, {}
 		for _, b in ipairs(R.FALLBACK_STEPS or { R.FALLBACK_BAR }) do
 			db.minVsGrind, db.lookahead = min(bar or 35, b), R.FALLBACK_QUESTS
