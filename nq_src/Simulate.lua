@@ -18,6 +18,7 @@ S.COMMIT = 40          -- turn-ins walked per plan before planning again
 S.GRIND_S = 600        -- one grind step when nothing is worth doing
 S.WORK_REAL = 1        -- the world's objective work (kills, loot) against the planner's model (benchmark)
 S.GRIND_REAL = 1       -- the world's grinding pace against the planner's model (benchmark: what if grinding is slower?)
+S.KILL_LVL = false     -- the world's kills take time by monster level (R.KillSeconds), whatever the planner charged
 S.START = {            -- first quest giver of each race: zone name, map x, y
 	Orc = { "Durotar", 43.3, 68.5 }, Troll = { "Durotar", 43.3, 68.5 }, Undead = { "Tirisfal Glades", 30.2, 71.6 },
 	Tauren = { "Mulgore", 44.7, 76.2 }, Human = { "Elwynn Forest", 48.2, 42.9 }, Dwarf = { "Dun Morogh", 29.7, 71.2 },
@@ -182,7 +183,8 @@ function S.Build(opts)
 		elseif kind == "turnin" then
 			if not state.log[id] or not state.logDone[id] then return false end
 		end
-		clock = clock + travel(stop[3]) + stop[4] * (stop[1] == "obj" and S.WORK_REAL or 1) - (1 - R.DANGER_REAL) * (stop.danger or 0)
+		local work = stop[4] + ((S.KILL_LVL and 1 or 0) - (stop.kon and 1 or 0)) * (stop.kfix or 0)
+		clock = clock + travel(stop[3]) + work * (stop[1] == "obj" and S.WORK_REAL or 1) - (1 - R.DANGER_REAL) * (stop.danger or 0)
 		state.pos = stop[3]
 		if kind == "accept" then
 			state.log[id] = true; state.logCount = state.logCount + 1

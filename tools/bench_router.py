@@ -79,6 +79,11 @@ VARIANTS = {
     # dungeon quests picked up only once the run's level is reached (as before the pickup / run split), not up to
     # R.DUNGEON_EARLY levels ahead
     'early0': {'lua': 'NoobQuest.Router.DUNGEON_EARLY = 0'},
+    # kill time by monster level (Router.lua R.KillSeconds): the world (wK: the simulator's kills take time by level,
+    # whatever the planner charged) and the planner (killLvl: plans with it). fallback: any quest that gives XP
+    # (any monster level below, one level above) instead of a grind step
+    'wK': {'lua': 'NoobQuest.Sim.KILL_LVL = true'}, 'killLvl': {'x': {'killLvl': True}},
+    'fallback': {'x': {'fallback': True}},
 }
 
 
