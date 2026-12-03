@@ -797,6 +797,48 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('complete dungeon/elite turn-ins:', _doneTurnin)
 if not _doneTurnin.startswith('ok'): sys.exit(1)
 
+# "Set your hearthstone" off: the plan adds no bind step at the inn it keeps returning to, and a guide's bind step
+# counts as done (skipped)
+_sethearth = L.execute('''
+local NQ = NoobQuest
+local R, G, STEP = NQ.Router, NQ.Guide, NQ.STEP
+local inn
+for _, i in ipairs(NQ.W.inns or {}) do
+	if i[4]:find(NQ.faction == "Horde" and "H" or "A", 1, true) and i[1] ~= NQ.char.bindInn then inn = i; break end
+end
+if not inn then return "no own-faction inn" end
+local p = { inn[8], inn[9] + 20, inn[10], inn[5], inn[6], inn[7] }
+local route = {}
+for k = 1, 5 do route[k] = { "obj", k, p, 60 } end
+local state = { pos = p, level = 20, completed = {}, log = {}, logDone = {}, logCount = 0 }
+local function binds()
+	local ok, steps = pcall(R.ToSteps, route, state)
+	if not ok then return "ToSteps: " .. tostring(steps) end
+	for _, s in ipairs(steps) do if s[1] == STEP.SETHEARTH then return s end end
+	return false
+end
+local saved, fails = NQ.db.setHearth, {}
+NQ.db.setHearth = true
+local on = binds()
+if type(on) == "string" then fails[#fails+1] = on elseif not on then fails[#fails+1] = "on: no bind step" end
+NQ.db.setHearth = false
+local off = binds()
+if type(off) == "string" then fails[#fails+1] = off elseif off then fails[#fails+1] = "off: bind step planned" end
+if type(on) == "table" then
+	-- a guide route holding the bind step: shown with the setting on, passed over with it off
+	local sv = { G.mode, NQ.Route, NQ.char.routeIndex }
+	G.mode, NQ.Route, NQ.char.routeIndex = "cached", { on }, 1
+	if #G.FullRoute() ~= 0 then fails[#fails+1] = "off: guide bind step still due" end
+	NQ.db.setHearth = true
+	if #G.FullRoute() ~= 1 then fails[#fails+1] = "on: guide bind step not due" end
+	G.mode, NQ.Route, NQ.char.routeIndex = sv[1], sv[2], sv[3]
+end
+NQ.db.setHearth = saved
+return #fails == 0 and ("ok | inn " .. tostring(inn[3])) or table.concat(fails, "; ")
+''')
+print('set hearth setting:', _sethearth)
+if not _sethearth.startswith('ok'): sys.exit(1)
+
 # skips are kept for good on the character: Skip says so in chat and where to undo it; the settings' Skipped quests
 # page lists them with why, and an unchecked quest is un-skipped when the page is left (planned in again)
 _unskip = L.execute('''

@@ -2883,7 +2883,7 @@ function R.ToSteps(route, state)
 	end
 	local bestInn, n = nil, 0
 	for npc, c in pairs(counts) do if c > n then bestInn, n = npc, c end end
-	if bestInn and n >= 4 and bestInn ~= NQ.char.bindInn then   -- (the step targets the innkeeper, inn[2])
+	if NQ.db.setHearth ~= false and bestInn and n >= 4 and bestInn ~= NQ.char.bindInn then   -- (the step targets the innkeeper, inn[2])
 		local inn = inns[bestInn]
 		local firstNear
 		for i, s in ipairs(steps) do
