@@ -755,7 +755,7 @@ local SECTIONS = {
 	{ "Display", {
 		{ "maxSteps", "Steps shown", "Steps listed in the NoobQuest window.", 3, 10, 1, tostring },
 		{ "itemTooltips", "Tag quest items", "Item tooltips name the upcoming quests that use the item." },
-		{ "bagGlow", "Glow quest items in bags", "A gold border circles bag items upcoming quests use." },
+		{ "bagGlow", "Mark quest items in bags", "Bag items upcoming quests use get the gold quest border." },
 	} },
 }
 
@@ -1110,56 +1110,25 @@ else   -- older tooltips: the item from the tooltip's link
 end
 
 -- ------------------------------------------------------------------ bag glow
--- A bag item the tooltip tag would name (NQ.Guide.ItemUses) also gets a pulsing gold border with sparks circling it,
--- so it stands out before you hover it. Painted through EllesmereUIBags' public overlay API (EUI_Bags.
--- RegisterItemOverlayIcon) and on the client's own container frames. The glows are our own frames over the slot:
+-- A bag item the tooltip tag would name (NQ.Guide.ItemUses) also gets the client's own quest-item border (the gold
+-- frame the default bags put on quest items; the "!" one when the item starts an upcoming quest), so it stands out
+-- before you hover it, quest item or not. Painted through EllesmereUIBags' public overlay API (EUI_Bags.
+-- RegisterItemOverlayIcon) and on the client's own container frames. The borders are our own frames over the slot:
 -- nothing is written onto the (secure) item buttons. NQ.db.bagGlow switches it off.
-local GLOW = { 1, 0.82, 0.1 }
-local SPARKS, LAP, SPARK = 4, 8, 5   -- sparks per slot, seconds per lap, spark size
-local DOT = "Interface\\AddOns\\NoobQuest\\Nav\\media\\Dot.tga"
-local glows = setmetatable({}, { __mode = "k" })   -- host frame -> glow frame
+local BORDER = TEXTURE_ITEM_QUEST_BORDER or "Interface\ContainerFrame\UI-Icon-QuestBorder"
+local BANG = TEXTURE_ITEM_QUEST_BANG or "Interface\ContainerFrame\UI-Icon-QuestBang"
+local glows = setmetatable({}, { __mode = "k" })   -- host frame -> border frame
 local items = setmetatable({}, { __mode = "k" })   -- host frame -> itemID shown in it (false: empty)
-local lit = {}                                     -- glow frames showing now, for the spark driver
 
+-- nil: not needed; else whether an upcoming quest starts from it
 local function wanted(item)
-	if not (item and NQ.db and NQ.db.bagGlow ~= false and NQ.Q and NQ.Guide and NQ.Guide.started) then return false end
-	if canaccessvalue and not canaccessvalue(item) then return false end
+	if not (item and NQ.db and NQ.db.bagGlow ~= false and NQ.Q and NQ.Guide and NQ.Guide.started) then return nil end
+	if canaccessvalue and not canaccessvalue(item) then return nil end
 	item = tonumber(item)
 	local uses = item and NQ.Guide.ItemUses(item)
-	return uses ~= nil and #uses > 0
-end
-
-local driver = CreateFrame("Frame")
-local function spin(_, elapsed)   -- move every lit glow's sparks along its border, clockwise from the top left
-	local any = false
-	for g in pairs(lit) do
-		if g:IsVisible() then
-			any = true
-			g.t = ((g.t or 0) + elapsed) % LAP
-			local w, h = g:GetWidth() or 0, g:GetHeight() or 0
-			local per = 2 * (w + h)
-			if per > 0 then
-				for k, s in ipairs(g.sparks) do
-					local d = ((g.t / LAP) + (k - 1) / SPARKS) % 1 * per
-					local x, y
-					if d < w then x, y = d, 0
-					elseif d < w + h then x, y = w, d - w
-					elseif d < 2 * w + h then x, y = 2 * w + h - d, h
-					else x, y = 0, per - d end
-					s:ClearAllPoints(); s:SetPoint("CENTER", g, "TOPLEFT", x, -y)
-				end
-			end
-		end
-	end
-	if not any then driver:SetScript("OnUpdate", nil) end   -- bags closed: idle until a glow shows again
-end
-
-local function edge(g, a1, a2, horizontal)
-	local t = g:CreateTexture(nil, "OVERLAY")
-	t:SetColorTexture(GLOW[1], GLOW[2], GLOW[3], 1)
-	t:SetBlendMode("ADD")
-	t:SetPoint(a1); t:SetPoint(a2)
-	if horizontal then t:SetHeight(2) else t:SetWidth(2) end
+	if not uses or #uses == 0 then return nil end
+	for _, u in ipairs(uses) do if u.role == "starts" then return true end end
+	return false
 end
 
 local function glowFor(host)
@@ -1167,29 +1136,8 @@ local function glowFor(host)
 	if g then return g end
 	g = CreateFrame("Frame", nil, host)
 	g:SetAllPoints(host)
-	edge(g, "TOPLEFT", "TOPRIGHT", true); edge(g, "BOTTOMLEFT", "BOTTOMRIGHT", true)
-	edge(g, "TOPLEFT", "BOTTOMLEFT", false); edge(g, "TOPRIGHT", "BOTTOMRIGHT", false)
-	local wash = g:CreateTexture(nil, "ARTWORK")   -- a faint gold wash over the icon
-	wash:SetAllPoints(g)
-	wash:SetColorTexture(GLOW[1], GLOW[2], GLOW[3], 0.12)
-	wash:SetBlendMode("ADD")
-	g.sparks = {}
-	for k = 1, SPARKS do
-		local s = g:CreateTexture(nil, "OVERLAY", nil, 7)
-		s:SetTexture(DOT); s:SetSize(SPARK, SPARK)
-		s:SetVertexColor(1, 0.92, 0.45, 1)
-		s:SetBlendMode("ADD")
-		g.sparks[k] = s
-	end
-	local ag = g:CreateAnimationGroup()   -- the border breathes
-	local a = ag and ag:CreateAnimation("Alpha")
-	if a then
-		a:SetFromAlpha(1); a:SetToAlpha(0.45); a:SetDuration(0.8)
-		ag:SetLooping("BOUNCE")
-		g.pulse = ag
-	end
-	g:SetScript("OnShow", function() if g.pulse then g.pulse:Play() end; driver:SetScript("OnUpdate", spin) end)
-	g:SetScript("OnHide", function() if g.pulse then g.pulse:Stop() end end)
+	g.art = g:CreateTexture(nil, "OVERLAY", nil, 7)
+	g.art:SetAllPoints(g)
 	g:Hide()
 	glows[host] = g
 	return g
@@ -1197,13 +1145,13 @@ end
 
 local function paint(host, item)
 	items[host] = item or false
-	local on = wanted(item)
-	local g = on and glowFor(host) or glows[host]
+	local starts = wanted(item)
+	local g = starts ~= nil and glowFor(host) or glows[host]
 	if not g then return end
-	if on then
-		lit[g] = true; g:Show()
-		driver:SetScript("OnUpdate", spin)   -- OnShow does not fire when the bag opens with the glow already shown
-	else lit[g] = nil; g:Hide() end
+	if starts ~= nil then
+		g.art:SetTexture(starts and BANG or BORDER)
+		g:Show()
+	else g:Hide() end
 end
 UI.PaintBagGlow = paint
 
