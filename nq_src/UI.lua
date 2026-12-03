@@ -603,7 +603,7 @@ local function applyFilter(resetScroll)
 			end
 		end
 		ritems, h = out, y
-		rsub:SetText(nMatch .. " of " .. steps .. " steps match" .. (nMatch == 0 and "  -  |cff8a8c90x clears the search|r" or ""))
+		rsub:SetText(nMatch .. " of " .. steps .. " steps match" .. (nMatch == 0 and "  -  |cff8a8c90Clear shows every step|r" or ""))
 	end
 	if not nMatch then rsub:SetText(rsubText) end
 	rscroll:SetContentHeight(math.max(1, h + 6))   -- (clamps the scroll offset, which re-renders)
@@ -735,22 +735,24 @@ local function buildRoute()
 	rsub = text(head, "GameFontHighlightSmall"); rsub:SetPoint("TOPLEFT", R_PAD, -26); rsub:SetWidth(R_W - 80)
 	rsub:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	-- search box, a full-width row under the header: filters as you type. Enter, Escape or a click elsewhere leaves
-	-- it (the search stays; Escape again closes the window as usual); its x clears the search
+	-- it (the search stays; Escape again closes the window as usual); its Clear (a word, not an x: the window's close
+	-- x sits just above) empties the search
 	rbox = CreateFrame("EditBox", nil, rpanel, "BackdropTemplate")
 	rbox:SetHeight(R_SEARCH - 10)
 	rbox:SetPoint("TOPLEFT", rpanel, "TOPLEFT", R_PAD, -(R_HEAD + 7))
 	rbox:SetPoint("TOPRIGHT", rpanel, "TOPRIGHT", -R_PAD, -(R_HEAD + 7))
 	flatBackdrop(rbox, C.button, C.border)
-	rbox:SetFontObject(GameFontHighlight); rbox:SetTextInsets(10, 30, 0, 0)
+	rbox:SetFontObject(GameFontHighlight); rbox:SetTextInsets(10, 60, 0, 0)
 	rbox:SetAutoFocus(false); rbox:SetMaxLetters(60)
 	local hint = text(rbox, "GameFontHighlight"); hint:SetPoint("LEFT", 10, 0)
 	hint:SetText("Search steps, quests or zones...")
 	hint:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	local clear = CreateFrame("Button", nil, rbox)
-	clear:SetSize(R_SEARCH - 14, R_SEARCH - 14); clear:SetPoint("RIGHT", -3, 0)
-	local cx = clear:CreateFontString(nil, "OVERLAY", "GameFontHighlight"); cx:SetPoint("CENTER"); cx:SetText("x")
+	clear:SetSize(52, R_SEARCH - 14); clear:SetPoint("RIGHT", -3, 0)
+	local cx = clear:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); cx:SetPoint("CENTER"); cx:SetText("Clear")
 	cx:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	local chl = clear:CreateTexture(nil, "HIGHLIGHT"); chl:SetAllPoints(true); chl:SetColorTexture(1, 1, 1, 0.08)
+	clear:SetScript("OnEnter", function() cx:SetTextColor(1, 1, 1) end)
+	clear:SetScript("OnLeave", function() cx:SetTextColor(C.dim[1], C.dim[2], C.dim[3]) end)
 	clear:SetScript("OnClick", function() rbox:SetText(""); rbox:ClearFocus() end)
 	clear:Hide()
 	local function refreshBox()
