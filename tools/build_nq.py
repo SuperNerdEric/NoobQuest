@@ -145,7 +145,8 @@ def quest_rows(fac):
         #   objectiveName} - the name matches the client's objective line ("Mottled Boar slain: 3/10") for progress
         # (buy objectives: every friendly vendor location, the router picks the nearest)
         objs = []
-        for o in q['objectives']:
+        note = NOTES.get(int(qid)) or {}
+        for oi, o in enumerate(q['objectives'], 1):
             if did and o.get('inDungeon'): continue          # completed by the dungeon run
             b = o.get('buy')
             locs = (o.get('locations') or [])[:4 if b else 1]
@@ -176,17 +177,25 @@ def quest_rows(fac):
                 done_with = o['kind'] in ('explore', 'object', 'killcredit') or (
                     o['kind'] == 'item' and o.get('objects') and not o.get('mobs') and filled_from(q, o))
                 ui = use_item(q['objectivesText'], q) if not b and done_with else [0, '']
-                if ui[0]:
+                ou = (note.get('objUse') or {}).get(str(oi))   # the Wowhead review: the item this objective is done with
+                if ou and not b:
+                    ui = [int(ou), item_name(ou)]
+                    assert ui[1], ('objUse item not in data/items.json', qid, ou)
+                hint = (note.get('hints') or {}).get(str(oi)) or ''
+                if ui[0] or hint:
                     if len(p) < 15: p.append(0)
-                    p += ui
+                    p += ui if ui[0] else [0, '']
+                # [18] a short hint added to the step's text (the Wowhead review: "upstairs in the inn")
+                if hint: p.append(hint)
                 objs.append(p)
         kills = [list(k) for o in q['objectives'] if not (did and o.get('inDungeon')) for k in (o.get('kills') or [])]
         # unique named monsters (<= 2 spawns) count like an elite patrol: one is fine, two block the spot
         guards = [[h['maxLevel'] or 0, h['minLevel'] or 0, h['minYards'],
                    2 if h['rank'] in ('normal', 'rare') and (h.get('spawnCount') or 99) <= 2 else RANK.get(h['rank'], 0)] for h in q['nearbyHostiles'][:8]]
-        note = NOTES.get(int(qid))
         if note:
             fl = dict(fl)
+            if note.get('escort') is not None:   # the Wowhead review: an escort (or acts like one) / not one after all
+                fl['escort'] = bool(note['escort'])
             # the notes say how to do the objectives the data could not place (e.g. an item that appears when you die)
             rep = {r.lower() for r in note.get('replaces') or []}
             if fl.get('unknownObjectives') and all((o.get('name') or '').lower() in rep or o.get('locations')
@@ -419,17 +428,44 @@ def write_notes():
             steps.append(row)
         # 'via': waypoints walked to, in order, before the quest's objectives (cave entrances the arrow would miss):
         # {text, uiMap, x, y, continent, worldX, worldY}; each is done once the player stands within a few yards of it
-        via = []
+        # each waypoint is 'for' the objectives (default), the quest giver ('accept': viaAccept) or the turn-in
+        # ('turnin': viaTurnin); viaLeash = yards from the path before reached waypoints reset (cave size, default 80)
+        # viaOnly: the objective names / note step numbers the objective waypoints are for (none: all of them)
+        vias, only = {'obj': [], 'accept': [], 'turnin': []}, set()
         for w in n.get('via') or []:
             z, wx, wy = note_world(w)
             assert len(w['text'].split()) <= 12, ('via text must stay at 12 words or fewer', w['text'])
-            via.append([w['text'], w['uiMap'], w['x'], w['y'], z['continent'], round(wx), round(wy)])
+            vias[w.get('for') or 'obj'].append([w['text'], w['uiMap'], w['x'], w['y'], z['continent'], round(wx), round(wy)])
+            only |= set(w.get('only') or [])
         ids = note_ids_of(key, n, QDB)
         assert ids, ('note matches no quest', key)
+        # escort: {objective names} the escort covers (true = every objective and step); escortPath: its turning
+        # points {continent, worldX, worldY} in order (Router: nothing else is slotted in once it is accepted)
+        esc, epath = n.get('escort'), []
+        for w in n.get('escortPath') or []:
+            z, wx, wy = note_world(w)
+            if z['continent'] >= 0: epath.append([z['continent'], round(wx), round(wy)])
         for qid in ids:
             out[qid] = {'replaces': n.get('replaces') or [], 'steps': steps, 'turnin': n.get('turnin') or '',
                          'accept': n.get('accept') or ''}
-            if via: out[qid]['via'] = via
+            if vias['obj']: out[qid]['via'] = vias['obj']
+            if vias['accept']: out[qid]['viaAccept'] = vias['accept']
+            if vias['turnin']: out[qid]['viaTurnin'] = vias['turnin']
+            if n.get('viaLeash'): out[qid]['viaLeash'] = int(n['viaLeash'])
+            if only and vias['obj']:
+                q2 = QDB.get(str(qid))
+                vo = {}
+                for r in only:
+                    if r.startswith('S'): vo['#' + r[1:]] = True   # note step k (Lua key "#k")
+                    elif q2 and int(r[1:]) <= len(q2['objectives']):
+                        vo[q2['objectives'][int(r[1:]) - 1].get('name') or ''] = True
+                out[qid]['viaOnly'] = vo
+            if esc:
+                q2 = QDB.get(str(qid))
+                if esc is True or not q2: out[qid]['escort'] = True
+                else:
+                    out[qid]['escort'] = [(q2['objectives'][i - 1].get('name') or '') for i in esc if i <= len(q2['objectives'])]
+                if epath: out[qid]['escortPath'] = epath
     with open(os.path.join(OUT, 'Data', 'Notes.lua'), 'w', encoding='utf-8') as fh:
         fh.write('-- Generated by tools/build_nq.py from data/quest_notes.json (hand-written quest sub-steps)\n')
         fh.write('NoobQuestDataLoaders = NoobQuestDataLoaders or {}\nNoobQuestDataLoaders.Notes = function(N)\n')

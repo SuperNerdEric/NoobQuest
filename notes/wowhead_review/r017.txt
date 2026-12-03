@@ -1,0 +1,31 @@
+# Batch 017 reviewed: 17 quests
+Q 5925,5931 | Wowhead Forever quest 5925 comments (description: second floor of Fandral Staghelm's tree)
+T Second floor of the tree
+Q 5929,5930 | Wowhead Forever quest 5930 comments (Sinista2k10, Wytmagic)
+T Upstairs in the building
+Q 5931,5932 | Wowhead Forever quest 5931 comments (Wytmagic)
+A Upstairs in the building
+Q 6001 | Wowhead Forever quest 6001 comments (Thottbot, Allakhazam Pyos, ColoradoDave)
+S @Darkshore 43,46 1 | Use the Cenarion Moondust on the stone in the cave. | use=15208
+S @Darkshore 43,46 3 | Defeat Lunaclaw, then speak with its spirit. | t=Lunaclaw
+A Second floor of the tree
+T Second floor of the tree
+Q 6002 | Wowhead Forever quest 6002 comments (2474, Eljin)
+S @The Barrens 42,61 1 | Use the Cenarion Lunardust on the Moonkin Stone. | use=15710
+S @The Barrens 42,61 3 | Defeat Lunaclaw, then speak with its spirit. | t=Lunaclaw
+Q 6121 | Wowhead Forever quest 6121 comments (Thottbot)
+A Second floor of the tree
+Q 6122 | Wowhead Forever quest 6122 comments (CaptainPhatty, Dootler)
+U #1 | 15844
+H #1 | Atop the falls, at cave mouth
+Q 6123 | Wowhead Forever quest 6123 comments (Thottbot, Allakhazam)
+# note: objective 1 Earthroot vendor point is in Elwynn Forest; comments say Kixxle (npc 8305) in Wetlands sells it, or herbalism/auction house; no coordinates in packet.
+Q 6124 | Wowhead Forever quest 6124 comments (5969, Eleris, Alshandar)
+U #1 | 15826
+Q 6125 | Wowhead Forever quest 6125 comments (5969)
+T Upstairs in the central building
+Q 6127 | Wowhead Forever quest 6127 comments (Genoce, Rysie)
+V @The Barrens 51,22 | Climb the ridge up the peak | for=obj
+U #1 | 15842
+H #1 | Pool at the very top of peak
+# DONE

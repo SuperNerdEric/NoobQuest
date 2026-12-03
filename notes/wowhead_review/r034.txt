@@ -1,0 +1,69 @@
+# Batch 034 reviewed: 57 quests
+
+Q 79366,96135 | Wowhead Forever quest 79366 comments (Zhenocnra, iheartmywife, Ejia)
+U #1 | 268582
+H #1 | Blue summoning circle by steam pools
+# note: waves spawn after using the totems; wait them out, kill Ailgrha then Ravaging Tempest near the circle (10 min item cooldown).
+
+Q 92484 | Wowhead Forever quest 92484 page text
+S 42.05,23.49 | Examine the Humming Recall Crystal | item=282418 | use=282418
+
+Q 94374 | Wowhead Forever quest 94374 comments (1lonewolf1, StormyHotWolf88)
+S @Dun Morogh 26.4,68.0 1 | Climb the snowy hill west of the trainers' camp.
+S @Dun Morogh 24.8,61.8 1 | Drink the Earth Sapta at the Spirit Stone. | use=6635
+
+Q 94449 | Wowhead Forever quest 94449 comments (1lonewolf1, Wildelvis, Kalij)
+V @Dun Morogh 86.5,47.2 | Take the mountain trail up | for=turnin
+T Cave atop the trail
+
+Q 94465 | Wowhead Forever quest 94465 comments (1lonewolf1)
+V @Loch Modan 31.4,58.2 | Take the cliff trail up | for=turnin
+
+Q 94466 | Wowhead Forever quest 94466 comments (oktober) and page text
+S @Loch Modan 35.0,23.4 | Enter the kobold cave; loot Fire Tar | t=Tunnel Rat Geomancer | obj=Fire Tar
+S @Loch Modan 48.8,29.4 | Kill Stonesplinter Seers for a Reagent Pouch | t=Stonesplinter Seer | obj=Reagent Pouch
+# note: data objectives point at The Barrens/Durotar (wrong); kobold cave entrance is at Loch Modan 35.4,18.4.
+
+Q 94467 | Wowhead Forever quest 94467 comments (Kimeera, Shanody, uhbeta)
+S @Loch Modan 31.8,64.6 | Drink Fire Sapta, kill fire spirit, loot Glowing Ember | t=Minor Manifestation of Fire | obj=Glowing Ember
+T Brazier atop the shrine peak
+# note: Fire Sapta flask is not a quest item, look in regular bags; data end object/mob points are in Durotar, the real ones are Loch Modan 31.9,64.5.
+
+Q 94468 | Wowhead Forever quest 94468 comments (Stoneyj, Leiji00, PanzersSkywall)
+A Click the brazier atop the shrine
+V @Dun Morogh 86.5,47.2 | Take the mountain trail up | for=turnin
+T Cave atop the trail
+
+Q 94495 | Wowhead Forever quest 94495 comments (thinkzalot007, rezzax)
+V @Wetlands 65.2,74.6 | Take the path up to the cave | for=turnin
+T Cave above the southern falls
+
+Q 94502 | Wowhead Forever quest 94502 comments (thinkzalot007, Rhyagelle)
+S @Westfall 45.8,60.0 | Drink Water Sapta, kill corrupt water spirit, loot bracers | t=Corrupt Minor Manifestation of Water | obj=Corrupt Manifestation's Bracers
+T Click the Forgotten Shrine
+
+Q 94503 | Wowhead Forever quest 94503 comments (thinkzalot007, Korrent)
+A Click the Forgotten Shrine
+T Drink Sapta; spirit in pond center
+
+Q 97245 | Wowhead Forever quest 97245 page text
+H #1 | Rap the stump to summon it
+
+Q 97257 | Wowhead Forever quest 97257 comments (Zensunim, milkymoocowmoo, Zeaket)
+S 51.2,85.9 1 | Wait for the ritual; capture the flame with your torch | obj=Brazier of Offering
+S 58.4,78.8 | Light the Brazier of Eternal Flame quickly | obj=Brazier of Eternal Flame
+E
+# note: timed; turn in immediately after lighting the brazier, the clock keeps ticking.
+
+Q 98581 | Wowhead Forever quest 98581 page text
+S 29.93,71.2 | Read the Archaic Rune | item=282400 | use=282400
+
+Q 218 | Wowhead Forever quest 218 comments (Thottbot, Allakhazam)
+V @Dun Morogh 27.0,79.0 | Enter the troll cave | for=obj
+R 150
+
+Q 590 | Wowhead Forever quest 590 comments (Allakhazam)
+S 38.2,56.8 | Fight Calvin Montague; stop before he dies | t=Calvin Montague | obj=Calvin Montague
+# note: data has a bogus kill x8 plus a Defeat explore objective; real goal is one fight where he yields, killing him fails it.
+
+# DONE

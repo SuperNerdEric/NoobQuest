@@ -1,0 +1,22 @@
+# Batch 036 reviewed: 35 quests
+Q 8961 | Wowhead Forever quest 8961 comments (Killaks)
+S @Burning Steppes 74,66 | Summon and kill Executor Asharell (5-man boss) | t=Executor Asharell | item=279415 | obj=Cinder of Cynders
+# note: Forever replaced the Duke of Cynders (Silithus) with Executor Asharell; Cinder of Cynders is no longer required.
+
+Q 9032,8960 | Wowhead Forever quest 9032 comments (Wizzardy, Hoobo)
+S @Burning Steppes 32.2,25.5 2 | Use the Ghost Revealer at the UBRS balcony to find Bodley. | use=22115 | f
+
+Q 794,6394 | Wowhead Forever quest 794 comments (Allakhazam cave entrance roughly 45,55; Thottbot go in the cave 45 56)
+V 45,55.5 | Enter the Burning Blade cave
+R 60
+
+Q 5441 | Wowhead Forever quest 5441 comments (amputec, 33697)
+U #1 | 16114
+
+Q 33 | Wowhead Forever quest 33 map pins (Timber Wolf 48,37.1; Young Wolf 48,39.6) and Mypciscraze (item 750)
+S @Elwynn Forest 48,38 | Kill wolves for Tough Wolf Meat | t=Timber Wolf;Young Wolf | item=750 | obj=Tough Wolf Meat
+
+Q 97277 | Wowhead Forever quest 97277 comments (CASquared, Eccho850, TexasRepublic)
+V 26,68.7 | Take the mountain trail up | for=obj
+R 60
+# DONE

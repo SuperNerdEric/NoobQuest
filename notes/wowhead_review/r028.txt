@@ -1,0 +1,76 @@
+# Batch 028 reviewed: 47 quests
+# note: Campfire quests 95998/96101/96604/96605/96606/96607/96608: data puts both objectives at the Dun Morogh campfire for every race; steps below put them at each giver's own campfire. Comments: if no credit, /sit again while seated (or relog / abandon and retake).
+Q 98575 | Wowhead Forever quest 98575 (no comments; item and Nartok "inside the Den" from quest text)
+S @Durotar 42.0,68.4 | Read the Tainted Tablet | use=282346
+T Nartok is inside the Den
+
+Q 95998 | Wowhead Forever quest 95998 comments (GodsBane, FlowLight, brunsar)
+S @Elwynn Forest 44.8,63.2 2 | Sit by the campfire; /sit again if no credit | obj=Basic Campfire
+
+Q 96101 | Wowhead Forever quest 96101 comments (wigglyscallop, thric3blinded)
+S @Zephras Isle 41.6,44.8 2 | Sit by the campfire; /sit again if no credit | obj=Basic Campfire
+
+Q 96604 | Wowhead Forever quest 96604 comments (asmiley, piediddly)
+S @Durotar 52.0,47.4 2 | Sit by the campfire; /sit again if no credit | obj=Basic Campfire
+
+Q 96605 | Wowhead Forever quest 96605 (campfire quest, same behaviour as 96604)
+S @Mulgore 46.2,67.2 2 | Sit by the campfire; /sit again if no credit | obj=Basic Campfire
+
+Q 96606 | Wowhead Forever quest 96606 (campfire quest, same behaviour as 96604)
+S @Teldrassil 57.6,56.6 2 | Sit by the campfire; /sit again if no credit | obj=Basic Campfire
+
+Q 96607 | Wowhead Forever quest 96607 comments (Takana, 4ecthok)
+S @Tirisfal Glades 57.2,55.4 2 | Sit by the campfire; /sit again if no credit | obj=Basic Campfire
+
+Q 96608 | Wowhead Forever quest 96608 comments (123user, Syward)
+S @Dun Morogh 46.6,53.8 2 | Sit by the campfire; /sit again if no credit | obj=Basic Campfire
+
+Q 96626 | Wowhead Forever quest 96626 (talk-to-trainer quest, data shows a kill x8)
+S @Elwynn Forest 44.2,66.0 | Talk to Tomas to learn Cooking | t=Tomas | obj=Tomas | f
+
+Q 96629 | Wowhead Forever quest 96629 (talk-to-trainer quest, data shows a kill x8)
+S @Dun Morogh 47.6,52.4 | Talk to Gremlock Pilsnor to learn Cooking | t=Gremlock Pilsnor | obj=Gremlock Pilsnor | f
+
+Q 96634 | Wowhead Forever quest 96634 (talk-to-trainer quest, data shows a kill x8)
+S @Teldrassil 57.0,61.2 | Talk to Zarrin to learn Cooking | t=Zarrin | obj=Zarrin | f
+
+Q 96646 | Wowhead Forever quest 96646 (talk-to-trainer quest, data shows a kill x8)
+S @Zephras Isle 43.8,43.8 | Talk to Zerril Softbreeze to learn Cooking | t=Zerril Softbreeze | obj=Zerril Softbreeze | f
+
+Q 96655 | Wowhead Forever quest 96655 (talk-to-trainer quest, data shows a kill x8)
+S @Durotar 51.2,42.4 | Talk to Cook Torka to learn Cooking | t=Cook Torka | obj=Cook Torka | f
+
+Q 96658 | Wowhead Forever quest 96658 (talk-to-trainer quest, data shows a kill x8)
+S @Tirisfal Glades 61.8,51.4 | Talk to William Pickman to learn Cooking | t=William Pickman | obj=William Pickman | f
+
+Q 96661 | Wowhead Forever quest 96661 (talk-to-trainer quest, data shows a kill x8)
+S @Mulgore 45.0,61.6 | Talk to Pyall Silentstride to learn Cooking | t=Pyall Silentstride | obj=Pyall Silentstride | f
+
+Q 96630 | Wowhead Forever quest 96630 comments (mezla)
+A Click book on table, top of Aldrassil
+
+Q 96652 | Wowhead Forever quest 96652 (object giver)
+A Click the Lost Journal book
+
+Q 97979 | Wowhead Forever quest 97979 comments (EyeSage)
+S @Teldrassil 59.2,40.4 | Cast Elune's Light, then Shadowmeld, near Shanda
+
+Q 1502 | Wowhead Forever quest 1502 comments (4411, Thottbot, WokkaD via 1503)
+V @The Barrens 55.07,31.39 | Climb the ridge up | for=turnin
+T On top of Thorn Hill
+
+Q 1503 | Wowhead Forever quest 1503 comments (WokkaD)
+V @The Barrens 55.07,31.39 | Climb the ridge up | for=accept
+V @The Barrens 55.07,31.39 | Climb the ridge up | for=turnin
+A On top of Thorn Hill
+T On top of Thorn Hill
+
+Q 1667 | Wowhead Forever quest 1667 comments (Thottbot, 31628)
+U #1 | 6783
+
+Q 1681 | Wowhead Forever quest 1681 comments (mashby, Thottbot, Allakhazam)
+H #1 | In the basement, by Captain Beld
+
+Q 1683 | Wowhead Forever quest 1683 comments (mercikiler, Thottbot, Allakhazam)
+V @Teldrassil 48.8,62.8 | Take the lit path up | for=obj
+# DONE

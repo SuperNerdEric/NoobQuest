@@ -1,0 +1,38 @@
+# Batch 041 reviewed: 25 quests
+Q 79624 | Wowhead Forever quest 79624 comments (Trogor, Tecfan)
+V 57.3,71.8 | Take the hidden path up | for=turnin
+R 60
+T Up a hidden path
+
+Q 79677 | Wowhead Forever quest 79677 comments (Nystercia, bxpobox, Nekrid)
+V 31.5,63.5 | Take the path left of Stromgarde | for=obj
+V 21.5,75.0 | Enter the cave | for=obj
+R 100
+H #2 | Western shipwreck stern, underwater
+
+Q 92707 | Wowhead Forever quest 92707 comments (cheng4109, 2Lan, frostyexplosion)
+V 68,72 | Enter the cave | for=obj
+S 69,81 | Strike the gong with the Witherbark Mallet | use=216483
+S 69.6,81.6 | Kill Witherbark Goliath for its wristguards | t=Witherbark Goliath | item=253711 | obj=Goliath's Wristguards
+# note: Witherbark Mallet (216483) drops from Witherbark trolls in and around the cave; the Goliath's loot is not shared in a group.
+
+Q 92872 | Wowhead Forever quest 92872 comments (Thyeda, Mesmus9)
+S 17.6,71.9 1 | Use the Pouch of Tomb Dust from the cliff behind Stromgarde. | use=278543
+# note: do not fall into the water; the cliff ledge is reached by going around the left side outside the gate.
+
+Q 2 | Wowhead Forever quest 2 comments (shankynation, Eversion)
+S 77.9,66.1 | Kill Sharptalon for his claw | t=Sharptalon | item=16305
+# note: Sharptalon's claw only drops after turning in The Ashenvale Hunt (talk to Senani repeatedly).
+
+Q 23 | Wowhead Forever quest 23 comments (strom3x, Thottbot)
+S 41,66 | Kill Ursangous for his paw | t=Ursangous | item=16303
+# note: the paw only drops after completing The Ashenvale Hunt with Senani.
+
+Q 24 | Wowhead Forever quest 24 comments (Thottbot, Allakhazam)
+S 57,56 | Kill Shadumbra for her head | t=Shadumbra | item=16304
+# note: Shadumbra patrols between about 54,55 and 57,56; the head only drops after The Ashenvale Hunt is done.
+
+Q 976 | Wowhead Forever quest 976 comments (xepla, Daetur, Allakhazam)
+E
+# note: Feero Ironhand is fragile; three ambush waves on the road, the last is three level 24 demons near the Darkshore border.
+# DONE

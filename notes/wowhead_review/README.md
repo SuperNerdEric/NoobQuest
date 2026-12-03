@@ -44,13 +44,14 @@ Then one block per quest that needs a change, nothing for the rest:
 ```
 Q <id>[,<id>...] | Wowhead Forever quest <id> comments (<commenter names>)
 S [@<zone>] <x>,<y> [minutes] | <step text, <= 12 words> [| t=<NPC;NPC>] [| item=<itemID owned when done>] [| obj=<client objective name>] [| use=<itemID to use>] [| f]
-V [@<zone>] <x>,<y> | <go text, <= 6 words: "Enter the cave", "Take the hidden path up"> [| for=accept|turnin|obj]
+V [@<zone>] <x>,<y> | <go text, <= 6 words: "Enter the cave", "Take the hidden path up"> [| for=accept|turnin|obj|#<n>;S<k>]
 R <yards>
 H #<objective number from the packet> | <hint, < 7 words>
 U #<objective number from the packet> | <itemID>
 A <accept hint, < 7 words: "Wanted poster by the inn door", "upstairs in the inn">
 T <turn-in hint, < 7 words>
 E [| #<n>;#<n> objectives the escort covers; default all]
+E no                          (the data flags it as an escort but it is not one)
 P [@<zone>] <x>,<y>
 D
 ```
@@ -60,7 +61,8 @@ D
   all of its steps: copy the ones to keep. Leave `S` out entirely to keep the existing steps.
   `t=` the monsters/NPCs to target, `f` = friendly NPC (star, not skull). minutes = time spent at the spot.
 - `V` waypoints are walked in order before the targets they are `for` (default `obj`: every objective/step;
-  `accept` = the quest giver; `turnin` = the turn-in NPC). Each becomes a short "go" step; it counts as reached within
+  `#2` = only data objective 2, `S1` = only the quest's first S step, several with `;` e.g. `for=#1;S2`;
+  `accept` = the quest giver; `turnin` = the turn-in NPC). Use `#n`/`S<k>` when only some objectives are in the cave. Each becomes a short "go" step; it counts as reached within
   15 yards and resets once you are more than `R` yards (default 80) from the path through it to the target - give `R`
   for a big cave (e.g. `R 150`) or a small one (`R 40`).
 - `H` hint: appended to the data objective's step. `U`: the item that objective is done with (its button uses it).

@@ -1,0 +1,18 @@
+# Batch 029 reviewed: 14 quests
+Q 1699 | Wowhead Forever quest 1699 comments (GuyKopski, 2338, Allakhazam)
+# note: comments put the Rethban Caverns entrance at 20,27 (old) and 14,31 (Forever, GuyKopski); data objective is at 14.05,24.71; no timer or escort, just run in to the first fork and back.
+
+Q 1708 | Wowhead Forever quest 1708 comments (Thottbot, SpareSimian, Allakhazam)
+H #1 | Underwater, on the sea floor
+
+Q 1710 | Wowhead Forever quest 1710 comments (Allakhazam, Thottbot)
+V @Thousand Needles 13.0,33.0 | Take the ramp into Highperch | for=obj
+
+Q 1711 | Wowhead Forever quest 1711 comments (Allakhazam)
+S @Thousand Needles 12.0,37.0 6 | Loot 20 Sunscorched Shells on the ground at Highperch
+V @Thousand Needles 13.0,33.0 | Take the ramp into Highperch | for=obj
+
+Q 1712 | Wowhead Forever quest 1712 comments (JoeIndy, Lizinator, Glun255, GTMistral)
+S @Alterac Mountains 79.0,66.0 0.5 | Click the cauldron by Bath'rah to make Essence of Exile | item=6851 | obj=Essence of the Exile
+# note: the existing step put the cauldron at Arathi 51.3,50.8; comments say the cauldron is next to Bath'rah in Alterac (79,66).
+# DONE

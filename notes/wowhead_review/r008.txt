@@ -1,0 +1,26 @@
+# Batch 008 reviewed: 15 quests
+Q 2241 | Wowhead Forever quest 2241 comments (9167, Thottbot, Bodomi)
+V @Darnassus 33,16 | Enter the tree entrance | for=turnin
+T Underground inside the Enclave tree
+
+Q 2242 | Wowhead Forever quest 2242 comments (9167, Thottbot, SiR409)
+V @Darnassus 33,16 | Enter the tree entrance | for=accept
+A Underground inside the Enclave tree
+H #1 | Pickpocket from behind, do not kill
+
+Q 2282 | Wowhead Forever quest 2282 comments (Thottbot, Turicus, Allakhazam)
+S @Redridge Mountains 52,44 | Open Lucius's Lockbox in Alther's Mill (needs Pick Lock) | obj=Token of Thievery
+
+Q 2260,2298,2300 | Wowhead Forever quest 2260 comments (Thottbot, Allakhazam)
+T Upstairs in SI:7 headquarters
+
+Q 2281 | Wowhead Forever quest 2281 comments (Thottbot, Allakhazam)
+A Upstairs in SI:7 headquarters
+
+Q 2359 | Wowhead Forever quest 2359 comments (11585, Konarc, Allakhazam, doregan8)
+H #1 | Chest on the tower's top floor
+H #2 | Pickpocket the patrolling drone
+
+Q 2360 | Wowhead Forever quest 2360 comments (11585, Thottbot, Allakhazam)
+T Hidden under a tree by river
+# DONE

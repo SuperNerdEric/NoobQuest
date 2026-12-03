@@ -1,0 +1,37 @@
+# Batch 032 reviewed: 19 quests
+Q 1524 | Wowhead Forever quest 1524 comments (Catharsys, Allakhazam, 1752817)
+V 36.0,57.0 | Take the hidden path up | for=turnin
+R 60
+T Follow narrow winding path to top
+
+Q 1525 | Wowhead Forever quest 1525 comments (28724, 26020, Mushalor, BregoVelen)
+V 53.0,38.0 | Take the ramp above ravine | for=obj
+V 52.8,28.8 | Enter Dustwind Cave | for=obj
+R 60
+# note: these waypoints are only for the Reagent Pouch (#2, Burning Blade Cultists in Dustwind Cave); the Fire Tar (#1) is in the Barrens
+
+Q 1526 | Wowhead Forever quest 1526 comments (Thottbot, Allakhazam, zingzangbing)
+U #2 | 6636
+H #1 | Up the hill, kill middle one
+T Click the brazier on the plateau
+
+Q 1527 | Wowhead Forever quest 1527 comments (Allakhazam)
+A Click the brazier again
+
+Q 1531 | Wowhead Forever quest 1531 comments (Thottbot, Allakhazam)
+V 54.0,45.0 | Take the path up the cliff | for=turnin
+R 40
+T On a high ledge
+
+Q 1532 | Wowhead Forever quest 1532 comments (Thottbot, Allakhazam)
+V 54.0,45.0 | Take the path up the cliff | for=turnin
+R 40
+T On a high ledge
+
+Q 1534 | Wowhead Forever quest 1534 comments (Thottbot, Allakhazam, bogmore)
+U #1 | 7767
+H #1 | Birdbath fountain on lake island
+
+Q 1535 | Wowhead Forever quest 1535 comments (Thottbot, Allakhazam)
+U #1 | 7766
+# DONE

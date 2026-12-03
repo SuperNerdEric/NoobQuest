@@ -1,0 +1,39 @@
+# Batch 018 reviewed: 30 quests
+
+Q 6129 | Wowhead Forever quest 6129 comments (Mariosau, Eriuk, Smebel)
+U #1 | 15826
+# note: Entangling Roots on a gazelle then salve (from close range) counts double.
+
+Q 9051 | Wowhead Forever quest 9051 comments (4526, 25176, Allakhazam)
+U #1 | 22432
+# note: Devilsaur King Mosh also counts; stab then run, or Hibernate/Entangling Roots first.
+
+Q 81924 | Wowhead Forever quest 81924 comments (MrHexo, TheGoldenMan, Kerristrasz)
+S 58.5,52.1 | Read the Feralas shrine text
+S 61,55 | Let a Gordunni Warlock curse you, then Remove Curse | t=Gordunni Warlock
+S 75,59 | Let a Zukk'ash Wasp poison you, then cast Abolish Poison | t=Zukk'ash Wasp
+S 58.5,52.1 | Return to the shrine and kill the Treant Avatar | t=Treant Avatar
+S @The Hinterlands 66,53 | Read shrine, cast Tranquility then Hurricane at once
+S @The Hinterlands 66,53 | Kill the Moonkin Avatar | t=Moonkin Avatar
+S @Azshara 34.6,48.8 | Read shrine; melee Child of Apa'ro for Sacred Stag Heart | t=Child of Apa'ro | item=221326
+S @Azshara 34.6,48.8 | Use Sacred Stag Heart at shrine; kill Hippogryph Avatar | t=Hippogryph Avatar | use=221326
+# note: Abolish Poison is required (Cure Poison does not count). Child of Apa'ro is immune to spells, melee only; its spot is not given in coordinates.
+
+Q 92485 | Wowhead Forever quest 92485 description
+S 42.05,23.49 | Read the Folded Parchment | use=282420
+T Ground floor of the great tree
+
+Q 94638 | Wowhead Forever quest 94638 comments (leofev, Eyyegor, Ideon)
+V 57.72,60.92 | Take the path up the mountain | for=obj
+# note: Ur'endra is in an unmarked cave on the upper cliff, not the cave at the bottom. The quest needs 1 kill; the data lists x8.
+
+Q 98341 | Wowhead Forever quest 98341 comments (Amelladys)
+T Up on the hill
+
+Q 98342,98396,98404 | Wowhead Forever quest 98342 comments (Peijooni, Wixman1234, nosomathete)
+S 72,62 | Click the cat statue at the entrance for stealth
+H #1 | Across the bridge
+H #2 | Below the spiral ramp
+# note: Relics are clickable orbs by the cat statues, nothing drops. Click the statue only in humanoid form. Each relic click refreshes stealth.
+
+# DONE

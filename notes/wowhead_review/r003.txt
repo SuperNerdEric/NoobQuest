@@ -1,0 +1,110 @@
+# Batch 003 reviewed: 67 quests
+
+Q 78092 | Wowhead Forever quest 78092 page text (quest text only)
+T Use the orb on the spear
+# note: the Althalaxx Orb (209748) is used on the Spear of Mannoroth at the turn-in object, after 12 motes.
+
+Q 79939 | Wowhead Forever quest 79939 comments (Stickcorporation, Alucarddp, Insaniak)
+A Click the Broken Warhammer
+
+Q 79945 | Wowhead Forever quest 79945 comments (Kemaro, Zeliek)
+# note: quest starts from the Orders item dropped by the elite Scarlet assassin at Aeonas's hut in Dun Morogh (reached via the Old Dinghy, quest 96449). Kill the assassin, loot the orders (216610), turn in to Katherine.
+
+Q 81765 | Wowhead Forever quest 81765 comments (Ennoris, Jahir, Killaks)
+S @Dustwallow Marsh 66.4,45.4 2 | Talk to Elrick, kill him, loot the Bloody Missive | t=Elrick
+# note: loot the missive from Elrick BEFORE turning in to Innkeeper Janene, or the chain locks up.
+
+Q 81790 | Wowhead Forever quest 81790 comments (WillowJane, ragef1st, wutru)
+S @Hillsbrad Foothills 67.4,14.8 1 | Talk to Brave Stonetorch for the Symbol of Faith | t=Brave Stonetorch | obj=Symbol of Faith | f
+# note: Shimmering Grave Dust = Grave Mound in Princess Theradras's room, Maraudon (dungeon); Triple-Brewed Molten Lager = bought from the barkeep in the Grim Guzzler, Blackrock Depths after Plugger Spazzring (dungeon). Infernal cores drop from elite Infernal Bodyguards/Sentries in northern Felwood. Carry the Note from Gregory (do not bank it).
+
+Q 81885 | Wowhead Forever quest 81885 page text (quest text only)
+S @Felwood 44.7,52.0 2 | Talk to Gregory to start the ritual | t=Gregory | f
+
+Q 84318 | Wowhead Forever quest 84318 comments (Miroell, Millemannen91, Extradus, Pesach)
+A Kill Slack-Jawed Ghoul to spawn him
+H #1 | Top floor, easternmost two-story building
+# note: Orthas only spawns (after killing the Slack-Jawed Ghoul, which walks from the Undercroft graveyard east to the road) for level 55+. Wowhead pins Orthas/ghoul near 23.9,73 in Eastern Plaguelands; the NoobQuest data uses 53.45,58.52 for Orthas on 84318/84319/84330 - verify.
+
+Q 84330 | Wowhead Forever quest 84330 page text (quest text only)
+# note: Wowhead places the Rotting Dwarf Corpse and Mysterious Chest (84330/84332/84414) at 27.4,85.8 (4 spawns); NoobQuest data has 23.05,73.52 - verify.
+
+Q 90902 | Wowhead Forever quest 90902 page text (quest text only)
+H #1 | Heal them with Holy Light
+
+Q 91208 | Wowhead Forever quest 91208 comments (Rillarri)
+S @Tirisfal Glades 27.7,63.8 2 | Talk to the Frightened Paladin, then kill her | t=Frightened Paladin | obj=Frightened Paladin
+
+Q 91209 | Wowhead Forever quest 91209 page text (quest text only)
+S @Tirisfal Glades 60.2,52.7 1 | Report to Shari Stilwell in Brill | t=Shari Stilwell | obj=Shari Stilwell | f
+
+Q 91294 | Wowhead Forever quest 91294 comments (Tanelorn)
+S @Tirisfal Glades 22.0,47.2 1 | Speak with Hilda the Breaker | t=Hilda the Breaker | obj=Hilda the Breaker | f
+S @Tirisfal Glades 22.7,44.7 1 | Speak with Jorin Croge | t=Jorin Croge | obj=Jorin Croge | f
+S @Tirisfal Glades 25.4,50.4 1 | Speak with Ander Solliden; he may wander the road | t=Ander Solliden | obj=Ander Solliden | f
+S @Tirisfal Glades 22.1,44.7 1 | Speak with Danitha Morr | t=Danitha Morr | obj=Danitha Morr | f
+
+Q 91316 | Wowhead Forever quest 91316 comments (Xozus, Snyderz)
+V @Tirisfal Glades 12.9,65.9 | Enter the root cellar | for=obj
+R 60
+H #1 | Down in the root cellar
+
+Q 91317 | Wowhead Forever quest 91317 comments (BowWow)
+H #1 | Upstairs in the house
+
+Q 91861 | Wowhead Forever quest 91861 comments (Visceron, hotpotpie)
+T Caged in the castle basement
+
+Q 91862 | Wowhead Forever quest 91862 comments (Visceron, Zuma, VaniHydross)
+H #1 | Inside the keep basement
+# note: hand in this quest (with the key) before starting the escort 96204, or no credit.
+
+Q 94434 | Wowhead Forever quest 94434 page text (map pins)
+S @Undercity 64.5,34.5 4 | Kill Target Dummies for Linen Cloth | t=Target Dummy | obj=Linen Cloth
+
+Q 94436 | Wowhead Forever quest 94436 page text (quest text only)
+T Downstairs in the keep
+
+Q 94440 | Wowhead Forever quest 94440 comments (Bigkahuna)
+S @Tirisfal Glades 86.6,47.6 5 | Kill Scarlet Crusaders at Venomweb Vale for the plans | t=Scarlet Zealot;Scarlet Friar | obj=Scarlet Crusade Attack Plans
+# note: the plans do NOT drop in Shadowvale; Wowhead pins Scarlet Zealot 51.6,67.6 and Scarlet Friar 78.8,56.2 in Tirisfal too, but the quest text says Venomweb Vale (Falgan is at 86.6,47.6).
+
+Q 95034 | Wowhead Forever quest 95034 comments (Visceron)
+S @Silverpine Forest 43.2,41.0 1 | Speak with Lumina Windsinger | t=Lumina Windsinger | obj=Lumina Windsinger | f
+
+Q 95036 | Wowhead Forever quest 95036 comments (Sabryce, Visceron, Vallation)
+S @Silverpine Forest 43.4,41.1 1 | Take Trevan's Weapon Notes from Trevan Rol | t=Trevan Rol | obj=Trevan's Weapon Notes | f
+# note: keep the notes in your bags (not the bank) or the dungeon drops will not loot. Whitestone Oak Lumber = goblins in Deadmines (Sneed's room), Enchanted Silver Ingot = table by Arugal in Shadowfang Keep, Purified Kor Gem = quest 95042 (Seeking the Kor Gem, Zoram Strand) via naga casters outside Blackfathom Depths.
+
+Q 95125 | Wowhead Forever quest 95125 comments (Visceron)
+S @Hillsbrad Foothills 60.4,26.2 1 | Stand back and watch Ott forge the blade | t=Ott | obj=Ott | f
+
+Q 96204 | Wowhead Forever quest 96204 comments (Visceron, Chobb)
+S @Silverpine Forest 65.55,23.3 5 | Free Lumina from the cage; escort her out of the keep | t=Lumina Windsinger | obj=Lumina Windsinger | f
+E
+# note: gauntlet; Lumina walks out of the keep and courtyard to the pier, then runs off by herself to the Sepulcher. Needs the Fenris Isle Key handed in on 91862 first.
+
+Q 96438 | Wowhead Forever quest 96438 page text (quest text only)
+T Click the Broken Warhammer
+
+Q 96476 | Wowhead Forever quest 96476 comments (Robotpoop, Killaks, wutru)
+S @Felwood 51.1,81.7 1 | Pat the Silver Hand Charger at Emerald Sanctuary | t=Silver Hand Charger | f
+S @Felwood 43.2,57.2 1 | Climb the rope up to Aeonas | obj=Follow Aeonas's trail in Felwood
+
+Q 97176 | Wowhead Forever quest 97176 comments (Drezzick)
+U #1 | 18752
+H #1 | Stand in the green circles
+
+Q 97182 | Wowhead Forever quest 97182 comments (Brasion, Mike21daisu)
+# note: Manna-Enriched Horse Feed comes from quest 97186 (Nathanos Blightcaller, Eastern Plaguelands; Wowhead pin 26.6,74.8). Dire Maul West: kill Tendris Warpwood, turn in to the Ancient Equine Spirit.
+
+Q 97186 | Wowhead Forever quest 97186 comments (Brasion)
+# note: biscuits are sold by the Argent Dawn quartermaster at Light Hope Chapel (Friendly needed); data puts the vendor at Tirisfal 83.3,68.1 - verify. Nathanos is at 26.6,74.8 on Wowhead vs 22.23,63.51 in the data.
+
+Q 98601 | Wowhead Forever quest 98601 page text (quest text only)
+S @Tirisfal Glades 30.8,66.2 1 | Read the Consecrated Scroll, then speak to Aramis | use=282423
+
+Q 1860 | Wowhead Forever quest 1860 comments (Thottbot)
+T Top of tower; take the portal
+
+# DONE
