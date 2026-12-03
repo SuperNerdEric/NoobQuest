@@ -395,13 +395,37 @@ function G.ViaAt(id, kind)
 	return at
 end
 
+-- waypoints marked reached by Skip on a go step stay reached however far away you are, until every quest they were
+-- skipped for is completed or skipped (the player said they are past it; walking off must not bring it back).
+-- NQ.char.goPinned["uiMap:x:y"] = {questID = true, ...}
+local function pins() NQ.char.goPinned = NQ.char.goPinned or {}; return NQ.char.goPinned end
+function G.ViaPin(id, k, kind)
+	local via = NQ.Router.ViaList(id, kind)
+	for i = 1, math.min(k, via and #via or 0) do
+		local key = viaKey(via[i])
+		pins()[key] = pins()[key] or {}
+		pins()[key][id] = true
+	end
+end
+local function pinned(key)
+	local p = pins()[key]
+	if not p then return false end
+	for qid in pairs(p) do
+		if NQ.state.completed[qid] or NQ.char.skipped[qid] then p[qid] = nil end
+	end
+	if next(p) then return true end
+	pins()[key] = nil
+	return false
+end
+
 -- forget reached waypoints we are now far from (farther than the leash - the note's viaLeash, else VIA_LEASH - from
--- every quest path through them).
--- true when one was forgotten: its go steps are due again (G.Refresh)
+-- every quest path through them), unless Skip pinned them.
+-- Returns the set of forgotten keys (their go steps are due again: G.Refresh), or nil when none was.
 local function checkVia()
-	local pos, any = NQ.state.pos, false
-	if not pos or not next(seen()) then return false end
+	local pos = NQ.state.pos
+	if not pos or not next(seen()) then return nil end
 	local near = {}
+	for key in pairs(seen()) do if pinned(key) then near[key] = true end end
 	for id, n in pairs(NQ.Notes) do
 		local leash = n.viaLeash or VIA_LEASH
 		for kind, via in pairs({ obj = n.via, accept = n.viaAccept, turnin = n.viaTurnin }) do
@@ -415,10 +439,53 @@ local function checkVia()
 			end
 		end
 	end
+	local gone
 	for key in pairs(seen()) do
-		if not near[key] then seen()[key] = nil; any = true end
+		if not near[key] then seen()[key] = nil; gone = gone or {}; gone[key] = true end
 	end
-	return any
+	return gone
+end
+
+-- live plan: waypoints were forgotten. A quest still ahead whose path goes through one gets its go steps back, right
+-- before the step they lead to (the accept, the turn-in, or its first objective the path is for) - the rest of the
+-- plan stands. Waypoints of quests not ahead in the plan are just forgotten.
+local function restoreGo(gone)
+	local steps = G.steps
+	local function viaKeyOf(row)   -- the go-path key a row uses (as Router.ViaKindKey)
+		if row[1] == STEP.ACCEPT then return "accept", nil end
+		if row[1] == STEP.TURNIN then return "turnin", nil end
+		if row[1] == STEP.OBJ then return "obj", row[16] and ("#" .. row[16]) or row[15] or "" end
+	end
+	-- (an objective of a quest not picked up yet reads as satisfied: it is still due while its accept is ahead)
+	local pending = {}
+	for _, s in ipairs(steps) do if s[1] == STEP.ACCEPT and not satisfied(s) then pending[s[2]] = true end end
+	local done = {}   -- "id:kind" handled
+	local i = 1
+	while steps[i] do
+		local row = steps[i]
+		local kind, key = viaKeyOf(row)
+		local dk = kind and (row[2] .. ":" .. kind)
+		local vkind = kind ~= "obj" and kind or nil
+		local via = dk and not done[dk] and NQ.Router.ViaList(row[2], vkind, key)
+		if via and (not satisfied(row) or (kind == "obj" and pending[row[2]])) then
+			done[dk] = true
+			local hit = false
+			for _, w in ipairs(via) do if gone[viaKey(w)] then hit = true; break end end
+			if hit then
+				-- the go steps due now replace the ones still listed for this path (a go row sits before its target)
+				for k = i - 1, 1, -1 do
+					local g = steps[k]
+					if g[1] == STEP.GO and g[2] == row[2] and g[13] == vkind then table.remove(steps, k); i = i - 1 end
+				end
+				for k = #via, G.ViaDone(row[2], vkind) + 1, -1 do
+					local w = via[k]
+					table.insert(steps, i, { STEP.GO, row[2], w[2], w[3], w[4], row[6], w[5], w[6], w[7], w[1], 0, k, vkind })
+					i = i + 1
+				end
+			end
+		end
+		i = i + 1
+	end
 end
 
 -- warm the nav library for the step after this one while it has nothing else to do: a route from this step's place
@@ -548,7 +615,8 @@ function G.Refresh()
 	-- it. Nothing is planned or shown until G.Start, after the state is read.
 	if not G.started then return end
 	if dropUnoffered(G.steps) and G.mode == "live" then G.steps = {} end
-	if checkVia() then
+	local gone = checkVia()
+	if gone then
 		-- strayed off a cave path we had started on: its go steps are due again
 		if G.mode == "cached" then   -- step the guide pointer back onto them (they sit right before the objective)
 			local R, i = NQ.Route, NQ.char.routeIndex or 1
@@ -557,8 +625,8 @@ function G.Refresh()
 				if s and s[1] == STEP.GO and G.ViaDone(s[2], s[13]) < (s[12] or 1) then i = k end
 			end
 			NQ.char.routeIndex = i
-		elseif not NQ.Router.Busy() then
-			G.steps = {}   -- live: plan again (the planner adds the go steps back)
+		else
+			restoreGo(gone)   -- live: put the go steps back in front of what they lead to (no re-plan)
 		end
 	end
 	if G.mode == "cached" and (not NQ.Router.UseGuide() or #NQ.Route == 0) then
@@ -697,6 +765,7 @@ function G.Skip()
 		NQ.Print("keeping " .. questLink(s[2]) .. " - it will not be suggested for abandoning again")
 	elseif s[1] == STEP.GO then   -- already past it (or found another way in): the quest stays
 		G.ViaMark(s[2], s[12] or 1, s[13])
+		G.ViaPin(s[2], s[12] or 1, s[13])   -- and stays reached when you are far from it (checkVia)
 	elseif s[1] == STEP.ACCEPT or s[1] == STEP.OBJ or s[1] == STEP.TURNIN or s[1] == STEP.BUY then   -- (no item, no turn-in)
 		NQ.char.skipped[s[2]] = true
 		NQ.Print("skipped " .. questLink(s[2]))
