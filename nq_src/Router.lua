@@ -2518,6 +2518,7 @@ function R.Improve(route, state, rules, region)
 end
 
 R.FALLBACK_QUESTS = 8   -- quests in a fallback plan (instead of a grind step)
+R.FALLBACK_BAR = 0      -- the fallback's bar against grinding (% of grinding's XP a minute, as db.minVsGrind)
 function R.Plan(state)
 	R.nowPlan = false   -- (in case a plan "right now" stopped half way)
 	if R.NowOn() then return R.PlanNow(state) end
@@ -2575,7 +2576,7 @@ function R.Plan(state)
 		local base = ladder[1]
 		local rules = { above = base.above + 1, below = 99, guard = min(base.guard, 5) }
 		local bar, look = db.minVsGrind, db.lookahead
-		db.minVsGrind, db.lookahead = 0, R.FALLBACK_QUESTS
+		db.minVsGrind, db.lookahead = min(bar or 35, R.FALLBACK_BAR), R.FALLBACK_QUESTS
 		R.stage = "all zones, any quest that gives XP"
 		local ok, route = pcall(R.PlanPair, state, rules, nil)
 		db.minVsGrind, db.lookahead = bar, look
@@ -2583,7 +2584,7 @@ function R.Plan(state)
 		if #route > 0 then
 			dbg("planning at level %.2f (%s)", state.level, R.stage)
 			R.lastRoute = route
-			if R.X.warm then R.warmPrev = route end
+			if R.X.warm and not R.X.fbNoWarm then R.warmPrev = route end
 			return R.ToSteps(route, state), #ladder + 1
 		end
 	end
