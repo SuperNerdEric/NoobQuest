@@ -26,9 +26,9 @@ S 72.3,80.9 2 | Use the Case of Fallrook Varietal at Dun Garok's bottom fireplac
 S 72.0,80.4 1 | Loot the Sack of Homebrew Hops between the two staircases. | item=279389 | obj=Sack of Homebrew Hops
 
 Q 98095 | Wowhead Forever quest 98095 comments (BowWow, MoffeGrev, Mountcrazy, Malysef)
-S @Alterac Mountains 38.6,94.1 0.5 | Use Apothecary Vials above Yeti cave, approach from west | use=279395 | obj=Western vial placed
-S 71.6,30.0 0.5 | Use Apothecary Vials on plateau above Dunholde Keep | use=279395 | obj=Northern vial placed
-S 74.2,73.5 0.5 | Use Apothecary Vials on hills north of Dun Garok | use=279395 | obj=Southern vial placed
+S @Alterac Mountains 38.6,94.1 0.5 | Use Apothecary Vials above Yeti cave, approach from west | use=279395 | obj=Western vial placed | rep=#1
+S 71.6,30.0 0.5 | Use Apothecary Vials on plateau above Dunholde Keep | use=279395 | obj=Northern vial placed | rep=#1
+S 74.2,73.5 0.5 | Use Apothecary Vials on hills north of Dun Garok | use=279395 | obj=Southern vial placed | rep=#1
 
 Q 99326 | Wowhead Forever quest 99326 (Wowhead map pins)
 S 52.2,55.4 0.5 | Inspect the Pinto horse | t=Pinto | obj=Pinto | f

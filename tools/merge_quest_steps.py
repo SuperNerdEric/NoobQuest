@@ -145,6 +145,8 @@ def parse_review(path):
                         o = p[4:]
                         st['objName'] = q['objectives'][_objref(o, q, where) - 1].get('name') or o if o.startswith('#') else o
                     elif p.startswith('use='): st['useItem'] = int(p[4:])
+                    elif p.startswith('rep='):   # the data objective(s) this step stands in for, when obj= is the client's wording
+                        st.setdefault('_rep', []).extend(q['objectives'][_objref(r, q, where) - 1].get('name') or '' for r in p[4:].split(';') if r.strip())
                     elif p == 'f': st['friendly'] = True
                     elif p: raise AssertionError((where, 'unknown S field', p))
                 assert len(st['text'].split()) <= 14, (where, 'step text too long', st['text'])
@@ -229,6 +231,7 @@ def apply_reviews(out):
                 rep = {o['name'] for i in ids if i in DB for o in DB[i]['objectives']
                        if o['kind'] in ('item', 'kill', 'killcredit', 'object') and not o.get('locations') and o.get('name')}
                 rep |= {st['objName'] for st in b['steps'] if st.get('objName')}
+                rep |= {r for st in b['steps'] for r in st.pop('_rep', []) if r}
                 e['replaces'] = sorted(rep)
             for k in ('via', 'viaLeash', 'hints', 'objUse', 'accept', 'turnin', 'escort', 'escortPath', 'diesOnPurpose'):
                 if k in b: e[k] = b[k]

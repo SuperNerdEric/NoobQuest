@@ -43,7 +43,7 @@ Then one block per quest that needs a change, nothing for the rest:
 
 ```
 Q <id>[,<id>...] | Wowhead Forever quest <id> comments (<commenter names>)
-S [@<zone>] <x>,<y> [minutes] | <step text, <= 12 words> [| t=<NPC;NPC>] [| item=<itemID owned when done>] [| obj=<client objective name>] [| use=<itemID to use>] [| f]
+S [@<zone>] <x>,<y> [minutes] | <step text, <= 12 words> [| t=<NPC;NPC>] [| item=<itemID owned when done>] [| obj=<client objective name>] [| use=<itemID to use>] [| rep=#<n>] [| f]
 V [@<zone>] <x>,<y> | <go text, <= 6 words: "Enter the cave", "Take the hidden path up"> [| for=accept|turnin|obj|#<n>;S<k>]
 R <yards>
 H #<objective number from the packet> | <hint, < 7 words>
@@ -59,6 +59,7 @@ D
 - `S` steps replace the quest's data objectives they stand in for (`obj=` names one; objectives with no location are
   replaced automatically). If the quest already has a note with steps (EXISTING NOTE in the packet), `S` lines replace
   all of its steps: copy the ones to keep. Leave `S` out entirely to keep the existing steps.
+  `rep=#<n>[;#<n>]` = the data objective(s) the step stands in for when `obj=` holds the client's own wording.
   `t=` the monsters/NPCs to target, `f` = friendly NPC (star, not skull). minutes = time spent at the spot.
 - `V` waypoints are walked in order before the targets they are `for` (default `obj`: every objective/step;
   `#2` = only data objective 2, `S1` = only the quest's first S step, several with `;` e.g. `for=#1;S2`;

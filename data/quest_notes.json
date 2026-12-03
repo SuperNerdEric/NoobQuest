@@ -1208,7 +1208,7 @@
   ]
  },
  "4292": {
-  "source": "Wowhead Forever comments",
+  "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 4292 comments (43758, Thottbot, Allakhazam)",
   "replaces": [
    "Preserved Pheromone Mixture",
    "Preserved Threshadon Meat"
@@ -1220,14 +1220,24 @@
     "x": 71.5,
     "y": 76.0,
     "minutes": 0.5,
-    "haveItem": 11569
+    "haveItem": 11569,
+    "useItem": 11568
    },
    {
-    "text": "Put meat, then pheromones, on the flat black rock.",
+    "text": "Use the meat on the flat black rock.",
     "uiMap": 1449,
     "x": 79.9,
     "y": 49.9,
-    "minutes": 1.0
+    "minutes": 0.5,
+    "useItem": 11569
+   },
+   {
+    "text": "Use the pheromone mixture on the same rock.",
+    "uiMap": 1449,
+    "x": 79.9,
+    "y": 49.9,
+    "minutes": 0.5,
+    "useItem": 11570
    },
    {
     "text": "Kill Lar'korwi and take his head.",
@@ -1236,6 +1246,17 @@
     "y": 49.9,
     "minutes": 3.0,
     "target": "Lar'korwi"
+   }
+  ],
+  "via": [
+   {
+    "text": "Take the trail up the mountain",
+    "uiMap": 1449,
+    "x": 76.0,
+    "y": 48.0,
+    "only": [
+     "S2"
+    ]
    }
   ]
  },
@@ -1357,7 +1378,7 @@
   ]
  },
  "4005": {
-  "source": "Wowhead Forever comments",
+  "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 4005 comments (Draemon, Thottbot)",
   "replaces": [
    "Book of Aquor"
   ],
@@ -1367,7 +1388,9 @@
     "uiMap": 1446,
     "x": 70.0,
     "y": 49.9,
-    "minutes": 1.0
+    "minutes": 1.0,
+    "useItem": 11169,
+    "objName": "Book of Aquor"
    },
    {
     "text": "Kill Aquementas; the items become the Silver Totem.",
@@ -1380,7 +1403,7 @@
   ]
  },
  "5051": {
-  "source": "Wowhead Forever comments",
+  "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 5051 comments (Thottbot, Allakhazam)",
   "replaces": [
    "Good Luck Charm"
   ],
@@ -1401,7 +1424,9 @@
     "minutes": 0.5,
     "haveItem": 12723
    }
-  ]
+  ],
+  "accept": "Upstairs in the farmhouse",
+  "turnin": "Upstairs in the farmhouse"
  },
  "4451": {
   "source": "Wowhead Forever comments",
@@ -1446,7 +1471,7 @@
   ]
  },
  "3845": {
-  "source": "Wowhead Forever comments",
+  "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 3845 comments (wishcraft0, Thottbot)",
   "replaces": [],
   "steps": [
    {
@@ -1454,7 +1479,10 @@
     "uiMap": 1449,
     "x": 44.6,
     "y": 8.2,
-    "minutes": 1.0
+    "minutes": 1.0,
+    "target": "Linken",
+    "useItem": 11107,
+    "friendly": true
    }
   ]
  },
@@ -2366,17 +2394,19 @@
   ]
  },
  "465": {
-  "source": "Wowhead Forever comments",
+  "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 465 comments (Thottbot, Allakhazam, Mypciscraze)",
   "replaces": [],
   "steps": [
    {
-    "text": "Click a Dragonmaw Catapult halfway up the camp hill.",
+    "text": "Use the Dwarven Tinder on a Dragonmaw Catapult",
     "uiMap": 1437,
     "x": 47.4,
     "y": 46.9,
-    "minutes": 2.0
+    "minutes": 2.0,
+    "useItem": 3339
    }
-  ]
+  ],
+  "accept": "Upstairs in the keep"
  },
  "8768": {
   "source": "Wowhead Forever comments",
@@ -2405,7 +2435,7 @@
   ]
  },
  "3924": {
-  "source": "Wowhead Forever comments",
+  "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 3924 comments (Thottbot, Allakhazam, Silverado)",
   "replaces": [
    "Samophlange Manual"
   ],
@@ -2418,10 +2448,22 @@
     "minutes": 0.5,
     "haveItem": 11149
    }
-  ]
+  ],
+  "via": [
+   {
+    "text": "Enter the mine",
+    "uiMap": 1454,
+    "x": 60.0,
+    "y": 3.0,
+    "only": [
+     "#3"
+    ]
+   }
+  ],
+  "viaLeash": 60
  },
  "6543": {
-  "source": "Wowhead Forever comments",
+  "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 6543 comments (Thottbot, Allakhazam)",
   "replaces": [
    "Warsong Report"
   ],
@@ -2455,7 +2497,9 @@
     "y": 34.2,
     "minutes": 1.0
    }
-  ]
+  ],
+  "accept": "Top of the eastern tower",
+  "turnin": "Top of the eastern tower"
  },
  "2902": {
   "source": "Wowhead Forever comments",
@@ -2760,7 +2804,7 @@
   ]
  },
  "2459": {
-  "source": "Wowhead Forever comments",
+  "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 2459 comments (Thottbot, wolframwow, Punie)",
   "replaces": [
    "Tallonkai's Jewel"
   ],
@@ -2779,7 +2823,8 @@
     "x": 68.4,
     "y": 53.0,
     "minutes": 0.5,
-    "haveItem": 8050
+    "haveItem": 8050,
+    "useItem": 8049
    }
   ]
  },
@@ -3189,7 +3234,7 @@
   ]
  },
  "93161": {
-  "source": "Wowhead Forever comments",
+  "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 93161 comments (S4rd0nyx, kalarel)",
   "replaces": [],
   "steps": [
    {
@@ -3197,14 +3242,17 @@
     "uiMap": 2521,
     "x": 58.1,
     "y": 24.0,
-    "minutes": 2.0
+    "minutes": 2.0,
+    "useItem": 280612
    },
    {
     "text": "Bring the Ancient Hilt to Ealaane Nimbuswalker.",
     "uiMap": 2521,
     "x": 65.8,
     "y": 74.4,
-    "minutes": 1.0
+    "minutes": 1.0,
+    "target": "Ealaane Nimbuswalker",
+    "friendly": true
    }
   ]
  },
@@ -7353,7 +7401,8 @@
  },
  "5621": {
   "replaces": [
-   "Heal and fortify Sentinel Shaya"
+   "Heal and fortify Sentinel Shaya",
+   "Sentinel Shaya"
   ],
   "steps": [
    {
@@ -7383,6 +7432,7 @@
  },
  "5624": {
   "replaces": [
+   "Guard Roberts",
    "Heal and fortify Guard Roberts"
   ],
   "steps": [
@@ -7991,6 +8041,7 @@
  },
  "4786": {
   "replaces": [
+   "Menara Voidrender",
    "Wait for Menara Voidrender to complete your item"
   ],
   "steps": [
@@ -8869,7 +8920,7 @@
   "source": "Wowhead review: Wowhead Forever quest 94495 comments (thinkzalot007, rezzax)",
   "via": [
    {
-    "text": "Take the path up to the cave",
+    "text": "Take the path to the cave",
     "uiMap": 1437,
     "x": 65.2,
     "y": 74.6,
@@ -9621,7 +9672,7 @@
   "source": "Wowhead review: Wowhead Forever quest 1022 comments (Snagrat, 3693, Allakhazam)",
   "via": [
    {
-    "text": "Take the path up to the cave",
+    "text": "Take the path to the cave",
     "uiMap": 1440,
     "x": 54.2,
     "y": 32.5
@@ -10654,7 +10705,7 @@
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 944 comments (Boxofbeer, Macilles, Tiwuno)",
-  "turnin": "Click the scrying bowl to talk to Onu"
+  "turnin": "Click the scrying bowl for Onu"
  },
  "945": {
   "replaces": [],
@@ -11646,15 +11697,12 @@
     "uiMap": 1426,
     "x": 42.5,
     "y": 54.4
-   },
-   {
-    "text": "Stay left, then left at the fork",
-    "uiMap": 1426,
-    "x": 40.5,
-    "y": 50.5
    }
   ],
-  "viaLeash": 80
+  "viaLeash": 80,
+  "hints": {
+   "1": "Stay left, then left at fork"
+  }
  },
  "99207": {
   "replaces": [],
@@ -12683,7 +12731,7 @@
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 4261 comments (dasbaum, Zram, 2091, Allakhazam)",
-  "accept": "Use Flute of the Ancients by the statue",
+  "accept": "Use the flute by the statue",
   "escort": [
    1
   ]
@@ -13367,6 +13415,7 @@
  },
  "98095": {
   "replaces": [
+   "Credit",
    "Northern vial placed",
    "Southern vial placed",
    "Western vial placed"
@@ -14048,7 +14097,7 @@
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 96559 comments (bockos12)",
-  "turnin": "Kit is in a tree trunk in the pit"
+  "turnin": "Tree trunk in the pit"
  },
  "96931": {
   "replaces": [],
@@ -14087,7 +14136,7 @@
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 99670 comments (Sella80, Sefin)",
-  "turnin": "Click the crow statue on the bridge first"
+  "turnin": "Click the bridge crow statue first"
  },
  "746": {
   "replaces": [],
@@ -16110,7 +16159,7 @@
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 1081 comments (9614, Thottbot)",
-  "turnin": "Top floor of the Temple of the Moon"
+  "turnin": "Temple of the Moon, top floor"
  },
  "1088": {
   "replaces": [],
@@ -16436,7 +16485,8 @@
  },
  "1249": {
   "replaces": [
-   "Defeat Tapoke Jahn"
+   "Defeat Tapoke Jahn",
+   "Tapoke \"Slim\" Jahn"
   ],
   "steps": [
    {
@@ -16710,7 +16760,7 @@
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 599 comments (Thottbot, Allakhazam)",
-  "turnin": "Top floor of the inn, on the bow"
+  "turnin": "Inn top floor, on the bow"
  },
  "602": {
   "replaces": [],
@@ -16899,6 +16949,7 @@
  },
  "3625": {
   "replaces": [
+   "Galvan the Ancient",
    "Weaponry Creation"
   ],
   "steps": [
@@ -16957,5 +17008,4112 @@
     "for": "accept"
    }
   ]
+ },
+ "1392": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill Noboru for his cudgel, then right-click it",
+    "uiMap": 1435,
+    "x": 55.6,
+    "y": 34.4,
+    "minutes": 1,
+    "haveItem": 6196,
+    "target": "Noboru"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 1392 comments (Thottbot, Allakhazam, pb4udie)"
+ },
+ "1393": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1393 comments (Thottbot, Allakhazam, emmaworld)",
+  "turnin": "Click Galen's Strongbox on the island",
+  "escort": true
+ },
+ "1418": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1418 comments (Thottbot)",
+  "turnin": "Top floor of the tower"
+ },
+ "1429": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1429 comments (Ormriss, Thottbot)",
+  "turnin": "Drop down left of temple stairs"
+ },
+ "1425": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1425 comments (Thottbot)"
+ },
+ "2623": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2623 comments (10673, Thottbot, WokkaD)",
+  "via": [
+   {
+    "text": "Enter the murloc cave",
+    "uiMap": 1435,
+    "x": 66.0,
+    "y": 76.0
+   }
+  ]
+ },
+ "10": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 10 comments (woofpuppy, Thottbot, Allakhazam)",
+  "via": [
+   {
+    "text": "Enter the hive tunnel",
+    "uiMap": 1446,
+    "x": 55.8,
+    "y": 69.0
+   }
+  ],
+  "hints": {
+   "1": "NW alcove of big square room"
+  }
+ },
+ "93585": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 93585 comments (EvilMerc, Rukene)",
+  "escort": true
+ },
+ "648": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 648 comments (Thottbot, Allakhazam, 2038)",
+  "turnin": "Upstairs, middle of town",
+  "escort": true
+ },
+ "992": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 992 comments (4413, 16074, Thottbot)",
+  "objUse": {
+   "1": 8584
+  }
+ },
+ "1560": {
+  "replaces": [
+   "Torta"
+  ],
+  "steps": [
+   {
+    "text": "Lead Tooga to Torta",
+    "uiMap": 1446,
+    "x": 66.6,
+    "y": 25.7,
+    "minutes": 1,
+    "target": "Torta",
+    "objName": "Torta",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 1560 comments (Thottbot, diri, jalidi, Killaks)",
+  "escort": true
+ },
+ "2641": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2641 comments (1908, mashby, Thottbot)",
+  "hints": {
+   "1": "Underwater at lake bottom"
+  }
+ },
+ "2873": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2873 comments (Sueka, Thottbot, Allakhazam)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 1446,
+    "x": 68.5,
+    "y": 41.4
+   }
+  ],
+  "hints": {
+   "1": "Upstairs in the two-story house"
+  }
+ },
+ "2875": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2875 comments (Sueka, Thottbot)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 1446,
+    "x": 68.5,
+    "y": 41.4
+   }
+  ]
+ },
+ "2954": {
+  "replaces": [
+   "Stone Watcher of Norgannon"
+  ],
+  "steps": [
+   {
+    "text": "Click pedestal, then talk through the spirit's dialogue",
+    "uiMap": 1446,
+    "x": 37.6,
+    "y": 81.4,
+    "minutes": 1,
+    "target": "Stone Watcher of Norgannon",
+    "objName": "Stone Watcher of Norgannon",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 2954 comments (Thottbot, Allakhazam, Kouz, TurtleTaud, Falar)",
+  "accept": "Click the Uldum Pedestal",
+  "turnin": "Click the pedestal, not the spirit"
+ },
+ "3520": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 3520 comments (Thottbot, Dzerro, cheheze, 874940)",
+  "objUse": {
+   "1": 10699
+  }
+ },
+ "4507": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the lure on the crystal, then fight outside",
+    "uiMap": 1449,
+    "x": 44.0,
+    "y": 81.0,
+    "minutes": 1,
+    "useItem": 11833
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 4507 comments (11833, Thottbot, Allakhazam, 238558)",
+  "via": [
+   {
+    "text": "Enter the hive, keep right",
+    "uiMap": 1449,
+    "x": 50.0,
+    "y": 78.0
+   }
+  ]
+ },
+ "5801,5802": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5801 comments (Camaris, 8825, Thottbot, Allakhazam)",
+  "via": [
+   {
+    "text": "Take the ramp up the ridge",
+    "uiMap": 1449,
+    "x": 53.0,
+    "y": 42.8
+   }
+  ],
+  "objUse": {
+   "1": 14644
+  }
+ },
+ "8365,8366": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 8365 comments (Thottbot, Sueka, Allakhazam)",
+  "via": [
+   {
+    "text": "Enter the cave to the cove",
+    "uiMap": 1446,
+    "x": 68.5,
+    "y": 41.4
+   }
+  ]
+ },
+ "8585": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 8585 comments (Thottbot)",
+  "via": [
+   {
+    "text": "Enter the Isle valley",
+    "uiMap": 1444,
+    "x": 35.0,
+    "y": 88.0
+   }
+  ]
+ },
+ "8606": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the kit at the drop-off, then wait",
+    "uiMap": 1452,
+    "x": 67.2,
+    "y": 72.4,
+    "minutes": 2.0,
+    "useItem": 21042
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 8606 comments (2030451, Thottbot)"
+ },
+ "8924": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 8924 comments (Thottbot, Gulanga, Raugmar)",
+  "objUse": {
+   "1": 21946,
+   "2": 21946,
+   "3": 21946
+  }
+ },
+ "8928": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 8928 comments (Thottbot, 4nubis, Amallah)",
+  "hints": {
+   "1": "Hug right wall; cave up ramp"
+  }
+ },
+ "475": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 475 comments (9167, Thottbot)",
+  "turnin": "Upstairs in the first house"
+ },
+ "476": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 476 comments (Thottbot)",
+  "accept": "Upstairs in the first house"
+ },
+ "483": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 483 comments (Boxofbeer, Nezzey, PPSF)",
+  "via": [
+   {
+    "text": "Enter Ban'ethil Barrow Den",
+    "uiMap": 1438,
+    "x": 44.41,
+    "y": 57.84
+   }
+  ],
+  "viaLeash": 60
+ },
+ "486": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 486 comments (Thottbot, Allakhazam)",
+  "via": [
+   {
+    "text": "Take the hidden path up",
+    "uiMap": 1438,
+    "x": 39.56,
+    "y": 76.64
+   }
+  ]
+ },
+ "487": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 487 comments (Silden, KryHavoc, VaeliraIronleaf)",
+  "turnin": "Patrols the road, not at marker"
+ },
+ "489": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 489 comments (Thottbot, Allakhazam)",
+  "hints": {
+   "1": "Click smoking cones by trees"
+  }
+ },
+ "919": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 919 comments (Thottbot)",
+  "hints": {
+   "1": "Click the sprouts around lake"
+  }
+ },
+ "922": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 922 comments (Thottbot, Allakhazam)",
+  "turnin": "Walks Cenarion Enclave paths"
+ },
+ "929": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 929 comments (Boxofbeer, Allakhazam)",
+  "objUse": {
+   "1": 5619
+  }
+ },
+ "932": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 932 comments (Endek, Medussa, VaeliraIronleaf, Arugula)",
+  "via": [
+   {
+    "text": "Enter the Fel Rock cave",
+    "uiMap": 1438,
+    "x": 54.6,
+    "y": 52.6
+   }
+  ],
+  "hints": {
+   "1": "On a ledge, past the river"
+  }
+ },
+ "933": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 933 comments (Boxofbeer)",
+  "objUse": {
+   "1": 5621
+  }
+ },
+ "935": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 935 comments (Thottbot)",
+  "turnin": "Top floor of Enclave tower"
+ },
+ "938": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 938 comments (Allakhazam, Grans, swotam)",
+  "escort": true
+ },
+ "940": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 940 comments (Thottbot, Allakhazam)",
+  "turnin": "Top floor of Enclave tower"
+ },
+ "941": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Plant the Tainted Heart in Denalan's Planter",
+    "uiMap": 1438,
+    "x": 60.77,
+    "y": 68.63,
+    "minutes": 1,
+    "useItem": 5217
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 941 comments (Allakhazam)"
+ },
+ "2438": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2438 comments (mikekjrny, Allakhazam)",
+  "hints": {
+   "1": "Dresser inside house, on the right"
+  }
+ },
+ "2561": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2561 comments (Thottbot, Allakhazam)",
+  "objUse": {
+   "1": 8149
+  }
+ },
+ "7383": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 7383 comments (Boxofbeer)",
+  "objUse": {
+   "1": 18152
+  }
+ },
+ "97236": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 97236 comments (123user, Punie)"
+ },
+ "98398": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 98398 comments (none; quest text)",
+  "turnin": "Click the fallen Oracle Tree Bark"
+ },
+ "99050": {
+  "replaces": [
+   "Empty Vial",
+   "Refreshing Spring Water"
+  ],
+  "steps": [
+   {
+    "text": "Buy an Empty Vial from the vendor upstairs.",
+    "uiMap": 1438,
+    "x": 55.3,
+    "y": 56.8,
+    "minutes": 1.0,
+    "objName": "Empty Vial",
+    "friendly": true
+   },
+   {
+    "text": "Buy Refreshing Spring Water from the innkeeper across the road.",
+    "uiMap": 1438,
+    "x": 55.3,
+    "y": 56.8,
+    "minutes": 1.0,
+    "objName": "Refreshing Spring Water",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 99050 comments (falcon2099, g90814)"
+ },
+ "99053": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 99053 comments (123user, Ghastly, Yakiniku, Moredhel)",
+  "accept": "Bottom cave level, alcove near Rageclaw",
+  "escort": true
+ },
+ "849": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 849 comments (danb, WARBOSZ, tmoe1122)",
+  "hints": {
+   "1": "Wooden tower on the ramp down"
+  },
+  "objUse": {
+   "1": 5021
+  }
+ },
+ "853": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 853 comments (Thottbot, Lorcasham)",
+  "via": [
+   {
+    "text": "Enter the Pools of Vision",
+    "uiMap": 1456,
+    "x": 30.0,
+    "y": 30.0,
+    "for": "turnin"
+   }
+  ],
+  "turnin": "Inside the cave under Spirit Rise"
+ },
+ "857": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 857 comments (Thottbot, Yimbo, kk60)",
+  "hints": {
+   "1": "Chest in the keep basement"
+  }
+ },
+ "863": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 863 comments (1651, Thottbot, Allakhazam)",
+  "escort": true
+ },
+ "870": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 870 comments (globalmenace, Anthraxius, Allakhazam)",
+  "hints": {
+   "1": "Dive to the bubbling fissure"
+  }
+ },
+ "872": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 872 comments (1646, Thottbot, Allakhazam)",
+  "escort": false
+ },
+ "877": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 877 comments (Thottbot, Allakhazam)",
+  "objUse": {
+   "1": 5068
+  }
+ },
+ "879": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 879 comments (41567, Thottbot, Allakhazam)",
+  "hints": {
+   "3": "In hut up the hill"
+  }
+ },
+ "881": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 881 comments (Thottbot, Allakhazam)",
+  "objUse": {
+   "1": 10327
+  }
+ },
+ "882": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 882 comments (5188, 8579, Painor)",
+  "objUse": {
+   "1": 10338
+  }
+ },
+ "898": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 898 comments (TheOnyx, Allakhazam, Tecfan, Khaelian)",
+  "accept": "Ground floor of the first tower",
+  "escort": true
+ },
+ "905": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 905 comments (Allakhazam, MasterJunn: right-click each nest with a feather)",
+  "objUse": {
+   "1": 5165,
+   "2": 5165,
+   "3": 5165
+  }
+ },
+ "1060": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1060 comments (ProxyNSL, Allakhazam: path south at 71.8,91.0 leads to the troll camp and cave)",
+  "via": [
+   {
+    "text": "Take the path south",
+    "uiMap": 1442,
+    "x": 71.8,
+    "y": 91.0,
+    "for": "turnin"
+   }
+  ]
+ },
+ "3281": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 3281 comments (Gralorn: canyon entrance at 57.35,52.04; chest at the very back)",
+  "via": [
+   {
+    "text": "Enter the raptor grounds",
+    "uiMap": 1413,
+    "x": 57.4,
+    "y": 52.0,
+    "only": [
+     "#1"
+    ]
+   }
+  ],
+  "hints": {
+   "1": "Chest at the back, past raptors"
+  }
+ },
+ "3370": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 3370 comments (Mypciscraze: Mathrengyl is on the 2nd floor)",
+  "turnin": "Second floor"
+ },
+ "3513": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 3513 comments (Allakhazam, Thottbot: Kadrak is on the 2nd floor of the right tower)",
+  "turnin": "Second floor of the right tower"
+ },
+ "3514": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 3514 comments (Thottbot, Allakhazam: Kadrak is on the 2nd floor of the right tower)",
+  "accept": "Second floor of the right tower",
+  "turnin": "Second floor of the right tower"
+ },
+ "4021": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Ask Regthar where the invaders are",
+    "uiMap": 1413,
+    "x": 45.34,
+    "y": 28.41,
+    "minutes": 1.0,
+    "target": "Regthar Deathgate",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 4021 comments (Zhenocnra, Allakhazam, katizzle)",
+  "hints": {
+   "1": "Kill Krom'zar, then click banner"
+  },
+  "escort": true
+ },
+ "4921": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4921 comments (Axidos, Thottbot, Tebinium)",
+  "hints": {
+   "1": "Click corpse, inspect body further"
+  }
+ },
+ "5041": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5041 comments (Allakhazam, Thottbot, Wimbleton)",
+  "hints": {
+   "1": "Click crate pile, not a drop"
+  }
+ },
+ "5052": {
+  "replaces": [
+   "Blood Shard"
+  ],
+  "steps": [
+   {
+    "text": "Loot Blood Shards from Bristlebacks or mine veins",
+    "uiMap": 1413,
+    "x": 44.8,
+    "y": 51.6,
+    "minutes": 1,
+    "target": "Bristleback Thornweaver;Bristleback Hunter",
+    "objName": "Blood Shard"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 5052 comments (Thottbot, Allakhazam, 1815744)"
+ },
+ "6541": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 6541 comments (Thottbot, Allakhazam)",
+  "turnin": "Top of the eastern tower"
+ },
+ "79007": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 79007 comments (Onsokomaru, Chickenman117, Alindrius)",
+  "turnin": "Click the Nailed Plank too"
+ },
+ "79192": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 79192 comments (Sifhyr, Arleos1, Radax135)",
+  "accept": "Click the Nailed Plank",
+  "turnin": "Pocket Litter: first aid crate"
+ },
+ "95495": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 95495 comments (p0rk1, Lucy1342, Yedra)",
+  "via": [
+   {
+    "text": "Take the ridge path up",
+    "uiMap": 1413,
+    "x": 44.3,
+    "y": 12.2,
+    "for": "turnin"
+   }
+  ],
+  "turnin": "On top of the ridge"
+ },
+ "95508": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 95508 comments (Mourist, Vezaren, SirGrahame)",
+  "escort": true
+ },
+ "97003,97005": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 97003 comments (Unic0rnSn0t, Snagod, geekySmurfer)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 1413,
+    "x": 58.2,
+    "y": 24.9
+   }
+  ]
+ },
+ "97253": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 97253 comments (Tecfan)",
+  "via": [
+   {
+    "text": "Take the path up",
+    "uiMap": 1413,
+    "x": 63.7,
+    "y": 44.2
+   }
+  ]
+ },
+ "98093": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 98093 comments (Qece)",
+  "accept": "Up in the tree",
+  "turnin": "Up in the tree"
+ },
+ "167,168": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 167 comments (Mypciscraze, Casslynda11, MajorlyCool)",
+  "via": [
+   {
+    "text": "Enter the mine building",
+    "uiMap": 1453,
+    "x": 42.5,
+    "y": 71.7
+   }
+  ]
+ },
+ "92753": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92753 comments (123user, Lejak, genaia)",
+  "objUse": {
+   "1": 254553
+  },
+  "turnin": "Outside the Deadmines back exit"
+ },
+ "77": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 77 comments (Thottbot, sharnaak, CruJones033)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 1425,
+    "x": 57.0,
+    "y": 38.0,
+    "only": [
+     "#1"
+    ]
+   },
+   {
+    "text": "Take the hill path up",
+    "uiMap": 1425,
+    "x": 20.84,
+    "y": 47.79,
+    "for": "accept"
+   },
+   {
+    "text": "Take the hill path up",
+    "uiMap": 1425,
+    "x": 20.84,
+    "y": 47.79,
+    "for": "turnin"
+   }
+  ]
+ },
+ "836": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 836 comments (Thottbot, Allakhazam, Ayydre)",
+  "escort": true
+ },
+ "1451": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1451 comments (fabflippintastic, Thottbot, Allakhazam)",
+  "via": [
+   {
+    "text": "Take the hill path up",
+    "uiMap": 1425,
+    "x": 20.84,
+    "y": 47.79,
+    "for": "turnin"
+   }
+  ]
+ },
+ "1452": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1452 comments (Thottbot)",
+  "via": [
+   {
+    "text": "Take the hill path up",
+    "uiMap": 1425,
+    "x": 20.84,
+    "y": 47.79,
+    "for": "accept"
+   },
+   {
+    "text": "Take the hill path up",
+    "uiMap": 1425,
+    "x": 20.84,
+    "y": 47.79,
+    "for": "turnin"
+   }
+  ]
+ },
+ "1469": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1469 comments (fabflippintastic, Thottbot)",
+  "via": [
+   {
+    "text": "Take the hill path up",
+    "uiMap": 1425,
+    "x": 20.84,
+    "y": 47.79,
+    "for": "accept"
+   }
+  ]
+ },
+ "2742": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2742 comments (Thottbot, Allakhazam)",
+  "turnin": "Stone tablet on small island",
+  "escort": true
+ },
+ "2782": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2782 comments (Thottbot, Allakhazam)",
+  "accept": "Stone tablet on small island"
+ },
+ "2932": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the pike to attach 20 skulls",
+    "uiMap": 1434,
+    "x": 30.6,
+    "y": 57.9,
+    "minutes": 1,
+    "useItem": 15002
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 2932 comments (4069, Thottbot, fleps)",
+  "hints": {
+   "2": "Plant the laden pike inside village"
+  }
+ },
+ "2933": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2933 comments (Echo, Thottbot, 15314)",
+  "accept": "Click the bottle lying on the table"
+ },
+ "2937": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Read the parchment at the altar to summon Shadra",
+    "uiMap": 1411,
+    "x": 34.0,
+    "y": 72.5,
+    "minutes": 1,
+    "useItem": 9323
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 2937 comments (Allakhazam, Thottbot, sharnaak)"
+ },
+ "2989": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2989 comments (5016, Thottbot, 47561)",
+  "hints": {
+   "1": "Top of the altar steps"
+  }
+ },
+ "2990": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2990 comments (Thottbot, Allakhazam)",
+  "turnin": "Top floor of the tower"
+ },
+ "2992": {
+  "replaces": [
+   "Thadius Grimshade"
+  ],
+  "steps": [
+   {
+    "text": "Wait for Grimshade to finish the ritual",
+    "uiMap": 1419,
+    "x": 66.9,
+    "y": 19.5,
+    "minutes": 1,
+    "target": "Thadius Grimshade",
+    "objName": "Thadius Grimshade",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 2992 comments (Blacktalis, cheheze)",
+  "escort": true
+ },
+ "2994": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2994 comments (Thottbot, Allakhazam, djkroo)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 1425,
+    "x": 56.5,
+    "y": 68.0,
+    "only": [
+     "#1"
+    ]
+   }
+  ]
+ },
+ "4787": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4787 comments (fabflippintastic, Amethyst, Zarroe)",
+  "via": [
+   {
+    "text": "Enter the cave behind the altar",
+    "uiMap": 1446,
+    "x": 59.0,
+    "y": 78.6
+   }
+  ]
+ },
+ "7843": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 7843 comments (Ormriss, sharnaak, Thottbot)",
+  "objUse": {
+   "1": 19036
+  }
+ },
+ "7845": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 7845 comments (Thottbot, Allakhazam)",
+  "turnin": "Atop Jintha'alor, lying on the altar"
+ },
+ "7849": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 7849 comments (Ormriss, Thottbot, Allakhazam)",
+  "hints": {
+   "1": "Top level, far north wolf pen",
+   "2": "Ooze pit, one level below top"
+  }
+ },
+ "7861": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 7861 comments (Allakhazam)",
+  "accept": "Notice board beside the stable master"
+ },
+ "1446": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1446 comments (Allakhazam, Thottbot)",
+  "turnin": "Ledge left of the temple stairs"
+ },
+ "1100": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Loot the journal from the dwarf corpse",
+    "uiMap": 1444,
+    "x": 31.3,
+    "y": 28.1,
+    "minutes": 1
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 1100 comments (moperyman, Gibsomething, Punie, Pubbles)"
+ },
+ "1115": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1115 comments (Allakhazam, Thottbot)",
+  "turnin": "Top floor of the inn"
+ },
+ "1117": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1117 comments (Allakhazam, Thottbot)",
+  "accept": "Top floor of the inn"
+ },
+ "1149": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1149 comments (Thottbot, geekySmurfer, TRGJenkins)",
+  "via": [
+   {
+    "text": "Take the ramp up",
+    "uiMap": 1441,
+    "x": 54.66,
+    "y": 44.67,
+    "for": "accept"
+   },
+   {
+    "text": "Take the ramp up",
+    "uiMap": 1441,
+    "x": 54.66,
+    "y": 44.67,
+    "for": "turnin"
+   }
+  ]
+ },
+ "1150": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1150 comments (Tankme, Thottbot, Allakhazam)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 1441,
+    "x": 27.0,
+    "y": 51.0
+   }
+  ],
+  "hints": {
+   "1": "Break crates to spawn her"
+  }
+ },
+ "1154": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1154 comments (Yagi, Thottbot, Allakhazam)",
+  "via": [
+   {
+    "text": "Enter the Talondeep tunnel",
+    "uiMap": 1442,
+    "x": 78.0,
+    "y": 42.0
+   }
+  ],
+  "hints": {
+   "1": "Deep inside, on central platform"
+  }
+ },
+ "1181": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1181 comments (Allakhazam)",
+  "turnin": "Top floor of the tavern"
+ },
+ "1182": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1182 comments (Thottbot, 4526, Allakhazam)",
+  "hints": {
+   "2": "Top of the oil tower"
+  },
+  "objUse": {
+   "1": 5851
+  }
+ },
+ "1187": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1187 comments (Thottbot, nmb3000, Allakhazam)",
+  "via": [
+   {
+    "text": "Climb up from the bay",
+    "uiMap": 1445,
+    "x": 55.8,
+    "y": 50.0
+   }
+  ]
+ },
+ "1190": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1190 comments (Thottbot, Wyr3d, Allakhazam)"
+ },
+ "1194": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1194 comments (Allakhazam, Thottbot)",
+  "accept": "Click the plans once Rizzle leaves"
+ },
+ "4767": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4767 comments (13910, Thottbot, Derrgit)",
+  "via": [
+   {
+    "text": "Take the ramp up to Highperch",
+    "uiMap": 1441,
+    "x": 14.0,
+    "y": 33.0
+   }
+  ]
+ },
+ "4770": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4770 comments (13510, emmaworld, Wimbleton)",
+  "via": [
+   {
+    "text": "Take the ramp up to Highperch",
+    "uiMap": 1441,
+    "x": 14.0,
+    "y": 33.0,
+    "for": "accept"
+   }
+  ],
+  "escort": true
+ },
+ "4904": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4904 comments (soneil, ataylor, emmaworld)",
+  "via": [
+   {
+    "text": "Take the ramp up the pinnacle",
+    "uiMap": 1441,
+    "x": 31.1,
+    "y": 36.9,
+    "for": "accept"
+   }
+  ],
+  "escort": true
+ },
+ "4966": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4966 comments (Tankme, Allakhazam)",
+  "escort": true
+ },
+ "5062": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5062 comments (Beviselynt, Thottbot, Stephni)",
+  "hints": {
+   "1": "Many are underwater in the lake"
+  }
+ },
+ "5064": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5064 comments (Tecfan, Phayth, Tankme)",
+  "via": [
+   {
+    "text": "Take the ramp up the pinnacle",
+    "uiMap": 1441,
+    "x": 31.1,
+    "y": 36.9
+   }
+  ]
+ },
+ "5088": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5088 comments (Tankme, Ekirix, Potawto)",
+  "via": [
+   {
+    "text": "Take the ramp up",
+    "uiMap": 1456,
+    "x": 31.2,
+    "y": 37.0
+   }
+  ],
+  "objUse": {
+   "1": 12785
+  }
+ },
+ "5147": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5147 comments (13910, dendromecion, ataylor)",
+  "via": [
+   {
+    "text": "Take the ramp up",
+    "uiMap": 1441,
+    "x": 31.2,
+    "y": 37.0
+   }
+  ]
+ },
+ "5151": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Open the panther cage with the key",
+    "uiMap": 1441,
+    "x": 22.8,
+    "y": 24.5,
+    "minutes": 1,
+    "useItem": 12942
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 5151 comments (10574, Ormriss, Thottbot)"
+ },
+ "6627": {
+  "replaces": [
+   "Braug Dimspirit"
+  ],
+  "steps": [
+   {
+    "text": "Talk to Braug, answer Neltharion, talk again",
+    "uiMap": 1442,
+    "x": 78.8,
+    "y": 45.7,
+    "minutes": 1,
+    "target": "Braug Dimspirit",
+    "objName": "Braug Dimspirit",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 6627 comments (5340, Aracai, 2998)"
+ },
+ "6628": {
+  "replaces": [
+   "Parqual Fintallas"
+  ],
+  "steps": [
+   {
+    "text": "Talk to Parqual, answer Ner'zhul, talk again",
+    "uiMap": 1458,
+    "x": 57.8,
+    "y": 65.4,
+    "minutes": 1,
+    "target": "Parqual Fintallas",
+    "objName": "Parqual Fintallas",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 6628 comments (5097, Stza, Tankme)"
+ },
+ "98070": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 98070 comments (BowWow, DoctorJohnMD)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 1441,
+    "x": 27.5,
+    "y": 49.5,
+    "only": [
+     "#3"
+    ]
+   }
+  ]
+ },
+ "264": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 264 comments (Thottbot, Forolden, Stoichkov)",
+  "turnin": "Click the candlelit tomb, not the pendant"
+ },
+ "1064": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1064 comments (Allakhazam)",
+  "via": [
+   {
+    "text": "Enter the Pools of Vision",
+    "uiMap": 1456,
+    "x": 30.0,
+    "y": 30.0,
+    "for": "turnin"
+   }
+  ]
+ },
+ "1067": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1067 comments (Allakhazam; entrance coords from quest 1064)",
+  "via": [
+   {
+    "text": "Enter the Pools of Vision",
+    "uiMap": 1424,
+    "x": 30.0,
+    "y": 30.0,
+    "for": "turnin"
+   }
+  ]
+ },
+ "1086": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1086 comments (WokkaD, MorsGladius, Allakhazam)",
+  "objUse": {
+   "2": 5638
+  }
+ },
+ "1136": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use Fresh Carcass at the Flame of Uzel",
+    "uiMap": 1416,
+    "x": 37.5,
+    "y": 67.2,
+    "minutes": 1,
+    "useItem": 5810,
+    "target": "Frostmaw"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 1136 comments (sinjin, CruJones033, 10258)"
+ },
+ "1195": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1195 comments (Allakhazam, panicstation, eudo)",
+  "objUse": {
+   "1": 5867
+  }
+ },
+ "1197": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1197 comments (10251, Pixelfox, Painor, ToviValdora)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 1441,
+    "x": 44.0,
+    "y": 37.5,
+    "only": [
+     "#1"
+    ]
+   }
+  ],
+  "hints": {
+   "1": "Follow left wall to bottom"
+  },
+  "objUse": {
+   "1": 5868
+  }
+ },
+ "2966": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2966 comments (29614, Allakhazam, GTMistral)",
+  "turnin": "Click pedestal, talk ghost, repeat"
+ },
+ "2967": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2967 comments (Allakhazam)",
+  "accept": "Click the Uldum Pedestal"
+ },
+ "361": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 361 comments (Damdrara, ShadoKitten, Mussidenn)"
+ },
+ "370": {
+  "replaces": [
+   "Captain Perrine"
+  ],
+  "steps": [
+   {
+    "text": "Kill Captain Perrine in the tower",
+    "uiMap": 1420,
+    "x": 51.6,
+    "y": 67.6,
+    "minutes": 1,
+    "target": "Captain Perrine",
+    "objName": "Captain Perrine"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 370 comments (Thottbot, Allakhazam)"
+ },
+ "371": {
+  "replaces": [
+   "Captain Vachon"
+  ],
+  "steps": [
+   {
+    "text": "Kill Captain Vachon in the tower",
+    "uiMap": 1420,
+    "x": 78.8,
+    "y": 56.0,
+    "minutes": 1,
+    "target": "Captain Vachon",
+    "objName": "Captain Vachon"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 371 comments (Thottbot, vanDegen)"
+ },
+ "372": {
+  "replaces": [
+   "Captain Melrache",
+   "Scarlet Bodyguard"
+  ],
+  "steps": [
+   {
+    "text": "Kill Captain Melrache in the tower",
+    "uiMap": 1420,
+    "x": 79.4,
+    "y": 25.4,
+    "minutes": 1,
+    "target": "Captain Melrache",
+    "objName": "Captain Melrache"
+   },
+   {
+    "text": "Kill two Scarlet Bodyguards",
+    "uiMap": 1420,
+    "x": 79.4,
+    "y": 25.2,
+    "minutes": 1,
+    "target": "Scarlet Bodyguard",
+    "objName": "Scarlet Bodyguard"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 372 comments (Thottbot, Allakhazam)"
+ },
+ "375": {
+  "replaces": [
+   "Coarse Thread"
+  ],
+  "steps": [
+   {
+    "text": "Buy Coarse Thread from Abigail Shiel in Brill",
+    "uiMap": 1420,
+    "x": 61.0,
+    "y": 52.0,
+    "minutes": 1,
+    "target": "Abigail Shiel",
+    "friendly": true,
+    "objName": "Coarse Thread"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 375 comments (8601, netherbane, 8601)"
+ },
+ "398": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 398 comments (4962, 1646, Thottbot)",
+  "hints": {
+   "1": "Inside the small hut"
+  }
+ },
+ "405,411": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 405 comments (Allakhazam, Thottbot)",
+  "turnin": "Magic Quarter, upstairs outer ring"
+ },
+ "407": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 407 comments (Thottbot, Allakhazam, RedracerNZ)",
+  "turnin": "Cellar stairs, back of the tavern"
+ },
+ "408": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 408 comments (Thottbot, kamillion83, 26862)",
+  "via": [
+   {
+    "text": "Enter the crypt",
+    "uiMap": 1420,
+    "x": 52.3,
+    "y": 26.7
+   }
+  ],
+  "viaLeash": 40,
+  "hints": {
+   "3": "Bottom floor of crypt"
+  }
+ },
+ "409": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Light the Candle of Beckoning on the altar",
+    "uiMap": 1420,
+    "x": 66.6,
+    "y": 44.8,
+    "minutes": 1.0,
+    "useItem": 3080
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 409 comments (8579, Thottbot, Allakhazam)"
+ },
+ "492": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 492 comments (26862, Thottbot)",
+  "turnin": "Cellar stairs, left of kitchen"
+ },
+ "5481": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5481 comments (8825, linda535, Dxryl)",
+  "accept": "Wanders the road to Deathknell",
+  "turnin": "Wanders around the graveyard"
+ },
+ "5482": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5482 comments (8825)",
+  "accept": "Wanders around the graveyard",
+  "turnin": "Wanders around the graveyard"
+ },
+ "5901": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5901 comments (TheOnyx, Thottbot)",
+  "objUse": {
+   "1": 15042
+  }
+ },
+ "86784": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 86784 comments (Sanstus)"
+ },
+ "95314": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 95314 comments (Targriss, Trottster, Snyderz)",
+  "via": [
+   {
+    "text": "Enter the basement",
+    "uiMap": 1420,
+    "x": 12.9,
+    "y": 65.7
+   }
+  ],
+  "viaLeash": 60
+ },
+ "95328": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 95328 comments (Snyderz)",
+  "via": [
+   {
+    "text": "Enter the crypt basement",
+    "uiMap": 1458,
+    "x": 12.9,
+    "y": 65.7
+   }
+  ],
+  "viaLeash": 60
+ },
+ "96896": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 96899 comments (Wozie)",
+  "accept": "Upstairs; take the left ramp"
+ },
+ "96899": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 96899 comments (Wozie)",
+  "turnin": "Upstairs; take the left ramp"
+ },
+ "96997": {
+  "replaces": [
+   "Black Skeletal Horse",
+   "Blue Skeletal Horse",
+   "Brown Skeletal Horse",
+   "Red Skeletal Horse"
+  ],
+  "steps": [
+   {
+    "text": "Inspect the Red Skeletal Horse",
+    "uiMap": 1420,
+    "x": 59.9,
+    "y": 52.6,
+    "minutes": 1.0,
+    "target": "Red Skeletal Horse",
+    "friendly": true,
+    "objName": "Red Skeletal Horse"
+   },
+   {
+    "text": "Inspect the Brown Skeletal Horse",
+    "uiMap": 1420,
+    "x": 59.9,
+    "y": 52.6,
+    "minutes": 1.0,
+    "target": "Brown Skeletal Horse",
+    "friendly": true,
+    "objName": "Brown Skeletal Horse"
+   },
+   {
+    "text": "Inspect the Blue Skeletal Horse",
+    "uiMap": 1420,
+    "x": 59.9,
+    "y": 52.8,
+    "minutes": 1.0,
+    "target": "Blue Skeletal Horse",
+    "friendly": true,
+    "objName": "Blue Skeletal Horse"
+   },
+   {
+    "text": "Inspect the Black Skeletal Horse",
+    "uiMap": 1420,
+    "x": 60.0,
+    "y": 52.4,
+    "minutes": 1.0,
+    "target": "Black Skeletal Horse",
+    "friendly": true,
+    "objName": "Black Skeletal Horse"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 96997 comments (Gniesbert)"
+ },
+ "97203": {
+  "replaces": [
+   "Velma Warnam"
+  ],
+  "steps": [
+   {
+    "text": "Train Apprentice Riding from Velma Warnam",
+    "uiMap": 1420,
+    "x": 60.1,
+    "y": 52.6,
+    "minutes": 1.0,
+    "target": "Velma Warnam",
+    "friendly": true,
+    "objName": "Velma Warnam"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 97203 comments (Mike21daisu, shamtul)"
+ },
+ "99208": {
+  "replaces": [
+   "Velma Warnam"
+  ],
+  "steps": [
+   {
+    "text": "Train Journeyman Riding from Velma Warnam",
+    "uiMap": 1420,
+    "x": 60.1,
+    "y": 52.6,
+    "minutes": 1.0,
+    "target": "Velma Warnam",
+    "friendly": true,
+    "objName": "Velma Warnam"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 99208 page text (no comments)"
+ },
+ "99211": {
+  "replaces": [
+   "Green Skeletal Warhorse",
+   "Ochre Skeletal Warhorse",
+   "Purple Skeletal Warhorse"
+  ],
+  "steps": [
+   {
+    "text": "Inspect the Ochre Skeletal Warhorse",
+    "uiMap": 1420,
+    "x": 59.9,
+    "y": 52.7,
+    "minutes": 1.0,
+    "target": "Ochre Skeletal Warhorse",
+    "friendly": true,
+    "objName": "Ochre Skeletal Warhorse"
+   },
+   {
+    "text": "Inspect the Purple Skeletal Warhorse",
+    "uiMap": 1420,
+    "x": 59.8,
+    "y": 52.7,
+    "minutes": 1.0,
+    "target": "Purple Skeletal Warhorse",
+    "friendly": true,
+    "objName": "Purple Skeletal Warhorse"
+   },
+   {
+    "text": "Inspect the Green Skeletal Warhorse",
+    "uiMap": 1420,
+    "x": 59.8,
+    "y": 52.6,
+    "minutes": 1.0,
+    "target": "Green Skeletal Warhorse",
+    "friendly": true,
+    "objName": "Green Skeletal Warhorse"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 99211 page text (no comments)"
+ },
+ "99134": {
+  "replaces": [
+   "Deathguard Linnea"
+  ],
+  "steps": [
+   {
+    "text": "Use Executor's Motivator on five Deathguards",
+    "uiMap": 1420,
+    "x": 60.6,
+    "y": 52.0,
+    "minutes": 2.0,
+    "target": "Deathguard Cyrus;Deathguard Morris;Deathguard Mort",
+    "friendly": true,
+    "useItem": 286176,
+    "objName": "Deathguard Linnea"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 99134 comments (TheDogORB)"
+ },
+ "99141": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 99141 comments (TheDogORB)",
+  "hints": {
+   "1": "Choose the report dialogue option",
+   "2": "Choose the report dialogue option",
+   "3": "Choose the report dialogue option"
+  }
+ },
+ "99144": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 99144 comments (Seleniuro, BregoVelen, morticianoire)",
+  "accept": "Top of the tower",
+  "escort": true
+ },
+ "99152": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 99152 comments (Liselle, Snyderz)",
+  "via": [
+   {
+    "text": "Enter the crypt basement",
+    "uiMap": 1420,
+    "x": 12.9,
+    "y": 65.7
+   }
+  ],
+  "viaLeash": 60
+ },
+ "99153": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 99153 comments (Liselle, Snyderz)",
+  "via": [
+   {
+    "text": "Enter the crypt basement",
+    "uiMap": 1420,
+    "x": 12.9,
+    "y": 65.7
+   }
+  ],
+  "viaLeash": 60
+ },
+ "2342": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2342 comments (Thottbot, SleekHare, Sellex)",
+  "hints": {
+   "1": "Small chest, far corner, west cave"
+  }
+ },
+ "974": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 974 comments (Daftex, Stealtho, 9655)",
+  "hints": {
+   "1": "Top of volcano, not lower spots"
+  },
+  "objUse": {
+   "1": 12472
+  }
+ },
+ "3844": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 3844 comments (Thottbot, Allakhazam)",
+  "turnin": "Pack underwater, south of raft"
+ },
+ "3883": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 3883 comments (Delicious, Knight2k, brianjz)",
+  "via": [
+   {
+    "text": "Enter the hive cave",
+    "uiMap": 1449,
+    "x": 50.0,
+    "y": 80.0
+   }
+  ],
+  "hints": {
+   "1": "First left, stand on the mound"
+  },
+  "objUse": {
+   "1": 11132
+  }
+ },
+ "3909": {
+  "replaces": [
+   "Evoroot"
+  ],
+  "steps": [
+   {
+    "text": "Use Bait near the gnoll, then loot Evoroot",
+    "uiMap": 1452,
+    "x": 44.6,
+    "y": 10.2,
+    "minutes": 1.0,
+    "haveItem": 11242,
+    "objName": "Evoroot",
+    "useItem": 11141
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 3909 comments (Thottbot, katebrown)"
+ },
+ "3912": {
+  "replaces": [
+   "Videre Elixir"
+  ],
+  "steps": [
+   {
+    "text": "Drink the Videre Elixir at the graveyard; stay dead",
+    "uiMap": 1446,
+    "x": 54.0,
+    "y": 28.7,
+    "minutes": 1.0,
+    "useItem": 11243,
+    "objName": "Videre Elixir"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 3912 comments (7423, Tyranney, narthur157, Thottbot)",
+  "diesOnPurpose": true
+ },
+ "3913": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 3913 comments (7423, Thottbot)",
+  "turnin": "Resurrect first; click the gravestone"
+ },
+ "3914": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 3914 comments (Thottbot)",
+  "accept": "Click the conspicuous gravestone"
+ },
+ "3941": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 3941 comments (Thottbot, 7423)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 1449,
+    "x": 43.0,
+    "y": 7.0,
+    "for": "turnin"
+   }
+  ]
+ },
+ "3962": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 3962 comments (Kraagor55, 7423, Allakhazam)",
+  "via": [
+   {
+    "text": "Take the path up the ridge",
+    "uiMap": 1449,
+    "x": 52.0,
+    "y": 41.0
+   }
+  ],
+  "hints": {
+   "1": "Fight inside the cave"
+  },
+  "objUse": {
+   "1": 11522
+  },
+  "escort": false
+ },
+ "4244": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4244 comments (14051, Thottbot, Dertren)",
+  "via": [
+   {
+    "text": "Enter the Fungal Rock cave",
+    "uiMap": 1449,
+    "x": 64.0,
+    "y": 17.0,
+    "for": "accept"
+   },
+   {
+    "text": "Enter the Fungal Rock cave",
+    "uiMap": 1449,
+    "x": 64.0,
+    "y": 17.0,
+    "for": "turnin"
+   }
+  ]
+ },
+ "4245": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4245 comments (mgarland, Allakhazam, jfoobar)",
+  "via": [
+   {
+    "text": "Enter the Fungal Rock cave",
+    "uiMap": 1449,
+    "x": 64.0,
+    "y": 17.0,
+    "for": "accept"
+   }
+  ],
+  "escort": true
+ },
+ "4284,4285,4287,4288,4321": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4284 comments (Thottbot, Allakhazam)",
+  "via": [
+   {
+    "text": "Enter the cave, follow the winding path",
+    "uiMap": 1449,
+    "x": 44.0,
+    "y": 7.0,
+    "for": "accept"
+   },
+   {
+    "text": "Enter the cave, follow the winding path",
+    "uiMap": 1449,
+    "x": 44.0,
+    "y": 7.0,
+    "for": "turnin"
+   }
+  ]
+ },
+ "4289": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4289 comments (33042, Thottbot)",
+  "via": [
+   {
+    "text": "Enter the Fungal Rock cave",
+    "uiMap": 1449,
+    "x": 64.0,
+    "y": 17.0
+   }
+  ]
+ },
+ "4301": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4301 comments (Thottbot, Allakhazam)",
+  "via": [
+   {
+    "text": "Enter the Fungal Rock cave",
+    "uiMap": 1449,
+    "x": 64.0,
+    "y": 17.0
+   }
+  ]
+ },
+ "4491": {
+  "replaces": [
+   "Escort Ringo to Spraggle Frock at Marshal's Refuge"
+  ],
+  "steps": [
+   {
+    "text": "Escort Ringo to Spraggle Frock; use canteen when he faints",
+    "uiMap": 1449,
+    "x": 43.71,
+    "y": 8.29,
+    "minutes": 1,
+    "objName": "Escort Ringo to Spraggle Frock at Marshal's Refuge",
+    "useItem": 11804,
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 4491 comments (Thottbot, Allakhazam, 8963)",
+  "via": [
+   {
+    "text": "Take the slope up to the cave",
+    "uiMap": 1449,
+    "x": 55.3,
+    "y": 49.9,
+    "for": "accept"
+   }
+  ],
+  "escort": true
+ },
+ "4492": {
+  "replaces": [
+   "Escort Ringo to Spraggle Frock at Marshal's Refuge"
+  ],
+  "steps": [
+   {
+    "text": "Climb to Ringo's cave and talk to him",
+    "uiMap": 1449,
+    "x": 52.4,
+    "y": 50.9,
+    "minutes": 1,
+    "objName": "Escort Ringo to Spraggle Frock at Marshal's Refuge",
+    "target": "Ringo",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 4492 comments (LumiyaSpellsong, woofpuppy, Scoboose)",
+  "via": [
+   {
+    "text": "Take the slope up to the cave",
+    "uiMap": 1449,
+    "x": 55.3,
+    "y": 49.9,
+    "for": "turnin"
+   }
+  ]
+ },
+ "4501": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4501 comments (Anastasjev, Thottbot)",
+  "accept": "Click the stone sign"
+ },
+ "232": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1359 comments (Drunkion, Tarxien, Hobskins135)",
+  "accept": "Down the ramp in Apothecarium"
+ },
+ "238": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1359 comments (Drunkion, Tarxien, Hobskins135)",
+  "turnin": "Down the ramp in Apothecarium"
+ },
+ "864": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1359 comments (Drunkion, Tarxien, Hobskins135)",
+  "turnin": "Down the ramp in Apothecarium"
+ },
+ "1358": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1359 comments (Drunkion, Tarxien, Hobskins135)",
+  "accept": "Down the ramp in Apothecarium"
+ },
+ "1359": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1359 comments (Drunkion, Tarxien, Hobskins135)",
+  "turnin": "Down the ramp in Apothecarium"
+ },
+ "357": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 357 comments (Thottbot, sinjin, Allakhazam)",
+  "hints": {
+   "1": "Click books on camp table"
+  }
+ },
+ "736": {
+  "replaces": [
+   "Hand of Dagun"
+  ],
+  "steps": [
+   {
+    "text": "Use kelp on altar, kill Dagun",
+    "uiMap": 1445,
+    "x": 60.0,
+    "y": 10.0,
+    "minutes": 1,
+    "target": "Dagun the Ravenous",
+    "useItem": 4639,
+    "objName": "Hand of Dagun"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 736 comments (Thottbot, Allakhazam, 3013)"
+ },
+ "1164": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1164 comments (Ormriss, 24996, Allakhazam)",
+  "hints": {
+   "1": "Inside the house on the hill"
+  }
+ },
+ "2995": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2995 comments (Thottbot, Allakhazam, 5169)",
+  "hints": {
+   "1": "Inside east wing, by barrels",
+   "2": "Outside lodge, beside the well",
+   "3": "In the gazebo by lake"
+  }
+ },
+ "3568": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 3568 comments (Thottbot, Allakhazam, Obsosaurus)",
+  "hints": {
+   "1": "Swim into middle of pool"
+  }
+ },
+ "4293": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4293 comments (5188, Thottbot, Allakhazam)",
+  "hints": {
+   "1": "Click the red bowl"
+  },
+  "objUse": {
+   "1": 12230
+  }
+ },
+ "4294": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4294 comments (5188, holyglutes, Mike21daisu)",
+  "hints": {
+   "1": "Click the green bowl"
+  },
+  "objUse": {
+   "1": 12235
+  }
+ },
+ "4642": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4642 comments (5188, Thottbot, Mike21daisu)",
+  "hints": {
+   "1": "Fight ooze first, then release"
+  },
+  "objUse": {
+   "1": 12288
+  }
+ },
+ "5049": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5049 comments (6969, WorldLeader, NelphieClassic)",
+  "turnin": "Under bank stairs, cockroach vendor"
+ },
+ "97891": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 97891 comments (jahf, Artio)",
+  "via": [
+   {
+    "text": "Take the side path",
+    "uiMap": 1458,
+    "x": 49.0,
+    "y": 59.0,
+    "for": "turnin"
+   }
+  ]
+ },
+ "962": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 962 comments (cpl0311, Thottbot, Chandrialla)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 1456,
+    "x": 30.9,
+    "y": 30.9,
+    "for": "accept"
+   },
+   {
+    "text": "Enter the cave",
+    "uiMap": 1456,
+    "x": 30.9,
+    "y": 30.9,
+    "for": "turnin"
+   }
+  ],
+  "accept": "Cave under Spirit Rise",
+  "turnin": "Cave under Spirit Rise"
+ },
+ "1486,1487": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 1486/1487 comments (Thranduel, hawkswin, Stephen3337, Oceandust)",
+  "via": [
+   {
+    "text": "Climb the mountain ramp",
+    "uiMap": 1413,
+    "x": 50.4,
+    "y": 35.5,
+    "for": "accept"
+   },
+   {
+    "text": "Climb the mountain ramp",
+    "uiMap": 1413,
+    "x": 50.4,
+    "y": 35.5,
+    "for": "turnin"
+   },
+   {
+    "text": "Drop down to left eye",
+    "uiMap": 1413,
+    "x": 46.0,
+    "y": 33.3,
+    "for": "accept"
+   },
+   {
+    "text": "Drop down to left eye",
+    "uiMap": 1413,
+    "x": 46.0,
+    "y": 33.3,
+    "for": "turnin"
+   }
+  ],
+  "accept": "Cave in left eye of face",
+  "turnin": "Cave in left eye of face"
+ },
+ "6981": {
+  "replaces": [
+   "Sputtervalve"
+  ],
+  "steps": [
+   {
+    "text": "Talk to Sputtervalve about the shard",
+    "uiMap": 1413,
+    "x": 62.98,
+    "y": 37.2,
+    "minutes": 1,
+    "target": "Sputtervalve",
+    "friendly": true,
+    "objName": "Sputtervalve"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 6981 comments (Phreeze83, geekySmurfer, Thottbot)",
+  "via": [
+   {
+    "text": "Climb the hill path",
+    "uiMap": 1413,
+    "x": 48.4,
+    "y": 29.96,
+    "for": "turnin"
+   },
+   {
+    "text": "Follow the path up",
+    "uiMap": 1413,
+    "x": 47.85,
+    "y": 31.67,
+    "for": "turnin"
+   }
+  ],
+  "turnin": "Hut on top of mountain"
+ },
+ "4971": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4971 comments (Mike21daisu, Allakhazam, Thottbot)",
+  "hints": {
+   "1": "Use item at glowing silos"
+  },
+  "objUse": {
+   "1": 12627
+  },
+  "accept": "Upstairs in the inn",
+  "turnin": "Upstairs in the inn"
+ },
+ "4972": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4972 comments (Allakhazam, Thottbot)",
+  "accept": "Upstairs in the inn",
+  "turnin": "Upstairs in the inn"
+ },
+ "5021": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5021 comments (pete007, Allakhazam, Thottbot)",
+  "accept": "Upstairs in the farmhouse",
+  "turnin": "Package inside the barn"
+ },
+ "5022": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5022 comments (Allakhazam, Thottbot)",
+  "accept": "Click the package in the barn",
+  "turnin": "Upstairs in City Hall"
+ },
+ "5023": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5023 comments (Allakhazam, Thottbot)",
+  "accept": "Click the package in the barn"
+ },
+ "5050": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5050 comments (Allakhazam)",
+  "turnin": "Upstairs in the farmhouse"
+ },
+ "5060": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5060 comments (Highone, wraithslayer, Mike21daisu)",
+  "accept": "Locked cabinet upstairs in house",
+  "turnin": "Locked cabinet upstairs in house"
+ },
+ "5096": {
+  "replaces": [
+   "Destroy the command tent and plant the Scourge banner in the camp"
+  ],
+  "steps": [
+   {
+    "text": "Burn the Scarlet command tent, out of combat",
+    "uiMap": 1422,
+    "x": 40.7,
+    "y": 52.0,
+    "minutes": 1,
+    "useItem": 12814
+   },
+   {
+    "text": "Plant the Scourge banner by the tent",
+    "uiMap": 1422,
+    "x": 40.7,
+    "y": 52.0,
+    "minutes": 1,
+    "objName": "Destroy the command tent and plant the Scourge banner in the camp",
+    "useItem": 12807
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 5096 comments (Allakhazam, Thottbot, ArxonHavenloft, Matsiftari)"
+ },
+ "5097": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5097 comments (Thottbot, Allakhazam, MaXiiczek)",
+  "hints": {
+   "1": "Stand beside the tower door",
+   "2": "Stand beside the tower door",
+   "3": "Stand beside the tower door",
+   "4": "Stand beside the tower door"
+  },
+  "objUse": {
+   "1": 12815,
+   "2": 12815,
+   "3": 12815,
+   "4": 12815
+  }
+ },
+ "5098": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5098 comments (5665, 9646, LadyJessa, Thottbot, Allakhazam)",
+  "hints": {
+   "1": "Stand beside doorway, out of sight",
+   "2": "Stand beside doorway, out of sight",
+   "3": "Stand beside doorway, out of sight",
+   "4": "Stand beside doorway, out of sight"
+  },
+  "objUse": {
+   "1": 12815,
+   "2": 12815,
+   "3": 12815,
+   "4": 12815
+  }
+ },
+ "5162": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5162 comments (Thottbot, Allakhazam)",
+  "turnin": "Jeziba upstairs in the inn"
+ },
+ "5164": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5164 comments (Thottbot, Allakhazam)",
+  "turnin": "Book upstairs in the inn"
+ },
+ "5216": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5216 comments (Thottbot, Knirim)",
+  "turnin": "Click the Scourge Cauldron"
+ },
+ "5217": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5217 comments (Thottbot)",
+  "accept": "Click the Scourge Cauldron"
+ },
+ "5219": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5219 comments (Thottbot, Knirim)",
+  "turnin": "Click the Scourge Cauldron"
+ },
+ "5220": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5220 comments (Allakhazam)",
+  "accept": "Click the Scourge Cauldron"
+ },
+ "5222": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5222 comments (Thottbot)",
+  "turnin": "Click the Scourge Cauldron"
+ },
+ "5223": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5223 comments (Allakhazam)",
+  "accept": "Click the Scourge Cauldron"
+ },
+ "5342,5344": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5342 comments (1494, Thottbot, Allakhazam; quest 5344: 2713, Thottbot)",
+  "escort": false
+ },
+ "5461": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5461 comments (osuracnaes, SeaguardXIV, Thottbot, Allakhazam, hbivnm)",
+  "hints": {
+   "1": "Fireplace, or ogre tower top"
+  },
+  "accept": "Equip Spectral Essence trinket first"
+ },
+ "5803,5804": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5803 comments (skcart, RealRevChris, Maglauf)",
+  "hints": {
+   "1": "Click phylactery after Araj dies"
+  }
+ },
+ "5862": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5862 comments (Allakhazam 2006-09-29, Thottbot 2005-10-09)",
+  "turnin": "Upstairs in Mardenholde Keep"
+ },
+ "5944": {
+  "replaces": [
+   "Redemption?"
+  ],
+  "steps": [
+   {
+    "text": "Follow Taelan to the tower; stay close, do not release",
+    "uiMap": 1422,
+    "x": 53.9,
+    "y": 24.4,
+    "minutes": 3.0,
+    "objName": "Redemption?",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 5944 comments (Gulanga, mayliarnette, Eladmir, AnT1hem, crash90)",
+  "turnin": "Tirion by the tower after the fight",
+  "escort": true
+ },
+ "6023": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 6023 comments (35468, xLunacyx)",
+  "hints": {
+   "2": "Top of tower, may walk down"
+  }
+ },
+ "6025": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 6025 comments (hampst0r, Killaks, 35468)",
+  "hints": {
+   "1": "Climb to the top of tower"
+  }
+ },
+ "6389,6390": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Click the crate, then click the barrel on it",
+    "uiMap": 1422,
+    "x": 48.3,
+    "y": 32.0,
+    "minutes": 1.0,
+    "useItem": 15044
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 6389 comments (Thottbot, Allakhazam, Ripture)",
+  "accept": "Click the crate inside the mill"
+ },
+ "48": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 48 comments (Bengarion, Allakhazam)",
+  "via": [
+   {
+    "text": "Climb the ridge",
+    "uiMap": 1434,
+    "x": 26.0,
+    "y": 64.0,
+    "only": [
+     "#1"
+    ]
+   },
+   {
+    "text": "Enter the naga camp",
+    "uiMap": 1434,
+    "x": 27.0,
+    "y": 63.0,
+    "only": [
+     "#1"
+    ]
+   }
+  ],
+  "viaLeash": 60
+ },
+ "64": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 64 comments (14332, qhiiyr, Blackace26)",
+  "hints": {
+   "1": "Wardrobe inside; clickable through left wall"
+  }
+ },
+ "65": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 65 comments (Thottbot, Allakhazam)",
+  "turnin": "Upstairs in the Lakeshire inn"
+ },
+ "132": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 132 comments (Allakhazam)",
+  "accept": "Upstairs in the Lakeshire inn"
+ },
+ "135": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 135 comments (Thottbot, Allakhazam)",
+  "turnin": "Upstairs in the barracks, Old Town"
+ },
+ "141": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 141 comments (Thottbot, Allakhazam)",
+  "accept": "Upstairs in the barracks, Old Town"
+ },
+ "140": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 140 comments (fosley, Allakhazam)",
+  "via": [
+   {
+    "text": "Climb the island ramp",
+    "uiMap": 1436,
+    "x": 26.7,
+    "y": 17.8,
+    "for": "turnin"
+   }
+  ]
+ },
+ "155": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 155 comments (Thottbot, Allakhazam, Mypciscraze, Mikerman)",
+  "accept": "Traitor at the foot of the ramp",
+  "escort": true
+ },
+ "92742": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92742 comments (Mypciscraze, Chadwowplayer)",
+  "objUse": {
+   "1": 254545,
+   "2": 254545
+  }
+ },
+ "92749": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92749 comments (Zaraletha, phreakwently, TheRedBanner)"
+ },
+ "285": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Search the Half-buried Barrel at the next camp north",
+    "uiMap": 1437,
+    "x": 13.9,
+    "y": 34.8,
+    "minutes": 1.0
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 285 comments (Allakhazam, Thottbot, Mypciscraze)"
+ },
+ "288": {
+  "replaces": [
+   "Flagon of Mead"
+  ],
+  "steps": [
+   {
+    "text": "Buy a Flagon of Mead from the innkeeper",
+    "uiMap": 1437,
+    "x": 10.62,
+    "y": 60.67,
+    "minutes": 1.0,
+    "haveItem": 2594,
+    "objName": "Flagon of Mead",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 288 comments (Thottbot, Punie, Mypciscraze)"
+ },
+ "289": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 289 comments (Thottbot, Konarc, Allakhazam)",
+  "hints": {
+   "3": "Underwater, bottom of the first ship"
+  }
+ },
+ "290": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 290 comments (Thottbot, Allakhazam, Wimbleton, CobainTheSecond)",
+  "hints": {
+   "1": "Climb the rudder; captain on deck"
+  },
+  "turnin": "Strongbox: seaward hull hole, ship bottom"
+ },
+ "294": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 294 comments (Thottbot, Mypciscraze)",
+  "accept": "Hilltop inside the Whelgar dig site",
+  "turnin": "Hilltop inside the Whelgar dig site"
+ },
+ "295": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 295 comments (Thottbot, Mypciscraze)",
+  "turnin": "Hilltop inside the Whelgar dig site"
+ },
+ "296": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 296 comments (Thottbot, Mypciscraze)",
+  "via": [
+   {
+    "text": "Take the path up the hill",
+    "uiMap": 1437,
+    "x": 32.38,
+    "y": 49.1,
+    "only": [
+     "#1"
+    ]
+   },
+   {
+    "text": "Cross the planks to the ledge",
+    "uiMap": 1437,
+    "x": 32.81,
+    "y": 50.93,
+    "only": [
+     "#1"
+    ]
+   }
+  ],
+  "viaLeash": 40,
+  "turnin": "Hilltop inside the Whelgar dig site"
+ },
+ "299": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 299 comments (Thottbot, Allakhazam, Mypciscraze)",
+  "accept": "Cave above the dig site",
+  "turnin": "Cave above the dig site"
+ },
+ "305": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 305 comments (Thottbot, 27953, Chilcoot, PrestigeBit)",
+  "via": [
+   {
+    "text": "Enter the excavation site",
+    "uiMap": 1437,
+    "x": 34.0,
+    "y": 41.0,
+    "for": "turnin"
+   },
+   {
+    "text": "Take the ramp up",
+    "uiMap": 1437,
+    "x": 36.0,
+    "y": 42.0,
+    "for": "turnin"
+   }
+  ],
+  "viaLeash": 60
+ },
+ "306": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 306 comments (Thottbot, Shining7512)",
+  "via": [
+   {
+    "text": "Enter the excavation site",
+    "uiMap": 1437,
+    "x": 34.0,
+    "y": 41.0,
+    "for": "accept"
+   },
+   {
+    "text": "Take the ramp up",
+    "uiMap": 1437,
+    "x": 36.0,
+    "y": 42.0,
+    "for": "accept"
+   }
+  ],
+  "viaLeash": 60
+ },
+ "464": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 464 comments (Allakhazam, Mypciscraze)",
+  "accept": "Upstairs in the keep"
+ },
+ "473": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 473 comments (Thottbot, Allakhazam)",
+  "turnin": "Upstairs in the keep, war room"
+ },
+ "631": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 631 comments (Allakhazam, Minthus, Thottbot)",
+  "turnin": "Down stairs inside bridge tower"
+ },
+ "632": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 632 comments (Thottbot, Allakhazam)",
+  "accept": "Corpse downstairs inside bridge tower"
+ },
+ "647": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 647 comments (Thottbot, PVPSPEED, 2030451)",
+  "accept": "Jump from bridge's pointy right edge",
+  "turnin": "Inn basement"
+ },
+ "87491": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Escort the fire elemental out of Dun Modr",
+    "uiMap": 1437,
+    "x": 49.8,
+    "y": 18.0,
+    "minutes": 1,
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 87491 comments (NagisaStreams, Malbolgia)",
+  "escort": true
+ },
+ "88756": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 88756 comments (123user)",
+  "hints": {
+   "1": "Small red-marked kegs, hard to see"
+  }
+ },
+ "97171": {
+  "replaces": [
+   "Black Stallion",
+   "Brown Horse",
+   "Chestnut Mare",
+   "Pinto"
+  ],
+  "steps": [
+   {
+    "text": "Inspect the Pinto",
+    "uiMap": 1437,
+    "x": 8.2,
+    "y": 54.4,
+    "minutes": 1,
+    "target": "Pinto",
+    "objName": "Pinto",
+    "friendly": true
+   },
+   {
+    "text": "Inspect the Brown Horse",
+    "uiMap": 1437,
+    "x": 8.0,
+    "y": 54.1,
+    "minutes": 1,
+    "target": "Brown Horse",
+    "objName": "Brown Horse",
+    "friendly": true
+   },
+   {
+    "text": "Inspect the Chestnut Mare",
+    "uiMap": 1437,
+    "x": 8.0,
+    "y": 54.2,
+    "minutes": 1,
+    "target": "Chestnut Mare",
+    "objName": "Chestnut Mare",
+    "friendly": true
+   },
+   {
+    "text": "Inspect the Black Stallion",
+    "uiMap": 1437,
+    "x": 8.1,
+    "y": 54.1,
+    "minutes": 1,
+    "target": "Black Stallion",
+    "objName": "Black Stallion",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 97171 comments (Hurric4ne)"
+ },
+ "98166": {
+  "replaces": [
+   "Brown Horse",
+   "Chestnut Mare",
+   "Pinto"
+  ],
+  "steps": [
+   {
+    "text": "Inspect the Pinto",
+    "uiMap": 1445,
+    "x": 65.2,
+    "y": 51.9,
+    "minutes": 1,
+    "target": "Pinto",
+    "objName": "Pinto",
+    "friendly": true
+   },
+   {
+    "text": "Inspect the Brown Horse",
+    "uiMap": 1445,
+    "x": 65.2,
+    "y": 51.4,
+    "minutes": 1,
+    "target": "Brown Horse",
+    "objName": "Brown Horse",
+    "friendly": true
+   },
+   {
+    "text": "Inspect the Chestnut Mare",
+    "uiMap": 1445,
+    "x": 65.1,
+    "y": 51.8,
+    "minutes": 1,
+    "target": "Chestnut Mare",
+    "objName": "Chestnut Mare",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 98166 page (no comments)"
+ },
+ "98197": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 98197 comments (HarvHR, OccamEx, 123user)",
+  "hints": {
+   "1": "Planks underwater around the harbor",
+   "2": "Iron pallets underwater, mostly east"
+  }
+ },
+ "98216": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 98216 comments (Dreenna, DolfanG, 123user)",
+  "via": [
+   {
+    "text": "Take the grass ramp up",
+    "uiMap": 1437,
+    "x": 32.6,
+    "y": 49.2,
+    "only": [
+     "#1"
+    ]
+   },
+   {
+    "text": "Turn left along the ledge",
+    "uiMap": 1437,
+    "x": 30.9,
+    "y": 49.0,
+    "only": [
+     "#1"
+    ]
+   }
+  ],
+  "viaLeash": 60,
+  "hints": {
+   "1": "Warder on high ledge"
+  },
+  "objUse": {
+   "1": 279996
+  }
+ },
+ "98223": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 98223 comments (Skellyhell, Alzhee)",
+  "accept": "Click book; needs Defeat Nek'rosh active"
+ },
+ "98283": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Place the flesh in Carnage's lair",
+    "uiMap": 1437,
+    "x": 69.8,
+    "y": 29.0,
+    "minutes": 1,
+    "useItem": 280331
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 98283 comments (Bubbasabi, fitemeirl, Ranadicus, Mypciscraze)",
+  "via": [
+   {
+    "text": "Take the path up",
+    "uiMap": 1437,
+    "x": 66.5,
+    "y": 40.8,
+    "only": [
+     "#2",
+     "S1"
+    ]
+   },
+   {
+    "text": "Enter the cave",
+    "uiMap": 1437,
+    "x": 69.5,
+    "y": 34.7,
+    "only": [
+     "#2",
+     "S1"
+    ]
+   }
+  ],
+  "viaLeash": 60
+ },
+ "98297": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 98297 comments (Mypciscraze)"
+ },
+ "98310": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 98310 comments (123user, Apanonar, Mypciscraze)",
+  "objUse": {
+   "1": 280394,
+   "2": 280394,
+   "3": 280394,
+   "4": 280394
+  }
+ },
+ "4861": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4861 comments (Thottbot, Allakhazam)",
+  "turnin": "Click the Damaged Crate in camp"
+ },
+ "4864": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 4864 comments (Thottbot, Allakhazam)",
+  "hints": {
+   "1": "Small crate in the snow"
+  }
+ },
+ "4901": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Escort Ranshalla; click the torch in each cave",
+    "uiMap": 1452,
+    "x": 63.07,
+    "y": 59.48,
+    "minutes": 1
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 4901 comments (Thottbot, swotam, Allakhazam)",
+  "escort": true
+ },
+ "5056": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Place the meat on the stone to summon Shy-Rotam",
+    "uiMap": 1452,
+    "x": 49.8,
+    "y": 9.8,
+    "minutes": 1,
+    "useItem": 12733
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 5056 comments (Sokaero, Thottbot, Allakhazam)"
+ },
+ "5085": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5085 comments (Thottbot)",
+  "accept": "Click the Deadwood Cauldron"
+ },
+ "5121": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5121 comments (7852, Thottbot)",
+  "hints": {
+   "1": "Small cave above the village"
+  }
+ },
+ "5163": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5163 comments (1172, Thottbot, Allakhazam)",
+  "objUse": {
+   "1": 12928,
+   "2": 12928,
+   "3": 12928
+  }
+ },
+ "5245": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5245 comments (4526, Thottbot)",
+  "objUse": {
+   "1": 12891,
+   "2": 12891,
+   "3": 12891,
+   "4": 12891
+  }
+ },
+ "5253": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 5253 comments (Thottbot)",
+  "turnin": "Top room, middle building"
+ },
+ "6030": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 6030 comments (vashavoc, Thottbot)"
+ },
+ "8471": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Find Kernda inside Timbermaw Hold (needs Neutral rep)",
+    "uiMap": 1448,
+    "x": 65.5,
+    "y": 3.5,
+    "minutes": 1,
+    "target": "Kernda",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 8471 comments (Thottbot, Allakhazam, soaringcrane)"
+ },
+ "84146": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 84146 comments (Gajzi, AKIRAW)",
+  "turnin": "Click the Red Bag up the hill"
+ },
+ "84212": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 84212 comments (ClaweOfTheWild, hawkleberry)",
+  "via": [
+   {
+    "text": "Swim south to the oil rig",
+    "uiMap": 1446,
+    "x": 59.0,
+    "y": 95.2,
+    "for": "turnin"
+   }
+  ]
+ },
+ "92463": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92463 comments (EQgaming, TheWoWExp)"
+ },
+ "92472": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92472 comments (alexara19)"
+ },
+ "92474": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Jump off the ledge, use Walk on Air",
+    "uiMap": 2521,
+    "x": 43.6,
+    "y": 24.0,
+    "minutes": 1,
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 92474 comments (Ashkir)"
+ },
+ "92514": {
+  "replaces": [
+   "Coriella Calmbreeze",
+   "Illaya Amberwind"
+  ],
+  "steps": [
+   {
+    "text": "Speak with Illaya Amberwind",
+    "uiMap": 2521,
+    "x": 43.6,
+    "y": 44.8,
+    "minutes": 1,
+    "target": "Illaya Amberwind",
+    "objName": "Illaya Amberwind",
+    "friendly": true
+   },
+   {
+    "text": "Speak with Coriella Calmbreeze, the innkeeper",
+    "uiMap": 2521,
+    "x": 43.0,
+    "y": 43.2,
+    "minutes": 1,
+    "target": "Coriella Calmbreeze",
+    "objName": "Coriella Calmbreeze",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 92514 comments (errational)"
+ },
+ "92516": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92516 page (no escort in quest text)",
+  "escort": false
+ },
+ "92517": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92517 comments (Yuid1, Healsbilly, keshka4life1)",
+  "via": [
+   {
+    "text": "Enter cave behind the waterfall",
+    "uiMap": 2521,
+    "x": 48.8,
+    "y": 36.5
+   }
+  ],
+  "viaLeash": 60
+ },
+ "92528": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92528 comments (Tenderoni, kydbakep, nicebloke)",
+  "hints": {
+   "1": "Upstairs, click wardrobe to hide"
+  }
+ },
+ "92550": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92550 comments (Gudmund56, BlackFranky)",
+  "hints": {
+   "3": "Southwest building by the water"
+  }
+ },
+ "92551": {
+  "replaces": [
+   "Stolen Shen'dar Supplies"
+  ],
+  "steps": [
+   {
+    "text": "Loot supply caches and bags in Falaath Village",
+    "uiMap": 2521,
+    "x": 49.9,
+    "y": 56.0,
+    "minutes": 1,
+    "objName": "Stolen Shen'dar Supplies"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 92551 comments (casonator) and Wowhead map pins"
+ },
+ "92553": {
+  "replaces": [
+   "Small Egg",
+   "Strider Meat"
+  ],
+  "steps": [
+   {
+    "text": "Kill hippogryph youths for 3 Small Eggs",
+    "uiMap": 2521,
+    "x": 38.6,
+    "y": 54.3,
+    "minutes": 1,
+    "target": "Hippogryph Youth",
+    "objName": "Small Egg"
+   },
+   {
+    "text": "Kill Galestriders for 8 Strider Meat",
+    "uiMap": 2521,
+    "x": 44.6,
+    "y": 42.6,
+    "minutes": 1,
+    "target": "Galestrider",
+    "objName": "Strider Meat"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 92553 map pins and comments (vuduchile, valnybo)"
+ },
+ "92595": {
+  "replaces": [
+   "Illaya Amberwind"
+  ],
+  "steps": [
+   {
+    "text": "Listen to Illaya Amberwind",
+    "uiMap": 2521,
+    "x": 43.6,
+    "y": 44.8,
+    "minutes": 1,
+    "target": "Illaya Amberwind",
+    "objName": "Illaya Amberwind",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 92595 page"
+ },
+ "92596": {
+  "replaces": [
+   "Rathiril Sunlance"
+  ],
+  "steps": [
+   {
+    "text": "Sit and speak with Rathiril Sunlance",
+    "uiMap": 2521,
+    "x": 45.0,
+    "y": 46.4,
+    "minutes": 1,
+    "target": "Rathiril Sunlance",
+    "objName": "Rathiril Sunlance",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 92596 page"
+ },
+ "92640": {
+  "replaces": [
+   "Ayessa Dawnsinger",
+   "Elaadrin Evengale",
+   "Valennia Stormfist"
+  ],
+  "steps": [
+   {
+    "text": "Speak with Valennia Stormfist",
+    "uiMap": 2521,
+    "x": 66.1,
+    "y": 76.7,
+    "minutes": 1,
+    "target": "Valennia Stormfist",
+    "objName": "Valennia Stormfist",
+    "friendly": true
+   },
+   {
+    "text": "Recruit the Windshapers: talk to Ayessa Dawnsinger",
+    "uiMap": 2521,
+    "x": 59.1,
+    "y": 79.8,
+    "minutes": 1,
+    "target": "Ayessa Dawnsinger",
+    "objName": "Ayessa Dawnsinger",
+    "friendly": true
+   },
+   {
+    "text": "Recruit the High Order: talk to Elaadrin Evengale",
+    "uiMap": 2521,
+    "x": 66.6,
+    "y": 79.9,
+    "minutes": 1,
+    "target": "Elaadrin Evengale",
+    "objName": "Elaadrin Evengale",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 92640 page and comments (Cobalt747)"
+ },
+ "92643": {
+  "replaces": [
+   "DNT KILL CREDIT",
+   "Dead Cultist"
+  ],
+  "steps": [
+   {
+    "text": "Find the secluded house northwest of Valanaar",
+    "uiMap": 2521,
+    "x": 56.2,
+    "y": 60.6,
+    "minutes": 1,
+    "objName": "DNT KILL CREDIT",
+    "friendly": true
+   },
+   {
+    "text": "Find the dead cultist inside the house",
+    "uiMap": 2521,
+    "x": 56.0,
+    "y": 58.8,
+    "minutes": 1,
+    "target": "Dead Cultist",
+    "objName": "Dead Cultist",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 92643 comments (WoWClassic)"
+ },
+ "92646": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Take the portal to Rohashi Spires",
+    "uiMap": 2521,
+    "x": 65.4,
+    "y": 50.5,
+    "minutes": 1,
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 92646 comments (Chindor, Comeuppance, Moosplauze)",
+  "hints": {
+   "1": "West platform end; talk to guard"
+  }
+ },
+ "92679": {
+  "replaces": [
+   "Aamelia Windfield",
+   "Alvarion Windfield"
+  ],
+  "steps": [
+   {
+    "text": "Listen to Alvarion Windfield",
+    "uiMap": 2521,
+    "x": 62.1,
+    "y": 73.3,
+    "minutes": 1,
+    "target": "Alvarion Windfield",
+    "objName": "Alvarion Windfield",
+    "friendly": true
+   },
+   {
+    "text": "Find Aamelia Windfield at the Windfield Orchard",
+    "uiMap": 2521,
+    "x": 46.7,
+    "y": 82.0,
+    "minutes": 1,
+    "target": "Aamelia Windfield",
+    "objName": "Aamelia Windfield",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 92679 page"
+ },
+ "92683": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92683 comments (justtusk, natassja72, Xyain)",
+  "objUse": {
+   "1": 253666
+  }
+ },
+ "92693": {
+  "replaces": [
+   "Aamelia Windfield",
+   "Ferauu the Bludgeon"
+  ],
+  "steps": [
+   {
+    "text": "Talk to Aamelia when ready to confront the bandits",
+    "uiMap": 2521,
+    "x": 46.7,
+    "y": 82.0,
+    "minutes": 1,
+    "target": "Aamelia Windfield",
+    "friendly": true,
+    "objName": "Aamelia Windfield"
+   },
+   {
+    "text": "Follow Aamelia and kill Ferauu the Bludgeon",
+    "uiMap": 2521,
+    "x": 47.8,
+    "y": 77.8,
+    "minutes": 1,
+    "target": "Ferauu the Bludgeon",
+    "objName": "Ferauu the Bludgeon"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 92693 comments (Oceandust)",
+  "escort": true
+ },
+ "92708": {
+  "replaces": [
+   "Ayessa Dawnsinger"
+  ],
+  "steps": [
+   {
+    "text": "Stand still and listen to Ayessa's whole speech",
+    "uiMap": 2521,
+    "x": 59.1,
+    "y": 79.8,
+    "minutes": 1.0,
+    "target": "Ayessa Dawnsinger",
+    "friendly": true,
+    "objName": "Ayessa Dawnsinger"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 92708 comments (Loxworth, delilahxo)"
+ },
+ "92709": {
+  "replaces": [
+   "Elaadrin Evengale"
+  ],
+  "steps": [
+   {
+    "text": "Stand still and listen to Elaadrin's whole speech",
+    "uiMap": 2521,
+    "x": 66.6,
+    "y": 79.9,
+    "minutes": 1.0,
+    "target": "Elaadrin Evengale",
+    "friendly": true,
+    "objName": "Elaadrin Evengale"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 92709 comments (Starlynk)"
+ },
+ "92727": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92727 (end is an object)",
+  "turnin": "Click the Bloodstained Satchel"
+ },
+ "92840": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92840 comments (jdmaddison, AvalonHarbor)",
+  "objUse": {
+   "1": 254584
+  }
+ },
+ "92849": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92849 comments (saillaw, dreamgarden, neysa01)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 2521,
+    "x": 51.44,
+    "y": 68.99,
+    "only": [
+     "#1"
+    ]
+   }
+  ],
+  "escort": true
+ },
+ "92850": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92850 comments (WoWClassic, Wownomo)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 2521,
+    "x": 51.44,
+    "y": 68.99,
+    "only": [
+     "#1"
+    ]
+   }
+  ]
+ },
+ "93318": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 93318 (object giver)",
+  "accept": "Click the bounty board"
+ },
+ "93737": {
+  "replaces": [
+   "Riaani Nightwind"
+  ],
+  "steps": [
+   {
+    "text": "Listen to Riaani Nightwind",
+    "uiMap": 2521,
+    "x": 59.1,
+    "y": 73.0,
+    "minutes": 1,
+    "target": "Riaani Nightwind",
+    "friendly": true,
+    "objName": "Riaani Nightwind"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 93737 comments (Vashthalas, KiLLi4N)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 2521,
+    "x": 51.5,
+    "y": 69.1,
+    "only": [
+     "#2"
+    ]
+   }
+  ],
+  "hints": {
+   "3": "At the lake bottom"
+  }
+ },
+ "93746": {
+  "replaces": [
+   "Belathaan Brightwish"
+  ],
+  "steps": [
+   {
+    "text": "Talk to Belathaan Brightwish, then kill the Living Storms",
+    "uiMap": 2521,
+    "x": 59.9,
+    "y": 56.9,
+    "minutes": 1,
+    "target": "Belathaan Brightwish",
+    "objName": "Belathaan Brightwish"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 93746 comments (Xatorius, mcsch, Arkwolf)"
+ },
+ "93835": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 93835 comments (Comeuppance, Aisenfaire, PulsarStar)",
+  "hints": {
+   "1": "Wait at edge for wind bridge"
+  }
+ },
+ "93926": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 93926 comments (troelala)",
+  "turnin": "Interact with the corpse by the road"
+ },
+ "93927": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 93927 comments (lionette, Pyrassic22, Waldrick)",
+  "hints": {
+   "1": "Top floor of the tower",
+   "3": "Body on tower ground floor",
+   "4": "Body on tower ground floor"
+  }
+ },
+ "93958": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 93958 comments (kalarel)",
+  "turnin": "Up the ramp inside the sanctum"
+ },
+ "94485": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 94485 comments (Etann)",
+  "hints": {
+   "1": "Hanging on tree sides"
+  }
+ },
+ "94488": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 94488 comments (mariemo55)",
+  "hints": {
+   "1": "Outside the cave, not inside"
+  }
+ },
+ "94489": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 94489 comments (Aisenfaire, GTMistral, sersch1988)",
+  "via": [
+   {
+    "text": "Enter the cave",
+    "uiMap": 2521,
+    "x": 63.7,
+    "y": 36.2
+   }
+  ],
+  "viaLeash": 60,
+  "hints": {
+   "1": "Right after the cave entrance"
+  }
+ },
+ "94568": {
+  "replaces": [
+   "Talaanis Shadowsong"
+  ],
+  "steps": [
+   {
+    "text": "Talk to Talaanis, then talk again about the crystal",
+    "uiMap": 2521,
+    "x": 66.2,
+    "y": 76.5,
+    "minutes": 1,
+    "target": "Talaanis Shadowsong",
+    "friendly": true,
+    "objName": "Talaanis Shadowsong"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 94568 comments (Pandalishus)"
+ },
+ "94896": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 94896 comments (DolfanG, Neeeky, S4rd0nyx)",
+  "hints": {
+   "1": "Several boxes up the stairs"
+  }
+ },
+ "94946": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Board the skycutter ship at the small dock",
+    "uiMap": 2521,
+    "x": 65.8,
+    "y": 83.3,
+    "minutes": 4.0,
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 94946 comments (Momodormu, dreamgarden)"
+ },
+ "95349": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Board the skycutter ship at the small dock",
+    "uiMap": 2521,
+    "x": 57.93,
+    "y": 80.74,
+    "minutes": 4.0,
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 95349 comments (Calamitor, GinaDaQueen, chuck4charlie)"
+ },
+ "96996": {
+  "replaces": [
+   "Empyrean Galestrider",
+   "Stormy Galestrider",
+   "Umber Galestrider"
+  ],
+  "steps": [
+   {
+    "text": "Click the Empyrean Galestrider",
+    "uiMap": 2521,
+    "x": 53.6,
+    "y": 81.3,
+    "minutes": 1.0,
+    "objName": "Empyrean Galestrider",
+    "friendly": true
+   },
+   {
+    "text": "Click the Stormy Galestrider",
+    "uiMap": 2521,
+    "x": 53.7,
+    "y": 81.3,
+    "minutes": 1.0,
+    "objName": "Stormy Galestrider",
+    "friendly": true
+   },
+   {
+    "text": "Click the Umber Galestrider",
+    "uiMap": 2521,
+    "x": 53.7,
+    "y": 81.3,
+    "minutes": 1.0,
+    "objName": "Umber Galestrider",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 96996 comments (Corenna)",
+  "turnin": "Talk to Genn again to pick mount"
+ },
+ "97205": {
+  "replaces": [
+   "Genn Fairweather"
+  ],
+  "steps": [
+   {
+    "text": "Learn Apprentice Riding from Genn Fairweather",
+    "uiMap": 2521,
+    "x": 53.83,
+    "y": 81.33,
+    "minutes": 1.0,
+    "objName": "Genn Fairweather",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 97205 page text (Learn Apprentice Riding from Genn)"
+ },
+ "99203": {
+  "replaces": [
+   "Genn Fairweather"
+  ],
+  "steps": [
+   {
+    "text": "Learn Journeyman Riding from Genn Fairweather",
+    "uiMap": 2521,
+    "x": 53.83,
+    "y": 81.33,
+    "minutes": 1.0,
+    "objName": "Genn Fairweather",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 99203 page text (Learn Journeyman Riding from Genn)"
+ },
+ "99216": {
+  "replaces": [
+   "Swift Empyrean Galestrider",
+   "Swift Stormy Galestrider",
+   "Swift Umber Galestrider"
+  ],
+  "steps": [
+   {
+    "text": "Click the Swift Empyrean Galestrider",
+    "uiMap": 2521,
+    "x": 54.1,
+    "y": 80.6,
+    "minutes": 1.0,
+    "objName": "Swift Empyrean Galestrider",
+    "friendly": true
+   },
+   {
+    "text": "Click the Swift Stormy Galestrider",
+    "uiMap": 2521,
+    "x": 54.0,
+    "y": 80.7,
+    "minutes": 1.0,
+    "objName": "Swift Stormy Galestrider",
+    "friendly": true
+   },
+   {
+    "text": "Click the Swift Umber Galestrider",
+    "uiMap": 2521,
+    "x": 54.1,
+    "y": 80.5,
+    "minutes": 1.0,
+    "objName": "Swift Umber Galestrider",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 99216 page text and quest 96996 comments (Corenna)",
+  "turnin": "Talk to Genn again to pick mount"
+ },
+ "97029": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 97029 comments (Yakiniku, BreCee)"
+ },
+ "86615": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 86615 comments (Tygg1, Sallara, Darkhonors)",
+  "hints": {
+   "1": "Steam tank room, back left corner"
+  }
+ },
+ "86747": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Kill Legashi Satyr for 5 Severed Legashi Horns",
+    "uiMap": 1447,
+    "x": 61.4,
+    "y": 25.1,
+    "minutes": 5.0,
+    "target": "Legashi Satyr"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 86747 page text (Severed Legashi Horn x5)"
+ },
+ "90750": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to the peasant carrying wood",
+    "uiMap": 2482,
+    "x": 15.0,
+    "y": 51.0,
+    "minutes": 1.0,
+    "target": "Peasant",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 90750 comments (Okiwari)"
+ },
+ "91696": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Escort the Matriarch out of Deadwood Den",
+    "uiMap": 2482,
+    "x": 31.5,
+    "y": 58.6,
+    "minutes": 8.0,
+    "target": "Barkskin Matriarch",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 91696 comments (Dosphal, Murre95)",
+  "escort": true
+ },
+ "91770": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 91770 (quest text)",
+  "hints": {
+   "1": "Use the poultice on him"
+  }
+ },
+ "92833": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 92833 comments (Mafan, Enquillion)",
+  "hints": {
+   "1": "Use staff before attacking him"
+  }
+ },
+ "93127": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Empower the Western Sentinel Stone",
+    "uiMap": 2482,
+    "x": 68.5,
+    "y": 27.4,
+    "minutes": 1
+   },
+   {
+    "text": "Empower the Northern Sentinel Stone",
+    "uiMap": 2482,
+    "x": 83.0,
+    "y": 26.6,
+    "minutes": 1
+   },
+   {
+    "text": "Empower the Southern Sentinel Stone",
+    "uiMap": 2482,
+    "x": 84.8,
+    "y": 36.3,
+    "minutes": 1
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 93127 comments (Evooh) and map pins"
+ },
+ "93572": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Protect the draenei refugees as they pass through the rift",
+    "uiMap": 1419,
+    "x": 51.8,
+    "y": 35.6,
+    "minutes": 1
+   },
+   {
+    "text": "Kill the three waves: imps, hounds, infernal",
+    "uiMap": 1419,
+    "x": 51.8,
+    "y": 35.6,
+    "minutes": 1
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 93572 comments (McMowens)",
+  "escort": true
+ },
+ "93685,93686": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 93685 comments (Perseo)"
+ },
+ "93568": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 93568 comments (Jahikoi, hbivnm)"
+ },
+ "93567": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 93567 comments (Talamah, Airlick)"
+ },
+ "96301": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 96301 comments (ZestyCrab, CritchicEmma)",
+  "hints": {
+   "1": "Just reach the rim, no diving"
+  }
+ },
+ "96302": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Use the incense in front of the big skeleton",
+    "uiMap": 2482,
+    "x": 70.6,
+    "y": 40.7,
+    "minutes": 1
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 96302 comments (Distorted, Tyrvana, Murre95)"
+ },
+ "96561": {
+  "replaces": [
+   "Fishing Trip"
+  ],
+  "steps": [
+   {
+    "text": "Place the Embroidered Scabbard in the Broken Fishing Basket",
+    "uiMap": 2482,
+    "x": 35.7,
+    "y": 45.0,
+    "minutes": 1,
+    "objName": "Fishing Trip"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 96561 map pins and quest text"
+ },
+ "96959": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Light the South Bonfire",
+    "uiMap": 2482,
+    "x": 49.1,
+    "y": 35.8,
+    "minutes": 1
+   },
+   {
+    "text": "Light the Southeast Bonfire",
+    "uiMap": 2482,
+    "x": 54.8,
+    "y": 39.8,
+    "minutes": 1
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 96959 comments (andreas0912) and map pins"
+ },
+ "96971": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 96971 quest text",
+  "hints": {
+   "1": "Use fox fur on demons first"
+  }
+ },
+ "97270": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak with Griniblix the Spectator above the Maul",
+    "uiMap": 1444,
+    "x": 61.8,
+    "y": 30.0,
+    "minutes": 1,
+    "target": "Griniblix the Spectator",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 97270 map pins"
+ },
+ "97378": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 97378 comments (Blackford)",
+  "hints": {
+   "1": "Under the bridge"
+  }
+ },
+ "97986": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Speak with the Argent Medic at the northwest camp",
+    "uiMap": 1423,
+    "x": 40.6,
+    "y": 35.4,
+    "minutes": 1,
+    "target": "Argent Medic",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 97986 comments (GhettyDots) and map pins"
+ },
+ "98208": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 98208 comments (LimeScout, Malinq)",
+  "hints": {
+   "1": "Click the flower on the ship's north side"
+  }
+ },
+ "98529": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 98529 comments (BlueberryJam)"
+ },
+ "99233": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Griniblix above the Maul",
+    "uiMap": 1444,
+    "x": 61.8,
+    "y": 30.0,
+    "minutes": 1,
+    "target": "Griniblix the Spectator",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 99233 page (no comments)"
+ },
+ "99234": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Talk to Griniblix above the Maul",
+    "uiMap": 1444,
+    "x": 61.8,
+    "y": 30.0,
+    "minutes": 1,
+    "target": "Griniblix the Spectator",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 99234 page (no comments)"
+ },
+ "99435": {
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Follow Reginald Windsor through Stormwind; protect him",
+    "uiMap": 1453,
+    "x": 73.6,
+    "y": 90.8,
+    "minutes": 1,
+    "target": "Reginald Windsor",
+    "friendly": true
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 99435 page (no comments)",
+  "escort": true
  }
 }

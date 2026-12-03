@@ -14,7 +14,7 @@ V 66.0,70.0 | Enter Ortell's cave | for=turnin
 
 Q 8286 | Wowhead Forever quest 8286 comments (Allakhazam)
 S @Tanaris 64.5,49.9 | Walk up to Anachronos, do not attack | t=Anachronos | obj=Anachronos | f
-S @Tanaris 64.5,49.9 | Stand in front of him until discovered | obj=Discover the Brood of Nozdormu. | f
+S @Tanaris 64.5,49.9 | Stand in front of him until discovered | obj=Discover the Brood of Nozdormu. | f | rep=#1
 # note: the data has a kill objective for Anachronos, but it is an explore quest; just stand at the spot.
 
 Q 8287 | Wowhead Forever quest 8287 comments (Allakhazam)

@@ -1,0 +1,53 @@
+# Batch 182 reviewed: 28 quests
+Q 631 | Wowhead Forever quest 631 comments (Allakhazam, Minthus, Thottbot)
+T Down stairs inside bridge tower
+
+Q 632 | Wowhead Forever quest 632 comments (Thottbot, Allakhazam)
+A Corpse downstairs inside bridge tower
+
+Q 647 | Wowhead Forever quest 647 comments (Thottbot, PVPSPEED, 2030451)
+A Jump from bridge's pointy right edge
+T Inn basement
+# note: giver is on a broken bridge piece; reached by a jump (speed/slow-fall helps), then swim east to climb out near 53,91.
+
+Q 87491 | Wowhead Forever quest 87491 comments (NagisaStreams, Malbolgia)
+S 49.8,18.0 | Escort the fire elemental out of Dun Modr | f
+E
+
+Q 88756 | Wowhead Forever quest 88756 comments (123user)
+H #1 | Small red-marked kegs, hard to see
+
+Q 97171 | Wowhead Forever quest 97171 comments (Hurric4ne)
+S 8.2,54.4 | Inspect the Pinto | t=Pinto | obj=Pinto | f
+S 8.0,54.1 | Inspect the Brown Horse | t=Brown Horse | obj=Brown Horse | f
+S 8.0,54.2 | Inspect the Chestnut Mare | t=Chestnut Mare | obj=Chestnut Mare | f
+S 8.1,54.1 | Inspect the Black Stallion | t=Black Stallion | obj=Black Stallion | f
+
+Q 98166 | Wowhead Forever quest 98166 page (no comments)
+S @Dustwallow Marsh 65.2,51.9 | Inspect the Pinto | t=Pinto | obj=Pinto | f
+S @Dustwallow Marsh 65.2,51.4 | Inspect the Brown Horse | t=Brown Horse | obj=Brown Horse | f
+S @Dustwallow Marsh 65.1,51.8 | Inspect the Chestnut Mare | t=Chestnut Mare | obj=Chestnut Mare | f
+
+Q 98197 | Wowhead Forever quest 98197 comments (HarvHR, OccamEx, 123user)
+H #1 | Planks underwater around the harbor
+H #2 | Iron pallets underwater, mostly east
+
+Q 98216 | Wowhead Forever quest 98216 comments (Dreenna, DolfanG, 123user)
+U #1 | 279996
+H #1 | Warder on high ledge
+V 32.6,49.2 | Take the grass ramp up | for=#1
+V 30.9,49.0 | Turn left along the ledge | for=#1
+R 60
+
+Q 98223 | Wowhead Forever quest 98223 comments (Skellyhell, Alzhee)
+A Click book; needs Defeat Nek'rosh active
+
+Q 98283 | Wowhead Forever quest 98283 comments (Bubbasabi, fitemeirl, Ranadicus, Mypciscraze)
+V 66.5,40.8 | Take the path up | for=#2;S1
+V 69.5,34.7 | Enter the cave | for=#2;S1
+S 69.8,29.0 | Place the flesh in Carnage's lair | use=280331
+R 60
+
+Q 98297 | Wowhead Forever quest 98297 comments (Mypciscraze)
+# note: the Subdued Dragonspawn only activates after the mobs around the circle (about 77.4,46.0) are killed.
+# DONE
