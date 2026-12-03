@@ -1,0 +1,96 @@
+# Guide-build experiments: build every guide route (10 races x with and without dungeons) once per planner variant,
+# the way routes.yml builds the shipped guides (ruin-and-recreate 30 per plan), and report each guide's hours. Never
+# commits. Starts on a push to guideexp/** with the variants in tools/guide_exp_variants.txt (one per line, names as
+# tools/bench_router.py spells them; the first is the reference the others are compared with).
+name: Guide experiments
+
+on:
+  push:
+    branches: ['guideexp/**']
+
+concurrency:
+  group: guideexp-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          vs = [l.strip() for l in open('tools/guide_exp_variants.txt') if l.strip() and not l.startswith('#')]
+          races = ['Orc', 'Troll', 'Undead', 'Tauren', 'SkyborneH', 'Human', 'Dwarf', 'Gnome', 'NightElf', 'SkyborneA']
+          inc = [{'variant': v, 'vi': i, 'race': r, 'dungeons': d} for i, v in enumerate(vs) for r in races for d in (False, True)]
+          print('matrix=' + json.dumps({'include': inc}))
+          EOF
+
+  build:
+    needs: list
+    name: ${{ matrix.vi }} ${{ matrix.race }}${{ matrix.dungeons && '_D' || '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.list.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install 'lupa>=2.0'
+      - name: Build addon data
+        run: python -I tools/build_nq.py > build.log 2>&1 || { tail -50 build.log; exit 1; }
+      - name: Build the route
+        run: |
+          python -I tools/build_routes.py --jobs 1 --only ${{ matrix.race }} ${{ matrix.dungeons && '--dungeons-only' || '--no-dungeons' }} \
+            --variant '${{ matrix.variant }}' --suffix _v${{ matrix.vi }}
+          python3 - <<'EOF'
+          import json, glob
+          p = glob.glob('data/route_*_v${{ matrix.vi }}.json')[0]
+          r = json.load(open(p))
+          json.dump({k: r[k] for k in ('race', 'dungeons', 'level', 'toLevel', 'hours', 'quests', 'grindMinutes', 'windows', 'cpu')}
+                    | {'variant': '${{ matrix.variant }}', 'vi': ${{ matrix.vi }}}, open('summary.json', 'w'))
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g-${{ matrix.vi }}-${{ matrix.race }}${{ matrix.dungeons && '_D' || '' }}
+          path: summary.json
+          retention-days: 7
+
+  report:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'g-*', path: got }
+      - name: Compare
+        run: |
+          python3 - <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, glob, collections
+          rs = [json.load(open(p)) for p in glob.glob('got/*/summary.json')]
+          by = collections.defaultdict(dict)
+          names = {}
+          for r in rs:
+              by[r['vi']][r['race'] + ('_D' if r['dungeons'] else '')] = r; names[r['vi']] = r['variant']
+          ref = by.get(0, {})
+          print('| variant | guides | total hours | vs first | grinding h/guide | guides grinding | short of 60 |')
+          print('|---|---|---|---|---|---|---|')
+          for vi in sorted(by):
+              g = by[vi]; common = [k for k in g if k in ref]
+              h = sum(g[k]['hours'] for k in common); h0 = sum(ref[k]['hours'] for k in common) or 1
+              gr = sum(r['grindMinutes'] for r in g.values()) / 60
+              print(f"| `{names[vi]}` | {len(g)} | {sum(r['hours'] for r in g.values()):.1f} | {100 * (h / h0 - 1):+.1f}% ({len(common)} shared) "
+                    f"| {gr / max(len(g), 1):.2f} | {sum(1 for r in g.values() if r['grindMinutes'] > 0)} "
+                    f"| {sum(1 for r in g.values() if r['level'] < r['toLevel'] - 0.01)} |")
+          print()
+          keys = sorted({k for g in by.values() for k in g})
+          print('| guide | ' + ' | '.join(f'v{vi}' for vi in sorted(by)) + ' |')
+          print('|---|' + '---|' * len(by))
+          for k in keys:
+              print(f'| {k} | ' + ' | '.join((f"{by[vi][k]['hours']:.1f} h, grind {by[vi][k]['grindMinutes']:.0f} min" if k in by[vi] else '.') for vi in sorted(by)) + ' |')
+          EOF

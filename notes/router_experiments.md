@@ -229,6 +229,64 @@ In a world where grinding is weak (`wK+g60`), the same setup measures −13.1% w
 - **The world model decides this.** Grinding in the simulator is a steady 2.2 kills a minute with no travel. If real
   grinding is slower (finding spots, competition), the fallback's cost shrinks.
 
+## 9. Never grind: the bar, the fallback's shape, warm start, and whole guides (shipped)
+
+All of this is in the level-based world (`wK`), with `killLvl` on.
+
+**Which bar, with the fallback straight to bar 0** (1-60 journeys, against base):
+
+| Bar | 35 | 45 | 50 | 57 | 65 | 72 | 80 | 90 |
+|---|---|---|---|---|---|---|---|---|
+| Δ hours | −2.6% | −4.9% | −4.6% | −5.1% | −4.0% | −0.9% | +0.6% | +1.8% |
+
+With grinding at 60% of the model (`g60`), 45 and 57 tie.
+
+**Fallback shape at bar 57, with warm start:**
+
+| Fallback | Δ hours |
+|---|---|
+| Straight to bar 0, 8 quests | −5.1% |
+| Progressive 40 → 20 → 0, 8 quests | −5.8% |
+| Bar 0, 16 quests | −6.3% |
+| Progressive 40 → 20 → 0, 16 quests | −6.4% (g60: −7.0%) |
+| Progressive, 32 quests | −6.8%, but one journey grinds again |
+| No fallback (grinds 6.6 h a journey) | −13.3% |
+
+Plans of 16 quests beat 8: with 8, the plan keeps flipping between "nothing passes" and short detours.
+
+**Warm start, with the never-grind setup:**
+
+| Bar | With warm start | Without |
+|---|---|---|
+| 57 | −6.4% | −4.6% |
+| 45 | −5.6% | −2.8% |
+
+In the g60 world, bar 57 measures −7.0% with warm start and −5.2% without.
+
+**Whole guides, built as `routes.yml` builds them** (ruin-and-recreate 30, 20 guides; `.github/workflows/guide-exp.yml`,
+`build_routes.py --variant`, run 47126526966):
+
+| Setup | Hours | Δ | Grinding per guide |
+|---|---|---|---|
+| Base settings | 3892 | 0 | 1.9 h |
+| Warm start, bar 57, `killLvl`, `fbp40_20_0`, `fq16` | 3485 | −10.5% | 0.03 h |
+| Same, without warm start | 3496 | −10.2% | 0.04 h |
+| Same, without the fallback | 3254 | −16.4% | 8.6 h |
+
+- Warm start barely matters to a guide built with ruin-and-recreate. It helps the live planner, which in game plans
+  only off the guide.
+- Never grinding costs about 6 points against grinding when it pays.
+- A few dungeon guides keep 10–40 min of grinding: at those moments nothing is left even one level above.
+
+**Shipped:**
+- `R.X.warm`, `R.X.killLvl` and `R.X.fallback` are on.
+- `R.FALLBACK_STEPS = {40, 20, 0}` and `R.FALLBACK_QUESTS = 16`.
+- `minVsGrind` defaults to 57. A saved 35 migrates.
+- `Sim.KILL_LVL` is on, so the guides' times use kill time by level.
+
+Benchmark off-switches: `noWarm`, `killFlat`, `noFallback`, `wFlat`. Daily-bench hours before and after this change are
+measured in different worlds.
+
 ## What this points to (inputs for the plan, not decisions)
 
 1. The real grinding pace in game decides how high the weak-quest bar should go. Measure it (kills a minute,
