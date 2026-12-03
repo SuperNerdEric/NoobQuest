@@ -579,7 +579,7 @@ local function dropUnoffered(steps)
 		local id = s[2]
 		if s[1] == STEP.ACCEPT and not st.log[id] and not st.completed[id] and not NQ.char.skipped[id]
 			and NQ.Router.ClosedForGood(id) then
-			NQ.char.skipped[id] = true; any = true
+			NQ.char.skipped[id] = "closed"; any = true
 			NQ.Print(questLink(id) .. " is no longer offered (a quest you completed closed it) - left out")
 		end
 	end
@@ -750,16 +750,45 @@ local function logOverflows(rows)
 end
 G.LogOverflows = logOverflows
 
+-- skips are kept for good on this character (NoobQuestCharDB.skipped[questID] = why: "player" (Skip on its step),
+-- "dungeon" (its run skipped), "closed" (no longer offered), true (skipped before reasons were kept)); the settings'
+-- Skipped quests page un-skips them (G.Unskip)
+local SKIP_NOTE = " - left out for good on this character (undo it in Settings > Skipped quests, /nq skipped)"
+
+-- take quests out of the skip list (the settings page) and plan them in again: the guide route shows its rows for
+-- them once more; a live plan is worked out again in the background (the current steps stay until it is ready)
+function G.Unskip(ids)
+	local n = 0
+	for _, id in ipairs(ids) do
+		if NQ.char.skipped[id] then NQ.char.skipped[id] = nil; G.skipAbandon[id] = nil; n = n + 1 end
+	end
+	if n == 0 then return 0 end
+	NQ.Print("un-skipped " .. (n == 1 and questLink(ids[1]) or n .. " quests") .. " - planning " .. (n == 1 and "it" or "them") .. " in again")
+	if not G.started then return n end
+	if G.mode == "cached" then   -- the guide route still has them ahead: it shows them again by itself
+		local ahead, want = 0, {}
+		for _, id in ipairs(ids) do want[id] = true end
+		for k = NQ.char.routeIndex or 1, #NQ.Route do
+			local r = NQ.Route[k]
+			if want[r[2]] and r[1] == STEP.ACCEPT then want[r[2]] = nil; ahead = ahead + 1 end
+		end
+		if ahead == n then G.Refresh(); return n end
+		G.mode = "live"   -- one is behind the guide pointer: a live plan from here
+	end
+	if not NQ.Router.Busy() then G.replanWhy = "Planning in the quests you un-skipped"; G.Replan() end
+	return n
+end
+
 function G.Skip()
 	local s = G.steps[1]
 	if not s then return end
 	local held = {}   -- skipped quests still in the log: their turn-ins leave the route, their slots stay taken
 	if s[1] == STEP.DUNGEON then   -- not running it: its quests are left out from now on
 		for _, qid in ipairs(type(s[12]) == "table" and s[12] or {}) do
-			NQ.char.skipped[qid] = true
+			NQ.char.skipped[qid] = "dungeon"
 			if NQ.state.log[qid] then held[#held + 1] = qid end
 		end
-		NQ.Print("skipped the " .. tostring(s[10]) .. " run and its quests")
+		NQ.Print("skipped the " .. tostring(s[10]) .. " run and its quests" .. SKIP_NOTE)
 	elseif s[1] == STEP.ABANDON then
 		NQ.char.keepInLog[s[2]] = true   -- the player keeps it: never suggest abandoning it again
 		NQ.Print("keeping " .. questLink(s[2]) .. " - it will not be suggested for abandoning again")
@@ -767,8 +796,8 @@ function G.Skip()
 		G.ViaMark(s[2], s[12] or 1, s[13])
 		G.ViaPin(s[2], s[12] or 1, s[13])   -- and stays reached when you are far from it (checkVia)
 	elseif s[1] == STEP.ACCEPT or s[1] == STEP.OBJ or s[1] == STEP.TURNIN or s[1] == STEP.BUY then   -- (no item, no turn-in)
-		NQ.char.skipped[s[2]] = true
-		NQ.Print("skipped " .. questLink(s[2]))
+		NQ.char.skipped[s[2]] = "player"
+		NQ.Print("skipped " .. questLink(s[2]) .. SKIP_NOTE)
 		if NQ.state.log[s[2]] then held[#held + 1] = s[2] end
 	end
 	table.remove(G.steps, 1)

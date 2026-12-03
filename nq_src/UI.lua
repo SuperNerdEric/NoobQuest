@@ -719,7 +719,8 @@ local DANGER = { [0] = "Off", "Light", "Medium", "Strong" }
 -- { key, label, description, range = { min, max, lo = {min, max}, hi = {min, max}, keys, get(db), set(db, lo, hi) } }
 -- for a level range (two thumbs on one track). Extras: parent = key (a sub-option, greyed out while that switch is
 -- off), page = name (a switch with a drill-down page, PAGES[name], opened from its "Choose" button), summary = fn
--- (beside that button: fn() -> text, empty; empty with the switch on is shown as a warning)
+-- (beside that button: fn() -> text, empty; empty with the switch on is shown as a warning), button = label (with
+-- page: no switch and no setting of its own, the row is a button to the page)
 local SECTIONS = {
 	{ "Monsters", {
 		-- level ranges: one track, two thumbs, monster level relative to yours (left = further below you)
@@ -757,6 +758,12 @@ local SECTIONS = {
 		{ "repMaxMin", "Longest reputation grind", "Skip quests whose reputation objective takes longer than this.", 0, 600, 15, function(v) return v == 0 and "None" or v < 60 and v .. " min" or string.format("%g h", v / 60) end },
 		{ "loosen", "Loosen rules before grinding", "Widen the level band and radius before falling back to grinding." },
 		{ "useCached", "Follow the precomputed route", "Use the built-in route while it fits; re-route otherwise." },
+		{ "skippedQuests", "Skipped quests", "Quests skipped on this character are never planned. Un-skip them here.",
+			page = "skipped", button = "Manage", summary = function()
+				local n = 0
+				for _ in pairs(NQ.char and NQ.char.skipped or {}) do n = n + 1 end
+				return n == 0 and "None" or n .. (n == 1 and " quest" or " quests"), false
+			end },
 	} },
 	{ "Automation", {
 		{ "autoQuests", "Accept and turn in automatically", "Hold Ctrl at the quest giver to pause it." },
@@ -882,7 +889,14 @@ local function settingRow(content, y, def, controls)
 	end
 	local h = 8 + math.max(fs:GetStringHeight() or 0, 16) + 3 + math.max(d:GetStringHeight() or 0, 11) + 9
 	row:SetHeight(h)
-	if def.range then
+	if def.button then   -- a way into its page: the button (or a click anywhere on the row) opens it
+		local b = flatButton(row, def.button, 84, false, function() UI.OpenSettingsPage(def.page) end)
+		b:SetHeight(22); b:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -5)
+		row:SetScript("OnMouseUp", function() UI.OpenSettingsPage(def.page) end)
+		local sumFs = text(row, "GameFontHighlightSmall", "RIGHT"); sumFs:SetWidth(140)
+		sumFs:SetPoint("RIGHT", b, "LEFT", -10, 0); sumFs:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+		controls[#controls + 1] = function() sumFs:SetText((def.summary())) end
+	elseif def.range then
 		local r = def.range
 		local value = text(row, "GameFontHighlight", "RIGHT"); value:SetWidth(80)
 		value:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -8); value:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
@@ -981,9 +995,16 @@ PAGES.main = { "Settings", function(content)
 	return function() return 8 - y end
 end }
 
+-- a page's leave() (PAGES[name].leave) runs when another page opens or the window closes
+local function leavePage()
+	local d = current and PAGES[current]
+	if d and d.leave then d.leave() end
+end
+
 local function openPage(name)
 	local def = PAGES[name]
 	if not def then return end
+	if current ~= name then leavePage() end
 	local p = pages[name]
 	if not p then
 		local holder = CreateFrame("Frame", nil, settings); holder:SetAllPoints(true)   -- (hiding it hides its scroll bar too)
@@ -1063,7 +1084,7 @@ local function buildSettings()
 	local defaults = flatButton(foot, "Defaults", 90, false, function()
 		for _, sec in ipairs(SECTIONS) do
 			for _, def in ipairs(sec[2]) do
-				for _, k in ipairs(def.range and def.range.keys or { def[1] }) do NQ.db[k] = NQ.defaults[k] end
+				for _, k in ipairs(def.button and {} or def.range and def.range.keys or { def[1] }) do NQ.db[k] = NQ.defaults[k] end
 			end
 		end
 		refreshSettings()
@@ -1076,7 +1097,7 @@ local function buildSettings()
 	openPage("main")
 	-- reopened: back on the main page; values may have changed (slash commands, other characters)
 	settings:SetScript("OnShow", function() openPage("main"); refreshSettings() end)
-	settings:SetScript("OnHide", function() escBack:Hide() end)
+	settings:SetScript("OnHide", function() escBack:Hide(); leavePage() end)
 	refreshSettings()
 end
 
@@ -1155,6 +1176,77 @@ function UI.ShowDungeonList()
 	return dungeonCount
 end
 
+-- ------------------------------------------------------------------ page: skipped quests ("Skipped quests")
+-- Every quest skipped on this character (NoobQuestCharDB.skipped), lowest level first, with why it was left out and a
+-- check box: checked = still skipped. Unchecked ones are un-skipped when the page is left (Back, OK, Escape or the
+-- window closing) and planned in again (Guide.Unskip); until then a box can be checked back.
+local SK_WHY = { player = "you skipped it", dungeon = "its dungeon run was skipped", closed = "no longer offered to you" }
+local skippedRows, skippedList = 0, nil
+local unskip = {}   -- quest -> true: unchecked on the page, un-skipped when it is left
+
+PAGES.skipped = { "Skipped quests", function(content, width)
+	local intro = text(content, "GameFontHighlightSmall"); intro:SetPoint("TOPLEFT", 4, -8); intro:SetWidth(width - 8)
+	intro:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	intro:SetText("Checked quests stay skipped. Uncheck a quest to plan it again; it is put back when you leave this page.")
+	local empty = text(content, "GameFontHighlight"); empty:SetPoint("TOPLEFT", 8, -(DL_TOP + 8))
+	empty:SetText("No skipped quests on this character.")
+	local rows = {}
+	skippedList = rows
+	return function()
+		local list = {}
+		for id, why in pairs(NQ.char.skipped) do list[#list + 1] = { id, why } end
+		for id in pairs(unskip) do if not NQ.char.skipped[id] then unskip[id] = nil end end
+		local Q, F = NQ.Q, NQ.F
+		local function name(id) local q = Q[id]; return q and q[F.NAME] or ("Quest " .. id) end
+		table.sort(list, function(a, b)
+			local qa, qb = Q[a[1]], Q[b[1]]
+			local la, lb = qa and qa[F.QL] or 0, qb and qb[F.QL] or 0
+			if la ~= lb then return la < lb end
+			return name(a[1]) < name(b[1])
+		end)
+		for i, e in ipairs(list) do
+			local r = rows[i]
+			if not r then
+				r = CreateFrame("Button", nil, content)
+				r:SetSize(width, DL_ROW)
+				local hl = r:CreateTexture(nil, "BACKGROUND"); hl:SetAllPoints(true); hl:SetColorTexture(C.row[1], C.row[2], C.row[3], C.row[4]); hl:Hide()
+				r:SetScript("OnEnter", function() hl:Show() end); r:SetScript("OnLeave", function() hl:Hide() end)
+				r.box = checkBox(r, function(on) unskip[r.qid] = (not on) or nil end)
+				r.box:SetPoint("LEFT", 8, 0)
+				r:SetScript("OnClick", function() r.box:Click() end)   -- the whole row toggles it
+				r.name = text(r, "GameFontHighlight"); r.name:SetPoint("LEFT", r.box, "RIGHT", 10, 0)
+				r.info = text(r, "GameFontHighlightSmall", "RIGHT"); r.info:SetPoint("RIGHT", -8, 0)
+				r.info:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+				rows[i] = r
+			end
+			r:SetPoint("TOPLEFT", 0, -(DL_TOP + (i - 1) * DL_ROW))
+			r.qid = e[1]
+			local q = Q[e[1]]
+			r.name:SetText(name(e[1]) .. (q and q[F.QL] and ("  |cff8a8c90" .. q[F.QL] .. "|r") or ""))
+			r.info:SetText(SK_WHY[e[2]] or "")
+			r.box:Set(not unskip[e[1]])
+			r:Show()
+		end
+		for i = #list + 1, #rows do rows[i]:Hide() end
+		if #list == 0 then empty:Show() else empty:Hide() end
+		skippedRows = #list
+		return DL_TOP + math.max(#list, 1) * DL_ROW + 4
+	end
+end, leave = function()
+	local ids = {}
+	for id in pairs(unskip) do ids[#ids + 1] = id end
+	unskip = {}
+	if #ids > 0 then NQ.Guide.Unskip(ids) end
+end }
+
+-- the skipped quests page; returns how many quests it lists
+function UI.ShowSkipped()
+	UI.OpenSettingsPage("skipped")
+	return skippedRows
+end
+-- row i of the page as last filled ({qid, box, name, info}; tools/test_nq.py)
+function UI.SkippedRow(i) return skippedList and skippedList[i] end
+
 -- ------------------------------------------------------------------ Escape menu button
 -- A "NoobQuest" button in the game menu under Options / Shop (under EllesmereUI's buttons when that addon put
 -- some there). Our own button parented to the menu, never one of Blizzard's pooled buttons (those run Logout/Quit
@@ -1230,6 +1322,7 @@ SlashCmdList.NOOBQUEST = function(msg)
 	elseif msg == "dump" then NQ.Dump("manual"); NQ.Print("state saved - /reload to write it to SavedVariables")
 	elseif msg == "quests" or msg == "log" then UI.ToggleQuests()
 	elseif msg == "skip" then NQ.Guide.Skip()
+	elseif msg == "skipped" or msg == "unskip" then UI.ShowSkipped()
 	elseif msg == "guide" then NQ.Guide.UseCached()
 	elseif msg == "reset" then NQ.char.skipped = {}; NQ.char.routeIndex = 1; NQ.Guide.UseCached(); NQ.Print("skips and route position reset")
 	else UI.Toggle() end
@@ -1242,7 +1335,7 @@ local function buildOptionsPage()
 	local t = text(o, "GameFontNormalLarge"); t:SetPoint("TOPLEFT", 16, -16); t:SetText("NoobQuest")
 	local d = text(o, "GameFontHighlight"); d:SetPoint("TOPLEFT", t, "BOTTOMLEFT", 0, -8); d:SetWidth(560)
 	d:SetText("Safety-first leveling router: picks, orders and re-routes quests for you.\n\n" ..
-		"Commands: /noobquest, /nq or /noobq (window), /nq config, /nq reroute, /nq skip, /nq guide, /nq reset, /nq debug, /nq quests.\n" ..
+		"Commands: /noobquest, /nq or /noobq (window), /nq config, /nq reroute, /nq skip, /nq skipped, /nq guide, /nq reset, /nq debug, /nq quests.\n" ..
 		"(/eq is the game's own shortcut for /equip, so it cannot open NoobQuest.)")
 	local b1 = button(o, "Show / hide the NoobQuest window", 240, function() UI.Toggle() end)
 	b1:SetPoint("TOPLEFT", d, "BOTTOMLEFT", 0, -16)
