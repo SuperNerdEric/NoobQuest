@@ -50,15 +50,27 @@ R.DUNGEON_EARLY = 5   -- ... picked up at most this many levels before the run's
 -- dungeon quests are routed when "Allow dungeon quests" or "Prioritize dungeon quests" is on
 function R.DungeonsOn() return (NQ.db.includeDungeons or NQ.db.prioritizeDungeons) and true or false end
 
--- a dungeon quest we may route: the option is on and we know its dungeon (entrance, run)
+-- a dungeon quest we may route: the option is on and we know its dungeon (entrance, run). A quest filed under a
+-- dungeon but done outside (F.NEAR) with elite monsters (in front of the portal: the Deadmines' tunnel, the Wailing
+-- Caverns' outer cave) goes with the run's group too; with dungeon quests off it is an ordinary elite quest
+local function nearElite(q) return (q[F.NEAR] or 0) > 0 and HasBit(q[F.FLAGS], FLAG.eliteTarget) end
 function R.DungeonOf(q)
 	local did = q[F.DUNGEON]
+	if not (did and did > 0) and nearElite(q) then did = q[F.NEAR] end
 	if did and did > 0 and R.DungeonsOn() and NQ.W.dungeons and NQ.W.dungeons[did] then return did end
+end
+
+-- a quest filed under a dungeon although nothing of it is inside (F.NEAR: in the caves and tunnels in front of the
+-- portal, or a talk step of its chain) is an ordinary quest; while its dungeon is checked ("Prioritize specific
+-- dungeons") its elite monsters are fine, like the run's
+function R.NearMust(q)
+	local n = q[F.NEAR]
+	return n and n > 0 and R.IsMust(n) or false
 end
 
 function R.Usable(q)
 	local fl = q[F.FLAGS]
-	local dq = R.DungeonOf(q)
+	local dq = R.DungeonOf(q) or R.NearMust(q)
 	if (HasBit(fl, FLAG.dungeon) and not dq) or HasBit(fl, FLAG.event) or HasBit(fl, FLAG.profession) or HasBit(fl, FLAG.repeatable)
 		or (HasBit(fl, FLAG.itemStarted) and not ((q[F.SITEM] or 0) > 0 and NQ.HaveItem(q[F.SITEM], 1)))   -- the item is in our bags
 		or HasBit(fl, FLAG.unknownObjectives)
@@ -105,7 +117,7 @@ function R.Window(q, r)
 			end
 		end
 	end
-	if (elites >= 2 or boss) and not NQ.db.includeElite then return nil end
+	if (elites >= 2 or boss) and not NQ.db.includeElite and not R.NearMust(q) then return nil end
 	-- (above may be negative: monsters must then be below us; a quest with no monsters has no such floor)
 	local lo = q[F.RL] or 1
 	if fh > 0 then lo = max(lo, fh - r.above) end
@@ -251,15 +263,22 @@ end
 
 -- quests of each dungeon (built once from the quest table)
 local byDungeon
-function R.QuestsOfDungeon(did)
+-- the quests of a dungeon (F.DUNGEON, and the elite ones in front of its portal: R.DungeonOf); with near, also the
+-- rest of those filed under it but done outside (F.NEAR: talk steps of its chains, ordinary monsters)
+local byNear
+function R.QuestsOfDungeon(did, near)
 	if not byDungeon then
-		byDungeon = {}
+		byDungeon, byNear = {}, {}
 		for id, q in pairs(NQ.Q) do
 			local d = q[F.DUNGEON]
+			if not (d and d > 0) and nearElite(q) then d = q[F.NEAR] end
 			if d and d > 0 then byDungeon[d] = byDungeon[d] or {}; table.insert(byDungeon[d], id) end
+			d = q[F.NEAR]
+			if d and d > 0 and not nearElite(q) then byNear[d] = byNear[d] or {}; table.insert(byNear[d], id) end
 		end
+		for d, l in pairs(byNear) do for _, id in ipairs(byDungeon[d] or {}) do table.insert(l, id) end end
 	end
-	return byDungeon[did] or {}
+	return (near and byNear[did] or byDungeon[did]) or {}
 end
 
 -- low-level safe region: zones (uiMaps) reachable on foot from `map` without entering a zone whose minimum level
@@ -688,7 +707,7 @@ local function questStops(id, q, inLog, logDone, pos)
 end
 
 local function runAt(route, did)
-	for i, st in ipairs(route) do if st[1] == "dungeon" and st[2] == did then return i end end
+	for i, st in ipairs(route) do if st[1] == "dungeon" and (did == nil or st[2] == did) then return i end end   -- (nil: any)
 end
 
 -- insert a quest. A dungeon quest needs its dungeon's run between its pickup / outside objectives and its turn-in;
@@ -696,11 +715,25 @@ end
 -- Returns route, added seconds, first index, last index, runAdded; nil if it cannot be placed.
 -- runFrom/runTo: a new or moved run goes between route[runFrom] (where we reach the level the run needs; pickups may be
 -- earlier) and route[runTo] (soon after: a run pushed to the end would hold back every quest before it, R.CapOk)
+-- the dungeon right now: index after the last stop of an earlier chain step (R.nowFeeds) in r; a run goes after it
+local function feedEnd(r)
+	if not (R.nowPlan and R.nowFeeds) then return 1 end
+	for i = #r, 1, -1 do if r[i][1] ~= "dungeon" and R.nowFeeds[r[i][2]] then return i + 1 end end
+	return 1
+end
+
 local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, runTo)
 	local stops = questStops(id, q, inLog, logDone, pos)
 	local did = R.DungeonOf(q)
 	if not did or logDone then
-		local r, add, first, last = insertStops(route, stops, pos, from)
+		-- (the dungeon right now: an earlier step of a chain into the dungeon, Hamuul Runetotem and Nara Wildmane before
+		-- Leaders of the Fang, comes before the run, or its follow-up could not join the run)
+		local hi
+		if R.nowPlan and R.nowFeeds and R.nowFeeds[id] then
+			hi = runAt(route, nil)
+			if hi and from and from > hi then return nil end
+		end
+		local r, add, first, last = insertStops(route, stops, pos, from, hi)
 		return r, add, first, last, false
 	end
 	local before, after = {}, {}
@@ -716,14 +749,14 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, run
 		for i, st in ipairs(r) do if st == anchor then return i end end
 		return #r + 1
 	end
-	if not k and runFrom and runFrom > (from or 1) then   -- a new run, later than the pickups
+	if not k and ((runFrom and runFrom > (from or 1)) or R.nowPlan) then   -- a new run, later than the pickups
 		local d = NQ.W.dungeons[did]
 		local r1, add1, first, last1 = route, 0, nil, (from or 1) - 1
 		if #before > 0 then
 			r1, add1, first, last1 = insertStops(route, before, pos, from)
 			if not r1 then return nil end
 		end
-		local lo = max(last1 + 1, runLo(r1))
+		local lo = max(last1 + 1, runLo(r1), feedEnd(r1))
 		local hi = runTo and max(lo, runLo(r1, nil, runTo)) or nil
 		local r2, add2, kr = insertStops(r1, { { "dungeon", did, W(d[6]), d[4] } }, pos, lo, hi)
 		if not r2 then return nil end
@@ -775,7 +808,7 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, run
 		for i = 1, #route do if i ~= k then r0[#r0 + 1] = route[i] end end
 		local r1, add1, first, last1 = insertStops(r0, before, pos, from)
 		if r1 then
-			local lo, hi = max(last1 + 1, runLo(r1, run)), runTo and runLo(r1, run, runTo) or #r1 + 1
+			local lo, hi = max(last1 + 1, runLo(r1, run), feedEnd(r1)), runTo and runLo(r1, run, runTo) or #r1 + 1
 			hi = max(hi, lo)
 			for i, st in ipairs(r1) do
 				local sq = NQ.Q[st[2]]
@@ -1030,7 +1063,7 @@ end
 function R.DungeonOffer(did)
 	local n, done = 0, 0
 	local comp = NQ.state and NQ.state.completed or {}
-	for _, id in ipairs(R.QuestsOfDungeon(did)) do
+	for _, id in ipairs(R.QuestsOfDungeon(did, true)) do
 		local q = NQ.Q[id]
 		local fl, rm, cm = q[F.FLAGS], q[F.RACE], q[F.CLASS]
 		if not (HasBit(fl, FLAG.event) or HasBit(fl, FLAG.profession) or HasBit(fl, FLAG.repeatable))
@@ -1162,7 +1195,7 @@ function R.PrioritySet(did, P)
 		out[#out + 1] = id
 	end
 	local roots = {}
-	for _, id in ipairs(R.QuestsOfDungeon(did)) do
+	for _, id in ipairs(R.QuestsOfDungeon(did, R.IsMust(did))) do
 		local q = Q[id]
 		if not (P.done[id] or P.planned[id] or P.skipped[id]) and (P.log[id] or R.Usable(q)) then
 			local lo, _, _, runLo = R.Window(q, P.rules)   -- (the run's level: pickups may come earlier)
@@ -1307,7 +1340,7 @@ function R.MustMissing(C)
 	for did in pairs(NQ.char.mustDungeons or {}) do
 		if NQ.W.dungeons[did] and runAt(C.route, did) then
 			local cap, list = R.DungeonCap(did), {}
-			for _, id in ipairs(R.QuestsOfDungeon(did)) do
+			for _, id in ipairs(R.QuestsOfDungeon(did, true)) do
 				local q = NQ.Q[id]
 				local fl, rm, cm = q[F.FLAGS], q[F.RACE], q[F.CLASS]
 				local ours = not (HasBit(fl, FLAG.event) or HasBit(fl, FLAG.profession) or HasBit(fl, FLAG.repeatable))
@@ -1356,12 +1389,12 @@ function R.NowSet(state)
 		if d and not R.IsMust(d) then return false end
 		if not log[id] then
 			if not R.Usable(q) or (q[F.RL] or 1) > L then return false end
-			for _, p in ipairs(q[F.PREALL] or {}) do if not can(p, depth + 1) then return false end; feeds[p] = true end
+			for _, p in ipairs(q[F.PREALL] or {}) do if not can(p, depth + 1) then return false end end
 			local py = q[F.PREANY]
 			if py and #py > 0 then
 				local met = false
-				for _, p in ipairs(py) do if done[p] or ok[p] then met = true; feeds[p] = true; break end end
-				if not met then for _, p in ipairs(py) do if can(p, depth + 1) then met = true; feeds[p] = true; break end end end
+				for _, p in ipairs(py) do if done[p] or ok[p] then met = true; break end end
+				if not met then for _, p in ipairs(py) do if can(p, depth + 1) then met = true; break end end end
 				if not met then return false end
 			end
 		end
@@ -1369,7 +1402,15 @@ function R.NowSet(state)
 		return true
 	end
 	for did in pairs(NQ.char.mustDungeons or {}) do
-		if NQ.W.dungeons[did] then for _, id in ipairs(R.QuestsOfDungeon(did)) do can(id, 0) end end
+		if NQ.W.dungeons[did] then for _, id in ipairs(R.QuestsOfDungeon(did, true)) do can(id, 0) end end
+	end
+	-- the earlier chain steps of the set's quests (marked once the whole set is known: a step may be in it on its own)
+	for id in pairs(out) do
+		if not log[id] then
+			local q = Q[id]
+			for _, p in ipairs(q[F.PREALL] or {}) do if out[p] then feeds[p] = true end end
+			for _, p in ipairs(q[F.PREANY] or {}) do if out[p] then feeds[p] = true end end
+		end
 	end
 	return out, feeds
 end
@@ -1518,7 +1559,7 @@ function R.PlanWindow(state, rules, region, opts)
 				if not lo then return nil end
 				return lo, 99, nil, runLo
 			end
-			if (HasBit(fl, FLAG.eliteTarget) and not db.includeElite) or HasBit(fl, FLAG.dungeon)
+			if (HasBit(fl, FLAG.eliteTarget) and not db.includeElite and not R.NearMust(q)) or HasBit(fl, FLAG.dungeon)
 				or (HasBit(fl, FLAG.diesOnPurpose) and NQ.IsHardcore()) then
 				unsafe[id] = HasBit(fl, FLAG.diesOnPurpose) and "hardcore" or true; return nil
 			end
