@@ -6078,5 +6078,19 @@
     "objName": "Wild Honey"
    }
   ]
+ },
+ "97536": {
+  "source": "Wowhead Forever quest 97536 (objective 'Experimental Refuse discarded (5)'; the crate has a 30 s cooldown) and comments: go about 100 yards out of Gadgetzan and drop it at your feet, away from other dumped trash; QuestieDB lists no objective. Spot: open desert east of the walls, toward the Steamwheedle Port road",
+  "replaces": [],
+  "steps": [
+   {
+    "text": "Leave Gadgetzan and use the Crate of Radioactive Refuse 5 times.",
+    "uiMap": 1446,
+    "x": 55.0,
+    "y": 28.0,
+    "minutes": 2.5,
+    "objName": "Experimental Refuse discarded"
+   }
+  ]
  }
 }
