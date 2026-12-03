@@ -76,8 +76,14 @@ end
 ---@param number integer?
 ---@return string?
 function ns.NumberFile(number)
-	return ForeverCore.Art.Marker(number)
+	if type(number) ~= "number" or number < 1 or number > 25 or number % 1 ~= 0 then   -- NoobQuest: own markers
+		return nil
+	end
+	return [[Interface\AddOns\NoobQuest\Nav\media\Markers\]] .. number
 end
+
+-- NoobQuest: the marker for a target with no step number
+ns.GOAL_MARKER_FILE = [[Interface\AddOns\NoobQuest\Nav\media\Markers\Goal]]
 
 ---@type table<string, AtlasInfo|false>
 local infos = {}

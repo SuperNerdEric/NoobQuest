@@ -119,6 +119,24 @@ PATCHES = [
     # no Journey section in the quest tracker
     ('UI/Tracker.lua', 'ns.Init(function()\n\t-- The shared column builds the section',
      'ns.Init(function()\n\tdo return end   -- NoobQuest: no Journey section in the quest tracker\n\t-- The shared column builds the section'),
+    # NoobQuest's own step markers and arrow (tools/make_media.py), looked up in our folder: ForeverCore's numbered
+    # rings come from whichever ForeverCore copy is elected, which is ShortestPathForever's when it is installed, and
+    # the client's arrow atlas is the one it draws too
+    ('UI/Art.lua', 'function ns.NumberFile(number)\n\treturn ForeverCore.Art.Marker(number)\nend\n',
+     'function ns.NumberFile(number)\n'
+     '\tif type(number) ~= "number" or number < 1 or number > 25 or number % 1 ~= 0 then   -- NoobQuest: own markers\n'
+     '\t\treturn nil\n'
+     '\tend\n'
+     '\treturn [[Interface\\AddOns\\NoobQuest\\Nav\\media\\Markers\\]] .. number\n'
+     'end\n\n'
+     '-- NoobQuest: the marker for a target with no step number\n'
+     'ns.GOAL_MARKER_FILE = [[Interface\\AddOns\\NoobQuest\\Nav\\media\\Markers\\Goal]]\n'),
+    ('UI/Arrow.lua', 'local file = (stepEnd and ns.NumberFile(stepEnd.number)) or ForeverCore.Art.Diamond()\n',
+     'local file = (stepEnd and ns.NumberFile(stepEnd.number)) or ns.GOAL_MARKER_FILE\n'),
+    ('UI/Arrow.lua', '\tframe.iconFile = ForeverCore.Art.Diamond()\n', '\tframe.iconFile = ns.GOAL_MARKER_FILE\n'),
+    ('UI/Arrow.lua', '\tframe.Arrow:SetAtlas("Navigation-Tracked-Arrow", true)\n',
+     '\tframe.Arrow:SetTexture([[Interface\\AddOns\\NoobQuest\\Nav\\media\\Arrow]])   -- NoobQuest: own arrow\n'
+     '\tframe.Arrow:SetSize(26, 26)\n'),
 ]
 
 
