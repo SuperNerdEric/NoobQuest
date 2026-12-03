@@ -185,6 +185,11 @@ if BIND:
     print('after walking away, still bound to', L.eval('NoobQuestCharDB.bindInn'))
 
 print('options page registered as:', L.eval('REG'), '| slash:', L.eval('SLASH_NOOBQUEST1'), L.eval('SLASH_NOOBQUEST2'), L.eval('SLASH_NOOBQUEST3'))
+# the settings window builds (sub-option rows included) and the "Prioritize specific dungeons" list fills
+L.execute('NoobQuest.UI.ShowSettings()')
+_dl = L.eval('NoobQuest.UI.ShowDungeonList()')
+_first = L.eval('(function() local l = NoobQuest.Router.DungeonList(); local e = l[1]; return e and (e[2] .. " " .. e[3] .. "-" .. e[4] .. ", up to " .. e[5] .. " quests") end)()')
+print('dungeon list:', 'ok' if _dl and _dl > 0 else 'EMPTY', '|', _dl, 'dungeons, first:', _first)
 
 if os.environ.get('NQ_DUMP'):
     rows = L.eval('''function()
@@ -212,10 +217,13 @@ if os.environ.get('NQ_RUNS'):   # dungeon runs in the live plan: level there, th
           local at = (steps[i - 1] and steps[i - 1][24]) or NQ.state.level
           t[#t+1] = string.format("  step %d %s: level %.1f (range %d-%d, XP cap %d), %d quests", i, d[1], at, d[2], d[3],
             R.DungeonCap(s[2]), #(s[12] or {}))
+          for _, m in ipairs(type(s[25]) == "table" and s[25] or {}) do t[#t+1] = "      not planned: " .. NQ.Q[m[1]][1] .. " - " .. m[2] end
         end
       end
+      local last = steps[#steps]
+      t[#t+1] = string.format("  plan: %d steps, ends at level %.1f", #steps, last and last[24] or 0)
       local p = R.picks or {}
-      t[#t+1] = string.format("  picks: dungeon %d (%d quests)", p.dungeon or 0, p.dungeonQuests or 0)
+      t[#t+1] = string.format("  picks: dungeon %d (%d quests), must %d (%d quests)", p.dungeon or 0, p.dungeonQuests or 0, p.must or 0, p.mustQuests or 0)
       return table.concat(t, string.char(10)) end''')())
 
 if os.environ.get('NQ_LINES'):

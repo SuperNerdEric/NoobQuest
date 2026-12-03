@@ -210,8 +210,11 @@ function G.Describe(s)
 	elseif t == STEP.DUNGEON then
 		local names = {}
 		for _, qid in ipairs(type(s[12]) == "table" and s[12] or {}) do names[#names + 1] = questLink(qid) end
+		local miss = {}   -- a checked dungeon ("Prioritize specific dungeons"): its quests the plan leaves out, and why
+		for _, m in ipairs(type(s[25]) == "table" and s[25] or {}) do miss[#miss + 1] = questLink(m[1]) .. " (" .. tostring(m[2]) .. ")" end
 		return "Run |cffff8040" .. tostring(s[10]) .. "|r (about " .. tostring(s[11]) .. " min with a group)"
 			.. (#names > 0 and (" for: " .. table.concat(names, ", ")) or "")
+			.. (#miss > 0 and (" |cff8a8c90- not planned: " .. table.concat(miss, ", ") .. "|r") or "")
 	elseif t == STEP.ABANDON then
 		if s[10] == "skipped" then
 			return "Abandon " .. questLink(id) .. " - skipped, and the route needs its quest log slot - Skip to keep it"

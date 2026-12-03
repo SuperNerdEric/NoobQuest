@@ -45,6 +45,7 @@ function R.TickCount() return ticks end
 
 -- static usability for this character (type, race, class, data)
 R.DUNGEON_ABOVE = 2   -- dungeon quests: monsters may be up to this many levels above us (group content)
+R.DUNGEON_EARLY = 5   -- ... picked up at most this many levels before the run's level (each holds a log slot till then)
 
 -- dungeon quests are routed when "Allow dungeon quests" or "Prioritize dungeon quests" is on
 function R.DungeonsOn() return (NQ.db.includeDungeons or NQ.db.prioritizeDungeons) and true or false end
@@ -70,20 +71,21 @@ function R.Usable(q)
 	return q[F.XP] and q[F.XP] > 0
 end
 
--- level window {lo, hi, fightLo} under rules r = {above, below, guard}
+-- level window {lo, hi, fightLo} under rules r = {above, below, guard}. A dungeon quest also returns runLo, the level
+-- the run needs; lo is its pickup: from the game's required level, up to R.DUNGEON_EARLY levels before the run
 function R.Window(q, r)
 	local did = R.DungeonOf(q)
 	if did then
-		-- group content: the quest's monsters (the bosses it needs included) may be up to 2 levels above us, and not
-		-- grey; quests without monster data use the dungeon's published range
+		-- group content: the quest's monsters (the bosses it needs included) may be up to 2 levels above us at the run,
+		-- and not grey; quests without monster data use the dungeon's published range
 		local fl, fh = q[F.FLO], q[F.FHI]
 		if not fl or fl < 0 or not fh or fh <= 0 then   -- no monster data: the dungeon's published range
 			fl, fh = NQ.W.dungeons[did][2], NQ.W.dungeons[did][3]
 		end
-		local lo = max(fh - R.DUNGEON_ABOVE, q[F.RL] or 1)
+		local runLo = max(fh - R.DUNGEON_ABOVE, q[F.RL] or 1)
 		local hi = fl + r.below
-		if lo > hi then return nil end
-		return lo, hi, fl
+		if runLo > hi then return nil end
+		return max(q[F.RL] or 1, runLo - R.DUNGEON_EARLY), hi, fl, runLo
 	end
 	local fh, fl = q[F.FHI] or 0, q[F.FLO]
 	if fl and fl < 0 then fl = nil end
@@ -688,7 +690,9 @@ end
 -- insert a quest. A dungeon quest needs its dungeon's run between its pickup / outside objectives and its turn-in;
 -- the run is shared: the first quest of that dungeon brings it (and its kill XP), the others only add their stops.
 -- Returns route, added seconds, first index, last index, runAdded; nil if it cannot be placed.
-local function insertQuest(route, id, q, inLog, logDone, pos, from)
+-- runFrom/runTo: a new or moved run goes between route[runFrom] (where we reach the level the run needs; pickups may be
+-- earlier) and route[runTo] (soon after: a run pushed to the end would hold back every quest before it, R.CapOk)
+local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, runTo)
 	local stops = questStops(id, q, inLog, logDone, pos)
 	local did = R.DungeonOf(q)
 	if not did or logDone then
@@ -698,6 +702,35 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from)
 	local before, after = {}, {}
 	for _, st in ipairs(stops) do if st[1] == "turnin" then after[#after + 1] = st else before[#before + 1] = st end end
 	local k = runAt(route, did)
+	-- index in r of route[at] (r: route with stops added; skip: a stop taken out; nil: the end)
+	local function runLo(r, skip, at)
+		at = at or runFrom
+		if not at then return 1 end
+		local anchor = route[at]
+		if anchor == skip then anchor = route[at + 1] end
+		if not anchor then return #r + 1 end
+		for i, st in ipairs(r) do if st == anchor then return i end end
+		return #r + 1
+	end
+	if not k and runFrom and runFrom > (from or 1) then   -- a new run, later than the pickups
+		local d = NQ.W.dungeons[did]
+		local r1, add1, first, last1 = route, 0, nil, (from or 1) - 1
+		if #before > 0 then
+			r1, add1, first, last1 = insertStops(route, before, pos, from)
+			if not r1 then return nil end
+		end
+		local lo = max(last1 + 1, runLo(r1))
+		local hi = runTo and max(lo, runLo(r1, nil, runTo)) or nil
+		local r2, add2, kr = insertStops(r1, { { "dungeon", did, W(d[6]), d[4] } }, pos, lo, hi)
+		if not r2 then return nil end
+		local r3, add3, l3 = r2, 0, kr
+		if #after > 0 then
+			local r4, a4, _, l4 = insertStops(r2, after, pos, kr + 1)
+			if not r4 then return nil end
+			r3, add3, l3 = r4, a4, l4
+		end
+		return r3, add1 + add2 + add3, first or kr, l3, true
+	end
 	if not k then
 		local d = NQ.W.dungeons[did]
 		local all = {}
@@ -738,7 +771,8 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from)
 		for i = 1, #route do if i ~= k then r0[#r0 + 1] = route[i] end end
 		local r1, add1, first, last1 = insertStops(r0, before, pos, from)
 		if r1 then
-			local lo, hi = last1 + 1, #r1 + 1
+			local lo, hi = max(last1 + 1, runLo(r1, run)), runTo and runLo(r1, run, runTo) or #r1 + 1
+			hi = max(hi, lo)
 			for i, st in ipairs(r1) do
 				local sq = NQ.Q[st[2]]
 				if st[1] ~= "dungeon" and sq and st[2] ~= id and R.DungeonOf(sq) == did then
@@ -959,7 +993,10 @@ end
 -- their bundle (a single pick never adds one). When the quest log would overflow, ordinary quests picked up latest in
 -- the plan make room (a few per dungeon). The guide route is not followed in this mode (it was not built this way):
 -- R.UseGuide. A dungeon needs R.PRIORITY_NEAR of its quests picked up in zones the plan already goes to (no detours
--- for a dungeon off the plan's path). Nothing here is a fixed list: it all comes from the quest and dungeon data at
+-- for a dungeon off the plan's path). When nothing else would be picked, an unchecked dungeon need not wait for its
+-- last quests' level (the plan would end short of it): it goes with the quests the plan's level reaches. A dungeon
+-- quest is picked up from its required level (up to R.DUNGEON_EARLY levels before the run); its monsters' level, the
+-- floor and the cap apply at the run. Nothing here is a fixed list: it all comes from the quest and dungeon data at
 -- plan time.
 -- PlanWindow calls R.PriorityBundle from its dungeon loop and R.CapOk from try(); scan() keeps R.RunSlack.
 R.PRIORITY_OPEN = 2     -- dungeons whose quests are gathered at the same time
@@ -969,7 +1006,46 @@ R.PRIORITY_CULL = 6     -- ordinary quests one dungeon may take out of the plan 
 R.PRIORITY_NEAR = 2     -- a dungeon is taken on only when this many of its quests (chain steps included) are
                         -- picked up in zones the plan already goes to (or are in the log): no detours for it
 
+R.MUST_CULL = 40        -- a checked dungeon ("Prioritize specific dungeons") may take out this many ordinary quests
+
 function R.Prioritize() return (R.DungeonsOn() and NQ.db.prioritizeDungeons) and true or false end
+-- "Prioritize specific dungeons": the dungeons checked in its list (NQ.char.mustDungeons, per character) are a must.
+-- Each round they are tried before any ordinary pick, with every quest of theirs that fits; no near-zone rule, not
+-- counted among R.PRIORITY_OPEN, up to R.MUST_CULL ordinary quests culled for log room. Their run step names the quests
+-- still missing and why (R.mustMissing). Unchecked dungeons keep the plain priority rules.
+function R.MustOn() return (R.Prioritize() and NQ.db.prioritizeSpecific) and true or false end
+function R.IsMust(did)
+	return R.MustOn() and NQ.char and NQ.char.mustDungeons and NQ.char.mustDungeons[did] and true or false
+end
+
+-- every quest of a dungeon this character could ever do (faction, race, class; not events, professions, repeatables),
+-- whatever its level, chain or progress: count and how many are done (the list of "Prioritize specific dungeons")
+function R.DungeonOffer(did)
+	local n, done = 0, 0
+	local comp = NQ.state and NQ.state.completed or {}
+	for _, id in ipairs(R.QuestsOfDungeon(did)) do
+		local q = NQ.Q[id]
+		local fl, rm, cm = q[F.FLAGS], q[F.RACE], q[F.CLASS]
+		if not (HasBit(fl, FLAG.event) or HasBit(fl, FLAG.profession) or HasBit(fl, FLAG.repeatable))
+			and not (rm and rm > 0 and not HasBit(rm, NQ.RACE_BITS[NQ.race] or 0))
+			and not (cm and cm > 0 and not HasBit(cm, NQ.CLASS_BITS[NQ.class] or 0)) then
+			n = n + 1
+			if comp[id] then done = done + 1 end
+		end
+	end
+	return n, done
+end
+
+-- the dungeons with at least one such quest, by level: {{did, name, levelLo, levelHi, quests, done}, ...}
+function R.DungeonList()
+	local out = {}
+	for did, d in pairs(NQ.W.dungeons or {}) do
+		local n, done = R.DungeonOffer(did)
+		if n > 0 then out[#out + 1] = { did, d[1], d[2], d[3], n, done } end
+	end
+	table.sort(out, function(a, b) if a[3] ~= b[3] then return a[3] < b[3] end return a[2] < b[2] end)
+	return out
+end
 function R.UseGuide() return NQ.db.useCached and not NQ.db.prioritizeDungeons end
 
 -- the highest level at which most of the dungeon's monsters still give XP (not grey, and Forever's rule: none from
@@ -1033,7 +1109,8 @@ local function mostOpen(r, log)
 		if d then first[d] = 0 end
 	end
 	for i, st in ipairs(r) do
-		if st[1] == "dungeon" then run[st[2]] = run[st[2]] or i
+		if st[1] == "dungeon" then
+			if not R.IsMust(st[2]) then run[st[2]] = run[st[2]] or i end   -- (checked dungeons are not counted)
 		elseif st[1] == "accept" then
 			local d = NQ.Q[st[2]] and R.DungeonOf(NQ.Q[st[2]])
 			if d and not first[d] then first[d] = i end
@@ -1081,9 +1158,9 @@ function R.PrioritySet(did, P)
 	for _, id in ipairs(R.QuestsOfDungeon(did)) do
 		local q = Q[id]
 		if not (P.done[id] or P.planned[id] or P.skipped[id]) and (P.log[id] or R.Usable(q)) then
-			local lo = P.log[id] and 0 or R.Window(q, P.rules)
+			local lo, _, _, runLo = R.Window(q, P.rules)   -- (the run's level: pickups may come earlier)
 			if lo then
-				need[id] = max(lo, P.log[id] and 0 or (q[F.RL] or 1))
+				need[id] = runLo or lo
 				if need[id] <= cap then roots[#roots + 1] = id; ready = max(ready, need[id]) end
 			end
 		end
@@ -1154,14 +1231,17 @@ local function nearCount(ids, r, P)
 	return n
 end
 
--- one dungeon's bundle, once the plan has reached the level where its quests open: its quests inserted one by one
--- (each kept only while every run stays under its cap), the log made room for where it overflows. P: PlanWindow's
--- view {route(), setRoute(r) (re-scans), try, level(i), endLevel(), routeOk(r, ids), rules, done, planned, skipped,
--- log, logCount, cap}. Returns {ratio, ids, route, added seconds, level at the first stop, value, culled ids} or nil
--- (not yet, no run, too many dungeons at once, or the plan no longer holds together).
-function R.PriorityBundle(P, did)
+-- one dungeon's bundle, once the plan has reached the level where its quests open (force: now, with the quests whose
+-- run level the plan already reaches - when nothing else would be picked): its quests inserted one by one (each kept
+-- only while every run stays under its cap), the log made room for where it overflows. A checked dungeon (R.IsMust)
+-- may also add to its run already planned. P: PlanWindow's view {route(), setRoute(r) (re-scans), try, level(i),
+-- endLevel(), routeOk(r, ids), rules, done, planned, skipped, log, logCount, cap}. Returns {ratio, ids, route, added
+-- seconds, level at the first stop, value, culled ids} or nil (not yet, no run, too many dungeons at once, off the
+-- plan's path, or the plan no longer holds together).
+function R.PriorityBundle(P, did, force)
+	local must = R.IsMust(did)
 	local list, ready = R.PrioritySet(did, P)
-	if #list == 0 or P.endLevel() < ready then return nil end
+	if #list == 0 or (not force and P.endLevel() < ready) then return nil end
 	local route0 = P.route()
 	local under = { [did] = true }
 	for d in pairs(R.RunSlack(route0, setmetatable({}, { __index = function(_, i) return P.level(i) end })) or {}) do under[d] = true end
@@ -1170,7 +1250,7 @@ function R.PriorityBundle(P, did)
 	local rt, addT, valT, got, firstAt, culled = route0, 0, 0, {}, nil, {}
 	for _, qid in ipairs(list) do
 		local r, add, v, at = P.try(qid, rt)
-		while not r and add == "log" and #culled < R.PRIORITY_CULL do   -- (try's log-full answer: nil, "log", route)
+		while not r and add == "log" and #culled < (must and R.MUST_CULL or R.PRIORITY_CULL) do   -- (try: nil, "log", route)
 			local r2, cid = cullFor(rt, v, P, keep)
 			if not r2 then break end
 			culled[#culled + 1] = cid; P.planned[cid] = nil
@@ -1189,10 +1269,59 @@ function R.PriorityBundle(P, did)
 	end
 	for _, cid in ipairs(culled) do P.planned[cid] = true end   -- restored; taken out for real when the bundle is picked
 	P.setRoute(route0)
-	if not runAt(rt, did) or mostOpen(rt, P.log) > max(R.PRIORITY_OPEN, mostOpen(route0, P.log)) then return nil end
-	if nearCount(got, route0, P) < R.PRIORITY_NEAR then return nil end   -- out of the plan's way
+	if not runAt(rt, did) then return nil end
+	if not must and mostOpen(rt, P.log) > max(R.PRIORITY_OPEN, mostOpen(route0, P.log)) then return nil end
+	if not must and nearCount(got, route0, P) < R.PRIORITY_NEAR then return nil end   -- out of the plan's way
 	if #culled > 0 and not P.routeOk(rt, got, culled) then return nil end   -- culling left a later pickup under its level
 	return { valT / max(addT, 30), got, rt, addT, firstAt, valT, culled }
+end
+
+-- the checked dungeon to add this round, before any ordinary pick: the bundle with the most quests (then the best
+-- XP per second), for a dungeon with no run yet or one whose run can take more of its quests. nil = none.
+function R.MustPick(P)
+	if not R.MustOn() then return nil end
+	local best
+	for did in pairs(NQ.char.mustDungeons or {}) do
+		if NQ.W.dungeons[did] and (runAt(P.route(), did) or R.DungeonCap(did) >= P.L) then
+			tick()
+			local b = R.PriorityBundle(P, did)
+			if b and #b[2] > 0 and (not best or #b[2] > #best[2] or (#b[2] == #best[2] and b[1] > best[1])) then best = b end
+		end
+	end
+	return best
+end
+
+-- the quests of each checked dungeon with a run in the plan that the plan still leaves out, and why:
+-- R.mustMissing[did] = {{questID, why}, ...} (shown on the run step). C: {route, planned, done, skipped, log, turnAt,
+-- rules}
+function R.MustMissing(C)
+	R.mustMissing = {}
+	if not R.MustOn() then return end
+	for did in pairs(NQ.char.mustDungeons or {}) do
+		if NQ.W.dungeons[did] and runAt(C.route, did) then
+			local cap, list = R.DungeonCap(did), {}
+			for _, id in ipairs(R.QuestsOfDungeon(did)) do
+				local q = NQ.Q[id]
+				local fl, rm, cm = q[F.FLAGS], q[F.RACE], q[F.CLASS]
+				local ours = not (HasBit(fl, FLAG.event) or HasBit(fl, FLAG.profession) or HasBit(fl, FLAG.repeatable))
+					and not (rm and rm > 0 and not HasBit(rm, NQ.RACE_BITS[NQ.race] or 0))
+					and not (cm and cm > 0 and not HasBit(cm, NQ.CLASS_BITS[NQ.class] or 0))
+				if ours and not C.planned[id] and not C.done[id] then
+					local why
+					local lo, _, _, runLo = R.Window(q, C.rules)
+					if C.skipped[id] then why = "you skipped it"
+					elseif not lo then why = "its monsters are grey or too high by then"
+					elseif runLo and runLo > cap then why = string.format("needs level %d, past where the run gives XP", runLo)
+					elseif not C.log[id] and (q[F.SITEM] or 0) > 0 and not R.Usable(q) then why = "it starts from an item you don't have yet"
+					elseif not C.log[id] and not R.Usable(q) then why = "it can't be picked up yet"
+					elseif not C.log[id] and not prereqsPlanned(q, C.done, C.turnAt, C.log) then why = "an earlier quest of its chain can't be fitted"
+					else why = "it doesn't fit the route" end
+					list[#list + 1] = { id, why }
+				end
+			end
+			if #list > 0 then R.mustMissing[did] = list end
+		end
+	end
 end
 
 -- Plan from the current state: db.lookahead quests (default 200; chains extend through follow-ups that open inside
@@ -1324,9 +1453,9 @@ function R.PlanWindow(state, rules, region, opts)
 			local fl = q[F.FLAGS]
 			if R.DungeonOf(q) then
 				if state.logDone[id] then return 0, 99, nil end
-				local lo, hi = R.Window(q, rules)
+				local lo, _, _, runLo = R.Window(q, rules)
 				if not lo then return nil end
-				return lo, 99, nil
+				return lo, 99, nil, runLo
 			end
 			if (HasBit(fl, FLAG.eliteTarget) and not db.includeElite) or HasBit(fl, FLAG.dungeon)
 				or (HasBit(fl, FLAG.diesOnPurpose) and NQ.IsHardcore()) then
@@ -1338,9 +1467,9 @@ function R.PlanWindow(state, rules, region, opts)
 		end
 		if opts.noDungeons and R.DungeonOf(q) then return nil end
 		if not R.Usable(q) or not inRegion(q, region) then return nil end
-		local lo, hi, fl = R.Window(q, rules)
+		local lo, hi, fl, runLo = R.Window(q, rules)
 		if not lo then return nil end
-		return lo, hi, fl
+		return lo, hi, fl, runLo
 	end
 	local cand, shortlist, hubs
 	local function rescore()
@@ -1349,9 +1478,16 @@ function R.PlanWindow(state, rules, region, opts)
 		local step = max(1, floor(#route / 12))
 		for k = 1, #route, step do anchors[#anchors + 1] = route[k][3] end
 		local Lnow = levels and levels[#levels] or L
+		-- dungeon priority: a dungeon's quests join one by one only once its run is planned (the bundle brings the run)
+		local runIn = R.Prioritize() and {} or nil
+		if runIn then for _, st in ipairs(route) do if st[1] == "dungeon" then runIn[st[2]] = true end end end
 		for id, q in pairs(pool) do
 			tick()
-			local lo, hi, fl = eligible(id, q)
+			local lo, hi, fl, runLo = eligible(id, q)
+			if lo and runIn and not state.log[id] then
+				local d = R.DungeonOf(q)
+				if d and not runIn[d] then lo = nil end
+			end
 			if lo and state.log[id] then
 				local e = W(q[F.E])
 				if not e or not e[1] or e[1] < 0 then unplaceable[id] = true; lo = nil end   -- no map position for its turn-in
@@ -1359,7 +1495,7 @@ function R.PlanWindow(state, rules, region, opts)
 			if lo then
 				local ok = prereqsPlanned(q, done, turnAt or {}, state.log)
 				local inLog = state.log[id]
-				if inLog or (ok and lo <= Lnow + 1 and hi >= L) then
+				if inLog or (ok and (runLo or lo) <= Lnow + 1 and hi >= L) then   -- (a dungeon quest: by its run's level)
 					-- time = travel to its first stop + its stops' work + travel between them: the stops the insertion
 					-- will place (only what is left for a quest in the log; a complete one is just its turn-in)
 					local stops = questStops(id, q, inLog, state.logDone[id], pos)
@@ -1536,7 +1672,7 @@ function R.PlanWindow(state, rules, region, opts)
 		local function try(id, rt)
 			local q = Q[id]
 			local inLog = state.log[id]
-			local lo, hi, fl = eligible(id, q)
+			local lo, hi, fl, runLo = eligible(id, q)
 			if not lo then return nil end
 			local ok, after = true, 0
 			if not inLog then ok, after = prereqsPlanned(q, done, turnAt, state.log) end
@@ -1550,13 +1686,29 @@ function R.PlanWindow(state, rules, region, opts)
 				for i = (after or 0) + 1, #levels do if levels[i] >= need then from = i; break end end
 				if not from then return nil end
 			end
-			local r, add, first, last, runAdded = insertQuest(rt, id, q, inLog, state.logDone[id], pos, from)
+			local runFrom, runTo   -- a dungeon quest: the run where the plan reaches the level its monsters need
+			if runLo and not state.logDone[id] then
+				for i = 1, #levels do if levels[i] >= runLo - 0.05 then runFrom = i; break end end
+				if not runFrom then return nil end
+				for i = runFrom, #levels do if levels[i] >= runLo + 1 then runTo = i; break end end
+			end
+			local r, add, first, last, runAdded = insertQuest(rt, id, q, inLog, state.logDone[id], pos, from, runFrom, runTo)
 			if not r and inLog then unplaceable[id] = true end
 			if not r then return nil end
 			if not (inLog or maxOcc < cap or logFits(r)) then R.blocked = true; return nil, "log", r end   -- log full (maxOcc: the route as last scanned)
 			local at = levels[min(first or from, #levels)] or L
 			if at < need or at > hi then return nil end
 			if capSlack and not R.CapOk(r, last, q, at, capSlack) then return nil end   -- would outlevel a run
+			if runLo then   -- a dungeon quest: picked up from its required level, but the run comes in its monsters' window
+				local did = R.DungeonOf(q)
+				local ri = did and runAt(r, did)
+				if ri then
+					local k = 0   -- (this quest's stops before the run add no XP: the run's level is the route's there)
+					for j = 1, ri - 1 do if r[j][2] == id and r[j][1] ~= "dungeon" then k = k + 1 end end
+					local lr = levels[min(ri - k, #levels)] or L
+					if lr < runLo - 0.05 or lr > hi then return nil end
+				end
+			end
 			if gated[id] then   -- offered at its accept, and nothing planned closes another planned quest too early
 				local was = planned[id]; planned[id] = true
 				local okR = R.RouteOk(r, done, state.log, planned)
@@ -1611,6 +1763,26 @@ function R.PlanWindow(state, rules, region, opts)
 			best = { b[1], b[2], b[3], b[4], b[1], kind = "pilotHub" }
 			forced = true
 		end
+		local prio = R.Prioritize()
+		local P = prio and { route = function() return route end, setRoute = function(r) route = r; scan() end, try = try,
+			level = function(i) return levels[i] end, endLevel = function() return levels[#levels] end, rules = rules,
+			done = done, planned = planned, skipped = skipped, log = state.log, logCount = state.logCount or 0, cap = cap, L = L,
+			routeOk = function(r, ids, out)   -- every pickup offered and at its level, with ids planned and out not
+				local was = {}
+				for _, id in ipairs(ids) do was[id] = planned[id]; planned[id] = true end
+				for _, id in ipairs(out) do was[id] = planned[id]; planned[id] = nil end
+				local ok = R.RouteOk(r, done, state.log, planned, L, state.logDone)
+				for id, w in pairs(was) do planned[id] = w end
+				return ok
+			end }
+		-- dungeon priority: a checked dungeon ("Prioritize specific dungeons") comes before any ordinary pick
+		local dungeonsOk = R.DungeonsOn() and not opts.noDungeons and not forced and not opts.only
+		local function mustPass()
+			local b = prio and dungeonsOk and R.MustPick(P)
+			if b then best = { b[1], b[2], b[3], b[4], huge, kind = "must", culled = b[7] } end
+		end
+		mustPass()
+		if best and best.kind == "must" then forced = true end   -- (nothing else is weighed this round)
 		for _, id in ipairs(forced and {} or shortlist) do
 			if not planned[id] then
 				local r, add, v, at, runAdded, hi = try(id, route)
@@ -1637,58 +1809,53 @@ function R.PlanWindow(state, rules, region, opts)
 				if b[1] >= minRatio(b[5]) and (not best or rk > best[5]) then best = { b[1], b[2], b[3], b[4], rk, kind = "hub" } end
 			end
 		end
-		local prio = R.Prioritize()
-		local P = prio and { route = function() return route end, setRoute = function(r) route = r; scan() end, try = try,
-			level = function(i) return levels[i] end, endLevel = function() return levels[#levels] end, rules = rules,
-			done = done, planned = planned, skipped = skipped, log = state.log, logCount = state.logCount or 0, cap = cap,
-			routeOk = function(r, ids, out)   -- every pickup offered and at its level, with ids planned and out not
-				local was = {}
-				for _, id in ipairs(ids) do was[id] = planned[id]; planned[id] = true end
-				for _, id in ipairs(out) do was[id] = planned[id]; planned[id] = nil end
-				local ok = R.RouteOk(r, done, state.log, planned, L, state.logDone)
-				for id, w in pairs(was) do planned[id] = w end
-				return ok
-			end }
-		for did in pairs((R.DungeonsOn() and not opts.noDungeons and not forced and not opts.only) and NQ.W.dungeons or {}) do
-			local fits = false
-			if not runIn[did] and not (prio and R.DungeonCap(did) < L) then
-				tick()
-				for _, qid in ipairs(R.QuestsOfDungeon(did)) do
-					if not planned[qid] and not done[qid] and Q[qid] and R.Usable(Q[qid]) then
-						local lo, hi = R.Window(Q[qid], rules)
-						if lo and lo <= levels[#levels] + 1 and hi >= L then fits = true; break end
+		local function dungeonPass(force)
+			for did in pairs((dungeonsOk and not forced) and NQ.W.dungeons or {}) do
+				local fits = false
+				if not runIn[did] and not (prio and (R.DungeonCap(did) < L or R.IsMust(did))) then
+					tick()
+					for _, qid in ipairs(R.QuestsOfDungeon(did)) do
+						if not planned[qid] and not done[qid] and Q[qid] and R.Usable(Q[qid]) then
+							local lo, hi, _, runLo = R.Window(Q[qid], rules)
+							if lo and (runLo or lo) <= levels[#levels] + 1 and hi >= L then fits = true; break end
+						end
 					end
 				end
-			end
-			if fits and prio then   -- dungeon priority: as many of its quests as fit, ranked above ordinary picks
-				local b = R.PriorityBundle(P, did)
-				if b and #b[2] > 0 then
-					local rk = rankOf(b[1], b[6], b[4], b[5], nil) * R.PRIORITY_BOOST
-					for _, qid in ipairs(b[2]) do if state.log[qid] then rk = rk * R.PRIORITY_STICKY; break end end
-					rk = noise > 0 and rk * (1 + noise * opts.rng()) or rk
-					if not best or rk > best[5] then best = { b[1], b[2], b[3], b[4], rk, kind = "dungeon", culled = b[7] } end
-				end
-			elseif fits then
-				local qs = {}
-				for _, qid in ipairs(R.QuestsOfDungeon(did)) do
-					if not planned[qid] and not done[qid] and not skipped[qid] then qs[#qs + 1] = qid end
-				end
-				table.sort(qs, function(a, b) return (Q[a][F.XP] or 0) > (Q[b][F.XP] or 0) end)
-				local rt, addT, valT, got, firstAt = route, 0, 0, {}, nil
-				for _, qid in ipairs(qs) do
-					local r, add, v, at = try(qid, rt)
-					if r then rt, addT, valT = r, addT + add, valT + v; got[#got + 1] = qid; firstAt = firstAt or at end
-				end
-				if #got > 0 then
-					local ratio = valT / max(addT, 30)
-					local rk = rankOf(ratio, valT, addT, firstAt, nil)
-					rk = noise > 0 and rk * (1 + noise * opts.rng()) or rk
-					if ratio >= minRatio(firstAt) and ratio >= (opts.rate or 0) and (not best or rk > best[5]) then
-						best = { ratio, got, rt, addT, rk, kind = "dungeon" }
+				if fits and prio then   -- dungeon priority: as many of its quests as fit, ranked above ordinary picks
+					local b = R.PriorityBundle(P, did, force)
+					if b and #b[2] > 0 then
+						local rk = rankOf(b[1], b[6], b[4], b[5], nil) * R.PRIORITY_BOOST
+						for _, qid in ipairs(b[2]) do if state.log[qid] then rk = rk * R.PRIORITY_STICKY; break end end
+						rk = noise > 0 and rk * (1 + noise * opts.rng()) or rk
+						if not best or rk > best[5] then best = { b[1], b[2], b[3], b[4], rk, kind = "dungeon", culled = b[7] } end
+					end
+				elseif fits then
+					local qs = {}
+					for _, qid in ipairs(R.QuestsOfDungeon(did)) do
+						if not planned[qid] and not done[qid] and not skipped[qid] then qs[#qs + 1] = qid end
+					end
+					table.sort(qs, function(a, b) return (Q[a][F.XP] or 0) > (Q[b][F.XP] or 0) end)
+					local rt, addT, valT, got, firstAt = route, 0, 0, {}, nil
+					for _, qid in ipairs(qs) do
+						local r, add, v, at = try(qid, rt)
+						if r then rt, addT, valT = r, addT + add, valT + v; got[#got + 1] = qid; firstAt = firstAt or at end
+					end
+					if #got > 0 then
+						local ratio = valT / max(addT, 30)
+						local rk = rankOf(ratio, valT, addT, firstAt, nil)
+						rk = noise > 0 and rk * (1 + noise * opts.rng()) or rk
+						if ratio >= minRatio(firstAt) and ratio >= (opts.rate or 0) and (not best or rk > best[5]) then
+							best = { ratio, got, rt, addT, rk, kind = "dungeon" }
+						end
 					end
 				end
 			end
 		end
+		dungeonPass(false)
+		-- nothing else to pick: a dungeon need not wait for the level its last quests open at (the plan would end
+		-- short of it), it goes with the quests whose run level is reached
+		-- (a checked dungeon still waits: it goes with all its quests, in a later plan if this one ends short of them)
+		if not best and prio then dungeonPass(true) end
 		if not best then
 			if sinceRescore == 0 then break end
 			rescore(); sinceRescore = 0          -- the shortlist ran dry: look again from the plan's end state
@@ -1724,6 +1891,8 @@ function R.PlanWindow(state, rules, region, opts)
 			table.insert(R.runQuests[did], pid)
 		end
 	end
+	R.MustMissing({ route = route, planned = planned, done = done, skipped = skipped, log = state.log, turnAt = turnAt,
+		rules = rules })
 	R.progress = { "Tidying the route", 0.95 }
 	-- the tidy pass may move an accept earlier: still offered there, and not below its required level
 	mountAt = huge
@@ -2330,6 +2499,7 @@ function R.ToSteps(route, state)
 		if st[1] == "dungeon" then
 			local d = NQ.W.dungeons[st[2]]
 			row[10], row[11], row[12] = d[1], floor(d[4] / 60), (R.runQuests and R.runQuests[st[2]]) or {}
+			row[25] = R.mustMissing and R.mustMissing[st[2]] or nil   -- checked dungeon: {{questID, why}, ...} left out
 		end
 		if st[1] == "buy" then
 			local op = st[5]   -- {.., work, itemID, count, vendor, itemName}
