@@ -305,9 +305,26 @@ def back_arrow():
     return finish(im, 64)
 
 
+def warning():
+    """A warning sign: a white triangle with rounded corners and a cut-out "!", tinted in Lua."""
+    im = canvas(64)
+    d = ImageDraw.Draw(im)
+    white, clear, r = (255, 255, 255, 255), (0, 0, 0, 0), 5
+    pts = [(32, 7), (59, 55), (5, 55)]
+    poly(d, pts, white)
+    for i, (x, y) in enumerate(pts):   # round the corners with fat edges
+        x2, y2 = pts[(i + 1) % 3]
+        d.line([S(x, y), S(x2, y2)], fill=white, width=2 * r * SS)
+        disc(d, x, y, r, white)
+    d.rounded_rectangle(S(28.5, 22, 35.5, 41), radius=3 * SS, fill=clear)
+    disc(d, 32, 48.5, 4, clear)
+    return finish(im, 64)
+
+
 def ui_media():
     """NoobQuest's own window art (nq_src/media, copied to <addon>/media by build_nq.py)."""
     save(back_arrow(), os.path.join(ROOT, 'nq_src', 'media', 'Back.tga'))
+    save(warning(), os.path.join(ROOT, 'nq_src', 'media', 'Warning.tga'))
 
 
 def main(out=None):
