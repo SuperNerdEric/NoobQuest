@@ -2176,23 +2176,34 @@ function R.PlanWindow(state, rules, region, opts)
 end
 
 -- When the full quest log blocks the plan: which log quests to abandon, and in what order. Only quests the plan left
--- out (not worth doing now). Quests that are not dungeon quests and do not lead to one go first (lowest value first);
--- quests in a chain toward a dungeon go last, since the player may want them for dungeon runs. Dungeon quests
--- themselves are never suggested, nor quests the player chose to keep. Frees enough slots to leave 8 open.
--- Returns {{questID, leadsToDungeon}, ...}
+-- out (not worth doing now). Quests the player skipped for good go first (the plan never looks at them, so they are not
+-- in R.dropped, but they still hold a slot); then quests that are not dungeon quests and do not lead to one (lowest
+-- value first); quests in a chain toward a dungeon go last, since the player may want them for dungeon runs. Dungeon
+-- quests themselves are never suggested, nor quests the player chose to keep. Frees enough slots to leave 8 open.
+-- Returns {{questID, "skipped" | "dungeon" | ""}, ...}
 function R.AbandonList(state)
 	local db, Q = NQ.db, NQ.Q
 	local keep = NQ.char.keepInLog or {}
+	local skipped = NQ.char.skipped or {}
 	local list = {}
+	for id in pairs(state.log) do
+		local q = Q[id]
+		if skipped[id] and not keep[id] and q and not R.DungeonOf(q) and not HasBit(q[F.FLAGS], FLAG.eliteTarget) then
+			list[#list + 1] = { id, "skipped", -1, 0 }
+		end
+	end
 	for _, d in ipairs(R.dropped or {}) do
 		local id, why = d[1], d[2]
 		if why == "value" and not keep[id] and Q[id] and not HasBit(Q[id][F.FLAGS], FLAG.eliteTarget) then   -- elite/group: kept like dungeons
-			list[#list + 1] = { id, NQ.DungeonChain[id] and true or false, logValue(id, Q[id], state.level, db, state.logDone[id], state.completed) }
+			local chain = NQ.DungeonChain[id] and true or false
+			list[#list + 1] = { id, chain and "dungeon" or "", chain and 1 or 0,
+				logValue(id, Q[id], state.level, db, state.logDone[id], state.completed) }
 		end
 	end
 	table.sort(list, function(a, b)
-		if a[2] ~= b[2] then return not a[2] end   -- non-dungeon chains first
-		return a[3] < b[3]                          -- then the least XP first
+		if a[3] ~= b[3] then return a[3] < b[3] end   -- skipped first, dungeon chains last
+		if a[4] ~= b[4] then return a[4] < b[4] end   -- then the least XP first
+		return a[1] < b[1]
 	end)
 	local need = max(1, (state.logCount or 0) - (NQ.LOG_CAP - 8))
 	local out = {}
@@ -2744,7 +2755,7 @@ function R.Plan(state)
 				local steps = R.ToSteps(route, state)
 				for k = #(abandon or {}), 1, -1 do
 					local a = abandon[k]
-					table.insert(steps, 1, { NQ.STEP.ABANDON, a[1], 0, 0, 0, state.level, -1, 0, 0, a[2] and "dungeon" or "", 0 })
+					table.insert(steps, 1, { NQ.STEP.ABANDON, a[1], 0, 0, 0, state.level, -1, 0, 0, a[2], 0 })
 				end
 				return steps, li
 			end

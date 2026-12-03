@@ -693,6 +693,37 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('skip with a full log:', _skipfull)
 if not _skipfull.startswith('ok'): sys.exit(1)
 
+# a quest skipped long ago, still in a full log: the plan never looks at skipped quests (not in R.dropped), so the
+# abandon list must still offer it, first (Brutal Politics at level 51 was never suggested; low-value quests were)
+_abskip = L.execute('''
+local NQ = NoobQuest
+local R = NQ.Router
+local F, FLAG = NQ.F, NQ.FLAG
+local pick = {}   -- two quests of this faction that are not dungeon or elite quests
+for id, q in pairs(NQ.Q) do
+	if #pick < 2 and not R.DungeonOf(q) and not NQ.HasBit(q[F.FLAGS], FLAG.eliteTarget) and not NQ.DungeonChain[id] then pick[#pick + 1] = id end
+end
+local A, B = pick[1], pick[2]
+local fails = {}
+local savedDrop, savedSkip, savedKeep = R.dropped, NQ.char.skipped, NQ.char.keepInLog
+NQ.char.skipped, NQ.char.keepInLog = { [A] = true }, {}
+R.dropped = { { B, "value" } }
+local state = { log = { [A] = true, [B] = true }, logDone = {}, completed = {}, level = NQ.state.level, logCount = NQ.LOG_CAP }
+local out = R.AbandonList(state)
+if not (out[1] and out[1][1] == A and out[1][2] == "skipped") then fails[#fails + 1] = "skipped quest not first: " .. tostring(out[1] and out[1][1]) end
+if not (out[2] and out[2][1] == B and out[2][2] == "") then fails[#fails + 1] = "low-value quest not second" end
+state.logCount = NQ.LOG_CAP - 7   -- one slot to free: the skipped quest is the one
+out = R.AbandonList(state)
+if not (#out == 1 and out[1][1] == A) then fails[#fails + 1] = "one slot: " .. #out .. " quests, first " .. tostring(out[1] and out[1][1]) end
+NQ.char.keepInLog[A] = true   -- kept: never suggested
+out = R.AbandonList(state)
+if out[1] and out[1][1] == A then fails[#fails + 1] = "kept quest suggested" end
+R.dropped, NQ.char.skipped, NQ.char.keepInLog = savedDrop, savedSkip, savedKeep
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('abandon skipped first:', _abskip)
+if not _abskip.startswith('ok'): sys.exit(1)
+
 # skips are kept for good on the character: Skip says so in chat and where to undo it; the settings' Skipped quests
 # page lists them with why, and an unchecked quest is un-skipped when the page is left (planned in again)
 _unskip = L.execute('''
