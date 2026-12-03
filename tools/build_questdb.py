@@ -281,7 +281,9 @@ def practical_droppers(mobs):
     """the droppers you would actually farm: hostile, good drop rate (>= 40% of the best known), normal rank if any normal
     dropper exists, and the lowest-level group (within 4 levels of the lowest). Rarer/higher droppers are ignored."""
     # (Questie marks neutral beasts friendlyToFaction 'AH', so friendliness cannot tell what is attackable)
-    m = [x for x in mobs if spawns(qdb.N.get(str(x['id'])))] or mobs      # only droppers we can find on the map
+    # only droppers we can find on the map. A rare is never one: if only rares are on the map (Twisted Evils' Cursed
+    # Centaur), the droppers inside the dungeon (no map spawns) are the real ones, so keep the whole list
+    m = [x for x in mobs if x.get('rank') != 'rare' and spawns(qdb.N.get(str(x['id'])))] or mobs
     rated = [x for x in m if x.get('dropRate')]
     if rated:
         best = max(x['dropRate'] for x in rated)
