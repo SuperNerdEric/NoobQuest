@@ -914,8 +914,11 @@ function R.PlanWindow(state, rules, region, opts)
 	if not followups then buildFollowups() end
 	local done = state.completed
 	local route, planned, nPlanned = {}, {}, 0
-	local lookahead = db.lookahead or 200
+	local lookahead = opts.lookahead or db.lookahead or 200
 	local cap = NQ.LOG_CAP
+	-- opts.only = {[questID] = true}: the greedy adds only these quests (R.SlotIn: one looted quest into a seed plan)
+	local pool = Q
+	if opts.only then pool = {}; for id in pairs(opts.only) do pool[id] = Q[id] end end
 	-- a quest must beat this share of grinding XP per second at the level it is done (else grinding is better)
 	local X = R.X
 	local function minRatio(lv)
@@ -1047,7 +1050,7 @@ function R.PlanWindow(state, rules, region, opts)
 		local step = max(1, floor(#route / 12))
 		for k = 1, #route, step do anchors[#anchors + 1] = route[k][3] end
 		local Lnow = levels and levels[#levels] or L
-		for id, q in pairs(Q) do
+		for id, q in pairs(pool) do
 			tick()
 			local lo, hi, fl = eligible(id, q)
 			if lo and state.log[id] then
@@ -1157,6 +1160,9 @@ function R.PlanWindow(state, rules, region, opts)
 					end
 					rules = rules0
 					if lo and not state.log[id] then lo = lo - 0.2 end   -- the same slack as Guide.lua fits() (0.25)
+					-- opts.trustSeed (R.SlotIn: the plan being followed): its quests stay unless the giver will not offer one
+					-- yet (below its required level), whatever this projection makes of its level window
+					if opts.trustSeed then lo, hi = lo or 0, 99 end
 					if not lo then why = "rules"
 					else
 						if not state.log[id] then
@@ -1165,6 +1171,7 @@ function R.PlanWindow(state, rules, region, opts)
 							elseif not ok or acc[id] <= (after or 0) then why = "prerequisite" end
 						end
 						local need = state.log[id] and lo - 0.05 or max(lo - 0.05, q[F.RL] or 1)
+						if opts.trustSeed then need = state.log[id] and 0 or (q[F.RL] or 1) end
 						if not why and levels[i0] < need then
 							why = "level low"
 							if #R.seedEx < 4 then
@@ -1330,7 +1337,7 @@ function R.PlanWindow(state, rules, region, opts)
 				if b[1] >= minRatio(b[5]) and (not best or rk > best[5]) then best = { b[1], b[2], b[3], b[4], rk, kind = "hub" } end
 			end
 		end
-		for did in pairs((db.includeDungeons and not opts.noDungeons and not forced) and NQ.W.dungeons or {}) do
+		for did in pairs((db.includeDungeons and not opts.noDungeons and not forced and not opts.only) and NQ.W.dungeons or {}) do
 			local fits = false
 			if not runIn[did] then
 				tick()
@@ -1580,15 +1587,25 @@ end
 -- does not fit and fills the gaps greedily. Returns seed stops and {entry, entryLevel, quests} or nil.
 R.SEED_LEVELS = 3
 function R.CachedSeed(state)
-	local rows, STEP = NQ.Route, NQ.STEP
+	local rows = NQ.Route
 	if not rows or #rows == 0 then return nil end
 	local entry
 	for i, s in ipairs(rows) do if (s[6] or 0) >= state.level - 2 then entry = i; break end end
 	if not entry then return nil end
+	local out, kept, considered = R.SeedFromRows(rows, entry, state.level + R.SEED_LEVELS, state)
+	return out, { entry = entry, entryLevel = rows[entry][6] or 0, quests = kept, considered = considered }
+end
+
+-- Step rows (a guide route's, or a live plan's G.steps: the format R.ToSteps makes) from index i0, up to the row whose
+-- level passes maxLevel (nil: all), as seed stops for PlanWindow: each quest's stops rebuilt from this state (only what
+-- is left for a quest in the log) at the rows where the rows have them. Completed, skipped and dungeon quests are left
+-- out. Returns seed stops, quests kept, quests considered.
+function R.SeedFromRows(rows, i0, maxLevel, state)
+	local STEP = NQ.STEP
 	local info, order, cap = {}, {}, NQ.db.lookahead or 200
-	for i = entry, #rows do
+	for i = i0, #rows do
 		local s = rows[i]
-		if (s[6] or 0) > state.level + R.SEED_LEVELS then break end   -- the guide's next few levels; greedy extends it
+		if maxLevel and (s[6] or 0) > maxLevel then break end   -- the guide's next few levels; greedy extends it
 		local t, id = s[1], s[2]
 		if t == STEP.ACCEPT or t == STEP.OBJ or t == STEP.TURNIN or t == STEP.BUY then
 			local e = info[id]
@@ -1610,7 +1627,7 @@ function R.CachedSeed(state)
 				local at
 				if st[1] == "accept" then at = e.acc
 				elseif st[1] == "turnin" then at = e.turn
-				else   -- the guide row of the same objective (by name), else the next unused objective row of the quest
+				else   -- the row of the same objective (by name), else the next unused objective row of the quest
 					local name = st[5] and st[5][12]
 					if name and name ~= "" then
 						for _, ri in ipairs(e.obj) do if not used[ri] and rows[ri][15] == name then at = ri; break end end
@@ -1619,7 +1636,7 @@ function R.CachedSeed(state)
 					if at then used[at] = true else at = e.turn - 0.5 end
 				end
 				k = k + 1
-				st.gl = rows[floor(at)] and rows[floor(at)][6]   -- the guide's level there (debug lines)
+				st.gl = rows[floor(at)] and rows[floor(at)][6]   -- the rows' level there (debug lines)
 				seed[#seed + 1] = { at, k, st }
 			end
 			kept = kept + 1
@@ -1627,8 +1644,44 @@ function R.CachedSeed(state)
 	end
 	table.sort(seed, function(a, b) if a[1] ~= b[1] then return a[1] < b[1] end return a[2] < b[2] end)
 	local out = {}
-	for i, s in ipairs(seed) do out[i] = s[3] end
-	return out, { entry = entry, entryLevel = rows[entry][6] or 0, quests = kept, considered = #order }
+	for i, x in ipairs(seed) do out[i] = x[3] end
+	return out, kept, #order
+end
+
+-- A looted item starts quest `id`: slot it into the plan being followed instead of planning again. The plan (step rows
+-- from i0 up to maxLevel) is rebuilt as a seed; PlanWindow then adds only this quest, by the planner's own rules (its
+-- level window at the plan's projected level there, prerequisites, quest-log cap, quests that close each other, worth
+-- it against grinding), each of its stops at the cheapest point of the whole route (the accept is the item: now, where
+-- you are). Kept only when the plan with it projects more XP SCORE_HOURS ahead than the plan without (R.Score:
+-- forward only). Returns steps (R.ToSteps) or nil, and a reason / the projected gain.
+function R.SlotIn(state, id, rows, i0, maxLevel, rung)
+	local q = NQ.Q[id]
+	if not q then return nil, "unknown quest" end
+	local ladder = R.Ladder()
+	local rules = ladder[rung or 1] or ladder[1]
+	NQ.Travel.SetLevel(state.level)
+	local db = NQ.db
+	local region
+	if state.level < (db.homeUntil or 0) then
+		region = R.SafeRegion(state.pos and state.pos[4], state.level, db.safeMargin or 3)
+	end
+	local seed = R.SeedFromRows(rows, i0, maxLevel, state)
+	if #seed == 0 then return nil, "no plan to slot it into" end
+	local keep = { R.dropped, R.runQuests, R.blocked }
+	local function restore() R.dropped, R.runQuests, R.blocked = keep[1], keep[2], keep[3] end
+	R.stage = "slotting in " .. (q[F.NAME] or "the quest")
+	-- the plan as it is (the same tidy pass the plan with the quest gets, so the two compare fairly) and with the quest
+	local base = R.PlanWindow(state, rules, region, { seed = seed, only = {}, noDungeons = true, trustSeed = true })
+	local bs = R.Score(base, state, R.runQuests)
+	R.progress = { "Slotting in " .. (q[F.NAME] or "the quest"), 0.5 }
+	local with = R.PlanWindow(state, rules, region, { seed = seed, only = { [id] = true }, noDungeons = true, lookahead = huge, trustSeed = true })
+	local has = false
+	for _, st in ipairs(with) do if st[2] == id and st[1] ~= "dungeon" then has = true; break end end
+	if not has then restore(); return nil, "no place where it pays" end
+	local ws = R.Score(with, state, R.runQuests)
+	if ws <= bs + 1e-6 then restore(); return nil, string.format("the plan projects %.0f XP less with it", bs - ws) end
+	R.lastRoute = with
+	return R.ToSteps(with, state), ws - bs
 end
 
 -- debug lines in chat (/nq debug toggles): which plan was picked and why
@@ -2022,10 +2075,10 @@ end
 
 -- ------------------------------------------------------------------ async driver
 local job
-function R.Run(state, done)
+function R.Run(state, done, work)
 	if job then return end
 	ops = 0
-	local co = coroutine.create(function() return R.Plan(state) end)
+	local co = coroutine.create(work or function() return R.Plan(state) end)
 	local started, slices = GetTime(), 0
 	R.progress = { "Starting", 0 }
 	if NQ.UI then NQ.UI.Update() end
@@ -2042,7 +2095,7 @@ function R.Run(state, done)
 		end
 		if coroutine.status(co) == "dead" then
 			t:Cancel(); job = nil; R.progress = nil
-			NQ.Print(string.format("route ready: %d steps (%.1f s)", #(steps or {}), GetTime() - started))
+			if not work then NQ.Print(string.format("route ready: %d steps (%.1f s)", #(steps or {}), GetTime() - started)) end
 			done(steps, li)
 		elseif slices % 10 == 0 and NQ.UI then
 			NQ.UI.Update()

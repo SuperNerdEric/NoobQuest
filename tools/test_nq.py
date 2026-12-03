@@ -581,6 +581,106 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
 print('level drift re-plan:', _drift)
 if _drift != 'ok': sys.exit(1)
+
+# a looted item that starts a quest: slotted into the plan being followed where it pays (no full re-plan, the steps stay
+# on screen meanwhile), left out when it does not pay; a quest already ahead on the guide route needs nothing
+_slot = L.execute('''
+local G, R, Q, F, S = NoobQuest.Guide, NoobQuest.Router, NoobQuest.Q, NoobQuest.F, NoobQuest.STEP
+local fails, got = {}, {}
+local st = NoobQuest.state
+local function inSteps(id) for _, s in ipairs(G.steps) do if s[2] == id and s[1] == S.ACCEPT then return true end end end
+-- the guide route has it ahead: nothing to do
+local mode, ri = G.mode, NoobQuestCharDB.routeIndex
+G.mode = "cached"
+for k = (NoobQuestCharDB.routeIndex or 1), #NoobQuest.Route do
+  local r = NoobQuest.Route[k]
+  local q = Q[r[2]]
+  if r[1] == S.ACCEPT and q and (q[F.SITEM] or 0) > 0 and not st.completed[r[2]] then
+    HAVE[q[F.SITEM]] = 1
+    G.CheckStartItems()
+    if R.Busy() then fails[#fails+1] = "worked on " .. q[F.NAME] .. ", already ahead on the guide" end
+    HAVE[q[F.SITEM]] = nil
+    got[#got+1] = "guide has " .. q[F.NAME]
+    break
+  end
+end
+G.mode = mode
+-- live plan: item-started quests for this character up to a few levels above it, nearest level first
+local cands = {}
+for id, q in pairs(Q) do
+  if (q[F.SITEM] or 0) > 0 and not st.completed[id] and not st.log[id] and (q[F.RL] or 1) <= st.level + 4 then
+    HAVE[q[F.SITEM]] = 1
+    if R.Usable(q) and not inSteps(id) then cands[#cands+1] = id end
+    HAVE[q[F.SITEM]] = nil
+  end
+end
+table.sort(cands, function(a, b) return (Q[a][F.RL] or 1) < (Q[b][F.RL] or 1) end)
+local slotted, declined = 0, 0
+for k = 1, math.min(#cands, 6) do
+  local id = cands[k]
+  local q = Q[id]
+  local before = #G.steps
+  local had = {}
+  for _, s in ipairs(G.steps) do if s[1] == S.ACCEPT or s[1] == S.TURNIN then had[s[2]] = true end end
+  HAVE[q[F.SITEM]] = 1
+  G.CheckStartItems()
+  if not R.Busy() then fails[#fails+1] = q[F.NAME] .. ": nothing tried"; HAVE[q[F.SITEM]] = nil; break end
+  local n, wiped = 0, false
+  while R.Busy() and n < 20000 do
+    if not G.steps[1] then wiped = true end
+    runTimers(1); n = n + 1
+  end
+  if wiped then fails[#fails+1] = q[F.NAME] .. ": steps wiped while slotting in" end
+  if inSteps(id) then slotted = slotted + 1; got[#got+1] = q[F.NAME] .. " slotted in (" .. before .. " -> " .. #G.steps .. " steps)"
+  elseif NoobQuestCharDB.slotTried and NoobQuestCharDB.slotTried[id] then declined = declined + 1; got[#got+1] = q[F.NAME] .. " declined"
+  else fails[#fails+1] = q[F.NAME] .. ": neither slotted in nor declined" end
+  if G.mode ~= "live" then fails[#fails+1] = "left the live plan" end
+  local now = {}
+  for _, s in ipairs(G.steps) do now[s[2]] = true end
+  for qid in pairs(had) do if not now[qid] then fails[#fails+1] = q[F.NAME] .. " pushed " .. Q[qid][F.NAME] .. " out of the plan" end end
+end
+for k = 1, math.min(#cands, 6) do HAVE[Q[cands[k]][F.SITEM]] = nil end
+-- on the guide route: slotted in means a live plan from the guide's next stretch with the quest; else the guide stays
+local function guideHas(id)
+  for k = (NoobQuestCharDB.routeIndex or 1), #NoobQuest.Route do if NoobQuest.Route[k][2] == id then return true end end
+end
+for k = 7, #cands do
+  local id = cands[k]
+  local q = Q[id]
+  if not guideHas(id) then
+    local ri0 = NoobQuestCharDB.routeIndex
+    for r = 1, #NoobQuest.Route do if (NoobQuest.Route[r][6] or 0) >= st.level then NoobQuestCharDB.routeIndex = r; break end end
+    G.mode = "cached"; G.Refresh()
+    if G.mode ~= "cached" then got[#got+1] = "guide route does not fit this state (level " .. st.level .. ")"; NoobQuestCharDB.routeIndex = ri0
+    else
+      HAVE[q[F.SITEM]] = 1
+      G.CheckStartItems()
+      if not R.Busy() then fails[#fails+1] = "guide: nothing tried for " .. q[F.NAME] end
+      local n = 0
+      while R.Busy() and n < 20000 do
+        if not G.steps[1] then fails[#fails+1] = "guide: steps wiped"; break end
+        runTimers(1); n = n + 1
+      end
+      while R.Busy() and n < 20000 do runTimers(1); n = n + 1 end
+      if inSteps(id) then
+        if G.mode ~= "live" then fails[#fails+1] = "guide: slotted in but not on a live plan" end
+        got[#got+1] = "guide: " .. q[F.NAME] .. " slotted in, live plan of " .. #G.steps .. " steps"
+      elseif NoobQuestCharDB.slotTried[id] then
+        if G.mode ~= "cached" then fails[#fails+1] = "guide: declined but left the guide" end
+        got[#got+1] = "guide: " .. q[F.NAME] .. " declined, still on the guide"
+      else fails[#fails+1] = "guide: " .. q[F.NAME] .. " neither slotted in nor declined" end
+      HAVE[q[F.SITEM]] = nil
+      NoobQuestCharDB.routeIndex = ri0
+    end
+    break
+  end
+end
+G.mode = "live"
+if #cands == 0 then got[#got+1] = "no item-started quest near this level" end
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. table.concat(got, "; ")
+''')
+print('looted quest items:', _slot)
+if not _slot.startswith('ok'): sys.exit(1)
 _w = NQ.Travel.stats
 _n = sum(_w[k] for k in ('exact', 'anchors', 'snapped', 'network', 'formula')) or 1
 print('baked walks: ' + ', '.join(f"{k} {100 * _w[k] / _n:.0f}%" for k in ('exact', 'anchors', 'snapped', 'network', 'formula'))
