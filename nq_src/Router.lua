@@ -75,6 +75,10 @@ end
 -- the run needs; lo is its pickup: from the game's required level, up to R.DUNGEON_EARLY levels before the run
 function R.Window(q, r)
 	local did = R.DungeonOf(q)
+	if R.nowPlan then   -- "the dungeon right now" (R.PlanNow chose the quests): only the game's own level limit
+		local lo = q[F.RL] or 1
+		return lo, 99, nil, did and lo or nil
+	end
 	if did then
 		-- group content: the quest's monsters (the bosses it needs included) may be up to 2 levels above us at the run,
 		-- and not grey; quests without monster data use the dungeon's published range
@@ -1008,12 +1012,15 @@ R.PRIORITY_NEAR = 2     -- a dungeon is taken on only when this many of its ques
 
 R.MUST_CULL = 40        -- a checked dungeon ("Prioritize specific dungeons") may take out this many ordinary quests
 
-function R.Prioritize() return (R.DungeonsOn() and NQ.db.prioritizeDungeons) and true or false end
+function R.Prioritize() return (R.DungeonsOn() and NQ.db.prioritizeDungeons and not R.nowPlan) and true or false end
 -- "Prioritize specific dungeons": the dungeons checked in its list (NQ.char.mustDungeons, per character) are a must.
 -- Each round they are tried before any ordinary pick, with every quest of theirs that fits; no near-zone rule, not
 -- counted among R.PRIORITY_OPEN, up to R.MUST_CULL ordinary quests culled for log room. Their run step names the quests
 -- still missing and why (R.mustMissing). Unchecked dungeons keep the plain priority rules.
-function R.MustOn() return (R.Prioritize() and NQ.db.prioritizeSpecific) and true or false end
+function R.MustOn() return (R.DungeonsOn() and NQ.db.prioritizeDungeons and NQ.db.prioritizeSpecific) and true or false end
+-- "I need to do the dungeon right now" (under "Prioritize specific dungeons"): the plan is the checked dungeons' quests
+-- and nothing else (R.PlanNow)
+function R.NowOn() return (R.MustOn() and NQ.db.dungeonNow) and true or false end
 function R.IsMust(did)
 	return R.MustOn() and NQ.char and NQ.char.mustDungeons and NQ.char.mustDungeons[did] and true or false
 end
@@ -1310,6 +1317,8 @@ function R.MustMissing(C)
 					local why
 					local lo, _, _, runLo = R.Window(q, C.rules)
 					if C.skipped[id] then why = "you skipped it"
+					elseif R.nowPlan and not C.log[id] and (q[F.RL] or 1) > (R.planLevel or 1) then
+						why = string.format("needs level %d", q[F.RL] or 1)
 					elseif not lo then why = "its monsters are grey or too high by then"
 					elseif runLo and runLo > cap then why = string.format("needs level %d, past where the run gives XP", runLo)
 					elseif not C.log[id] and (q[F.SITEM] or 0) > 0 and not R.Usable(q) then why = "it starts from an item you don't have yet"
@@ -1330,6 +1339,57 @@ end
 -- state: {pos, level, completed, log, logDone, logCount}
 -- opts: {noDungeons = true} plans the questing-only alternative; {rate = XP/s} is that alternative's rate, the bar a
 -- dungeon run must beat (forward-looking: from this state, no past pace)
+-- "I need to do the dungeon right now": the checked dungeons' quests the game offers us at our level now, each with
+-- the earlier steps of its chain (themselves offered now; another dungeon's quest only if that dungeon is checked too),
+-- and those in the log. Returns {[questID] = true} and the earlier chain steps among them ({[questID] = true}: the plan
+-- takes those first, so a follow-up never finds its run already placed before it opens)
+function R.NowSet(state)
+	local Q, out, ok, feeds = NQ.Q, {}, {}, {}
+	local done, log, skipped, L = state.completed, state.log, NQ.char.skipped, state.level
+	local function can(id, depth)   -- doable now, earlier chain steps first
+		if done[id] then return true end
+		if ok[id] ~= nil then return ok[id] end
+		ok[id] = false   -- (until shown otherwise: also guards loops)
+		local q = Q[id]
+		if not q or skipped[id] or depth > 25 then return false end
+		local d = R.DungeonOf(q)
+		if d and not R.IsMust(d) then return false end
+		if not log[id] then
+			if not R.Usable(q) or (q[F.RL] or 1) > L then return false end
+			for _, p in ipairs(q[F.PREALL] or {}) do if not can(p, depth + 1) then return false end; feeds[p] = true end
+			local py = q[F.PREANY]
+			if py and #py > 0 then
+				local met = false
+				for _, p in ipairs(py) do if done[p] or ok[p] then met = true; feeds[p] = true; break end end
+				if not met then for _, p in ipairs(py) do if can(p, depth + 1) then met = true; feeds[p] = true; break end end end
+				if not met then return false end
+			end
+		end
+		ok[id], out[id] = true, true
+		return true
+	end
+	for did in pairs(NQ.char.mustDungeons or {}) do
+		if NQ.W.dungeons[did] then for _, id in ipairs(R.QuestsOfDungeon(did)) do can(id, 0) end end
+	end
+	return out, feeds
+end
+
+-- the plan "right now": only R.NowSet's quests, at the levels the game allows (R.Window), runs as soon as their quests
+-- are in hand; no guide, no other quests, no comparison with grinding. The run steps name what is left out (MustMissing).
+function R.PlanNow(state)
+	R.stage = "the dungeon right now"
+	NQ.Travel.SetLevel(state.level)
+	R.nowPlan = true
+	local set
+	set, R.nowFeeds = R.NowSet(state)
+	local route = R.PlanWindow(state, R.Ladder()[1], nil, { only = set, lookahead = 1000 })
+	local steps = #route > 0 and R.ToSteps(route, state) or nil
+	R.nowPlan = false
+	if steps then R.lastRoute = route; return steps, 1 end
+	return { { NQ.STEP.GRIND, 0, 0, 0, 0, state.level, -1, 0, 0,
+		"Nothing for your checked dungeons", 10 } }, 1
+end
+
 function R.PlanWindow(state, rules, region, opts)
 	opts = opts or {}
 	local noise = opts.noise or 0   -- ruin-and-recreate: each pick by ratio x (1 + noise x random)
@@ -1349,6 +1409,7 @@ function R.PlanWindow(state, rules, region, opts)
 	-- a quest must beat this share of grinding XP per second at the level it is done (else grinding is better)
 	local X = R.X
 	local function minRatio(lv)
+		if R.nowPlan then return -huge end   -- (the dungeon right now: every quest of R.NowSet goes in)
 		lv = floor(lv)
 		local r = (db.minVsGrind or 35) / 100 * NQ.MobXP(lv, max(1, lv - 2)) * 2.2 / 60
 		if opts.bar and opts.bar > r then r = opts.bar end
@@ -1690,7 +1751,8 @@ function R.PlanWindow(state, rules, region, opts)
 			if runLo and not state.logDone[id] then
 				for i = 1, #levels do if levels[i] >= runLo - 0.05 then runFrom = i; break end end
 				if not runFrom then return nil end
-				for i = runFrom, #levels do if levels[i] >= runLo + 1 then runTo = i; break end end
+				-- (the dungeon right now: the run may come anywhere after its quests are in hand)
+				if not R.nowPlan then for i = runFrom, #levels do if levels[i] >= runLo + 1 then runTo = i; break end end end
 			end
 			local r, add, first, last, runAdded = insertQuest(rt, id, q, inLog, state.logDone[id], pos, from, runFrom, runTo)
 			if not r and inLog then unplaceable[id] = true end
@@ -1792,6 +1854,7 @@ function R.PlanWindow(state, rules, region, opts)
 					if runAdded and ratio < (opts.rate or 0) then ratio = -1 end
 					local rk = rankOf(ratio, v, add, at, hi)
 					rk = noise > 0 and rk * (1 + noise * opts.rng()) or rk
+					if R.nowPlan and R.nowFeeds[id] then rk = rk + 1e9 end   -- (the dungeon right now: earlier chain steps first)
 					if ratio >= minRatio(at) and (not best or rk > best[5]) then best = { ratio, { id }, r, add, rk } end
 				end
 			end
@@ -1870,7 +1933,8 @@ function R.PlanWindow(state, rules, region, opts)
 			end
 			scan()
 			sinceRescore = sinceRescore + 1
-			if sinceRescore >= 10 then rescore(); sinceRescore = 0 end   -- follow-ups opened, level moved on
+			-- follow-ups opened, level moved on (the dungeon right now: every pick, the next chain step comes first)
+			if sinceRescore >= (R.nowPlan and 1 or 10) then rescore(); sinceRescore = 0 end
 		end
 	end
 	-- quests in the log that did not earn a place: tell the player they can drop them
@@ -2420,6 +2484,8 @@ function R.Improve(route, state, rules, region)
 end
 
 function R.Plan(state)
+	R.nowPlan = false   -- (in case a plan "right now" stopped half way)
+	if R.NowOn() then return R.PlanNow(state) end
 	local prev = R.warmPrev   -- the previous plan (experiment R.X.warm)
 	local ladder = R.Ladder()
 	NQ.Travel.SetLevel(state.level)

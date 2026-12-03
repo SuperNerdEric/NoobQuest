@@ -743,6 +743,8 @@ local SECTIONS = {
 				for did in pairs(NQ.char and NQ.char.mustDungeons or {}) do if NQ.W.dungeons[did] then n = n + 1 end end
 				return n == 0 and "No dungeons checked" or n .. (n == 1 and " dungeon" or " dungeons") .. " checked", n == 0
 			end },
+		{ "dungeonNow", "I need to do the dungeon |cffff6040right now|r", "Plan only the checked dungeons' quests you can get now, then the run.",
+			parent = "prioritizeSpecific" },
 	} },
 	{ "Safety", {
 		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of monsters 3+ levels above you and near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
@@ -868,13 +870,15 @@ local function settingRow(content, y, def, controls)
 	local hl = row:CreateTexture(nil, "BACKGROUND"); hl:SetAllPoints(true); hl:SetColorTexture(C.row[1], C.row[2], C.row[3], C.row[4]); hl:Hide()
 	row:SetScript("OnEnter", function() hl:Show() end); row:SetScript("OnLeave", function() hl:Hide() end)
 	row:EnableMouse(true)
-	local indent = def.parent and 28 or 0   -- a sub-option sits under its parent, indented
+	local depth = 0   -- a sub-option sits under its parent, indented one step per level
+	do local p = def._up; while p do depth = depth + 1; p = p._up end end
+	local indent = 28 * depth
 	local fs = text(row, "GameFontHighlight"); fs:SetPoint("TOPLEFT", 10 + indent, -8)
 	fs:SetWidth(((def[4] or def.range) and CONTENT_W - 310 or def.page and CONTENT_W - 330 or CONTENT_W - 80) - indent); fs:SetText(label)
 	local d = text(row, "GameFontHighlightSmall"); d:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	d:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", 0, -3); d:SetWidth(CONTENT_W - 20 - indent); d:SetText(desc)
 	if def.parent then   -- a thin accent bar ties it to the option above
-		local bar = tex(row, "ARTWORK", C.accent); bar:SetSize(2, 26); bar:SetAlpha(0.5); bar:SetPoint("TOPLEFT", 16, -8)
+		local bar = tex(row, "ARTWORK", C.accent); bar:SetSize(2, 26); bar:SetAlpha(0.5); bar:SetPoint("TOPLEFT", 16 + 28 * (depth - 1), -8)
 	end
 	local h = 8 + math.max(fs:GetStringHeight() or 0, 16) + 3 + math.max(d:GetStringHeight() or 0, 11) + 9
 	row:SetHeight(h)
@@ -918,7 +922,8 @@ local function settingRow(content, y, def, controls)
 		end
 		controls[#controls + 1] = function()
 			sw:Set(NQ.db[key])
-			enabled = not def.parent or NQ.db[def.parent] and true or false   -- greyed out while the parent is off
+			enabled = true   -- greyed out while its parent (or theirs) is off
+			do local p = def._up; while p do if not NQ.db[p[1]] then enabled = false end; p = p._up end end
 			row:SetAlpha(enabled and 1 or 0.4); sw:EnableMouse(enabled)
 			if choose then choose:EnableMouse(enabled) end
 			if sumFs then
@@ -963,6 +968,10 @@ local function escapeCloses(name, on)
 end
 
 PAGES.main = { "Settings", function(content)
+	local byKey = {}
+	for _, sec in ipairs(SECTIONS) do
+		for _, def in ipairs(sec[2]) do byKey[def[1]] = def; def._up = def.parent and byKey[def.parent] or nil end
+	end
 	local y = 0
 	for _, sec in ipairs(SECTIONS) do
 		y = y - sectionHeader(content, y, sec[1])
