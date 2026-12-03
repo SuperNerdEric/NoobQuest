@@ -95,7 +95,7 @@ def variant(name):
     """a variant by name; '+' combines several (later ones win on the same setting)"""
     out = {'lua': [], 'db': {}, 'x': {}, 'lns': 0, 'chainSkip': False}
     for part in name.split('+'):
-        v = VARIANTS.get(part) or numeric(part)
+        v = VARIANTS[part] if part in VARIANTS else numeric(part)
         out['chainSkip'] = out['chainSkip'] or v.get('chainSkip', False)
         if v.get('lua'): out['lua'].append(v['lua'])
         out['db'].update(v.get('db', {})); out['x'].update(v.get('x', {}))
