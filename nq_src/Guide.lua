@@ -752,8 +752,8 @@ G.LogOverflows = logOverflows
 
 -- skips are kept for good on this character (NoobQuestCharDB.skipped[questID] = why: "player" (Skip on its step),
 -- "dungeon" (its run skipped), "closed" (no longer offered), true (skipped before reasons were kept)); the settings'
--- Skipped quests page un-skips them (G.Unskip)
-local SKIP_NOTE = " - left out for good on this character (undo it in Settings > Skipped quests, /nq skipped)"
+-- Planning > Skipped quests page un-skips them (G.Unskip)
+local SKIP_NOTE = " - left out for good on this character (undo it in Settings > Planning > Skipped quests, /nq skipped)"
 
 -- take quests out of the skip list (the settings page) and plan them in again: the guide route shows its rows for
 -- them once more; a live plan is worked out again in the background (the current steps stay until it is ready)

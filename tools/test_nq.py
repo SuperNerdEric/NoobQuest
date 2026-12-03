@@ -710,7 +710,7 @@ G.mode = "live"; G.steps = { row(STEP.ACCEPT, A), row(STEP.TURNIN, A), row(STEP.
 G.Skip()
 if NQ.char.skipped[A] ~= "player" then fails[#fails + 1] = "skip reason " .. tostring(NQ.char.skipped[A]) end
 local line = said[#said] or ""
-if not (line:find("for good on this character", 1, true) and line:find("Settings > Skipped quests", 1, true)) then
+if not (line:find("for good on this character", 1, true) and line:find("Settings > Planning > Skipped quests", 1, true)) then
   fails[#fails + 1] = "chat line: " .. line
 end
 UI.ShowSettings(); NoobQuestSettings.scripts.OnShow(NoobQuestSettings)
