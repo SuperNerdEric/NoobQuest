@@ -3,9 +3,9 @@
     python tools/make_media.py [out_root]   (default: vendor/Nav)
 
 Every image is drawn here from shapes (8x supersampled, then reduced), so the addon ships no art copied from another
-addon. The look follows the navigation's original style: gold and bronze map pins, gold numbered rings, a market
-stall, a zeppelin, a white route dot and two dark gold-framed icons. Digits use DejaVu Serif Bold (free licence,
-bundled with matplotlib). Output: uncompressed 32-bit TGA, the sizes the Lua code expects.
+addon. Map pins are gold and bronze, with a market stall, a zeppelin, a white route dot and two dark gold-framed
+icons; the step markers and the arrow are NoobQuest's own sky blue, unlike ShortestPathForever's gold rings and the
+client's gold arrow. Digits use DejaVu Serif Bold or Sans Bold (free licences, bundled with matplotlib). Output: uncompressed 32-bit TGA, the sizes the Lua code expects.
 """
 import math, os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -327,6 +327,85 @@ def ui_media():
     save(warning(), os.path.join(ROOT, 'nq_src', 'media', 'Warning.tga'))
 
 
+# --- NoobQuest's own step markers and arrow (sky blue, the addon's chat colour): unlike the gold notched rings and
+# the client's gold arrow ShortestPathForever draws, so the two navigations never look alike when both run.
+SKY = {'hi': (150, 228, 255, 255), 'mid': (51, 204, 255, 255), 'lo': (20, 138, 214, 255), 'deep': (10, 72, 128, 255)}
+WHITE = (255, 255, 255, 255)
+
+
+def badge():
+    """64x64 round sky-blue badge: dark outline, white rim, blue body lit from the top left, dark centre."""
+    im = canvas(64)
+    d = ImageDraw.Draw(im)
+    c = 32
+    disc(d, c, c, 30.5, OUTLINE)
+    disc(d, c, c, 28.5, WHITE)
+    disc(d, c, c, 25.5, SKY['lo'])
+    top = canvas(64)
+    disc(ImageDraw.Draw(top), c, c, 25.5, SKY['mid'])
+    masked(im, top, lambda md, w, h: md.polygon([(0, 0), (w, 0), (0, h)], fill=255))
+    shine = canvas(64)
+    ImageDraw.Draw(shine).arc(S(c - 23, c - 23, c + 23, c + 23), 195, 255, fill=SKY['hi'], width=2 * SS)
+    im.alpha_composite(shine)
+    disc(d, c, c, 20, SKY['deep'])
+    return im
+
+
+def sans(px):
+    import matplotlib
+    return ImageFont.truetype(os.path.join(os.path.dirname(matplotlib.__file__), 'mpl-data', 'fonts', 'ttf',
+                                           'DejaVuSans-Bold.ttf'), px)
+
+
+def badge_number(n):
+    im = badge()
+    d = ImageDraw.Draw(im)
+    text = str(n)
+    f = sans((27 if len(text) == 1 else 20) * SS)
+    box = d.textbbox((0, 0), text, font=f, stroke_width=int(1.4 * SS))
+    w, h = box[2] - box[0], box[3] - box[1]
+    d.text((32 * SS - w / 2 - box[0], 32 * SS - h / 2 - box[1]), text, font=f, fill=WHITE,
+           stroke_width=int(1.4 * SS), stroke_fill=OUTLINE)
+    return finish(im, 64)
+
+
+def badge_star():
+    """The badge for a target with no step number: a white four-point star."""
+    im = badge()
+    d = ImageDraw.Draw(im)
+    c, R, r = 32, 13, 4.5
+    for grow, col in ((1.8, OUTLINE), (0, WHITE)):
+        pts = []
+        for i in range(8):
+            a = math.radians(-90 + 45 * i)
+            rad = (R if i % 2 == 0 else r) + grow
+            pts.append((c + rad * math.cos(a), c + rad * math.sin(a)))
+        poly(d, pts, col)
+    return finish(im, 64)
+
+
+def nav_arrow():
+    """64x64 sky-blue arrowhead pointing up (rotated in Lua), white-rimmed with a notched tail."""
+    im = canvas(64)
+    d = ImageDraw.Draw(im)
+    outer = [(32, 2), (60, 58), (32, 44), (4, 58)]
+    poly(d, outer, OUTLINE)
+    poly(d, [(32, 7), (55.5, 54), (32, 41), (8.5, 54)], WHITE)
+    body = [(32, 13), (50, 49), (32, 37.5), (14, 49)]
+    poly(d, body, SKY['lo'])
+    poly(d, [(32, 13), (32, 37.5), (14, 49)], SKY['mid'])
+    poly(d, [(32, 13), (32, 24), (23, 38)], SKY['hi'])
+    return finish(im, 64)
+
+
+def nav_markers(media):
+    """NoobQuest's step markers and arrow, under Nav/media where only our copy looks them up."""
+    for n in range(1, 26):
+        save(badge_number(n), os.path.join(media, 'Markers', f'{n}.tga'))
+    save(badge_star(), os.path.join(media, 'Markers', 'Goal.tga'))
+    save(nav_arrow(), os.path.join(media, 'Arrow.tga'))
+
+
 def main(out=None):
     out = out or os.path.join(ROOT, 'vendor', 'Nav')
     media, core = os.path.join(out, 'media'), os.path.join(out, 'Libs', 'ForeverCore', 'media')
@@ -336,6 +415,7 @@ def main(out=None):
     save(pin(BRONZE), os.path.join(media, 'PinInactive.tga'))
     save(town_group(), os.path.join(media, 'TownGroup.tga'))
     save(zeppelin(), os.path.join(media, 'Zeppelin.tga'))
+    nav_markers(media)
     save(gem_icon(), os.path.join(core, 'Icon.tga'))
     for n in range(1, 26):
         save(numbered(n), os.path.join(core, 'Numbers', f'{n}.tga'))

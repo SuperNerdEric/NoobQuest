@@ -246,7 +246,7 @@ end
 -- shows for it. A target with no step number (a corpse run, a leg with no stop) wears ForeverCore's ring and diamond
 -- (#817).
 local function StepIcon()
-	local file = (stepEnd and ns.NumberFile(stepEnd.number)) or ForeverCore.Art.Diamond()
+	local file = (stepEnd and ns.NumberFile(stepEnd.number)) or ns.GOAL_MARKER_FILE
 	if frame.iconFile ~= file then
 		frame.iconFile = file
 		ns.Art.Icon(frame.Icon, file, STEP_SIZE)
@@ -588,11 +588,12 @@ local function Create()
 	frame.MoverHint:Hide()
 	frame.Icon = frame:CreateTexture(nil, "BACKGROUND")
 	-- The next step's numbered marker, or ForeverCore's ring and diamond while it has no number, square at its size.
-	frame.iconFile = ForeverCore.Art.Diamond()
+	frame.iconFile = ns.GOAL_MARKER_FILE
 	ns.Art.Icon(frame.Icon, frame.iconFile, STEP_SIZE)
 	frame.Icon:SetPoint("CENTER")
 	frame.Arrow = frame:CreateTexture(nil, "BACKGROUND")
-	frame.Arrow:SetAtlas("Navigation-Tracked-Arrow", true)
+	frame.Arrow:SetTexture([[Interface\AddOns\NoobQuest\Nav\media\Arrow]])   -- NoobQuest: own arrow
+	frame.Arrow:SetSize(26, 26)
 	Draw(0)
 	frame.Distance = frame:CreateFontString(nil, "BACKGROUND", "GameFontNormal")
 	frame.Distance:SetPoint("TOP", frame.Icon, "BOTTOM", 0, -8)
