@@ -52,6 +52,11 @@ def extract(path):
     name = text_of(m.group(1)) if m else '?'
     out.append(f'# Quest {qid}: {name}')
     out.append(f'https://www.wowhead.com/forever/quest={qid}')
+    if re.search(r"Quest #\d+ doesn't exist", s):   # Wowhead has no Forever page: it shows a quest search instead
+        out.append("\nWowhead Forever has no page for this quest (\"doesn't exist. It may have been removed from the game\").")
+        os.makedirs(OUT, exist_ok=True)
+        open(os.path.join(OUT, f'{qid}.txt'), 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n')
+        return qid, {'name': None, 'missing': True}
 
     m = re.search(r'<div id="infobox-contents-0">(.*?)</div>\s*<script', s, re.S)
     if m: out.append('Quick facts: ' + ' | '.join(l for l in text_of(m.group(1)).split('\n') if l.strip()))
