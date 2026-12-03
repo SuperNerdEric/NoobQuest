@@ -21,6 +21,7 @@ G.mode = "cached"     -- or "live"
 G.steps = {}          -- upcoming steps (index 1 = current)
 G.planLevel = nil     -- live plan: projected level at the start of the current step (drift check)
 G.replanWhy = nil     -- why a background re-plan runs while the current steps stay shown (the window's top line)
+G.skipAbandon = {}    -- quests skipped while in the log whose slot the route needs: shown as an Abandon step first
 local checkDrift
 local lastNav
 
@@ -163,6 +164,9 @@ function G.Describe(s)
 		return "Run |cffff8040" .. tostring(s[10]) .. "|r (about " .. tostring(s[11]) .. " min with a group)"
 			.. (#names > 0 and (" for: " .. table.concat(names, ", ")) or "")
 	elseif t == STEP.ABANDON then
+		if s[10] == "skipped" then
+			return "Abandon " .. questLink(id) .. " - skipped, and the route needs its quest log slot - Skip to keep it"
+		end
 		return "Abandon " .. questLink(id) .. " - quest log full, not worth doing now"
 			.. (s[10] == "dungeon" and " (leads to a dungeon quest)" or "") .. " - Skip to keep it"
 	elseif t == STEP.GRIND then return tostring(s[10] ~= "" and s[10] or "Grind nearby monsters") .. " until the next quest opens up"
@@ -530,6 +534,19 @@ function G.Refresh()
 			if #keep == 0 then G.Replan() else checkDrift() end
 		end
 	end
+	-- skipped quests still holding the log slot the route needs: their Abandon step goes first (both modes; the cached
+	-- rows are rebuilt each refresh, so it is put back in front while the quest is still there)
+	for id in pairs(G.skipAbandon) do
+		if not NQ.state.log[id] or NQ.char.keepInLog[id] then
+			G.skipAbandon[id] = nil
+		else
+			local there = false
+			for _, s in ipairs(G.steps) do if s[1] == STEP.ABANDON and s[2] == id then there = true; break end end
+			if not there then
+				table.insert(G.steps, 1, { STEP.ABANDON, id, 0, 0, 0, NQ.state.level, -1, 0, 0, "skipped", 0 })
+			end
+		end
+	end
 	navigate()
 	if NQ.UI then NQ.UI.Update() end
 end
@@ -580,11 +597,34 @@ function G.Replan()
 end
 
 -- the player skips the current step: quests are excluded from planning from now on
+-- would the steps ahead take the quest log past its cap? Pickups add a slot, turn-ins and abandons free one (the
+-- planner kept the cap along the route, counting on every turn-in in it)
+local function logOverflows(rows)
+	local used = NQ.state.logCount or 0
+	for _, s in ipairs(rows) do
+		if not satisfied(s) then
+			local t = s[1]
+			if t == STEP.ACCEPT then
+				used = used + 1
+				if used > NQ.LOG_CAP then return true end
+			elseif t == STEP.TURNIN or t == STEP.ABANDON then
+				used = used - 1
+			end
+		end
+	end
+	return false
+end
+G.LogOverflows = logOverflows
+
 function G.Skip()
 	local s = G.steps[1]
 	if not s then return end
+	local held = {}   -- skipped quests still in the log: their turn-ins leave the route, their slots stay taken
 	if s[1] == STEP.DUNGEON then   -- not running it: its quests are left out from now on
-		for _, qid in ipairs(type(s[12]) == "table" and s[12] or {}) do NQ.char.skipped[qid] = true end
+		for _, qid in ipairs(type(s[12]) == "table" and s[12] or {}) do
+			NQ.char.skipped[qid] = true
+			if NQ.state.log[qid] then held[#held + 1] = qid end
+		end
 		NQ.Print("skipped the " .. tostring(s[10]) .. " run and its quests")
 	elseif s[1] == STEP.ABANDON then
 		NQ.char.keepInLog[s[2]] = true   -- the player keeps it: never suggest abandoning it again
@@ -594,9 +634,20 @@ function G.Skip()
 	elseif s[1] == STEP.ACCEPT or s[1] == STEP.OBJ or s[1] == STEP.TURNIN then
 		NQ.char.skipped[s[2]] = true
 		NQ.Print("skipped " .. questLink(s[2]))
+		if NQ.state.log[s[2]] then held[#held + 1] = s[2] end
 	end
 	table.remove(G.steps, 1)
-	if G.mode == "cached" then NQ.char.routeIndex = (NQ.char.routeIndex or 1) + 1 end
+	-- (an Abandon step put in front for a skipped quest is not a guide row: the guide pointer stays)
+	if G.mode == "cached" and not (s[1] == STEP.ABANDON and s[10] == "skipped") then
+		NQ.char.routeIndex = (NQ.char.routeIndex or 1) + 1
+	end
+	-- the route counted on those turn-ins to free a slot before a later pickup: if it now overflows, abandoning the
+	-- skipped quest gives the slot back (Skip on that step keeps the quest instead)
+	if #held > 0 and logOverflows(G.FullRoute()) then
+		for _, qid in ipairs(held) do
+			if not NQ.char.keepInLog[qid] then G.skipAbandon[qid] = true end
+		end
+	end
 	G.Refresh()
 end
 
