@@ -6,6 +6,28 @@ away from elite packs, and can optionally include elite/group quests and dungeon
 
 In game: `/noobquest` or `/nq` (also `/noobq`). Try `/nq config`, `/nq reroute`, `/nq skip`, `/nq guide` and `/nq reset`.
 
+## Install
+
+1. Open [Releases](https://github.com/SuperNerdEric/NoobQuest/releases) and download `NoobQuest.zip` from the newest one
+   (not "Source code": that is not the addon).
+2. Unzip it. You get a folder called `NoobQuest`.
+3. Move that folder into `World of Warcraft\_forever_\Interface\AddOns\`.
+4. Check: `AddOns\NoobQuest\NoobQuest.toc` must exist. If you see `AddOns\NoobQuest\NoobQuest\NoobQuest.toc`, move the
+   inner folder up one level.
+5. Start the game, make sure NoobQuest is ticked under AddOns on the character screen, then type `/nq`.
+
+To update, delete the old `NoobQuest` folder and repeat. Your settings are kept.
+
+## Releasing
+
+Bump `VERSION` in `tools/build_nq.py`, merge to main, then push a matching tag. `.github/workflows/release.yml` builds
+the addon and attaches `NoobQuest.zip` to a GitHub Release.
+
+```powershell
+git tag v0.3.0
+git push origin v0.3.0
+```
+
 ## Layout
 
 - `nq_src/`: addon Lua sources

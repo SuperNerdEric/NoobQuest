@@ -1,0 +1,51 @@
+# Release: builds the addon and attaches NoobQuest.zip (the NoobQuest/ folder at its top level) to a GitHub Release.
+# Starts when a version tag is pushed; the tag must match VERSION in tools/build_nq.py:
+#   git tag v0.3.0 && git push origin v0.3.0
+# By hand (gh workflow run release.yml): builds the zip and uploads it as a run artifact only, no release.
+# The build needs no WoW client: it uses the extracted data in data/ and the vendored navigation in vendor/.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install 'lupa>=2.0'
+      - name: Check the tag matches the addon version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          v=$(sed -nE "s/^VERSION = '([^']+)'.*/\1/p" tools/build_nq.py)
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "::error::tag $GITHUB_REF_NAME does not match VERSION '$v' in tools/build_nq.py"; exit 1; }
+      - name: Build the addon
+        run: python -I tools/build_nq.py > build.log 2>&1 || { tail -50 build.log; exit 1; }
+      - name: Test
+        run: python -I tools/test_nq.py
+      - name: Zip
+        run: |
+          test -f NoobQuest/NoobQuest.toc
+          zip -qr9 NoobQuest.zip NoobQuest
+          ls -l NoobQuest.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: NoobQuest, path: NoobQuest.zip, retention-days: 14 }
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cat > notes.md <<'EOF'
+          **Install:** download `NoobQuest.zip` below, unzip it and move the `NoobQuest` folder into
+          `World of Warcraft\_forever_\Interface\AddOns\`. The file `AddOns\NoobQuest\NoobQuest.toc` must exist
+          (not `AddOns\NoobQuest\NoobQuest\NoobQuest.toc`). Restart the game, then type `/nq`.
+          EOF
+          gh release create "$GITHUB_REF_NAME" NoobQuest.zip --title "NoobQuest $GITHUB_REF_NAME" --notes-file notes.md \
+            || gh release upload "$GITHUB_REF_NAME" NoobQuest.zip --clobber
