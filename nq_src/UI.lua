@@ -906,7 +906,7 @@ local function settingRow(content, y, def, controls)
 		local choose
 		if def.page then   -- drills into its page
 			-- (always takes the click while the row is usable, so a click on it never falls through to the row's switch)
-			choose = flatButton(row, "Choose  >", 84, false, function() if enabled then UI.OpenSettingsPage(def.page) end end)
+			choose = flatButton(row, "Choose", 84, false, function() if enabled then UI.OpenSettingsPage(def.page) end end)
 			choose:SetHeight(22); choose:SetPoint("RIGHT", sw, "LEFT", -10, 0)
 		end
 		local sumFs, warnIcon
@@ -996,7 +996,7 @@ local function openPage(name)
 	if main then
 		backBtn:Hide(); okBtn:Hide(); titleFs:SetPoint("LEFT", PAD, 0)
 	else
-		backBtn:Show(); okBtn:Show(); titleFs:SetPoint("LEFT", backBtn, "RIGHT", 8, 0)
+		backBtn:Show(); okBtn:Show(); titleFs:SetPoint("LEFT", backBtn, "RIGHT", 12, 0)
 	end
 	-- Escape: on the main page it closes the window; on a drill-down page it hides escBack instead, which goes back
 	escapeCloses("NoobQuestSettings", main)
@@ -1004,15 +1004,17 @@ local function openPage(name)
 end
 local function goBack() openPage("main"); refreshSettings() end
 
--- back arrow: our white arrow art, dim until hovered (like the close X)
+-- back button: our white arrow art and "Back", one clickable button, dim until hovered (like the close X)
 local function backArrow(parent, onClick)
 	local b = CreateFrame("Button", nil, parent)
-	b:SetSize(28, 28)
 	local hl = b:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(true); hl:SetColorTexture(1, 1, 1, 0.08)
-	local a = b:CreateTexture(nil, "ARTWORK"); a:SetTexture(BACK_ART); a:SetSize(18, 18); a:SetPoint("CENTER")
-	a:SetVertexColor(C.dim[1], C.dim[2], C.dim[3])
-	b:SetScript("OnEnter", function() a:SetVertexColor(C.accent[1], C.accent[2], C.accent[3]) end)
-	b:SetScript("OnLeave", function() a:SetVertexColor(C.dim[1], C.dim[2], C.dim[3]) end)
+	local a = b:CreateTexture(nil, "ARTWORK"); a:SetTexture(BACK_ART); a:SetSize(16, 16); a:SetPoint("LEFT", 6, 0)
+	local fs = text(b, "GameFontHighlight"); fs:SetPoint("LEFT", a, "RIGHT", 5, 0); fs:SetText("Back")
+	b:SetSize(6 + 16 + 5 + math.max(fs:GetStringWidth() or 0, 30) + 8, 28)
+	local function tint(c) a:SetVertexColor(c[1], c[2], c[3]); fs:SetTextColor(c[1], c[2], c[3]) end
+	tint(C.dim)
+	b:SetScript("OnEnter", function() tint(C.accent) end)
+	b:SetScript("OnLeave", function() tint(C.dim) end)
 	b:SetScript("OnClick", onClick)
 	return b
 end
