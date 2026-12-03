@@ -1115,7 +1115,7 @@ end
 -- RegisterItemOverlayIcon) and on the client's own container frames. The glows are our own frames over the slot:
 -- nothing is written onto the (secure) item buttons. NQ.db.bagGlow switches it off.
 local GLOW = { 1, 0.82, 0.1 }
-local SPARKS, LAP = 2, 2.2          -- sparks per slot, seconds per lap
+local SPARKS, LAP, SPARK = 4, 8, 5   -- sparks per slot, seconds per lap, spark size
 local DOT = "Interface\\AddOns\\NoobQuest\\Nav\\media\\Dot.tga"
 local glows = setmetatable({}, { __mode = "k" })   -- host frame -> glow frame
 local items = setmetatable({}, { __mode = "k" })   -- host frame -> itemID shown in it (false: empty)
@@ -1176,7 +1176,7 @@ local function glowFor(host)
 	g.sparks = {}
 	for k = 1, SPARKS do
 		local s = g:CreateTexture(nil, "OVERLAY", nil, 7)
-		s:SetTexture(DOT); s:SetSize(10, 10)
+		s:SetTexture(DOT); s:SetSize(SPARK, SPARK)
 		s:SetVertexColor(1, 0.92, 0.45, 1)
 		s:SetBlendMode("ADD")
 		g.sparks[k] = s
