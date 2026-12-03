@@ -221,6 +221,25 @@ function ns.JourneyOwner()
 	return route and route.owner
 end
 
+-- NoobQuest: a journey starts only for a stop of the route NoobQuest submitted (or the goal it is already on).
+-- A player's click, pin, quest or Nearby pick is a new point of no route, so it never replaces NoobQuest's.
+---@param point SPFPoint?
+---@return boolean
+function ns.NoobQuestOwnsPoint(point)
+	if not (point and route and route.owner == "NoobQuest") then
+		return false
+	end
+	if point == ns.JourneyGoal() then
+		return true
+	end
+	for _, p in ipairs(route.points) do
+		if p == point or p == point.stop then
+			return true
+		end
+	end
+	return false
+end
+
 ---@param point SPFPoint
 ---@return SPFPoint?
 function ns.NextJourneyStop(point)
@@ -501,6 +520,9 @@ API.SetArrowShown = ns.SetArrowShown
 ---@param options SPFRouteSwitches
 ---@param checked? SPFPoint[] the stops' points, validated ahead by ns.RoutePoints
 local function NavigateRoute(owner, stops, options, checked)
+	if owner ~= "NoobQuest" then   -- NoobQuest: only NoobQuest's own steps are guided
+		return false
+	end
 	local policy, loop = options.policy, options.loop or nil
 	if not Owner(owner) or not Loaded() or not ns.db.journey or type(stops) ~= "table" then
 		return false

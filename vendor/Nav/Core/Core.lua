@@ -588,6 +588,12 @@ frame:SetScript("OnEvent", function(self, _, name)
 			ns.db[key] = value
 		end
 	end
+	-- NoobQuest: no Nearby tab or map button (their picks would plan a journey of the player's own), no Journey
+	-- section in the quest tracker, no map-pin or focused-quest journeys and no "Shift-click to plan" hints.
+	for key, value in pairs({ nearbyTab = false, nearbyMapButton = false, journeyTracker = false, tracker = false,
+		focusedQuest = false, mapPinRoutes = false, journeyHint = false, minimapHint = false }) do
+		ns.db[key] = value
+	end
 	-- Departure-time sharing is retired, and no other player's sighting can reach this save now. Clear the switch
 	-- once so an old save carries no dead setting.
 	rawset(ns.db, "share", nil)

@@ -683,6 +683,7 @@ function ns.SetTrackerHeight(value)
 end
 
 ns.Init(function()
+	do return end   -- NoobQuest: no Journey section in the quest tracker
 	-- The shared column builds the section, mixes this addon in, sets its order and header, and attaches it once the
 	-- world loads. The old tracker table is offered once so the player keeps the scale, lock and position they chose.
 	local tracker = Section.Create("NoobQuestNavObjectiveTracker", ModuleMixin, {
