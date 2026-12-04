@@ -1739,3 +1739,44 @@ return "ok | " .. n .. " kept, " .. usable .. " usable for this character"
 ''')
 print('quests without XP:', _nox)
 if not _nox.startswith('ok'): sys.exit(1)
+
+# elite packs at an objective block it within the player's objective radius (NQ.db.guard), also under the loosened rules
+# (guard 5 yd: R.Ladder rungs 2-3, R.ExtendPlan, the fallback). Release Them 3372 (Searing Gorge): Highlord Mastrogonde
+# and Twilight elites 11-15 yd from the artifact were planned with elites off once the rules were loosened.
+_elitepack = L.execute('''
+local NQ, R, F = NoobQuest, NoobQuest.Router, NoobQuest.F
+local fails = {}
+if NQ.defaults.guard ~= 30 then fails[#fails + 1] = "default objective radius " .. tostring(NQ.defaults.guard) end
+local base
+for _, q in pairs(NQ.Q) do
+  if R.Usable(q) and not R.DungeonOf(q) and not R.NearMust(q) and (q[F.RL] or 1) <= 50 and (q[F.RMAX] or 0) == 0 then base = q; break end
+end
+if not base then return "no plain quest to copy" end
+local q = {}
+for k, v in pairs(base) do q[k] = v end
+q[F.FHI], q[F.FLO] = 0, -1
+q[F.GUARDS] = { { 51, 51, 11, 2 }, { 51, 49, 11, 1 }, { 50, 49, 12, 1 }, { 49, 48, 15, 1 } }   -- {maxL, minL, yards, rank}
+local db = NQ.db
+local saved = { db.guard, db.includeElite, db.above }
+db.includeElite, db.above = false, 3
+local function win(guardSetting, ruleGuard)
+  db.guard = guardSetting
+  return R.Window(q, { above = 3, below = 99, guard = ruleGuard }) ~= nil
+end
+if win(30, 30) then fails[#fails + 1] = "planned at the default radius" end
+if win(30, 5) then fails[#fails + 1] = "planned under the loosened rules (guard 5 yd)" end
+if win(15, 5) then fails[#fails + 1] = "planned at 15 yd under the loosened rules" end
+if not win(10, 5) then fails[#fails + 1] = "blocked though the player's radius (10 yd) reaches no elite" end
+db.includeElite = true
+if not win(30, 30) then fails[#fails + 1] = "blocked with elite quests on" end
+db.guard, db.includeElite, db.above = saved[1], saved[2], saved[3]
+local rt = NQ.Q[3372]
+if rt then   -- Alliance data only
+  local n = 0
+  for _, g in ipairs(rt[F.GUARDS] or {}) do if (g[4] == 1 or g[4] == 2) and g[3] <= 15 then n = n + 1 end end
+  if n < 2 then fails[#fails + 1] = "3372 has " .. n .. " elites within 15 yd" end
+end
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | copied quest " .. tostring(base[F.ID] or "?")
+''')
+print('elite packs at objectives:', _elitepack)
+if not _elitepack.startswith('ok'): sys.exit(1)

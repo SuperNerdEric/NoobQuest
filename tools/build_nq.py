@@ -268,7 +268,8 @@ def quest_rows(fac):
         kills = [list(k) for o in q['objectives'] if not (did and o.get('inDungeon')) for k in (o.get('kills') or [])]
         # unique named monsters (<= 2 spawns) count like an elite patrol: one is fine, two block the spot
         guards = [[h['maxLevel'] or 0, h['minLevel'] or 0, h['minYards'],
-                   2 if h['rank'] in ('normal', 'rare') and (h.get('spawnCount') or 99) <= 2 else RANK.get(h['rank'], 0)] for h in q['nearbyHostiles'][:8]]
+                   2 if h['rank'] in ('normal', 'rare') and (h.get('spawnCount') or 99) <= 2 else RANK.get(h['rank'], 0)] for i, h in enumerate(q['nearbyHostiles'])
+                  if i < 8 or h['rank'] in ('elite', 'rare-elite', 'boss') or (h.get('spawnCount') or 99) <= 2]   # every elite/boss/unique: they block at any radius
         if note:
             fl = dict(fl)
             if note.get('escort') is not None:   # the Wowhead review: an escort (or acts like one) / not one after all

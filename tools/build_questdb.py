@@ -171,11 +171,18 @@ def present_hostile(nid, n):
     return True
 
 
-def near_hostiles(pts, fac, exclude, radius_yd=35):
+# the farthest objective radius the addon's setting allows (nq_src/UI.lua "Objective radius"): hostiles this close are
+# kept per quest, so any radius the player picks finds them; the default radius (nq_src/Core.lua guard)
+NEAR_YD, GUARD_DEFAULT = 100, 30
+
+
+def near_hostiles(pts, fac, exclude, radius_yd=NEAR_YD):
     found = {}
     for z, x, y in pts[:40]:
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
+        y5 = yards(z, (0, 0), (5, 0)) or 150          # yards per 5% index cell (x direction) in this zone
+        k = max(1, math.ceil(radius_yd / max(y5, 1)))
+        for dx in range(-k, k + 1):
+            for dy in range(-k, k + 1):
                 for (nx, ny, nid) in INDEX.get((z, int(x // 5) + dx, int(y // 5) + dy), ()):
                     if nid in exclude: continue
                     d = yards(z, (x, y), (nx, ny))
@@ -859,7 +866,9 @@ def build(fac):
             'xp': {'base': xp, 'level': lvl, 'source': src},
             'start': starters, 'end': enders, 'objectives': objs, 'objectivesText': txt,
             'fightLevels': [min(m['minLevel'] for m in fight), max(m['maxLevel'] for m in fight)] if fight else None,
-            'nearbyHostiles': guards[:15],
+            # every elite, boss and unique named monster (they block the objective at whatever radius the player
+            # picks), plus the nearest others
+            'nearbyHostiles': [h for i, h in enumerate(guards) if i < 15 or h['rank'] != 'normal' or (h.get('spawnCount') or 99) <= 2],
             'approach': approach_danger([(s0['areaId'], s0['x'], s0['y']) for g in starters + enders for s0 in (g.get('spawns') or [])[:2]]
                                         + [(l['areaId'], l['x'], l['y']) for o in objs for l in (o.get('locations') or [])[:2] if l.get('areaId')],
                                         fac, targets),
@@ -998,8 +1007,8 @@ if __name__ == '__main__':
                 w.writerow([q['id'], q['name'], q['questLevel'], q['requiredLevel'], '/'.join(q['races']), '/'.join(q['classes']),
                             json.dumps(q['reputation']) if q['reputation'] else '', q['zone'], q['xp']['base'], q['xp']['source'],
                             *(q['fightLevels'] or ['', '']), q['flags']['eliteTarget'],
-                            max([h['maxLevel'] for h in nh if h['minYards'] <= 35] or ['']),
-                            ';'.join(f"{h['name']}{h['maxLevel']}@{h['minYards']}yd" for h in nh if h['rank'] != 'normal')[:120],
+                            max([h['maxLevel'] for h in nh if h['minYards'] <= GUARD_DEFAULT] or ['']),
+                            ';'.join(f"{h['name']}{h['maxLevel']}@{h['minYards']}yd" for h in nh if h['rank'] != 'normal' and h['minYards'] <= GUARD_DEFAULT)[:120],
                             s.get('name'), sp.get('zone'), f"{sp.get('x')},{sp.get('y')}" if sp else '',
                             e.get('name'), ep.get('zone'), f"{ep.get('x')},{ep.get('y')}" if ep else '',
                             ' '.join(map(str, q['prereqAll'])), ' '.join(map(str, q['prereqAny'])), q['next'] or '', q['minutes'],

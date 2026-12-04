@@ -858,7 +858,7 @@ local SECTIONS = {
 			min = -8, max = 0, lo = { -8, 0 }, hi = { -6, 0 }, keys = { "preferHi", "preferLo" },
 			get = function(db) return -db.preferHi, -db.preferLo end,
 			set = function(db, lo, hi) db.preferHi, db.preferLo = -lo, -hi end } },
-		{ "guard", "Objective radius", "Hostile monsters this close to an objective count as fights.", 0, 40, 5, function(v) return v .. " yd" end },
+		{ "guard", "Objective radius", "Hostile monsters this close to an objective count as fights; 2+ elites this close make it an elite quest.", 0, 100, 5, function(v) return v .. " yd" end },
 	} },
 	{ "Elite and Dungeon Quests", {
 		{ "includeElite", "Elite and group quests", "Elite targets, elite packs or bosses near the objectives." },

@@ -228,15 +228,18 @@ function R.Window(q, r)
 	local fh, fl = q[F.FHI] or 0, q[F.FLO]
 	if fl and fl < 0 then fl = nil end
 	local elites, boss = 0, false
+	-- elite packs and bosses always count within the player's own radius: the loosened rungs (guard 5 yd) only relax
+	-- which normal monsters set the level window (Release Them 3372: four elites 11-15 yd from the artifact)
+	local eliteGuard = max(r.guard, NQ.db.guard or 0)
 	for _, g in ipairs(q[F.GUARDS] or {}) do -- {maxL, minL, yards, rank}
-		if g[3] <= r.guard then
-			if g[4] == 1 or g[4] == 2 then elites = elites + 1
-			elseif g[4] == 3 then boss = true
-			elseif g[1] > 0 then
-				if g[1] > fh then fh = g[1] end
-				local gl = g[2] > 0 and g[2] or g[1]
-				if not fl or gl < fl then fl = gl end
-			end
+		if g[4] == 1 or g[4] == 2 then
+			if g[3] <= eliteGuard then elites = elites + 1 end
+		elseif g[4] == 3 then
+			if g[3] <= eliteGuard then boss = true end
+		elseif g[3] <= r.guard and g[1] > 0 then
+			if g[1] > fh then fh = g[1] end
+			local gl = g[2] > 0 and g[2] or g[1]
+			if not fl or gl < fl then fl = gl end
 		end
 	end
 	if (elites >= 2 or boss) and not NQ.db.includeElite and not R.NearMust(q) then return nil end
