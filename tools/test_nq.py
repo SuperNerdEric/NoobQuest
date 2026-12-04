@@ -1234,10 +1234,43 @@ if pick and pick.zone then
   UI.RouteSearch("")
   if #UI.RouteSearch("") ~= #all then fails[#fails+1] = "clearing the search did not restore the list" end
 elseif #NoobQuest.Route > 0 then fails[#fails+1] = "search: no 40th step with a zone" end
+-- quest chains: the chain mark follows the quest's name in chained steps (a link the search ignores); its window
+-- lists the whole chain in order (each quest after what it needs), the quest it was opened from current and in view
+G.mode = "cached"; UI.UpdateRoute(true)
+local marked, chainId = 0, nil
+for _, it in ipairs(UI.RouteSearch("")) do
+  if it.kind == "step" and it.text:find("|Hnqchain:", 1, true) then
+    marked = marked + 1
+    if G.Plain(it.text):find("|", 1, true) then fails[#fails+1] = "chain mark left in the search text" break end
+    if not chainId and marked >= 5 then chainId = tonumber(it.text:match("|Hnqchain:(%d+)")) end
+  end
+end
+if #NoobQuest.Route > 0 and marked < 20 then fails[#fails+1] = "only " .. marked .. " chained steps marked" end
+if chainId then
+  local ids, cur = UI.ShowChain(chainId)
+  if not (NoobQuestChain and NoobQuestChain:IsShown()) then fails[#fails+1] = "chain window not shown" end
+  if not ids or #ids < 2 or ids[cur] ~= chainId then fails[#fails+1] = "chain window: quest " .. chainId .. " not current" end
+  local at = {}
+  for k, id in ipairs(ids or {}) do at[id] = k end
+  for k, id in ipairs(ids or {}) do
+    for _, p in ipairs(NoobQuest.Chains[id][5]) do
+      if at[p] and at[p] > k then fails[#fails+1] = "chain order: " .. id .. " before its prerequisite " .. p end
+    end
+  end
+  -- every quest that needs the chain's quests is in it (the chain runs on past the route)
+  for q, c in pairs(NoobQuest.Chains) do
+    for _, p in ipairs(c[5]) do
+      if at[p] and not at[q] and (c[3] == 0 or NoobQuest.HasBit(c[3], NoobQuest.RACE_BITS[NoobQuest.race])) and (c[4] == 0 or NoobQuest.HasBit(c[4], NoobQuest.CLASS_BITS[NoobQuest.class])) then
+        fails[#fails+1] = "chain of " .. chainId .. " misses " .. q break
+      end
+    end
+  end
+  chainSummary = #ids .. "-quest chain of " .. chainId
+elseif #NoobQuest.Route > 0 then fails[#fails+1] = "no chained step to open" end
 G.mode = mode
 UI.ToggleRoute()
 if NoobQuestRoute:IsShown() then fails[#fails+1] = "toggle did not hide it" end
-return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. tostring(n) .. " steps live (" .. string.format("%.0f", liveMin or -1) .. " min, " .. tostring(liveDings) .. " level-ups), " .. tostring(cached) .. " on the guide route (" .. string.format("%.0f", cachedMin or -1) .. " min, " .. tostring(cachedDings) .. " level-ups)"
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. tostring(chainSummary) .. ", " .. tostring(n) .. " steps live (" .. string.format("%.0f", liveMin or -1) .. " min, " .. tostring(liveDings) .. " level-ups), " .. tostring(cached) .. " on the guide route (" .. string.format("%.0f", cachedMin or -1) .. " min, " .. tostring(cachedDings) .. " level-ups)"
 ''')
 print('full route window:', _route)
 if not _route.startswith('ok'): sys.exit(1)

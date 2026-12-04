@@ -359,6 +359,8 @@ end
 
 local function plain(text)
 	text = text:gsub("|H[^|]*|h%[(.-)%]|h", "%1")   -- quest links -> their name
+	text = text:gsub("|T.-|t", "")                  -- inline icons (the full route's chain mark)
+	text = text:gsub("|H[^|]*|h(.-)|h", "%1")
 	text = text:gsub("|c%x%x%x%x%x%x%x%x", "")
 	text = text:gsub("|r", "")
 	return text

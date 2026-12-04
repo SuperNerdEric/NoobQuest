@@ -101,6 +101,7 @@ local function scrollArea(f, top, bottom, viewH, pad)
 		if range <= 0 then bar:Hide() else bar:Show() end
 	end
 	function scroll.ScrollToTop() bar:SetValue(0) end
+	function scroll.ScrollTo(v) bar:SetValue(math.max(0, math.min(range, v))) end
 	return scroll, content
 end
 
@@ -172,6 +173,17 @@ end
 local function linkEnter(self, link)
 	if GameTooltip:IsForbidden() then return end
 	GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+	local chainOf = tonumber(tostring(link):match("^nqchain:(%d+)"))   -- the chain mark after a quest (full route)
+	if chainOf then
+		local ids = UI.Chain(chainOf) or {}
+		GameTooltip:SetText("Quest chain", C.accent[1], C.accent[2], C.accent[3])
+		local at = 0
+		for k, id in ipairs(ids) do if id == chainOf then at = k end end
+		GameTooltip:AddLine(string.format("Quest %d of %d in its chain", at, #ids), 1, 1, 1)
+		GameTooltip:AddLine("Click to see the whole chain", C.dim[1], C.dim[2], C.dim[3])
+		GameTooltip:Show()
+		return
+	end
 	local ok = pcall(GameTooltip.SetHyperlink, GameTooltip, link)
 	if not ok or GameTooltip:NumLines() == 0 then
 		local id = tonumber(tostring(link):match("^quest:(%d+)"))
@@ -182,6 +194,8 @@ local function linkEnter(self, link)
 end
 local function linkLeave() GameTooltip:Hide() end
 local function linkClick(self, link, text, button)
+	local chainOf = tonumber(tostring(link):match("^nqchain:(%d+)"))
+	if chainOf then UI.ShowChain(chainOf); return end
 	-- shift-click with the chat box open: insert the link; otherwise the game's own handling (quest tooltip)
 	if IsModifiedClick and IsModifiedClick("CHATLINK") and ChatEdit_InsertLink and ChatEdit_InsertLink(text) then return end
 	pcall(SetItemRef, link, text, button, self)
@@ -553,6 +567,221 @@ local function searchQuery(q)
 	return #q < 2 and "" or q
 end
 
+-- ------------------------------------------------------------------ quest chains
+-- A quest's chain: every quest it needs first (all the way back) and every quest that needs it (all the way on), that
+-- this character's race and class can take, from NQ.Chains (tools/build_nq.py write_chains: prerequisites and
+-- Questie's next-in-chain, kept or not by the router). In order: a quest after everything it needs, ties by quest
+-- level then id. nil when the quest has no chain. Static data, so each quest's chain is worked out once.
+local chainCache, chainNext = {}, nil
+local function chainOK(id)
+	local c = NQ.Chains and NQ.Chains[id]
+	if not c then return false end
+	if c[3] and c[3] > 0 and not NQ.HasBit(c[3], NQ.RACE_BITS[NQ.race] or 0) then return false end
+	if c[4] and c[4] > 0 and not NQ.HasBit(c[4], NQ.CLASS_BITS[NQ.class] or 0) then return false end
+	return true
+end
+
+function UI.Chain(id)
+	if chainCache[id] ~= nil then return chainCache[id] or nil end
+	local CH = NQ.Chains or {}
+	if not chainNext then   -- the quests each quest opens (reverse of "needs first")
+		chainNext = {}
+		for q, c in pairs(CH) do
+			for _, p in ipairs(c[5]) do
+				chainNext[p] = chainNext[p] or {}
+				table.insert(chainNext[p], q)
+			end
+		end
+	end
+	if not chainOK(id) then chainCache[id] = false; return nil end
+	local set, n = { [id] = true }, 1
+	local function walk(start, edges)
+		local todo = { start }
+		while #todo > 0 do
+			local q = table.remove(todo)
+			for _, o in ipairs(edges(q) or {}) do
+				if not set[o] and chainOK(o) then set[o] = true; n = n + 1; todo[#todo + 1] = o end
+			end
+		end
+	end
+	walk(id, function(q) return CH[q] and CH[q][5] end)   -- back: what it needs first
+	walk(id, function(q) return chainNext[q] end)          -- on: what it opens
+	if n < 2 then chainCache[id] = false; return nil end
+	-- order: Kahn's sort inside the chain, the lowest level (then id) of the quests ready next goes first
+	local need, ready, out = {}, {}, {}
+	for q in pairs(set) do
+		local k = 0
+		for _, p in ipairs(CH[q][5]) do if set[p] then k = k + 1 end end
+		need[q] = k
+		if k == 0 then ready[#ready + 1] = q end
+	end
+	local function before(a, b)
+		local la, lb = CH[a][2], CH[b][2]
+		if la ~= lb then return la < lb end
+		return a < b
+	end
+	while #ready > 0 do
+		table.sort(ready, before)
+		local q = table.remove(ready, 1)
+		out[#out + 1] = q
+		for _, o in ipairs(chainNext[q] or {}) do
+			if set[o] then
+				need[o] = need[o] - 1
+				if need[o] == 0 then ready[#ready + 1] = o end
+			end
+		end
+	end
+	for q in pairs(set) do if need[q] > 0 then out[#out + 1] = q end end   -- (a loop in the data: keep them, last)
+	chainCache[id] = out
+	return out
+end
+
+local CHAIN_MARK = "|TInterface\\AddOns\\NoobQuest\\media\\Chain:16:16:0:-1|t"
+local CHAIN_STEPS = { [NQ.STEP.ACCEPT] = true, [NQ.STEP.OBJ] = true, [NQ.STEP.TURNIN] = true }
+-- a step's text with the chain mark (a link: hover tells where in its chain, click opens the chain window) right
+-- after the quest's name, when the quest is part of a chain
+function UI.WithChainMark(s, rest)
+	if not (s and rest and CHAIN_STEPS[s[1]] and UI.Chain(s[2])) then return rest end
+	local mark = " |Hnqchain:" .. s[2] .. "|h" .. CHAIN_MARK .. "|h"
+	local link = NQ.Guide.QuestLink(s[2])
+	local _, e = rest:find(link, 1, true)
+	if e then return rest:sub(1, e) .. mark .. rest:sub(e + 1) end
+	return rest .. mark
+end
+
+-- the chain window: every quest of one chain, numbered in order, done ones ticked off, the quest it was opened from
+-- marked as the current one (scrolled into view), quests still ahead tagged with their step in the full route
+local cpanel, cscroll, ccontent, ctitle, csub
+local crows, chainShown = {}, nil
+local CH_W, CH_H, CH_HEAD, CH_PAD, CH_ROW = 400, 440, 44, 12, 22
+local CH_VIEW = CH_H - CH_HEAD - 6 - 34
+local CH_CONTENT_W = CH_W - 2 * CH_PAD - 12
+
+local function chainRow(i)
+	local r = crows[i]
+	if r then return r end
+	r = CreateFrame("Frame", nil, ccontent)
+	r:SetSize(CH_CONTENT_W, CH_ROW)
+	r:SetPoint("TOPLEFT", 0, -(i - 1) * CH_ROW)
+	enableLinks(r)
+	r.bg = r:CreateTexture(nil, "BACKGROUND"); r.bg:SetAllPoints(true)
+	r.bar = tex(r, "ARTWORK", C.accent); r.bar:SetWidth(3)
+	r.bar:SetPoint("TOPLEFT", 0, 0); r.bar:SetPoint("BOTTOMLEFT", 0, 0)
+	r.num = text(r, "GameFontHighlightSmall", "RIGHT"); r.num:SetPoint("LEFT", 0, 0); r.num:SetWidth(26)
+	r.mark = r:CreateTexture(nil, "ARTWORK"); r.mark:SetPoint("CENTER", r, "LEFT", 38, 0)
+	r.tag = text(r, "GameFontHighlightSmall", "RIGHT"); r.tag:SetPoint("RIGHT", -6, 0); r.tag:SetWordWrap(false)
+	r.txt = text(r, "GameFontHighlight"); r.txt:SetPoint("LEFT", 48, 0); r.txt:SetWordWrap(false)
+	r.txt:SetPoint("RIGHT", r.tag, "LEFT", -8, 0)
+	crows[i] = r
+	return r
+end
+
+-- a chain row's status mark: done (the client's green tick), current (our gold arrow, pointing right), still ahead
+-- (a white dot; "step N" beside it when the route has it), not in the route (a small dim dot)
+local DOT = "Interface\\AddOns\\NoobQuest\\Nav\\media\\Dot"
+local function setMark(t, kind)
+	t:SetTexCoord(0, 1, 0, 1); t:SetVertexColor(1, 1, 1, 1)
+	if kind == "done" then
+		t:SetTexture("Interface\\RaidFrame\\ReadyCheck-Ready"); t:SetSize(14, 14)
+	elseif kind == "current" then
+		t:SetTexture("Interface\\AddOns\\NoobQuest\\media\\Back"); t:SetSize(13, 13)
+		t:SetTexCoord(1, 0, 0, 1); t:SetVertexColor(C.accent[1], C.accent[2], C.accent[3], 1)
+	elseif kind == "ahead" then
+		t:SetTexture(DOT); t:SetSize(7, 7); t:SetVertexColor(0.85, 0.85, 0.85, 1)
+	else
+		t:SetTexture(DOT); t:SetSize(5, 5); t:SetVertexColor(0.35, 0.36, 0.38, 1)
+	end
+end
+
+-- quest -> its number in the full route (first step of it), from the list the route window shows
+local function routeNumbers()
+	local at = {}
+	for i, s in ipairs(UI.RouteList and UI.RouteList() or {}) do
+		if CHAIN_STEPS[s[1]] and not at[s[2]] then at[s[2]] = i end
+	end
+	return at
+end
+
+function UI.UpdateChain()
+	if not cpanel or not cpanel:IsShown() or not chainShown then return end
+	local ids = UI.Chain(chainShown) or { chainShown }
+	local done, log = NQ.state.completed or {}, NQ.state.log or {}
+	local at = routeNumbers()
+	local nDone, nRoute, nOut, cur = 0, 0, 0, 1
+	for i, id in ipairs(ids) do
+		local c = NQ.Chains[id] or {}
+		local r = chainRow(i)
+		local name = (NQ.Q[id] and NQ.Q[id][NQ.F.NAME]) or c[1] or ("Quest " .. id)
+		local color, mark, tag
+		local isCur = id == chainShown
+		if done[id] then
+			nDone = nDone + 1
+			color, mark, tag = "|cff8fbf8f", "done", "|cff6fd36fdone|r"
+		elseif isCur then
+			color, mark = "|cffffffff", "current"
+			tag = ACCENT_HEX .. "current" .. (at[id] and (" - step " .. at[id]) or "") .. "|r"
+		elseif at[id] then
+			color, mark = "|cffffffff", "ahead"
+			tag = (log[id] and "|cffffffffin your log|r  " or "") .. "|cffd8d8d8step " .. at[id] .. "|r"
+		elseif log[id] then
+			color, mark, tag = "|cffffffff", "ahead", "|cffffffffin your log|r"
+		else
+			color, mark, tag = "|cff8a8c90", "out", "|cff6a6c70not in route|r"
+			nOut = nOut + 1
+		end
+		if at[id] and not done[id] then nRoute = nRoute + 1 end
+		if isCur then cur = i end
+		r.num:SetText(i .. "."); r.num:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+		setMark(r.mark, mark); r.tag:SetText(tag)
+		r.txt:SetText(string.format("%s|Hquest:%d:%d|h[%s]|h|r", color, id, c[2] or -1, name))
+		r.bar:SetShown(isCur)
+		if isCur then r.bg:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.12)
+		elseif i % 2 == 0 then r.bg:SetColorTexture(1, 1, 1, 0.025)
+		else r.bg:SetColorTexture(0, 0, 0, 0) end
+		r:Show()
+	end
+	for i = #ids + 1, #crows do crows[i]:Hide() end
+	local first = NQ.Chains[ids[1]]
+	ctitle:SetText("|cffffffffQuest chain|r  |cff8a8c90" .. ((first and first[1]) or "") .. "|r")
+	csub:SetText(string.format("%d quests  -  %s%d done|r  -  %d more in the route  -  %d not in the route",
+		#ids, "|cff6fd36f", nDone, nRoute, nOut))
+	cscroll:SetContentHeight(#ids * CH_ROW + 4)
+	return ids, cur
+end
+
+local function buildChain()
+	cpanel = panel("NoobQuestChain", CH_W, CH_H)
+	if not restorePos(cpanel) then cpanel:SetPoint("CENTER", 280, 0) end
+	cpanel:SetFrameStrata("DIALOG"); cpanel:SetToplevel(true)
+	cpanel:Hide()
+	if UISpecialFrames then tinsert(UISpecialFrames, "NoobQuestChain") end   -- Escape closes it
+	local head = headerBand(cpanel, CH_HEAD, function() cpanel:Hide() end)
+	ctitle = text(head, "GameFontNormalLarge"); ctitle:SetPoint("TOPLEFT", CH_PAD, -6); ctitle:SetWidth(CH_W - 50)
+	ctitle:SetWordWrap(false)
+	csub = text(head, "GameFontHighlightSmall"); csub:SetPoint("TOPLEFT", CH_PAD, -26); csub:SetWidth(CH_W - 50)
+	csub:SetTextColor(C.dim[1], C.dim[2], C.dim[3]); csub:SetWordWrap(false)
+	cscroll, ccontent = scrollArea(cpanel, CH_HEAD + 6, 34, CH_VIEW, CH_PAD)
+	ccontent:SetWidth(CH_CONTENT_W)
+	-- legend along the bottom
+	local foot = footerBand(cpanel, 28)
+	local legend = text(foot, "GameFontHighlightSmall"); legend:SetPoint("LEFT", CH_PAD, 0)
+	legend:SetText("|cff6fd36fdone|r     " .. ACCENT_HEX .. "current|r     |cffd8d8d8step N|r = still ahead in the full route     "
+		.. "|cff6a6c70not in route|r")
+	legend:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	cpanel:SetScript("OnShow", function(self) self:Raise() end)
+end
+
+-- opens the chain window on a quest's chain, scrolled so that quest is in view
+function UI.ShowChain(id)
+	if not UI.Chain(id) then return end
+	if not cpanel then buildChain() end
+	chainShown = id
+	cpanel:Show()
+	local ids, cur = UI.UpdateChain()
+	cscroll.ScrollTo((cur - 1) * CH_ROW - (CH_VIEW - CH_ROW) / 2)
+	return ids, cur
+end
+
 -- ------------------------------------------------------------------ full route window
 -- Every step still ahead in the route being followed, numbered, grouped under the zone it happens in, the current
 -- step highlighted, level-up markers where the route expects the next level; quest names are links.
@@ -571,10 +800,12 @@ local R_VIEW = R_H - R_HEAD - SEARCH_H - 10
 local R_TXT_W = R_CONTENT_W - 44
 local lastSig, lastBuilt = nil, 0
 local rlist, rminutes, rdings, roff, rfirst = {}, nil, 0, 0, 1
+function UI.RouteList() return rlist end   -- (the chain window numbers its quests by it)
 local FRESH = 12                 -- lines refreshed in place between full rebuilds
 
 local function stepText(i, s)
 	local verb, rest = NQ.Guide.Parts(s)
+	rest = UI.WithChainMark(s, rest)
 	return verb and ((i == 1 and ACCENT_HEX or "|cffffffff") .. verb .. "|r " .. rest) or rest
 end
 
@@ -782,6 +1013,7 @@ function UI.UpdateRoute(force)
 			.. (cached and "guide route" or "live route")
 	end
 	applyFilter(false)   -- (the search stays on across route changes)
+	UI.UpdateChain()
 	return #list, minutes, dings
 end
 
