@@ -1,0 +1,41 @@
+{"q": 95326, "counts": {"item:268810": {"n": 1, "from": "objective", "read": "Ruzzgot's Shipment (1)"}}}
+{"q": 95424, "counts": {"kill:260968": {"n": 7, "from": "objective", "read": "Twilight Mauler slain (7)"}, "kill:261497": {"n": 7, "from": "objective", "read": "Twilight Firecaller slain (7)"}}}
+{"q": 95425, "counts": {"item:269257": {"n": 1, "from": "objective", "read": "Skullbasher (1)"}}, "note": "QuestieDB log text says Skullthumper, but the page's objective line and description name the item Skullbasher, which matches our key."}
+{"q": 95426, "counts": {"item:274975": {"n": 8, "from": "objective", "read": "Rog'mar Supply Crate (8)"}}, "note": "Log text calls them Horde Supply Shipment; the page objective line is Rog'mar Supply Crate (8), matching our key."}
+{"q": 95427, "counts": {"item:265750": {"n": 1, "from": "objective", "read": "Chogg's Head (1)"}, "item:265751": {"n": 1, "from": "objective", "read": "Zac's Head (1)"}}}
+{"q": 95432, "counts": {"kill:260995": {"n": 5, "from": "objective", "read": "Ogre Miners recruited (5)"}}, "note": "Recruit (talk to) 5 Ogre Miners. Page also shows internal lines \"[DNT] Kill Credit: Ogre Miner (1)\", \"Ogre Miner (1)\" and \" (1)\"; the real quest log objective is \"Ogre Miners recruited (5)\" (log text: Recruit 5 Ogre Miners). Comments: only some miners agree to join, others turn hostile."}
+{"q": 95433, "counts": {"item:269351": {"n": 1, "from": "objective", "read": "Executioner's Mace (1)"}}}
+{"q": 95561, "counts": {"item:271431": {"n": 6, "from": "objective", "read": "Fresh Apple (6)"}}}
+{"q": 95562, "counts": {"item:265750": {"n": 1, "from": "objective", "read": "Chogg's Head (1)"}, "item:265751": {"n": 1, "from": "objective", "read": "Zac's Head (1)"}}}
+{"q": 95601, "counts": {"kill:261711": {"n": 5, "from": "objective", "read": "Empowered Brute slain (5)"}, "kill:262169": {"n": 10, "from": "objective", "read": "Twilight Ritualist slain (10)"}}, "note": "Horde version needs 10 Ritualists; the Alliance quest 95643 with the same mobs needs only 5."}
+{"q": 95602, "counts": {"kill:262006": {"n": 5, "from": "objective", "read": "Twilight Ritual Circle destroyed (5)"}}}
+{"q": 95603, "counts": {"kill:262037": {"n": 5, "from": "objective", "read": "Roosting Duskbat slain (5)"}}}
+{"q": 95613, "counts": {"item:17028": {"n": 5, "from": "objective", "read": "Holy Candle (5)"}}}
+{"q": 95643, "counts": {"kill:261711": {"n": 5, "from": "objective", "read": "Empowered Brute slain (5)"}, "kill:262169": {"n": 5, "from": "objective", "read": "Twilight Ritualist slain (5)"}}, "note": "Alliance version needs 5 Ritualists (the Horde quest 95601 needs 10)."}
+{"q": 95882, "counts": {"item:268581": {"n": 1, "from": "objective", "read": "Scoutmaster's Eye (1)"}}}
+{"q": 95912, "counts": {"item:271425": {"n": 1, "from": "objective", "read": "Blademaster's Banner (1)"}}}
+{"q": 95913, "counts": {"item:271432": {"n": 3, "from": "objective", "read": "Coyote Pelt (3)"}}}
+{"q": 95934, "counts": {"item:271611": {"n": 1, "from": "objective", "read": "Cubic Draconia (1)"}}}
+{"q": 95935, "counts": {"item:271612": {"n": 1, "from": "objective", "read": "Head of Scaldaron (1)"}}}
+{"q": 95936, "counts": {"item:271613": {"n": 1, "from": "objective", "read": "Head of Scaldaron (1)"}}}
+{"q": 95943, "counts": {"item:271620": {"n": 1, "from": "objective", "read": "Foreman's Crate (1)"}}}
+{"q": 95951, "counts": {"item:271630": {"n": 20, "from": "objective", "read": "Makeshift Stickin' Spear (20)"}, "item:271629": {"n": 10, "from": "comment", "read": "Each wood bundle fletches into 2-3 Makeshift Spears, so you only need to loot upwards of 10 wood."}}, "note": "Wood Bundle is the in-between item (not a listed objective, no number on the page's objective lines): you loot bundles and fletch them into spears, so none need to be in bags at turn-in. Comment: each bundle makes 2-3 spears, so 7-10 bundles for the 20 spears; 10 is the most you need."}
+{"q": 95955, "counts": {"kill:259046": {"n": 10, "from": "objective", "read": "Freshwater Crocolisk impaled (10)"}}, "note": "Impale (throw the provided Makeshift Stickin' Spear at) crocolisks; no kill needed, and comments say the same croc can be impaled again after it resets. Map pin oddly lists Tan'jani as the requirement NPC."}
+{"q": 95975, "counts": {"item:271823": {"n": 20, "from": "objective", "read": "Wildflower (20)"}}}
+{"q": 95982, "counts": {"item:274971": {"n": 10, "from": "objective", "read": "Briny Seafood Stew (10)"}}}
+{"q": 95984, "counts": {"item:271778": {"n": 1, "from": "objective", "read": "Intact Tallstrider Beak (1)"}}, "note": "Very low drop rate per comments (players report from 10 up to 109 kills for the one beak)."}
+{"q": 95986, "counts": {"item:281052": {"n": 1, "from": "objective", "read": "Ombassa's Hide (1)"}}, "note": "Tallstrider Call (Provided) (1) is the summoning whistle, not one of our keys."}
+{"q": 95988, "counts": {"item:271650": {"n": 3, "from": "objective", "read": "Crawler Spittle (3)"}, "item:271657": {"n": 1, "from": "objective", "read": "Fresh Chum (1)"}, "item:271653": {"n": 1, "from": "objective", "read": "Goblin Degreaser (1)"}, "item:271654": {"n": 1, "from": "objective", "read": "Expired Poison (1)"}}, "note": "The 3 in the log text applies only to Crawler Spittle; the objective lines give Fresh Chum, Goblin Degreaser and Expired Poison 1 each (vendor items in Powderfuse Port)."}
+{"q": 95991, "counts": {"item:271828": {"n": 1, "from": "objective", "read": "Ghostmaw's Fang (1)"}}}
+{"q": 95992, "counts": {"item:271828": {"n": 1, "from": "objective", "read": "Ghostmaw's Fang (1)"}}}
+{"q": 96009, "counts": {"item:271877": {"n": 10, "from": "objective", "read": "Wood Bundle (10)"}}}
+{"q": 96015, "counts": {"kill:260995": {"n": 5, "from": "objective", "read": "Ogre Miner slain (5)"}, "kill:260996": {"n": 5, "from": "objective", "read": "Twilight Subjugator slain (5)"}}, "note": "Page also shows internal lines \"[DNT] Kill Credit: Ogre Miner (1)\", \"Ogre Miner (1)\" and \" (1)\"; the real objective is \"Ogre Miner slain (5)\" (log text: Defeat 5 Ogre Miners)."}
+{"q": 96026, "counts": {"item:3241": {"n": 10, "from": "objective", "read": "Heavy Weightstone (10)"}}}
+{"q": 96027, "counts": {"item:271892": {"n": 10, "from": "objective", "read": "Good Rock (10)"}}, "note": "Page data looks mixed up: log text says Kill 10 Plains Prowlers, but the page's objective line is Good Rock (10), which matches our key. No start/end NPC on the page; comment says the quest seems removed from the game."}
+{"q": 96028, "counts": {"kill:268831": {"n": 10, "from": "objective", "read": "Plains Prowler slain (10)"}}, "note": "Log text says Use 10 magic, but the objective line is Plains Prowler slain (10), matching our key. No start/end NPC on the page; comments say the quest seems removed/unavailable."}
+{"q": 96063, "counts": {"item:272004": {"n": 8, "from": "objective", "read": "Marsh Gas Vial (8)"}}}
+{"q": 96067, "counts": {"kill:263369": {"n": 1, "from": "objective", "read": "Fight G45-B4G in a stress test of Sleebo's engine. (1)"}}, "note": "One fight with Sleebo's robot G45-B4G (a friendly event NPC)."}
+{"q": 96081, "counts": {"item:4338": {"n": 20, "from": "objective", "read": "Mageweave Cloth (20)"}}}
+{"q": 96082, "counts": {"kill:263614": {"n": 3, "from": "objective", "read": "Wounded Soldier treated (3)"}}, "note": "Use the provided Makeshift Bandages on 3 Wounded Soldiers; one comment healed all 5 present but says only 3 are required."}
+{"q": 96084, "counts": {"item:281228": {"n": 1, "from": "objective", "read": "Filled Freshwater Phial (1)"}}, "note": "Fill the provided Empty Phial at the Freshwater Spout (comments: 62.0, 56.2)."}
+{"done": true, "quests": 40}

@@ -1,0 +1,40 @@
+{"q": 91736, "counts": {"item:4536": {"n": 4, "from": "objective", "read": "Shiny Red Apple (4)"}}, "note": "Objective line sits under the Progress text; comment agrees: 'Turn in 4 [item=4536]'."}
+{"q": 91738, "counts": {"item:247824": {"n": 1, "from": "objective", "read": "Thunder Applejack (1)"}}}
+{"q": 91743, "counts": {"item:247839": {"n": 8, "from": "objective", "read": "Stolen Book (8)"}}}
+{"q": 91751, "counts": {"item:247877": {"n": 7, "from": "objective", "read": "Rough Wolf Pelt (7)"}}, "note": "Skinners only (comment)."}
+{"q": 91752, "counts": {"item:247886": {"n": 1, "from": "objective", "read": "Sack of \"Picture\" Books (1)"}}}
+{"q": 91753, "counts": {"item:247884": {"n": 3, "from": "objective", "read": "Luminous Residue (3)"}, "item:247883": {"n": 3, "from": "text", "read": "wants you to collect 3 Luminous Residue."}}, "note": "Crude Wax Effigy is the in-between item: effigies from Kobold Geomancers are disenchanted into Luminous Residue (quest text: 'Luminous Residue can be obtained by disenchanting Crude Wax Effigies'; comments agree). The page gives no effigy count or residue yield per effigy, so the effigy count uses the 3 Luminous Residue needed; effigies are not kept at turn-in. Enchanters only."}
+{"q": 91772, "counts": {"object:563442": {"n": 6, "from": "objective", "read": "Followed Kobold Tracks (6)"}}, "note": "Page also lists 'Kobold Tracking Kit (Provided) (1)', not one of our keys. Comment confirms clicking 6 kobold tracks."}
+{"q": 91775, "counts": {"item:248002": {"n": 1, "from": "objective", "read": "Picture Book: Fun with Elementals (1)"}, "item:248001": {"n": 6, "from": "objective", "read": "Lost Book (6)"}}, "note": "Book Bag (1) is a provided item, not one of our keys."}
+{"q": 91777, "counts": {"item:248003": {"n": 1, "from": "objective", "read": "Geomancy for Curious Young Wizards (1)"}, "item:248004": {"n": 1, "from": "objective", "read": "Arcane Explainer: Magical Stuff in Simple Words (1)"}}, "note": "Map pins give Mother Fang and Geosculptor Yip (Jasperlode Mine) as the sources, not Kobold Geomancer; a comment says one book drops from Mother Fang, not the Geomancers. Our drop source looks wrong; counts are 1 each."}
+{"q": 97045, "counts": {"kill:267678": {"n": 1, "from": "objective", "read": "Pinto Horse (1)"}, "kill:267674": {"n": 1, "from": "objective", "read": "Brown Horse (1)"}, "kill:267677": {"n": 1, "from": "objective", "read": "Chestnut Mare (1)"}}, "note": "Friendly horses you inspect, not kill. Our 'Pinto' (npc 267678) is the page's 'Pinto Horse (1)'."}
+{"q": 97170, "counts": {"kill:4732": {"n": 1, "from": "objective", "read": "Learn: Apprentice Riding (1)"}}, "note": "Randal Hunter is the riding trainer: the objective is learning Apprentice Riding from him once, not killing him."}
+{"q": 99127, "counts": {"item:286205": {"n": 7, "from": "objective", "read": "Half-Eaten Fish (7)"}}}
+{"q": 99128, "counts": {"kill:285": {"n": 7, "from": "objective", "read": "Murloc slain (7)"}, "kill:735": {"n": 4, "from": "objective", "read": "Murloc Streamrunner slain (4)"}}}
+{"q": 99130, "counts": {"item:286215": {"n": 6, "from": "objective", "read": "Vial of Animal Blood (6)"}, "item:286214": {"n": 18, "from": "objective", "read": "Duskweed Petal (18)"}}}
+{"q": 99143, "counts": {"item:286209": {"n": 6, "from": "objective", "read": "Shiny Junk (6)"}}}
+{"q": 99206, "counts": {"kill:4732": {"n": 1, "from": "objective", "read": "Learn: Journeyman Riding (1)"}}, "note": "Randal Hunter is the riding trainer: the objective is learning Journeyman Riding from him once, not killing him."}
+{"q": 99213, "counts": {"kill:276785": {"n": 1, "from": "objective", "read": "Swift Brown Steed (1)"}, "kill:276786": {"n": 1, "from": "objective", "read": "Swift Palomino (1)"}, "kill:276787": {"n": 1, "from": "objective", "read": "Swift White Steed (1)"}}, "note": "Friendly armored horses you inspect, not kill."}
+{"q": 95646, "counts": {"item:270180": {"n": 1, "from": "objective", "read": "Horrible Rootcore (1)"}}}
+{"q": 95664, "counts": {"item:270866": {"n": 1, "from": "objective", "read": "Titan Relic (1)"}}}
+{"q": 95682, "counts": {"kill:275045": {"n": 2, "from": "objective", "read": "Dragonmaw Saboteur slain (2)"}, "kill:275044": {"n": 4, "from": "objective", "read": "Dragonmaw Warder slain (4)"}, "item:284844": {"n": 1, "from": "objective", "read": "Dragonmaw Dispatch (1)"}}}
+{"q": 95697, "counts": {"item:271100": {"n": 4, "from": "objective", "read": "Thicket Raptor Meat (4)"}}}
+{"q": 95810, "counts": {"item:270865": {"n": 1, "from": "objective", "read": "Titan Relic (1)"}}}
+{"q": 98815, "counts": {"item:284845": {"n": 4, "from": "objective", "read": "Thicket Raptor Hide (4)"}}}
+{"q": 939, "counts": {"item:11674": {"n": 5, "from": "objective", "read": "Jadefire Felbind (5)"}}, "note": "Page also lists 'Flute of Xavaric (Provided) (1)', not one of our keys."}
+{"q": 4101, "counts": {"item:11503": {"n": 15, "from": "objective", "read": "Blood Amber (15)"}}}
+{"q": 4102, "counts": {"item:11503": {"n": 15, "from": "objective", "read": "Blood Amber (15)"}}}
+{"q": 4103, "counts": {"item:11515": {"n": 6, "from": "objective", "read": "Corrupted Soul Shard (6)"}}, "note": "Repeatable; needs a Cenarion Beacon in bags to loot the shards (comment)."}
+{"q": 4104, "counts": {"item:11513": {"n": 4, "from": "objective", "read": "Tainted Vitriol (4)"}}, "note": "Repeatable; miners only (comment)."}
+{"q": 4105, "counts": {"item:11514": {"n": 4, "from": "objective", "read": "Fel Creep (4)"}}, "note": "Repeatable; herbalists only (comment)."}
+{"q": 4106, "counts": {"item:11512": {"n": 5, "from": "objective", "read": "Patch of Tainted Skin (5)"}}, "note": "Repeatable; skinners only (comment)."}
+{"q": 4107, "counts": {"item:11174": {"n": 1, "from": "objective", "read": "Lesser Nether Essence (1)"}}, "note": "Repeatable; enchanters only (comments). Progress text: 'I just need a single lesser nether essence'."}
+{"q": 4108, "counts": {"item:11515": {"n": 6, "from": "objective", "read": "Corrupted Soul Shard (6)"}}, "note": "Repeatable; needs a Cenarion Beacon in bags to loot the shards."}
+{"q": 4109, "counts": {"item:11513": {"n": 4, "from": "objective", "read": "Tainted Vitriol (4)"}}, "note": "Repeatable."}
+{"q": 4110, "counts": {"item:11514": {"n": 4, "from": "objective", "read": "Fel Creep (4)"}}, "note": "Repeatable."}
+{"q": 4111, "counts": {"item:11512": {"n": 5, "from": "objective", "read": "Patch of Tainted Skin (5)"}}, "note": "Repeatable."}
+{"q": 4112, "counts": {"item:11174": {"n": 1, "from": "objective", "read": "Lesser Nether Essence (1)"}}, "note": "Repeatable. Progress text: 'I just need a single lesser nether essence'."}
+{"q": 4421, "counts": {"kill:7109": {"n": 11, "from": "objective", "read": "Jadefire Felsworn slain (11)"}, "kill:7110": {"n": 9, "from": "objective", "read": "Jadefire Shadowstalker slain (9)"}, "kill:7106": {"n": 9, "from": "objective", "read": "Jadefire Rogue slain (9)"}, "kill:9454": {"n": 1, "from": "objective", "read": "Xavathras slain (1)"}}}
+{"q": 4441, "counts": {"item:5646": {"n": 1, "from": "objective", "read": "Vial of Blessed Water (1)"}}, "note": "Page also lists provided item 'Eridan's Vial (1)', not one of our keys."}
+{"q": 4505, "counts": {"item:12567": {"n": 1, "from": "objective", "read": "Filled Flasket (1)"}}, "note": "Page also lists provided item 'Hardened Flasket (1)', not one of our keys."}
+{"done": true, "quests": 39}

@@ -1,0 +1,41 @@
+{"q": 92741, "counts": {"item:254378": {"n": 8, "from": "objective", "read": "Shriekling Talons (8)"}}}
+{"q": 92834, "counts": {"item:255658": {"n": 10, "from": "objective", "read": "Al'Aketh Windstone Charm (10)"}}}
+{"q": 92840, "counts": {"object:697118": {"n": 6, "from": "objective", "read": "Gather Data on Elemental Currents (6)"}}, "note": "Data is gathered by using the provided Index Esoteria on the Windstone Formations; the 'Index Esoteria (Provided) (1)' line is the quest-given tool, not our key."}
+{"q": 92849, "counts": {"kill:253002": {"n": 1, "from": "objective", "read": "Find Fillion Flamebreeze (1)"}, "object:581820": {"n": 1, "from": "objective", "read": "Carry Fillion Flamebreeze to safety while avoiding enemies (1)"}}, "note": "Fillion (npc 253002) is found in the cave, not killed; you carry him out and put him on his bedroll (comment: /way 52.05, 69.37), which is the Dusty Bedroll object."}
+{"q": 92850, "counts": {"item:257107": {"n": 1, "from": "objective", "read": "Shriekling Matriarch's Head (1)"}}}
+{"q": 92947, "counts": {"kill:252762": {"n": 7, "from": "objective", "read": "Al'Aketh Guardian slain (7)"}, "kill:252763": {"n": 7, "from": "objective", "read": "Al'Aketh Spiritcaller slain (7)"}, "kill:252765": {"n": 7, "from": "objective", "read": "Al'Aketh Blademaster slain (7)"}, "kill:253576": {"n": 1, "from": "objective", "read": "Report to Hyusaa Quickbreeze (1)"}}, "note": "Hyusaa Quickbreeze is friendly: report to her (talk), not a kill."}
+{"q": 93065, "counts": {"kill:253844": {"n": 1, "from": "objective", "read": "Find Valennia on the Road (1)"}}, "note": "Friendly NPC: find and speak with Valennia Stormfist on the road."}
+{"q": 93159, "counts": {"kill:251684": {"n": 1, "from": "objective", "read": "Learn more about the Strange Hermit (1)"}}, "note": "Friendly NPC: talk to the Strange Hermit."}
+{"q": 93160, "counts": {"item:257128": {"n": 8, "from": "objective", "read": "Zephyrseed (8)"}}, "note": "Quest text calls them '8 Shadowgale Acorns'; the objective item is Zephyrseed (8)."}
+{"q": 93165, "counts": {"item:258771": {"n": 5, "from": "objective", "read": "Al'Aketh Cultist's Ear (5)"}}, "note": "Quest text also says 'Collect 5'. Early comments (Sept 2026: 'It took 43 to get all 10', 'stuck on 9/10') and a 2026-11-03 comment on quest 93459 ('first 10 ears for the non-repeatable quest') suggest it once needed 10; the page and the latest comment (2026-11-08: 'getting 5 ears should be a lot faster') say 5."}
+{"q": 93172, "counts": {"kill:251676": {"n": 10, "from": "objective", "read": "Wind Hollow freed (10)"}}}
+{"q": 93317, "counts": {"item:257941": {"n": 6, "from": "objective", "read": "Windsong Crawler Meat (6)"}}}
+{"q": 93318, "counts": {"item:257942": {"n": 1, "from": "objective", "read": "Vulgara's Head (1)"}}}
+{"q": 93319, "counts": {"item:257945": {"n": 10, "from": "objective", "read": "Pilfered Windstone (10)"}}}
+{"q": 93459, "counts": {"item:258771": {"n": 5, "from": "objective", "read": "Al'Aketh Cultist's Ear (5)"}}, "note": "Repeatable. The quest text says 'Collect 10 Al'Aketh Cultist's Ears' but the objective line says 5, and comments confirm 5 ears per turn-in ('I only got 200 rep for turning in 5 ears', 'repetition for an additional 5 ears')."}
+{"q": 93461, "counts": {"kill:251903": {"n": 1, "from": "objective", "read": "Speak with Rathiril Sunlance (1)"}, "kill:254089": {"n": 1, "from": "objective", "read": "Speak with the Innkeeper (1)"}}, "note": "Both friendly, talk only. Coriella Calmbreeze is the innkeeper ('she runs the local inn')."}
+{"q": 93552, "counts": {"item:258772": {"n": 15, "from": "objective", "read": "Windstone Cluster (15)"}}}
+{"q": 93736, "counts": {"item:262357": {"n": 10, "from": "objective", "read": "Wind Hollow Essence (10)"}}}
+{"q": 93737, "counts": {"kill:256083": {"n": 1, "from": "objective", "read": "Listen to what Riaani Nightwind has to say (1)"}, "item:260881": {"n": 1, "from": "objective", "read": "Crystallized Lightning (1)"}, "item:260883": {"n": 1, "from": "objective", "read": "Enchanted Gyrozephyr (1)"}, "item:260880": {"n": 1, "from": "objective", "read": "Air Construct Core (1)"}}, "note": "Riaani Nightwind is friendly: listen to him (talk), not a kill."}
+{"q": 93740, "counts": {"item:255658": {"n": 10, "from": "objective", "read": "Al'Aketh Windstone Charm (10)"}}}
+{"q": 93746, "counts": {"kill:256247": {"n": 1, "from": "objective", "read": "Confront Belathaan Brightwish (1)"}}}
+{"q": 93836, "counts": {"kill:252476": {"n": 1, "from": "objective", "read": "Speak with Talaanis Shadowsong (1)"}}}
+{"q": 93926, "counts": {"kill:252155": {"n": 1, "from": "objective", "read": "Check in on the Western Watchtower in the Shen'dar Highlands (1)"}}, "note": "Peacekeeper Vaaniel is a corpse you interact with (comment), not a kill."}
+{"q": 93927, "counts": {"kill:256966": {"n": 1, "from": "objective", "read": "Skypriest Aanders slain (1)"}, "item:254871": {"n": 1, "from": "objective", "read": "Bloody Note (1)"}, "item:263415": {"n": 1, "from": "objective", "read": "Raani's Lucky Feather (1)"}, "item:263418": {"n": 1, "from": "objective", "read": "Shadowsong Family Signet (1)"}}}
+{"q": 93949, "counts": {"kill:251727": {"n": 8, "from": "objective", "read": "Enchanted Skyhopper Exterminated (8)"}}, "note": "Only the enchanted Skyhoppers (id 251727 per a comment) count, not the common 251314; they look identical, so kill Skyhoppers until 8 are credited."}
+{"q": 93951, "counts": {"item:263493": {"n": 8, "from": "objective", "read": "Hippogryph Down (8)"}}}
+{"q": 94369, "counts": {"kill:252476": {"n": 1, "from": "objective", "read": "Speak with Talaanis Shadowsong (1)"}}}
+{"q": 94411, "counts": {"kill:257521": {"n": 6, "from": "objective", "read": "High Order Apprentice defeated (6)"}}}
+{"q": 94413, "counts": {"kill:257532": {"n": 6, "from": "objective", "read": "Windshaper Novice Seer defeated (6)"}}}
+{"q": 94414, "counts": {"kill:257554": {"n": 1, "from": "objective", "read": "View the Anchor Pylon (1)"}}, "note": "Friendly NPC: speak with Halaan Hawk-Eye and borrow his gift to view the pylon."}
+{"q": 94485, "counts": {"item:265105": {"n": 8, "from": "objective", "read": "Lady's Tear Moss (8)"}}}
+{"q": 94486, "counts": {"item:265140": {"n": 20, "from": "objective", "read": "Pristine Shriekling Feather (20)"}}}
+{"q": 94487, "counts": {"item:265141": {"n": 10, "from": "objective", "read": "Bloody Heirloom (10)"}}}
+{"q": 94488, "counts": {"item:265475": {"n": 1, "from": "objective", "read": "Commander Haalien's Severed Head (1)"}}}
+{"q": 94489, "counts": {"kill:258130": {"n": 1, "from": "objective", "read": "Find Jorel Windsinger (1)"}, "killcredit:258134": {"n": 7, "from": "objective", "read": "Injured Druids healed (7)"}}, "note": "killcredit:258134 is the shared heal credit: 'Injured Druids healed (7)' and the text 'heal 7 druids' (comments: 7/7). Our credit list names 6 druids; the 7th, Baeo Sharpstrike (npc 258289), is in the map pins and the page's per-druid lines. The per-druid '(1)' and '... slain (1)' lines look like hidden sub-objectives. Jorel is found, not killed."}
+{"q": 94568, "counts": {"kill:252476": {"n": 1, "from": "objective", "read": "Learn what you can from the crystal (1)"}}, "note": "Friendly NPC, talk only. Comment: 'talk to Talaanis again for a new dialog' to learn about the crystal. The other line, 'Observe the conversation (1)', is mapped to High Priestess Lorthuna (npc 264712); both lines are 1."}
+{"q": 94896, "counts": {"item:266433": {"n": 8, "from": "objective", "read": "Abandoned Belongings (8)"}}}
+{"q": 94897, "counts": {"item:266434": {"n": 1, "from": "objective", "read": "Resaan's Heirloom (1)"}}, "note": "Looted from Resaan Nimbuswalker's corpse (comments)."}
+{"q": 96996, "counts": {"kill:267304": {"n": 1, "from": "objective", "read": "Empyrean Galestrider (1)"}, "kill:267305": {"n": 1, "from": "objective", "read": "Stormy Galestrider (1)"}, "kill:267306": {"n": 1, "from": "objective", "read": "Umber Galestrider (1)"}}, "note": "Friendly mounts: inspect (click) each galestrider once, not a kill (comment: 'Click on each bird')."}
+{"q": 97029, "counts": {"item:264501": {"n": 1, "from": "objective", "read": "Ancient Skyborne Blade (1)"}}}
+{"done": true, "quests": 40}

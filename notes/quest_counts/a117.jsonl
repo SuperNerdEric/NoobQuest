@@ -1,0 +1,7 @@
+{"q": 434, "counts": {"kill:1754": {"n": 1, "from": "objective", "read": "Lord Gregor Lescovar slain (1)"}, "kill:1755": {"n": 1, "from": "objective", "read": "Marzon the Silent Blade slain (1)"}}, "note": "Page also lists a third objective 'Overhear Lescovar and Marzon's Conversation (1)' that is not one of our keys. Forever comments (2026): the two can be killed in separate runs of the event without abandoning; count unchanged."}
+{"q": 540, "counts": {"item:3658": {"n": 5, "from": "objective", "read": "Recovered Tome (5)"}, "item:3659": {"n": 1, "from": "objective", "read": "Worn Leather Book (1)"}}, "note": "Bare '5' before the Recovered Tome line is the icon number; quest text agrees: 'Bring 5 Recovered Tomes and the Worn Leather Book'."}
+{"q": 543, "counts": {"item:3684": {"n": 1, "from": "objective", "read": "Perenolde Tiara (1)"}}}
+{"q": 579, "counts": {"item:3898": {"n": 1, "from": "objective", "read": "Library Scrip (1)"}}, "note": "Page has no quest log text; the objective line sits right after the Progress text ('You bring me a library scrip, and I can give you a copy...'). The scrip itself comes from another quest (comments: The Stones of the Tides, Booty Bay)."}
+{"q": 1244, "counts": {"item:5947": {"n": 1, "from": "objective", "read": "Defias Docket (1)"}}}
+{"q": 1249, "counts": {"kill:4962": {"n": 1, "from": "objective", "read": "Defeat Tapoke Jahn (1)"}}, "note": "Tapoke Jahn is subdued, not killed: comments say he gives up at about 20-30% health, which gives the one credit."}
+{"done": true, "quests": 6}

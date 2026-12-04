@@ -1,0 +1,14 @@
+{"q": 1032, "counts": {"item:5481": {"n": 16, "from": "objective", "read": "Satyr Horns (16)"}}, "note": "Quest text agrees: \"Bring 16 Satyr Horns to Illiyana\"; comments (\"16 Horns needed\", \"35 kills to get all 16 horns\") confirm 16."}
+{"q": 1033, "counts": {"item:5493": {"n": 1, "from": "objective", "read": "Elune's Tear (1)"}}}
+{"q": 1034, "counts": {"item:5494": {"n": 5, "from": "objective", "read": "Handful of Stardust (5)"}}, "note": "Quest text agrees: \"Bring 5 Handfuls of Stardust\"; the bare 5 above the line is the icon number."}
+{"q": 1035, "counts": {"item:5508": {"n": 1, "from": "objective", "read": "Fallen Moonstone (1)"}}}
+{"q": 1038, "counts": {"item:5520": {"n": 1, "from": "objective", "read": "Velinde's Journal (1)"}}, "note": "Page also lists Velinde's Key (Provided) (1), returned with the journal at turn-in; the key is not one of our listed keys."}
+{"q": 1043, "counts": {"object:19030": {"n": 1, "from": "objective", "read": "Find evidence of the Scythe of Elune (1)"}}, "note": "Object 19030 is the Mound of Dirt at the back of Roland's Doom (map pin: requirement object 19030 \"Mound of Dirt\"); one click completes it (comment: \"Object 1/1\")."}
+{"q": 1045, "counts": {"kill:3932": {"n": 4, "from": "objective", "read": "Bloodtooth Guard slain (4)"}, "item:5388": {"n": 1, "from": "objective", "read": "Ran Bloodtooth's Skull (1)"}}, "note": "Two separate objective lines, one per key. Provided item Dartol's Rod of Transformation (1) is not one of our keys on this quest."}
+{"q": 1046, "counts": {"item:5462": {"n": 1, "from": "objective", "read": "Dartol's Rod of Transformation (1)"}}, "note": "Page also lists Ran Bloodtooth's Skull (Provided) (1), not one of our keys. A 2026-10-03 comment says \"You get to keep the rod now!\" (rewards include a Replica Dartol's Rod of Transformation); the turn-in still needs 1 rod."}
+{"q": 1054, "counts": {"item:5544": {"n": 1, "from": "objective", "read": "Dal Bloodclaw's Skull (1)"}}}
+{"q": 1134, "counts": {"item:5808": {"n": 12, "from": "objective", "read": "Pridewing Venom Sac (12)"}}, "note": "Quest text agrees: \"Bring 12 Pridewing Venom Sacs\". Low drop rate per comments, but the count is 12."}
+{"q": 6441, "counts": {"item:5481": {"n": 16, "from": "objective", "read": "Satyr Horns (16)"}}, "note": "Horde quest, read on its own page: \"Collect 16 Satyr Horns for Pixel\". A 2006 comment's \"3 sets of 16\" is for a 3-person group, not a different count."}
+{"q": 6442, "counts": {"item:5490": {"n": 20, "from": "objective", "read": "Wrathtail Head (20)"}}, "note": "Description agrees: \"Return to me with 20 of their heads!\""}
+{"q": 6462, "counts": {"item:16602": {"n": 8, "from": "objective", "read": "Troll Charm (8)"}}, "note": "Quest text agrees: \"Bring 8 Troll Charms to Mitsuwa\"."}
+{"done": true, "quests": 13}

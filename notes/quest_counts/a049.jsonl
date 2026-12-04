@@ -1,0 +1,26 @@
+{"q": 6561, "counts": {"item:5881": {"n": 1, "from": "objective", "read": "Head of Kelris (1)"}}}
+{"q": 6563, "counts": {"item:16784": {"n": 20, "from": "objective", "read": "Sapphire of Aku'Mai (20)"}}}
+{"q": 6565, "counts": {"kill:12902": {"n": 1, "from": "objective", "read": "Lorgus Jett slain (1)"}}}
+{"q": 6921, "counts": {"item:16762": {"n": 1, "from": "objective", "read": "Fathom Core (1)"}}}
+{"q": 92065, "counts": {"item:249692": {"n": 1, "from": "objective", "read": "Head of Varrox Bleakhoof (1)"}}}
+{"q": 92066, "counts": {"item:249694": {"n": 1, "from": "objective", "read": "Totem of Ursoc (1)"}, "item:249693": {"n": 1, "from": "objective", "read": "Totem of Ursol (1)"}}}
+{"q": 92069, "counts": {"item:249697": {"n": 1, "from": "objective", "read": "Claws of the Great Bear (1)"}, "item:249696": {"n": 1, "from": "objective", "read": "Tusks of the Unbroken (1)"}}}
+{"q": 92070, "counts": {"item:249698": {"n": 1, "from": "objective", "read": "Feathered Charm Necklace (1)"}}, "note": "Item-started quest (no start NPC): the one necklace that starts it is what you hand to Unele."}
+{"q": 92343, "counts": {"item:250773": {"n": 10, "from": "objective", "read": "Nordrassil Root Cap (10)"}}}
+{"q": 92344, "counts": {"item:250773": {"n": 10, "from": "objective", "read": "Nordrassil Root Cap (10)"}}}
+{"q": 96246, "counts": {"item:273050": {"n": 5, "from": "objective", "read": "Blackmaw Pouch (5)"}}, "note": "Repeatable version of 97327; the page has no quest text and its objective line sits after the Progress text. Comment on 97327: 100 rep per 5 pouches."}
+{"q": 97173, "counts": {"item:276893": {"n": 1, "from": "objective", "read": "Blackmaw Ritual Totem (1)"}}}
+{"q": 97198, "counts": {"item:276893": {"n": 1, "from": "objective", "read": "Blackmaw Ritual Totem (1)"}}}
+{"q": 97327, "counts": {"item:273050": {"n": 5, "from": "objective", "read": "Blackmaw Pouch (5)"}}}
+{"q": 3802, "counts": {"item:10999": {"n": 1, "from": "objective", "read": "Ironfel (1)"}}}
+{"q": 3907, "counts": {"kill:9017": {"n": 1, "from": "objective", "read": "Lord Incendius slain (1)"}, "item:11126": {"n": 1, "from": "objective", "read": "Tablet of Kurniya (1)"}}}
+{"q": 3982, "counts": {"kill:9020": {"n": 1, "from": "objective", "read": "Survive the Onslaught (1)"}}, "note": "Gor'shak is the friendly NPC you defend (quest text: \"Defend Gor'shak.\"); the page's only objective is the event \"Survive the Onslaught (1)\", which is our kill:9020 key."}
+{"q": 4001, "counts": {"kill:9021": {"n": 1, "from": "objective", "read": "Information Gathered from Kharan (1)"}}, "note": "Kharan is a friendly prisoner you speak with (listen to his story); one credit."}
+{"q": 4003, "counts": {"kill:9019": {"n": 1, "from": "objective", "read": "Emperor Dagran Thaurissan slain (1)"}}}
+{"q": 4024, "counts": {"item:11230": {"n": 1, "from": "objective", "read": "Encased Fiery Essence (1)"}}, "note": "\"Altered Black Dragonflight Molt (1)\" is the provided item you use on Bael'Gar's remains, not one of our keys. Forever comments: only one Encased Fiery Essence drops per kill, so in a group only one player gets it."}
+{"q": 4063, "counts": {"item:11268": {"n": 1, "from": "objective", "read": "Head of Argelmach (1)"}, "item:11269": {"n": 10, "from": "objective", "read": "Intact Elemental Core (10)"}}, "note": "Quest text agrees: \"collect 10 Intact Elemental Cores\". Two comments (one a -3 voted 2026 comment) say War Reavers / rock elementals outside the dungeon also drop them; unverified."}
+{"q": 4081, "counts": {"kill:8891": {"n": 15, "from": "objective", "read": "Anvilrage Guardsman slain (15)"}, "kill:8890": {"n": 10, "from": "objective", "read": "Anvilrage Warden slain (10)"}, "kill:8892": {"n": 5, "from": "objective", "read": "Anvilrage Footman slain (5)"}}}
+{"q": 4082, "counts": {"kill:8894": {"n": 10, "from": "objective", "read": "Anvilrage Medic slain (10)"}, "kill:8893": {"n": 10, "from": "objective", "read": "Anvilrage Soldier slain (10)"}, "kill:8895": {"n": 10, "from": "objective", "read": "Anvilrage Officer slain (10)"}}}
+{"q": 4083, "counts": {"item:7910": {"n": 2, "from": "objective", "read": "Star Ruby (2)"}, "item:3577": {"n": 20, "from": "objective", "read": "Gold Bar (20)"}, "item:6037": {"n": 10, "from": "objective", "read": "Truesilver Bar (10)"}}, "note": "Page has no quest text; the objective lines sit after the Progress text. A comment quoting wowwiki agrees: 20 Gold bars, 10 Truesilver bars and 2 Star Rubies (Smelt Dark Iron quest, needs 230 mining)."}
+{"q": 4121, "counts": {"item:11286": {"n": 1, "from": "objective", "read": "Thorium Shackles (1)"}}, "note": "The page also lists \"Prisoner Transport (1)\" (the escort itself), which is not one of our keys. Forever comments: the escort can fail from phasing at Blackrock Mountain."}
+{"done": true, "quests": 25}
