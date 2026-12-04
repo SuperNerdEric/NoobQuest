@@ -883,7 +883,7 @@ local SECTIONS = {
 		{ "minVsGrind", "Minimum quest value", "Skip quests paying under this share of grinding XP per minute.", 0, 100, 5, function(v) return v .. "%" end },
 		{ "repMaxMin", "Longest reputation grind", "Skip quests whose reputation objective takes longer than this.", 0, 600, 15, function(v) return v == 0 and "None" or v < 60 and v .. " min" or string.format("%g h", v / 60) end },
 		{ "loosen", "Loosen rules before grinding", "Widen the level band and radius before falling back to grinding." },
-		{ "setHearth", "Set your hearthstone", "Bind at the inn the route keeps returning to." },
+		{ "setHearth", "Route hearthstone changes", "Re-bind at inns the route keeps returning to, so hearthing saves travel." },
 		{ "useCached", "Follow the precomputed route", "Use the built-in route while it fits; re-route otherwise." },
 		{ "skippedQuests", "Skipped quests", "Quests skipped on this character are never planned. Un-skip them here.",
 			page = "skipped", button = "Manage", summary = function()
