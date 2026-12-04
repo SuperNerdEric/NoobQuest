@@ -773,6 +773,9 @@ local function buildRoute()
 	rpanel = panel("NoobQuestRoute", R_W, R_H)
 	if not restorePos(rpanel) then rpanel:SetPoint("CENTER") end
 	rpanel:SetFrameStrata("DIALOG")
+	-- the route and settings windows share the DIALOG strata: toplevel lifts the one shown or clicked, children
+	-- and all, fully above the other (else their child frame levels interleave)
+	rpanel:SetToplevel(true)
 	rpanel:Hide()   -- new frames start shown; the toggle shows it
 	if UISpecialFrames then tinsert(UISpecialFrames, "NoobQuestRoute") end   -- Escape closes it
 	local head = headerBand(rpanel, R_HEAD, function() rpanel:Hide() end)
@@ -789,7 +792,7 @@ local function buildRoute()
 	rscroll, rcontent = scrollArea(rpanel, R_HEAD + SEARCH_H + 1, 8, R_VIEW, R_PAD)
 	rcontent:SetWidth(R_CONTENT_W)
 	rscroll.OnScrolled = function(v) roff = v; renderRoute() end
-	rpanel:SetScript("OnShow", function() UI.UpdateRoute(true) end)
+	rpanel:SetScript("OnShow", function() rpanel:Raise(); UI.UpdateRoute(true) end)
 end
 
 -- (for the offline test) row frames in use, lines in the list and the first line in view, after scrolling to off
@@ -1234,6 +1237,7 @@ local function buildSettings()
 	flatBackdrop(settings, C.bg, C.border)
 	settings:SetMovable(true); settings:EnableMouse(true); settings:SetClampedToScreen(true)
 	settings:SetFrameStrata("DIALOG")
+	settings:SetToplevel(true)   -- (see buildRoute)
 	if not restorePos(settings) then settings:SetPoint("CENTER") end
 	settings:Hide()   -- new frames start shown; the toggle shows it
 	-- Escape closes it (openPage keeps it in UISpecialFrames on the main page); on a drill-down page Escape hides
@@ -1275,7 +1279,7 @@ local function buildSettings()
 
 	openPage("main")
 	-- reopened: back on the main page; values may have changed (slash commands, other characters)
-	settings:SetScript("OnShow", function() openPage("main"); refreshSettings() end)
+	settings:SetScript("OnShow", function() settings:Raise(); openPage("main"); refreshSettings() end)
 	settings:SetScript("OnHide", function() escBack:Hide(); leavePage(); if sbox then sbox:ClearFocus() end end)
 	settings:SetScript("OnMouseDown", function() if sbox then sbox:ClearFocus() end end)   -- a click elsewhere leaves the search box
 	refreshSettings()
