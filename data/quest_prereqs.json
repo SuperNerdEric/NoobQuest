@@ -1,9 +1,11 @@
 {
-  "_about": "Hand-checked quest prerequisites QuestieDB lacks, merged by tools/build_questdb.py over Questie's own fixes (both factions). Key: quest id. preQuestSingle: quests that must be turned in first (any one of them). Cite the source; a later QuestieDB update that adds the same link makes the entry redundant, not wrong.",
+  "_about": "Hand-checked quest prerequisites and breadcrumb links QuestieDB lacks, merged by tools/build_questdb.py over Questie's own fixes (both factions). Key: quest id. preQuestSingle: quests that must be turned in first (any one of them). breadcrumbForQuestId: the quest this one is a breadcrumb for (once that is in the log or done, the game no longer offers this one); breadcrumbs: the reverse link on the target. Cite the source; a later QuestieDB update that adds the same link makes the entry redundant, not wrong.",
   "86804": {"name": "An Unlikely Source", "preQuestSingle": [86799], "source": "Wowhead Forever series (Azshara, Elder Bramblesnap): Encroaching Corruption > An Unlikely Source > Toil and Trouble > Felfire Burn, Cauldron Bubble > Running Firewater > Transmuted Tincture > Potential Panacea; in game the Legashi Cauldron did not offer Running Firewater early"},
   "86925": {"name": "Toil and Trouble", "preQuestSingle": [86804], "source": "same series"},
   "86926": {"name": "Felfire Burn, Cauldron Bubble", "preQuestSingle": [86925], "source": "same series"},
   "86927": {"name": "Running Firewater", "preQuestSingle": [86926], "source": "same series"},
   "86812": {"name": "Transmuted Tincture", "preQuestSingle": [86927], "source": "same series"},
-  "86813": {"name": "Potential Panacea", "preQuestSingle": [86812], "source": "same series"}
+  "86813": {"name": "Potential Panacea", "preQuestSingle": [86812], "source": "same series"},
+  "95737": {"name": "Seeking Caitlin", "breadcrumbForQuestId": 95647, "source": "Wowhead Forever comments on Seeking Caitlin: breadcrumb for Lost in the Thicket Things; Llana stops offering it once that quest is taken; Questie in game: 'Follow up quest active or completed'"},
+  "95647": {"name": "Lost in the Thicket Things", "breadcrumbs": [95737], "source": "same"}
 }
