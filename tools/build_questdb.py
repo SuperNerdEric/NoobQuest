@@ -288,6 +288,38 @@ _bad_fix = [f'{q}/{o}: {sorted(set(f) - _OF_KEYS)}' for q, v in OBJ_FIXES.items(
 if _bad_fix:
     sys.exit(f'quest_objective_fixes.json has unknown keys (a typo?): {"; ".join(_bad_fix[:10])}')
 
+# Drop yields read by hand from the item's Wowhead Forever page (data/drop_yields.json, notes/drop_yields/README.md):
+# item id -> rate (% of kills that drop it, the "Dropped by" tab's count / out of), stack [lo, hi] (items per drop, the
+# number on the item's icon in its monster's drops; [1, 1] when there is none), mob (the monster read). The kills an
+# objective needs are count / (rate x the average stack). An item objective that comes out at more than
+# YIELD_CHECK_KILLS kills, or that has no drop rate and a count of YIELD_CHECK_COUNT or more, must have an entry: the
+# build stops otherwise (a stacked drop counted one item at a time made Mountain of Bones a 1,218-kill farm).
+# TODO: Wowhead's rates for WoW Forever items are thin and count kills by players not on the quest (Gently Cursed Bone:
+# 5.25% -> 246 kills, likely too many). Re-read the entries when Wowhead has more data (notes/drop_yields/README.md).
+_DY = os.path.join(ROOT, 'data', 'drop_yields.json')
+YIELDS = {k: v for k, v in json.load(open(_DY, encoding='utf-8')).items() if not k.startswith('_')} \
+    if os.path.exists(_DY) else {}
+# "unread": true marks an item still waiting for its reading (the backlog): the build keeps its old estimate and lists it
+_DY_KEYS = {'name', 'rate', 'stack', 'mob', 'read', 'by', 'why', 'unread'}
+
+
+def _dy_bad(v):
+    if set(v) - _DY_KEYS: return f'unknown keys {sorted(set(v) - _DY_KEYS)}'
+    if v.get('unread'): return 'an unread entry holds only its name' if set(v) - {'name', 'unread'} else None
+    st = v.get('stack')
+    if not v.get('rate') or not v.get('read') or not (isinstance(st, list) and len(st) == 2 and 0 <= st[0] <= st[1]
+                                                      and st[1] > 0):
+        return 'needs rate, stack [lo, hi] and read'
+
+
+_bad_dy = [f'{i}: {_dy_bad(v)}' for i, v in YIELDS.items() if _dy_bad(v)]
+if _bad_dy:
+    sys.exit(f'drop_yields.json has bad entries: {"; ".join(_bad_dy[:10])}')
+YIELD_CHECK_KILLS, YIELD_CHECK_COUNT = 150, 15
+NO_YIELD = {}   # item id -> {quest id: (quest name, item name, count, kills)}: big farms with no hand-read yield
+USED_YIELDS = set()
+UNREAD_YIELDS = {}   # item id -> name: backlog items a built quest uses
+
 
 REWARDS = defaultdict(list)
 for iid, it in qdb.I.items():
@@ -569,6 +601,22 @@ def objectives(q, fac, qid=None):
         elif o['kind'] == 'item':
             o['killsNeeded'] = math.ceil(o['count'] * 100 / max(o.get('dropRate') or 35.0, 1)) if o.get('mobs') else None
         o['handFixed'] = True
+    for o in objs:
+        if o['kind'] != 'item' or not o.get('mobs'): continue
+        y = YIELDS.get(str(o['id']))
+        if y and y.get('unread'):
+            USED_YIELDS.add(str(o['id']))   # on the backlog: the old estimate stays until it is read
+            UNREAD_YIELDS.setdefault(str(o['id']), y.get('name'))
+        elif y:
+            # the hand-read yield: rate x the average stack items per kill
+            USED_YIELDS.add(str(o['id']))
+            o['dropRate'] = y['rate']
+            o['perDrop'] = (y['stack'][0] + y['stack'][1]) / 2
+            for m in o['mobs']:
+                if not y.get('mob') or m['id'] == y['mob']: m['dropRate'] = y['rate']
+            o['killsNeeded'] = math.ceil(o['count'] * 100 / (y['rate'] * o['perDrop']))
+        elif (o.get('killsNeeded') or 0) > YIELD_CHECK_KILLS or (not o.get('dropRate') and (o.get('count') or 0) >= YIELD_CHECK_COUNT):
+            NO_YIELD.setdefault(str(o['id']), {})[str(qid)] = (q.get('name'), o.get('name'), o.get('count'), o.get('killsNeeded'))
     if len(raw) > 5 and raw[5]:
         objs.append({'kind': 'spell', 'data': raw[5]})
     if q.get('triggerEnd'):
@@ -984,6 +1032,20 @@ if __name__ == '__main__':
             print(f'  quest {qid} "{qname}"')
         sys.exit(f'{len(NO_XP)} quests have no hand-read level and XP in data/quest_xp.json (listed above): read each '
                  f'quest\'s Wowhead page and add them. Nothing was written.')
+    if NO_YIELD:
+        # no guessing: a big farm's drop rate and stack size are read by hand (notes/drop_yields/README.md)
+        for iid, qs in sorted(NO_YIELD.items(), key=lambda kv: int(kv[0])):
+            for qid, (qname, iname, cnt, kills) in sorted(qs.items(), key=lambda kv: int(kv[0])):
+                print(f'  item {iid} "{iname}" x{cnt} ({kills} kills): quest {qid} "{qname}"')
+        sys.exit(f'{len(NO_YIELD)} dropped items have no hand-read yield in data/drop_yields.json (listed above): read '
+                 f'each item\'s Wowhead page and add them. Nothing was written.')
+    if UNREAD_YIELDS:
+        print(f'{len(UNREAD_YIELDS)} dropped items still wait for their hand reading (data/drop_yields.json "unread"); '
+              f'their kills are the old estimate (one item per drop, 35% without a rate)')
+    left_y = sorted(set(YIELDS) - USED_YIELDS, key=int)
+    if left_y:
+        sys.exit(f'{len(left_y)} items in data/drop_yields.json are no built quest\'s drop: {", ".join(left_y[:20])}. '
+                 f'Remove them by hand. Nothing was written.')
     built = {qid for tab in tabs.values() for qid in tab}
     left = sorted(((qid, k) for qid in built for k, v in (HAND_COUNTS.get(qid) or {}).items()
                    if isinstance(v, dict) and (qid, k) not in USED_COUNTS), key=lambda x: (int(x[0]), x[1]))
