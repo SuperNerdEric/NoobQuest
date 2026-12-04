@@ -172,18 +172,38 @@ def journeys():
     return out
 
 
+_RXP = []
+
+
+def rxp_routes():
+    """the RestedXP routes: the whole 1-60 one (free and paid guides, data/rxp_routes_full.json.enc, decrypted with
+    $RXP_KEY, the Actions secret) when the key is there, else the free guides alone (data/rxp_routes.json, to 21-22).
+    The paid route is never written out in the clear: this repository and its artifacts are public."""
+    if _RXP: return _RXP[0]
+    enc, p = os.path.join(ROOT, 'data', 'rxp_routes_full.json.enc'), os.path.join(ROOT, 'data', 'rxp_routes.json')
+    R = None
+    if os.environ.get('RXP_KEY') and os.path.exists(enc):
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        import rxp_extract
+        R = json.loads(rxp_extract.crypt(open(enc, 'rb').read(), os.environ['RXP_KEY'], True))
+        R['full'] = True
+    elif os.path.exists(p): R = json.load(open(p, encoding='utf-8'))
+    _RXP.append(R)
+    return R
+
+
 def rxp_states():
-    """the RestedXP reference: each race's RestedXP Forever guides (non-dungeon, data/rxp_routes.json) followed step by
-    step from level 1 in the same simulated world, no planning (tools/rxp_extract.py; Simulate.lua opts.follow)"""
-    p = os.path.join(ROOT, 'data', 'rxp_routes.json')
-    if not os.path.exists(p): return []
-    R = json.load(open(p, encoding='utf-8'))['races']
+    """the RestedXP reference: each race's RestedXP Forever guides (non-dungeon, rxp_routes()) followed step by step
+    from level 1 in the same simulated world, no planning (tools/rxp_extract.py; Simulate.lua opts.follow)"""
+    R = rxp_routes()
+    if not R: return []
     return [{'id': f'RXP-{race}', 'fac': r['fac'], 'race': race, 'level': 1, 'skip': 0.0, 'dungeons': False, 'behind': 0,
-             'to': 60.0, 'maxHours': JOURNEY_HOURS, 'rxp': True, 'guides': r['guides']} for race, r in R.items()]
+             'to': 60.0, 'maxHours': JOURNEY_HOURS, 'rxp': True, 'full': bool(R.get('full')), 'guides': r['guides']}
+            for race, r in R['races'].items()]
 
 
 def rxp_steps(race):
-    return json.load(open(os.path.join(ROOT, 'data', 'rxp_routes.json'), encoding='utf-8'))['races'][race]['steps']
+    return rxp_routes()['races'][race]['steps']
 
 
 def start_of(st, root):
@@ -265,7 +285,8 @@ def run_state(st, root, sim, runtime, lns, seed, fresh, var=None):
         'slowSpots': dict(sorted(slow.items(), key=lambda kv: -kv[1])[:20]),
         # what the greedy loop took (single quests, dungeon runs, hub bundles) and, on whole journeys, each turn-in
         'picks': {k: v for k, v in (L.eval('NoobQuest.Router.picks') or {}).items()},   # older routers: none
-        'turnins': [[w[1], w[5]] for w in walked if w[0] == 3] if st.get('to') else None,
+        # (not for the RestedXP routes: the paid guides' quest order stays out of the public artifacts)
+        'turnins': [[w[1], w[5]] for w in walked if w[0] == 3] if st.get('to') and not st.get('rxp') else None,
         # whole journeys and the RestedXP reference: hours played when each level was reached
         'levelHours': {int(k): v / 3600 for k, v in lc.items()} if lc and st.get('to') else None,
         'follow': {k: fol[k] for k in fol} if fol else None,
@@ -503,25 +524,29 @@ def cmd_leaderboard(args):
 
 def rxp_section(rxp, data, bname, order):
     """our whole journeys against the RestedXP guides, played in the same world: hours to reach the level each race's
-    RestedXP guides end at (they stop around 21-22), and at checkpoints on the way"""
+    RestedXP guides end at (60 with the paid guides, 21-22 with the free ones alone), and at checkpoints on the way"""
     if not rxp: return []
+    full = any((r.get('state') or {}).get('full') for r in rxp.values())
     def at(r, lv):
         if not r or 'error' in r or not r.get('levelHours'): return None
         lh = r['levelHours']
         return lh.get(str(lv), lh.get(lv))
     base = data.get(bname, {})
     L = ['', '## Against the RestedXP guides', '',
-         'Each race\'s RestedXP Forever speedrun guides (non-dungeon, Warrior; `data/rxp_routes.json`, from '
-         '`tools/rxp_extract.py`) followed step by step from level 1 in the same simulated world as our journeys (same '
+         'Each race\'s RestedXP Forever speedrun guides (non-dungeon, Warrior; '
+         + ('the whole 1-60 route, free and paid guides, `data/rxp_routes_full.json.enc`' if full else
+            'the free guides only, `data/rxp_routes.json`: no RXP_KEY secret, so the paid guides past 21-22 are left out')
+         + ', from `tools/rxp_extract.py`) followed step by step from level 1 in the same simulated world as our journeys (same '
          'travel, kill, quest-XP and grind model; steps skipped by level and quest checks as RestedXP does), against our '
-         f'journey (`{bname}`, no dungeons) to the same level. Lower is better; Δ is ours against RestedXP.', '',
-         '| race | RXP guides | RXP ends at | RXP hours | ours | Δ | to 10: RXP / ours | to 15: RXP / ours | RXP quests | RXP grind min | RXP route fidelity |',
-         '|---|---|---|---|---|---|---|---|---|---|---|']
+         f'journey (`{bname}`, no dungeons) to the same level. Lower is better; Δ is ours against RestedXP. '
+         'Checkpoints: hours to reach that level, RestedXP / ours.', '',
+         '| race | RXP guides | RXP ends at | RXP hours | ours | Δ | to 10 | to 20 | to 30 | to 40 | to 50 | RXP quests | RXP grind min | RXP route fidelity |',
+         '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     tr = to = 0.0
     ends = {}
     for sid in sorted(rxp):
         r = rxp[sid]; race = sid[4:]
-        if 'error' in r: L.append(f'| {race} | error |' + ' |' * 9); continue
+        if 'error' in r: L.append(f'| {race} | error |' + ' |' * 12); continue
         k = int(r['levelReached'] + 1e-9)
         ends[race] = k
         b = base.get(f'J-{race}')
@@ -534,8 +559,9 @@ def rxp_section(rxp, data, bname, order):
         fmt = lambda h: f'{h:.2f}' if h is not None else '–'
         d = f'{pct(oh, rh):+.1f}%' if rh and oh is not None else '–'
         if rh is not None and oh is not None: tr += rh; to += oh
-        L.append(f"| {race} | {len(r['state'].get('guides') or [])} | {k} | {fmt(rh)} | {fmt(oh)} | {d} | {cell(10)} "
-                 f"| {cell(15)} | {r['quests']} | {r['grindMinutes']:.0f} | {fid} |")
+        L.append(f"| {race} | {len(r['state'].get('guides') or [])} | {k} | {fmt(rh)} | {fmt(oh)} | {d} | "
+                 + ' | '.join(cell(lv) for lv in (10, 20, 30, 40, 50))
+                 + f" | {r['quests']} | {r['grindMinutes']:.0f} | {fid} |")
     if tr:
         L += ['', f'**All races, to where RestedXP ends:** RestedXP {tr:.1f} h, ours ({bname}) {to:.1f} h ({pct(to, tr):+.1f}%).']
     vs = []
