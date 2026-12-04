@@ -233,15 +233,6 @@ def factions(mask):
     return f
 
 
-def count_for(name, text, default):
-    if not isinstance(name, str) or not name or not text: return default
-    last = name.split(' ')[-1]
-    if last.isdigit(): return default        # "Page 16": the number is part of the name ("pages 10, 11, 14 and 16")
-    stem = re.escape(last.rstrip('s')[:6])
-    m = re.search(r'(\d+)\s+(?:[\w\'-]+\s+){0,4}?' + stem, text, re.I)
-    return int(m.group(1)) if m and int(m.group(1)) < 100 else default
-
-
 _WH_COUNT_RE = re.compile(r"^(.+?)(?: slain)? \((\d+)\)$")
 
 
@@ -372,8 +363,11 @@ def objectives(q, fac, qid=None):
     whc = wowhead_counts(qid)
     fx = OBJ_FIXES.get(str(qid)) or {}
 
-    def cnt_of(name, default):
-        return whc.get((name or '').lower()) or count_for(name, text, default)
+    def cnt_of(name):
+        # The count is the game's own objective line on the Wowhead page ("Venture Co. Worker slain (14)"). No guessing
+        # from the prose: when the page has no line for it, the count is 1. To correct a count, read the quest's Wowhead
+        # text by hand and put the real number in data/quest_objective_fixes.json ("count").
+        return whc.get((name or '').lower()) or 1
     raw = q.get('objectives') or []
     if isinstance(raw, dict): raw = [raw.get(str(i)) for i in range(1, 7)]
     raw = [(list(g.values()) if isinstance(g, dict) else g) for g in raw]
@@ -405,12 +399,12 @@ def objectives(q, fac, qid=None):
         for o in raw[0]:
             if o and o[0] is not None:
                 n = qdb.N.get(str(o[0])) or {}
-                add('kill', o[0], n.get('name'), cnt_of(n.get('name'), 1 if (n.get('rank') or 0) or len(spawns(n)) <= 2 else 8), [mobinfo(o[0])], [])   # no number in the text: 8, but 1 for an elite or a named NPC (<= 2 spawns: 'Captain Perrine')
+                add('kill', o[0], n.get('name'), cnt_of(n.get('name')), [mobinfo(o[0])], [])
     if len(raw) > 1 and raw[1]:
         for o in raw[1]:
             if o and o[0] is not None:
                 e = qdb.O.get(str(o[0])) or {}
-                add('object', o[0], o[1] if len(o) > 1 and o[1] else e.get('name'), cnt_of(o[1] if len(o) > 1 and o[1] else e.get('name'), 1), [], [o[0]])
+                add('object', o[0], o[1] if len(o) > 1 and o[1] else e.get('name'), cnt_of(o[1] if len(o) > 1 and o[1] else e.get('name')), [], [o[0]])
     # items the quest needs but does not list as objectives (requiredSourceItems: keys, picks, the War Horn
     # Mouthpiece for Khan Hratha) unless the quest giver hands them out: treated as extra item objectives (count 1),
     # so the router farms / buys them, or marks the quest undoable when they have no source
@@ -422,7 +416,7 @@ def objectives(q, fac, qid=None):
         for o in raw[2]:
             if not o or o[0] is None: continue
             it = qdb.I.get(str(o[0])) or {}
-            cnt = (whc.get((it.get('name') or '').lower()) or 1) if o[0] in extra else cnt_of(it.get('name'), 1)
+            cnt = cnt_of(it.get('name'))
             rates = DROPS.get(int(o[0])) or DROPS.get(str(o[0])) or {}
             dm = lambda ids: [dict(mobinfo(n), dropRate=rates.get(n) or rates.get(str(n))) for n in ids]
             f = fx.get(str(o[0])) or {}
@@ -489,9 +483,10 @@ def objectives(q, fac, qid=None):
             if o and o[0]:
                 ids = o[0] if isinstance(o[0], list) else [o[0]]
                 nm = next((x for x in o[1:] if isinstance(x, str)), None) or (qdb.N.get(str(ids[0])) or {}).get('name')
-                add('killcredit', ids[0], nm, cnt_of(nm, 1), [mobinfo(i) for i in ids[:6]], [])
+                add('killcredit', ids[0], nm, cnt_of(nm), [mobinfo(i) for i in ids[:6]], [])
     for o in objs:
-        f = fx.get(str(o.get('id'))) or (fx.get('*') if o['kind'] in ('kill', 'killcredit', 'item') else None) or {}
+        # "*" (every kill/item objective) and the objective's own id both apply; the objective's own keys win
+        f = dict((fx.get('*') or {}) if o['kind'] in ('kill', 'killcredit', 'item') else {}, **(fx.get(str(o.get('id'))) or {}))
         if not f: continue
         if f.get('count'):
             o['count'] = f['count']
