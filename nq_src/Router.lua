@@ -2799,6 +2799,7 @@ local function withRepaired(fresh, state, rules, region)
 		nF, #fresh, fs, R.SCORE_HOURS, fs / R.SCORE_HOURS, fEnd / 3600)
 	if not seed or #seed == 0 then
 		dbg("no guide route to repair (%s) - using fresh greedy", seed and "guide has nothing left from here" or "none for this character")
+		R.picked = "noguide"
 		return fresh
 	end
 	local fDrop, fRun, fBlocked = R.dropped, R.runQuests, R.blocked
@@ -2824,6 +2825,7 @@ local function withRepaired(fresh, state, rules, region)
 	if rs > fs then
 		dbg("picked |cff33ff33repaired guide|r: %+.1f%% projected XP over fresh greedy (compared in %.1f s)", gain, GetTime() - t0)
 		R.picked = "repaired"
+		R.pickedInfo = { kept = kept, dropped = dropped, added = nQ - kept }
 		return rep
 	end
 	dbg("picked |cff33ff33fresh greedy|r: repaired guide projects %+.1f%% (compared in %.1f s)", gain, GetTime() - t0)
@@ -3244,6 +3246,7 @@ end
 -- without touching the saved settings (and no pcall: planning yields, and Lua 5.1 cannot yield across a pcall)
 function R.Plan(state)
 	R.nowPlan = false   -- (in case a plan "right now" stopped half way)
+	R.picked, R.pickedInfo = nil, nil   -- which plan won (withRepaired): the window's chat line after a re-plan
 	R.barOver, R.lookOver = nil, nil   -- (and the fallback's, in case a plan errored inside it)
 	if R.NowOn() then return R.PlanNow(state) end
 	local prev = R.warmPrev   -- the previous plan (experiment R.X.warm)
@@ -3319,6 +3322,7 @@ function R.Plan(state)
 		if #route > 0 and R.X.extendFb then route = R.ExtendPlan(route, state, ladder) end
 		if #route > 0 then
 			dbg("planning at level %.2f (%s)", state.level, R.stage)
+			R.picked = "fallback"
 			R.lastRoute = route
 			if R.X.warm and not R.X.fbNoWarm then R.warmPrev = route end
 			return R.ToSteps(route, state), #ladder + 1
@@ -3453,7 +3457,7 @@ function R.Run(state, done, work)
 		end
 		if coroutine.status(co) == "dead" then
 			t:Cancel(); job = nil; R.progress = nil
-			if not work then NQ.Print(string.format("route ready: %d steps (%.1f s)", #(steps or {}), GetTime() - started)) end
+			if not work then dbg("route ready: %d steps (%.1f s)", #(steps or {}), GetTime() - started) end
 			done(steps, li)
 		elseif slices % 10 == 0 and NQ.UI then
 			NQ.UI.Update()

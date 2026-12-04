@@ -34,7 +34,7 @@ NQ.defaults = {
 	buyAuctionHardOnly = false, -- ... only items nothing in the world gives (never instead of farming: Router.lua objStops)
 	setHearth = true,   -- the plan may add a step to set the hearthstone at an inn it keeps returning to
 	useCached = true,   -- follow the precomputed route while it fits; re-route otherwise
-	debugRoute = true,  -- chat lines when re-routing: the repaired guide route vs a fresh plan, which won and why (/nq debug)
+	debugRoute = false, -- chat lines when re-routing: the repaired guide route vs a fresh plan, which won and why (/nq debug)
 	autoNav = true,     -- point the navigation arrow at the current step
 	restBonus = 0,      -- extra XP multiplier from Well-Rested stacks (0.01 per stack)
 	maxSteps = 8,       -- steps shown in the window
@@ -391,6 +391,12 @@ function handlers.ADDON_LOADED(name)
 	if db.version < 5 then
 		if db.guard == 15 then db.guard = NQ.defaults.guard end
 		db.version = 5
+	end
+	-- v6: the route debug lines went from on to off by default (a wall of chat at every login): a saved value
+	-- still on moves with it; /nq debug turns them back on
+	if db.version < 6 then
+		db.debugRoute = false
+		db.version = 6
 	end
 	if type(db.avoidDanger) ~= "number" then db.avoidDanger = NQ.defaults.avoidDanger end   -- was a checkbox briefly
 	-- the level ranges were two separate sliders each and could cross (an empty range): put them back in order
