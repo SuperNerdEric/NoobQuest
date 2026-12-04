@@ -249,6 +249,9 @@ local function satisfied(s)
 	end
 	if t == STEP.TURNIN then return st.completed[id] or NQ.char.skipped[id] end
 	if t == STEP.GO then   -- reached, or nothing left to walk in for
+		if s[13] == "accept" then   -- the way in to the giver: due until the quest is picked up (not in the log yet)
+			return st.completed[id] or st.log[id] or NQ.char.skipped[id] or G.ViaAt(id, s[13]) >= (s[12] or 1)
+		end
 		return st.completed[id] or st.logDone[id] or NQ.char.skipped[id] or not st.log[id] or G.ViaAt(id, s[13]) >= (s[12] or 1)
 	end
 	if t == STEP.ABANDON then return not st.log[id] or NQ.char.keepInLog[id] end
@@ -275,6 +278,7 @@ local function satisfied(s)
 	if t == STEP.GRIND then return st.level >= (s[6] or 0) + (s[11] or 10) / 60 or G.mode == "live" and false end
 	return false
 end
+G.Satisfied = satisfied   -- (tests)
 
 -- does a cached quest step still fit this character (rules, level)?
 local function fits(s)
