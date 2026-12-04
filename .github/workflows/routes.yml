@@ -11,6 +11,7 @@ on:
     paths:
       - 'data/**'
       - '!data/route_*.json'
+      - '!data/rxp_routes*'   # the RestedXP reference routes: benchmark only, the guides do not use them
       - 'nq_src/Router.lua'
       - 'nq_src/Travel.lua'
       - 'nq_src/Data.lua'

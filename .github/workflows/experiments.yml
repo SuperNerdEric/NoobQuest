@@ -2,8 +2,10 @@
 # (44 mid-game states, 5 levels each) and the long track (whole 1-60 journeys), ranked against the router as shipped.
 # Run it: gh workflow run experiments.yml -f variants=all            (or a comma list; '+' combines, e.g. hubs4+H9)
 #         -f ref=<branch> to measure another router; -f best_run=<bench.yml run id> for the gap to the best-known plans
-# Every run also plays the RestedXP Forever guides (data/rxp_routes.json, tools/rxp_extract.py) in the same world, once,
-# and the leaderboard compares each variant's journeys with them ("Against the RestedXP guides").
+# Every run also plays the RestedXP Forever guides in the same world, once, and the leaderboard compares each variant's
+# journeys with them ("Against the RestedXP guides"): the whole 1-60 route (free and paid guides,
+# data/rxp_routes_full.json.enc, decrypted with the RXP_KEY secret), else the free guides alone (data/rxp_routes.json,
+# to 21-22). tools/rxp_extract.py [--paid] makes both.
 name: "Planner experiments: try strategy variants"
 
 on:
@@ -63,6 +65,8 @@ jobs:
           [ -f target/data/qdb_enums.json ] || { cp harness/tools/qdb.py target/tools/qdb.py; cp harness/data/qdb_enums.json target/data/; }
           python -I target/tools/build_nq.py > build.log 2>&1 || { tail -50 build.log; exit 1; }
       - name: Play
+        # the key of the whole 1-60 RestedXP route (data/rxp_routes_full.json.enc: paid guides, never in the clear here)
+        env: { RXP_KEY: '${{ secrets.RXP_KEY }}' }
         run: >
           python -I harness/tools/bench_router.py run --root target --sim harness/nq_src/Simulate.lua
           --variant '${{ matrix.variant }}' ${{ matrix.args }} --out out --runtime ${{ inputs.runtime || 'luajit' }}
