@@ -1,0 +1,347 @@
+{
+ "_about": "Hand-checked reputation needed to pick a quest up, from the Wowhead Forever pages and comments (hand review of all 5554 quests, 2026-12-03; notes/wowhead_review/rep_review.md). Key: quest id. min: [faction, standing] the player needs at least; max: [faction, standing] the player must stay below (the game's RequiredMaxRepValue: offered only while standing < value). Standings: Hostile -6000, Unfriendly -3000, Neutral 0, Friendly 3000, Honored 9000, Revered 21000, Exalted 42000. Merged by tools/build_questdb.py over QuestieDB's requiredMinRep / requiredMaxRep (both factions).",
+ "86799": {
+  "min": [
+   576,
+   0
+  ],
+  "max": null,
+  "why": "Timbermaw Hold Neutral (Forever): Emsarrev picked it up at Neutral; lnelson, BowWow: unavailable at Unfriendly"
+ },
+ "86752": {
+  "min": [
+   576,
+   0
+  ],
+  "max": null,
+  "why": "Timbermaw Hold Neutral (Forever): Frog: offered once Neutral; Killaks: requires Neutral"
+ },
+ "86777": {
+  "min": [
+   576,
+   0
+  ],
+  "max": null,
+  "why": "Timbermaw Hold Neutral (Forever): Bloodydemize: requires Neutral; Meowl: Neutral is enough for the chain"
+ },
+ "86796": {
+  "min": [
+   576,
+   0
+  ],
+  "max": null,
+  "why": "Timbermaw Hold Neutral (Forever): Alteritus could not start it below Neutral; same chain as 86777"
+ },
+ "92065": {
+  "min": [
+   576,
+   0
+  ],
+  "max": null,
+  "why": "Timbermaw Hold Neutral (Forever): Killaks: Neutral needed to talk to the givers; several did the chain at Neutral"
+ },
+ "92066": {
+  "min": [
+   576,
+   0
+  ],
+  "max": null,
+  "why": "Timbermaw Hold Neutral (Forever): Killaks: Neutral needed; Stormseer, Emsarrev picked it up at Neutral"
+ },
+ "8470": {
+  "min": [
+   576,
+   0
+  ],
+  "max": null,
+  "why": "Item-started; Kernda takes the totem only at Neutral (page text; soaringcrane: Unfriendly did not work on Forever)"
+ },
+ "8471": {
+  "min": [
+   576,
+   0
+  ],
+  "max": null,
+  "why": "Item-started; Kernda takes the totem only at Neutral (page text; soaringcrane, Zebsham)"
+ },
+ "91698": {
+  "min": [
+   2747,
+   -3000
+  ],
+  "max": null,
+  "why": "Barkskin Burrow Unfriendly: Murre95 could not take it at Hostile, offered after reaching Unfriendly"
+ },
+ "93833": {
+  "min": [
+   2747,
+   0
+  ],
+  "max": null,
+  "why": "Barkskin Burrow Neutral: Talamah \"Requires neutral\""
+ },
+ "93834": {
+  "min": [
+   2747,
+   -3000
+  ],
+  "max": null,
+  "why": "Barkskin Burrow Unfriendly: Toadette got the den quests after reaching Unfriendly"
+ },
+ "96602": {
+  "min": null,
+  "max": [
+   2740,
+   9000
+  ],
+  "why": "Repeatable offered only until Honored with the Kirin Tor (Boosticuff, Withoutmana)"
+ },
+ "98476": {
+  "min": null,
+  "max": [
+   2787,
+   9000
+  ],
+  "why": "Repeatable offered only until Honored with the Earthen Ring (maximkad)"
+ },
+ "9229": {
+  "min": [
+   529,
+   21000
+  ],
+  "max": null,
+  "why": "Argent Dawn Revered: Jakeofb1adez44 could not get it at 11700/12000 Honored, offered on hitting Revered"
+ },
+ "9232": {
+  "min": [
+   529,
+   21000
+  ],
+  "max": null,
+  "why": "Argent Dawn Revered: Hobbsies, Allakhazam 2006: must be Revered"
+ },
+ "8572": {
+  "min": [
+   609,
+   9000
+  ],
+  "max": null,
+  "why": "Cenarion Circle Honored: page text; Thottbot 2006: not eligible at Friendly"
+ },
+ "8053": {
+  "min": [
+   270,
+   3000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Friendly: page text \"You must also have a reputation equal to or greater than Friendly\""
+ },
+ "8054": {
+  "min": [
+   270,
+   9000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Honored: page text \"You must also have a reputation equal to or greater than Honored\""
+ },
+ "8055": {
+  "min": [
+   270,
+   21000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Revered: page text \"You must also have a reputation equal to or greater than Revered\""
+ },
+ "8056": {
+  "min": [
+   270,
+   3000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Friendly: page text \"You must also have a reputation equal to or greater than Friendly\""
+ },
+ "8057": {
+  "min": [
+   270,
+   3000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Friendly: page text \"You must also have a reputation equal to or greater than Friendly\""
+ },
+ "8058": {
+  "min": [
+   270,
+   3000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Friendly: page text \"You must also have a reputation equal to or greater than Friendly\""
+ },
+ "8059": {
+  "min": [
+   270,
+   3000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Friendly: page text \"You must also have a reputation equal to or greater than Friendly\""
+ },
+ "8060": {
+  "min": [
+   270,
+   3000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Friendly: page text \"You must also have a reputation equal to or greater than Friendly\""
+ },
+ "8061": {
+  "min": [
+   270,
+   3000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Friendly: page text \"You must also have a reputation equal to or greater than Friendly\""
+ },
+ "8062": {
+  "min": [
+   270,
+   3000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Friendly: page text \"You must also have a reputation equal to or greater than Friendly\""
+ },
+ "8063": {
+  "min": [
+   270,
+   3000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Friendly: page text \"You must also have a reputation equal to or greater than Friendly\""
+ },
+ "8064": {
+  "min": [
+   270,
+   9000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Honored: page text \"You must also have a reputation equal to or greater than Honored\""
+ },
+ "8065": {
+  "min": [
+   270,
+   21000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Revered: page text \"You must also have a reputation equal to or greater than Revered\""
+ },
+ "8066": {
+  "min": [
+   270,
+   9000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Honored: page text \"You must also have a reputation equal to or greater than Honored\""
+ },
+ "8067": {
+  "min": [
+   270,
+   21000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Revered: page text \"You must also have a reputation equal to or greater than Revered\""
+ },
+ "8068": {
+  "min": [
+   270,
+   9000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Honored: page text \"You must also have a reputation equal to or greater than Honored\""
+ },
+ "8069": {
+  "min": [
+   270,
+   21000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Revered: page text \"You must also have a reputation equal to or greater than Revered\""
+ },
+ "8070": {
+  "min": [
+   270,
+   9000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Honored: page text \"You must also have a reputation equal to or greater than Honored\""
+ },
+ "8071": {
+  "min": [
+   270,
+   21000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Revered: page text \"You must also have a reputation equal to or greater than Revered\""
+ },
+ "8072": {
+  "min": [
+   270,
+   9000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Honored: page text \"You must also have a reputation equal to or greater than Honored\""
+ },
+ "8073": {
+  "min": [
+   270,
+   21000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Revered: page text \"You must also have a reputation equal to or greater than Revered\""
+ },
+ "8074": {
+  "min": [
+   270,
+   9000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Honored: page text \"You must also have a reputation equal to or greater than Honored\""
+ },
+ "8075": {
+  "min": [
+   270,
+   21000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Revered: page text \"You must also have a reputation equal to or greater than Revered\""
+ },
+ "8076": {
+  "min": [
+   270,
+   9000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Honored: page text \"You must also have a reputation equal to or greater than Honored\""
+ },
+ "8077": {
+  "min": [
+   270,
+   21000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Revered: page text \"You must also have a reputation equal to or greater than Revered\""
+ },
+ "8078": {
+  "min": [
+   270,
+   9000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Honored: page text \"You must also have a reputation equal to or greater than Honored\""
+ },
+ "8079": {
+  "min": [
+   270,
+   21000
+  ],
+  "max": null,
+  "why": "Zandalar Tribe Revered: page text \"You must also have a reputation equal to or greater than Revered\""
+ }
+}
