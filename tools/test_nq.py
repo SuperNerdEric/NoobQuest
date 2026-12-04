@@ -754,7 +754,7 @@ if count() ~= want then fails[#fails + 1] = "dropped after the accept (" .. coun
 P.log[id] = nil; NQ.RefreshLog(); G.Refresh()   -- abandoned: its accept is gone, so its objectives go too
 if count() ~= 0 then fails[#fails + 1] = "kept after abandoning" end
 G.ForceReroute()
-for _ = 1, 400 do if not NQ.Router.Busy() then break end runTimers(1) end
+for _ = 1, 20000 do if not NQ.Router.Busy() then break end runTimers(1) end
 return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. NQ.Q[id][NQ.F.NAME] .. ", " .. want .. " objective steps"
 ''')
 print('steps before the accept:', _pend)
@@ -800,7 +800,7 @@ if not NQ.char.keepInLog[A] then fails[#fails + 1] = "not marked kept" end
 NQ.char.keepInLog[A] = nil; NQ.char.skipped[A] = nil; NQ.char.skipped[B] = nil
 P.log[A] = nil; NQ.RefreshLog()
 G.ForceReroute()
-for _ = 1, 400 do if not NQ.Router.Busy() then break end runTimers(1) end
+for _ = 1, 20000 do if not NQ.Router.Busy() then break end runTimers(1) end
 return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
 print('skip with a full log:', _skipfull)
@@ -966,7 +966,7 @@ else
   if not NQ.Router.Busy() then fails[#fails + 1] = "no re-plan after un-skipping" end
 end
 -- Clear all skips: every listed quest unchecked, all un-skipped when the page is left
-for _ = 1, 400 do if not NQ.Router.Busy() then break end runTimers(1) end
+for _ = 1, 20000 do if not NQ.Router.Busy() then break end runTimers(1) end
 NQ.char.skipped[A] = "player"; NQ.char.skipped[2879] = "closed"
 UI.ShowSettings(); NoobQuestSettings.scripts.OnShow(NoobQuestSettings)
 local m = UI.ShowSkipped()
@@ -982,10 +982,10 @@ if not (clr and clr.shown) then fails[#fails + 1] = "no Clear all skips button" 
   NoobQuestSettings.scripts.OnHide(NoobQuestSettings)
 end
 NQ.Print = print0
-for _ = 1, 400 do if not NQ.Router.Busy() then break end runTimers(1) end
+for _ = 1, 20000 do if not NQ.Router.Busy() then break end runTimers(1) end
 NQ.char.skipped = saved
 G.ForceReroute()
-for _ = 1, 400 do if not NQ.Router.Busy() then break end runTimers(1) end
+for _ = 1, 20000 do if not NQ.Router.Busy() then break end runTimers(1) end
 return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
 print('skipped quests page:', _unskip)

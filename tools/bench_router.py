@@ -87,6 +87,9 @@ VARIANTS = {
     'killLvl': {'x': {'killLvl': True}}, 'killFlat': {'x': {'killLvl': False}},
     'fallback': {'x': {'fallback': True}}, 'noFallback': {'x': {'fallback': False}}, 'noWarm': {'x': {'warm': False}},
     'fbNoWarm': {'x': {'fbNoWarm': True}},
+    # a plan that ran out early filled on to db.lookahead with the fallback's bars (extendFb: a fallback plan too)
+    'extend': {'x': {'extend': True}}, 'extendFb': {'x': {'extendFb': True}},
+    'noExtend': {'x': {'extend': False, 'extendFb': False}},
     # Auction House / vendor buys only between a quest's accept and its turn-in (as before), not anywhere before the
     # turn-in (Router.lua insertBuys)
     'ahLate': {'x': {'ahLate': True}},
