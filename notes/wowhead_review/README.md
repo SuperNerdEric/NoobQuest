@@ -76,3 +76,12 @@ D
 - Item IDs: from the packet ("Provided item", objectives) or the page text (`item=12345` in links/comments).
 
 Also allowed, one per line, anywhere: `# note: <anything worth knowing that the format cannot hold>`.
+
+## Shared NPC places (`notes/npc_places.txt`)
+
+A hint that says where an NPC or object stands ("Upstairs in the cheese shop") belongs to the NPC, not the quest: list it
+in `notes/npc_places.txt` (`npc <id> | <hint> [| was: <old wording>; ...]`) and `tools/build_nq.py` gives it to every
+quest that deals with that NPC there - its one giver, its one turn-in, an objective that is that NPC or object - unless
+the quest has its own hint that is not one of the `was` wordings. Changes: `npc_place_changes.md`.
+A review block covering several quests (`Q a,b`) only shares an accept / turn-in / objective hint when those quests
+have the same NPC there (tools/merge_quest_steps.py drops it otherwise).

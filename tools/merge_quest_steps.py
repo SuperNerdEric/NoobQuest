@@ -197,6 +197,25 @@ def parse_review(path):
 REVIEW_ERRORS = []
 
 
+def drop_unshared_hints(out, own, quiet=False):
+    """A note covering several quests (key "a,b") picks up the accept / turn-in / objective hint of a note covering
+    some of them (apply_reviews copies theirs; data/quest_notes.json is the base, so it stays): a where-is-the-NPC
+    hint written for one quest's NPC then goes to another quest's different NPC (5931,5932: Mathrengyl's "second
+    floor of the tree" on Turak in Thunder Bluff). Drop those, unless a review block for exactly these quests wrote
+    it (1486,1487: Nalpak and Ebru stand together)."""
+    for key, e in out.items():
+        if key.startswith('_') or ',' not in key or e.get('match'): continue
+        ids = [int(x) for x in key.split(',') if int(x) in DB]
+        mine = own.get(key, set())
+        for f, src in (('accept', 'start'), ('turnin', 'end')):
+            if e.get(f) and f not in mine and len({tuple(sorted(x['id'] for x in DB[i][src])) for i in ids}) > 1:
+                print(f'  {key}: {f} hint "{e.pop(f)}" dropped (the quests have different NPCs there)')
+        for o in list(e.get('hints') or {}):
+            if 'hint' + o not in mine and len({(DB[i]['objectives'][int(o) - 1].get('name') if int(o) <= len(DB[i]['objectives']) else None) for i in ids}) > 1:
+                h = e['hints'].pop(o)
+                if not quiet: print(f'  {key}: objective {o} hint "{h}" dropped (different objectives)')
+
+
 def apply_reviews(out):
     files = sorted(glob.glob(os.path.join(ROOT, 'notes', 'wowhead_review', 'r[0-9]*.txt')))
     keyof = {}
@@ -204,6 +223,7 @@ def apply_reviews(out):
         if key.startswith('_') or n.get('match'): continue
         for i in key.split(','): keyof[int(i)] = key
     count = 0
+    own = {}   # key -> the hint fields a review block covering exactly that key's quests set
     for f in files:
         for b in parse_review(f):
             ids = b['ids']
@@ -220,6 +240,7 @@ def apply_reviews(out):
                 key = ','.join(map(str, ids))
                 e = {}
                 for k in sorted(olds): e.update(json.loads(json.dumps(out[k])))   # covers more quests: copy theirs
+                drop_unshared_hints({key: e}, {}, quiet=True)   # ...but not hints about another quest's NPC
                 e.setdefault('replaces', []); e.setdefault('steps', [])
                 out[key] = e
                 for i in ids: keyof[i] = key
@@ -235,7 +256,10 @@ def apply_reviews(out):
                 e['replaces'] = sorted(rep)
             for k in ('via', 'viaLeash', 'hints', 'objUse', 'accept', 'turnin', 'escort', 'escortPath', 'diesOnPurpose'):
                 if k in b: e[k] = b[k]
+            own.setdefault(key, set()).update(k for k in ('accept', 'turnin') if k in b)
+            own[key].update('hint' + o for o in b.get('hints') or {})
             count += 1
+    drop_unshared_hints(out, own)
     if REVIEW_ERRORS:
         print(f'{len(REVIEW_ERRORS)} review lines skipped:')
         for x in REVIEW_ERRORS: print('  ' + x)
