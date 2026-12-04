@@ -1,0 +1,14 @@
+{"q": 5211, "counts": {"kill:11064": {"n": 15, "from": "objective", "read": "Darrowshire Spirits Freed (15)"}}, "note": "Spirits rise from killed ghouls/flayers and are freed by talking to them; count is spirits freed."}
+{"q": 5246, "counts": {"item:13313": {"n": 1, "from": "objective", "read": "Sacred Highborne Writings (1)"}}}
+{"q": 5247, "counts": {"item:12655": {"n": 1, "from": "objective", "read": "Enchanted Thorium Bar (1)"}, "item:11562": {"n": 5, "from": "objective", "read": "Crystal Restore (5)"}, "item:16973": {"n": 1, "from": "objective", "read": "Vial of Dire Water (1)"}}, "note": "Empty Water Vial (1) is provided and filled at the Dire Pool to make the Vial of Dire Water."}
+{"q": 5508, "counts": {"item:12843": {"n": 1, "from": "objective", "read": "Corruptor's Scourgestone (1)"}}, "note": "Repeatable; objective line appears under the Progress text (\"a single one of these insignia\")."}
+{"q": 5509, "counts": {"item:12841": {"n": 10, "from": "objective", "read": "Invader's Scourgestone (10)"}}, "note": "Repeatable; progress text: \"a valor token in exchange for ten of these insignia\"."}
+{"q": 5510, "counts": {"item:12840": {"n": 20, "from": "objective", "read": "Minion's Scourgestone (20)"}}, "note": "Repeatable; progress text: \"in exchange for twenty of these insignia\"."}
+{"q": 5513, "counts": {"item:12844": {"n": 10, "from": "objective", "read": "Argent Dawn Valor Token (10)"}}, "note": "The line \"Argent Dawn (Revered)\" is a reputation requirement, not a count."}
+{"q": 5517, "counts": {"item:12844": {"n": 25, "from": "objective", "read": "Argent Dawn Valor Token (25)"}}, "note": "The line \"Argent Dawn (Exalted)\" is a reputation requirement, not a count."}
+{"q": 5542, "counts": {"kill:8596": {"n": 20, "from": "objective", "read": "Plaguehound Runt slain (20)"}, "kill:8597": {"n": 5, "from": "objective", "read": "Plaguehound slain (5)"}, "kill:8598": {"n": 5, "from": "objective", "read": "Frenzied Plaguehound slain (5)"}}}
+{"q": 5543, "counts": {"kill:8600": {"n": 30, "from": "objective", "read": "Plaguebat slain (30)"}}, "note": "Comments: Noxious Plaguebats do not count, only plain Plaguebats."}
+{"q": 5544, "counts": {"item:13853": {"n": 15, "from": "objective", "read": "Slab of Carrion Worm Meat (15)"}}}
+{"q": 5721, "counts": {"kill:10936": {"n": 1, "from": "objective", "read": "Accept Redpath's Forgiveness (1)"}}, "note": "kill:10936 Joseph Redpath is a talk objective: speak with his spirit after the battle (map pins list npc 10936 as the requirement). Relic Bundle (1) is provided."}
+{"q": 5742, "counts": {"kill:1855": {"n": 1, "from": "objective", "read": "Tirion's Tale (1)"}}, "note": "kill:1855 Tirion Fordring is a talk objective: listen to his tale once."}
+{"done": true, "quests": 13}

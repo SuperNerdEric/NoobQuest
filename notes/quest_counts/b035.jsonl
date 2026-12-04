@@ -1,0 +1,33 @@
+{"q": 921, "counts": {"item:5184": {"n": 1, "from": "objective", "read": "Filled Crystal Phial (1)"}}, "note": "The empty Crystal Phial (1) is the provided item; our key is the filled phial from the Shadowglen moonwell, 1 needed."}
+{"q": 3521, "counts": {"item:10639": {"n": 7, "from": "objective", "read": "Hyacinth Mushroom (7)"}, "item:10641": {"n": 4, "from": "objective", "read": "Moonpetal Lily (4)"}, "item:10640": {"n": 1, "from": "objective", "read": "Webwood Ichor (1)"}}, "note": "Quest text agrees: 7 Hyacinth Mushrooms, 4 Moonpetal Lilies, 1 Webwood Ichor. Bare 7 and 4 lines are icon numbers."}
+{"q": 747, "counts": {"item:4739": {"n": 7, "from": "objective", "read": "Plainstrider Meat (7)"}, "item:4740": {"n": 7, "from": "objective", "read": "Plainstrider Feather (7)"}}, "note": "Two separate objectives, 7 each (not 14 total); 2026 comment also says 7 of each."}
+{"q": 750, "counts": {"item:4742": {"n": 10, "from": "objective", "read": "Mountain Cougar Pelt (10)"}}}
+{"q": 753, "counts": {"item:4755": {"n": 1, "from": "objective", "read": "Water Pitcher (1)"}}}
+{"q": 757, "counts": {"item:4770": {"n": 12, "from": "objective", "read": "Bristleback Belt (12)"}}}
+{"q": 780, "counts": {"item:4848": {"n": 8, "from": "objective", "read": "Battleboar Snout (8)"}, "item:4849": {"n": 8, "from": "objective", "read": "Battleboar Flank (8)"}}, "note": "Two separate objectives, 8 each. The 10 in rewards is Tough Hunk of Bread, not a count."}
+{"q": 3376, "counts": {"item:10459": {"n": 1, "from": "objective", "read": "Chief Sharptusk Thornmantle's Head (1)"}}}
+{"q": 3906, "counts": {"kill:9026": {"n": 1, "from": "objective", "read": "Overmaster Pyron slain (1)"}}, "note": "Horde version; same NPC as 4262, read from this quest's own page."}
+{"q": 4262, "counts": {"kill:9026": {"n": 1, "from": "objective", "read": "Overmaster Pyron slain (1)"}}, "note": "Alliance version; same NPC as 3906, read from this quest's own page."}
+{"q": 8961, "counts": {"item:21987": {"n": 1, "from": "objective", "read": "Incendicite of Incendius (1)"}, "item:21988": {"n": 1, "from": "objective", "read": "Ember of Emberseer (1)"}, "item:21989": {"n": 1, "from": "objective", "read": "Ash of Asharell (1)"}, "item:22014": {"n": 1, "from": "objective", "read": "Hallowed Brazier (1)"}}, "note": "TRAP: in WoW Forever the Cinder of Cynders (our item:21989) is no longer required. The page's quest text and objective line list Ash of Asharell (1) (item 279415, from summoned boss Executor Asharell, Burning Steppes) in its place, and a 2026-11-17 comment says \"Cinder of Cynders is no longer required on WoW Forever\". item:21989 looks outdated in our data; given 1 (the replacing slot is 1, and a not-needed objective gets 1). Our data probably should swap item:21989 for the Ash of Asharell."}
+{"q": 8962, "counts": {"item:22226": {"n": 1, "from": "objective", "read": "Druidical Remains (1)"}}, "note": "Kill numbers in comments (5, 20-25, 50, 21 kills) are drop luck, not the count."}
+{"q": 8963, "counts": {"item:22227": {"n": 1, "from": "objective", "read": "Starbreeze Village Relic (1)"}}, "note": "Kill numbers in comments are drop luck (rare drop), not the count."}
+{"q": 8964, "counts": {"item:22228": {"n": 1, "from": "objective", "read": "Brilliant Sword of Zealotry (1)"}}, "note": "Kill numbers in comments (50, 100+) are drop luck, not the count."}
+{"q": 8965, "counts": {"item:22229": {"n": 1, "from": "objective", "read": "Soul Ashes of the Banished (1)"}}, "note": "Kill numbers in comments (10-15, 5, 59) are drop luck, not the count."}
+{"q": 8985, "counts": {"item:22227": {"n": 1, "from": "objective", "read": "Starbreeze Village Relic (1)"}}, "note": "The 3s in rewards are Bloodkelp Elixir stacks, not a count; comment kill numbers are drop luck."}
+{"q": 8986, "counts": {"item:22226": {"n": 1, "from": "objective", "read": "Druidical Remains (1)"}}, "note": "The 3s in rewards are Bloodkelp Elixir stacks, not a count; comment kill numbers are drop luck."}
+{"q": 8987, "counts": {"item:22228": {"n": 1, "from": "objective", "read": "Brilliant Sword of Zealotry (1)"}}, "note": "The 3s in rewards are Bloodkelp Elixir stacks; '26 Scarlet Praetorians' in a comment is kills before the drop, not the count."}
+{"q": 8988, "counts": {"item:22229": {"n": 1, "from": "objective", "read": "Soul Ashes of the Banished (1)"}}, "note": "The 3s in rewards are Bloodkelp Elixir stacks, not a count."}
+{"q": 8994, "counts": {"item:22138": {"n": 40, "from": "objective", "read": "Blackrock Bracer (40)"}, "item:13512": {"n": 1, "from": "objective", "read": "Flask of Supreme Power (1)"}}, "note": "Quest text agrees: 40 Blackrock Bracers and a Flask of Supreme Power. Lord Valthalak's Amulet (1) is the provided item, not one of our keys."}
+{"q": 8996, "counts": {"item:22056": {"n": 1, "from": "objective", "read": "Brazier of Beckoning (1)"}}}
+{"q": 788, "counts": {"kill:3098": {"n": 10, "from": "objective", "read": "Mottled Boar slain (10)"}}}
+{"q": 789, "counts": {"item:4862": {"n": 10, "from": "objective", "read": "Scorpid Worker Tail (10)"}}, "note": "Description agrees: \"Bring me ten of their tails\"."}
+{"q": 790, "counts": {"item:4905": {"n": 1, "from": "objective", "read": "Sarkoth's Mangled Claw (1)"}}}
+{"q": 792, "counts": {"kill:3101": {"n": 12, "from": "objective", "read": "Vile Familiar slain (12)"}}}
+{"q": 794, "counts": {"item:4859": {"n": 1, "from": "objective", "read": "Burning Blade Medallion (1)"}}}
+{"q": 4402, "counts": {"item:11583": {"n": 10, "from": "objective", "read": "Cactus Apple (10)"}}, "note": "Description agrees (\"bring me 10 cactus apples\"). The 50 and 10 under rewards are money and Cactus Apple Surprise, not counts."}
+{"q": 5441, "counts": {"kill:10556": {"n": 5, "from": "objective", "read": "Peons Awoken (5)"}}, "note": "Friendly NPC: Lazy Peon is woken with the Foreman's Blackjack while asleep, 5 times (quest text: \"Wake up 5 peons\"). The Foreman's Blackjack (Provided) (1) line is the provided tool, not our key."}
+{"q": 6394, "counts": {"item:16332": {"n": 1, "from": "objective", "read": "Thazz'ril's Pick (1)"}}}
+{"q": 978, "counts": {"item:12383": {"n": 10, "from": "objective", "read": "Moontouched Feather (10)"}}, "note": "Winterspring feathers, 10; not to be confused with the Hinterlands prerequisite 3661 (15 Wildkin Feathers)."}
+{"q": 3661, "counts": {"item:10819": {"n": 15, "from": "objective", "read": "Wildkin Feather (15)"}}, "note": "Hinterlands feathers, 15 (quest text agrees); not the 10 of follow-up 978."}
+{"q": 97277, "counts": {"kill:269075": {"n": 1, "from": "objective", "read": "Snow Leopard Prowler slain (1)"}, "item:277976": {"n": 1, "from": "objective", "read": "Gozwin's Mechanic's Log (1)"}}}
+{"done": true, "quests": 32}

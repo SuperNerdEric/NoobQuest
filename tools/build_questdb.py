@@ -233,24 +233,16 @@ def factions(mask):
     return f
 
 
-_WH_COUNT_RE = re.compile(r"^(.+?)(?: slain)? \((\d+)\)$")
-
-
-def wowhead_counts(qid):
-    """objective counts from the Wowhead Forever page's quest text: "Venture Co. Worker slain (14)", "Snickerfang Jowl (3)"
-    (name lower-cased -> count). The game's own objective lines, so they beat reading numbers out of the prose."""
-    out = {}
-    p = os.path.join(ROOT, 'wowhead', 'quests', f'{qid}.txt')
-    if not qid or not os.path.exists(p): return out
-    t = open(p, encoding='utf-8').read()
-    i = t.find('## Quest text')
-    if i < 0: return out
-    j = t.find('## Map pins', i)
-    for line in t[i:j if j > 0 else len(t)].splitlines():
-        m = _WH_COUNT_RE.match(line.strip())
-        if m and '(Provided)' not in line: out.setdefault(m.group(1).strip().lower(), int(m.group(2)))
-    return out
-
+# Objective counts (data/quest_counts.json): how many of each objective a quest needs, read by hand from every quest's
+# Wowhead Forever page and checked by a second, independent reading (notes/quest_counts/README.md). quest id ->
+# objective key -> {"n": count, "from": where on the page, "read": the words it was read from}. The key is
+# "<kind>:<id>" (item:750, kill:1234, object:5678, killcredit:<first credited NPC>), "<kind>:<id>#2" for the second
+# objective of a quest with the same kind and id. QuestieDB has no counts, and nothing here guesses or parses one: an
+# objective without a hand count stops the build (read the quest's page and add it to the table).
+_QC = os.path.join(ROOT, 'data', 'quest_counts.json')
+HAND_COUNTS = {k: v for k, v in json.load(open(_QC, encoding='utf-8')).items() if not k.startswith('_')} \
+    if os.path.exists(_QC) else {}
+NO_COUNT = {}   # (quest id, key) -> quest name, objective name: objectives the table has no count for
 
 # Hand-checked objective fixes (data/quest_objective_fixes.json): quest id -> objective id ("*": every kill/item
 # objective) -> what is wrong with the QuestieDB data, from reading every quest against its Wowhead page
@@ -259,10 +251,14 @@ def wowhead_counts(qid):
 #   mobs:    the real droppers when QuestieDB lists none of them
 #   talk:    the "monster" is a friendly NPC you talk to, watch or use an item on: no kills, no fight
 #   gather:  the item is picked up from the ground; its monsters still count for danger but are not farmed
-#   count, level [lo, hi], rate: the objective count, the monsters' level, the drop rate %
+#   level [lo, hi], rate: the monsters' level, the drop rate %
+# Counts are not fixed here: they all live in data/quest_counts.json.
 _OF = os.path.join(ROOT, 'data', 'quest_objective_fixes.json')
 OBJ_FIXES = {k: v for k, v in json.load(open(_OF, encoding='utf-8')).items() if not k.startswith('_')} \
     if os.path.exists(_OF) else {}
+_fix_counts = [f'{q}/{o}' for q, v in OBJ_FIXES.items() for o, f in v.items() if isinstance(f, dict) and 'count' in f]
+if _fix_counts:
+    sys.exit(f'quest_objective_fixes.json holds counts ({", ".join(_fix_counts[:10])}): put them in data/quest_counts.json')
 
 
 REWARDS = defaultdict(list)
@@ -359,15 +355,21 @@ def tradeable(it):
 
 
 def objectives(q, fac, qid=None):
-    objs, text = [], ' '.join(q.get('objectivesText') or [])
-    whc = wowhead_counts(qid)
+    objs = []
     fx = OBJ_FIXES.get(str(qid)) or {}
+    hc = HAND_COUNTS.get(str(qid)) or {}
+    seen = defaultdict(int)
 
-    def cnt_of(name):
-        # The count is the game's own objective line on the Wowhead page ("Venture Co. Worker slain (14)"). No guessing
-        # from the prose: when the page has no line for it, the count is 1. To correct a count, read the quest's Wowhead
-        # text by hand and put the real number in data/quest_objective_fixes.json ("count").
-        return whc.get((name or '').lower()) or 1
+    def cnt_of(kind, oid, name):
+        # the hand-read count from data/quest_counts.json; none there: noted (the build stops) and 1 meanwhile
+        key = f'{kind}:{oid}'
+        seen[key] += 1
+        if seen[key] > 1: key += f'#{seen[key]}'
+        c = hc.get(key)
+        if not c or not isinstance(c.get('n'), int) or c['n'] < 1:
+            NO_COUNT[(str(qid), key)] = (q.get('name'), name)
+            return 1
+        return c['n']
     raw = q.get('objectives') or []
     if isinstance(raw, dict): raw = [raw.get(str(i)) for i in range(1, 7)]
     raw = [(list(g.values()) if isinstance(g, dict) else g) for g in raw]
@@ -399,15 +401,16 @@ def objectives(q, fac, qid=None):
         for o in raw[0]:
             if o and o[0] is not None:
                 n = qdb.N.get(str(o[0])) or {}
-                add('kill', o[0], n.get('name'), cnt_of(n.get('name')), [mobinfo(o[0])], [])
+                add('kill', o[0], n.get('name'), cnt_of('kill', o[0], n.get('name')), [mobinfo(o[0])], [])
     if len(raw) > 1 and raw[1]:
         for o in raw[1]:
             if o and o[0] is not None:
                 e = qdb.O.get(str(o[0])) or {}
-                add('object', o[0], o[1] if len(o) > 1 and o[1] else e.get('name'), cnt_of(o[1] if len(o) > 1 and o[1] else e.get('name')), [], [o[0]])
+                nm = o[1] if len(o) > 1 and o[1] else e.get('name')
+                add('object', o[0], nm, cnt_of('object', o[0], nm), [], [o[0]])
     # items the quest needs but does not list as objectives (requiredSourceItems: keys, picks, the War Horn
-    # Mouthpiece for Khan Hratha) unless the quest giver hands them out: treated as extra item objectives (count 1),
-    # so the router farms / buys them, or marks the quest undoable when they have no source
+    # Mouthpiece for Khan Hratha) unless the quest giver hands them out: treated as extra item objectives (their count
+    # is hand-read too, usually 1), so the router farms / buys them, or marks the quest undoable when they have no source
     raw = list(raw) + [None] * (3 - len(raw)) if len(raw) < 3 else list(raw)
     listed = {o[0] for o in (raw[2] or []) if o}
     extra = [r for r in (q.get('requiredSourceItems') or []) if r and r != q.get('sourceItemId') and r not in listed]
@@ -416,7 +419,7 @@ def objectives(q, fac, qid=None):
         for o in raw[2]:
             if not o or o[0] is None: continue
             it = qdb.I.get(str(o[0])) or {}
-            cnt = cnt_of(it.get('name'))
+            cnt = cnt_of('item', o[0], it.get('name'))
             rates = DROPS.get(int(o[0])) or DROPS.get(str(o[0])) or {}
             dm = lambda ids: [dict(mobinfo(n), dropRate=rates.get(n) or rates.get(str(n))) for n in ids]
             f = fx.get(str(o[0])) or {}
@@ -483,14 +486,11 @@ def objectives(q, fac, qid=None):
             if o and o[0]:
                 ids = o[0] if isinstance(o[0], list) else [o[0]]
                 nm = next((x for x in o[1:] if isinstance(x, str)), None) or (qdb.N.get(str(ids[0])) or {}).get('name')
-                add('killcredit', ids[0], nm, cnt_of(nm), [mobinfo(i) for i in ids[:6]], [])
+                add('killcredit', ids[0], nm, cnt_of('killcredit', ids[0], nm), [mobinfo(i) for i in ids[:6]], [])
     for o in objs:
         # "*" (every kill/item objective) and the objective's own id both apply; the objective's own keys win
         f = dict((fx.get('*') or {}) if o['kind'] in ('kill', 'killcredit', 'item') else {}, **(fx.get(str(o.get('id'))) or {}))
         if not f: continue
-        if f.get('count'):
-            o['count'] = f['count']
-            if o.get('buy'): o['buy']['count'] = f['count']
         if f.get('rate'): o['dropRate'] = f['rate']
         for m in o.get('mobs', []):
             if f.get('rate'): m['dropRate'] = f['rate']
@@ -893,8 +893,14 @@ def tag_dungeon(o, q):
 
 
 if __name__ == '__main__':
-    for fac in sys.argv[1:] or ['H', 'A']:
-        tab = build(fac)
+    tabs = {fac: build(fac) for fac in sys.argv[1:] or ['H', 'A']}
+    if NO_COUNT:
+        # no guessing: every count is read by hand from the quest's Wowhead page (notes/quest_counts/README.md)
+        for (qid, key), (qname, oname) in sorted(NO_COUNT.items(), key=lambda kv: (int(kv[0][0]), kv[0][1])):
+            print(f'  quest {qid} "{qname}": {key} "{oname}"')
+        sys.exit(f'{len(NO_COUNT)} objectives have no hand-read count in data/quest_counts.json (listed above): read each '
+                 f'quest\'s Wowhead page and add them. Nothing was written.')
+    for fac, tab in tabs.items():
         json.dump(tab, open(os.path.join(ROOT, 'data', f'questdb_{fac}.json'), 'w'))
         with open(os.path.join(ROOT, 'data', f'questdb_{fac}.csv'), 'w', newline='', encoding='utf-8') as fh:
             w = csv.writer(fh)

@@ -1,0 +1,14 @@
+{"q": 388, "counts": {"item:2909": {"n": 10, "from": "objective", "read": "Red Wool Bandana (10)"}}, "note": "Quest text, description ('Bring me 10 of their precious Wool Bandanas') and progress text all agree on 10; 2026 comment also says loot 10."}
+{"q": 391, "counts": {"item:2926": {"n": 1, "from": "objective", "read": "Head of Bazil Thredd (1)"}}}
+{"q": 1445, "counts": {"item:6181": {"n": 20, "from": "objective", "read": "Fetish of Hakkar (20)"}}, "note": "Forever-era comment (2026-11-20) also speaks of 'the necessary 20 fetishes'."}
+{"q": 1446, "counts": {"item:6212": {"n": 1, "from": "objective", "read": "Head of Jammal'an (1)"}}}
+{"q": 1475, "counts": {"item:6288": {"n": 10, "from": "objective", "read": "Atal'ai Tablet (10)"}}, "note": "Comments talk about 3 tablets per respawn in the Broken Hall; that is a spawn group, not the count. Quest needs 10."}
+{"q": 3528, "counts": {"item:10662": {"n": 1, "from": "objective", "read": "Filled Egg of Hakkar (1)"}, "item:10663": {"n": 1, "from": "objective", "read": "Essence of Hakkar (1)"}}, "note": "Packet flags Essence of Hakkar as not a listed objective, but the Wowhead quest text does show 'Essence of Hakkar (1)'. Comments: loot the Essence from the Avatar and right-click it to fill the provided Egg of Hakkar (item 10465, not our key). One of each."}
+{"q": 1104, "counts": {"item:5794": {"n": 6, "from": "objective", "read": "Salty Scorpid Venom (6)"}}}
+{"q": 1105, "counts": {"item:5795": {"n": 9, "from": "objective", "read": "Hardened Tortoise Shell (9)"}}, "note": "A comment quoting the quest log ('Hardened Tortoise Shell: 0/9') confirms 9."}
+{"q": 1107, "counts": {"item:5796": {"n": 10, "from": "objective", "read": "Encrusted Tail Fin (10)"}}, "note": "One comment mentions killing 'the 20 we needed' as a pair of players (10 each); the quest needs 10."}
+{"q": 1108, "counts": {"item:5797": {"n": 10, "from": "objective", "read": "Indurium Flake (10)"}}, "note": "Forever-era comment (2026-11-28) also says 'get all 10'."}
+{"q": 1110, "counts": {"item:5798": {"n": 30, "from": "objective", "read": "Rocket Car Parts (30)"}}}
+{"q": 1147, "counts": {"kill:4130": {"n": 5, "from": "objective", "read": "Silithid Searcher slain (5)"}, "kill:4133": {"n": 5, "from": "objective", "read": "Silithid Hive Drone slain (5)"}, "kill:4131": {"n": 5, "from": "objective", "read": "Silithid Invader slain (5)"}}, "note": "Three separate objective lines, 5 each (not 15 total); map pins confirm ids 4130 Searcher, 4131 Invader, 4133 Hive Drone."}
+{"q": 1148, "counts": {"item:5855": {"n": 1, "from": "objective", "read": "Silithid Heart (1)"}, "item:5854": {"n": 5, "from": "objective", "read": "Silithid Talon (5)"}, "item:5853": {"n": 3, "from": "objective", "read": "Intact Silithid Carapace (3)"}}, "note": "The 'Cracked Silithid Carapace (1)' provided item (5877) is the quest starter, not our key item:5853 Intact Silithid Carapace (3)."}
+{"done": true, "quests": 13}

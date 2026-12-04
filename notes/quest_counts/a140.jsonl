@@ -1,0 +1,24 @@
+{"q": 5041, "counts": {"item:12708": {"n": 1, "from": "objective", "read": "Crossroads' Supply Crates (1)"}}}
+{"q": 5042, "counts": {"item:5075": {"n": 4, "from": "objective", "read": "Blood Shard (4)"}}, "note": "Repeatable buff turn-in; progress text: I will need 4 blood shards."}
+{"q": 5043, "counts": {"item:5075": {"n": 4, "from": "objective", "read": "Blood Shard (4)"}}, "note": "Repeatable buff turn-in; progress text: Bring me 4 blood shards."}
+{"q": 5044, "counts": {"item:5075": {"n": 4, "from": "objective", "read": "Blood Shard (4)"}}, "note": "Repeatable buff turn-in; progress text: bring me 4 blood shards."}
+{"q": 5045, "counts": {"item:5075": {"n": 4, "from": "objective", "read": "Blood Shard (4)"}}, "note": "Repeatable buff turn-in; progress text: Bring me 4 blood shards."}
+{"q": 5046, "counts": {"item:5075": {"n": 4, "from": "objective", "read": "Blood Shard (4)"}}, "note": "Repeatable buff turn-in; progress text: Bring me 4 blood shards."}
+{"q": 5052, "counts": {"item:5075": {"n": 1, "from": "objective", "read": "Blood Shard (1)"}}, "note": "This quest needs one shard; the 4- and 10-shard counts in comments belong to the repeatable buff quests it unlocks."}
+{"q": 6543, "counts": {"item:16764": {"n": 1, "from": "objective", "read": "Warsong Scout Update (1)"}, "item:16763": {"n": 1, "from": "objective", "read": "Warsong Runner Update (1)"}, "item:16765": {"n": 1, "from": "objective", "read": "Warsong Outrider Update (1)"}, "item:16746": {"n": 3, "from": "comment", "read": "you have to right click the bundle of reports, they will split into 3 and only then you can hand them in"}}, "note": "Warsong Report is not a listed objective: the provided Bundle of Reports (1) opens into 3 reports, one handed to each of Scout, Runner and Outrider (description: Give them each a report), so none remain at turn-in. 3 is the total the quest uses; use 1 if only holding one matters."}
+{"q": 9267, "counts": {"item:2589": {"n": 40, "from": "objective", "read": "Linen Cloth (40)"}, "item:3371": {"n": 4, "from": "objective", "read": "Empty Vial (4)"}}, "note": "Repeatable rep turn-in; comments confirm 40 linen and 4 empty vials per turn-in."}
+{"q": 92706, "counts": {"item:253710": {"n": 1, "from": "objective", "read": "Bruuz's Dorsal Fin (1)"}}}
+{"q": 95494, "counts": {"item:269715": {"n": 6, "from": "objective", "read": "Savannah Lion Hide (6)"}}}
+{"q": 95507, "counts": {"item:269719": {"n": 8, "from": "objective", "read": "Trapped Game (8)"}}}
+{"q": 95508, "counts": {"kill:261367": {"n": 1, "from": "objective", "read": "Assist Walton (1)"}}, "note": "The only objective line is Assist Walton (1); its requirement pin is npc 261367 Terry Longdrink, and comments say killing Terry ends the encounter."}
+{"q": 95621, "counts": {"item:270151": {"n": 1, "from": "objective", "read": "Benedict's Orders (1)"}}}
+{"q": 95774, "counts": {"item:277277": {"n": 4, "from": "objective", "read": "Olgra's Adornments (4)"}}}
+{"q": 95819, "counts": {"item:270897": {"n": 1, "from": "objective", "read": "Massive Pile of Completed Forms (1)"}}, "note": "Page also lists Advertising License Application (1), which is not one of our keys."}
+{"q": 97003, "counts": {"item:276070": {"n": 1, "from": "objective", "read": "Chol'aruk's Head (1)"}}}
+{"q": 97005, "counts": {"item:276070": {"n": 1, "from": "objective", "read": "Chol'aruk's Head (1)"}}}
+{"q": 97250, "counts": {"kill:268622": {"n": 2, "from": "objective", "read": "Encroaching Soldier slain (2)"}, "kill:268623": {"n": 1, "from": "objective", "read": "Outraged Pillager slain (1)"}}, "note": "Comments: one elite and two normal mobs spawn together, matching 2 soldiers + 1 pillager."}
+{"q": 97253, "counts": {"item:277331": {"n": 5, "from": "objective", "read": "Handful of Complicated Parts (5)"}}}
+{"q": 98093, "counts": {"kill:4128": {"n": 7, "from": "objective", "read": "Hecklefang Stalker slain (7)"}, "kill:3238": {"n": 7, "from": "objective", "read": "Stormhide slain (7)"}}, "note": "Two separate lines of 7 each; quest text also says 7 Stormhide lizards and 7 Hecklefang Stalkers."}
+{"q": 98248, "counts": {"item:280180": {"n": 1, "from": "objective", "read": "Shipping Label (1)"}}}
+{"q": 166, "counts": {"item:3637": {"n": 1, "from": "objective", "read": "Head of VanCleef (1)"}}}
+{"done": true, "quests": 23}

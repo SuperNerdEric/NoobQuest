@@ -1,0 +1,17 @@
+{"q": 95378, "counts": {"item:273291": {"n": 1, "from": "objective", "read": "Bones of Tyaeha Darkoath (1)"}, "item:273292": {"n": 1, "from": "objective", "read": "Bones of Dazka Shadowsleep (1)"}, "item:273290": {"n": 1, "from": "objective", "read": "Bones of Frezzlie Popwhiz (1)"}}}
+{"q": 95568, "counts": {"item:260176": {"n": 10, "from": "objective", "read": "Untainted Seed (10)"}}}
+{"q": 95569, "counts": {"item:269920": {"n": 12, "from": "objective", "read": "Hyjal Owl Egg (12)"}}}
+{"q": 95792, "counts": {"kill:262473": {"n": 8, "from": "objective", "read": "Cinderscale Whelp slain (8)"}, "kill:262477": {"n": 4, "from": "objective", "read": "Cinderscale Warrior slain (4)"}}}
+{"q": 95793, "counts": {"kill:249229": {"n": 12, "from": "objective", "read": "Felguard Sentinel slain (12)"}}}
+{"q": 96296, "counts": {"object:651409": {"n": 6, "from": "objective", "read": "Corrupted Growth (6)"}}, "note": "Quest text: \"Find and remove 6 Corrupted Knots from the trees nearby.\" Wowhead pins: 651409 is the quest-START Corrupted Growth object (4 spawns); the requirement object is 651430 \"Corrupted Growth\" (9 spawns). Same objective by name and meaning, so 6 for our key, but our key id may be the starter object rather than the one you click for credit."}
+{"q": 96561, "counts": {"item:274800": {"n": 1, "from": "objective", "read": "Fishing Trip (1)"}}, "note": "Page also lists \"Embroidered Scabbard (Provided) (1)\", handed in at the end but not one of our keys. No start NPC (quest opens by unfolding Tobin's parchment); ends at object Broken Fishing Basket."}
+{"q": 96957, "counts": {"item:275927": {"n": 20, "from": "objective", "read": "Sun-Bleached Bone (20)"}}}
+{"q": 96971, "counts": {"item:275958": {"n": 8, "from": "objective", "read": "Abandoned Supplies (8)"}}, "note": "Provided item Tuft of Fox Fur (1) is used on demons as a distraction; not one of our keys."}
+{"q": 97009, "counts": {"item:276100": {"n": 12, "from": "objective", "read": "Felhound Spike (12)"}}, "note": "Comments: very low drop rate from Defiling Hounds (40+ and exactly 50 kills reported; rate said to fall while holding all items for quest 92960). Count stays 12."}
+{"q": 97169, "counts": {"item:18880": {"n": 1, "from": "objective", "read": "Darkreaver's Head (1)"}}, "note": "Shaman-only Alliance dungeon quest (Scholomance). Provided item Divination Scryer (1) summons the spirits; not one of our keys."}
+{"q": 97378, "counts": {"item:277972": {"n": 1, "from": "objective", "read": "Mirrorscale's Wing (1)"}}}
+{"q": 97449, "counts": {"item:16670": {"n": 1, "from": "objective", "read": "Boots of Elements (1)"}, "item:16668": {"n": 1, "from": "objective", "read": "Kilt of Elements (1)"}, "item:16669": {"n": 1, "from": "objective", "read": "Pauldrons of Elements (1)"}}, "note": "Provided item Top Piece of Lord Valthalak's Amulet (1) is not one of our keys. Packet header says Alliance and Horde; page says Side: Alliance."}
+{"q": 98072, "counts": {"item:279385": {"n": 8, "from": "objective", "read": "Pristine Crimson Scale (8)"}}, "note": "Comment (Mypciscraze) agrees: \"Loot from Whelp 8 [item=279385]\"; about 30% drop rate reported."}
+{"q": 98208, "counts": {"item:279915": {"n": 1, "from": "objective", "read": "Nord'el (1)"}}}
+{"q": 99194, "counts": {"item:14047": {"n": 60, "from": "objective", "read": "Runecloth (60)"}}, "note": "Packet quest log text is (none) and the page has no quest-text lines; the objective line follows the progress text, which agrees: \"We'll initially accept a single donation of sixty\"."}
+{"done": true, "quests": 16}

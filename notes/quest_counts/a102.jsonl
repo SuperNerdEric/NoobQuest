@@ -1,0 +1,35 @@
+{"q": 127, "counts": {"item:1467": {"n": 10, "from": "objective", "read": "Spotted Sunfish (10)"}}}
+{"q": 128, "counts": {"kill:435": {"n": 15, "from": "objective", "read": "Blackrock Champion slain (15)"}}}
+{"q": 150, "counts": {"item:1468": {"n": 8, "from": "objective", "read": "Murloc Fin (8)"}}}
+{"q": 169, "counts": {"item:3633": {"n": 1, "from": "objective", "read": "Head of Gath'Ilzogg (1)"}}}
+{"q": 180, "counts": {"item:3632": {"n": 1, "from": "objective", "read": "Fangore's Paw (1)"}}}
+{"q": 246, "counts": {"kill:423": {"n": 10, "from": "objective", "read": "Redridge Mongrel slain (10)"}, "kill:424": {"n": 6, "from": "objective", "read": "Redridge Poacher slain (6)"}}}
+{"q": 249, "counts": {"item:3617": {"n": 1, "from": "objective", "read": "Pendant of Shadow (1)"}}}
+{"q": 3741, "counts": {"item:10958": {"n": 1, "from": "objective", "read": "Hilary's Necklace (1)"}}}
+{"q": 95816, "counts": {"item:270897": {"n": 1, "from": "objective", "read": "Massive Pile of Completed Forms (1)"}}, "note": "Page also lists 'Advertising License Application (1)', which is not one of our keys; the quest provides 'Massive Pile of Forms (1)' to fill in."}
+{"q": 95999, "counts": {"item:271872": {"n": 1, "from": "objective", "read": "Broken Staff of Incinerator Gar'im (1)"}}}
+{"q": 98247, "counts": {"item:280179": {"n": 1, "from": "objective", "read": "Shipping Label (1)"}}}
+{"q": 98386, "counts": {"object:673101": {"n": 6, "from": "objective", "read": "Tarantula Egg destroyed (6)"}, "killcredit:505": {"n": 12, "from": "objective", "read": "Greater Tarantula slain (12)"}}, "note": "The extra 'Greater Tarantula (1)' lines under the slain line are the page listing the credited NPC variants, not separate counts. A comment links the eggs as object 673085 (ours is 673101), same objective: destroy 6."}
+{"q": 98387, "counts": {"item:280841": {"n": 8, "from": "objective", "read": "Stolen Weapon (8)"}, "item:280839": {"n": 10, "from": "objective", "read": "Blackrock Supplies (10)"}}}
+{"q": 98407, "counts": {"item:280911": {"n": 5, "from": "objective", "read": "Spiked Collar (5)"}}}
+{"q": 93786, "counts": {"kill:256383": {"n": 12, "from": "objective", "read": "Meadowsbrook Farmhand slain (12)"}}}
+{"q": 93787, "counts": {"item:262640": {"n": 6, "from": "objective", "read": "Feed Satchel (6)"}}}
+{"q": 93788, "counts": {"item:263972": {"n": 10, "from": "objective", "read": "Woodworker's Axe (10)"}}}
+{"q": 94481, "counts": {"kill:256749": {"n": 8, "from": "objective", "read": "Rog'mar Trainee fed (8)"}}, "note": "Friendly NPCs fed with the provided Hearty Stew (1); 8 trainees fed."}
+{"q": 94483, "counts": {"kill:270667": {"n": 8, "from": "objective", "read": "Farholde Priest slain (8)"}, "kill:257926": {"n": 12, "from": "objective", "read": "Farholde Scout slain (12)"}}}
+{"q": 94532, "counts": {"kill:255770": {"n": 8, "from": "objective", "read": "Redridge Mystic slain (8)"}, "kill:255772": {"n": 8, "from": "objective", "read": "Redridge Trapper slain (8)"}, "kill:255769": {"n": 6, "from": "objective", "read": "Redridge Brute slain (6)"}}}
+{"q": 94533, "counts": {"item:265357": {"n": 1, "from": "objective", "read": "Snargl's Snout (1)"}}}
+{"q": 94535, "counts": {"item:265358": {"n": 40, "from": "objective", "read": "Stolen Ore (40)"}}}
+{"q": 94614, "counts": {"kill:258574": {"n": 8, "from": "objective", "read": "Mudfin Warrior slain (8)"}, "kill:258573": {"n": 8, "from": "objective", "read": "Mudfin Oracle slain (8)"}}}
+{"q": 94615, "counts": {"item:267223": {"n": 1, "from": "objective", "read": "Pawprint Tracing (1)"}}}
+{"q": 94617, "counts": {"item:265738": {"n": 1, "from": "objective", "read": "Sootfur's Pelt (1)"}}}
+{"q": 94670, "counts": {"kill:257056": {"n": 1, "from": "objective", "read": "Buzzbeak defeated (1)"}}}
+{"q": 94672, "counts": {"kill:256952": {"n": 8, "from": "objective", "read": "Twilight Raider slain (8)"}, "kill:254560": {"n": 8, "from": "objective", "read": "Twilight Shadowmancer slain (8)"}, "kill:256798": {"n": 8, "from": "objective", "read": "Twilight Neophyte slain (8)"}}, "note": "Quest log text names only Raiders and Neophytes (8 each), but the page has three separate objective lines, including 'Twilight Shadowmancer slain (8)'; map pins list all three NPCs as requirements. Each key gets its own line's 8."}
+{"q": 94678, "counts": {"kill:255770": {"n": 8, "from": "objective", "read": "Redridge Mystic slain (8)"}, "kill:255772": {"n": 8, "from": "objective", "read": "Redridge Trapper slain (8)"}, "kill:255769": {"n": 6, "from": "objective", "read": "Redridge Brute slain (6)"}}}
+{"q": 94679, "counts": {"item:265357": {"n": 1, "from": "objective", "read": "Snargl's Snout (1)"}}}
+{"q": 94680, "counts": {"item:265745": {"n": 3, "from": "objective", "read": "Twilight Missive (3)"}}}
+{"q": 94727, "counts": {"kill:260931": {"n": 1, "from": "objective", "read": "Twilight miner convinced (1)"}}, "note": "Clubtoe (npc 260931) is the miner on the map pin; comments: talk to him, he turns hostile, beat him to complete."}
+{"q": 94734, "counts": {"item:265808": {"n": 8, "from": "objective", "read": "Sweetberry (8)"}, "item:265806": {"n": 12, "from": "objective", "read": "Riverweed (12)"}}}
+{"q": 94739, "counts": {"kill:258491": {"n": 1, "from": "objective", "read": "Kronk defeated (1)"}}}
+{"q": 94745, "counts": {"kill:256795": {"n": 8, "from": "objective", "read": "Twilight Fanatic slain (8)"}, "kill:256797": {"n": 8, "from": "objective", "read": "Twilight Corrupter slain (8)"}, "kill:256799": {"n": 8, "from": "objective", "read": "Twilight Champion slain (8)"}}}
+{"done": true, "quests": 34}
