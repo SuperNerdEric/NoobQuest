@@ -29,8 +29,9 @@ objectives have no count; quests with none of these need no count.)
    keeps either one, or a third number, only from the words on the page. Quests that share an objective (the
    Morrowgrain quests' soil and seeds, the slime samples of 4293 / 4294) sit in one audit packet, so they are counted
    the same way.
-6. `tools/quest_counts_merge.py table` writes `data/quest_counts.json` from the agreed / judged / audited readings
-   (`by`: both, judge, audit), with the words each count was read from.
+6. The table was filled once from the agreed / judged / audited readings (`by`: both, judge, audit), with the words
+   each count was read from. The command that wrote it is gone: no tool writes `data/quest_counts.json`, and every
+   later change is a hand edit.
 
 ## Result (December 2026)
 
@@ -55,4 +56,7 @@ objectives have no count; quests with none of these need no count.)
 ## Adding or fixing a count
 
 Read the quest's Wowhead page and edit its entry in `data/quest_counts.json` by hand (`n`, `from`, `read`). New quests
-or objectives (a QuestieDB update) make `tools/build_questdb.py` stop with the list of objectives to read.
+or objectives (a QuestieDB update, or a hand fix that swaps or adds an objective) make `tools/build_questdb.py` stop
+with the list of objectives to read; a count left behind for an objective the quest no longer has stops it too. No
+script fills or rewrites the table, and nothing is parsed from the pages: every entry is a person's (or a reading
+agent's) reading of the page.
