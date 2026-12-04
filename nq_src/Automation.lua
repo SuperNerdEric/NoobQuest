@@ -66,28 +66,59 @@ end
 -- Safety net: at the giver of the current accept step, the quest is not in the NPC's list although we are high enough
 -- (the data missed a rule that closes it). Leave it out from now on and plan again, so the guide never waits on a
 -- quest the game will not give. ids: available quest ids (gossip), or nil with titles (old-style greeting).
+-- The verdict waits RECHECK_AFTER seconds and checks again, so an accept the quest log has not caught up with yet (the
+-- list comes back without the quest before QUEST_ACCEPTED) never reads as "not offered".
+local RECHECK_AFTER = 2   -- seconds
+local pending = {}        -- quest id -> a recheck is scheduled
+
+-- the current accept step's quest, if it still looks missing (not taken, done, skipped, or just offered / accepted)
+local function stillMissing(id)
+	local G = NQ.Guide
+	local s = G and G.steps and G.steps[1]
+	if not s or s[1] ~= STEP.ACCEPT or s[2] ~= id then return nil end
+	local q = NQ.Q and NQ.Q[id]
+	if not q or NQ.state.log[id] or NQ.state.completed[id] or NQ.char.skipped[id] then return nil end
+	if recentlySeen(id) then return nil end
+	if C_QuestLog and C_QuestLog.IsOnQuest then
+		local ok, onq = pcall(C_QuestLog.IsOnQuest, id)
+		if ok and onq then return nil end
+	end
+	return q
+end
+
+local function offeredText(ids, titles)
+	local out = {}
+	for _, v in ipairs(ids or {}) do out[#out + 1] = tostring(v) end
+	for _, t in ipairs(titles or {}) do out[#out + 1] = '"' .. tostring(t) .. '"' end
+	return #out > 0 and table.concat(out, ", ") or "nothing"
+end
+
 local function checkOffered(ids, titles)
 	local G = NQ.Guide
 	local s = G and G.steps and G.steps[1]
 	if not s or s[1] ~= STEP.ACCEPT then return end
 	local id = s[2]
-	local q = NQ.Q and NQ.Q[id]
-	if not q or NQ.state.log[id] or NQ.state.completed[id] or NQ.char.skipped[id] then return end
-	if recentlySeen(id) then return end                               -- just offered / accepted: the log lags behind
-	if C_QuestLog and C_QuestLog.IsOnQuest then
-		local ok, onq = pcall(C_QuestLog.IsOnQuest, id)
-		if ok and onq then return end
-	end
+	local q = stillMissing(id)
+	if not q then return end
 	local npc = UnitName("npc")
 	if npc == nil or (issecretvalue and issecretvalue(npc)) then return end
 	if npc ~= q[NQ.F.SNAME] then return end                          -- not this quest's giver
 	if math.floor(NQ.state.level) < (q[NQ.F.RL] or 1) then return end     -- too low: the level is the reason, it comes later
-	for _, v in ipairs(ids or {}) do if v == id then return end end
-	for _, t in ipairs(titles or {}) do if t == q[NQ.F.NAME] then return end end
-	NQ.char.skipped[id] = "closed"
-	NQ.Print(npc .. " does not offer " .. q[NQ.F.NAME] .. " to you (a quest you did closed it) - left out, re-planning")
-	G.steps = {}
-	if G.mode == "cached" then G.Refresh() else G.Replan() end
+	for _, v in ipairs(ids or {}) do if v == id then markSeen(id); return end end
+	for _, t in ipairs(titles or {}) do if t == q[NQ.F.NAME] then markSeen(id); return end end
+	if pending[id] then return end
+	pending[id] = true
+	local offered = offeredText(ids, titles)
+	C_Timer.After(RECHECK_AFTER, function()
+		pending[id] = nil
+		local q2 = stillMissing(id)
+		if not q2 then return end
+		NQ.char.skipped[id] = "closed"
+		NQ.Print(npc .. " does not offer " .. q2[NQ.F.NAME] .. " to you (a quest you did closed it) - left out, re-planning"
+			.. " (expected " .. id .. ", NPC offered " .. offered .. ")")
+		G.steps = {}
+		if G.mode == "cached" then G.Refresh() else G.Replan() end
+	end)
 end
 
 function handlers.GOSSIP_SHOW()

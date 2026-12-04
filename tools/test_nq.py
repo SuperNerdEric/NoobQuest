@@ -1448,6 +1448,53 @@ G.mode = "live"
 if #cands == 0 then got[#got+1] = "no item-started quest near this level" end
 return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. table.concat(got, "; ")
 ''')
+# the "does not offer" safety net: the verdict waits for a recheck, so the gossip list that comes back right after an accept
+# (before the quest log has it) never closes the quest; a quest really missing is left out, the message naming the ids
+_offer = L.execute('''
+local NQ, G, STEP, F = NoobQuest, NoobQuest.Guide, NoobQuest.STEP, NoobQuest.F
+local id, q
+for k, v in pairs(NQ.Q) do
+  if v[F.SNAME] and not NQ.state.log[k] and not NQ.state.completed[k] and not NQ.char.skipped[k]
+    and (v[F.RL] or 1) <= math.floor(NQ.state.level) then id, q = k, v; break end
+end
+if not id then return "ok | no quest to try" end
+local fails, said, replans = {}, {}, 0
+local print0, steps0, replan0, refresh0, mode0 = NQ.Print, G.steps, G.Replan, G.Refresh, G.mode
+NQ.Print = function(m) said[#said + 1] = m end
+G.Replan = function() replans = replans + 1 end; G.Refresh = G.Replan
+G.mode = "live"
+local offered = {}
+UnitName = function() return q[F.SNAME] end
+C_GossipInfo = {GetAvailableQuests = function() local t = {} for _, v in ipairs(offered) do t[#t + 1] = {questID = v} end return t end,
+  GetActiveQuests = function() return {} end}
+-- 1: accepted, the list comes back without it, the log catches up before the recheck
+G.steps = {{STEP.ACCEPT, id}}
+fire("GOSSIP_SHOW")
+P.log[id] = "accepted"; NQ.state.log[id] = true
+runTimers(1)
+if NQ.char.skipped[id] then fails[#fails + 1] = "closed a quest accepted before the recheck" end
+P.log[id] = nil; NQ.state.log[id] = nil
+-- 2: really not offered: left out after the recheck, the message names the expected and offered ids
+G.steps = {{STEP.ACCEPT, id}}; offered = {991, 1030}
+fire("GOSSIP_SHOW")
+if NQ.char.skipped[id] then fails[#fails + 1] = "closed before the recheck" end
+fire("GOSSIP_SHOW")   -- a second list before the recheck schedules nothing more
+runTimers(1)
+if NQ.char.skipped[id] ~= "closed" then fails[#fails + 1] = "not left out after the recheck" end
+local n = 0
+for _, m in ipairs(said) do if m:find("does not offer", 1, true) then n = n + 1 end end
+if n ~= 1 then fails[#fails + 1] = n .. " not-offered messages" end
+if replans == 0 then fails[#fails + 1] = "no re-plan" end
+local msg = said[#said] or ""
+if not msg:find("expected " .. id .. ", NPC offered 991, 1030", 1, true) then fails[#fails + 1] = "message: " .. msg end
+NQ.char.skipped[id] = nil
+NQ.Print, G.steps, G.Replan, G.Refresh, G.mode = print0, steps0, replan0, refresh0, mode0
+UnitName, C_GossipInfo = nil, nil
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | quest " .. id
+''')
+print('not-offered safety net:', _offer)
+if not _offer.startswith('ok'): sys.exit(1)
+
 # the arrow's objective icon: every step of the guide route (and the live plan) gets one, and every objective step's comes from the
 # catalog (data/objective_icons.json), not the fallback for quests it does not know
 _icons = L.execute('''
