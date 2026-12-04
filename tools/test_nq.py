@@ -1707,3 +1707,35 @@ _n = sum(_w[k] for k in ('exact', 'anchors', 'snapped', 'network', 'formula')) o
 print('baked walks: ' + ', '.join(f"{k} {100 * _w[k] / _n:.0f}%" for k in ('exact', 'anchors', 'snapped', 'network', 'formula'))
       + f' of {_n} distinct walks')
 
+
+# quests that give no XP (data/quest_xp.json says 0) are kept only for the chain they open (tools/build_nq.py
+# chain_links): each lists the kept quests it opens (F.OPENS), and is usable only while one of those is (R.Usable)
+_nox = L.execute('''
+local R, NQ, F = NoobQuest.Router, NoobQuest, NoobQuest.F
+local n, usable, bad = 0, 0, {}
+for id, q in pairs(NQ.Q) do
+  local op = q[F.OPENS]
+  if (q[F.XP] or 0) > 0 then
+    if op ~= 0 then bad[#bad + 1] = id .. ": gives XP but has an OPENS list" end
+  elseif type(op) ~= "table" or #op == 0 then
+    bad[#bad + 1] = id .. ": gives no XP and opens nothing"
+  else
+    n = n + 1
+    for _, f in ipairs(op) do if not NQ.Q[f] then bad[#bad + 1] = id .. ": opens " .. f .. ", which is not kept" end end
+    if R.Usable(q) then
+      usable = usable + 1
+      local any = false
+      for _, f in ipairs(op) do if NQ.Q[f] and R.Usable(NQ.Q[f]) then any = true end end
+      if not any then bad[#bad + 1] = id .. ": usable though nothing it opens is" end
+      q[F.OPENS] = 0
+      if R.Usable(q) then bad[#bad + 1] = id .. ": usable with nothing to open" end
+      q[F.OPENS] = op
+    end
+  end
+end
+if n == 0 then return "no quest without XP kept" end
+if #bad > 0 then return table.concat(bad, "; ") end
+return "ok | " .. n .. " kept, " .. usable .. " usable for this character"
+''')
+print('quests without XP:', _nox)
+if not _nox.startswith('ok'): sys.exit(1)
