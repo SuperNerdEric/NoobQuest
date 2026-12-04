@@ -29,7 +29,9 @@ Q = _load('quests.json')
 N = _load('npcs.json')
 O = _load('objects.json')
 I = _load('items.json')
-QXP = _load('questxp.json')
+# quest id -> {"level", "xp", "from", "read", "by", ...}: each quest's level and XP, read by hand from its Wowhead
+# Forever page (data/quest_xp.json, edited by hand only: notes/quest_xp/README.md)
+QXP = {k: v for k, v in _load('quest_xp.json').items() if not k.startswith('_')}
 
 
 def _zone_names():
@@ -209,8 +211,9 @@ def is_dungeon_quest(q):
 
 
 def quest_xp(qid):
+    """(level, XP) read by hand from the quest's Wowhead Forever page (data/quest_xp.json); (None, None) if not read"""
     v = QXP.get(str(qid))
-    return (v[0], v[1]) if v else (None, None)
+    return (v.get('level'), v.get('xp')) if v else (None, None)
 
 
 def mobs_near(zone, x, y, radius=6.0, hostile_to=None):

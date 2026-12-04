@@ -104,4 +104,6 @@ and stops when a count is missing or left over, or when an entry has an unknown 
   out; 97918 is the Stormwind one players get (Sprite Jumpsprocket ends both).
 - **Level estimates**: quests without experience data get an estimated level and XP from the level median
   (`source: level-median-estimate`: 694 quests over both factions, 146 of them not repeatable, profession, event or
-  removed quests); the ones the readers found are fixed above, the rest are not checked here.
+  removed quests); the ones the readers found are fixed above, the rest are not checked here. (Since December 2026
+  nothing is estimated: every quest's level and XP are read by hand from its page, `notes/quest_xp/README.md`, and the
+  `xp` entries of `data/quest_fixes.json` moved into that table.)
