@@ -102,6 +102,8 @@ function S.Build(opts)
 	end
 	NQ.Rep = function(f) return rep[f] or NQ.REP_START[f] or 0 end   -- a fresh character: everyone's starting standing
 	NQ.HaveItem = function(item, n) return (bags[item] or 0) >= (n or 1) end
+	NQ.ItemCount = function(item) return bags[item] or 0 end
+	R.SHARED_DROPS = false   -- looted items are not kept in this world's bags: each quest is credited its own farm
 	local st0 = S.START[NQ.race]
 	local state = { level = 1, completed = {}, log = {}, logDone = {}, progress = {}, logCount = 0,
 		pos = mapPoint(st0[1], st0[2], st0[3]), hsReady = true, hsReadyAt = 0 }

@@ -75,6 +75,90 @@ function R.NearMust(q)
 	return n and n > 0 and R.IsMust(n) or false
 end
 
+-- Items several quests ask for (two quests each wanting 8 Chunks of Boar Meat). The client counts the whole stack in
+-- the bags towards every quest wanting it ("Chunk of Boar Meat: 8/8" on both with 8 in the bags), and the first
+-- turn-in takes them away. So the stack is shared out: the quests in the log that want the item take their counts
+-- from it in turn-in order (the guide's steps, then quest id), and a quest's objective is done only once the bags hold
+-- its own count on top of what the quests before it take. ObjItem: the item and count of a quest's item objective by
+-- its objective name (F.ITEMS role 1). ItemSharers: {{questID, count}, ...} of the quests in the log (and quest id,
+-- in the log or not) wanting the item, in turn-in order; nil when id is the only one.
+function R.ObjItem(q, name)
+	if type(q[F.ITEMS]) ~= "table" or not name or name == "" then return nil end
+	name = name:lower()
+	for _, it in ipairs(q[F.ITEMS]) do
+		if it[3] == 1 and type(it[4]) == "string" and it[4]:lower() == name then return it[1], it[2] end
+	end
+end
+local function itemCount(q, item)
+	for _, it in ipairs(type(q[F.ITEMS]) == "table" and q[F.ITEMS] or {}) do
+		if it[1] == item and it[3] == 1 then return it[2] end
+	end
+	for _, p in ipairs(q[F.OBJ] or {}) do if p[8] == item then return p[9] or 1 end end
+	return nil
+end
+function R.ItemSharers(id, item, n)
+	local st = NQ.state
+	if not item or item <= 0 or not st or not st.log then return nil end
+	local list = { { id, n } }
+	for qid in pairs(st.log) do
+		local q = qid ~= id and not (st.completed and st.completed[qid]) and NQ.Q[qid]
+		local c = q and itemCount(q, item)
+		if c then list[#list + 1] = { qid, c } end
+	end
+	if #list < 2 then return nil end
+	local turnAt = {}   -- the guide's turn-in order; quests without a turn-in step after, by quest id
+	local steps = NQ.Guide and NQ.Guide.steps or {}
+	for i, s in ipairs(steps) do
+		if s[1] == NQ.STEP.TURNIN and not turnAt[s[2]] then turnAt[s[2]] = i end
+	end
+	table.sort(list, function(a, b)
+		local ta, tb = turnAt[a[1]] or 1e9, turnAt[b[1]] or 1e9
+		if ta ~= tb then return ta < tb end
+		return a[1] < b[1]
+	end)
+	return list
+end
+-- how many of the item the bags must hold for quest id's n to be its own (n when no other quest wants it), and the
+-- sharers (nil when none)
+function R.ItemNeed(id, item, n)
+	n = n or 1
+	local list = R.ItemSharers(id, item, n)
+	if not list then return n, nil end
+	local before = 0
+	for _, e in ipairs(list) do
+		if e[1] == id then break end
+		before = before + e[2]
+	end
+	return before + n, list
+end
+-- a shared item objective of a quest in the log, by the bags (nil when the item is not shared: trust the client's
+-- progress): finished, fraction done, have (the quest's share of the stack), need, sharers
+-- R.SHARED_DROPS off (the simulator: its world credits every quest its own farm and keeps no looted items): the client's
+-- progress is trusted as it is
+R.SHARED_DROPS = true
+function R.SharedObj(id, q, name)
+	if not R.SHARED_DROPS then return nil end
+	local item, n = R.ObjItem(q, name)
+	if not item then return nil end
+	local need, list = R.ItemNeed(id, item, n)
+	if not list then return nil end
+	local have = max(0, min(n, NQ.ItemCount(item) - (need - n)))
+	return have >= n, have / max(1, n), have, n, list, item
+end
+-- the client says quest id is complete, but an item objective of it shares its stack with quests turned in before
+-- it (R.ItemNeed) and its own share is short: not complete for the route
+function R.ShortShared(id)
+	local q = NQ.Q and NQ.Q[id]
+	if not q or not R.SHARED_DROPS then return false end
+	for _, it in ipairs(type(q[F.ITEMS]) == "table" and q[F.ITEMS] or {}) do
+		if it[3] == 1 and type(it[4]) == "string" then
+			local fin = R.SharedObj(id, q, it[4])
+			if fin == false then return true end
+		end
+	end
+	return false
+end
+
 -- an item the quest needs that only the Auction House sells (buy points labelled "at the <city> Auction House") and that
 -- the bags don't hold enough of: with "Buy items on the Auction House" off, such a quest can't be done
 function R.NeedsAuction(q)
@@ -533,17 +617,21 @@ local function objStops(id, q, ref, out)
 		if p then
 		local item = p[8]
 		if item and item > 0 then
-			if not NQ.HaveItem(item, p[9] or 1) and placed(p) then
+			if not NQ.HaveItem(item, (R.ItemNeed(id, item, p[9] or 1))) and placed(p) then   -- (shared: see R.ItemNeed)
 				if not buys[item] then buys[item] = {}; order[#order + 1] = item end
 				table.insert(buys[item], p)
 			end
 		else
 			-- in the log already: skip objectives the client says are finished, shorten partly done ones
 			local finished, frac = NQ.ObjProgress(id, p[12])
+			if finished ~= nil then   -- an item other quests in the log want too: done by the bags' share (R.ItemNeed)
+				local sf, sfrac = R.SharedObj(id, q, p[12])
+				if sf ~= nil then finished, frac = sf, sfrac end
+			end
 			local alt = ahAlt and ahAlt[(p[12] or ""):lower()]
 			if not finished and type(q[F.AHALT]) == "table" then   -- (bought or farmed before the accept: in the bags)
 				for _, a in ipairs(q[F.AHALT]) do
-					if a[1]:lower() == (p[12] or ""):lower() and NQ.HaveItem(a[2], a[3]) then finished = true end
+					if a[1]:lower() == (p[12] or ""):lower() and NQ.HaveItem(a[2], (R.ItemNeed(id, a[2], a[3]))) then finished = true end
 				end
 			end
 			if not finished then
@@ -1230,7 +1318,11 @@ local function leftShare(id, q, logDone)
 	local n, sum = 0, 0
 	for _, p in ipairs(q[F.OBJ] or {}) do
 		local fin, frac = NQ.ObjProgress(id, p[12])
-		if fin ~= nil then n = n + 1; sum = sum + (frac or 0) end
+		if fin ~= nil then
+			local sf, sfrac = R.SharedObj(id, q, p[12])   -- an item other quests in the log want too: the bags' share
+			if sf ~= nil then frac = sfrac end
+			n = n + 1; sum = sum + (frac or 0)
+		end
 	end
 	return n > 0 and (1 - sum / n) or 1
 end

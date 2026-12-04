@@ -83,9 +83,8 @@ function NQ.RefreshLog(acceptedID)
 	local function add(id)
 		count = count + 1
 		log[id] = true
-		if C_QuestLog.IsComplete(id) then
-			done[id] = true
-		elseif C_QuestLog.GetQuestObjectives then
+		if C_QuestLog.IsComplete(id) then done[id] = true end
+		if C_QuestLog.GetQuestObjectives then   -- (complete ones too: a shared item may still be short, below)
 			local ok, objs = pcall(C_QuestLog.GetQuestObjectives, id)
 			if ok and type(objs) == "table" then
 				local list = {}
@@ -127,6 +126,11 @@ function NQ.RefreshLog(acceptedID)
 		for id in pairs(log) do seen[id] = true end
 	end
 	NQ.state.log, NQ.state.logDone, NQ.state.progress, NQ.state.logCount = log, done, progress, count
+	-- complete by the client's count, but an item other quests in the log want too is short of this quest's share
+	-- (the client counts the whole stack for each; NQ.Router.ItemNeed): still to collect
+	if NQ.Router and NQ.Router.ShortShared then
+		for id in pairs(done) do if NQ.Router.ShortShared(id) then done[id] = nil end end
+	end
 end
 
 -- progress of one objective of a quest in the log, matched by our objective name in the client's line.

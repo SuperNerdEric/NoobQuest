@@ -1535,6 +1535,55 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | quest " .. id
 print('not-offered safety net:', _offer)
 if not _offer.startswith('ok'): sys.exit(1)
 
+# an item two quests in the log want (Chunk of Boar Meat: Pie for Billy 86 and Stocking Jetsteam 317, 4 each): the
+# client counts the whole stack for both, so 4 in the bags must not finish both - the first in turn-in order takes its
+# 4, the other needs 8 - and the step text asks for the whole amount
+_shared = L.execute('''
+local R, NQ, F, STEP, G = NoobQuest.Router, NoobQuest, NoobQuest.F, NoobQuest.STEP, NoobQuest.Guide
+local fails = {}
+local a, b, item = 86, 317, 769
+local qa, qb = NQ.Q[a], NQ.Q[b]
+if not (qa and qb) then return "ok | skipped (not this faction)" end
+local name = "Chunk of Boar Meat"
+local was = { NQ.state.log, NQ.state.logDone, NQ.state.progress, G.steps, P.log[a], P.log[b], P.prog[a], P.prog[b] }
+local function prog(have) return { { text = name .. ": " .. math.min(have, 4) .. "/4", numFulfilled = math.min(have, 4), numRequired = 4, finished = have >= 4 } } end
+local function setBags(n)
+  HAVE[item] = n
+  P.prog[a], P.prog[b] = prog(n), prog(n)
+  P.log[a] = n >= 4 and "done" or "accepted"; P.log[b] = P.log[a]
+  NQ.RefreshLog()
+end
+G.steps = { { STEP.TURNIN, b, 1, 50, 50, 1, 0, 0, 0, "", 0 }, { STEP.TURNIN, a, 1, 50, 50, 1, 0, 0, 0, "", 0 } }
+setBags(4)
+-- b turns in first: its 4 are its own; a needs 8
+if R.ItemNeed(b, item, 4) ~= 4 or R.ItemNeed(a, item, 4) ~= 8 then fails[#fails+1] = "need " .. R.ItemNeed(b, item, 4) .. "/" .. R.ItemNeed(a, item, 4) end
+if not NQ.state.logDone[b] then fails[#fails+1] = "first quest not complete with its 4" end
+if NQ.state.logDone[a] then fails[#fails+1] = "second quest complete on the first's 4" end
+local objA = { STEP.OBJ, a, 1, 50, 50, 1, 0, 0, 0, "", 0, 0, 0, "", name }
+local objB = { STEP.OBJ, b, 1, 50, 50, 1, 0, 0, 0, "", 0, 0, 0, "", name }
+if G.Satisfied(objA) then fails[#fails+1] = "second quest's collect step done on 4" end
+if not G.Satisfied(objB) then fails[#fails+1] = "first quest's collect step not done on 4" end
+local d = G.Plain(G.Describe(objA))
+if not d:find("4/8", 1, true) then fails[#fails+1] = "step text: " .. d end
+local stops = R.QuestStops(a, qa, true, false, R.W(qa[F.S]))
+local farm = false
+for _, st in ipairs(stops) do if st[1] == "obj" and st[5] and (st[5][12] or ""):lower() == name:lower() then farm = true end end
+if not farm then fails[#fails+1] = "no collect stop for the second quest" end
+setBags(8)
+if not (NQ.state.logDone[a] and NQ.state.logDone[b]) then fails[#fails+1] = "both not complete with 8" end
+if not G.Satisfied(objA) then fails[#fails+1] = "second quest's collect step not done on 8" end
+-- only one quest in the log: its own count, as before
+P.log[b] = nil; HAVE[item] = 4; P.prog[a] = prog(4); P.log[a] = "done"; NQ.RefreshLog()
+if R.ItemNeed(a, item, 4) ~= 4 or not NQ.state.logDone[a] then fails[#fails+1] = "unshared item changed" end
+HAVE[item] = nil
+P.log[a], P.log[b], P.prog[a], P.prog[b] = was[5], was[6], was[7], was[8]
+NQ.RefreshLog()
+G.steps = was[4]
+return #fails == 0 and ("ok | " .. d) or table.concat(fails, "; ")
+''')
+print('shared quest items:', _shared)
+if not _shared.startswith('ok'): sys.exit(1)
+
 # the arrow's objective icon: every step of the guide route (and the live plan) gets one, and every objective step's comes from the
 # catalog (data/objective_icons.json), not the fallback for quests it does not know
 _icons = L.execute('''

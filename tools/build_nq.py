@@ -331,16 +331,18 @@ def quest_rows(fac):
 
 
 def quest_items(q):
-    """{{itemID, count, role}, ...}: items the quest uses, for the bag tooltip tag (nq_src/Guide.lua ItemUses).
-    role 1 = an objective collects it, 2 = needed for the quest (not an objective: a key, a bauble to use),
-    3 = the quest gives it to use. The item that starts the quest is [31]. 0 when none."""
+    """{{itemID, count, role [, objectiveName]}, ...}: items the quest uses, for the bag tooltip tag (nq_src/Guide.lua
+    ItemUses) and for items several quests ask for (nq_src/Router.lua ItemNeed: the bags' stack is shared out).
+    role 1 = an objective collects it (with its objective name, as the client's progress line and [15][12] give it),
+    2 = needed for the quest (not an objective: a key, a bauble to use), 3 = the quest gives it to use. The item that
+    starts the quest is [31]. 0 when none."""
     out, seen = [], set()
-    def add(iid, n, role):
+    def add(iid, n, role, name=None):
         iid = int(iid or 0)
         if iid > 0 and iid not in seen:
-            seen.add(iid); out.append([iid, int(n or 1), role])
+            seen.add(iid); out.append([iid, int(n or 1), role] + ([name] if name else []))
     for o in q['objectives']:
-        if o['kind'] == 'item': add(o.get('id'), o.get('count'), 1)
+        if o['kind'] == 'item': add(o.get('id'), o.get('count'), 1, o.get('name') or '')
     for iid in q['items'].get('required') or []: add(iid, 1, 2)
     add(q['items'].get('provided'), 1, 3)
     return out or 0
