@@ -1265,6 +1265,14 @@ if chainId then
       end
     end
   end
+  -- Escape: while the chain window is open it alone is in UISpecialFrames (one press closes just it); once it
+  -- hides, the full route window is back in the list for the next press
+  local function listed(name) for _, n in ipairs(UISpecialFrames) do if n == name then return true end end return false end
+  NoobQuestChain.scripts.OnShow(NoobQuestChain)   -- (the stub's Show does not run it)
+  if not listed("NoobQuestChain") or listed("NoobQuestRoute") then fails[#fails+1] = "Escape with the chain window open would close the full route too" end
+  NoobQuestChain:Hide(); if NoobQuestChain.scripts.OnHide then NoobQuestChain.scripts.OnHide(NoobQuestChain) end
+  runTimers(1)
+  if not listed("NoobQuestRoute") then fails[#fails+1] = "full route not closed by Escape after the chain window" end
   chainSummary = #ids .. "-quest chain of " .. chainId
 elseif #NoobQuest.Route > 0 then fails[#fails+1] = "no chained step to open" end
 G.mode = mode
