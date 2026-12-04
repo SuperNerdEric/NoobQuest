@@ -479,6 +479,13 @@ def finds_turnin_npc(txt, enders):
 _RT = os.path.join(ROOT, 'data', 'questie_runtime.json')
 RUNTIME = json.load(open(_RT, encoding='utf-8')) if os.path.exists(_RT) else {'hidden': {}, 'fixes': {'H': {}, 'A': {}}}
 
+# Hand-checked monster levels (data/quest_fight_levels.json, quest id -> {levels: [lo, hi], elite}) for quests whose
+# fight QuestieDB does not describe: kill objectives missing (Reclaiming Ravencrest), a boss you summon, an escort's
+# ambush. Used as fightLevels when the quest has none of its own, so "Allowed monster levels" holds them back.
+_FL = os.path.join(ROOT, 'data', 'quest_fight_levels.json')
+FIGHT_LEVELS = {k: v for k, v in json.load(open(_FL, encoding='utf-8')).items() if not k.startswith('_')} \
+    if os.path.exists(_FL) else {}
+
 # Hand-checked chain links QuestieDB lacks (data/quest_prereqs.json, quest id -> its preQuestSingle and/or
 # breadcrumbForQuestId/breadcrumbs): new Forever chains often come with none, so the router offers a later step before
 # the game does, or a breadcrumb the game has already withdrawn. Applied on top of Questie's own fixes for both factions.
@@ -545,6 +552,10 @@ def build(fac):
                 area.sort(key=lambda h: h['maxLevel'])
                 lo = area[len(area) // 4]['minLevel'] or area[0]['maxLevel']; hi = area[(3 * len(area)) // 4]['maxLevel']
                 fight = [{'minLevel': lo, 'maxLevel': hi, 'rank': 'normal'}]
+        if not fight and qid in FIGHT_LEVELS:
+            # hand-checked: the fight QuestieDB does not list (missing kill objectives, summoned bosses, ambushes)
+            fo = FIGHT_LEVELS[qid]
+            fight = [{'minLevel': fo['levels'][0], 'maxLevel': fo['levels'][1], 'rank': 'elite' if fo.get('elite') else 'normal'}]
         enders = giver(q.get('finishedBy'))
         # items a quest needs that have no source of their own, when the quest starts at an object (a pack, a chest, a
         # wrecked raft): they come out of that object (It's a Secret to Everybody 3845: compass, map, key in A Small Pack)
