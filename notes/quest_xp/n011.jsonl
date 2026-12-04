@@ -1,0 +1,27 @@
+{"q": 5067, "why": "Both notes: quick facts list no End NPC and the saved page may be truncated after Rewards; reading 1 adds the page has no Progress/Completion text, so the missing Gains (xp 0) may be a capture gap."}
+{"q": 98462, "why": "Reading 2's note: a 2026-11-21 comment says this id is the repeatable version that gives no xp and the same-name non-repeatable quest 92859 gives XP; 'Check which id NoobQuest routes.'"}
+{"q": 92466, "why": "Three same-name level 4 'Call of Earth' quests 'with different XP' (270, 180, 360) whose quick facts list different races (Undead here, Orc on 92467), so they may be race versions of one quest that should give the same XP."}
+{"q": 92467, "why": "Same-name level 4 'Call of Earth' for Race: Orc gives 180 while the Undead one (92466) gives 270 and 92468 gives 360; race versions of one quest would normally give the same XP."}
+{"q": 92468, "why": "Same-name level 4 'Call of Earth' (Class: Shaman, no race) gives 360 while the Undead (92466) and Orc (92467) ones give 270 and 180; reading 2 notes the three have different XP."}
+{"q": 93089, "why": "Both notes: Horde twin 93090 (same name, also Level: 13) shows 460 experience; this Alliance page shows 90."}
+{"q": 93090, "why": "Both notes: Alliance twin 93089 (same name, also Level: 13) shows 90 experience; this Horde page shows 460."}
+{"q": 93161, "why": "Both notes: Level: 60 with Requires level 1 (Difficulty: 1 56 58 63 72) on an item-started Zephras Isle quest, an 'odd page' whose series lists '(UNUSED) The Rusty Gadget'; the level may be a placeholder."}
+{"q": 93836, "why": "Both notes: Alliance twin 94369 (same name, also Level: 12) shows 90 experience; this Horde page shows 460."}
+{"q": 93949, "why": "Reading 2's note: a 2026-11-30 comment says the 'quest gives very little xp', while the page shows 700 experience at level 8."}
+{"q": 94369, "why": "Both notes: Horde twin 93836 (same name, also Level: 12) shows 460 experience; this Alliance page shows 90."}
+{"q": 94411, "why": "Reading 2's note: 2026-10 comments say the quest no longer offers its item rewards (Idol/Totem moved to druid/shaman quests), so the page may not show what Forever gives."}
+{"q": 97029, "why": "Both notes: Level: 60 with Requires level 1 on a Zephras Isle quest; the level may be a placeholder."}
+{"q": 84198, "why": "Both notes: the Horde quest of the same name and level (84204) shows 1,650 experience; this Alliance page shows 3,300."}
+{"q": 84204, "why": "Both notes: the Alliance quest of the same name and level (84198) shows 3,300 experience; this Horde page shows 1,650."}
+{"q": 86615, "why": "Reading 1's note: '490 is low for a level 51 quest (Fledgling Rescue at 51 gives 4,900) but it is what Gains says.'"}
+{"q": 91877, "why": "Both notes: a 2026-11-18 comment says 'no rewards, no follow-up, no nothing', which may mean no XP either, while the page shows 560 experience."}
+{"q": 92500, "why": "Reading 1 reports a 2026-12-01 comment 'not worth 600 xp' against the page's 620, and a 2026-11-29 comment asks 'you forget a zero on these XP rewards?'."}
+{"q": 92859, "why": "A 2026 comment says this quest is repeatable, while the 2026 comment on 98462 says 98462 is the repeatable no-XP version and 92859 the non-repeatable one that gives XP."}
+{"q": 93162, "why": "Both notes: packet name None but page title 'Head of the Obliterator', no start or end NPC, description copied from Legashi Horns, and a 2026 comment says it does not seem to work."}
+{"q": 97169, "why": "Both notes: 'Odd Gains': this Alliance-only shaman dungeon quest lists '200 reputation with Horde' directly under the 19,900 experience line."}
+{"q": 97271, "why": "Both notes: packet name None but page title 'Maul or Nothing!', no start/end NPC or description, and 'the missing Gains may be a capture gap rather than a true no-XP quest'."}
+{"q": 97413, "why": "Both notes: same name as 97449 (also Level: 60), whose page shows 9,950 experience; this Horde page shows 19,900."}
+{"q": 97449, "why": "Both notes: same name as Horde 97413 (also Level: 60), whose page shows 19,900; this page shows 9,950, half of that, and has no Progress or Completion text."}
+{"q": 98338, "why": "Both notes: placeholder page titled 'REUSE ME' with no quest text, objectives, NPCs, rewards or Gains, only quick facts and a cut-off tip."}
+{"q": 99233, "why": "Reading 2's note: '660 is low for a level 60 quest but it is what the page shows.'"}
+{"done": true, "quests": 151}
