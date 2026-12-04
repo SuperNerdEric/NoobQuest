@@ -346,9 +346,10 @@
   }
  },
  "94748": {
-  "why": "the Rog'mar Scouts are rescued (friendly NPC, not a fight)",
+  "why": "the Rog'mar Scouts are rescued (friendly NPC, not a fight); count 5: Wowhead \"Rog'mar Scout rescued (5)\"",
   "257450": {
-   "talk": true
+   "talk": true,
+   "count": 5
   }
  },
  "99411": {
@@ -509,9 +510,12 @@
   }
  },
  "5211": {
-  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight; count 15: Wowhead \"Darrowshire Spirits Freed (15)\"",
   "*": {
    "talk": true
+  },
+  "11064": {
+   "count": 15
   }
  },
  "5621": {
@@ -755,9 +759,12 @@
   }
  },
  "94481": {
-  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight; count 8: Wowhead \"Rog'mar Trainee fed (8)\"",
   "*": {
    "talk": true
+  },
+  "256749": {
+   "count": 8
   }
  },
  "95034": {
@@ -779,9 +786,12 @@
   }
  },
  "95432": {
-  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight; count 5: Wowhead \"Ogre Miners recruited (5)\"",
   "*": {
    "talk": true
+  },
+  "260995": {
+   "count": 5
   }
  },
  "95511": {
@@ -791,9 +801,12 @@
   }
  },
  "96082": {
-  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight; count 3: Wowhead \"Wounded Soldier treated (3)\"",
   "*": {
    "talk": true
+  },
+  "263614": {
+   "count": 3
   }
  },
  "96204": {
@@ -1256,6 +1269,195 @@
   "why": "objective count is 1 (Wowhead)",
   "*": {
    "count": 1
+  }
+ },
+ "1581": {
+  "why": "count 6: Wowhead \"Elixir of Minor Strength (6)\"",
+  "2454": {
+   "count": 6
+  }
+ },
+ "2681": {
+  "why": "count 9: Wowhead \"Servants of Razelikh Freed (9)\"; count 3: Wowhead \"Servants of Grol Freed (3)\"; count 3: Wowhead \"Servants of Allistarj Freed (3)\"; count 3: Wowhead \"Servants of Sevine Freed (3)\"",
+  "7668": {
+   "count": 9
+  },
+  "7669": {
+   "count": 3
+  },
+  "7670": {
+   "count": 3
+  },
+  "7671": {
+   "count": 3
+  }
+ },
+ "4735": {
+  "why": "count 8: Wowhead \"Collected Dragon Egg (8)\"",
+  "175124": {
+   "count": 8
+  }
+ },
+ "5282": {
+  "why": "count 15: Wowhead \"Souls Freed (15)\"",
+  "11122": {
+   "count": 15
+  }
+ },
+ "5441": {
+  "why": "count 5: Wowhead \"Peons Awoken (5)\"",
+  "10556": {
+   "count": 5
+  }
+ },
+ "5561": {
+  "why": "count 5: Wowhead \"Kodos Tamed (5)\"",
+  "4700": {
+   "count": 5
+  }
+ },
+ "6041": {
+  "why": "count 8: Wowhead \"Scourge Structures Destroyed (8)\"",
+  "12247": {
+   "count": 8
+  }
+ },
+ "6124": {
+  "why": "count 10: Wowhead \"Sickly Deer cured (10)\"",
+  "12298": {
+   "count": 10
+  }
+ },
+ "6129": {
+  "why": "count 10: Wowhead \"Sickly Gazelle cured (10)\"",
+  "12296": {
+   "count": 10
+  }
+ },
+ "6661": {
+  "why": "count 5: Wowhead \"Rats captured (5)\"",
+  "13016": {
+   "count": 5
+  }
+ },
+ "7724": {
+  "why": "count 20: Wowhead \"Searing Lava Spider slain (20)\"",
+  "5858": {
+   "count": 20
+  }
+ },
+ "8317": {
+  "why": "count 10: Wowhead \"10 Smoked Desert Dumplings, one Sandworm Meat each\"",
+  "20424": {
+   "count": 10
+  }
+ },
+ "9205": {
+  "why": "count 30: Wowhead \"Raw Plated Armorfish (30)\"",
+  "13890": {
+   "count": 30
+  }
+ },
+ "84211": {
+  "why": "count 5: Wowhead \"Vertically Composited Patch Hampler (5)\"",
+  "226698": {
+   "count": 5
+  }
+ },
+ "86613": {
+  "why": "count 6: Wowhead \"Excavation Tools (6)\"",
+  "278398": {
+   "count": 6
+  }
+ },
+ "89228": {
+  "why": "count 10: Wowhead \"Raw Winter Squid (10)\"",
+  "13755": {
+   "count": 10
+  }
+ },
+ "91610": {
+  "why": "count 10: Wowhead \"Raw Winter Squid (10)\"",
+  "13755": {
+   "count": 10
+  }
+ },
+ "90902": {
+  "why": "count 5: Wowhead \"Injured Deathguard healed (5)\"",
+  "259377": {
+   "count": 5
+  }
+ },
+ "92465": {
+  "why": "count 6: Wowhead \"Roiling Winds destroyed (6)\"",
+  "251143": {
+   "count": 6
+  }
+ },
+ "92840": {
+  "why": "count 6: Wowhead \"Gather Data on Elemental Currents (6)\"",
+  "697118": {
+   "count": 6
+  }
+ },
+ "93058": {
+  "why": "count 5: Wowhead \"Gelkis Captive rescued (5)\"",
+  "253431": {
+   "count": 5
+  }
+ },
+ "93172": {
+  "why": "count 10: Wowhead \"Wind Hollow freed (10)\"",
+  "251676": {
+   "count": 10
+  }
+ },
+ "93949": {
+  "why": "count 8: Wowhead \"Enchanted Skyhopper Exterminated (8)\"",
+  "251727": {
+   "count": 8
+  }
+ },
+ "94411": {
+  "why": "count 6: Wowhead \"High Order Apprentice defeated (6)\"",
+  "257521": {
+   "count": 6
+  }
+ },
+ "94413": {
+  "why": "count 6: Wowhead \"Windshaper Novice Seer defeated (6)\"",
+  "257532": {
+   "count": 6
+  }
+ },
+ "95195": {
+  "why": "count 10: Wowhead \"Bloodied Insignia (10)\"",
+  "268540": {
+   "count": 10
+  }
+ },
+ "95602": {
+  "why": "count 5: Wowhead \"Twilight Ritual Circle destroyed (5)\"",
+  "262006": {
+   "count": 5
+  }
+ },
+ "95955": {
+  "why": "count 10: Wowhead \"Freshwater Crocolisk impaled (10)\"",
+  "259046": {
+   "count": 10
+  }
+ },
+ "98386": {
+  "why": "count 6: Wowhead \"Tarantula Egg destroyed (6)\"",
+  "673101": {
+   "count": 6
+  }
+ },
+ "98389": {
+  "why": "count 6: Wowhead \"Webbed Forsaken freed (6)\"",
+  "271961": {
+   "count": 6
   }
  }
 }
