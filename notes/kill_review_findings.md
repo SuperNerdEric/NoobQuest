@@ -131,10 +131,8 @@ Seen: 764, 827, 759, 871, 985, 1016, 1057, 1062, 1068, 1071, 1168, 1516, 1690, 1
 - Left: Darkspear Islands PvP marks/battles (policy); cloth donations 99191-99200 (rep turn-ins, odd object sources but no fight data worth trusting); 99187 no-level mob
 
 ## Applied (data/quest_objective_fixes.json, tools/build_questdb.py)
-- Counts now come from the Wowhead page's objective lines ("X slain (N)", "X (N)") (the prose regex is now gone, see below); also for
-  required items that are not listed objectives (Windfury Cone 8, Intact Elemental Bracer 5, Twilight Key 5). All 560
-  changed counts were read against the pages; the only mismatch (95163 "Young Paletusk returned (10)") is fixed by hand.
-- Counts Wowhead does not give by name (tame 1, capture 1, Followed Kobold Tracks 6, ...) are hand-set in the fixes file.
+- Counts: no longer here. Every count now lives in data/quest_counts.json, read by hand from each quest's Wowhead page
+  (notes/quest_counts/README.md); there is no count parser and the fixes file holds no counts (see "Counts" below).
 - Exclusions turned into explicit dropper lists where the remaining list still held far-away mobs: 92 Crisp Spider Meat
   (Redridge tarantulas 442/505/271898), 38 + 92110 Murloc Eye (the Westfall murlocs; every Greymist one is Darkshore),
   7842 Long Elegant Feather (Hinterlands Razorbeaks + Witherbark Hideskinner; Frayfeather is Feralas).
@@ -142,10 +140,15 @@ Seen: 764, 827, 759, 871, 985, 1016, 1057, 1062, 1068, 1071, 1168, 1516, 1690, 1
   the fight levels (danger) but the step is the ground objects.
 
 ## Counts: no more guessing (every count of 1 or 8 read by hand)
-The prose regex that guessed counts (`count_for`, "no number: 8, or 1 for a named NPC") is gone. A count is the
-game's own objective line on the Wowhead page ("X slain (N)", "X (N)"); with no line for the objective it is 1. A
-wrong count is fixed by reading the quest's Wowhead text and putting the number in data/quest_objective_fixes.json.
-All 3440 objectives with a count of 1 or 8 were read against their pages. Wrong ones, all set by hand now:
+Superseded (2026-12-04): the Wowhead-line parser that came after the prose regex is gone too. Every count of every
+quest is now read by hand from its Wowhead page (two blind readings, a judge where they differ, an audit where the count
+changed) and kept in data/quest_counts.json; tools/build_questdb.py only copies it and stops when one is missing
+(notes/quest_counts/README.md). A wrong count is fixed by reading the page and editing that table. What follows is the
+history of the earlier fixes.
+
+The prose regex that guessed counts (`count_for`, "no number: 8, or 1 for a named NPC") is gone. A count was the
+game's own objective line on the Wowhead page ("X slain (N)", "X (N)"); with no line for the objective it was 1.
+All 3440 objectives with a count of 1 or 8 were read against their pages. Wrong ones, set by hand then:
 - Objective named differently from the Wowhead line: 1581 Elixir of Lion's Strength 6 ("Elixir of Minor Strength");
   2681 Servants of Razelikh 9 / Grol 3 / Allistarj 3 / Sevine 3 (all were 8); 4735 Rookery Egg 8 ("Collected Dragon
   Egg"); 7724 Greater Lava Spider 20 ("Searing Lava Spider"); 9205 Plated Armorfish 30, 89228 + 91610 Winter Squid 10
@@ -162,7 +165,7 @@ All 3440 objectives with a count of 1 or 8 were read against their pages. Wrong 
   graveyard, 92064 Tree Branch, 94489 Find Jorel Windsinger
 - Left at 1, page does not say: 91753 Crude Wax Effigy (residue per disenchant), 95951 Wood Bundle (bundles per spear)
 - Not a count problem, left: the "Camping 101" profession quests list their friendly trainer as a mob to kill
-The fixes file's "*" entry and an objective's own entry now both apply (own keys win), so a quest can be all-talk and
-still carry a count.
+The fixes file's "*" entry and an objective's own entry now both apply (own keys win), so a quest can be all-talk; its
+counts come from data/quest_counts.json.
 - 654 Tanaris Field Sampling: the three Untested Samples read "(999)" on Wowhead (the carry cap, not the goal: 8
   Acceptable of each). Forever comments: every kill drops one, ~1 in 3 tests good; set 24 kills each at 100%.
