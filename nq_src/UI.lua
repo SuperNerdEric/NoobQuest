@@ -114,7 +114,7 @@ local function panel(name, w, h)
 	return f
 end
 
--- Window positions live in NoobQuestDB.framePos[name] so a dragged window stays put across /reload and restarts.
+-- Window positions live in NQ.db.framePos[name] (per character) so a dragged window stays put across /reload and restarts.
 -- SetUserPlaced(false): we restore it ourselves, the client's layout cache must not fight us.
 function UI.SavePos(f)
 	local name = f:GetName()

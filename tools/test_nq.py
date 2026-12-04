@@ -152,6 +152,35 @@ for f in order:
     if os.path.exists(p):
         L.execute(open(p, encoding='utf-8').read())
 print(f'loaded in {time.time() - t0:.2f}s (Lua parse+exec)')
+# settings are per character: a character that played before takes one copy of the old account-wide settings
+# (NoobQuestDB), a new character starts on the defaults, and changing one character's settings leaves the other's alone
+_t0 = time.time()
+_perchar = L.execute('''
+local NQ, fails = NoobQuest, {}
+local loadData, placeInns = NQ.LoadData, NQ.PlaceInns
+NQ.LoadData, NQ.PlaceInns = function() end, function() end   -- settings only: the real load comes after
+local shared = { maxSteps = 5, lookahead = 77, framePos = { NoobQuestFrame = { "TOP", "TOP", 1, 2 } } }
+NoobQuestDB, NoobQuestCharDB = shared, { skipped = {} }   -- an old character, from before settings were per character
+fire("ADDON_LOADED", "NoobQuest")
+local old = NoobQuestCharDB
+if NQ.db ~= old.settings then fails[#fails+1] = "NQ.db is not the character's settings" end
+if NQ.db.maxSteps ~= 5 or NQ.db.lookahead ~= 77 then fails[#fails+1] = "old character lost its shared settings" end
+if NQ.db.framePos == shared.framePos or NQ.db.framePos.NoobQuestFrame == shared.framePos.NoobQuestFrame then fails[#fails+1] = "framePos shared, not copied" end
+if NQ.db.logLimit ~= NQ.defaults.logLimit then fails[#fails+1] = "missing setting not defaulted" end
+NQ.db.maxSteps = 6
+NoobQuestCharDB = nil   -- a new character on the same account
+fire("ADDON_LOADED", "NoobQuest")
+if NQ.db.maxSteps ~= NQ.defaults.maxSteps or NQ.db.lookahead ~= NQ.defaults.lookahead then fails[#fails+1] = "new character did not start on defaults" end
+if old.settings.maxSteps ~= 6 or shared.maxSteps ~= 5 then fails[#fails+1] = "settings leaked between characters" end
+NoobQuestCharDB = old   -- the old character logs back in: its own settings, not copied again
+fire("ADDON_LOADED", "NoobQuest")
+if NQ.db.maxSteps ~= 6 then fails[#fails+1] = "old character's own setting not kept" end
+NoobQuestDB, NoobQuestCharDB = nil, nil
+NQ.LoadData, NQ.PlaceInns = loadData, placeInns
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print(f'per-character settings: {_perchar} ({time.time() - _t0:.2f}s)')
+if _perchar != 'ok': sys.exit(1)
 L.execute('fire("ADDON_LOADED", "NoobQuest"); fire("PLAYER_ENTERING_WORLD")')
 NQ = L.eval('NoobQuest')
 print('quests loaded', L.eval('(function() local n=0 for _ in pairs(NoobQuest.Q) do n=n+1 end return n end)()'), 'route rows', L.eval('#NoobQuest.Route'))
@@ -408,7 +437,7 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. G.Plain(G
 print('quest links:', _links)
 if not _links.startswith('ok'): sys.exit(1)
 
-# window positions: a dragged window is saved to NoobQuestDB and put back there when it is built again (after a restart)
+# window positions: a dragged window is saved to the character's settings and put back there when it is built again (after a restart)
 _pos = L.execute('''
 local UI, db = NoobQuest.UI, NoobQuest.db
 local fails = {}
