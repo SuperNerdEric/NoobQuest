@@ -15,7 +15,7 @@ args = sys.argv[1:]
 def opt(name, d):
     return float(args[args.index(name) + 1]) if name in args else d
 fac, lo, hi = args[0], float(args[1]), float(args[2])
-ABOVE, BELOW, GUARD = opt('--above', 0), opt('--below', 8), opt('--guard', 15)
+ABOVE, BELOW, GUARD = opt('--above', 0), opt('--below', 8), opt('--guard', 30)
 T = json.load(open(os.path.join(qdb.ROOT, 'data', f'questdb_{fac}.json')))
 
 used = set()

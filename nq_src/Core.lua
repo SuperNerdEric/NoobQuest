@@ -12,7 +12,7 @@ end
 NQ.defaults = {
 	above = 0,          -- -3..3: monsters we fight may be at most this many levels above us (negative: below us)
 	below = 8,          -- ... and at least our level minus this
-	guard = 15,         -- hostile monsters within this many yards of an objective count as fights
+	guard = 30,         -- hostile monsters within this many yards of an objective count as fights (elite packs too)
 	preferLo = 2,       -- preferred band: monsters this many levels below us ...
 	preferHi = 3,       -- ... to this many
 	loosen = true,      -- before grinding, loosen guard distance / low limit (never the top: a hard wall)
@@ -385,6 +385,12 @@ function handlers.ADDON_LOADED(name)
 	if db.version < 4 then
 		if db.minVsGrind == 35 then db.minVsGrind = NQ.defaults.minVsGrind end
 		db.version = 4
+	end
+	-- v5: the objective radius default went from 15 to 30 yd (elite camps 11-15 yd from an objective slipped through):
+	-- a saved value still at the old default moves with it; one the player chose stays
+	if db.version < 5 then
+		if db.guard == 15 then db.guard = NQ.defaults.guard end
+		db.version = 5
 	end
 	if type(db.avoidDanger) ~= "number" then db.avoidDanger = NQ.defaults.avoidDanger end   -- was a checkbox briefly
 	-- the level ranges were two separate sliders each and could cross (an empty range): put them back in order
