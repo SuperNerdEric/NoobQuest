@@ -798,33 +798,6 @@ function G.Replan(said)
 		G.replanWhy, G.driftSince = nil, nil
 		pcall(NQ.Dump, "plan")   -- snapshot for debugging (NoobQuestCharDB.dump, saved on /reload or logout)
 		NQ.Print("Route: " .. G.PickedText(rung))
-		-- quests in the log that are not worth their time now (e.g. all-grey monsters): say so once per quest
-		G.toldDropped = G.toldDropped or {}
-		-- one summary line per kind, each quest mentioned once; abandon steps already speak for themselves
-		local abandoning = {}
-		for _, st in ipairs(G.steps) do if st[1] == STEP.ABANDON then abandoning[st[2]] = true end end
-		local low, dungeon, noplace, unsafe, hardcore, rep = {}, {}, {}, {}, {}, {}
-		for _, d in ipairs(NQ.Router.dropped or {}) do
-			local id, why = d[1], d[2]
-			if not G.toldDropped[id] and not abandoning[id] then
-				G.toldDropped[id] = true
-				if why == "place" then noplace[#noplace + 1] = questLink(id)
-				elseif why == "unsafe" then unsafe[#unsafe + 1] = questLink(id)
-				elseif why == "hardcore" then hardcore[#hardcore + 1] = questLink(id)
-				elseif why == "rep" or why == "repconflict" or why == "repneed" or why == "replong" then
-					rep[#rep + 1] = questLink(id) .. (why == "repconflict" and " (would cost reputation a quest in your log needs)"
-						or why == "replong" and " (reputation grind longer than your limit - Settings: 'Longest reputation grind')"
-						or why == "repneed" and " (reputation too low to continue)" or " (reputation out of reach safely)")
-				elseif NQ.DungeonChain[id] then dungeon[#dungeon + 1] = questLink(id)
-				else low[#low + 1] = questLink(id) end
-			end
-		end
-		if #low > 0 then NQ.Print("not planned (not worth the time at your level now): " .. table.concat(low, ", ")) end
-		if #dungeon > 0 then NQ.Print("not planned, kept for dungeon runs: " .. table.concat(dungeon, ", ")) end
-		if #rep > 0 then NQ.Print("not planned: " .. table.concat(rep, ", ")) end
-		if #hardcore > 0 then NQ.Print("not planned (completing it means dying - not on a Hardcore realm): " .. table.concat(hardcore, ", ")) end
-		if #noplace > 0 then NQ.Print("not planned (no map position, do by hand): " .. table.concat(noplace, ", ")) end
-		if #unsafe > 0 then NQ.Print("not planned (elite/group quest or monsters above your level - kept for a group; Settings: 'Include elite/group quests' routes them): " .. table.concat(unsafe, ", ")) end
 		navigate()
 		if NQ.UI then NQ.UI.Update() end
 		G.CheckStartItems()   -- an item looted while planning
