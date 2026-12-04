@@ -1,7 +1,8 @@
 # Batch 036 reviewed: 35 quests
 Q 8961 | Wowhead Forever quest 8961 comments (Killaks)
-S @Burning Steppes 74,66 | Summon and kill Executor Asharell (5-man boss) | t=Executor Asharell | item=279415 | obj=Cinder of Cynders
+S @Burning Steppes 74,66 | Summon and kill Executor Asharell (5-man boss) | t=Executor Asharell | item=279415 | obj=Ash of Asharell
 # note: Forever replaced the Duke of Cynders (Silithus) with Executor Asharell; Cinder of Cynders is no longer required.
+# note: the data now asks for the Ash of Asharell in its place (data/quest_objective_fixes.json 8961: replace).
 
 Q 9032,8960 | Wowhead Forever quest 9032 comments (Wizzardy, Hoobo)
 S @Burning Steppes 32.2,25.5 2 | Use the Ghost Revealer at the UBRS balcony to find Bodley. | use=22115 | f

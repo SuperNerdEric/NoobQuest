@@ -1,6 +1,7 @@
 # Batch 047 reviewed: 36 quests
-Q 6804 | Wowhead Forever quest 6804 comments (Gyfeillgar, Allakhazam, cxmwarrior)
-U #1 | 17310
+# 6804 Poisoned Water is not in WoW Forever yet (data/quest_fixes.json: hidden); when it is, restore this block:
+# Q 6804 | Wowhead Forever quest 6804 comments (Gyfeillgar, Allakhazam, cxmwarrior)
+# U #1 | 17310
 
 Q 7486 | Wowhead Forever quest 7486 comments (tompster, Allakhazam)
 T Underwater at island's south base

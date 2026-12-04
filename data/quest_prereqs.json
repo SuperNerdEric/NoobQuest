@@ -7,5 +7,6 @@
   "86812": {"name": "Transmuted Tincture", "preQuestSingle": [86927], "source": "same series"},
   "86813": {"name": "Potential Panacea", "preQuestSingle": [86812], "source": "same series"},
   "95737": {"name": "Seeking Caitlin", "breadcrumbForQuestId": 95647, "source": "Wowhead Forever comments on Seeking Caitlin: breadcrumb for Lost in the Thicket Things; Llana stops offering it once that quest is taken; Questie in game: 'Follow up quest active or completed'"},
-  "95647": {"name": "Lost in the Thicket Things", "breadcrumbs": [95737], "source": "same"}
+  "95647": {"name": "Lost in the Thicket Things", "breadcrumbs": [95737], "source": "same"},
+  "97185": {"name": "Justice and Retribution", "preQuestSingle": [97184], "source": "Wowhead Forever page series (Danitha Morr, Horde paladin): 1. Blessed Arcanite Barding 2. The Divination Scryer 3. Justice and Retribution; QuestieDB gives it no prerequisite, while its Alliance twin 7647 Judgment and Redemption needs 7646 The Divination Scryer"}
 }

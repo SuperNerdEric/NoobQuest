@@ -17,7 +17,8 @@ G 7643,7463,5526,7581,7631,96076 | Dire Maul
 # Razorfen Kraul
 G 79360,96264,1701,1838 | Razorfen Kraul
 # Blackrock Spire
-G 6821,8994 | Blackrock Spire
+# 6821 Eye of the Emberseer is not in WoW Forever yet (data/quest_fixes.json: hidden); put it back here when it is
+G 8994 | Blackrock Spire
 # Uldaman
 G 1956 | Uldaman
 # Shadowfang Keep

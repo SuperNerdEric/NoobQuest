@@ -8,6 +8,9 @@ V @Darnassus 33,16 | Enter the tree entrance | for=accept
 A Underground inside the Enclave tree
 H #1 | Pickpocket from behind, do not kill
 
+Q 2206 | Wowhead Forever quest 2206 comments (6833, Hearthwood, Killaks)
+H #1 | Pickpocket from behind, do not attack
+
 Q 2282 | Wowhead Forever quest 2282 comments (Thottbot, Turicus, Allakhazam)
 S @Redridge Mountains 52,44 | Open Lucius's Lockbox in Alther's Mill (needs Pick Lock) | obj=Token of Thievery
 
@@ -18,8 +21,10 @@ Q 2281 | Wowhead Forever quest 2281 comments (Thottbot, Allakhazam)
 A Upstairs in SI:7 headquarters
 
 Q 2359 | Wowhead Forever quest 2359 comments (11585, Konarc, Allakhazam, doregan8)
-H #1 | Chest on the tower's top floor
+H #1 | Top-floor chest, needs Lockpicking 70
 H #2 | Pickpocket the patrolling drone
+# note: 2359: Forever comments put the chest's lock at about 70 even with the key (2026-11-06 Behodar: '70 lockpicking
+# is sufficient.'; 2026-11-29 derbuhn: 'I have Lockpicking 69/105 and could pick it')
 
 Q 2360 | Wowhead Forever quest 2360 comments (11585, Thottbot, Allakhazam)
 T Hidden under a tree by river

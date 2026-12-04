@@ -6,5 +6,12 @@ V 55.8,69.0 | Enter the hive tunnel | for=obj
 H #1 | NW alcove of big square room
 Q 93585 | Wowhead Forever quest 93585 comments (EvilMerc, Rukene)
 E
-# note: 93176 starter kit tool items (213563, 213562, 213567) are not mapped to specific specimens in the packet, so no use= set
+
+Q 93176 | Wowhead Forever quest 93176 text and comments (sparcbr, Clifton)
+U #1 | 213562
+U #2 | 213562
+U #3 | 213562
+# note: 93176: every specimen is caught with the Bug Catching Net (213562) from the provided Entomology Starter Kit
+# (quest text 'Use the items contained in the Entomology Starter Kit to find and catch...'; comment 2026-11-29 sparcbr:
+# 'I use the net on the Arbor Tarantula'), so each objective's button uses the net (re-checked 2026-12-04)
 # DONE

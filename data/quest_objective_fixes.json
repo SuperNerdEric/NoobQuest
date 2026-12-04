@@ -1,5 +1,5 @@
 {
- "_doc": "Hand-checked fixes to QuestieDB quest objectives, from reading every quest against its Wowhead Forever page (notes/kill_review_findings.md). quest id -> objective id (\"*\" = every kill/item objective) -> exclude: [npc ids] droppers nobody gets it from (other zone/continent, dungeon boss); mobs: [npc ids] the real droppers; talk: friendly NPC you talk to / watch / use an item on (no kills, no fight); gather: picked up from the ground (monsters still count for danger, not farmed); level [lo, hi]; rate (drop %). \"why\" says what was wrong.",
+ "_doc": "Hand-checked fixes to QuestieDB quest objectives, from reading every quest against its Wowhead Forever page (notes/kill_review_findings.md). quest id -> objective id (\"*\" = every kill/item objective) -> exclude: [npc ids] droppers nobody gets it from (other zone/continent, dungeon boss); mobs: [npc ids] the real droppers; talk: friendly NPC you talk to / watch / use an item on (no kills, no fight); gather: picked up from the ground (monsters still count for danger, not farmed); level [lo, hi]; rate (drop %); objects: [object ids] the objects the item really comes from ([] = none); pickpocket: pickpocketed from its NPCs in stealth, not looted from a kill; carried: the player already has it (handed over by the quest or an earlier one, or made by the player); fish: caught by fishing; drop: not part of the quest on WoW Forever (left out); replace: <item id> the item WoW Forever asks for in this one's place; name: the objective's line as the quest log shows it. \"why\" says what was wrong and quotes the page. Counts are not here: they are in data/quest_counts.json. Edited by hand only (notes/quest_data_fixes/README.md).",
  "771": {
   "why": "Well Stone listed only from Razorlash (Maraudon boss L48); it is picked up at the Mulgore wells",
   "4808": {
@@ -51,11 +51,14 @@
   }
  },
  "90": {
-  "why": "Lean Wolf Flank listed from Ghostpaw Runners in Ashenvale; the Duskwood wolves drop it",
+  "why": "Lean Wolf Flank listed from Ghostpaw Runners in Ashenvale; the Duskwood wolves drop it. The Stormwind Seasoning Herbs (2665) are not in the quest on WoW Forever: the page's only objective line is 'Lean Wolf Flank (10)', quest text 'Gather 10 Lean Wolf Flanks and return to Chef Grual in Darkshire.'; comment 2026-09-23 vflower: 'Stormwind Seasoning Herbs have been removed in Forever, so you only need the 10 flanks.'",
   "1015": {
    "exclude": [
     3823
    ]
+  },
+  "2665": {
+   "drop": true
   }
  },
  "93": {
@@ -244,11 +247,15 @@
   }
  },
  "94466": {
-  "why": "Fire Tar for the Alliance (Loch Modan): Stonesplinter Seers and Tunnel Rat Geomancers, not Barrens Razormane",
+  "why": "Fire Tar and the Reagent Pouch for the Alliance (Loch Modan), not Barrens Razormane or the Durotar Burning Blade Cultist, and each from its own monster: description 'I'll need two things: fire tar from Tunnel Rat Geomancers in the kobold caves up north, and a reagent pouch from a Stonesplinter Seer lurkin' in the southern hills.' (our item data agrees: 1174 drops the tar, 1166 the pouch)",
   "5026": {
    "mobs": [
-    1166,
     1174
+   ]
+  },
+  "6652": {
+   "mobs": [
+    1166
    ]
   }
  },
@@ -298,9 +305,12 @@
   }
  },
  "4784": {
-  "why": "Xizk Goodstitch hands over the thread (friendly NPC, not a fight)",
+  "why": "Xizk Goodstitch hands over the thread (friendly NPC, not a fight). The Soul Shard (6265) is one the warlock makes, not bought at the auction house: description 'Finally, a soul shard created by you.'",
   "12293": {
    "talk": true
+  },
+  "6265": {
+   "carried": true
   }
  },
  "5386": {
@@ -358,9 +368,19 @@
   }
  },
  "99134": {
-  "why": "friendly Deathguards are slapped into shape (friendly NPC, not a fight)",
+  "why": "friendly Deathguards are slapped into shape (friendly NPC, not a fight). All 23 Deathguards the page lists give credit (comment 2026-09-27 TheDogORB: the Executor's Motivator 'can be used on any Deathguard in Deathknell or around Brill'), but the quest is given in Brill (Executor Zygand, 60.6,51.8), so the route goes to the ten Deathguards around him (page pins: Dillinger 58.2,51.4, Burgess 60.8,52, Terrence 61.4,53.4, Bartholomew 58.4,51.4, Lawrence 58.6,51.4, Mort 61.4,53, Morris 60.2,52.2, Cyrus 60.6,52, Gavin 61.8,51.2, Royann 61.6,51.2), not to Deathknell or the Deathguard Veterans out west. The quest log line is 'Deathguards motivated (5)', not Deathguard Linnea's name",
   "*": {
    "talk": true
+  },
+  "1495": {
+   "mobs": [1746, 1652, 1745, 2209, 2210, 1744, 1738, 1742, 1743, 1496],
+   "name": "Deathguards motivated"
+  }
+ },
+ "452": {
+  "why": "The quest log line is 'Aid Faerleia in killing the Pyrewood Council (1)' (page objective line), not Councilman Smithers' name: one credit for the whole council ambush",
+  "2060": {
+   "name": "Aid Faerleia in killing the Pyrewood Council"
   }
  },
  "2278": {
@@ -1111,6 +1131,677 @@
   },
   "9442": {
    "rate": 100
+  }
+ },
+ "96031": {
+  "why": "Camping 101: Leatherworking: Gretta Finespindle (1466) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your leatherworking skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "96044": {
+  "why": "Camping 101: Blacksmithing: Tognus Flintfire (1241) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your blacksmithing skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "96045": {
+  "why": "Camping 101: Alchemy: Vosur Brakthel (1246) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your alchemy skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "96046": {
+  "why": "Camping 101: Mining: Yarr Hammerstone (5392) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your mining skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "96047": {
+  "why": "Camping 101: First Aid: Thamner Pol (2326) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your first aid skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "96050": {
+  "why": "Camping 101: Fishing: Paxton Ganter (1700) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your fishing skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "96055": {
+  "why": "Camping 101: Herbalism: Reyna Stonebranch (5137) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your herbalism skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "96056": {
+  "why": "Camping 101: Skinning: Balthus Stoneflayer (6291) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your skinning skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "96057": {
+  "why": "Camping 101: Tailoring: Uthrar Threx (1703) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your tailoring skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "96058": {
+  "why": "Camping 101: Engineering: Bronk Guzzlegear (1702) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your engineering skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "96059": {
+  "why": "Camping 101: Enchanting: Thonys Pillarstone (11065) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your enchanting skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "96102": {
+  "why": "Camping 101: Tailoring: Snang (2855) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your tailoring skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97899": {
+  "why": "Camping 101: Alchemy: Whuut (11046) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your alchemy skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97900": {
+  "why": "Camping 101: Blacksmithing: Dwukk (3174) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your blacksmithing skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97901": {
+  "why": "Camping 101: Enchanting: Jhag (11066) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your enchanting skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97902": {
+  "why": "Camping 101: Engineering: Mukdrak (11025) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your engineering skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97903": {
+  "why": "Camping 101: First Aid: Rawrk (5943) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your first aid skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97904": {
+  "why": "Camping 101: Fishing: Lau'Tiki (5941) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your fishing skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97905": {
+  "why": "Camping 101: Herbalism: Jandi (3404) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your herbalism skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97906": {
+  "why": "Camping 101: Leatherworking: Karolek (3365) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your leatherworking skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97907": {
+  "why": "Camping 101: Mining: Krunn (3175) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your mining skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97908": {
+  "why": "Camping 101: Skinning: Thuwd (7088) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your skinning skill to 20 (1)\" (count readers a028, b028)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97915": {
+  "why": "Camping 101: Alchemy: Alchemist Mallory (1215) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your alchemy skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97916": {
+  "why": "Camping 101: Blacksmithing: Smith Argus (514) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your blacksmithing skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97917": {
+  "why": "Camping 101: Enchanting: Betty Quin (11068) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your enchanting skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97918": {
+  "why": "Camping 101: Engineering: Sprite Jumpsprocket (11026) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your engineering skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97919": {
+  "why": "Camping 101: First Aid: Michelle Belle (2329) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your first aid skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97920": {
+  "why": "Camping 101: Fishing: Lee Brown (1651) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your fishing skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97921": {
+  "why": "Camping 101: Herbalism: Herbalist Pomeroy (1218) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your herbalism skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97922": {
+  "why": "Camping 101: Leatherworking: Adele Fielder (1632) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your leatherworking skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97923": {
+  "why": "Camping 101: Mining: Gelman Stonehand (5513) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your mining skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97924": {
+  "why": "Camping 101: Skinning: Helene Peltskinner (6306) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your skinning skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97925": {
+  "why": "Camping 101: Tailoring: Eldrin (1103) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your tailoring skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97927": {
+  "why": "Camping 101: Alchemy: Kray (11047) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your alchemy skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97928": {
+  "why": "Camping 101: Blacksmithing: Thrag Stonehoof (10278) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your blacksmithing skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97929": {
+  "why": "Camping 101: Enchanting: Mot Dawnstrider (11071) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your enchanting skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97930": {
+  "why": "Camping 101: Engineering: Twizwick Sprocketgrind (10993), in the Venture Co. Mine, is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your engineering skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97931": {
+  "why": "Camping 101: First Aid: Vira Younghoof (5939) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your first aid skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97932": {
+  "why": "Camping 101: Fishing: Uthan Stillwater (5938) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your fishing skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97933": {
+  "why": "Camping 101: Herbalism: Komin Winterhoof (3013) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your herbalism skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97934": {
+  "why": "Camping 101: Leatherworking: Chaw Stronghide (3069) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your leatherworking skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97935": {
+  "why": "Camping 101: Mining: Brek Stonehoof (3001) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your mining skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97936": {
+  "why": "Camping 101: Skinning: Yonn Deepcut (6290) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your skinning skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97937": {
+  "why": "Camping 101: Tailoring: Vhan (11051) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your tailoring skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97938": {
+  "why": "Camping 101: Alchemy: Cyndra Kindwhisper (3603) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your alchemy skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97939": {
+  "why": "Camping 101: Blacksmithing: Elisa Steelhand (6300), the Auberdine blacksmithing vendor the quest text says to speak with, is who you turn in to, not a monster to kill; page objective line: \"Raise your blacksmithing skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97940": {
+  "why": "Camping 101: Enchanting: Alanna Raveneye (3606) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your enchanting skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97941": {
+  "why": "Camping 101: Engineering: Jenna Lemkenilli (11037) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your engineering skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97942": {
+  "why": "Camping 101: First Aid: Byancie (6094) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your first aid skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97943": {
+  "why": "Camping 101: Fishing: Astaia (4156) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your fishing skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97944": {
+  "why": "Camping 101: Herbalism: Malorne Bladeleaf (3604) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your herbalism skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97946": {
+  "why": "Camping 101: Leatherworking: Nadyia Maneweaver (3605) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your leatherworking skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97948": {
+  "why": "Camping 101: Mining: Kurdram Stonehammer (6297) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your mining skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97949": {
+  "why": "Camping 101: Skinning: Radnaal Maneweaver (6287) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your skinning skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97950": {
+  "why": "Camping 101: Tailoring: Trianna (11050) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your tailoring skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97951": {
+  "why": "Camping 101: Alchemy: Carolai Anise (2132) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your alchemy skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97952": {
+  "why": "Camping 101: Blacksmithing: Basil Frye (4605) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your blacksmithing skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97953": {
+  "why": "Camping 101: Enchanting: Vance Undergloom (5695) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your enchanting skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97954": {
+  "why": "Camping 101: Engineering: Graham Van Talen (4586) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your engineering skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97955": {
+  "why": "Camping 101: First Aid: Nurse Neela (5759) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your first aid skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97956": {
+  "why": "Camping 101: Fishing: Clyde Kellen (5690) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your fishing skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97957": {
+  "why": "Camping 101: Herbalism: Faruza (2114) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your herbalism skill to 20 (1)\" (count readers a029, b029)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97958": {
+  "why": "Camping 101: Leatherworking: Shelene Rhobart (3549) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your leatherworking skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97959": {
+  "why": "Camping 101: Mining: Brom Killian (4598) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your mining skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97960": {
+  "why": "Camping 101: Skinning: Rand Rhobart (6289) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your skinning skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97961": {
+  "why": "Camping 101: Tailoring: Bowen Brisboise (3523) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your tailoring skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97963": {
+  "why": "Camping 101: Alchemy (Zephras Isle): Nyassa Swiftdraught (257019) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your alchemy skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97964": {
+  "why": "Camping 101: Blacksmithing (Zephras Isle): Aedi Thriceforged (251913) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your blacksmithing skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97965": {
+  "why": "Camping 101: First Aid (Zephras Isle): Naleeia Tattermend (257018) in Shen'dar Village is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your first aid skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97967": {
+  "why": "Camping 101: Fishing (Zephras Isle): Fenn Fairweather (251992) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your fishing skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97969": {
+  "why": "Camping 101: Leatherworking (Zephras Isle): Indari Sunseam (251993) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your leatherworking skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97970": {
+  "why": "Camping 101: Mining (Zephras Isle): Messana Crestwind (257022) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your mining skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97971": {
+  "why": "Camping 101: Skinning (Zephras Isle): Mendalass Tattermend (257024) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your skinning skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97972": {
+  "why": "Camping 101: Tailoring (Horde, Zephras Isle): Taleen Shimmerthread (251991) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your tailoring skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97973": {
+  "why": "Camping 101: Tailoring (Alliance, Zephras Isle): Taleen Shimmerthread (251991) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your tailoring skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "98284": {
+  "why": "Camping 101: Enchanting (Horde, Zephras Isle): Nasalanna Windsinger (257020) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your enchanting skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "98285": {
+  "why": "Camping 101: Engineering (Zephras Isle): the Strange Hermit (251684) starts the quest and is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your engineering skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "98286": {
+  "why": "Camping 101: Enchanting (Alliance, Zephras Isle): Nasalanna Windsinger (257020) is the trainer you speak with and turn in to, not a monster to kill; page objective line: \"Raise your enchanting skill to 20 (1)\" (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "98287": {
+  "why": "Camping 101: Engineering: Sprite Jumpsprocket (11026) is the trainer the quest text says to speak with in Stormwind, not a monster to kill; page objective line: \"Raise your engineering skill to 20 (1)\"; the page has no start or end NPC (count readers a030, b030)",
+  "*": {
+   "talk": true
+  }
+ },
+ "97968": {
+  "why": "Camping 101: Herbalism: the only objective is the skill (page objective line: 'Raise your herbalism skill to 20 (1)'). Syriel Nightrain (254345), whom QuestieDB makes a monster to kill, is only the trainer the text names and need not be visited: the quest is turned in to Halassa Fernbreeze (comment 2026-12-01 Zephiron: 'I was finally able to turn quest in to Halassa Fernbreeze in Shen'Dar Village'; 2026-11-11 Wecho: 'talking to Syriel Nightrain in Valanaar doesn't let me turn it in.')",
+  "254345": {
+   "drop": true
+  }
+ },
+ "7647": {
+  "why": "Judgment and Redemption: the Blessed Arcanite Barding is not dropped by Risen Constructs or Petrified Treants (the page pins neither); it comes in the provided Lord Grayson's Satchel with the scryer (description: 'Take this satchel - in it are the items you will need for your task.'; comment 2019-10-21 Gabeluq: 'he will give you a satchel containing a new barding and Scryer.')",
+  "18792": {
+   "carried": true
+  }
+ },
+ "97185": {
+  "why": "Justice and Retribution (the Horde twin of 7647): the Blessed Arcanite Barding is not dropped by Risen Constructs or Petrified Treants (the page pins neither, only Death Knight Darkreaver); the paladin has it from 97183 Blessed Arcanite Barding (its provided item) and the provided Danitha's Satchel (description: 'In this satchel you will find the items you will need for your trial.')",
+  "18792": {
+   "carried": true
+  }
+ },
+ "2206": {
+  "why": "The Defias Shipping Schedule is pickpocketed from the Defias Dockmaster, not looted from a kill: description 'You will probably find it buried deep in the pockets of the Dockmaster.'; comment 2026-11-07 Hearthwood: 'You need to pick-pocket the Goblin. Do not attack him, for the slimy Goblin will call for help!'",
+  "7675": {
+   "pickpocket": true
+  }
+ },
+ "2242": {
+  "why": "Sethir's Journal is pickpocketed from Sethir the Ancient, not looted from a kill: description 'Find what Sethir the Ancient carries in his packs and report back to me.'; comment 2026-11-05 SiR409: 'If you keep killing him and wondering why the item isn't dropping, you need to pickpocket it instead.'",
+  "7737": {
+   "pickpocket": true
+  }
+ },
+ "2359": {
+  "why": "The Defias Tower Key is pickpocketed from the Malformed Defias Drone, not looted from a kill: quest text 'Steal the Defias Tower Key'; comment 2007-01-11: 'Pickpocket the Malformed Lev24 Defias guard for the key.'; on Forever killing him only refills his pockets (comment 2026-11-11 Nineties: 'when he respawned a few mins later he had fresh key in his pockets.')",
+  "7923": {
+   "pickpocket": true
+  }
+ },
+ "8966": {
+  "why": "The Left Piece of Lord Valthalak's Amulet: in this version you summon and slay Mor Grayhoof, who carries the piece; Isalien, Jarien, Sothos and Kormok carry it in the other versions (8967-8969). Page objective line: 'Mor Grayhoof slain (1)'",
+  "21984": {
+   "mobs": [
+    16080
+   ]
+  }
+ },
+ "8967": {
+  "why": "The Left Piece of Lord Valthalak's Amulet: in this version you summon and slay Isalien in Dire Maul, who carries the piece, not Jarien and Sothos (the Stratholme version 8968): quest text 'Use the Brazier of Beckoning to summon forth the spirit of Isalien and slay her.'; page objective line 'Isalien slain (1)'; the page pins Isalien in Dire Maul",
+  "21984": {
+   "mobs": [
+    16097
+   ]
+  }
+ },
+ "8990": {
+  "why": "The Right Piece of Lord Valthalak's Amulet: in this version you summon and slay Isalien in Dire Maul, who carries the piece; Sothos belongs to the Stratholme version 8991. Quest text 'Use the Brazier of Beckoning to summon forth the spirit of Isalien and slay her.'; page objective line 'Isalien slain (1)'",
+  "22046": {
+   "mobs": [
+    16097
+   ]
+  }
+ },
+ "8991": {
+  "why": "The Right Piece of Lord Valthalak's Amulet: in this version you summon and slay Jarien and Sothos in Stratholme, who carry the piece; Isalien belongs to the Dire Maul version 8990. Quest text 'Use the Brazier of Beckoning to summon forth Jarien and Sothos and slay them.'; page objective lines 'Jarien slain (1)', 'Sothos slain (1)'",
+  "22046": {
+   "mobs": [
+    16101,
+    16102
+   ]
+  }
+ },
+ "8969": {
+  "why": "The Left Piece of Lord Valthalak's Amulet: in this version you summon and slay Kormok in Scholomance, who carries the piece; the other spirits belong to the other versions. Page objective line: 'Kormok slain (1)'",
+  "21984": {
+   "mobs": [
+    16118
+   ]
+  }
+ },
+ "8989": {
+  "why": "The Right Piece of Lord Valthalak's Amulet: quest text 'Use the Brazier of Beckoning to summon forth the spirit of Mor Grayhoof and slay him.'; he carries the piece, Isalien and Sothos belong to the other versions",
+  "22046": {
+   "mobs": [
+    16080
+   ]
+  }
+ },
+ "8992": {
+  "why": "The Right Piece of Lord Valthalak's Amulet: in this version you summon and slay Kormok in Scholomance, who carries the piece; Isalien and Sothos belong to the other versions. Page objective line: 'Kormok slain (1)'",
+  "22046": {
+   "mobs": [
+    16118
+   ]
+  }
+ },
+ "1141": {
+  "why": "The Darkshore Grouper is caught by fishing, not bought: quest text 'Catch 6 Darkshore Grouper for Gubber Blump in Auberdine.'; comment 2026-11-09 Punie: 'You need to fish to complete this quest.'",
+  "12238": {
+   "fish": true
+  }
+ },
+ "1138": {
+  "why": "Fine Crab Chunks also come from Encrusted Tide Crawlers: description 'You can pick them out of reef crawlers and encrusted tide crawlers.'; the page pins both (2235 Reef Crawler, 2233 Encrusted Tide Crawler)",
+  "12237": {
+   "mobs": [
+    2235,
+    2233
+   ]
+  }
+ },
+ "658": {
+  "why": "The Sealed Folder comes only from the Forsaken Courier (npc 2714): quest text 'Find the Forsaken Courier and bring back her Sealed Folder'. Object 2714 Alterac Granite (the granite of 689 A King's Tribute) only shares her id; the page pins no granite",
+  "4482": {
+   "objects": []
+  }
+ },
+ "91777": {
+  "why": "The two books drop from the elite bosses of Jasperlode Mine, not from Kobold Geomancers: the page pins 248474 Geosculptor Yip and 471 Mother Fang; comment 2026-10-02 123user: '[npc=471] and [npc=248474] in Jasperlode Mine.'; 2026-11-21 Freeballoons: 'Questie told me one of the books dropped from the Geomancers so I farmed those for a while, but its dropped by Mother Fang the elite spider in the end of the cave.' Which book from which boss: our item data",
+  "248003": {
+   "mobs": [
+    248474
+   ]
+  },
+  "248004": {
+   "mobs": [
+    471
+   ]
+  }
+ },
+ "9018": {
+  "why": "Magister's Mantle has no dropper in our data; the page pins Ras Frostwhisper (Scholomance) as the third item source beside Baron Rivendare and Hearthsinger Forresten, our droppers of the Leggings and Boots (likely: the page does not say which item each pin is for; Ras has no spawns in our data, so routes do not change)",
+  "16689": {
+   "mobs": [
+    10508
+   ]
+  }
+ },
+ "84189": {
+  "why": "Same as 9018 (its Forever twin): Magister's Mantle from Ras Frostwhisper, pinned on the page beside Baron Rivendare and Hearthsinger Forresten",
+  "16689": {
+   "mobs": [
+    10508
+   ]
+  }
+ },
+ "8953": {
+  "why": "Same as 9018 (the Alliance version): Magister's Mantle from Ras Frostwhisper",
+  "16689": {
+   "mobs": [
+    10508
+   ]
+  }
+ },
+ "84181": {
+  "why": "Same as 9018 (the Alliance Forever twin): Magister's Mantle from Ras Frostwhisper",
+  "16689": {
+   "mobs": [
+    10508
+   ]
+  }
+ },
+ "8961": {
+  "why": "On WoW Forever the Ash of Asharell (279415, from Executor Asharell in Burning Steppes) takes the Cinder of Cynders' place: quest text 'Gather the Incendicite of Incendius, the Ember of Emberseer and the Ash of Asharell'; objective line 'Ash of Asharell (1)'; comment 2026-11-17 Killaks: 'Cinder of Cynders is no longer required on WoW Forever'",
+  "21989": {
+   "replace": 279415
+  }
+ },
+ "6146": {
+  "why": "The Grand Crusader's Command and the Rotten Apple both come in the provided Nathanos' Chest, not from a monster or the auction house: description 'Take the command and this rotten apple to Tyr's Hand. When you cross into the city, eat the apple.'; comment 2026-12-01 Mickow: 'There's an item in your bag called [Nathanos' Chest] which you right click to open.'",
+  "13852": {
+   "carried": true
+  },
+  "15875": {
+   "carried": true
+  }
+ },
+ "1150": {
+  "why": "The Flank of Meat comes from the harpies' foodstuffs at the back of Roguefeather Den (object 20447 Harpy Foodstuffs, beside Grenka's spawns): description 'Make your way to the depths of their lair and destroy their foodstuffs.'; comment 2006-09-09: 'you loot one of the crates at the end of the cave and waves of mobs fly at you'",
+  "5845": {
+   "objects": [
+    20447
+   ]
+  }
+ },
+ "94489": {
+  "why": "No fight: you heal the seven injured druids by clicking them and find Jorel Windsinger (comment 2026-09-23 Judazpriest: 'find all 7 druids that turn your cursor into a \"hand\" when you mouse over, then click the druid and they get \"healed\". No enemies to fight'). The quest log line for the druids is 'Injured Druids healed (7)', not Naaleos Leafwhisper's name",
+  "*": {
+   "talk": true
+  },
+  "258134": {
+   "name": "Injured Druids healed"
+  }
+ },
+ "93176": {
+  "why": "No fight: the specimens are caught with the Bug Catching Net from the provided Entomology Starter Kit (quest text: 'Use the items contained in the Entomology Starter Kit to find and catch an Arbor Tarantula, Hay Weevil Specimen, and a Flesh Picker.'; comment 2026-11-29 sparcbr: 'I use the net on the Arbor Tarantula'); the net use is in the quest notes",
+  "*": {
+   "talk": true
   }
  }
 }
