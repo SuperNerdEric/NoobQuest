@@ -35,7 +35,7 @@ def scenario(fac, race, X, skip):
     print(f'== {race} level {X}, followed the guide skipping {int(skip * 100)}% ({len(done)} quests done)')
     ok, picked = True, None
     for l in out.splitlines():
-        if '[route]' in l and 'planning at' not in l:
+        if '[route]|r ' in l and 'planning at' not in l:
             msg = l.split('[route]|r ', 1)[1].replace('|cff33ff33', '').replace('|r', '')
             print('   ' + msg)
             if msg.startswith('picked'): picked = msg.split(':')[0][len('picked '):]
