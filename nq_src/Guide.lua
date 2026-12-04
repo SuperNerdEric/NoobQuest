@@ -290,7 +290,7 @@ local function fits(s)
 	local L = NQ.state.level
 	for _, rules in ipairs(NQ.Router.Ladder()) do   -- same ladder the planner (and the guide builder) uses
 		local lo, hi = NQ.Router.Window(q, rules)
-		if lo and L >= lo - 0.25 and L <= hi then return true end
+		if lo and L >= lo - 0.05 and L <= hi then return true end   -- (no early pickup: the top monster level is a wall)
 	end
 	return false
 end
