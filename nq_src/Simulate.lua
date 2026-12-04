@@ -124,7 +124,12 @@ function S.Build(opts)
 
 	local rows, xpTotal, grindS, stats = {}, 0, 0, { quests = 0, windows = 0, hearths = 0 }
 	local objWork = {}             -- quest -> its objective stops' work when picked up (each stop earns its share of kills)
-	local function addXP(x) xpTotal = xpTotal + x; state.level = NQ.AddXP(state.level, x) end
+	S.levelClock = {}              -- level -> seconds played when it was reached (comparing journeys level by level)
+	local function addXP(x)
+		local L0 = state.level
+		xpTotal = xpTotal + x; state.level = NQ.AddXP(state.level, x)
+		for L = floor(L0) + 1, floor(state.level) do if not S.levelClock[L] then S.levelClock[L] = clock end end
+	end
 	local function emit(row)
 		local r = {}
 		for k, v in pairs(row) do r[k] = v end
@@ -172,11 +177,12 @@ function S.Build(opts)
 	end
 
 	-- one stop of the plan, as the player does it. Returns "turnin" for a turn-in, true for any other done stop.
-	local function walk(stop)
+	-- force: accept even when our data says its prerequisites are not done (a fixed route that knows better)
+	local function walk(stop, force)
 		local kind, id = stop[1], stop[2]
 		local q = NQ.Q[id]
 		if kind == "accept" then
-			if state.completed[id] or state.log[id] or not R.PrereqsMet(q, state.completed, state.log)
+			if state.completed[id] or state.log[id] or not (force or R.PrereqsMet(q, state.completed, state.log))
 				or floor(state.level + 1e-9) < (q[F.RL] or 1) then return false end
 		elseif kind == "obj" then
 			if not state.log[id] then return false end
@@ -247,6 +253,120 @@ function S.Build(opts)
 			end
 		end
 		return true
+	end
+
+	-- a fixed route instead of the router (tools/bench_router.py --rxp: the RestedXP guides, tools/rxp_extract.py),
+	-- played in the same world: each step in order, skipped when its level / quest conditions fail (as RXP skips it)
+	if opts.follow then
+		local xpTo = NQ.W.xpToNext
+		local fs = { missing = 0, prereq = 0, implicit = 0, forcedObj = 0, levelGrindMinutes = 0, steps = 0, skipped = 0 }
+		local missing = {}
+		local function target(lv, xp)   -- the fractional level of .xp lv(+xp)
+			xp = xp or 0
+			if xp < 0 then return lv - 1 + max(0, (xpTo[lv - 1] + xp) / xpTo[lv - 1]) end
+			if xp >= 1 then return lv + min(0.999, xp / xpTo[lv]) end
+			return lv + xp
+		end
+		local function grindTo(L)   -- seconds spent grinding up to level L
+			local t0 = clock
+			while state.level < L - 1e-9 and state.level < 60 do
+				local lv = floor(state.level)
+				local x = (min(L, lv + 1) - state.level) * xpTo[lv]
+				clock = clock + x / (R.GrindRate(state.level) * S.GRIND_REAL)
+				addXP(x + 1e-6)
+			end
+			grindS = grindS + (clock - t0)
+			return clock - t0
+		end
+		local function holds(c)
+			local k = c[1]
+			if k == "minLevel" then return state.level + 1e-9 >= target(c[2], c[3]) end
+			if k == "maxLevel" then return state.level + 1e-9 < target(c[2], c[3]) end
+			for _, id in ipairs(c[2]) do
+				local ok
+				if k == "onQuest" then ok = state.log[id]
+				elseif k == "notOnQuest" then ok = not state.log[id]
+				elseif k == "turnedIn" then ok = state.completed[id]
+				elseif k == "questComplete" then ok = state.log[id] and state.logDone[id]
+				elseif k == "available" then ok = not state.completed[id] and not state.log[id] end
+				if ok then return true end
+			end
+			return false
+		end
+		local function doObjs(id, q)
+			R.planLevel = state.level
+			local t0 = clock
+			for _, s in ipairs(R.QuestStops(id, q, true, false, state.pos)) do
+				if s[1] == "obj" or s[1] == "buy" then walk(s) end
+			end
+			state.logDone[id] = true   -- (objectives our data cannot place count as done)
+			if clock - t0 > (fs.worstMinutes or 0) * 60 then fs.worstMinutes, fs.worstQuest = (clock - t0) / 60, id end
+		end
+		local function accept(id)
+			local q = NQ.Q[id]
+			if not q then
+				if not missing[id] then missing[id] = true; fs.missing = fs.missing + 1 end
+				return
+			end
+			if state.completed[id] or state.log[id] then return end
+			if floor(state.level + 1e-9) < (q[F.RL] or 1) then fs.levelGrindMinutes = fs.levelGrindMinutes + grindTo(q[F.RL]) / 60 end
+			if not R.PrereqsMet(q, state.completed, state.log) then fs.prereq = fs.prereq + 1 end
+			R.planLevel = state.level
+			local s = R.QuestStops(id, q, false, false, state.pos)[1]
+			if s and s[1] == "accept" then walk(s, true) end
+		end
+		local function turnin(id)
+			local q = NQ.Q[id]
+			if not q or state.completed[id] then return end
+			if not state.log[id] then   -- taken where the route does not say (an item, an escort's end): take it now
+				accept(id)
+				if not state.log[id] then return end
+				fs.implicit = fs.implicit + 1
+			end
+			if not state.logDone[id] then fs.forcedObj = fs.forcedObj + 1; doObjs(id, q) end
+			R.planLevel = state.level
+			local stops = R.QuestStops(id, q, true, true, state.pos)
+			local s = stops[#stops]
+			if s and s[1] == "turnin" then walk(s) end
+		end
+		for _, step in ipairs(opts.follow) do
+			if state.level >= (opts.toLevel or 60) or clock >= (opts.maxHours or math.huge) * 3600 then break end
+			local ok = true
+			for _, c in ipairs(step.c or {}) do if not holds(c) then ok = false; break end end
+			if not ok then fs.skipped = fs.skipped + 1 else
+				fs.steps = fs.steps + 1
+				for _, a in ipairs(step.a) do
+					local k = a[1]
+					if k == "accept" then accept(a[2])
+					elseif k == "complete" then
+						local q = NQ.Q[a[2]]
+						if q and state.log[a[2]] and not state.logDone[a[2]] then doObjs(a[2], q) end
+					elseif k == "turnin" then turnin(a[2])
+					elseif k == "xp" then grindTo(target(a[2], a[3]))
+					elseif k == "fp" or k == "home" then
+						local p = a[2]
+						if p[1] == state.pos[1] then clock = clock + travel(p); state.pos = p end
+						if k == "fp" then
+							local best, bd
+							for _, n in ipairs(NQ.W.nodes) do   -- {id, continent, x, y, name, faction}
+								if n[2] == p[1] then
+									local d = sqrt((n[3] - p[2]) ^ 2 + (n[4] - p[3]) ^ 2)
+									if not bd or d < bd then best, bd = n, d end
+								end
+							end
+							if best and bd < 300 then NQ.char.knownTaxi[best[1]] = true; T.Dirty() end
+						else
+							local inn = T.NearestInn(p, 500)
+							if inn then state.bind = { inn[8], inn[9], inn[10], inn[5], inn[6], inn[7] }; NQ.char.bindInn = inn[1] end
+						end
+					end
+				end
+			end
+		end
+		return rows, {
+			hours = clock / 3600, level = state.level, quests = stats.quests, windows = 0, hearths = stats.hearths,
+			grindMinutes = grindS / 60, xp = xpTotal, follow = fs,
+		}
 	end
 
 	local KIND = { [STEP.ACCEPT] = true, [STEP.OBJ] = true, [STEP.TURNIN] = true, [STEP.BUY] = true, [STEP.DUNGEON] = true }

@@ -2,6 +2,8 @@
 # (44 mid-game states, 5 levels each) and the long track (whole 1-60 journeys), ranked against the router as shipped.
 # Run it: gh workflow run experiments.yml -f variants=all            (or a comma list; '+' combines, e.g. hubs4+H9)
 #         -f ref=<branch> to measure another router; -f best_run=<bench.yml run id> for the gap to the best-known plans
+# Every run also plays the RestedXP Forever guides (data/rxp_routes.json, tools/rxp_extract.py) in the same world, once,
+# and the leaderboard compares each variant's journeys with them ("Against the RestedXP guides").
 name: "Planner experiments: try strategy variants"
 
 on:
