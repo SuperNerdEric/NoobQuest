@@ -1,17 +1,17 @@
 # Quest XP: what changed
 
-The XP the addon counted on before this change (main at 090582b, `data/questdb_*.json`) against the XP read by hand from each quest's Wowhead Forever page (`data/quest_xp.json`, `README.md`), one row per quest, Horde and Alliance together. XP is the full amount at the quest's level; WoW Forever gives 80% to a player six levels above the quest, 60% at seven and 50% from eight (`tools/xpmath.py`). **Planned**: the guide may plan the quest for Horde (H) or Alliance (A). Made on 2026-12-04 by comparing the two built tables; nothing reads this file.
+The XP the addon counted on before this change (main at 090582b, `data/questdb_*.json`) against the XP read by hand from each quest's Wowhead Forever page (`data/quest_xp.json`, `README.md`), one row per quest, Horde and Alliance together. XP is the full amount at the quest's level; WoW Forever gives 80% to a player six levels above the quest, 60% at seven and 50% from eight (`tools/xpmath.py`). **Planned**: the guide may plan the quest for Horde (H) or Alliance (A); before is what the old build let through (its filters on the old table, and XP above 0), now is what the build plans now. Made on 2026-12-04 by comparing the two built tables; nothing reads this file.
 
 ## In short
 
 | Change | Quests | Planned before | Planned now | XP before | XP now |
 |---|---:|---:|---:|---:|---:|
-| Unchanged | 4,161 | 3,531 | 3,531 | 13,162,520 | 13,162,520 |
+| Unchanged | 4,161 | 3,533 | 3,531 | 13,162,520 | 13,162,520 |
 | Rounding: the page's Gains line, at most 2% off | 653 | 627 | 627 | 2,903,637 | 2,906,980 |
-| Had an estimate, now 0 | 694 | 87 | 16 | 2,780,743 | 0 |
+| Had an estimate, now 0 | 694 | 117 | 16 | 2,780,743 | 0 |
 | Had QuestieDB's Classic XP, now 0 | 22 | 6 | 0 | 77,792 | 0 |
 | Other: 84213 Rift Away, 98313 For Further Study | 2 | 2 | 1 | 10,805 | 1,300 |
-| **All** | 5,532 | 4,253 | 4,175 | 18,935,497 | 16,070,800 |
+| **All** | 5,532 | 4,285 | 4,175 | 18,935,497 | 16,070,800 |
 
 Planned: quests the guide may plan on either side. XP before / now: the sum over the quests of the row.
 
@@ -19,12 +19,12 @@ What the guide may plan, the pool each route is picked from (not the XP of a rou
 
 | Side | Quests before | Quests now | XP before | XP now |
 |---|---:|---:|---:|---:|
-| Horde | 2,544 | 2,488 | 9,518,632 | 9,107,260 |
-| Alliance | 2,828 | 2,776 | 9,865,582 | 9,513,910 |
+| Horde | 2,562 | 2,488 | 9,524,392 | 9,107,260 |
+| Alliance | 2,845 | 2,776 | 9,871,242 | 9,513,910 |
 
-## Planned quests that now give no XP (94)
+## Planned quests that now give no XP (124)
 
-Their pages show no experience. Before, the guide planned them for an estimate (the median XP of quests of the same level, used when Wowhead gave none) or for QuestieDB's Classic XP. Now they drop out, unless a planned quest needs them first: then the guide keeps them for that chain (Planned now). **Doubt**: a judge doubts the page; the doubt is listed at the end.
+Their pages show no experience. Before, the guide planned them for an estimate (the median XP of quests of the same level, used when Wowhead gave none) or for QuestieDB's Classic XP. Now they drop out, unless a planned quest needs them first: then the guide keeps them for that chain (Planned now). **event**: the guide's event rule (level 60 or more with no level requirement, `tools/build_questdb.py`) leaves the quest out as well now, since its page gives level 60; the old build had no level for it when it applied the rule. **Doubt**: a judge doubts the page; the doubt is listed at the end.
 
 | Quest | Name | Level | XP before | From | Planned before | Planned now | Doubt |
 |---:|---|---:|---:|---|---|---|---|
@@ -108,6 +108,7 @@ Their pages show no experience. Before, the guide planned them for an estimate (
 | 5672 | Elune's Grace | 20 | 1,600 | estimate | A | - |  |
 | 94818 | Contingency Plan | 20 | 1,600 | estimate | A | - | yes |
 | 2379 | Zando'zan | 16 | 1,450 | estimate | H | H | yes |
+| 8513 | The Alliance Needs Medium Leather! | 60 | 1,250 | estimate | A | - (event) |  |
 | 78270 | Goblin Lockpicks | 23 | 1,250 | estimate | H A | - |  |
 | 1779 | The Tome of Divinity | 13 | 800 | estimate | A | A |  |
 | 1781 | The Tome of Divinity | 13 | 800 | estimate | A | A |  |
@@ -120,8 +121,46 @@ Their pages show no experience. Before, the guide planned them for an estimate (
 | 8800 | Cenarion Battlegear | 60 | 660 | Classic XP | H A | - |  |
 | 1133 | Journey to Astranaar | 20 | 390 | Classic XP | A | - |  |
 | 5676 | Arcane Feedback | 20 | 390 | Classic XP | A | - |  |
+| 8532 | The Horde Needs Copper Bars! | 60 | 300 | estimate | H | - (event) |  |
+| 8542 | The Horde Needs Tin Bars! | 60 | 300 | estimate | H | - (event) |  |
+| 8545 | The Horde Needs Mithril Bars! | 60 | 300 | estimate | H | - (event) |  |
+| 8549 | The Horde Needs Peacebloom! | 60 | 300 | estimate | H | - (event) |  |
+| 8588 | The Horde Needs Heavy Leather! | 60 | 300 | estimate | H | - (event) |  |
+| 8590 | The Horde Needs Thick Leather! | 60 | 300 | estimate | H | - (event) |  |
+| 8600 | The Horde Needs Rugged Leather! | 60 | 300 | estimate | H | - (event) |  |
+| 8604 | The Horde Needs Wool Bandages! | 60 | 300 | estimate | H | - (event) |  |
+| 8607 | The Horde Needs Mageweave Bandages! | 60 | 300 | estimate | H | - (event) |  |
+| 8609 | The Horde Needs Runecloth Bandages! | 60 | 300 | estimate | H | - (event) |  |
+| 8611 | The Horde Needs Lean Wolf Steaks! | 60 | 300 | estimate | H | - (event) |  |
+| 8613 | The Horde Needs Spotted Yellowtail! | 60 | 300 | estimate | H | - (event) |  |
+| 8615 | The Horde Needs Baked Salmon! | 60 | 300 | estimate | H | - (event) |  |
+| 9416 | Report to General Kirika | 60 | 300 | estimate | H | - (event) | yes |
+| 8492 | The Alliance Needs Copper Bars! | 60 | 250 | estimate | A | - (event) |  |
+| 8494 | The Alliance Needs Iron Bars! | 60 | 250 | estimate | A | - (event) |  |
+| 8499 | The Alliance Needs Thorium Bars! | 60 | 250 | estimate | A | - (event) |  |
+| 8511 | The Alliance Needs Light Leather! | 60 | 250 | estimate | A | - (event) |  |
+| 8515 | The Alliance Needs Thick Leather! | 60 | 250 | estimate | A | - (event) |  |
+| 8517 | The Alliance Needs Linen Bandages! | 60 | 250 | estimate | A | - (event) |  |
+| 8520 | The Alliance Needs Silk Bandages! | 60 | 250 | estimate | A | - (event) |  |
+| 8522 | The Alliance Needs Runecloth Bandages! | 60 | 250 | estimate | A | - (event) |  |
+| 8524 | The Alliance Needs Rainbow Fin Albacore! | 60 | 250 | estimate | A | - (event) |  |
+| 8526 | The Alliance Needs Roast Raptor! | 60 | 250 | estimate | A | - (event) |  |
+| 8528 | The Alliance Needs Spotted Yellowtail! | 60 | 250 | estimate | A | - (event) |  |
+| 9415 | Report to Marshal Bluewall | 60 | 250 | estimate | A | - (event) | yes |
+| 93161 | The Ancient Hilt | 60 | 250 | estimate | H A | - (event) | yes |
+| 97029 | Eluvi'ana | 60 | 250 | estimate | H A | - (event) | yes |
 | 97286 | Research Access | 20 | 250 | estimate | H A | - |  |
+| 98372 | An Unfortunate End | 60 | 250 | estimate | H A | - (event) | yes |
 | 5639 | Desperate Prayer | 10 | 210 | Classic XP | A | - |  |
+
+## Planned before, left out now although they give XP (2)
+
+The event rule above now catches them: their page gives level 60 and they need no level.
+
+| Quest | Name | Level | XP before | XP now | Planned before | Planned now | Doubt |
+|---:|---|---:|---:|---:|---|---|---|
+| 95816 | Sign Me Up! | 60 | 660 | 660 | A | - (event) | yes |
+| 95819 | Sign Me Up! | 60 | 660 | 660 | H | - (event) | yes |
 
 ## Other changes on planned quests
 
@@ -797,7 +836,7 @@ The level decides when the XP starts to shrink (80% six levels above the quest, 
 | 8054 | Paragons of Power: The Freethinker's Belt | 6,600 | 61 | 60 | 59 | 59 |
 | 8055 | Paragons of Power: The Freethinker's Breastplate | 6,600 | 61 | 60 | 59 | 59 |
 
-## Quests never planned that now give no XP (623)
+## Quests never planned that now give no XP (593)
 
 The guide left these out before and still does (repeatable, profession, event or removed quests, quests of dungeons it does not run, quests whose giver or turn-in it cannot place on the map), so the change does not touch a route.
 
@@ -1156,7 +1195,6 @@ The guide left these out before and still does (repeatable, profession, event or
 | 5046 | Razorhide | 20 | 1,450 | estimate |
 | 9267 | Mending Old Wounds | 60 | 1,350 | estimate |
 | 6701 | Syndicate Emblems | 60 | 1,300 | estimate |
-| 8513 | The Alliance Needs Medium Leather! | 60 | 1,250 | estimate |
 | 8514 | The Alliance Needs More Medium Leather! | 60 | 1,250 | estimate |
 | 3567 | To the Top | 25 | 1,150 | estimate |
 | 117 | Thunderbrew | 15 | 900 | estimate |
@@ -1182,35 +1220,22 @@ The guide left these out before and still does (repeatable, profession, event or
 | 2881 | Troll Necklace Bounty | 45 | 390 | Classic XP |
 | 1878 | Water Pouch Bounty | 44 | 375 | Classic XP |
 | 926 | Flawed Power Stone | 14 | 300 | estimate |
-| 8532 | The Horde Needs Copper Bars! | 60 | 300 | estimate |
 | 8533 | The Horde Needs More Copper Bars! | 60 | 300 | estimate |
-| 8542 | The Horde Needs Tin Bars! | 60 | 300 | estimate |
 | 8543 | The Horde Needs More Tin Bars! | 60 | 300 | estimate |
-| 8545 | The Horde Needs Mithril Bars! | 60 | 300 | estimate |
 | 8546 | The Horde Needs More Mithril Bars! | 60 | 300 | estimate |
-| 8549 | The Horde Needs Peacebloom! | 60 | 300 | estimate |
 | 8550 | The Horde Needs Peacebloom! | 60 | 300 | estimate |
 | 8580 | The Horde Needs Firebloom! | 60 | 300 | estimate |
 | 8581 | The Horde Needs More Firebloom! | 60 | 300 | estimate |
 | 8582 | The Horde Needs Purple Lotus! | 60 | 300 | estimate |
 | 8583 | The Horde Needs More Purple Lotus! | 60 | 300 | estimate |
-| 8588 | The Horde Needs Heavy Leather! | 60 | 300 | estimate |
 | 8589 | The Horde Needs More Heavy Leather! | 60 | 300 | estimate |
-| 8590 | The Horde Needs Thick Leather! | 60 | 300 | estimate |
 | 8591 | The Horde Needs More Thick Leather! | 60 | 300 | estimate |
-| 8600 | The Horde Needs Rugged Leather! | 60 | 300 | estimate |
 | 8601 | The Horde Needs More Rugged Leather! | 60 | 300 | estimate |
-| 8604 | The Horde Needs Wool Bandages! | 60 | 300 | estimate |
 | 8605 | The Horde Needs More Wool Bandages! | 60 | 300 | estimate |
-| 8607 | The Horde Needs Mageweave Bandages! | 60 | 300 | estimate |
 | 8608 | The Horde Needs More Mageweave Bandages! | 60 | 300 | estimate |
-| 8609 | The Horde Needs Runecloth Bandages! | 60 | 300 | estimate |
 | 8610 | The Horde Needs More Runecloth Bandages! | 60 | 300 | estimate |
-| 8611 | The Horde Needs Lean Wolf Steaks! | 60 | 300 | estimate |
 | 8612 | The Horde Needs More Lean Wolf Steaks! | 60 | 300 | estimate |
-| 8613 | The Horde Needs Spotted Yellowtail! | 60 | 300 | estimate |
 | 8614 | The Horde Needs More Spotted Yellowtail! | 60 | 300 | estimate |
-| 8615 | The Horde Needs Baked Salmon! | 60 | 300 | estimate |
 | 8616 | The Horde Needs More Baked Salmon! | 60 | 300 | estimate |
 | 8815 | One Commendation Signet | 60 | 300 | estimate |
 | 8816 | One Commendation Signet | 60 | 300 | estimate |
@@ -1229,18 +1254,14 @@ The guide left these out before and still does (repeatable, profession, event or
 | 8844 | One Commendation Signet | 60 | 300 | estimate |
 | 8845 | Ten Commendation Signets | 60 | 300 | estimate |
 | 9310 | Faint Necrotic Crystal | 60 | 300 | estimate |
-| 9416 | Report to General Kirika | 60 | 300 | estimate |
 | 16 | Give Gerard a Drink | 1 | 250 | estimate |
 | 308 | Distracting Jarven | 7 | 250 | estimate |
 | 403 | Guarded Thunderbrew Barrel | 1 | 250 | estimate |
 | 579 | Stormwind Library | 1 | 250 | estimate |
 | 960 | Onu is meditating | 1 | 250 | estimate |
 | 961 | Onu is meditating | 1 | 250 | estimate |
-| 8492 | The Alliance Needs Copper Bars! | 60 | 250 | estimate |
 | 8493 | The Alliance Needs More Copper Bars! | 60 | 250 | estimate |
-| 8494 | The Alliance Needs Iron Bars! | 60 | 250 | estimate |
 | 8495 | The Alliance Needs More Iron Bars! | 60 | 250 | estimate |
-| 8499 | The Alliance Needs Thorium Bars! | 60 | 250 | estimate |
 | 8500 | The Alliance Needs More Thorium Bars! | 60 | 250 | estimate |
 | 8503 | The Alliance Needs Stranglekelp! | 60 | 250 | estimate |
 | 8504 | The Alliance Needs More Stranglekelp! | 60 | 250 | estimate |
@@ -1248,21 +1269,13 @@ The guide left these out before and still does (repeatable, profession, event or
 | 8506 | The Alliance Needs More Purple Lotus! | 60 | 250 | estimate |
 | 8509 | The Alliance Needs Arthas' Tears! | 60 | 250 | estimate |
 | 8510 | The Alliance Needs More Arthas' Tears! | 60 | 250 | estimate |
-| 8511 | The Alliance Needs Light Leather! | 60 | 250 | estimate |
 | 8512 | The Alliance Needs Light Leather! | 60 | 250 | estimate |
-| 8515 | The Alliance Needs Thick Leather! | 60 | 250 | estimate |
 | 8516 | The Alliance Needs More Thick Leather! | 60 | 250 | estimate |
-| 8517 | The Alliance Needs Linen Bandages! | 60 | 250 | estimate |
 | 8518 | The Alliance Needs More Linen Bandages! | 60 | 250 | estimate |
-| 8520 | The Alliance Needs Silk Bandages! | 60 | 250 | estimate |
 | 8521 | The Alliance Needs More Silk Bandages! | 60 | 250 | estimate |
-| 8522 | The Alliance Needs Runecloth Bandages! | 60 | 250 | estimate |
 | 8523 | The Alliance Needs More Runecloth Bandages! | 60 | 250 | estimate |
-| 8524 | The Alliance Needs Rainbow Fin Albacore! | 60 | 250 | estimate |
 | 8525 | The Alliance Needs More Rainbow Fin Albacore! | 60 | 250 | estimate |
-| 8526 | The Alliance Needs Roast Raptor! | 60 | 250 | estimate |
 | 8527 | The Alliance Needs More Roast Raptor! | 60 | 250 | estimate |
-| 8528 | The Alliance Needs Spotted Yellowtail! | 60 | 250 | estimate |
 | 8529 | The Alliance Needs More Spotted Yellowtail! | 60 | 250 | estimate |
 | 8811 | One Commendation Signet | 60 | 250 | estimate |
 | 8812 | One Commendation Signet | 60 | 250 | estimate |
@@ -1281,9 +1294,7 @@ The guide left these out before and still does (repeatable, profession, event or
 | 8838 | One Commendation Signet | 60 | 250 | estimate |
 | 8839 | Ten Commendation Signets | 60 | 250 | estimate |
 | 9292 | Cracked Necrotic Crystal | 60 | 250 | estimate |
-| 9415 | Report to Marshal Bluewall | 60 | 250 | estimate |
 | 91736 | Applejack Still | 1 | 250 | estimate |
-| 93161 | The Ancient Hilt | 60 | 250 | estimate |
 | 94004 | Craftsman's Writ: Elixir of Ogre's Strength | 60 | 250 | estimate |
 | 94212 | Craftsman's Writ: Elixir of Wisdom | 60 | 250 | estimate |
 | 94213 | Craftsman's Writ: Lesser Mana Potion | 60 | 250 | estimate |
@@ -1422,8 +1433,6 @@ The guide left these out before and still does (repeatable, profession, event or
 | 94358 | Craftsman's Writ: Shadoweave Mask | 60 | 250 | estimate |
 | 94359 | Craftsman's Writ: Ghostweave Vest | 60 | 250 | estimate |
 | 94360 | Craftsman's Writ: Soul Pouch | 60 | 250 | estimate |
-| 97029 | Eluvi'ana | 60 | 250 | estimate |
-| 98372 | An Unfortunate End | 60 | 250 | estimate |
 | 98977 | Mossheart the Elder | 60 | 250 | estimate |
 | 98983 | Frostleaf the Elder | 60 | 250 | estimate |
 
@@ -1458,7 +1467,7 @@ The guide left these out before and still does (repeatable, profession, event or
 | 96369 | Bad News for Folkar | 53 | 2,405 | 2,400 | -5 |
 | 98914 | Darkspear's Standard Care Package | 49 | 455 | 460 | +5 |
 
-## Doubts on the planned quests that now give no XP (18)
+## Doubts on the planned quests that now give no XP or are left out (25)
 
 - **7621 A Warning**: Talk-only step (only Completion text) with no reward at all, ending in a cut-off tip like every no-Gains page here; probably genuine, but the save cannot rule out a lost Gains line, so check the live page.
 - **7633 An Introduction**: Talk-only step (only Completion text) with no Rewards or Gains, ending in a cut-off 'See if you've already completed this' tip; the packet notes say the other steps of its chain (7632, 7634, 7635) give 9,950 each, so check the live page.
@@ -1478,3 +1487,10 @@ The guide left these out before and still does (repeatable, profession, event or
 - **5652 Hex of Weakness**: Added by hand: the same Troll Priest quest from the other trainers (5654, 5655, 5656, 5657) gives 210 XP on each page, and this page's See also lists Exp. 210 for every Hex of Weakness. Its own saved and live pages show no Gains.
 - **94773 Divine Grace**: Start-and-end-at-Laurena version with no Gains, while the readers' notes say the Divine Grace breadcrumbs 94774-94777 and 94779 give 210; may truly give none, but check the live page.
 - **94817 Confounding Flash**: Start-and-end-at-Mims version with no Gains, while breadcrumbs 94822 and 94825 give 210; may truly give none, but check the live page.
+- **9416 Report to General Kirika**: The Completion ends in a cut-off '<pre class="tip' fragment where Rewards/Gains would sit, and every other talk-to quest in this packet has a Gains line; confirm on the live page that this breadcrumb gives no XP.
+- **9415 Report to Marshal Bluewall**: The Completion ends in a cut-off '<pre class="tip' fragment where Rewards/Gains would sit, and every other talk-to quest in this packet has a Gains line; confirm on the live page that this breadcrumb gives no XP.
+- **93161 The Ancient Hilt**: Level: 60 with Requires level 1 and Difficulty: 1 56 58 63 72 on an item-started Zephras Isle quest whose series lists '(UNUSED) The Rusty Gadget' looks like a placeholder level, and the missing Gains section may go with it.
+- **97029 Eluvi'ana**: Level: 60 with Requires level 1 and Difficulty: 1 56 58 63 72 on a Zephras Isle follow-up to The Ancient Hilt (2026 comments from players at level 15 and 35 trying to take it) looks like a placeholder level, and the missing Gains section may go with it.
+- **98372 An Unfortunate End**: Level: 60 with Requires level 1 (Difficulty: 1 56 58 63 72) for a Duskwood corpse quest, and a 2026-11-15 comment says 'as a lvl 15 horde that I could pick it up/turn it in', so 60 may be a placeholder level.
+- **95816 Sign Me Up!**: Level: 60 with Requires level 1, Side: None, no start or end NPC and Difficulty jumping from 1 to 56: the level looks like a placeholder for a quest open at any level.
+- **95819 Sign Me Up!**: Level: 60 on a crafter's sign form open from level 1 may be a placeholder or level-free setting rather than the level it is done at; the page agrees with itself (Difficulty: 1 56 58 63 72) and has no comments to confirm the 660.

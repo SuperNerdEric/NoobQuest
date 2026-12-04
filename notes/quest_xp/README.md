@@ -103,6 +103,13 @@ table.
   the chain rule below keeps the 10 Horde and 12 Alliance ones a planned quest needs first, among them 734 and 777
   This Is Going to Be Hard, 1779 and 1781 The Tome of Divinity, 8303 Anachronos and 97074 Learning to Ride, and drops
   the rest. The guide plans 2,488 Horde and 2,776 Alliance quests.
+- **The event rule**: `tools/build_questdb.py` leaves out a quest of level 60 or more that needs no level. The old
+  build applied it before it knew the level of quests missing from Questie's XP table, so it planned 18 Horde and 17
+  Alliance quests whose page gives level 60 and no level requirement. Those are the Ahn'Qiraj war-effort turn-ins,
+  9415, 9416, 93161, 97029 and 98372 (mostly at level 4, for an estimated 250 or 300 XP) and Sign Me Up! (95816,
+  95819). The rule now leaves them out. All give no XP except Sign Me Up!, 660 XP at level 60. Counted with its own
+  flags, the old guide planned 2,562 Horde and 2,845 Alliance quests; `xp_changes.md` lists every change, quest by
+  quest.
 
 ## The doubts
 
