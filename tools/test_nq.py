@@ -1564,6 +1564,25 @@ return n .. " steps: " .. table.concat(parts, ", ") .. (#miss > 0 and (" | NOT I
 print('arrow icons:', _icons)
 if 'NOT IN CATALOG' in _icons: sys.exit(1)
 
+# "Buy items on the Auction House" off: quests needing an item only the Auction House sells are not plannable;
+# on (the default): they are, as before
+_ah = L.execute('''
+local R, NQ, F = NoobQuest.Router, NoobQuest, NoobQuest.F
+local id
+for qid, q in pairs(NQ.Q) do if R.NeedsAuction(q) and R.Usable(q) then id = qid; break end end
+if not id then return "no usable Auction House quest found" end
+local q = NQ.Q[id]
+NQ.db.buyAuction = false
+local off = R.Usable(q)
+NQ.db.buyAuction = true
+local on = R.Usable(q)
+if off then return "quest " .. id .. " still usable with the option off" end
+if not on then return "quest " .. id .. " not usable with the option on" end
+return "ok | quest " .. id .. " (" .. q[1] .. ")"
+''')
+print('auction house option:', _ah)
+if not _ah.startswith('ok'): sys.exit(1)
+
 print('looted quest items:', _slot)
 if not _slot.startswith('ok'): sys.exit(1)
 _w = NQ.Travel.stats

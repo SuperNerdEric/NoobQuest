@@ -72,8 +72,20 @@ function R.NearMust(q)
 	return n and n > 0 and R.IsMust(n) or false
 end
 
+-- an item the quest needs that only the Auction House sells (buy points labelled "at the <city> Auction House") and that
+-- the bags don't hold enough of: with "Buy items on the Auction House" off, such a quest can't be done
+function R.NeedsAuction(q)
+	for _, p in ipairs(q[F.OBJ] or {}) do
+		local item = p[8]
+		if item and item > 0 and type(p[10]) == "string" and p[10]:find("Auction House$")
+			and not NQ.HaveItem(item, p[9] or 1) then return true end
+	end
+	return false
+end
+
 function R.Usable(q)
 	local fl = q[F.FLAGS]
+	if NQ.db.buyAuction == false and R.NeedsAuction(q) then return false end
 	local dq = R.DungeonOf(q) or R.NearMust(q)
 	if (HasBit(fl, FLAG.dungeon) and not dq) or HasBit(fl, FLAG.event) or HasBit(fl, FLAG.profession) or HasBit(fl, FLAG.repeatable)
 		or (HasBit(fl, FLAG.itemStarted) and not ((q[F.SITEM] or 0) > 0 and NQ.HaveItem(q[F.SITEM], 1)))   -- the item is in our bags
@@ -1521,6 +1533,7 @@ function R.MustMissing(C)
 					elseif not lo then why = "its monsters are grey or too high by then"
 					elseif runLo and runLo > cap then why = string.format("needs level %d, past where the run gives XP", runLo)
 					elseif not C.log[id] and (q[F.SITEM] or 0) > 0 and not R.Usable(q) then why = "it starts from an item you don't have yet"
+					elseif not C.log[id] and NQ.db.buyAuction == false and R.NeedsAuction(q) then why = "it needs an Auction House item"
 					elseif not C.log[id] and not R.Usable(q) then why = "it can't be picked up yet"
 					elseif not C.log[id] and not prereqsPlanned(q, C.done, C.turnAt, C.log) then why = "an earlier quest of its chain can't be fitted"
 					else why = "it doesn't fit the route" end
