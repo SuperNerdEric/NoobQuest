@@ -491,43 +491,58 @@ function UI.ToggleQuests()
 end
 
 -- ------------------------------------------------------------------ search row
--- The search row of the full route and settings windows (one look for both): a full-width box under the header at
--- top px, a dim hint while empty, filters as you type (onChange(text)). Enter, Escape or a click elsewhere leaves it
--- (the search stays; Escape again closes the window as usual); its Clear (a word, not an x: the window's close x sits
--- just above) empties the search. A border-coloured line under the row parts it from the list.
-local SEARCH_H = 40
+-- The search row of the full route and settings windows (one look for both): the row itself is the box, edge to edge
+-- across the window and flush between the header's accent line and the list, no frame or margin of its own. It sits
+-- a shade lighter than the window (lighter still under the mouse and while typing); a dim hint shows while empty and
+-- its text lines up with the list's (pad). It filters as you type (onChange(text)). Enter, Escape or a click
+-- elsewhere leaves it (the search stays; Escape again closes the window as usual); its Clear (a word, not an x: the
+-- window's close x sits just above) empties the search. The line under the row parts it from the list: border grey,
+-- accent while typing, with a thin accent bar at the row's left edge.
+local SEARCH_H = 36
+local SEARCH_BG = { 0.100, 0.105, 0.118, 1 }        -- idle: between the window body and the header band
+local SEARCH_BG_HOT = { 0.125, 0.130, 0.145, 1 }    -- under the mouse
+local SEARCH_BG_FOCUS = { 0.140, 0.145, 0.162, 1 }  -- typing
 local function searchBox(parent, top, pad, hintText, onChange)
-	local box = CreateFrame("EditBox", nil, parent, "BackdropTemplate")
-	box:SetHeight(SEARCH_H - 10)
-	box:SetPoint("TOPLEFT", parent, "TOPLEFT", pad, -(top + 7))
-	box:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -pad, -(top + 7))
-	flatBackdrop(box, C.button, C.border)
-	box:SetFontObject(GameFontHighlight); box:SetTextInsets(10, 60, 0, 0)
+	local box = CreateFrame("EditBox", nil, parent)
+	box:SetPoint("TOPLEFT", parent, "TOPLEFT", 1, -(top + 1))   -- just under the header's accent line
+	box:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -1, -(top + 1))
+	box:SetHeight(SEARCH_H - 1)
+	box:SetFontObject(GameFontHighlight); box:SetTextInsets(pad, 64, 0, 0)
 	box:SetAutoFocus(false); box:SetMaxLetters(60)
-	local hint = text(box, "GameFontHighlight"); hint:SetPoint("LEFT", 10, 0)
+	local bg = tex(box, "BACKGROUND", SEARCH_BG); bg:SetAllPoints(true)
+	local line = tex(box, "ARTWORK", C.border); line:SetHeight(1)   -- (the line under the row)
+	line:SetPoint("TOPLEFT", box, "BOTTOMLEFT", 0, 0); line:SetPoint("TOPRIGHT", box, "BOTTOMRIGHT", 0, 0)
+	local bar = tex(box, "ARTWORK", C.accent); bar:SetWidth(2)
+	bar:SetPoint("TOPLEFT", 0, 0); bar:SetPoint("BOTTOMLEFT", 0, 0); bar:Hide()
+	local hint = text(box, "GameFontHighlight"); hint:SetPoint("LEFT", pad, 0)
 	hint:SetText(hintText)
-	hint:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	hint:SetTextColor(C.dim[1], C.dim[2], C.dim[3]); hint:SetAlpha(0.8)
 	local clear = CreateFrame("Button", nil, box)
-	clear:SetSize(52, SEARCH_H - 14); clear:SetPoint("RIGHT", -3, 0)
+	clear:SetPoint("TOPRIGHT", 0, 0); clear:SetPoint("BOTTOMRIGHT", 0, 0); clear:SetWidth(60)
 	local cx = clear:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); cx:SetPoint("CENTER"); cx:SetText("Clear")
 	cx:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	clear:SetScript("OnEnter", function() cx:SetTextColor(1, 1, 1) end)
-	clear:SetScript("OnLeave", function() cx:SetTextColor(C.dim[1], C.dim[2], C.dim[3]) end)
+	local chl = clear:CreateTexture(nil, "HIGHLIGHT"); chl:SetAllPoints(true); chl:SetColorTexture(1, 1, 1, 0.06)
 	clear:SetScript("OnClick", function() box:SetText(""); box:ClearFocus() end)
 	clear:Hide()
+	local hot = false   -- the mouse is over the row (Clear included)
 	local function refreshBox()
 		local focus, empty = box:HasFocus(), (box:GetText() or "") == ""
 		hint:SetShown(not focus and empty); clear:SetShown(not empty)
-		local b = focus and C.accent or C.border   -- accent outline while typing
-		box:SetBackdropBorderColor(b[1], b[2], b[3], b[4] or 1)
+		local c = focus and SEARCH_BG_FOCUS or hot and SEARCH_BG_HOT or SEARCH_BG
+		bg:SetColorTexture(c[1], c[2], c[3], c[4])
+		local l = focus and C.accent or C.border
+		line:SetColorTexture(l[1], l[2], l[3], focus and 0.85 or 1)
+		bar:SetShown(focus)
 	end
 	box:SetScript("OnTextChanged", function(self) onChange(self:GetText()); refreshBox() end)
 	box:SetScript("OnEditFocusGained", refreshBox)
 	box:SetScript("OnEditFocusLost", refreshBox)
+	box:SetScript("OnEnter", function() hot = true; refreshBox() end)
+	box:SetScript("OnLeave", function() hot = false; refreshBox() end)
+	clear:SetScript("OnEnter", function() cx:SetTextColor(1, 1, 1); hot = true; refreshBox() end)
+	clear:SetScript("OnLeave", function() cx:SetTextColor(C.dim[1], C.dim[2], C.dim[3]); hot = false; refreshBox() end)
 	box:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
 	box:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
-	local sep = tex(parent, "ARTWORK", C.border); sep:SetHeight(1)
-	sep:SetPoint("TOPLEFT", 1, -(top + SEARCH_H)); sep:SetPoint("TOPRIGHT", -1, -(top + SEARCH_H))
 	return box
 end
 
