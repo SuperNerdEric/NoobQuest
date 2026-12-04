@@ -341,6 +341,7 @@ BLACK = (16, 12, 10, 255)
 INK = (34, 26, 22, 255)          # the badge's black centre, a touch lifted so the outline reads against it
 WHITE = (255, 255, 255, 255)
 SHADE = (214, 214, 214, 255)     # white's shaded side (minor gradient)
+STONE = (172, 172, 172, 255)     # white in deeper shade: the inside of the cave's mouth
 
 
 def badge_base():
@@ -365,6 +366,16 @@ def line(d, a, b, w, col):
     d.line([S(*a), S(*b)], fill=col, width=int(w * SS))
     for x, y in (a, b):
         disc(d, x, y, w / 2, col)
+
+
+def outlined_poly(d, pts, fill, edge=1.8):
+    """A polygon filled with fill and outlined in black, edge px wide, outside it."""
+    q = [S(*p) for p in pts]
+    d.polygon(q, fill=BLACK)
+    d.line(q + [q[0]], fill=BLACK, width=int(2 * edge * SS), joint='curve')
+    for x, y in q:
+        d.ellipse((x - edge * SS, y - edge * SS, x + edge * SS, y + edge * SS), fill=BLACK)
+    d.polygon(q, fill=fill)
 
 
 def icon_font(px, serif=False):
@@ -530,15 +541,25 @@ def escort():
 
 
 def cave():
-    """A rock hill with a black cave mouth: white rock, gold ground line."""
+    """A rocky outcrop with a cave in its flank: craggy white rock with cracks, a ragged black mouth whose inner wall
+    is in shade with two drips hanging in it, a boulder at its foot, gold ground line. (A smooth hill with a round
+    arch read as a tent.)"""
     im = badge_base()
     d = ImageDraw.Draw(im)
-    hill = [(12, 46), (19, 28), (27, 19), (35, 17), (44, 24), (52, 46)]
-    poly(d, [(x + (1.8 if x > 32 else -1.8), y - 1.8) for x, y in hill], BLACK)
-    poly(d, hill, WHITE)
-    poly(d, [(35, 17), (44, 24), (52, 46), (40, 46)], SHADE)
-    d.pieslice(S(21, 29, 43, 59), 180, 360, fill=BLACK)
-    d.rectangle(S(21, 43.5, 43, 46), fill=BLACK)
+    outlined_poly(d, [(11, 46), (12, 40), (15.5, 34.5), (18, 33), (20, 26.5), (24.5, 21.5), (28, 21), (31.5, 16),
+                      (36, 15), (40, 18.5), (43.5, 19.5), (47, 25), (49.5, 31), (52.5, 37), (53.5, 46)], WHITE)
+    poly(d, [(36, 15), (40, 18.5), (43.5, 19.5), (47, 25), (49.5, 31), (52.5, 37), (53.5, 46), (45, 46),
+             (43.5, 36.5), (40.5, 27), (37.5, 21)], SHADE)                  # the faces turned from the light
+    poly(d, [(12, 40), (15.5, 34.5), (18, 33), (20.5, 36.5), (16, 40.5)], SHADE)
+    for crack in ([(36, 15), (37.5, 21), (40.5, 27)], [(24.5, 21.5), (27.5, 26)], [(18, 33), (20.5, 36.5)]):
+        d.line([S(*p) for p in crack], fill=BLACK, width=int(1.0 * SS), joint='curve')
+    poly(d, [(21, 46), (21.5, 40.5), (24, 35), (28, 31.5), (32.5, 30.5), (37, 31.8), (40.5, 35.5), (42.5, 40.5),
+             (43, 46)], BLACK)                                               # the mouth
+    poly(d, [(21.5, 46), (21.8, 40.7), (24.3, 35.4), (28.1, 32.1), (26.6, 36.2), (25.6, 41), (25.5, 46)], STONE)
+    poly(d, [(29.5, 31.3), (31.8, 30.6), (30.7, 35.2)], STONE)            # drips hanging from its roof
+    poly(d, [(35.0, 31.0), (37.3, 32.0), (36.2, 34.4)], STONE)
+    outlined_poly(d, [(43.5, 46), (44.5, 41.5), (47.5, 40), (50.5, 42), (51, 46)], WHITE, edge=1.2)   # a boulder
+    poly(d, [(47.5, 40), (50.5, 42), (51, 46), (48, 46), (48.2, 42.5)], SHADE)
     d.rectangle(S(12, 45, 52, 48.5), fill=BLACK)
     d.rectangle(S(13.5, 45.8, 50.5, 47.7), fill=GOLD['mid'])
     return finish(im, 64)
