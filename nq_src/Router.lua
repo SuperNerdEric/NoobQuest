@@ -500,10 +500,11 @@ local function objStops(id, q, ref, out)
 	end
 	local buys, order = {}, {}
 	-- items the Auction House sells too (F.AHALT): their objective's farm stop carries a buy stop as its alternative
-	-- (stop.ah), insertStops keeps whichever costs the route less. Not with the setting off, nor once the player
+	-- (stop.ah), insertStops keeps whichever costs the route less. Not with the setting (or its 'only items that can't
+	-- be obtained easily') off/on, nor once the player
 	-- skipped that buy (R.ahSkip, this session's plans only)
 	local ahAlt
-	if NQ.db.buyAuction ~= false and type(q[F.AHALT]) == "table" then
+	if NQ.db.buyAuction ~= false and not NQ.db.buyAuctionHardOnly and type(q[F.AHALT]) == "table" then
 		for _, a in ipairs(q[F.AHALT]) do
 			if not R.ahSkip[id .. ":" .. a[2]] then ahAlt = ahAlt or {}; ahAlt[a[1]:lower()] = a end
 		end

@@ -285,7 +285,7 @@ local function fits(s)
 	local t, id = s[1], s[2]
 	-- an Auction House buy of an item the quest can farm instead: not with the setting off or once skipped
 	if t == STEP.BUY and NQ.Router.AhAlt(id, s[12]) then
-		return NQ.db.buyAuction ~= false and not NQ.Router.ahSkip[id .. ":" .. tostring(s[12])]
+		return NQ.db.buyAuction ~= false and not NQ.db.buyAuctionHardOnly and not NQ.Router.ahSkip[id .. ":" .. tostring(s[12])]
 	end
 	if t ~= STEP.ACCEPT then return true end
 	local q = NQ.Q[id]
