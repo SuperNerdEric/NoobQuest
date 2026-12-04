@@ -4283,7 +4283,7 @@
    {
     "text": "Take the ramp into Highperch",
     "uiMap": 1441,
-    "x": 13.0,
+    "x": 14.0,
     "y": 33.0
    }
   ]
@@ -6522,7 +6522,7 @@
     "text": "Enter the root cellar",
     "uiMap": 1420,
     "x": 12.9,
-    "y": 65.9
+    "y": 65.7
    }
   ],
   "viaLeash": 60,
@@ -7106,9 +7106,9 @@
   "via": [
    {
     "text": "Take the hidden path up",
-    "uiMap": 1416,
-    "x": 76.05,
-    "y": 86.65,
+    "uiMap": 1424,
+    "x": 75.4,
+    "y": 24.3,
     "for": "turnin"
    }
   ]
@@ -7663,8 +7663,8 @@
    {
     "text": "Climb the ridge up the peak",
     "uiMap": 1413,
-    "x": 51.0,
-    "y": 22.0
+    "x": 51.1,
+    "y": 22.7
    }
   ],
   "hints": {
@@ -7985,7 +7985,7 @@
     "text": "Enter the Frostmane cave",
     "uiMap": 1426,
     "x": 27.0,
-    "y": 80.0
+    "y": 79.0
    }
   ],
   "viaLeash": 60
@@ -8160,8 +8160,8 @@
    {
     "text": "Enter the Jaedenar cave",
     "uiMap": 1448,
-    "x": 35.5,
-    "y": 58.7
+    "x": 35.4,
+    "y": 58.5
    }
   ],
   "viaLeash": 100,
@@ -8590,7 +8590,7 @@
    {
     "text": "Take the ramp into Highperch",
     "uiMap": 1441,
-    "x": 13.0,
+    "x": 14.0,
     "y": 33.0
    }
   ]
@@ -9058,8 +9058,8 @@
    {
     "text": "Climb the wagon onto the wall",
     "uiMap": 1424,
-    "x": 87.6,
-    "y": 47.9,
+    "x": 87.5,
+    "y": 47.7,
     "for": "accept"
    }
   ]
@@ -9413,7 +9413,7 @@
    {
     "text": "Enter the cave",
     "uiMap": 1417,
-    "x": 21.0,
+    "x": 21.5,
     "y": 75.0,
     "for": "accept"
    }
@@ -12865,8 +12865,8 @@
    {
     "text": "Enter Shadow Hold",
     "uiMap": 1448,
-    "x": 35.0,
-    "y": 58.0,
+    "x": 35.4,
+    "y": 58.5,
     "only": [
      "#1"
     ]
@@ -12874,8 +12874,8 @@
    {
     "text": "Enter Shadow Hold",
     "uiMap": 1448,
-    "x": 35.0,
-    "y": 58.0,
+    "x": 35.4,
+    "y": 58.5,
     "for": "turnin"
    }
   ]
@@ -12888,8 +12888,8 @@
    {
     "text": "Enter Shadow Hold",
     "uiMap": 1448,
-    "x": 35.0,
-    "y": 57.0
+    "x": 35.4,
+    "y": 58.5
    }
   ]
  },
@@ -13726,8 +13726,8 @@
    {
     "text": "Enter Silver Stream Mine",
     "uiMap": 1432,
-    "x": 35.9,
-    "y": 18.2
+    "x": 35.5,
+    "y": 18.8
    }
   ]
  },
@@ -14293,8 +14293,8 @@
    {
     "text": "Take the hidden path up",
     "uiMap": 1425,
-    "x": 20.0,
-    "y": 48.0,
+    "x": 20.84,
+    "y": 47.79,
     "for": "turnin"
    }
   ]
@@ -16916,8 +16916,8 @@
    {
     "text": "Take the hidden path up",
     "uiMap": 1417,
-    "x": 81.0,
-    "y": 39.0,
+    "x": 80.98,
+    "y": 39.99,
     "only": [
      "#1"
     ]
@@ -17200,7 +17200,7 @@
     "text": "Enter the hive, keep right",
     "uiMap": 1449,
     "x": 50.0,
-    "y": 78.0
+    "y": 80.0
    }
   ]
  },
@@ -18225,8 +18225,8 @@
    {
     "text": "Take the ramp up",
     "uiMap": 1441,
-    "x": 31.2,
-    "y": 37.0
+    "x": 31.1,
+    "y": 36.9
    }
   ]
  },
@@ -18369,8 +18369,8 @@
    {
     "text": "Enter the cave",
     "uiMap": 1441,
-    "x": 44.0,
-    "y": 37.5,
+    "x": 44.4,
+    "y": 36.9,
     "only": [
      "#1"
     ]
@@ -19207,15 +19207,15 @@
    {
     "text": "Enter the cave",
     "uiMap": 1456,
-    "x": 30.9,
-    "y": 30.9,
+    "x": 30.0,
+    "y": 30.0,
     "for": "accept"
    },
    {
     "text": "Enter the cave",
     "uiMap": 1456,
-    "x": 30.9,
-    "y": 30.9,
+    "x": 30.0,
+    "y": 30.0,
     "for": "turnin"
    }
   ],
@@ -19730,14 +19730,14 @@
     "text": "Enter the excavation site",
     "uiMap": 1437,
     "x": 34.0,
-    "y": 41.0,
+    "y": 40.0,
     "for": "turnin"
    },
    {
     "text": "Take the ramp up",
     "uiMap": 1437,
-    "x": 36.0,
-    "y": 42.0,
+    "x": 37.0,
+    "y": 43.0,
     "for": "turnin"
    }
   ],
@@ -19752,14 +19752,14 @@
     "text": "Enter the excavation site",
     "uiMap": 1437,
     "x": 34.0,
-    "y": 41.0,
+    "y": 40.0,
     "for": "accept"
    },
    {
     "text": "Take the ramp up",
     "uiMap": 1437,
-    "x": 36.0,
-    "y": 42.0,
+    "x": 37.0,
+    "y": 43.0,
     "for": "accept"
    }
   ],
@@ -19927,8 +19927,8 @@
    {
     "text": "Take the grass ramp up",
     "uiMap": 1437,
-    "x": 32.6,
-    "y": 49.2,
+    "x": 32.38,
+    "y": 49.1,
     "only": [
      "#1"
     ]
@@ -20562,8 +20562,8 @@
    {
     "text": "Enter the cave",
     "uiMap": 2521,
-    "x": 51.5,
-    "y": 69.1,
+    "x": 51.44,
+    "y": 68.99,
     "only": [
      "#2"
     ]

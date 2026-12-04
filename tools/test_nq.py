@@ -415,6 +415,65 @@ return (#fails == 0 and "ok" or table.concat(fails, "; "))
 print('escorts and scoped waypoints:', _esc)
 if not _esc.startswith('ok'): sys.exit(1)
 
+# shared caves: waypoints of different quests at one place share one key (build_nq.snap_vias), so reaching it for one
+# quest ticks off every other quest's "go" step there; the way in to a giver stays due until the quest is picked up
+_cave = L.execute('''
+local NQ = NoobQuest
+local R, G, STEP = NQ.Router, NQ.Guide, NQ.STEP
+local fails = {}
+local pts, near = {}, 0
+for id, n in pairs(NQ.Notes) do
+  for kind, via in pairs({ obj = n.via, accept = n.viaAccept, turnin = n.viaTurnin }) do
+    for k, w in ipairs(via) do pts[#pts+1] = { id = id, kind = kind ~= "obj" and kind or nil, k = k, w = w } end
+  end
+end
+local shareA, shareB
+for i = 1, #pts do
+  for j = i + 1, #pts do
+    local a, b = pts[i], pts[j]
+    if a.id ~= b.id and a.w[5] == b.w[5] and a.w[5] >= 0 then
+      local d = math.sqrt((a.w[6] - b.w[6]) ^ 2 + (a.w[7] - b.w[7]) ^ 2)
+      if d <= 20 then
+        if R.ViaKey(a.w) ~= R.ViaKey(b.w) then
+          fails[#fails+1] = string.format("%d and %d have waypoints %.0f yd apart at two places", a.id, b.id, d)
+        elseif a.k == 1 and b.k == 1 and not shareA then shareA, shareB = a, b; near = near + 1
+        else near = near + 1 end
+      end
+    end
+  end
+end
+NQ.char.goSeen, NQ.char.goPinned = {}, {}
+if shareA then
+  R.ViaMark(shareA.id, 1, shareA.kind)
+  if R.ViaDone(shareB.id, shareB.kind) < 1 then fails[#fails+1] = "reaching " .. shareA.id .. "'s entrance did not tick off " .. shareB.id .. "'s" end
+  NQ.char.goSeen = {}
+end
+-- the way in to a giver: due before the accept, reached by standing there, done once the quest is in the log
+local gid
+for id, n in pairs(NQ.Notes) do if n.viaAccept and n.viaAccept[1][5] >= 0 and not NQ.state.log[id] and not NQ.state.completed[id] then gid = id; break end end
+if gid then
+  local w = NQ.Notes[gid].viaAccept[1]
+  local go = { STEP.GO, gid, w[2], w[3], w[4], 1, w[5], w[6], w[7], w[1], 0, 1, "accept" }
+  local pos = NQ.state.pos
+  NQ.state.pos = { w[5], w[6] + 500, w[7] + 500 }
+  if G.Satisfied(go) then fails[#fails+1] = "giver waypoint of " .. gid .. " counted done before the accept" end
+  NQ.state.pos = { w[5], w[6] + 3, w[7] }
+  if not G.Satisfied(go) then fails[#fails+1] = "standing at the giver waypoint of " .. gid .. " did not reach it" end
+  NQ.char.goSeen = {}
+  NQ.state.pos = { w[5], w[6] + 500, w[7] + 500 }
+  NQ.state.log[gid] = "accepted"
+  if not G.Satisfied(go) then fails[#fails+1] = "giver waypoint of " .. gid .. " still due after the accept" end
+  NQ.state.log[gid] = nil
+  NQ.state.pos = pos
+else fails[#fails+1] = "no giver waypoint to check" end
+NQ.char.goSeen, NQ.char.goPinned = {}, {}
+return (#fails == 0 and "ok" or table.concat(fails, "; "))
+  .. string.format(" | %d waypoints, %d cross-quest pairs at one place%s; giver waypoint %s", #pts, near,
+    shareA and (" (" .. shareA.id .. " ticks off " .. shareB.id .. ")") or "", tostring(gid))
+''')
+print('shared caves and giver waypoints:', _cave)
+if not _cave.startswith('ok'): sys.exit(1)
+
 # quest links: step lines and the quest log panel carry |Hquest links; plain text strips them
 _links = L.execute('''
 local G, UI = NoobQuest.Guide, NoobQuest.UI

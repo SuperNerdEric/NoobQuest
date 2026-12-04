@@ -4,7 +4,7 @@ U #1 | 10699
 # note: kill a screecher (or use on a fresh corpse), use the bramble on the body, then click the spirit; do not skin first.
 
 Q 4507 | Wowhead Forever quest 4507 comments (11833, Thottbot, Allakhazam, 238558)
-V @Un'Goro Crater 50,78 | Enter the hive, keep right | for=obj
+V @Un'Goro Crater 50.0,80.0 | Enter the hive, keep right | for=obj
 S @Un'Goro Crater 44,81 | Use the lure on the crystal, then fight outside | use=11833
 # note: hive entrance given as 50,78 (Thottbot) or 49,81 (Allakhazam); crystal room is the far NW chamber at 44,81. Three waves, the last with the queen; the lure is consumed (abandon and retake to get another).
 
