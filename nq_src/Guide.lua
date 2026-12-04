@@ -680,7 +680,6 @@ function checkDrift()
 	if now - G.driftSince < DRIFT_SECONDS then return end
 	G.driftSince = nil
 	G.replanWhy = string.format("Level %.1f has drifted from the plan (%.1f)", lv, expect)
-	NQ.Print(string.format("you are level %.1f, the plan expected %.1f here - recalculating the route in the background", lv, expect))
 	G.Replan()
 end
 
@@ -691,7 +690,13 @@ function G.Refresh()
 	if not G.started then return end
 	if G.restorePending and NQ.state.pos then
 		G.restorePending = false
-		if restoreLive() then NQ.Print(string.format("route restored: %d steps (nothing changed since you left)", #G.steps)) end
+		local ok, why = restoreLive()
+		if ok then
+			G.announce = false
+			NQ.Print("Route: your plan from last time (nothing changed since you left)")
+		elseif why then
+			G.replanWhy = why   -- the saved plan no longer holds: the re-plan (if any) says so
+		end
 	end
 	if dropUnoffered(G.steps) and G.mode == "live" then G.steps = {} end
 	local gone = checkVia()
@@ -719,13 +724,21 @@ function G.Refresh()
 		local off = (not ok and #steps == 0) or farLevel
 		if off then
 			G.mode = "live"; G.steps = {}   -- the guide rows shown so far are what no longer fits: plan afresh
-			if farLevel then
-				NQ.Print(string.format("you are level %.1f, the guide route expects %.1f here - planning from where you are", NQ.state.level, cur[6]))
-			elseif bad then NQ.Print("route step no longer fits (" .. plain(G.Describe(bad)) .. ") - re-routing") end
+			-- (a reason from the login check, e.g. "XP changed", stays: it is why the guide no longer fits)
+			if not G.replanWhy then
+				if farLevel then
+					G.replanWhy = string.format("Level %.1f is far from the guide route's (%.1f)", NQ.state.level, cur[6])
+				elseif bad then G.replanWhy = "A guide step no longer fits (" .. plain(G.Describe(bad)) .. ")" end
+			end
 		elseif #steps == 0 then
 			G.mode = "live"   -- the guide route is used up
+			G.replanWhy = G.replanWhy or "The guide route is used up"
 		else
 			G.steps = steps
+			if G.announce then
+				G.announce, G.replanWhy = false, nil
+				NQ.Print("Route: the preplanned guide route, as is")
+			end
 		end
 	end
 	if G.mode == "live" then
@@ -747,7 +760,10 @@ function G.Refresh()
 		end
 		G.steps = keep
 		if not NQ.Router.Busy() then
-			if #keep == 0 then G.Replan() else checkDrift() end
+			if #keep == 0 then
+				if not G.replanWhy and G.planLevel then G.replanWhy = "The plan is done" end
+				G.Replan()
+			else checkDrift() end
 		end
 	end
 	-- skipped quests still holding the log slot the route needs: their Abandon step goes first (both modes; the cached
@@ -767,9 +783,12 @@ function G.Refresh()
 	if NQ.UI then NQ.UI.Update() end
 end
 
-function G.Replan()
+-- said: the caller already printed why (G.replanWhy otherwise, in one chat line)
+function G.Replan(said)
 	if not NQ.state.pos then NQ.RefreshPosition() end
 	if not NQ.state.pos then G.replanWhy = nil; return end
+	G.announce = false
+	if not said then NQ.Print("Re-planning: " .. (G.replanWhy or "planning from where you are")) end
 	local startLevel = NQ.state.level
 	NQ.Router.Run({ pos = NQ.state.pos, level = NQ.state.level, completed = NQ.state.completed,
 		log = NQ.state.log, logDone = NQ.state.logDone, logCount = NQ.state.logCount }, function(steps, rung)
@@ -778,7 +797,7 @@ function G.Replan()
 		G.planLevel = startLevel   -- the plan starts at the level it was planned from
 		G.replanWhy, G.driftSince = nil, nil
 		pcall(NQ.Dump, "plan")   -- snapshot for debugging (NoobQuestCharDB.dump, saved on /reload or logout)
-		if rung and rung > 1 then NQ.Print("rules loosened (step " .. rung .. " of the ladder) to find quests") end
+		NQ.Print("Route: " .. G.PickedText(rung))
 		-- quests in the log that are not worth their time now (e.g. all-grey monsters): say so once per quest
 		G.toldDropped = G.toldDropped or {}
 		-- one summary line per kind, each quest mentioned once; abandon steps already speak for themselves
@@ -950,8 +969,7 @@ function G.SlotIn(id)
 		for _, s in ipairs(G.steps) do
 			-- a plan with dungeon runs or abandon suggestions is not rebuilt from its rows: plan again instead
 			if s[1] == STEP.DUNGEON or s[1] == STEP.ABANDON then
-				NQ.Print("looted " .. name .. " - it starts " .. questLink(id) .. "; re-planning")
-				G.replanWhy = "Looted " .. name
+				G.replanWhy = "Looted " .. name .. " (starts " .. plain(questLink(id)) .. ")"
 				G.Replan()
 				return
 			end
@@ -1049,6 +1067,7 @@ end
 
 function G.ForceReroute()
 	G.mode = "live"; G.steps = {}; lastNav = nil
+	G.replanWhy = "You asked for a re-route"
 	G.Replan()
 end
 
@@ -1075,21 +1094,47 @@ function G.SaveLive()
 		steps = G.steps, planLevel = G.planLevel, rung = G.rung }
 end
 
--- the saved plan, if it still holds -> true (shown as the live plan)
+-- the saved plan, if it still holds -> true (shown as the live plan); false, why (a chat line's reason) otherwise
 function restoreLive()
 	local saved = NQ.char.liveRoute
 	NQ.char.liveRoute = nil
 	if type(saved) ~= "table" or type(saved.steps) ~= "table" or #saved.steps == 0 then return false end
 	local key, lv, pos, p = NQ.BuildKey(), NQ.state.level, NQ.state.pos, saved.pos
-	if not key or saved.build ~= key then return false end
-	if type(saved.level) ~= "number" or floor(lv) ~= floor(saved.level) or abs(lv - saved.level) > KEEP_XP then return false end
-	if type(p) ~= "table" or pos[1] ~= p[1] or (pos[2] - p[2]) ^ 2 + (pos[3] - p[3]) ^ 2 > KEEP_YARDS * KEEP_YARDS then return false end
+	if not key or saved.build ~= key then
+		-- the key is "version+build": a new version, or the same version with rebuilt data
+		local ov, ob = tostring(saved.build or ""):match("^([^+]*)%+?(.*)$")
+		local nv, nb = tostring(key or ""):match("^([^+]*)%+?(.*)$")
+		if ov ~= nv then return false, string.format("Addon updated (%s -> %s)", ov ~= "" and ov or "?", nv ~= "" and nv or "?") end
+		return false, string.format("Addon data rebuilt (%s -> %s)", ob ~= "" and ob or "?", nb ~= "" and nb or "?")
+	end
+	if type(saved.level) ~= "number" or floor(lv) ~= floor(saved.level) or abs(lv - saved.level) > KEEP_XP then
+		return false, string.format("XP changed since last time (level %.2f -> %.2f)", tonumber(saved.level) or 0, lv)
+	end
+	if type(p) ~= "table" or pos[1] ~= p[1] then return false, "You moved since last time (another map)" end
+	local d2 = (pos[2] - p[2]) ^ 2 + (pos[3] - p[3]) ^ 2
+	if d2 > KEEP_YARDS * KEEP_YARDS then return false, string.format("You moved since last time (%.0f yd)", math.sqrt(d2)) end
 	G.mode, G.steps, G.planLevel, G.rung, G.driftSince, lastNav = "live", saved.steps, saved.planLevel, saved.rung, nil, nil
 	return true
 end
 
+-- the chat line after a re-plan: which plan won (Router.lua withRepaired)
+function G.PickedText(rung)
+	local R = NQ.Router
+	local s
+	if R.picked == "repaired" and R.pickedInfo then
+		local i = R.pickedInfo
+		s = string.format("the guide route, modified (%d of its quests kept, %d dropped, %d added)", i.kept, i.dropped, i.added)
+	elseif R.picked == "fallback" then s = "a newly planned route (any quest that gives XP: nothing passed the usual rules)"
+	elseif R.picked == "fresh" then s = "a newly planned route (projects more XP than the guide route modified)"
+	elseif R.picked == "noguide" then s = "a newly planned route (no guide route to follow from here)"
+	elseif #G.steps == 1 and G.steps[1][1] == STEP.GRIND then s = "no quests worth doing - grinding"
+	else s = "a newly planned route" end
+	if rung and rung > 1 and R.picked ~= "fallback" then s = s .. " - rules loosened (step " .. rung .. " of the ladder) to find quests" end
+	return s
+end
+
 function G.Start()
-	if not G.started then G.restorePending = NQ.char.liveRoute ~= nil end
+	if not G.started then G.restorePending = NQ.char.liveRoute ~= nil; G.announce = true end
 	G.started = true; G.Refresh()
 end
 function G.OnQuest(kind) G.Refresh() end   -- (a drifting level re-plans from G.Refresh: checkDrift)

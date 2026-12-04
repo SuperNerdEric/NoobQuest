@@ -117,7 +117,7 @@ local function checkOffered(ids, titles)
 		NQ.Print(npc .. " does not offer " .. q2[NQ.F.NAME] .. " to you (a quest you did closed it) - left out, re-planning"
 			.. " (expected " .. id .. ", NPC offered " .. offered .. ")")
 		G.steps = {}
-		if G.mode == "cached" then G.Refresh() else G.Replan() end
+		if G.mode == "cached" then G.Refresh() else G.Replan(true) end
 	end)
 end
 
