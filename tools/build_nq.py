@@ -279,6 +279,18 @@ def quest_rows(fac):
                 fl['unknownObjectives'] = False
             if note.get('diesOnPurpose'): fl['diesOnPurpose'] = True
         flags = sum(b for k, b in FLAG_BITS.items() if fl.get(k))
+        # 37: items dropped or looted in the world that the auction house sells too (the router may buy instead):
+        #   {{objectiveName, itemID, count, kills {{count, mobLevel}} spared by buying, {buy point, ...}}} or 0;
+        #   a buy point is laid out like a buy objective's: {.., 30, itemID, count, "at the X Auction House", itemName,
+        #   objectiveName, auctioneer, 0}
+        ahalt = []
+        for o in q['objectives']:
+            a = o.get('auctionAlt')
+            if not a or (did and o.get('inDungeon')): continue
+            if (o.get('name') or '').lower() in {r.lower() for r in (note.get('replaces') or [])}: continue
+            pts = [pt(v['at']) + [30, a['item'], a['count'], v['label'], a['name'] or '', o.get('name') or '', v.get('name') or '', 0]
+                   for v in a['vendors'] if v.get('at') and pt(v['at']) and pt(v['at'])[3] >= 0]
+            if pts: ahalt.append([o.get('name') or '', a['item'], a['count'], [list(k) for k in o.get('kills') or []], pts])
         buy = []
         for b in q['items']['buyable'][:2]:
             if b.get('at'): buy.append([b.get('name'), *pt(b['at'])[:3]])
@@ -312,7 +324,8 @@ def quest_rows(fac):
                                 gate_row(q.get('gate')),   # 33: when Questie offers it (see nq_src/Data.lua GATE)
                                 quest_items(q),   # 34: items the quest uses (bag tooltips)
                                 near if str(near) in DUNGEONS else 0,   # 35: dungeon it is filed under, done outside
-                                [[f, a] for f, a in q.get('repReward') or [] if f in gating and a] or 0]))   # 36: standing gained
+                                [[f, a] for f, a in q.get('repReward') or [] if f in gating and a] or 0,   # 36: standing gained
+                                ahalt or 0]))   # 37: auction house instead of farming
     return rows
 
 
