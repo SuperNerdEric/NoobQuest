@@ -167,6 +167,17 @@ function NQ.Rep(faction)
 end
 function NQ.ResetRep() repCache = {} end
 
+-- this build of the addon: "<Version>+<X-Build>" from the TOC (tools/build_nq.py stamps X-Build with a fingerprint of
+-- the code and data), nil when the client cannot say
+function NQ.BuildKey()
+	local get = (C_AddOns and C_AddOns.GetAddOnMetadata) or rawget(_G, "GetAddOnMetadata")
+	if not get then return nil end
+	local ok, v = pcall(get, "NoobQuest", "Version")
+	if not ok or not v then return nil end
+	local okB, b = pcall(get, "NoobQuest", "X-Build")
+	return tostring(v) .. "+" .. tostring(okB and b or "")
+end
+
 function NQ.RefreshLevel()
 	local lv = safe(UnitLevel("player")) or 1
 	local xp, max = safe(UnitXP("player")) or 0, safe(UnitXPMax("player")) or 1
@@ -428,7 +439,10 @@ function handlers.TAXIMAP_OPENED() NQ.LearnTaxi(); if NQ.Guide then NQ.Guide.OnQ
 function handlers.UPDATE_FACTION() NQ.ResetRep(); if NQ.Guide then NQ.Guide.Refresh() end end   -- reputation steps tick off
 function handlers.HEARTHSTONE_BOUND() NQ.LearnBind(); if NQ.Guide then NQ.Guide.OnQuest("bind") end end
 function handlers.TAXIMAP_CLOSED() if NQ.SyncTaxi() and NQ.Guide then NQ.Guide.OnQuest("fp") end end
-function handlers.PLAYER_LOGOUT() if NQ.db then pcall(NQ.Dump, "logout") end end
+function handlers.PLAYER_LOGOUT()   -- (also fires on /reload, before SavedVariables are written)
+	if NQ.db then pcall(NQ.Dump, "logout") end
+	if NQ.Guide and NQ.char then pcall(NQ.Guide.SaveLive) end
+end
 
 for ev in pairs(handlers) do pcall(frame.RegisterEvent, frame, ev) end -- tolerate events this client lacks
 frame:SetScript("OnEvent", function(_, ev, ...)
