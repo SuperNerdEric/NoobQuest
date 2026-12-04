@@ -226,7 +226,8 @@ function S.Build(opts)
 			local x = NQ.QuestXP(floor(state.level), q[F.QL] > 0 and q[F.QL] or floor(state.level), q[F.XP], NQ.db.restBonus)
 			if (objWork[id] or 0) == 0 then x = x + killXP(q, state.level) end   -- no objective stop: kills come with it
 			addXP(x)
-			for _, g in ipairs(q[F.REPGAIN] or {}) do rep[g[1]] = NQ.Rep(g[1]) + g[2] end   -- standing earned (gates later quests)
+			local gain = q[F.REPGAIN]   -- standing earned (gates later quests); 0 = none
+			if type(gain) == "table" then for _, g in ipairs(gain) do rep[g[1]] = NQ.Rep(g[1]) + g[2] end end
 			-- the items it asked for go with it (another quest wanting the same item buys its own)
 			local gone = {}
 			for _, p in ipairs(q[F.OBJ] or {}) do
