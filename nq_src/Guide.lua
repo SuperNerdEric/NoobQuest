@@ -527,27 +527,36 @@ local function restoreGo(gone)
 	end
 end
 
--- warm the nav library for the step after this one while it has nothing else to do: a route from this step's place
--- to the next one's, thrown away. The walk from wherever you end up standing is still searched live, but the next
--- place's map clusters, flight/boat plan and endpoint connections are already loaded by then.
-local prefetched
+-- plan the route to the step after this one ahead of time, from where you stand, so the arrow points the way the
+-- moment this step is done instead of after a fresh search (the nav library's PlanAhead, vendor/Nav/Journey). Wherever
+-- this step ends is where you are standing then, so it is planned again as you move: every AHEAD_EVERY s once you have
+-- moved AHEAD_MOVED yd, and every AHEAD_STALE s anyway. Only while the live arrow's own search has nothing to do.
+local AHEAD_EVERY, AHEAD_MOVED, AHEAD_STALE = 5, 30, 60
+local ahead = { key = nil, at = 0 }
 local function prefetch()
 	local s = G.steps[1]
 	local api = NQ.NavAPI()
-	if not s or s[3] == 0 or not (api and api.PlanRoute and api.JourneyState) or InCombatLockdown() then return end
+	if not s or s[3] == 0 or not (api and api.PlanAhead and api.JourneyState) or InCombatLockdown() then return end
+	-- the place the arrow goes next: the first later step with one that is not this step's own
 	local nxt
 	for k = 2, #G.steps do
 		local t = G.steps[k]
-		if t[3] ~= 0 and (t[3] ~= s[3] or abs(t[4] - s[4]) + abs(t[5] - s[5]) > 1) then nxt = t; break end
+		if t[3] ~= 0 and (t[3] ~= s[3] or t[4] ~= s[4] or t[5] ~= s[5]) then nxt = t; break end
 	end
 	if not nxt then return end
-	local key = s[3] .. ":" .. s[4] .. ":" .. s[5] .. ">" .. nxt[3] .. ":" .. nxt[4] .. ":" .. nxt[5]
-	if key == prefetched then return end
+	local key = nxt[3] .. ":" .. nxt[4] .. ":" .. nxt[5]
+	local pos, now = NQ.state.pos, GetTime()
+	if key == ahead.key then
+		local since = now - ahead.at
+		if since < AHEAD_EVERY then return end
+		local moved = not (pos and ahead.pos) or pos[1] ~= ahead.pos[1]
+			or (pos[2] - ahead.pos[2]) ^ 2 + (pos[3] - ahead.pos[3]) ^ 2 >= AHEAD_MOVED * AHEAD_MOVED
+		if not moved and since < AHEAD_STALE then return end
+	end
 	local ok, state = pcall(api.JourneyState)
 	if not ok or not state or state.pending or state.settling then return end   -- the live arrow's search comes first
-	local started = pcall(api.PlanRoute, "NoobQuest-ahead", { map = s[3], x = s[4] / 100, y = s[5] / 100 },
-		{ map = nxt[3], x = nxt[4] / 100, y = nxt[5] / 100 }, function() end)
-	if started then prefetched = key end
+	local okP, started = pcall(api.PlanAhead, "NoobQuest", nxt[3], nxt[4] / 100, nxt[5] / 100)
+	if okP and started then ahead.key, ahead.at, ahead.pos = key, now, pos end
 end
 
 -- The icon the navigation arrow wears for a step: what you do where it leads (Nav/media/Markers/<icon>, drawn by

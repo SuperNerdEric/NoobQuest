@@ -184,6 +184,11 @@ pump = function()
 	schedule()
 end
 
+-- NoobQuest: path jobs waiting their turn. ns.PlanAhead starts only while none is.
+function Path.Queued()
+	return #queue
+end
+
 -- Idle work skips frames a queued search holds or one since the last call spent, so they never share a budget.
 function Path.Busy()
 	local busy = pumped or #queue > 0

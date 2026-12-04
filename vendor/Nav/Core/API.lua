@@ -453,7 +453,7 @@ end
 ---@return SPFLeg[]?
 function ns.EstimateLegs(from, to, policy, job)
 	local plan = ns.Planner.Plan((Options(from, to, policy)), job)
-	return plan and plan.legs
+	return plan and plan.legs, plan   -- NoobQuest: the whole plan too, for ns.PlanAhead
 end
 
 -- API.Estimate for the addon's own callers, which ask from inside a path job (ns.Path.Run): an uncached plan pauses at
@@ -619,6 +619,19 @@ end
 ---@return boolean
 function ns.NavigateCheckedRoute(owner, stops, points)
 	return not InCombatLockdown() and NavigateRoute(owner, stops, assert(Input.RouteOptions()), points)
+end
+
+-- NoobQuest: plan the route to the place the guide goes next from where you stand now, without touching the journey
+-- under way. When that place becomes the journey's goal soon after, close to here, the journey follows this route at
+-- once while its own search proves it (Journey.lua, ns.PlanAhead). Starts nothing while other path work is queued.
+---@return boolean started
+function API.PlanAhead(owner, map, x, y)
+	if owner ~= "NoobQuest" or not Owner(owner) or not Loaded() or not ns.db.journey or InCombatLockdown() then
+		return false
+	end
+	local point = Input.Point(map, x, y)
+	local options = Input.RouteOptions()
+	return point ~= nil and options ~= nil and ns.PlanAhead(point, options.policy) == true
 end
 
 function API.Navigate(owner, map, x, y, title, kind)
