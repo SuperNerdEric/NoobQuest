@@ -786,6 +786,156 @@ function ns.ResumeJourney()
 	RefreshTracker()
 end
 
+-- NoobQuest: the route to the guide's next place, planned ahead from where you stand while the journey has nothing to
+-- search (API.PlanAhead). When that place becomes the goal while you are still near where it was planned from, the
+-- journey follows it at once, joined to where you stand, as a provisional route its own search proves or replaces:
+-- the arrow points the way the moment a step is done instead of after a fresh search.
+local AHEAD_NEAR, AHEAD_AGE, AHEAD_SAME, AHEAD_GIVE_UP = 40, 120, 3, 30
+local ahead, aheadJob, aheadRun, aheadSince
+
+local function CancelAhead()
+	if aheadJob then
+		ns.Path.Cancel(aheadJob)
+	end
+	aheadJob, aheadRun = nil, nil
+end
+
+---@param point SPFPoint
+---@param policy? SPFRoutePolicy
+---@return boolean started
+function ns.PlanAhead(point, policy)
+	-- A job dropped without its answer (a search reset) must not hold every later one back.
+	if aheadRun and GetTime() - aheadSince > AHEAD_GIVE_UP then
+		CancelAhead()
+	end
+	if InCombatLockdown() or CorpseRun() or UnitOnTaxi("player") or aheadRun or ns.Path.Queued() > 0 then
+		return false
+	end
+	local here = Search.Here()
+	if not here then
+		return false
+	end
+	point, policy = ns.InstanceEntrance(point), policy or "normal"
+	local water = (ns.JourneyWaterWalking())
+	local run = {}
+	aheadRun, aheadSince = run, GetTime()
+	local function done(plan)
+		if aheadRun ~= run then
+			return
+		end
+		aheadJob, aheadRun = nil, nil
+		ahead = plan and { goal = point, from = here, at = GetTime(), policy = policy, water = water, plan = plan }
+	end
+	aheadJob = ns.Path.Run(function(job)
+		local _, plan = ns.EstimateLegs(here, point, policy, job)
+		return plan
+	end, function(planned)
+		if aheadRun ~= run then
+			return
+		end
+		if type(planned) ~= "table" or type(planned.legs) ~= "table" or #planned.legs == 0 then
+			return done(nil)
+		end
+		-- Its own copy: the planner may share leg tables between answers.
+		local plan = {}
+		for key, value in pairs(planned) do
+			plan[key] = value
+		end
+		plan.legs = {}
+		for index, leg in ipairs(planned.legs) do
+			local copy = {}
+			for key, value in pairs(leg) do
+				copy[key] = value
+			end
+			plan.legs[index] = copy
+		end
+		plan.preview, plan.rough, plan.provisional, plan.waterMode = nil, nil, true, water
+		-- Only the first walk is searched, as the journey's own search does; the rest are drawn once they are next.
+		local first
+		for _, leg in ipairs(plan.legs) do
+			if leg.mode == "walk" then
+				leg.measured, leg.walkError, leg.walkCost = false, nil, leg.yards
+				leg.walkPoints, leg.walkDrawn, leg.walkPlaceholder = ns.Planner.WalkPoints(leg.from, leg.to), false, true
+				if first then
+					leg.walkDeferred = true
+				else
+					first = leg
+				end
+			end
+		end
+		plan.prepared = true
+		if not (first and first.from.map == first.to.map and ns.Path.HasData(first.from.map)) then
+			return done(plan)
+		end
+		aheadJob = ns.Path.Find(first.from.map, first.from, first.to, function(points, cost)
+			if aheadRun ~= run then
+				return
+			end
+			if not (points and type(cost) == "number") then
+				return done(nil)
+			end
+			first.walkPoints, first.walkPlaceholder = points, nil
+			first.measured, first.walkDrawn, first.wet, first.walkCost = true, true, points.wet, cost
+			done(plan)
+		end, water, nil)
+	end)
+	return true
+end
+
+-- The route planned ahead for point, if it still holds from where you stand: times moved to now, its first walk
+-- starting here. Whatever was planned ahead for another place is kept for when that one comes.
+---@param point SPFPoint
+---@return SPFPlan?
+local function TakeAhead(point)
+	local entry = ahead
+	if not entry then
+		return nil
+	end
+	local to = entry.goal
+	if to.map ~= point.map or (to.x - point.x) ^ 2 + (to.y - point.y) ^ 2 > AHEAD_SAME ^ 2 then
+		return nil
+	end
+	ahead = nil
+	CancelAhead()
+	if
+		GetTime() - entry.at > AHEAD_AGE
+		or entry.policy ~= journeyPolicy
+		or entry.water ~= (ns.JourneyWaterWalking())
+		or UnitOnTaxi("player")
+	then
+		return nil
+	end
+	local here, from = Search.Here(), entry.from
+	if not here or here.map ~= from.map or (here.x - from.x) ^ 2 + (here.y - from.y) ^ 2 > AHEAD_NEAR ^ 2 then
+		return nil
+	end
+	local plan = entry.plan
+	local shift = plan.now and ns.NowMs() - plan.now or 0
+	plan.now, plan.arrive = (plan.now or 0) + shift, (plan.arrive or 0) + shift
+	for _, leg in ipairs(plan.legs) do
+		leg.depart, leg.arrive = leg.depart and leg.depart + shift, leg.arrive and leg.arrive + shift
+	end
+	local first = plan.legs[1]
+	if first.mode == "walk" and first.measured and first.walkPoints and #first.walkPoints > 0 then
+		local points = { { map = here.map, x = here.x, y = here.y, z = here.z } }
+		for index, p in ipairs(first.walkPoints) do
+			points[index + 1] = p
+		end
+		points.wet = first.walkPoints.wet
+		first.walkPoints, first.from = points, points[1]
+	end
+	return plan
+end
+
+-- A route taken ahead is on show: the arrow and anyone reading the journey see it now.
+local function ShowAhead()
+	Guide.Retarget()
+	Refresh()
+	if ns.JourneyReplanned then
+		ns.JourneyReplanned()
+	end
+end
+
 -- An owner moved the destination of a journey it already owns (a guide's next objective in the area, or the same
 -- waypoint re-pointed). The owner, the stop and the progress stay, and so does the route already drawn, until the
 -- search for the new place settles: tearing all of it down and starting again flashed the arrow, the line and the
@@ -803,6 +953,12 @@ function ns.RetargetJourney(point)
 		replacingGoal = result ~= nil
 		withoutHearth = false
 	end
+	-- NoobQuest: the route planned ahead for this place, followed while the search proves it
+	local seeded = not same and TakeAhead(point)
+	if seeded then
+		result, replacingGoal = seeded, false
+		progress.index, progress.departed = 1, false
+	end
 	if ns.JourneyChanged then
 		ns.JourneyChanged(point)
 	end
@@ -818,7 +974,7 @@ function ns.RetargetJourney(point)
 	end
 	ns.WakeTravel()
 	-- Replacing: the plan under way leads to the place this one leaves, so the next plan takes over whatever it costs.
-	Search.Start(goal, result, progress, Follow, true, journeyPolicy)
+	Search.Start(goal, result, progress, Follow, not seeded, journeyPolicy)
 	-- A guide that yielded to the player's own destination leads again for a destination the player did not choose.
 	if Guide.Yielded() then
 		StopGuide()
@@ -826,7 +982,11 @@ function ns.RetargetJourney(point)
 	if not Guide.Active() then
 		StartGuide()
 	end
-	Refresh()
+	if seeded then
+		ShowAhead()
+	else
+		Refresh()
+	end
 	return true
 end
 
@@ -878,6 +1038,11 @@ function ns.StartJourney(point, policy)
 	end
 	result = previous or nil
 	progress.index, progress.departed = previous and index or 1, previous and departed or false
+	-- NoobQuest: the route planned ahead for this place, followed while the search proves it
+	local seeded = not previous and TakeAhead(point)
+	if seeded then
+		result = seeded
+	end
 	driver.elapsed, driver.progressElapsed = 0, 0
 	if not InCombatLockdown() then
 		driver:Show()
@@ -888,6 +1053,9 @@ function ns.StartJourney(point, policy)
 	if goal then
 		StartGuide()
 		RefreshTracker()
+	end
+	if seeded and goal == point then
+		ShowAhead()
 	end
 	return true
 end
