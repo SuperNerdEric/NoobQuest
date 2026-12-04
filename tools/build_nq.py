@@ -241,6 +241,7 @@ def quest_rows(fac):
                         tgt, hostile = ';'.join(list(dict.fromkeys(m['name'] for m in ms if m.get('name')))[:3]), 1
                     elif o.get('talkTo'):
                         tgt = ';'.join([t['name'] for t in o['talkTo'] if t.get('name')][:3])
+                        hostile = 1 if o.get('pickpocket') else 0   # pickpocketed from an enemy: skull, not star
                 # [12] objective name (client progress line), [13] NPC to target ("A;B"), [14] 1 = hostile,
                 # [15] object objectives: every spawn cluster {uiMap, x, y, cont, wx, wy} (arrow to the nearest)
                 p += [o.get('name') or '', tgt, hostile]

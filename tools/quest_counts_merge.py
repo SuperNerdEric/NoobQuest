@@ -1,12 +1,14 @@
 """Bookkeeping for the hand count of every quest objective (notes/quest_counts/README.md). It never reads a count from a
-page: it checks the readers' files, compares the two independent readings key by key, lays out a judge packet for every
-quest they disagree on and an audit packet for every quest whose settled count differs from the old data, and writes the
-agreed / judged / audited counts into data/quest_counts.json.
+page: it checks the readers' files, compares the two independent readings key by key, and lays out a judge packet for
+every quest they disagree on and an audit packet for every quest whose settled count differs from the old data.
+
+It never writes data/quest_counts.json. That table was filled once from the agreed / judged / audited readings
+(December 2026) and is edited by hand only from then on: to fix or add a count, read the quest's page and edit the
+table (notes/quest_counts/README.md).
 
   python tools/quest_counts_merge.py check            the reading files: missing, unfinished, malformed, incomplete
   python tools/quest_counts_merge.py judge [--per N]   disagreements -> scratch/counts/j###.txt (+ j_packets.json)
   python tools/quest_counts_merge.py audit [--per N]   settled counts that differ from the old data -> scratch/counts/v###.txt
-  python tools/quest_counts_merge.py table [--force]  every quest settled and audited -> data/quest_counts.json
 
 Files (notes/quest_counts/): a###.jsonl first reading, b###.jsonl second (blind) reading, j###.jsonl judge rulings,
 v###.jsonl audit rulings. The old data is data/questdb_*.json and data/quest_objective_fixes.json at OLD_REF, the main
@@ -275,53 +277,10 @@ def cmd_audit(per_budget, most=25):
     write_packets('v', C, per_budget, most, 'Hand-read count and old count', block)
 
 
-def cmd_table(force=False):
-    path = os.path.join(ROOT, 'data', 'quest_counts.json')
-    if os.path.exists(path) and not force:
-        sys.exit(f'{path} exists and may hold hand edits: --force to write it again from the readings')
-    db, _, _ = qp.load()
-    before, open_ = settled(audit=False)
-    if open_: sys.exit(f'{len(open_)} quests not settled yet (first: {open_[:20]})')
-    V, _ = rulings('v')
-    unaudited = [q for q in changed(before, old_data()[0]) if q not in V]
-    if unaudited: sys.exit(f'{len(unaudited)} quests change a count and are not audited yet (first: {unaudited[:20]})')
-    out, _ = settled()
-    A, _, _ = readings('a')
-    B, _, _ = readings('b')
-    lines = ['{', ' "_doc": ' + json.dumps(
-        'How many of each objective a quest needs, read by hand from every quest\'s Wowhead Forever page '
-        '(notes/quest_counts/README.md). quest id -> objective key ("item:750", "kill:1234", "object:5678", '
-        '"killcredit:<first credited NPC>", "<key>#2" for a second objective with the same key) -> n: the count; from: '
-        'where on the page it was read (objective = the quest\'s objective line, text = quest text / description, '
-        'comment = a player comment, single = no number anywhere, the quest needs one); read: the words read. '
-        '"by": both = two independent readings agreed, judge = they disagreed and a judge re-read the page, audit = '
-        're-read again because the count differs from the old parser-made data. tools/build_questdb.py copies n and '
-        'stops when an objective has none.') + ',']
-    rows = []
-    for q in sorted(out, key=int):
-        r, how = out[q]
-        rec = {'name': db[q]['name'], 'by': {'agreed': 'both', 'judge': 'judge', 'audit': 'audit'}[how]}
-        for k, _ in qp.keys(db[q]):
-            v = r['counts'][k]
-            rec[k] = {'n': v['n'], 'from': v.get('from'), 'read': v.get('read')}
-        notes = [x.get('note') for x in ((r,) if how != 'agreed' else (A[q], B[q])) if x.get('note')]
-        if how != 'agreed' and r.get('why'): notes.insert(0, r['why'])
-        if notes: rec['note'] = ' | '.join(dict.fromkeys(notes))
-        rows.append(f' {json.dumps(q)}: {json.dumps(rec, ensure_ascii=False)}')
-    lines.append(',\n'.join(rows))
-    lines.append('}')
-    open(path, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')
-    json.load(open(path, encoding='utf-8'))
-    hows = {}
-    for r, how in out.values(): hows[how] = hows.get(how, 0) + 1
-    print(f'{len(out)} quests -> {path}: {hows}')
-
-
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'check'
     per = int(sys.argv[sys.argv.index('--per') + 1]) if '--per' in sys.argv else 100000
     if cmd == 'check': sys.exit(0 if cmd_check() else 1)
     elif cmd == 'judge': cmd_judge(per)
     elif cmd == 'audit': cmd_audit(per)
-    elif cmd == 'table': cmd_table('--force' in sys.argv)
     else: sys.exit(__doc__)

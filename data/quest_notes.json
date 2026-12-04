@@ -5175,11 +5175,12 @@
   "replaces": [
    "Alterac Valley Mark of Honor",
    "Arathi Basin Mark of Honor",
+   "Darkspear Islands Mark of Honor",
    "Warsong Gulch Mark of Honor"
   ],
   "steps": [
    {
-    "text": "Earn 3 marks each in Alterac Valley, Arathi Basin, Warsong Gulch.",
+    "text": "Earn 3 marks each: Alterac Valley, Arathi Basin, Warsong Gulch, Darkspear Islands.",
     "uiMap": 1416,
     "x": 39.4,
     "y": 82.2,
@@ -5205,6 +5206,7 @@
   "replaces": [
    "Alterac Valley Mark of Honor",
    "Arathi Basin Mark of Honor",
+   "Darkspear Islands Mark of Honor",
    "Warsong Gulch Mark of Honor"
   ],
   "steps": [
@@ -5325,6 +5327,7 @@
  "6146": {
   "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 6146 comments (Makz42, IonutR, Mickow)",
   "replaces": [
+   "Rotten Apple",
    "The Grand Crusader's Command"
   ],
   "steps": [
@@ -6988,7 +6991,7 @@
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 2359 comments (11585, Konarc, Allakhazam, doregan8)",
   "hints": {
-   "1": "Chest on the tower's top floor",
+   "1": "Top-floor chest, needs about 70 Lockpicking",
    "2": "Pickpocket the patrolling drone"
   }
  },
@@ -9163,7 +9166,7 @@
  },
  "8961": {
   "replaces": [
-   "Cinder of Cynders",
+   "Ash of Asharell",
    "Ember of Emberseer",
    "Incendicite of Incendius"
   ],
@@ -9176,7 +9179,7 @@
     "minutes": 1,
     "target": "Executor Asharell",
     "haveItem": 279415,
-    "objName": "Cinder of Cynders"
+    "objName": "Ash of Asharell"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 8961 comments (Killaks)"
@@ -9908,20 +9911,6 @@
   ],
   "source": "Wowhead review: Wowhead Forever quest 3561 comments (basicbreeze943, Wyr3d)",
   "accept": "Top floor of the tower"
- },
- "6804": {
-  "replaces": [],
-  "steps": [],
-  "source": "Wowhead review: Wowhead Forever quest 6804 comments (Gyfeillgar, Allakhazam, cxmwarrior)",
-  "objUse": {
-   "1": 17310
-  }
- },
- "7486": {
-  "replaces": [],
-  "steps": [],
-  "source": "Wowhead review: Wowhead Forever quest 7486 comments (tompster, Allakhazam)",
-  "turnin": "Underwater at island's south base"
  },
  "8729": {
   "replaces": [
@@ -10784,14 +10773,16 @@
   "viaLeash": 60
  },
  "1141": {
-  "replaces": [],
+  "replaces": [
+   "Darkshore Grouper"
+  ],
   "steps": [
    {
-    "text": "Fish Darkshore Grouper by the water",
+    "text": "Fish here for 6 Darkshore Grouper; the shore by Gubber rarely bites.",
     "uiMap": 1439,
-    "x": 36.1,
-    "y": 44.9,
-    "minutes": 1
+    "x": 40.0,
+    "y": 31.2,
+    "minutes": 8.0
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 1141 comments (Thottbot, peppermint21, Gymlea)"
@@ -18727,7 +18718,7 @@
  },
  "99134": {
   "replaces": [
-   "Deathguard Linnea"
+   "Deathguards motivated"
   ],
   "steps": [
    {
@@ -18739,7 +18730,7 @@
     "target": "Deathguard Cyrus;Deathguard Morris;Deathguard Mort",
     "friendly": true,
     "useItem": 286176,
-    "objName": "Deathguard Linnea"
+    "objName": "Deathguards motivated"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 99134 comments (TheDogORB)"
@@ -21154,5 +21145,23 @@
   "source": "Wowhead review: Wowhead Forever quest 8254 comments (Thottbot, Allakhazam, Slice)",
   "accept": "Atop cliffs north of Eldarath ruins",
   "turnin": "On cliff top; stay north of ruins"
+ },
+ "2206": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 2206 comments (6833, Hearthwood, Killaks)",
+  "hints": {
+   "1": "Pickpocket from behind, do not attack"
+  }
+ },
+ "93176": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 93176 text and comments (sparcbr, Clifton)",
+  "objUse": {
+   "1": 213562,
+   "2": 213562,
+   "3": 213562
+  }
  }
 }

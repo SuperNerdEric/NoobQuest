@@ -137,6 +137,9 @@ def _forever_band_zones():
     below 235000)."""
     rt = os.path.join(ROOT, 'data', 'questie_runtime.json')
     hidden = set((json.load(open(rt, encoding='utf-8')).get('hidden') or {}) if os.path.exists(rt) else {})
+    qf = os.path.join(ROOT, 'data', 'quest_fixes.json')   # quests hidden by hand (not in WoW Forever)
+    hidden |= {k for k, v in (json.load(open(qf, encoding='utf-8')) if os.path.exists(qf) else {}).items()
+               if isinstance(v, dict) and v.get('hidden')}
     used = set()
     for qid, q in qdb.Q.items():
         if qid in hidden: continue
@@ -243,22 +246,39 @@ _QC = os.path.join(ROOT, 'data', 'quest_counts.json')
 HAND_COUNTS = {k: v for k, v in json.load(open(_QC, encoding='utf-8')).items() if not k.startswith('_')} \
     if os.path.exists(_QC) else {}
 NO_COUNT = {}   # (quest id, key) -> quest name, objective name: objectives the table has no count for
+USED_COUNTS = set()   # (quest id, key) the build used: a table key a built quest no longer uses is left over
 
 # Hand-checked objective fixes (data/quest_objective_fixes.json): quest id -> objective id ("*": every kill/item
 # objective) -> what is wrong with the QuestieDB data, from reading every quest against its Wowhead page
-# (notes/kill_review_findings.md).
+# (notes/kill_review_findings.md, notes/quest_data_fixes/README.md).
 #   exclude: droppers that are not how anyone gets the item (another zone or continent, a dungeon boss)
-#   mobs:    the real droppers when QuestieDB lists none of them
+#   mobs:    the real droppers when QuestieDB lists none of them; for kill credit, the credited NPCs the route goes to
+#            (the others still give credit in game)
 #   talk:    the "monster" is a friendly NPC you talk to, watch or use an item on: no kills, no fight
 #   gather:  the item is picked up from the ground; its monsters still count for danger but are not farmed
 #   level [lo, hi], rate: the monsters' level, the drop rate %
-# Counts are not fixed here: they all live in data/quest_counts.json.
+#   objects: [object ids] the objects the item really comes from (replaces QuestieDB's; [] = none)
+#   pickpocket: the item is pickpocketed from its NPCs (a rogue in stealth), not looted from a kill: go to them, no fight
+#   carried: the player already has the item (the quest or an earlier one hands it over, or the player makes it):
+#            nowhere to go for it, nothing to farm or buy
+#   fish:    caught by fishing: the quest needs the Fishing profession
+#   drop:    the objective is not in WoW Forever: left out
+#   replace: <item id> Forever asks for this item in the objective's place (same slot)
+#   name:    the objective's line as the game's quest log shows it (the addon matches progress by it)
+# Counts are not fixed here: they all live in data/quest_counts.json (an objective dropped or added here takes its
+# count out of / into that table by hand).
 _OF = os.path.join(ROOT, 'data', 'quest_objective_fixes.json')
 OBJ_FIXES = {k: v for k, v in json.load(open(_OF, encoding='utf-8')).items() if not k.startswith('_')} \
     if os.path.exists(_OF) else {}
 _fix_counts = [f'{q}/{o}' for q, v in OBJ_FIXES.items() for o, f in v.items() if isinstance(f, dict) and 'count' in f]
 if _fix_counts:
     sys.exit(f'quest_objective_fixes.json holds counts ({", ".join(_fix_counts[:10])}): put them in data/quest_counts.json')
+_OF_KEYS = {'exclude', 'mobs', 'talk', 'gather', 'level', 'rate', 'objects', 'pickpocket', 'carried', 'fish', 'drop',
+            'replace', 'name'}
+_bad_fix = [f'{q}/{o}: {sorted(set(f) - _OF_KEYS)}' for q, v in OBJ_FIXES.items() for o, f in v.items()
+            if isinstance(f, dict) and set(f) - _OF_KEYS]
+if _bad_fix:
+    sys.exit(f'quest_objective_fixes.json has unknown keys (a typo?): {"; ".join(_bad_fix[:10])}')
 
 
 REWARDS = defaultdict(list)
@@ -365,6 +385,7 @@ def objectives(q, fac, qid=None):
         key = f'{kind}:{oid}'
         seen[key] += 1
         if seen[key] > 1: key += f'#{seen[key]}'
+        USED_COUNTS.add((str(qid), key))
         c = hc.get(key)
         if not c or not isinstance(c.get('n'), int) or c['n'] < 1:
             NO_COUNT[(str(qid), key)] = (q.get('name'), name)
@@ -397,14 +418,15 @@ def objectives(q, fac, qid=None):
                 'rank': qdb.RANK.get(n.get('rank') or 0), 'hostile': hostile_to(n, fac) if n else None,
                 'friendly': bool(n) and fac in (n.get('friendlyToFaction') or '')}   # neutral beasts are attackable
 
+    dropped = lambda oid: bool((fx.get(str(oid)) or {}).get('drop'))   # hand fix: not in WoW Forever
     if len(raw) > 0 and raw[0]:
         for o in raw[0]:
-            if o and o[0] is not None:
+            if o and o[0] is not None and not dropped(o[0]):
                 n = qdb.N.get(str(o[0])) or {}
                 add('kill', o[0], n.get('name'), cnt_of('kill', o[0], n.get('name')), [mobinfo(o[0])], [])
     if len(raw) > 1 and raw[1]:
         for o in raw[1]:
-            if o and o[0] is not None:
+            if o and o[0] is not None and not dropped(o[0]):
                 e = qdb.O.get(str(o[0])) or {}
                 nm = o[1] if len(o) > 1 and o[1] else e.get('name')
                 add('object', o[0], nm, cnt_of('object', o[0], nm), [], [o[0]])
@@ -415,14 +437,25 @@ def objectives(q, fac, qid=None):
     listed = {o[0] for o in (raw[2] or []) if o}
     extra = [r for r in (q.get('requiredSourceItems') or []) if r and r != q.get('sourceItemId') and r not in listed]
     if extra: raw[2] = list(raw[2] or []) + [[r] for r in extra]
+    if raw[2]:
+        # hand fix: Forever asks for another item in this slot (Three Kings of Flame: the Ash of Asharell, not the Cinder
+        # of Cynders); the slot keeps its place, so the notes and icons that number objectives still line up
+        raw[2] = [[(fx.get(str(o[0])) or {}).get('replace', o[0])] + list(o[1:]) if o and o[0] is not None else o
+                  for o in raw[2]]
     if len(raw) > 2 and raw[2]:
         for o in raw[2]:
-            if not o or o[0] is None: continue
+            if not o or o[0] is None or dropped(o[0]): continue
             it = qdb.I.get(str(o[0])) or {}
             cnt = cnt_of('item', o[0], it.get('name'))
             rates = DROPS.get(int(o[0])) or DROPS.get(str(o[0])) or {}
             dm = lambda ids: [dict(mobinfo(n), dropRate=rates.get(n) or rates.get(str(n))) for n in ids]
             f = fx.get(str(o[0])) or {}
+            if f.get('carried') or f.get('fish'):
+                # hand fix: already in the bags (handed over or made by the player), or caught by fishing: no droppers,
+                # no shop, no auction house
+                add('item', o[0], it.get('name'), cnt, [], [], None)
+                objs[-1]['carried' if f.get('carried') else 'fishing'] = True
+                continue
             drops = list(f['mobs']) if f.get('mobs') else [n for n in (it.get('npcDrops') or []) if n not in (f.get('exclude') or [])]
             allm = dm(drops[:15])
             if any(spawns(qdb.N.get(str(x['id']))) for x in allm) and not any(on_map(x) for x in allm):
@@ -445,9 +478,10 @@ def objectives(q, fac, qid=None):
                                                 'at': (lambda sp: point(*sp[0]) if sp else None)(spawns(qdb.N.get(str(v))))} for v in shops[:6]]}
                 objs[-1]['otherDroppers'] = len(allm)
                 continue
-            add('item', o[0], it.get('name'), cnt, mobs, (it.get('objectDrops') or [])[:10], best)
+            osrc = list(f['objects']) if 'objects' in f else (it.get('objectDrops') or [])   # hand fix: the real objects
+            add('item', o[0], it.get('name'), cnt, mobs, osrc[:10], best)
             objs[-1]['otherDroppers'] = len(allm) - len(mobs)
-            if vend and not mobs and not (it.get('objectDrops') or []):
+            if vend and not mobs and not osrc:
                 # only obtainable from NPCs by talking (not a shop): those NPCs are where we go; their surroundings count
                 vp = [sp for v in vend[:6] for sp in spawns(qdb.N.get(str(v)))[:3]]
                 pts_all.extend(vp)
@@ -483,22 +517,32 @@ def objectives(q, fac, qid=None):
                                'rank': s['rank']} for s in top]})
     if len(raw) > 4 and raw[4]:
         for o in raw[4]:
-            if o and o[0]:
+            if o and o[0] and not dropped(o[0] if not isinstance(o[0], list) else o[0][0]):
                 ids = o[0] if isinstance(o[0], list) else [o[0]]
                 nm = next((x for x in o[1:] if isinstance(x, str)), None) or (qdb.N.get(str(ids[0])) or {}).get('name')
-                add('killcredit', ids[0], nm, cnt_of('killcredit', ids[0], nm), [mobinfo(i) for i in ids[:6]], [])
+                # every credited NPC: the seventh injured druid of The Wounds of Betrayal, Pyrewood's last councilmen.
+                # Hand fix "mobs": only the credited NPCs the route goes to; the others still give credit in game
+                # (Discipline: the Deathguards around Brill, not the ones in Deathknell or out west)
+                go = (fx.get(str(ids[0])) or {}).get('mobs') or ids
+                stray = [i for i in go if i not in ids]
+                if stray:
+                    sys.exit(f'quest_objective_fixes.json {qid}/{ids[0]}: {stray} give no credit for this objective')
+                add('killcredit', ids[0], nm, cnt_of('killcredit', ids[0], nm), [mobinfo(i) for i in go], [])
     for o in objs:
         # "*" (every kill/item objective) and the objective's own id both apply; the objective's own keys win
         f = dict((fx.get('*') or {}) if o['kind'] in ('kill', 'killcredit', 'item') else {}, **(fx.get(str(o.get('id'))) or {}))
         if not f: continue
+        if f.get('name'): o['name'] = f['name']   # the objective line as the quest log shows it (progress matching)
         if f.get('rate'): o['dropRate'] = f['rate']
         for m in o.get('mobs', []):
             if f.get('rate'): m['dropRate'] = f['rate']
             if f.get('level'): m['minLevel'], m['maxLevel'] = f['level']
-        if f.get('talk') and o.get('mobs'):
-            # a friendly NPC you talk to, watch, heal or use an item on: where to go, nothing to kill
+        if (f.get('talk') or f.get('pickpocket')) and o.get('mobs'):
+            # a friendly NPC you talk to, watch, heal or use an item on: where to go, nothing to kill. Pickpocketed: the
+            # same, from behind in stealth (the NPC stays hostile: no fight is planned with it)
             o['talkTo'] = [{'npc': m['id'], 'name': m.get('name')} for m in o['mobs']]
             o['mobs'] = []
+            if f.get('pickpocket'): o['pickpocket'] = True
         if f.get('gather') and o.get('mobs'):
             # picked up from the ground: the monsters there still make it dangerous, but you do not farm them
             o['dangerMobs'] = o['mobs']
@@ -571,6 +615,48 @@ for _fac in ('H', 'A'):
     for _qid, _r in REPS.items():
         _fx[_qid] = dict(_fx.get(_qid, {}), requiredMinRep=_r.get('min'), requiredMaxRep=_r.get('max'))
 
+# Hand-checked quest fixes (data/quest_fixes.json): quest id -> what QuestieDB has wrong for WoW Forever, read by hand
+# from the quest's Wowhead Forever page and checked online where the page could not settle it, each with its "why"
+# (notes/quest_data_fixes/README.md). Nothing writes the file; the build copies its values:
+#   hidden: true                     not in WoW Forever: left out, like Questie's own blacklist
+#   side: Alliance / Horde / both    who can take it (every race of that side; replaces QuestieDB's races)
+#   races: [race names], classes: [class names]   only these (qdb.RACE_BITS / CLASS_BITS names)
+#   questLevel, requiredLevel        the quest's level and the level needed to take it
+#   xp: n                            the experience it gives (0: none, the page's Gains list only reputation)
+#   repeatable: true / false
+#   startedBy, finishedBy: [npc ids] who gives it, who you turn it in to
+#   exclusiveTo: [quest ids]         doing any of them closes this one (replaces QuestieDB's list)
+#   requiredSourceItems: [item ids]  every item the quest needs besides its objectives (their counts are in
+#                                    data/quest_counts.json, read by hand like the rest)
+#   closedBy: [quest ids]            completing any of them makes this one unavailable (having them in the log does not)
+#   name                             the quest's name, for the reader (not used)
+_QFX = os.path.join(ROOT, 'data', 'quest_fixes.json')
+QUEST_FIXES = {k: v for k, v in json.load(open(_QFX, encoding='utf-8')).items() if not k.startswith('_')} \
+    if os.path.exists(_QFX) else {}
+_SIDES = {'Alliance': qdb.ALLIANCE_MASK, 'Horde': qdb.HORDE_MASK, 'both': qdb.ALLIANCE_MASK | qdb.HORDE_MASK}
+_QFX_KEYS = {'name', 'why', 'hidden', 'side', 'races', 'classes', 'questLevel', 'requiredLevel', 'xp', 'repeatable',
+             'startedBy', 'finishedBy', 'exclusiveTo', 'requiredSourceItems', 'closedBy'}
+for _qid, _f in QUEST_FIXES.items():
+    if set(_f) - _QFX_KEYS or not _f.get('why') or _qid not in qdb.Q:
+        sys.exit(f'data/quest_fixes.json {_qid}: unknown quest, no "why" or unknown keys {sorted(set(_f) - _QFX_KEYS)}')
+for _fac in ('H', 'A'):
+    _fx = RUNTIME['fixes'].setdefault(_fac, {})
+    for _qid, _f in QUEST_FIXES.items():
+        _fix = {}
+        if 'side' in _f: _fix['requiredRaces'] = _SIDES[_f['side']]
+        if 'races' in _f: _fix['requiredRaces'] = sum(qdb.RACE_BITS[r] for r in _f['races'])
+        if 'classes' in _f: _fix['requiredClasses'] = sum(qdb.CLASS_BITS[c] for c in _f['classes'])
+        if 'requiredLevel' in _f: _fix['requiredLevel'] = _f['requiredLevel']
+        if 'repeatable' in _f:
+            sf = _fx.get(_qid, {}).get('specialFlags', (qdb.Q.get(_qid) or {}).get('specialFlags')) or 0
+            _fix['specialFlags'] = (sf & ~1) | (1 if _f['repeatable'] else 0)
+        if 'startedBy' in _f: _fix['startedBy'] = [list(_f['startedBy'])]
+        if 'finishedBy' in _f: _fix['finishedBy'] = [list(_f['finishedBy'])]
+        if 'exclusiveTo' in _f: _fix['exclusiveTo'] = list(_f['exclusiveTo'])
+        if 'requiredSourceItems' in _f: _fix['requiredSourceItems'] = list(_f['requiredSourceItems'])
+        if 'closedBy' in _f: _fix['closedBy'] = list(_f['closedBy'])
+        if _fix: _fx[_qid] = dict(_fx.get(_qid, {}), **_fix)
+
 
 def gate(q, QF):
     """when Questie offers a quest, beyond level and prerequisites (QuestieDB.IsDoable):
@@ -583,7 +669,8 @@ def gate(q, QF):
       altFor      - preQuestGroup entries met by an exclusive alternative ({pre: [quests exclusive to it]})"""
     one = lambda k: [q[k]] if q.get(k) else []
     excl = list(q.get('exclusiveTo') or [])
-    g = {'blockDone': sorted(set(excl + one('nextQuestInChain') + one('breadcrumbForQuestId') + one('availableUntilCompleted'))),
+    g = {'blockDone': sorted(set(excl + one('nextQuestInChain') + one('breadcrumbForQuestId') + one('availableUntilCompleted')
+                                 + list(q.get('closedBy') or []))),   # hand fix (data/quest_fixes.json)
          'blockActive': sorted(set(excl + one('nextQuestInChain') + one('breadcrumbForQuestId') + list(q.get('breadcrumbs') or [])
                                    + one('disabledByQuest'))),
          'needActive': q.get('parentQuest') or None, 'needStarted': q.get('availableStartingWith') or None, 'altFor': {}}
@@ -600,10 +687,12 @@ def build(fac):
     QF = lambda i: dict(qdb.Q.get(str(i)) or {}, **fixes.get(str(i), {})) if str(i) in qdb.Q else None
     for qid, q in qdb.Q.items():
         if qid in RUNTIME['hidden']: continue          # Questie never offers it on Forever
+        if (QUEST_FIXES.get(qid) or {}).get('hidden'): continue   # hand-checked: not in WoW Forever
         if qid in fixes: q = dict(q, **fixes[qid])
         f = factions(q.get('requiredRaces'))
         if (fac == 'H' and 'Horde' not in f) or (fac == 'A' and 'Alliance' not in f): continue
         lvl, xp = qdb.quest_xp(qid)
+        if 'questLevel' in (QUEST_FIXES.get(qid) or {}): lvl = QUEST_FIXES[qid]['questLevel']   # hand-checked level
         src = (qdb.QXP.get(str(qid)) or [None, None, None])[2]
         objs, targets, pts = objectives(q, fac, qid)
         txt = ' '.join(q.get('objectivesText') or [])
@@ -655,7 +744,8 @@ def build(fac):
             # an objective we cannot place (no spawn, vendor or object location; crafted items) -> the router cannot do it.
             # No objectives at all: a talk/delivery quest only when the text says so and asks for no action.
             'unknownObjectives': (bool(objs) and any(o['kind'] in ('item', 'kill', 'killcredit', 'object') and not o.get('locations')
-                                                      and o.get('id') != q.get('sourceItemId') for o in objs)) or
+                                                      and o.get('id') != q.get('sourceItemId') and not o.get('carried')
+                                                      for o in objs)) or
                                  any(o['kind'] == 'reputation' and not o.get('sources') for o in objs) or
                                  not objs and (not txt.strip() or (bool(re.search(r'\b(use|kill|slay|destroy|collect|gather|obtain|recover|retrieve|defeat|fill|'
                                                                  r'find (?!out)|search|\d+)\b', txt, re.I)) and not finds_turnin_npc(txt, enders))),
@@ -666,7 +756,7 @@ def build(fac):
             'profession': bool(q.get('requiredSkill')) or any(
                 o['kind'] == 'item' and not o.get('mobs') and not o.get('buy') and o.get('objects')
                 and (qdb.I.get(str(o['id'])) or {}).get('class') == 7 and (qdb.I.get(str(o['id'])) or {}).get('subClass') in (7, 9)
-                for o in objs),
+                for o in objs) or any(o.get('fishing') for o in objs),   # hand fix: caught by fishing
             # content the client no longer offers (Season of Discovery stubs such as the Nightmare Incursion missions)
             # Nightmare Incursions (all "Mission I-XVIII" dailies) are gone on Forever (Wowhead Forever: "no longer
             # available"); QuestieDB still carries real text for some (Duskwood)
@@ -790,6 +880,11 @@ def finalize_xp(out):
             mult = w['mult']
         elif o.get('dungeon') or o.get('nearDungeon'):
             mult, src = dmult.get(o.get('dungeon') or o['nearDungeon'], gmult), (src or '') + '+dungeon-mult-estimate'
+        if 'xp' in (QUEST_FIXES.get(qid) or {}):
+            # hand-checked (data/quest_fixes.json): the page's own experience, 0 when it gives only reputation
+            if lvl and not o['questLevel']: o['questLevel'] = lvl
+            o['xp'] = {'base': QUEST_FIXES[qid]['xp'], 'raw': QUEST_FIXES[qid]['xp'], 'mult': 1.0, 'level': lvl, 'source': 'hand'}
+            continue
         if not base and not (lvl and lvl > 0):
             # no level either (Forever-new quests): its monsters' level, else required level + 3
             fl = o.get('fightLevels')
@@ -900,6 +995,15 @@ if __name__ == '__main__':
             print(f'  quest {qid} "{qname}": {key} "{oname}"')
         sys.exit(f'{len(NO_COUNT)} objectives have no hand-read count in data/quest_counts.json (listed above): read each '
                  f'quest\'s Wowhead page and add them. Nothing was written.')
+    built = {qid for tab in tabs.values() for qid in tab}
+    left = sorted(((qid, k) for qid in built for k, v in (HAND_COUNTS.get(qid) or {}).items()
+                   if isinstance(v, dict) and (qid, k) not in USED_COUNTS), key=lambda x: (int(x[0]), x[1]))
+    if left:
+        # the table stays exact: a hand fix that swaps or drops an objective takes its count out of the table by hand
+        for qid, k in left:
+            print(f'  quest {qid} "{HAND_COUNTS[qid].get("name")}": {k}')
+        sys.exit(f'{len(left)} counts in data/quest_counts.json belong to no objective of their quest (listed above): '
+                 f'remove or rename them by hand. Nothing was written.')
     for fac, tab in tabs.items():
         json.dump(tab, open(os.path.join(ROOT, 'data', f'questdb_{fac}.json'), 'w'))
         with open(os.path.join(ROOT, 'data', f'questdb_{fac}.csv'), 'w', newline='', encoding='utf-8') as fh:
