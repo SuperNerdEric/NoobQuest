@@ -93,6 +93,9 @@ VARIANTS = {
     # Auction House / vendor buys only between a quest's accept and its turn-in (as before), not anywhere before the
     # turn-in (Router.lua insertBuys)
     'ahLate': {'x': {'ahLate': True}},
+    # rollout lookahead: the k best first picks each followed by 2 more greedy picks, the first pick of the sequence
+    # with the best value over added time taken (Router.lua X.rollout)
+    'roll3': {'x': {'rollout': 3}}, 'roll5': {'x': {'rollout': 5}},
 }
 
 
@@ -439,7 +442,7 @@ def cmd_leaderboard(args):
                 'worstPlan': max((d[i]['planCpuMax'] for i in d if ok(d[i])), default=0),
                 'errors': sum(1 for i in d if not ok(d[i])), 'gap': statistics.mean(gap) if gap else nan,
                 'picks': {k: sum((d[i].get('picks') or {}).get(k, 0) for i in d if ok(d[i]))
-                          for k in ('single', 'dungeon', 'hub', 'pilotHub', 'hubQuests', 'pilotHubQuests')},
+                          for k in ('single', 'dungeon', 'hub', 'pilotHub', 'hubQuests', 'pilotHubQuests', 'rollRounds', 'rollChanged')},
                 'perJourney': {i: d[i]['hours'] for i in jids if ok(d.get(i))}}
     key = lambda r: (r['long'] if r['long'] == r['long'] else 999, r['short'] if r['short'] == r['short'] else 999)
     rows = sorted((row(n) for n in names), key=key)
@@ -455,7 +458,9 @@ def cmd_leaderboard(args):
                  f"({r['longWorst']:+.1f}%) | {r['short']:+.2f}% / {r['shortMed']:+.2f}% | {r['wins']} / {r['losses']} of "
                  f"{r['nShort']} | {r['score']:+.2f}% | {r['gap']:+.2f}% | {r['cpu']:.2f} | {r['worstPlan']:.1f} "
                  f"| {r['picks']['single']} / {r['picks']['dungeon']} / {r['picks']['hub'] + r['picks']['pilotHub']} "
-                 f"({r['picks']['hubQuests'] + r['picks']['pilotHubQuests']}) | {r['errors']} |")
+                 f"({r['picks']['hubQuests'] + r['picks']['pilotHubQuests']})"
+                 + (f"; rollout changed {r['picks']['rollChanged']} of {r['picks']['rollRounds']}" if r['picks']['rollRounds'] else '')
+                 + f" | {r['errors']} |")
     if base:
         L += ['', '<details><summary>1-60 hours per journey</summary>', '',
               '| variant | ' + ' | '.join(jids) + ' |', '|---|' + '---|' * len(jids)]
