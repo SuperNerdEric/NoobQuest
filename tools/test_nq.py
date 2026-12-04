@@ -1630,6 +1630,11 @@ end
 NQ.db.buyAuction = false
 if farmStop(R.QuestStops(id, q, false, false, pos)) then fails[#fails+1] = "alternative with the setting off" end
 NQ.db.buyAuction = true
+-- only items that can't be obtained easily: no alternative, the quest stays plannable
+NQ.db.buyAuctionHardOnly = true
+if farmStop(R.QuestStops(id, q, false, false, pos)) then fails[#fails+1] = "alternative with 'only hard items' on" end
+if not R.Usable(q) then fails[#fails+1] = "'only hard items' made the quest unusable" end
+NQ.db.buyAuctionHardOnly = false
 -- skip the buy step: farmed from now on, the quest stays
 local was = { G.mode, G.steps, NQ.char.skipped[id] }
 G.mode = "live"
