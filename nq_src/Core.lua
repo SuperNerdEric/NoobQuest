@@ -143,15 +143,22 @@ function NQ.ObjProgress(id, name)
 end
 
 -- reputation standing with a faction (C_Reputation.GetFactionDataByID().currentStanding: Neutral 0, Friendly 3000,
--- Honored 9000, Revered 21000, Exalted 42000; Hated below -6000). Cached; cleared on UPDATE_FACTION. Unknown -> 0.
+-- Honored 9000, Revered 21000, Exalted 42000; Hated below -6000). Cached; cleared on UPDATE_FACTION. Unknown -> the
+-- standing everyone starts at: Neutral, but below it for the factions that start lower (a faction not met yet must
+-- not pass a quest's "Neutral with Timbermaw Hold").
+NQ.REP_START = { [576] = -3500, [87] = -6500, [2747] = -6000 }   -- Timbermaw Hold (Unfriendly), Bloodsail Buccaneers (Hated), Barkskin Burrow (Hostile)
 local repCache = {}
 function NQ.Rep(faction)
 	local v = repCache[faction]
 	if v == nil then
-		v = 0
+		v = NQ.REP_START[faction] or 0
 		if C_Reputation and C_Reputation.GetFactionDataByID then
 			local ok, d = pcall(C_Reputation.GetFactionDataByID, faction)
-			if ok and type(d) == "table" then v = safe(d.currentStanding) or 0 end
+			if ok and type(d) == "table" then
+				local cur = safe(d.currentStanding)
+				-- a faction not met yet may read 0 (Neutral): trust 0 only with a Neutral reaction (4)
+				if cur and not (cur == 0 and NQ.REP_START[faction] and safe(d.reaction) ~= 4) then v = cur end
+			end
 		end
 		repCache[faction] = v
 	end

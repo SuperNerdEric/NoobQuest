@@ -100,7 +100,7 @@ function S.Build(opts)
 		if d and d[(name or ""):lower()] then return true, 1 end
 		return nil
 	end
-	NQ.Rep = function(f) return rep[f] or 0 end
+	NQ.Rep = function(f) return rep[f] or NQ.REP_START[f] or 0 end   -- a fresh character: everyone's starting standing
 	NQ.HaveItem = function(item, n) return (bags[item] or 0) >= (n or 1) end
 	local st0 = S.START[NQ.race]
 	local state = { level = 1, completed = {}, log = {}, logDone = {}, progress = {}, logCount = 0,
@@ -202,8 +202,8 @@ function S.Build(opts)
 				local rp = stop.rep
 				local plan = R.RepPlan(q, state.level, NQ.db.above)
 				if plan and plan.xp then addXP(plan.xp) end
-				rep[rp[1]] = max(rep[rp[1]] or 0, rp[2])
-				if plan and (plan.sideFaction or 0) ~= 0 then rep[plan.sideFaction] = (rep[plan.sideFaction] or 0) - (plan.sideLoss or 0) end   -- sideLoss: standing lost
+				rep[rp[1]] = max(NQ.Rep(rp[1]), rp[2])
+				if plan and (plan.sideFaction or 0) ~= 0 then rep[plan.sideFaction] = NQ.Rep(plan.sideFaction) - (plan.sideLoss or 0) end   -- sideLoss: standing lost
 			elseif kind == "buy" then
 				if p and p[8] then bags[p[8]] = (bags[p[8]] or 0) + (p[9] or 1) end
 			else
@@ -220,6 +220,7 @@ function S.Build(opts)
 			local x = NQ.QuestXP(floor(state.level), q[F.QL] > 0 and q[F.QL] or floor(state.level), q[F.XP], NQ.db.restBonus)
 			if (objWork[id] or 0) == 0 then x = x + killXP(q, state.level) end   -- no objective stop: kills come with it
 			addXP(x)
+			for _, g in ipairs(q[F.REPGAIN] or {}) do rep[g[1]] = NQ.Rep(g[1]) + g[2] end   -- standing earned (gates later quests)
 			-- the items it asked for go with it (another quest wanting the same item buys its own)
 			local gone = {}
 			for _, p in ipairs(q[F.OBJ] or {}) do
