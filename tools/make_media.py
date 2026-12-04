@@ -326,8 +326,34 @@ def warning():
     return finish(im, 64)
 
 
+def chain_icon():
+    """Quest chain mark (full route, beside a quest that is part of a chain): two interlocked gold links on a
+    diagonal, dark outline, lit on top like the map pins. Full colour: the text shows it as is (|T...|t)."""
+    def link(cx):
+        lay = canvas(64)
+        d = ImageDraw.Draw(lay)
+        box = (cx - 16, 21, cx + 16, 43)
+        d.rounded_rectangle(S(*box), radius=11 * SS, outline=OUTLINE, width=int(9.5 * SS))
+        d.rounded_rectangle(S(box[0] + 1.5, box[1] + 1.5, box[2] - 1.5, box[3] - 1.5), radius=9.5 * SS, outline=GOLD['lo'], width=int(6.5 * SS))
+        d.rounded_rectangle(S(box[0] + 1.5, box[1] + 1.5, box[2] - 1.5, box[3] - 1.5), radius=9.5 * SS, outline=GOLD['mid'], width=int(4.5 * SS))
+        hi = Image.new('RGBA', lay.size, (0, 0, 0, 0))
+        hd = ImageDraw.Draw(hi)
+        hd.rounded_rectangle(S(box[0] + 2, box[1] + 1.8, box[2] - 2, box[3] - 2.4), radius=9 * SS, outline=GOLD['hi'], width=int(2 * SS))
+        masked(lay, hi, lambda md, w, h: md.rectangle((0, 0, w, 32 * SS), fill=255))   # light on the upper half
+        return lay
+    a, b = link(20), link(44)
+    im = canvas(64)
+    im.alpha_composite(a)
+    im.alpha_composite(b)
+    # interlock: the left link passes back over the right one on the lower crossing
+    masked(im, a, lambda md, w, h: md.rectangle(S(26, 32, 38, 46), fill=255))
+    im = im.rotate(40, resample=Image.BICUBIC, center=(32 * SS, 32 * SS))
+    return finish(im, 64)
+
+
 def ui_media():
     """NoobQuest's own window art (nq_src/media, copied to <addon>/media by build_nq.py)."""
+    save(chain_icon(), os.path.join(ROOT, 'nq_src', 'media', 'Chain.tga'))
     save(back_arrow(), os.path.join(ROOT, 'nq_src', 'media', 'Back.tga'))
     save(warning(), os.path.join(ROOT, 'nq_src', 'media', 'Warning.tga'))
 

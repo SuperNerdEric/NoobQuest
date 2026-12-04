@@ -404,7 +404,32 @@ def write_quests(fac):
         for i in range(0, len(ids), 200):
             fh.write('for _, id in ipairs(' + lua(ids[i:i + 200]) + ') do T[id] = true end\n')
         fh.write('end\n')
+        write_chains(fh, fac, T)
     return len(rows)
+
+
+def write_chains(fh, fac, T):
+    """Quest chains for the full route's chain window (nq_src/UI.lua): every quest joined to another by a prerequisite
+    (all or any) or Questie's nextQuestInChain, kept or not (no-XP steps the router drops still belong to the chain).
+    C[id] = {name, questLevel, raceMask, classMask, {quests it needs first}}; the window walks this graph both ways
+    and keeps the quests the player's race and class can take. Removed, event and repeatable quests are left out."""
+    def ok(q): return q and not any(q['flags'].get(k) for k in ('removed', 'event', 'repeatable'))
+    pre = {}
+    for k, q in T.items():
+        if not ok(q): continue
+        qid = int(k)
+        for p in (q.get('prereqAll') or []) + (q.get('prereqAny') or []):
+            p = int(p)
+            if p != qid and ok(T.get(str(p))): pre.setdefault(qid, set()).add(p)
+        n = q.get('next')
+        if n and int(n) != qid and ok(T.get(str(n))): pre.setdefault(int(n), set()).add(qid)
+    ids = set(pre) | {p for ps in pre.values() for p in ps}
+    fh.write(f'NoobQuestDataLoaders["Chains_{fac}"] = function(C)\n')
+    for qid in sorted(ids):
+        q = T[str(qid)]
+        fh.write(f'C[{qid}]=' + lua([q['name'] or '', q['questLevel'] or 0, race_mask(q['races']), class_mask(q['classes']),
+                                     sorted(pre.get(qid, ()))]) + '\n')
+    fh.write('end\n')
 
 
 FM_TITLES = ('Flight Master', 'Wind Rider Master', 'Gryphon Master', 'Hippogryph Master', 'Bat Handler', 'Flight Mistress')
@@ -766,7 +791,7 @@ METHODS = {'lower', 'upper', 'HookScript', 'sub', 'match', 'gmatch', 'SetOwner',
            'SetOrientation', 'SetThumbTexture', 'EnumerateActive', 'EnableMouseWheel', 'SetVerticalScroll', 'Click', 'Set', 'GetItem',
            'SetContentHeight', 'SetShown', 'GetEffectiveScale', 'GetLeft',
            'CreateAnimationGroup', 'CreateAnimation', 'SetFromAlpha', 'SetToAlpha', 'SetDuration', 'SetLooping', 'Play', 'Stop',
-           'SetBlendMode', 'SetTexture', 'SetVertexColor', 'IsVisible', 'GetBagID', 'GetID',
+           'SetBlendMode', 'SetTexture', 'SetTexCoord', 'SetVertexColor', 'IsVisible', 'GetBagID', 'GetID',
            'ClearFocus', 'HasFocus', 'SetAutoFocus', 'SetMaxLetters', 'SetTextInsets'}   # EditBox (Full Route search)
 
 
