@@ -209,7 +209,7 @@ def quest_rows(fac):
         fl = q['flags']
         did = q.get('dungeon') if str(q.get('dungeon')) in DUNGEONS else None
         near = q.get('nearDungeon') or 0
-        if (fl['dungeon'] and not did) or fl['event'] or fl['profession'] or fl['repeatable'] or fl.get('removed') or not q['xp']['base']: continue
+        if (fl['dungeon'] and not did) or fl['event'] or fl['profession'] or fl['repeatable'] or fl.get('removed'): continue
         ent = pt(DUNGEONS[str(did)]['entrances'][0]) if did else None
         s = ent if did and q.get('startInDungeon') else next((pt(sp) for g in q['start'] for sp in (g.get('spawns') or [])), None)
         e = ent if did and q.get('endInDungeon') else next((pt(sp) for g in q['end'] for sp in (g.get('spawns') or [])), None)
@@ -300,7 +300,7 @@ def quest_rows(fac):
         # reputation needed to pick the quest up: {minFaction, minStanding, maxFaction, maxStanding} (0 = none)
         rr = q.get('reputation') or {}
         repreq = [(rr.get('min') or [0, 0])[0], (rr.get('min') or [0, 0])[1], (rr.get('max') or [0, 0])[0], (rr.get('max') or [0, 0])[1]] if rr else 0
-        rows.append((int(qid), [q['name'], q['questLevel'] or 0, q['requiredLevel'] or 1, q['requiredMaxLevel'] or 0, q['xp']['base'],
+        rows.append((int(qid), [q['name'], q['questLevel'] or 0, q['requiredLevel'] or 1, q['requiredMaxLevel'] or 0, q['xp']['base'] or 0,
                                 (q['fightLevels'] or [-1, 0])[0], (q['fightLevels'] or [-1, 0])[1], flags, race_mask(q['races']),
                                 class_mask(q['classes']), [int(x) for x in q['prereqAll']], [int(x) for x in q['prereqAny']],
                                 [int(x) for x in q['exclusiveTo']], s, objs, e, round(q['minutes'] * 60), kills, guards, buy, patrol,
@@ -313,7 +313,32 @@ def quest_rows(fac):
                                 quest_items(q),   # 34: items the quest uses (bag tooltips)
                                 near if str(near) in DUNGEONS else 0,   # 35: dungeon it is filed under, done outside
                                 [[f, a] for f, a in q.get('repReward') or [] if f in gating and a] or 0]))   # 36: standing gained
-    return rows
+    return chain_links(rows)
+
+
+def chain_links(rows):
+    """Quests that give no XP (data/quest_xp.json, read by hand: a step of a chain, a quest for reputation) are worth
+    only the chain they open: keep one while a quest that needs it first (prerequisite, all or any) is kept, through
+    other no-XP steps, and drop the rest. Row [37]: the kept quests it opens (nq_src/Router.lua R.Usable), 0 for a
+    quest with XP of its own."""
+    byid = dict(rows)
+    opens = {}
+    for qid, r in rows:
+        for p in set(r[10]) | set(r[11]):
+            if p in byid and p != qid: opens.setdefault(p, []).append(qid)
+    keep = {qid for qid, r in rows if r[4] > 0}
+    grew = True
+    while grew:   # a no-XP step is kept once a quest it opens is kept (chains of no-XP steps take several rounds)
+        grew = False
+        for qid, r in rows:
+            if qid not in keep and any(f in keep for f in opens.get(qid, ())):
+                keep.add(qid); grew = True
+    out = []
+    for qid, r in rows:
+        if qid not in keep: continue
+        r.append(sorted(f for f in opens.get(qid, ()) if f in keep) if r[4] <= 0 else 0)   # 37: what it opens
+        out.append((qid, r))
+    return out
 
 
 def quest_items(q):
