@@ -164,3 +164,5 @@ All 3440 objectives with a count of 1 or 8 were read against their pages. Wrong 
 - Not a count problem, left: the "Camping 101" profession quests list their friendly trainer as a mob to kill
 The fixes file's "*" entry and an objective's own entry now both apply (own keys win), so a quest can be all-talk and
 still carry a count.
+- 654 Tanaris Field Sampling: the three Untested Samples read "(999)" on Wowhead (the carry cap, not the goal: 8
+  Acceptable of each). Forever comments: every kill drops one, ~1 in 3 tests good; set 24 kills each at 100%.
