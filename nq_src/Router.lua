@@ -16,7 +16,8 @@ local HasBit = NQ.HasBit
 -- the planner behaves exactly as without them. short: shortlist size; hubs: hub bundles judged together (top N grid cells);
 -- urgency: rank boost for quests about to leave their window; bar / profit: re-plan with a bar or a profit pick at
 -- that share of the plan's own projected XP/s; pilot: N plans each opening with one of the top hubs; warm: re-plan
--- from the previous plan too; tailOwn / smooth: score variants; lnsWorst / lnsHub: extra ruin moves.
+-- from the previous plan too; tailOwn / smooth: score variants; lnsWorst / lnsHub: extra ruin moves; rollout: each
+-- pick judged by the k best first picks each followed by rollDepth (2) greedy picks.
 R.X = { warm = true, killLvl = true, fallback = true, extend = true, extendFb = true }
 R.picks = {}   -- what the greedy loop took, by kind (single / dungeon / hub / pilotHub): counts for the benchmark
 -- Time-budgeted slices: a planning coroutine yields once its slice has run SLICE_MS (checked every CHECK ticks), and
@@ -2063,20 +2064,66 @@ function R.PlanWindow(state, rules, region, opts)
 		end
 		mustPass()
 		if best and best.kind == "must" then forced = true end   -- (nothing else is weighed this round)
-		for _, id in ipairs(forced and {} or shortlist) do
-			if not planned[id] then
-				local r, add, v, at, runAdded, hi = try(id, route)
-				if r and not (runAdded and R.Prioritize()) then   -- (dungeon priority: runs come only with their bundle)
-					local ratio = v / max(add, 30)
-					-- a run is a big block of time: it must beat the pace we level at by questing (opportunity cost)
-					if runAdded and ratio < (opts.rate or 0) then ratio = -1 end
-					local rk = rankOf(ratio, v, add, at, hi)
-					rk = noise > 0 and rk * (1 + noise * opts.rng()) or rk
-					if R.nowPlan and R.nowFeeds[id] then rk = rk + 1e9 end   -- (the dungeon right now: earlier chain steps first)
-					if ratio >= minRatio(at) and (not best or rk > best[5]) then best = { ratio, { id }, r, add, rk } end
+		-- the best single pick on route rt from the shortlist: {ratio, {id}, r, add, rk, v}; into cands (when given) every
+		-- pick that beats the bar
+		local function bestSingle(rt, cands)
+			local b
+			for _, id in ipairs(shortlist) do
+				if not planned[id] then
+					local r, add, v, at, runAdded, hi = try(id, rt)
+					if r and not (runAdded and R.Prioritize()) then   -- (dungeon priority: runs come only with their bundle)
+						local ratio = v / max(add, 30)
+						-- a run is a big block of time: it must beat the pace we level at by questing (opportunity cost)
+						if runAdded and ratio < (opts.rate or 0) then ratio = -1 end
+						local rk = rankOf(ratio, v, add, at, hi)
+						rk = noise > 0 and rk * (1 + noise * opts.rng()) or rk
+						if R.nowPlan and R.nowFeeds[id] then rk = rk + 1e9 end   -- (the dungeon right now: earlier chain steps first)
+						if ratio >= minRatio(at) then
+							local c = { ratio, { id }, r, add, rk, v }
+							if cands then cands[#cands + 1] = c end
+							if not b or rk > b[5] then b = c end
+						end
+					end
 				end
 			end
+			return b
 		end
+		-- rollout (experiment, X.rollout = k): the k best first picks each followed by X.rollDepth (2) more plain greedy
+		-- picks; the first pick of the sequence with the best value over added time is taken (only that one: the next
+		-- round looks again). It keeps the first pick's own rank against hub and dungeon bundles.
+		local rollK = X.rollout and not forced and not opts.only and not R.nowPlan and X.rollout or 0
+		local cands = rollK > 1 and {} or nil
+		local single = not forced and bestSingle(route, cands)
+		if single and cands and #cands > 1 then
+			table.sort(cands, function(a, b) return a[5] > b[5] end)
+			-- (the trial tries leave no trace: the log-full flag and unplaceable marks are put back as they were)
+			local route0, depth, blocked0, unpl0 = route, X.rollDepth or 2, R.blocked, {}
+			for id, v in pairs(unplaceable) do unpl0[id] = v end
+			local bestSeq, bestC
+			for k = 1, min(rollK, #cands) do
+				local c = cands[k]
+				local vT, addT, got = c[6], c[4], {}
+				route = c[3]; planned[c[2][1]] = true; scan()
+				for _ = 1, depth do
+					local n = bestSingle(route)
+					if not n then break end
+					vT, addT = vT + n[6], addT + n[4]
+					got[#got + 1] = n[2][1]
+					route = n[3]; planned[n[2][1]] = true; scan()
+				end
+				planned[c[2][1]] = nil
+				for _, g in ipairs(got) do planned[g] = nil end
+				local s = vT / max(addT, 30)
+				if not bestSeq or s > bestSeq then bestSeq, bestC = s, c end
+			end
+			route = route0; scan()
+			R.blocked = blocked0
+			for id in pairs(unplaceable) do unplaceable[id] = unpl0[id] end
+			R.picks.rollChanged = (R.picks.rollChanged or 0) + (bestC ~= single and 1 or 0)
+			R.picks.rollRounds = (R.picks.rollRounds or 0) + 1
+			single = { bestC[1], bestC[2], bestC[3], bestC[4], single[5] }
+		end
+		if single and (not best or single[5] > best[5]) then best = { single[1], single[2], single[3], single[4], single[5] } end
 		-- dungeons without a run in the plan: every eligible quest of the dungeon + one run, judged together (the first
 		-- quest alone would have to pay for the whole run while the others ride along almost free)
 		local runIn = {}
