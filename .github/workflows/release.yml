@@ -1,6 +1,10 @@
 # Release: builds the addon and attaches NoobQuest.zip (the NoobQuest/ folder at its top level) to a GitHub Release.
-# Starts when a version tag is pushed; /work bumps VERSION and pushes the matching tag on every merge into main.
-# The tag must match the VERSION file:  git tag v0.3.0 && git push origin v0.3.0
+# Normally called by .github/workflows/scheduled-release.yml, which every 6 hours checks whether the built addon changed
+# since the last release and, only if it did, bumps VERSION, tags it and calls this with the tag.
+# Also starts when a version tag is pushed by hand; the tag must match the VERSION file:
+#   git tag v0.3.0 && git push origin v0.3.0
+# The changelog (release notes and CurseForge) is tools/changelog.py: the "Changelog:" lines of the commits on main
+# since the previous release.
 # Every release is also uploaded to CurseForge (project 1849670, https://www.curseforge.com/wow/addons/noobquest) with
 # the CF_API_TOKEN repo secret, for the newest "WoW Forever" game version CurseForge lists.
 # By hand (gh workflow run release.yml): builds the zip and uploads it as a run artifact only, no release; it also
@@ -17,6 +21,11 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag: { type: string, required: true, description: 'the version tag to release (already pushed)' }
+    secrets:
+      CF_API_TOKEN: { required: true }
 
 permissions:
   contents: write
@@ -25,17 +34,21 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # the tag being released: the caller's input or the pushed tag; RELEASE false = a by-hand test run
+      TAG: ${{ inputs.tag || github.ref_name }}
+      RELEASE: ${{ inputs.tag != '' || startsWith(github.ref, 'refs/tags/') }}
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }   # tags and history for the changelog
+        with: { fetch-depth: 0, ref: '${{ inputs.tag || github.ref }}' }   # tags and history for the changelog
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: pip install 'lupa>=2.0'
       - name: Check the tag matches the addon version
-        if: startsWith(github.ref, 'refs/tags/')
+        if: env.RELEASE == 'true'
         run: |
           v=$(tr -d '[:space:]' < VERSION)
-          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "::error::tag $GITHUB_REF_NAME does not match VERSION '$v'"; exit 1; }
+          [ "v$v" = "$TAG" ] || { echo "::error::tag $TAG does not match VERSION '$v'"; exit 1; }
       - name: Build the addon
         run: python -I tools/build_nq.py > build.log 2>&1 || { tail -50 build.log; exit 1; }
       - name: Test
@@ -47,17 +60,25 @@ jobs:
           ls -l NoobQuest.zip
       - uses: actions/upload-artifact@v4
         with: { name: NoobQuest, path: NoobQuest.zip, retention-days: 14 }
+      - name: Changelog
+        if: env.RELEASE == 'true'
+        run: |
+          prev=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "$TAG^" 2>/dev/null || true)
+          python -I tools/changelog.py "$prev" "$TAG" > changes.md
+          { echo "## NoobQuest $TAG"; echo; cat changes.md; } > changelog.md
+          tee -a "$GITHUB_STEP_SUMMARY" < changelog.md
       - name: Publish the release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: env.RELEASE == 'true'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          cat > notes.md <<'EOF'
+          { echo '**Changes since the previous version:**'; echo; cat changes.md; echo; } > notes.md
+          cat >> notes.md <<'EOF'
           **Install:** download `NoobQuest.zip` below, unzip it and move the `NoobQuest` folder into
           `World of Warcraft\_forever_\Interface\AddOns\`. The file `AddOns\NoobQuest\NoobQuest.toc` must exist
           (not `AddOns\NoobQuest\NoobQuest\NoobQuest.toc`). Restart the game, then type `/nq`.
           EOF
-          gh release create "$GITHUB_REF_NAME" NoobQuest.zip --title "NoobQuest $GITHUB_REF_NAME" --notes-file notes.md --latest \
-            || { gh release upload "$GITHUB_REF_NAME" NoobQuest.zip --clobber && gh release edit "$GITHUB_REF_NAME" --latest; }
+          gh release create "$TAG" NoobQuest.zip --title "NoobQuest $TAG" --notes-file notes.md --latest \
+            || { gh release upload "$TAG" NoobQuest.zip --clobber && gh release edit "$TAG" --latest; }
       - name: Find the CurseForge game version
         env: { CF_API_TOKEN: '${{ secrets.CF_API_TOKEN }}' }
         run: |
@@ -67,15 +88,11 @@ jobs:
           echo "CurseForge game version: $(jq -r --argjson i "$id" '.[] | select(.id == $i) | .name' cf_versions.json) (id $id)"
           echo "CF_GAME_VERSION=$id" >> "$GITHUB_ENV"
       - name: Upload to CurseForge
-        if: startsWith(github.ref, 'refs/tags/')
+        if: env.RELEASE == 'true'
         env: { CF_API_TOKEN: '${{ secrets.CF_API_TOKEN }}' }
         run: |
-          prev=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "$GITHUB_REF_NAME^" 2>/dev/null || true)
-          { echo "## NoobQuest $GITHUB_REF_NAME"; echo
-            git log --merges --pretty=%s ${prev:+"$prev.."}"$GITHUB_REF_NAME" | sed -E 's/^Merge [^:]*: ?/- /' | head -50
-          } > changelog.md
-          grep -q '^- ' changelog.md || echo '- Maintenance' >> changelog.md
-          cat changelog.md
-          jq -n --rawfile c changelog.md --arg n "NoobQuest $GITHUB_REF_NAME" --argjson g "$CF_GAME_VERSION"             '{changelog: $c, changelogType: "markdown", displayName: $n, gameVersions: [$g], releaseType: "release"}' > metadata.json
-          curl -sS --fail-with-body -H "X-Api-Token: $CF_API_TOKEN"             -F "metadata=<metadata.json" -F "file=@NoobQuest.zip" "$CF_API/projects/$CF_PROJECT/upload-file"
+          jq -n --rawfile c changelog.md --arg n "NoobQuest $TAG" --argjson g "$CF_GAME_VERSION" \
+            '{changelog: $c, changelogType: "markdown", displayName: $n, gameVersions: [$g], releaseType: "release"}' > metadata.json
+          curl -sS --fail-with-body -H "X-Api-Token: $CF_API_TOKEN" \
+            -F "metadata=<metadata.json" -F "file=@NoobQuest.zip" "$CF_API/projects/$CF_PROJECT/upload-file"
           echo

@@ -1,0 +1,115 @@
+# Scheduled release: every 6 hours, release what changed on main since the last version, but only if players would
+# get something different. /work merges into main without releasing; this batches them.
+#  1. Skips while a Guide routes run is still going on main (the release would ship stale guides; the next check
+#     picks up the rebuilt ones).
+#  2. Builds the addon at the newest v* tag and at main and compares the files (the .toc's Version line aside). Same
+#     files: nothing to release (tooling, notes, experiments that are off in game, benchmarks).
+#  3. Otherwise bumps the patch number in VERSION (from the higher of VERSION and the newest tag), commits it to main
+#     as github-actions[bot], tags it and calls release.yml, which publishes the GitHub release and uploads to
+#     CurseForge with the changelog from tools/changelog.py.
+# By hand:  gh workflow run scheduled-release.yml                 (same check, now)
+#           gh workflow run scheduled-release.yml -f force=true   (release even if the addon is unchanged)
+# A tag pushed by this workflow (GITHUB_TOKEN) starts no other workflow, so release.yml runs once, from here.
+name: Scheduled release
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      force: { type: boolean, default: false, description: 'release even if the built addon is unchanged' }
+
+concurrency:
+  group: scheduled-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FORCE: ${{ inputs.force == true }}
+      PYTHONHASHSEED: '0'   # the same build every time, old tags included
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install 'lupa>=2.0'
+      - name: Decide
+        id: decide
+        run: |
+          prev=$(git tag -l 'v[0-9]*' --sort=-v:refname | head -1)
+          echo "prev=$prev" >> "$GITHUB_OUTPUT"
+          say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          if [ -n "$prev" ] && [ -z "$(git rev-list -1 "$prev..HEAD")" ]; then
+            say "No commits on main since $prev."; echo "release=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          busy=$(gh run list --workflow routes.yml --branch main --limit 10 --json status -q '[.[] | select(.status != "completed")] | length')
+          if [ "$busy" != 0 ] && [ "$FORCE" != true ]; then
+            say "A Guide routes run is still going on main; checking again next time."; echo "release=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # one "<sha1>  <path>" line per built file; the .toc hashed without its Version line
+          files() {
+            (cd "$1/NoobQuest" && find . -type f ! -path ./NoobQuest.toc -print0 | sort -z | xargs -0 sha1sum \
+              && echo "$(grep -v '^## Version:' NoobQuest.toc | sha1sum | cut -c1-40)  ./NoobQuest.toc")
+          }
+          python tools/build_nq.py > build.log 2>&1 || { tail -50 build.log; exit 1; }
+          files . > now.txt
+          : > before.txt
+          if [ -n "$prev" ]; then
+            git worktree add -q ../prev "$prev"
+            (cd ../prev && python tools/build_nq.py > build.log 2>&1) || { tail -50 ../prev/build.log; exit 1; }
+            files ../prev > before.txt
+          fi
+          diff before.txt now.txt | sed -n 's/^[<>] [0-9a-f]*  //p' | sort -u > changed.txt || true
+          echo "### Since ${prev:-the start}" >> "$GITHUB_STEP_SUMMARY"
+          say "Built addon files that differ: $(wc -l < changed.txt)"
+          head -40 changed.txt | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
+          if [ ! -s changed.txt ] && [ "$FORCE" != true ]; then
+            say "The built addon is the same as $prev: nothing to release."; echo "release=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "release=true" >> "$GITHUB_OUTPUT"
+          echo '### Changelog' >> "$GITHUB_STEP_SUMMARY"
+          python tools/changelog.py "$prev" HEAD | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Bump VERSION, commit to main and tag
+        id: tag
+        if: steps.decide.outputs.release == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          checked=$(git rev-parse HEAD)
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main --tags --force
+            git checkout -q --detach origin/main
+            cur=$(tr -d '[:space:]' < VERSION)
+            last=$(git tag -l 'v[0-9]*' --sort=-v:refname | head -1); last=${last#v}
+            base=$(printf '%s\n%s\n' "$cur" "${last:-0.0.0}" | sort -V | tail -1)
+            new=${base%.*}.$(( ${base##*.} + 1 ))
+            printf '%s\n' "$new" > VERSION
+            git add VERSION
+            git commit -q -m "Version $new" -m "Released by the Scheduled release workflow, run $GITHUB_RUN_ID (checked ${checked::7})."
+            git tag "v$new"
+            if git push -q origin HEAD:main && git push -q origin "v$new"; then
+              echo "tag=v$new" >> "$GITHUB_OUTPUT"
+              echo "Tagged v$new ($(git rev-parse --short HEAD)); releasing." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+            fi
+            git tag -d "v$new" > /dev/null
+          done
+          echo "::error::could not push the version bump to main"; exit 1
+
+  release:
+    needs: check
+    if: needs.check.outputs.tag != ''
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ needs.check.outputs.tag }}
+    secrets:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}

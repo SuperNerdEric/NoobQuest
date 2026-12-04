@@ -20,12 +20,19 @@ To update, delete the old `NoobQuest` folder and repeat. Your settings are kept.
 
 ## Releasing
 
-Automatic: every `/work` merge into main bumps the patch number in `VERSION`, tags the merge `v<VERSION>` and pushes
-the tag. `.github/workflows/release.yml` then builds the addon, publishes `NoobQuest.zip` as the Latest release and
-uploads it to [CurseForge](https://www.curseforge.com/wow/addons/noobquest) (project 1849670) for the newest WoW
-Forever game version, with the merges since the previous version as the changelog. The upload uses the `CF_API_TOKEN`
-repo secret; replace it with `gh secret set CF_API_TOKEN` if the token is ever regenerated.
-Bump the minor or major number in `VERSION` by hand when you want to; `/work` continues from there.
+Automatic and batched: `/work` merges into main don't release. Every 6 hours
+`.github/workflows/scheduled-release.yml` builds the addon at main and at the last `v*` tag; only if the files differ
+(and no Guide routes rebuild is still running) does it bump the patch number in `VERSION`, tag it and run
+`.github/workflows/release.yml`, which publishes `NoobQuest.zip` as the Latest release and uploads it to
+[CurseForge](https://www.curseforge.com/wow/addons/noobquest) (project 1849670) for the newest WoW Forever game
+version. The changelog is `tools/changelog.py`: the `Changelog:` lines of the commits on main since the last release
+(`/work` writes one per merge, for players; `Changelog: none` for changes they don't see), plus a line when the guides
+were rebuilt. The upload uses the `CF_API_TOKEN` repo secret; replace it with `gh secret set CF_API_TOKEN` if the
+token is ever regenerated. Bump the minor or major number in `VERSION` by hand when you want to; the next release
+continues from there.
+
+Release now instead of waiting: `gh workflow run scheduled-release.yml` (add `-f force=true` to release even when the
+built addon is unchanged).
 
 By hand (the tag must match `VERSION`):
 
