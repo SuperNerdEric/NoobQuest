@@ -5,7 +5,10 @@ Q 10 | Wowhead Forever quest 10 comments (woofpuppy, Thottbot, Allakhazam)
 V 55.8,69.0 | Enter the hive tunnel | for=obj
 H #1 | NW alcove of big square room
 Q 93585 | Wowhead Forever quest 93585 comments (EvilMerc, Rukene)
+S 25.98,31.4 5 | Escort Father Tuttle to The Harborage.
 E
+# note: the data has no objective for the escort, so without this step the route had nothing to chain and slotted
+# other quests' stops between accepting from Tuttle and turning in at Magtoor (2026-12-04)
 
 Q 93176 | Wowhead Forever quest 93176 text and comments (sparcbr, Clifton)
 U #1 | 213562

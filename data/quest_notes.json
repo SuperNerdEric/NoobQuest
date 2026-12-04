@@ -17065,7 +17065,15 @@
  },
  "93585": {
   "replaces": [],
-  "steps": [],
+  "steps": [
+   {
+    "text": "Escort Father Tuttle to The Harborage.",
+    "uiMap": 1435,
+    "x": 25.98,
+    "y": 31.4,
+    "minutes": 5.0
+   }
+  ],
   "source": "Wowhead review: Wowhead Forever quest 93585 comments (EvilMerc, Rukene)",
   "escort": true
  },
