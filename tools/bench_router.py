@@ -409,20 +409,55 @@ def cmd_summary(args):
             f'`{k}` {100 * v / tot:.0f}%' for k, v in sorted(spots.items(), key=lambda kv: -kv[1])[:10])]
     if errs: L += ['', '**Errors:**'] + errs
     L += ['', '<details><summary>Per state</summary>', ''] + rows + ['', '</details>', '']
+    # the RestedXP reference (daily benchmark: <dir>/rxp), against the head run's journeys, and the gap the run before
+    hr, br = load(os.path.join(pos[1], 'rxp')), load(os.path.join(pos[0], 'rxp'))
+    if hr:
+        tb, th = rxp_totals(br, base), rxp_totals(hr, head)
+        sec = rxp_section(hr, {'head': head}, 'head', ['head'])
+        if th and tb:
+            sec[2:2] = ['', f'**Gap to RestedXP:** {pct(tb[1], tb[0]):+.1f}% the run before → {pct(th[1], th[0]):+.1f}% '
+                            f'now (ours {tb[1]:.1f} → {th[1]:.1f} h, RestedXP {tb[0]:.1f} → {th[0]:.1f} h, {th[2]} races).']
+        L += sec
     text = '\n'.join(L)
     if opt('--out'): open(opt('--out'), 'w', encoding='utf-8').write(text)
     print(text)
 
 
+def rxp_totals(rxp, data):
+    """(RestedXP hours, our hours, races): summed over the races both reached RestedXP's end level, at that level"""
+    a = b = 0.0; n = 0
+    for sid, r in (rxp or {}).items():
+        o = (data or {}).get('J-' + sid[4:])
+        if 'error' in r or not o or 'error' in o or not r.get('levelHours') or not o.get('levelHours'): continue
+        k = int(r['levelReached'] + 1e-9)
+        x, y = r['levelHours'].get(str(k), r['levelHours'].get(k)), o['levelHours'].get(str(k), o['levelHours'].get(k))
+        if x is None or y is None: continue
+        a += x; b += y; n += 1
+    return (a, b, n) if n else None
+
+
 def cmd_history_row(args):
     """one line of the daily history table (bench-history branch, HISTORY.md) for one run's results"""
     def opt(name, d=None): return args[args.index(name) + 1] if name in args else d
+    header = ['| date | main at | 1-60 journeys, total hours | 5-level states, total hours | first-plan score, total '
+              '| planner CPU s | errors | against RestedXP (ours / RestedXP hours to its end level) '
+              '| compared with the run before |', '|---|---|---|---|---|---|---|---|---|']
     if '--header' in args:
-        print('| date | main at | 1-60 journeys, total hours | 5-level states, total hours | first-plan score, total '
-              '| planner CPU s | errors | compared with the run before |')
-        print('|---|---|---|---|---|---|---|---|')
+        print('\n'.join(header))
+        return
+    if '--fix-header' in args:   # HISTORY.md from before the RestedXP column: the new header, old rows keep '–'
+        p = opt('--fix-header')
+        t = open(p, encoding='utf-8').read().split('\n')
+        i = next((k for k, s in enumerate(t) if s.startswith('| date |')), None)
+        if i is not None and 'RestedXP' not in t[i]:
+            t[i:i + 2] = header
+            for k in range(i + 2, len(t)):   # the old rows: an empty RestedXP cell before the last one
+                if t[k].startswith('|'): t[k] = t[k].rsplit(' | ', 1)[0] + ' | – | ' + t[k].rsplit(' | ', 1)[1]
+            open(p, 'w', encoding='utf-8').write('\n'.join(t))
         return
     d = load(args[0])
+    tot = rxp_totals(load(os.path.join(args[0], 'rxp')), d)
+    vs = f'{pct(tot[1], tot[0]):+.1f}% ({tot[1]:.1f} / {tot[0]:.1f}, {tot[2]} races)' if tot else '–'
     ok = [r for r in d.values() if 'error' not in r]
     jids = {s['id'] for s in journeys()}
     jt = sum(r['hours'] for r in ok if r['id'] in jids)
@@ -432,7 +467,7 @@ def cmd_history_row(args):
     sha = opt('--sha', '')
     print(f"| {opt('--date', '')} | [{sha[:7]}](../../commit/{sha}) | {jt:.1f} ({sum(r['id'] in jids for r in ok)}) "
           f"| {st:.2f} ({sum(r['id'] not in jids for r in ok)}) | {sc:.0f} | {cpu:.0f} | {len(d) - len(ok)} "
-          f"| [summary]({opt('--link', '')}) |")
+          f"| {vs} | [summary]({opt('--link', '')}) |")
 
 
 def cmd_matrix(args):
