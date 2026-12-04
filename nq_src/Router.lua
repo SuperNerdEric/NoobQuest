@@ -1,6 +1,6 @@
 -- NoobQuest router: the one planner. Plans live in game and, through Simulate.lua, builds the cached guide routes.
 -- Rolling-horizon cheapest insertion with precedence (accept < objectives < turn-in), projected level for eligibility,
--- quest-log cap, rule ladder (guard -> below -> +1) before grinding, preferred 2-3-below band, chains (prereqs).
+-- quest-log cap, rule ladder (guard -> below; the top monster level never moves) before grinding, preferred 2-3-below band, chains (prereqs).
 -- Runs as a coroutine in small slices (NQ.Router.Run) so planning never stalls a frame.
 local NQ = NoobQuest
 local R = {}
@@ -123,8 +123,9 @@ function R.Window(q, r)
 	end
 	if (elites >= 2 or boss) and not NQ.db.includeElite and not R.NearMust(q) then return nil end
 	-- (above may be negative: monsters must then be below us; a quest with no monsters has no such floor)
+	-- the player's top monster level is a hard wall: no rung, fallback or extension raises it
 	local lo = q[F.RL] or 1
-	if fh > 0 then lo = max(lo, fh - r.above) end
+	if fh > 0 then lo = max(lo, fh - min(r.above, NQ.db.above or 0)) end
 	local hi = fl and (fl + r.below) or 60
 	if (q[F.RMAX] or 0) > 0 then hi = min(hi, q[F.RMAX]) end
 	if lo > hi then return nil end
@@ -232,7 +233,7 @@ function R.RepPlan(q, L, above)
 	local need = rp[2] - NQ.Rep(rp[1])
 	if need <= 0 then return { kills = 0, seconds = 0, xp = 0, faction = rp[1], target = rp[2] } end
 	local mult = (NQ.race == "Human") and 1.1 or 1   -- Diplomacy: +10% reputation
-	above = above or NQ.db.above or 0
+	above = min(above or NQ.db.above or 0, NQ.db.above or 0)   -- the top monster level is a hard wall
 	local best
 	for _, s in ipairs(rp[3]) do
 		local cap = STAND[(s[2] or 7) + 2] or STAND[9]
@@ -1869,7 +1870,6 @@ function R.PlanWindow(state, rules, region, opts)
 						if l2 then lo, hi = min(lo or l2, l2), max(hi or h2, h2) end
 					end
 					rules = rules0
-					if lo and not state.log[id] then lo = lo - 0.2 end   -- the same slack as Guide.lua fits() (0.25)
 					-- opts.trustSeed (R.SlotIn: the plan being followed): its quests stay unless the giver will not offer one
 					-- yet (below its required level), whatever this projection makes of its level window
 					if opts.trustSeed then lo, hi = lo or 0, 99 end
@@ -2265,7 +2265,8 @@ function R.AbandonList(state)
 end
 
 -- Full plan with the rule ladder. Returns steps (route rows like the cached route) or a grind step.
--- the rule ladder: the player's rules, then (if "loosen" is on) guard 5 yd, below +4, above +1
+-- the rule ladder: the player's rules, then (if "loosen" is on) guard 5 yd, below +4 (never above: the top monster
+-- level is a hard wall)
 function R.Ladder()
 	local db = NQ.db
 	local base = { above = db.above, below = db.below, guard = db.guard }
@@ -2273,7 +2274,6 @@ function R.Ladder()
 	if db.loosen then
 		ladder[2] = { above = base.above, below = base.below, guard = min(base.guard, 5) }
 		ladder[3] = { above = base.above, below = base.below + 4, guard = min(base.guard, 5) }
-		ladder[4] = { above = base.above + 1, below = base.below + 4, guard = min(base.guard, 5) }
 	end
 	return ladder
 end
@@ -2781,7 +2781,7 @@ function R.ExtendPlan(route, state, ladder, region)
 	local look = db.lookahead or 200
 	if questCount(route) >= look then return route end
 	local base = ladder[1]
-	local rules = { above = base.above + 1, below = 99, guard = min(base.guard, 5) }
+	local rules = { above = base.above, below = 99, guard = min(base.guard, 5) }
 	local bar = db.minVsGrind
 	local keep = { R.dropped, R.runQuests, R.blocked }
 	local n0, stage = questCount(route), R.stage
@@ -2859,11 +2859,11 @@ function R.Plan(state)
 		end
 	end
 	-- nothing passes the rules: rather than "go grind", any quest that gives XP (no bar against grinding), however low
-	-- its monsters, or up to one level more above (R.X.fallback). Grinding only when not even that is left. A short
+	-- its monsters (never above the top monster level: R.X.fallback). Grinding only when not even that is left. A short
 	-- plan (FALLBACK_QUESTS): once a few are done the normal rules usually find quests again.
 	if R.X.fallback then
 		local base = ladder[1]
-		local rules = { above = base.above + 1, below = 99, guard = min(base.guard, 5) }
+		local rules = { above = base.above, below = 99, guard = min(base.guard, 5) }
 		local bar = db.minVsGrind
 		-- progressive (R.FALLBACK_STEPS): each bar in turn, the first that finds quests wins
 		local route = {}
