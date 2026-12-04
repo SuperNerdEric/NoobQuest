@@ -493,6 +493,13 @@ def objectives(q, fac, qid=None):
                 objs[-1]['locations'] = [dict(a['at'], count=1) for a in ah]
                 objs[-1]['buy'] = {'item': int(o[0]), 'name': it.get('name'), 'count': cnt, 'auction': True,
                                    'vendors': [dict(a, label='at the ' + a['city'] + ' Auction House') for a in ah]}
+            elif (mobs or osrc) and objs[-1]['locations'] and int(o[0]) != (q.get('sourceItemId') or 0) and tradeable(it):
+                # dropped or looted in the world, and sold at the auction house too: the router picks whichever costs
+                # the route less (farming earns kill XP, buying saves the work); dropped below when the kills are
+                # shared with another objective (buying one would not spare them)
+                objs[-1]['auctionAlt'] = {'item': int(o[0]), 'name': it.get('name'), 'count': cnt,
+                                          'vendors': [dict(a, label='at the ' + a['city'] + ' Auction House')
+                                                      for a in AUCTION_HOUSES[fac]]}
     if len(raw) > 3 and raw[3]:
         # reputation objective [faction, standing]: reach that standing. Sources = monsters whose kills give it
         # (rep per kill, the rank where kills stop counting, the reputation lost with other factions), with locations
@@ -786,6 +793,9 @@ def build(fac):
                 if o['kind'] == 'item': gitems[r] = gitems.get(r, 0) + 1
         for r, m in gitems.items():   # waiting for the last of m random drops: about H(m) times one drop's kills
             if m > 1: gmax[r] = math.ceil(gmax[r] * sum(1 / k for k in range(1, m + 1)))
+        for oi, o in enumerate(objs):
+            if o.get('auctionAlt') and sum(1 for j in range(len(objs)) if mob_ids(objs[j]) and root(j) == root(oi)) > 1:
+                del o['auctionAlt']
         t = 1.0
         for oi, o in enumerate(objs):
             pts_o = o.pop('_pts', None) or []

@@ -19,6 +19,9 @@ local HasBit = NQ.HasBit
 -- from the previous plan too; tailOwn / smooth: score variants; lnsWorst / lnsHub: extra ruin moves; rollout: each
 -- pick judged by the k best first picks each followed by rollDepth (2) greedy picks.
 R.X = { warm = true, killLvl = true, fallback = true, extend = true, extendFb = true }
+-- Auction House buys the player skipped ("questID:itemID" -> true): farm those items instead. This session only;
+-- the plans made from now on leave the buy out (Guide.lua G.Skip)
+R.ahSkip = {}
 R.picks = {}   -- what the greedy loop took, by kind (single / dungeon / hub / pilotHub): counts for the benchmark
 -- Time-budgeted slices: a planning coroutine yields once its slice has run SLICE_MS (checked every CHECK ticks), and
 -- R.Run resumes it every frame, so a frame never carries more than about SLICE_MS of planning.
@@ -79,6 +82,15 @@ function R.NeedsAuction(q)
 		local item = p[8]
 		if item and item > 0 and type(p[10]) == "string" and p[10]:find("Auction House$")
 			and not NQ.HaveItem(item, p[9] or 1) then return true end
+	end
+	return false
+end
+
+-- is the item one the quest can also farm (F.AHALT), so an Auction House buy of it may be skipped for farming?
+function R.AhAlt(id, item)
+	local q = NQ.Q[id]
+	for _, a in ipairs(q and type(q[F.AHALT]) == "table" and q[F.AHALT] or {}) do
+		if a[2] == item then return true end
 	end
 	return false
 end
@@ -487,6 +499,15 @@ local function objStops(id, q, ref, out)
 		if not (p[8] and p[8] > 0) and (p[14] == 1 or not hostileOnly) then kw = kw + (p[7] or per) end
 	end
 	local buys, order = {}, {}
+	-- items the Auction House sells too (F.AHALT): their objective's farm stop carries a buy stop as its alternative
+	-- (stop.ah), insertStops keeps whichever costs the route less. Not with the setting off, nor once the player
+	-- skipped that buy (R.ahSkip, this session's plans only)
+	local ahAlt
+	if NQ.db.buyAuction ~= false and type(q[F.AHALT]) == "table" then
+		for _, a in ipairs(q[F.AHALT]) do
+			if not R.ahSkip[id .. ":" .. a[2]] then ahAlt = ahAlt or {}; ahAlt[a[1]:lower()] = a end
+		end
+	end
 	-- hand-written sub-steps (Data/Notes.lua): one stop each, in order, instead of the objectives they replace
 	local note, replaced = NQ.Notes[id], {}
 	if note then
@@ -518,6 +539,12 @@ local function objStops(id, q, ref, out)
 		else
 			-- in the log already: skip objectives the client says are finished, shorten partly done ones
 			local finished, frac = NQ.ObjProgress(id, p[12])
+			local alt = ahAlt and ahAlt[(p[12] or ""):lower()]
+			if not finished and type(q[F.AHALT]) == "table" then   -- (bought or farmed before the accept: in the bags)
+				for _, a in ipairs(q[F.AHALT]) do
+					if a[1]:lower() == (p[12] or ""):lower() and NQ.HaveItem(a[2], a[3]) then finished = true end
+				end
+			end
 			if not finished then
 				-- elite/group objectives (waves, an elite boss, finding help) take far longer than the kill count says
 				local slow = HasBit(q[F.FLAGS], FLAG.eliteTarget) and 3 or 1
@@ -527,7 +554,11 @@ local function objStops(id, q, ref, out)
 				local flat, lvl = max(15, w0), max(15, w0 + share)
 				local tp, work = viaStop(id, p, R.X.killLvl and lvl or flat, nil, p[12] or "")
 				-- kfix: kill time by level minus flat; kon: the planner charged it (the simulator swaps in its world's)
-				out[#out + 1] = { "obj", id, tp, work, p, kfix = lvl - flat, kon = R.X.killLvl and true or false }
+				local s = { "obj", id, tp, work, p, kfix = lvl - flat, kon = R.X.killLvl and true or false }
+				if alt then
+					s.ah = { "buy", id, W(alt[5][1]), 30, alt[5][1], alts = alt[5], ahKills = alt[4], farmWork = work }
+				end
+				out[#out + 1] = s
 			end
 		end
 		end
@@ -705,6 +736,29 @@ R.AlongEscort = alongEscort
 local mountAt = huge
 local insertBuys
 local function insertStops(route, stops, pos, lo0, hi0, keepBuys)
+	-- farm or buy at the Auction House (stop.ah): both are tried, the cheaper kept. Farming earns the kills' XP, counted
+	-- as the seconds grinding would take for it at the plan's level
+	for k, sp in ipairs(stops) do
+		if sp.ah then
+			local farm, buy = {}, {}
+			for j, o in ipairs(stops) do
+				if j == k then
+					local f = {}
+					for kk, v in pairs(o) do f[kk] = v end
+					f.ah = nil
+					farm[j], buy[j] = f, o.ah
+				else farm[j], buy[j] = o, o end
+			end
+			local r1, a1, f1, l1 = insertStops(route, farm, pos, lo0, hi0, keepBuys)
+			local r2, a2, f2, l2 = insertStops(route, buy, pos, lo0, hi0, keepBuys)
+			if not r1 then return r2, a2, f2, l2 end
+			if not r2 then return r1, a1, f1, l1 end
+			local L, xp = R.planLevel or (NQ.state and NQ.state.level) or 1, 0
+			for _, kk in ipairs(sp.ah.ahKills or {}) do xp = xp + kk[1] * NQ.MobXP(floor(L), kk[2]) end
+			if a2 < a1 - xp / max(R.GrindRate(L), 1e-6) then return r2, a2, f2, l2 end
+			return r1, a1, f1, l1
+		end
+	end
 	-- buy stops are not tied to the accept: they go in after the quest's other stops, anywhere from lo0 up to its
 	-- turn-in (insertBuys). Off: R.X.ahLate (in order with the objectives, after the accept, as before)
 	if not keepBuys and not R.X.ahLate then
@@ -763,7 +817,7 @@ local function insertStops(route, stops, pos, lo0, hi0, keepBuys)
 		end
 		if not bestI or bestC >= huge then return nil end
 		local st = sp
-		if sp.alts then st = { sp[1], sp[2], W(bestP), sp[4], bestP } end
+		if sp.alts then st = { sp[1], sp[2], W(bestP), sp[4], bestP, ahKills = sp.ahKills, farmWork = sp.farmWork } end
 		if alongAt then
 			st = {}
 			for k, v in pairs(sp) do st[k] = v end
@@ -2309,6 +2363,8 @@ function R.Play(route, state, runQuests)
 	local work = {}
 	for _, st in ipairs(route) do
 		if st[1] == "obj" and not st.rep then work[st[2]] = (work[st[2]] or 0) + (st.full or st[4]) end
+		-- an item bought instead of farmed: its share of the kills is never earned (but still counts in the whole)
+		if st[1] == "buy" and st.farmWork then work[st[2]] = (work[st[2]] or 0) + st.farmWork end
 	end
 	local function killXP(q, id, lv)
 		if state.logDone[id] then return 0 end
