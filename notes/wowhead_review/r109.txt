@@ -9,5 +9,5 @@ Q 6566 | Wowhead Forever quest 6566 comments (Allakhazam)
 H #1 | Click the gossip bubble
 Q 8367 | Wowhead Forever quest 8367 page (quest text lists a fourth mark)
 S @The Barrens 46.6,8.6 60 | Earn 3 marks each: AV, AB, WSG, Darkspear Islands
-# note: Forever adds Darkspear Islands Marks of Honor (3) to this quest; the data lacks it.
+# note: Forever adds Darkspear Islands Marks of Honor (3) to this quest (data/quest_fixes.json 8367 adds it).
 # DONE

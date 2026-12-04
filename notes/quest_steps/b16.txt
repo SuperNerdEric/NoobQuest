@@ -5,7 +5,7 @@ S @The Barrens 46.6,8.6 60 | Earn 3 marks each in Alterac Valley, Arathi Basin, 
 Q 911
 S @The Barrens 47.5,5 1 | Take your orphan to Mor'shan Rampart (Children's Week).
 
-X 6824 | Hands of the Enemy: hands drop from Molten Core bosses (raid)
+# 6824 is not in WoW Forever yet (data/quest_fixes.json: hidden); when it is: X 6824 | Hands of the Enemy: hands drop from Molten Core bosses (raid)
 
 Q 8930,8929
 S @Eastern Plaguelands 26,11.5 1 | At Stratholme's gate, use the Ghost Revealer; speak to Anthion.

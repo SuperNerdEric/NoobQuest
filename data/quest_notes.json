@@ -5206,6 +5206,7 @@
   "replaces": [
    "Alterac Valley Mark of Honor",
    "Arathi Basin Mark of Honor",
+   "Darkspear Islands Mark of Honor",
    "Warsong Gulch Mark of Honor"
   ],
   "steps": [
@@ -6990,7 +6991,7 @@
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 2359 comments (11585, Konarc, Allakhazam, doregan8)",
   "hints": {
-   "1": "Top-floor chest, needs Lockpicking 70",
+   "1": "Top-floor chest, needs about 70 Lockpicking",
    "2": "Pickpocket the patrolling drone"
   }
  },
@@ -9911,20 +9912,6 @@
   "source": "Wowhead review: Wowhead Forever quest 3561 comments (basicbreeze943, Wyr3d)",
   "accept": "Top floor of the tower"
  },
- "6804": {
-  "replaces": [],
-  "steps": [],
-  "source": "Wowhead review: Wowhead Forever quest 6804 comments (Gyfeillgar, Allakhazam, cxmwarrior)",
-  "objUse": {
-   "1": 17310
-  }
- },
- "7486": {
-  "replaces": [],
-  "steps": [],
-  "source": "Wowhead review: Wowhead Forever quest 7486 comments (tompster, Allakhazam)",
-  "turnin": "Underwater at island's south base"
- },
  "8729": {
   "replaces": [
    "Blue Scepter Shard"
@@ -10791,11 +10778,11 @@
   ],
   "steps": [
    {
-    "text": "Fish Darkshore Grouper by the water",
+    "text": "Fish here for 6 Darkshore Grouper; the shore by Gubber rarely bites.",
     "uiMap": 1439,
-    "x": 36.1,
-    "y": 44.9,
-    "minutes": 1
+    "x": 40.0,
+    "y": 31.2,
+    "minutes": 8.0
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 1141 comments (Thottbot, peppermint21, Gymlea)"

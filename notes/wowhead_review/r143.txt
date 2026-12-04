@@ -12,6 +12,7 @@ U #1 | 213562
 U #2 | 213562
 U #3 | 213562
 # note: 93176: every specimen is caught with the Bug Catching Net (213562) from the provided Entomology Starter Kit
-# (quest text 'Use the items contained in the Entomology Starter Kit to find and catch...'; comment 2026-11-29 sparcbr:
-# 'I use the net on the Arbor Tarantula'), so each objective's button uses the net (re-checked 2026-12-04)
+# (quest text 'Use the items contained in the Entomology Starter Kit to find and catch...'; the kit holds the net and a
+# Field Guide, which 2026-11-29 Clifton lists as items to delete once the quest is done), so each objective's button
+# uses the net (re-checked 2026-12-04). 2026-11-29 sparcbr reports a netted Arbor Tarantula that did not count (a bug).
 # DONE

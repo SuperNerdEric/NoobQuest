@@ -3,8 +3,9 @@
 # Q 6804 | Wowhead Forever quest 6804 comments (Gyfeillgar, Allakhazam, cxmwarrior)
 # U #1 | 17310
 
-Q 7486 | Wowhead Forever quest 7486 comments (tompster, Allakhazam)
-T Underwater at island's south base
+# 7486 A Hero's Reward is not in WoW Forever yet (data/quest_fixes.json: hidden); when it is, restore this block:
+# Q 7486 | Wowhead Forever quest 7486 comments (tompster, Allakhazam)
+# T Underwater at island's south base
 
 Q 8729 | Wowhead Forever quest 8729 comments (description, Maws pin)
 S @Azshara 65.6,54.2 | Use Arcanite Buoy at the Swirling Maelstrom | t=Maws | obj=Blue Scepter Shard | use=21136

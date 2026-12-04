@@ -25,7 +25,7 @@ S @Tirisfal Glades 83.2,69.2 1 | Talk to Apothecary Dithers after the Scholomanc
 Q 5505
 S @Western Plaguelands 42.6,83.8 1 | Talk to Alchemist Arbington after the Scholomance key chain.
 
-X 6822 | The Molten Core: kills inside Molten Core (raid)
+# 6822 is not in WoW Forever yet (data/quest_fixes.json: hidden); when it is: X 6822 | The Molten Core: kills inside Molten Core (raid)
 X 8620 | The Only Prescription: chapters from raid bosses (Molten Core etc.)
 X 9023 | The Perfect Poison: venom sacs from Zul'Gurub and Ruins of Ahn'Qiraj (raids)
 
