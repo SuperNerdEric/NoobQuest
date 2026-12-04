@@ -68,6 +68,7 @@ VARIANTS = {
     'pilotCount3': {'x': {'pilot': 3, 'hubRank': 'count'}}, 'pilotXP3': {'x': {'pilot': 3, 'hubRank': 'xp'}},
     # chain value: none (each quest on its own), the whole chain ahead with a decay per step, or no chain bonus for
     # the chains the chain study says skip (data/chain_verdicts.json, tools/chain_study.py)
+    'noHindsight': {'x': {'hindsight': False}},
     'chainOwn': {'x': {'chainOwn': True}}, 'chainDeep0.5': {'x': {'chainDecay': 0.5}},
     'chainDeep0.8': {'x': {'chainDecay': 0.8}}, 'chainSkip': {'chainSkip': True},
     'minVs57': {'db': {'minVsGrind': 57}}, 'minVs72': {'db': {'minVsGrind': 72}},
