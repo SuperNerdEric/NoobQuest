@@ -4,11 +4,11 @@ E
 # note: escort through Shadow Hold; Arko'narin gets her gear, 3 demons attack, Spirit of Trey Lightforge elite attacks outside; she then runs off and the quest completes.
 
 Q 5204 | Wowhead Forever quest 5204 comments (Ormriss, Allakhazam, Thottbot)
-V 35,58 | Enter Shadow Hold | for=#1
-V 35,58 | Enter Shadow Hold | for=turnin
+V 35.4,58.5 | Enter Shadow Hold | for=#1
+V 35.4,58.5 | Enter Shadow Hold | for=turnin
 
 Q 5242 | Wowhead Forever quest 5242 comments (8880, Thottbot, Allakhazam)
-V 35,57 | Enter Shadow Hold | for=obj
+V 35.4,58.5 | Enter Shadow Hold | for=obj
 
 Q 5882,5887 | Wowhead Forever quest 5882 comments (XerZin)
 # note: Corrupted Soul Shards only loot if a Cenarion Beacon (item 11511) is in your bags; get it from the giver after Cleansing Felwood.

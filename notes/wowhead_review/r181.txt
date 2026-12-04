@@ -1,11 +1,11 @@
 # Batch 181 reviewed: 14 quests
 Q 305 | Wowhead Forever quest 305 comments (Thottbot, 27953, Chilcoot, PrestigeBit)
-V 34,41 | Enter the excavation site | for=turnin
-V 36,42 | Take the ramp up | for=turnin
+V 34.0,40.0 | Enter the excavation site | for=turnin
+V 37.0,43.0 | Take the ramp up | for=turnin
 R 60
 Q 306 | Wowhead Forever quest 306 comments (Thottbot, Shining7512)
-V 34,41 | Enter the excavation site | for=accept
-V 36,42 | Take the ramp up | for=accept
+V 34.0,40.0 | Enter the excavation site | for=accept
+V 37.0,43.0 | Take the ramp up | for=accept
 R 60
 Q 464 | Wowhead Forever quest 464 comments (Allakhazam, Mypciscraze)
 A Upstairs in the keep
