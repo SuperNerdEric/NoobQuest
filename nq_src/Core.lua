@@ -329,24 +329,43 @@ local handlers = {}
 
 function handlers.ADDON_LOADED(name)
 	if name ~= "NoobQuest" then return end
-	NoobQuestDB = copyDefaults(NoobQuestDB or {}, NQ.defaults)
-	if (NoobQuestDB.version or 1) < 2 then NoobQuestDB.version = 2 end
-	NoobQuestDB.horizon = nil   -- the plan's time cap is gone: it plans lookahead quests, or until none is left
-	if NoobQuestDB.version < 3 then NoobQuestDB.version = 3 end
-	NoobQuestDB.logcap = nil    -- an old setting (now logLimit, which starts fresh at 40)
-	-- v4: the weak-quest bar's default went from 35% to 57% (with kill time by level and the quest fallback): a saved
-	-- value still at the old default moves with it; one the player chose stays
-	if NoobQuestDB.version < 4 then
-		if NoobQuestDB.minVsGrind == 35 then NoobQuestDB.minVsGrind = NQ.defaults.minVsGrind end
-		NoobQuestDB.version = 4
-	end
-	if type(NoobQuestDB.avoidDanger) ~= "number" then NoobQuestDB.avoidDanger = NQ.defaults.avoidDanger end   -- was a checkbox briefly
-	-- the level ranges were two separate sliders each and could cross (an empty range): put them back in order
-	local db = NoobQuestDB
-	if db.preferLo > db.preferHi then db.preferLo, db.preferHi = db.preferHi, db.preferLo end
-	if -db.below > db.above then db.below = -db.above end
+	-- Settings are per character (NoobQuestCharDB.settings). They used to be shared by the whole account
+	-- (NoobQuestDB): a character that already played NoobQuest takes one copy of those shared settings, so nothing
+	-- changes for it; a new character starts on the defaults.
+	local played = NoobQuestCharDB ~= nil
 	NoobQuestCharDB = NoobQuestCharDB or {}
 	local c = NoobQuestCharDB
+	if type(c.settings) ~= "table" then
+		c.settings = {}
+		if played and type(NoobQuestDB) == "table" then
+			for k, v in pairs(NoobQuestDB) do
+				if type(v) == "table" then   -- framePos, hidden: a copy, not the shared table
+					local t = {}
+					for k2, v2 in pairs(v) do
+						if type(v2) == "table" then local t2 = {}; for i, x in pairs(v2) do t2[i] = x end; v2 = t2 end
+						t[k2] = v2
+					end
+					v = t
+				end
+				c.settings[k] = v
+			end
+		end
+	end
+	local db = copyDefaults(c.settings, NQ.defaults)
+	if (db.version or 1) < 2 then db.version = 2 end
+	db.horizon = nil   -- the plan's time cap is gone: it plans lookahead quests, or until none is left
+	if db.version < 3 then db.version = 3 end
+	db.logcap = nil    -- an old setting (now logLimit, which starts fresh at 40)
+	-- v4: the weak-quest bar's default went from 35% to 57% (with kill time by level and the quest fallback): a saved
+	-- value still at the old default moves with it; one the player chose stays
+	if db.version < 4 then
+		if db.minVsGrind == 35 then db.minVsGrind = NQ.defaults.minVsGrind end
+		db.version = 4
+	end
+	if type(db.avoidDanger) ~= "number" then db.avoidDanger = NQ.defaults.avoidDanger end   -- was a checkbox briefly
+	-- the level ranges were two separate sliders each and could cross (an empty range): put them back in order
+	if db.preferLo > db.preferHi then db.preferLo, db.preferHi = db.preferHi, db.preferLo end
+	if -db.below > db.above then db.below = -db.above end
 	c.skipped = c.skipped or {}
 	c.keepInLog = c.keepInLog or {}
 	c.mustDungeons = c.mustDungeons or {}   -- "Prioritize specific dungeons": {[dungeonID] = true}
@@ -354,7 +373,7 @@ function handlers.ADDON_LOADED(name)
 	c.noteDone = c.noteDone or {}     -- quest sub-steps already done ("questID:step"), e.g. the mouthpiece was found   -- quests the player chose to keep when NoobQuest suggested abandoning them
 	c.knownTaxi = c.knownTaxi or {}
 	c.routeIndex = c.routeIndex or 1
-	NQ.db, NQ.char = NoobQuestDB, NoobQuestCharDB
+	NQ.db, NQ.char = db, NoobQuestCharDB
 	NQ.faction = UnitFactionGroup("player")
 	-- the client's race token -> our data key: Undead report "Scourge"; Skyborne get the faction suffix (SkyborneH/A)
 	local _, race = UnitRace("player")
