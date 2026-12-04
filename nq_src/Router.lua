@@ -18,7 +18,7 @@ local HasBit = NQ.HasBit
 -- that share of the plan's own projected XP/s; pilot: N plans each opening with one of the top hubs; warm: re-plan
 -- from the previous plan too; tailOwn / smooth: score variants; lnsWorst / lnsHub: extra ruin moves; rollout: each
 -- pick judged by the k best first picks each followed by rollDepth (2) greedy picks.
-R.X = { warm = true, killLvl = true, fallback = true, extend = true, extendFb = true }
+R.X = { warm = true, killLvl = true, fallback = true, extend = true, extendFb = true, hindsight = true }
 -- Auction House buys the player skipped ("questID:itemID" -> true): farm those items instead. This session only;
 -- the plans made from now on leave the buy out (Guide.lua G.Skip)
 R.ahSkip = {}
@@ -194,7 +194,7 @@ function R.Usable(q, depth)
 	if cm and cm > 0 and not HasBit(cm, NQ.CLASS_BITS[NQ.class] or 0) then return false end
 	if q[F.XP] and q[F.XP] > 0 then return true end
 	-- no XP of its own (many quests give none: a step of a chain, a quest for reputation): worth only the chain it
-	-- opens, so usable while a quest that needs it first (F.OPENS) is (chainValue adds those quests' XP)
+	-- opens, so usable while a quest that needs it first (F.OPENS) is (it scores as part of a chain stretch)
 	local op = q[F.OPENS]
 	if op and op ~= 0 and (depth or 0) < 8 then
 		for _, f in ipairs(op) do
@@ -1287,21 +1287,90 @@ local function prereqsPlanned(q, done, turnAt, log)
 	return true, after
 end
 
--- XP a follow-up is worth at level L: its own; for a step that gives none (F.OPENS), half of what the steps it opens
--- are worth in turn, so that a chain that starts with no-XP steps still draws the plan to it
-local function followXP(fq, L, db, done, depth)
-	local x = NQ.QuestXP(floor(L), fq[F.QL] > 0 and fq[F.QL] or floor(L), fq[F.XP], db.restBonus)
-	local op = fq[F.OPENS]
-	if x > 0 or not op or op == 0 or depth >= 8 then return x end
-	for _, f in ipairs(op) do
-		local gq = NQ.Q[f]
-		if gq and not (done and done[f]) and R.Usable(gq) then x = x + 0.5 * followXP(gq, L, db, done, depth + 1) end
+-- ------------------------------------------------------------------ chain stretches
+-- A quest of a chain is scored by the best stretch of it: the quest alone, or with up to R.STRETCH_STEPS follow-ups
+-- after it, as their XP over their time together (each one's stops: work, the walks between them, and the walk from
+-- one quest's last stop to the next one's first). A follow-up counts only when the plan could take it: usable, not
+-- done or planned, its other prerequisites met, and the player's level settings (fits) allow it now or within
+-- R.STRETCH_SLACK levels. A step that gives no XP scores only as part of a stretch.
+R.STRETCH_STEPS = 3
+R.STRETCH_SLACK = 1
+local stopCache = {}   -- a quest's stops (picked up fresh), per plan
+local function stopsOf(id, q)
+	local s = stopCache[id]
+	if not s then s = questStops(id, q, false, false, nil); stopCache[id] = s end
+	return s
+end
+-- the time a quest's stops take (work and the walks between them), its first and its last point
+local function stopsTime(stops)
+	local t, first, last = 0, nil, nil
+	for _, st in ipairs(stops) do
+		local p = st[3]
+		if p and p[1] and p[1] >= 0 then
+			if last then t = t + NQ.Travel.Seconds(last, p) end
+			t = t + st[4]; first = first or p; last = p
+		end
 	end
-	return x
+	return t, first, last
 end
 
--- value of a quest at level L: XP (+ kills), with half the XP of the follow-ups it opens (chains)
-local function chainValue(id, q, L, fl, db, done)
+-- the follow-ups a stretch may take, under the rules (and region) a plan is made with: fits(id, q, L)
+local function fitsFor(rules, region, skipped, log)
+	return function(f, fq, Lv)
+		if (skipped and skipped[f]) or (log and log[f]) or R.DungeonOf(fq) then return false end
+		if not R.Usable(fq) or (region and not inRegion(fq, region)) then return false end
+		local lo, hi = R.Window(fq, rules)
+		if not lo then return false end
+		return max(lo, fq[F.RL] or 1) <= Lv + R.STRETCH_SLACK and hi >= Lv
+	end
+end
+
+-- the best stretch from quest id (own: its value; ownStops: its stops when not a fresh pickup). Returns the stretch's
+-- rate (XP/s), the quest's own time and the follow-ups of the best stretch (nil: the quest alone is best)
+local function bestStretch(id, q, own, L, db, done, planned, fits, ownStops)
+	local t0, _, last0 = stopsTime(ownStops or stopsOf(id, q))
+	t0 = max(t0, 30)
+	local best, bestPath = own / t0, nil
+	if not fits then return best, t0 end
+	local path, inPath = {}, { [id] = true }
+	local function met(p) return done[p] or (planned and planned[p]) or inPath[p] end
+	local function preOk(fq)
+		for _, p in ipairs(fq[F.PREALL] or {}) do if not met(p) then return false end end
+		local py = fq[F.PREANY]
+		if py and #py > 0 then
+			for _, p in ipairs(py) do if met(p) then return true end end
+			return false
+		end
+		return true
+	end
+	local function walk(cur, last, xp, t, depth)
+		if depth > R.STRETCH_STEPS then return end
+		for k, f in ipairs(followups[cur] or {}) do
+			if k > 6 then break end
+			local fq = NQ.Q[f]
+			if fq and not inPath[f] and not done[f] and not (planned and planned[f]) and fits(f, fq, L) and preOk(fq) then
+				local ft, ff, fl = stopsTime(stopsOf(f, fq))
+				if ff then
+					local x = xp + R.Value(fq, L, nil, db)
+					local tt = t + ft + (last and NQ.Travel.Seconds(last, ff) or 0)
+					inPath[f] = true; path[#path + 1] = f
+					if x / tt > best then
+						best, bestPath = x / tt, {}
+						for i, v in ipairs(path) do bestPath[i] = v end
+					end
+					walk(f, fl, x, tt, depth + 1)
+					path[#path] = nil; inPath[f] = nil
+				end
+			end
+		end
+	end
+	walk(id, last0, own, t0, 1)
+	return best, t0, bestPath
+end
+R.BestStretch = function(...) return bestStretch(...) end
+
+-- value of a quest at level L: XP (+ kills), raised to its best chain stretch's rate over its own time
+local function chainValue(id, q, L, fl, db, done, planned, fits)
 	local v = R.Value(q, L, fl, db)
 	local X = R.X
 	if X.chainOwn or (X.chainSkip and X.chainSkip[id]) then return v end   -- experiment: no chain bonus
@@ -1325,13 +1394,8 @@ local function chainValue(id, q, L, fl, db, done)
 		end
 		return v
 	end
-	for _, f in ipairs(followups[id] or {}) do
-		local fq = NQ.Q[f]
-		if fq and not done[f] and R.Usable(fq) then
-			v = v + 0.5 * followXP(fq, L, db, done, 0)
-		end
-	end
-	return v
+	local rate, t0 = bestStretch(id, q, v, L, db, done, planned, fits)
+	return max(v, rate * t0)
 end
 
 -- value of finishing a quest already in the log: turn-in XP plus the kill XP still ahead (no pickup needed)
@@ -1351,22 +1415,18 @@ local function leftShare(id, q, logDone)
 end
 R.LeftShare = leftShare
 
--- value of finishing a quest already in the log: turn-in XP, the kill XP still ahead, and half the XP of the
--- follow-ups it opens (the same rule as for a new quest - only the pickup is already done)
-local function logValue(id, q, L, db, logDone, done)
+-- value of finishing a quest already in the log: turn-in XP, the kill XP still ahead, raised to the best chain
+-- stretch's rate over the time its stops still take (the same rule as for a new quest - only the pickup is done)
+local function logValue(id, q, L, db, logDone, done, planned, fits)
 	local xp = NQ.QuestXP(floor(L), q[F.QL] > 0 and q[F.QL] or floor(L), q[F.XP], db.restBonus)
 	local kills = 0
 	for _, k in ipairs(q[F.KILLS] or {}) do kills = kills + k[1] * NQ.MobXP(floor(L), k[2]) end
 	local v = xp + kills * leftShare(id, q, logDone)
 	local rp = not logDone and R.RepPlan(q, L)
 	if rp then v = v + rp.xp end   -- reputation still to farm: its kills' XP (same rule as a new quest)
-	for _, f in ipairs(followups[id] or {}) do
-		local fq = NQ.Q[f]
-		if fq and not (done and done[f]) and R.Usable(fq) then   -- (a follow-up already done opens nothing)
-			v = v + 0.5 * followXP(fq, L, db, done, 0)
-		end
-	end
-	return v
+	if R.X.chainOwn or not fits then return v end
+	local rate, t0 = bestStretch(id, q, v, L, db, done or {}, planned, fits, questStops(id, q, true, logDone, nil))
+	return max(v, rate * t0)
 end
 
 -- ------------------------------------------------------------------ dungeon priority
@@ -1791,6 +1851,8 @@ function R.PlanWindow(state, rules, region, opts)
 	if not followups then buildFollowups() end
 	local done = state.completed
 	local route, planned, nPlanned = {}, {}, 0
+	stopCache = {}
+	local fits = fitsFor(rules, region, skipped, state.log)   -- follow-ups a chain stretch may take
 	local lookahead = opts.lookahead or R.lookOver or db.lookahead or 200
 	local cap = NQ.LogCap()
 	-- opts.only = {[questID] = true}: the greedy adds only these quests (R.SlotIn: one looted quest into a seed plan)
@@ -1965,7 +2027,7 @@ function R.PlanWindow(state, rules, region, opts)
 					local first = stops[1] and stops[1][3]
 					local near = huge
 					if first then for _, a in ipairs(anchors) do near = min(near, NQ.Travel.Seconds(a, first)) end end
-					local v = inLog and logValue(id, q, L, db, state.logDone[id], done) or chainValue(id, q, Lnow, fl, db, done)
+					local v = inLog and logValue(id, q, L, db, state.logDone[id], done, planned, fits) or chainValue(id, q, Lnow, fl, db, done, planned, fits)
 					cand[#cand + 1] = { id, v / max(near + est, 30), inLog, first, v, est, near }
 				end
 			end
@@ -2179,7 +2241,7 @@ function R.PlanWindow(state, rules, region, opts)
 				planned[id] = was
 				if not okR then return nil end
 			end
-			local v = inLog and logValue(id, q, at, db, state.logDone[id], done) or chainValue(id, q, max(at, L), fl, db, done)
+			local v = inLog and logValue(id, q, at, db, state.logDone[id], done, planned, fits) or chainValue(id, q, max(at, L), fl, db, done, planned, fits)
 			if runAdded then v = v + NQ.DungeonRunXP(R.DungeonOf(q), at) end   -- the run's kill XP comes with it
 			-- shared kills: their XP is already counted with the other quest (the cost was cut the same way)
 			local work, saved = 0, 0
@@ -2422,6 +2484,8 @@ function R.AbandonList(state)
 	local keep = NQ.char.keepInLog or {}
 	local skipped = NQ.char.skipped or {}
 	local list = {}
+	if not followups then buildFollowups() end
+	local fits = fitsFor(R.Ladder()[1], nil, skipped, state.log)
 	for id in pairs(state.log) do
 		local q = Q[id]
 		if skipped[id] and not keep[id] and q and not R.DungeonOf(q) and not HasBit(q[F.FLAGS], FLAG.eliteTarget) then
@@ -2433,7 +2497,7 @@ function R.AbandonList(state)
 		if why == "value" and not keep[id] and Q[id] and not HasBit(Q[id][F.FLAGS], FLAG.eliteTarget) then   -- elite/group: kept like dungeons
 			local chain = NQ.DungeonChain[id] and true or false
 			list[#list + 1] = { id, chain and "dungeon" or "", chain and 1 or 0,
-				logValue(id, Q[id], state.level, db, state.logDone[id], state.completed) }
+				logValue(id, Q[id], state.level, db, state.logDone[id], state.completed, nil, fits) }
 		end
 	end
 	table.sort(list, function(a, b)
@@ -2553,6 +2617,15 @@ local function scoreAt(c, state, T)
 		-- experiment: the plan's own pace carries on past its end (when better than grinding)
 		if R.X.tailOwn and e[1] > 0 then g = max(g, R.X.tailOwn * e[2] / e[1] * (T - e[1])) end
 		x = x + g
+	end
+	return x
+end
+
+local function scoreCurve(c, state)
+	local T = R.SCORE_HOURS * 3600
+	local x = scoreAt(c, state, T)
+	if R.X.smooth then   -- experiment: the mean of three horizons, each scaled to T
+		x = (x + scoreAt(c, state, T / 2) * 2 + scoreAt(c, state, T * 2) / 2) / 3
 	end
 	return x
 end
@@ -2944,6 +3017,186 @@ function R.Improve(route, state, rules, region)
 	return best
 end
 
+-- ------------------------------------------------------------------ hindsight
+-- The greedy scores a quest by what it sees ahead (a chain stretch it may never finish); with the whole plan in hand
+-- this pass looks back. From the last quest the score sees (R.SCORE_HOURS) back to the first, each one is taken out
+-- with the planned quests that need it, and that is kept when the plan then projects more XP (R.Score, the levels
+-- played again). Then the best chain starts the plan leaves out are tried with their stretch (PlanWindow inserts them
+-- by its rules) and kept on the same test. The player's level settings hold throughout: a change is kept only when
+-- no quest or run still in the plan falls out of its level window (where it fitted before) and every pickup is still
+-- offered where it is (R.RouteOk). Quests in the log and dungeon quests stay. On by default (R.X.hindsight).
+R.HS = { dropped = 0, pulled = 0, plans = 0, gain = 0 }
+R.HINDSIGHT_PULL = 3   -- chain starts tried per plan
+
+local function questSet(route)
+	local s = {}
+	for _, st in ipairs(route) do if st[1] ~= "dungeon" then s[st[2]] = true end end
+	return s
+end
+
+-- the plan played forward (R.Play): the level at each quest's first stop and at each run, the time each quest starts
+local function levelsAt(route, state)
+	local c = R.Play(route, state, R.runQuests)
+	local at, runAt, t0 = {}, {}, {}
+	for i, st in ipairs(route) do
+		local lv = i > 1 and c[i - 1][3] or state.level
+		if st[1] == "dungeon" then runAt[st[2]] = runAt[st[2]] or lv
+		elseif not at[st[2]] then at[st[2]] = lv; t0[st[2]] = i > 1 and c[i - 1][1] or 0 end
+	end
+	return { at = at, runAt = runAt, t0 = t0, curve = c }
+end
+
+-- no quest or run that fitted its level window under the rules (in base) falls out of it (in nw)
+local function levelsHold(base, nw, state, rules)
+	local function under(lv, b, need) return b >= need and lv < need end
+	for id, lv in pairs(nw.at) do
+		local q, b = NQ.Q[id], base.at[id]
+		if q and b and not state.log[id] and not R.DungeonOf(q) then
+			local lo, hi = R.Window(q, rules)
+			if lo then
+				local need = max(lo - 0.05, q[F.RL] or 1)
+				if under(lv, b, need) then return false end
+				if lv > hi and b <= hi then return false end
+			elseif under(lv, b, q[F.RL] or 1) then return false end
+		end
+	end
+	for did, lv in pairs(nw.runAt) do
+		local b = base.runAt[did]
+		if b then
+			for _, qid in ipairs((R.runQuests and R.runQuests[did]) or {}) do
+				local q = NQ.Q[qid]
+				if q then
+					local _, hi, _, runLo = R.Window(q, rules)
+					if runLo and under(lv, b, runLo - 0.05) then return false end
+					if hi and lv > hi and b <= hi then return false end
+				end
+			end
+		end
+	end
+	return true
+end
+
+function R.Hindsight(route, state, rules, region)
+	if #route == 0 then return route end
+	if not followups then buildFollowups() end
+	local db, Q = NQ.db, NQ.Q
+	local done, log = state.completed, state.log
+	local skipped = state.skipped or NQ.char.skipped or {}
+	local function ok(r) return R.RouteOk(r, done, log, questSet(r), state.level, state.logDone) end
+	if not ok(route) then dbg("hindsight: skipped (the plan does not pass its own checks)"); return route end
+	local inRun = {}
+	for _, ids in pairs(R.runQuests or {}) do for _, id in ipairs(ids) do inRun[id] = true end end
+	local base = levelsAt(route, state)
+	local bestS = scoreCurve(base.curve, state)
+	local s0, nDrop, nPull = bestS, 0, 0
+	local T = R.SCORE_HOURS * 3600
+	local function fixed(id) return log[id] or inRun[id] or not Q[id] or R.DungeonOf(Q[id]) end
+
+	-- 1. drop: from the last quest the score sees back to the first
+	local order, seen = {}, {}
+	for i = #route, 1, -1 do
+		local id = route[i][2]
+		if route[i][1] ~= "dungeon" and not seen[id] then
+			seen[id] = true
+			if (base.t0[id] or huge) < T and not fixed(id) then order[#order + 1] = id end
+		end
+	end
+	for _, id in ipairs(order) do
+		tick()
+		local set = questSet(route)
+		if set[id] then
+			-- the quest and the planned quests that need it (follow-ups with no other way in)
+			local drop, more = { [id] = true }, true
+			while more do
+				more = false
+				for x in pairs(set) do
+					if not drop[x] and not log[x] then
+						local q = Q[x]
+						local lost = false
+						for _, p in ipairs(q[F.PREALL] or {}) do if drop[p] and not done[p] then lost = true end end
+						local py = q[F.PREANY]
+						if not lost and py and #py > 0 then
+							local any, hit = false, false
+							for _, p in ipairs(py) do
+								if done[p] or (set[p] and not drop[p]) then any = true end
+								if drop[p] then hit = true end
+							end
+							lost = hit and not any
+						end
+						if lost then drop[x] = true; more = true end
+					end
+				end
+			end
+			local bad = false
+			for x in pairs(drop) do if fixed(x) then bad = true end end
+			if not bad then
+				local r2 = {}
+				for _, st in ipairs(route) do if st[1] == "dungeon" or not drop[st[2]] then r2[#r2 + 1] = st end end
+				r2 = R.Reglue(r2, log)
+				local nw = levelsAt(r2, state)
+				local sc = scoreCurve(nw.curve, state)
+				if sc > bestS + 1e-6 and levelsHold(base, nw, state, rules) and ok(r2) then
+					for _ in pairs(drop) do nDrop = nDrop + 1 end
+					route, base, bestS = r2, nw, sc
+				end
+			end
+		end
+	end
+
+	-- 2. pull in: chain starts the plan leaves out whose stretch (with its follow-ups) pays, best rate first
+	local set = questSet(route)
+	local fits = fitsFor(rules, region, skipped, log)
+	local top = state.level
+	for _, lv in pairs(base.at) do top = max(top, lv) end
+	local cands = {}
+	stopCache = {}
+	for id, q in pairs(Q) do
+		if followups[id] and not set[id] and not done[id] and not skipped[id] and not log[id] then
+			tick()
+			if fits(id, q, state.level) or fits(id, q, top) then
+				local lo = R.Window(q, rules)
+				local Lq = min(top, max(state.level, lo or state.level, q[F.RL] or 1))
+				local own = R.Value(q, Lq, nil, db)
+				local rate, _, path = bestStretch(id, q, own, Lq, db, done, set, fits)
+				if path and rate >= (db.minVsGrind or 35) / 100 * R.GrindRate(Lq) then
+					cands[#cands + 1] = { rate, id, path }
+				end
+			end
+		end
+	end
+	table.sort(cands, function(a, b) if a[1] ~= b[1] then return a[1] > b[1] end return a[2] < b[2] end)
+	local keep = { R.dropped, R.runQuests, R.blocked }
+	local sp = {}
+	for _, ids in pairs(R.runQuests or {}) do for _, id in ipairs(ids) do sp[id] = true end end
+	for k = 1, min(#cands, R.HINDSIGHT_PULL) do
+		local c = cands[k]
+		local only = { [c[2]] = true }
+		for _, f in ipairs(c[3]) do only[f] = true end
+		local r = R.PlanWindow(state, rules, region, { seed = route, only = only, trustSeed = true, keepDungeons = true,
+			noDungeons = true, seedPlanned = sp, lookahead = huge })
+		R.runQuests = keep[2]
+		local got = questSet(r)
+		if got[c[2]] then
+			local lost = false
+			for id in pairs(questSet(route)) do if not got[id] then lost = true; break end end
+			if not lost then
+				local nw = levelsAt(r, state)
+				local sc = scoreCurve(nw.curve, state)
+				if sc > bestS + 1e-6 and levelsHold(base, nw, state, rules) and ok(r) then
+					route, base, bestS, nPull = r, nw, sc, nPull + 1
+					keep[1], keep[3] = R.dropped, R.blocked
+				end
+			end
+		end
+	end
+	R.dropped, R.runQuests, R.blocked = keep[1], keep[2], keep[3]
+	local H = R.HS
+	H.plans, H.dropped, H.pulled, H.gain = H.plans + 1, H.dropped + nDrop, H.pulled + nPull, H.gain + (bestS - s0)
+	dbg("hindsight: %d quests dropped, %d chain starts pulled in: %.0f -> %.0f XP projected in %d h (%+.2f%%)",
+		nDrop, nPull, s0, bestS, R.SCORE_HOURS, 100 * (bestS - s0) / max(s0, 1))
+	return route
+end
+
 -- the fallback (R.X.fallback): bars tried in turn (% of grinding's XP a minute, as db.minVsGrind, never above it): the
 -- best quests left first, anything that gives XP last. FALLBACK_BAR: the one bar when FALLBACK_STEPS is nil.
 R.FALLBACK_STEPS = { 40, 20, 0 }
@@ -3030,6 +3283,7 @@ function R.Plan(state)
 				route = R.Variants(route, state, rules, region or nil, prev)
 				if (R.LNS.iters or 0) > 0 then route = R.Improve(route, state, rules, region or nil) end
 				if R.X.extend and R.X.fallback then route = R.ExtendPlan(route, state, ladder, region or nil) end
+				if R.X.hindsight then route = R.Hindsight(route, state, rules, region or nil) end
 			end
 			if #route > 0 then
 				R.lastRoute = route   -- the stops behind the steps (tests check the shared-kill pairs on it)
