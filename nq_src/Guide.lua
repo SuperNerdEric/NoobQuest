@@ -166,6 +166,21 @@ function G.Target(s)
 	return name, s[21] == 1
 end
 
+-- an objective step's item other quests in the log want too (NQ.Router.ItemNeed): the whole amount to collect, so
+-- the first turn-in does not leave the others short. "Chunk of Boar Meat: 8/16 (8 also for Stocking Jetsteam)"
+function G.SharedText(id, q, name)
+	local item, n = NQ.Router.ObjItem(q, name)
+	if not item then return nil end
+	local _, list = NQ.Router.ItemNeed(id, item, n)
+	if not list then return nil end
+	local total, others = 0, {}
+	for _, e in ipairs(list) do
+		total = total + e[2]
+		if e[1] ~= id then others[#others + 1] = e[2] .. " for " .. questLink(e[1]) end
+	end
+	return name .. ": " .. math.min(NQ.ItemCount(item), total) .. "/" .. total .. " (" .. table.concat(others, ", ") .. " too)"
+end
+
 function G.Describe(s)
 	local t, id = s[1], s[2]
 	if t == STEP.ACCEPT then
@@ -192,6 +207,8 @@ function G.Describe(s)
 		local text = q and q[F.TEXT] or ""
 		local _, _, o = NQ.ObjProgress(id, s[15])
 		if o then text = o.text end   -- the client's own line, e.g. "Mottled Boar slain: 3/10"
+		local shared = q and G.SharedText(id, q, s[15])
+		if shared then text = shared end
 		local hint   -- [18] of the objective's point: a short where-to hint (the Wowhead review: "upstairs in the inn")
 		for _, op in ipairs(q and q[F.OBJ] or {}) do
 			if op[12] == s[15] and type(op[18]) == "string" and op[18] ~= "" then hint = op[18]; break end
@@ -209,8 +226,14 @@ function G.Describe(s)
 	elseif t == STEP.HEARTH then return "Use your Hearthstone to |cff00ff00" .. tostring(s[10] ~= "" and s[10] or "your bind point") .. "|r"
 	elseif t == STEP.BUY then
 		local n, item = s[13] or 1, (s[14] and s[14] ~= "") and s[14] or "the quest item"
-		return "Buy " .. (n > 1 and (n .. " x ") or "") .. "|cffffff00" .. item .. "|r" .. ((s[10] and s[10] ~= "") and (" " .. s[10]) or "")
-			.. " (for " .. questLink(id) .. ")"
+		local _, list = NQ.Router.ItemNeed(id, s[12], n)
+		local total, others = n, {}   -- other quests in the log want it too: buy for all of them
+		for _, e in ipairs(list or {}) do
+			if e[1] ~= id then total = total + e[2]; others[#others + 1] = e[2] .. " for " .. questLink(e[1]) end
+		end
+		return "Buy " .. (total > 1 and (total .. " x ") or "") .. "|cffffff00" .. item .. "|r" .. ((s[10] and s[10] ~= "") and (" " .. s[10]) or "")
+			.. " (" .. (#others > 0 and (n .. " for ") or "for ") .. questLink(id)
+			.. (#others > 0 and (", " .. table.concat(others, ", ")) or "") .. ")"
 	elseif t == STEP.DUNGEON then
 		local names = {}
 		for _, qid in ipairs(type(s[12]) == "table" and s[12] or {}) do names[#names + 1] = questLink(qid) end
@@ -245,7 +268,12 @@ local function satisfied(s)
 			end
 			return false
 		end
-		return (NQ.ObjProgress(id, s[15])) and true or false   -- this objective done, others may remain
+		local fin = NQ.ObjProgress(id, s[15])   -- this objective done, others may remain
+		if fin then   -- an item other quests in the log want too: done once the bags hold its share (Router.ItemNeed)
+			local sf = NQ.Router.SharedObj(id, NQ.Q[id], s[15])
+			if sf ~= nil then return sf end
+		end
+		return fin and true or false
 	end
 	if t == STEP.TURNIN then return st.completed[id] or NQ.char.skipped[id] end
 	if t == STEP.GO then   -- reached, or nothing left to walk in for
@@ -265,7 +293,8 @@ local function satisfied(s)
 		return true
 	end
 	if t == STEP.BUY then   -- (the route may buy before the accept: not being in the log yet is no reason to skip it)
-		return st.completed[id] or st.logDone[id] or NQ.char.skipped[id] or NQ.HaveItem(s[12], s[13] or 1)
+		return st.completed[id] or st.logDone[id] or NQ.char.skipped[id]
+			or NQ.HaveItem(s[12], (NQ.Router.ItemNeed(id, s[12], s[13] or 1)))   -- (other quests wanting it take theirs first)
 	end
 	if t == STEP.FP then return NQ.char.knownTaxi[id] end
 	if t == STEP.SETHEARTH then return NQ.db.setHearth == false or (id and id > 0 and NQ.char.bindInn == id) or st.bindName == s[10] end
