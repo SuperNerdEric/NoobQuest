@@ -2,8 +2,8 @@
 
     python tools/make_media.py [out_root]   (default: vendor/Nav)
 
-Every image is drawn from shapes (8x supersampled, then reduced): here, and the Flight icon's winged boot in
-tools/flight_art.py. So the addon ships no art copied from another addon. Map pins are gold and bronze, with a
+Every image is drawn from shapes (8x supersampled, then reduced): here, the Flight icon's winged boot in
+tools/flight_art.py and the Loot icon's sack in tools/loot_art.py. So the addon ships no art copied from another addon. Map pins are gold and bronze, with a
 market stall, a zeppelin, a white route dot and two dark gold-framed icons; the arrow is a notched yellow arrowhead and its centre wears an objective icon (white, gold and black: what
 you do where it leads), not ShortestPathForever's notched rings or the client's arrow. Glyphs use DejaVu Serif Bold
 and Sans Bold (free licences, bundled with matplotlib). Output: uncompressed 32-bit TGA, the sizes the Lua code expects.
@@ -11,6 +11,7 @@ and Sans Bold (free licences, bundled with matplotlib). Output: uncompressed 32-
 import math, os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import flight_art
+import loot_art
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SS = 8   # supersampling
@@ -419,17 +420,10 @@ def kill():
 
 
 def loot():
-    """A tied sack: white bag, gold cord."""
+    """A tied sack after the game's loot-cursor bag, in our gold (tools/loot_art.py draws it)."""
     im = badge_base()
-    d = ImageDraw.Draw(im)
-    for g, col in ((1.6, BLACK), (0, WHITE)):
-        d.ellipse(S(19 - g, 25 - g, 45 + g, 49 + g), fill=col)
-        poly(d, [(26 - g, 17 - g), (38 + g, 17 - g), (35 + g, 27), (29 - g, 27)], col)
-    shade = canvas(64)
-    ImageDraw.Draw(shade).ellipse(S(19, 25, 45, 49), fill=SHADE)
-    masked(im, shade, lambda md, w, h: md.rectangle((w // 2 + 4 * SS, 0, w, h), fill=255))
-    d.rectangle(S(26.5, 25, 37.5, 28.5), fill=BLACK)
-    d.rectangle(S(27.5, 25.8, 36.5, 27.7), fill=GOLD['mid'])
+    k, cx, cy = 1.5, 15.5, 16.0   # the bag's 32 px frame, scaled up about its middle (cx, cy) onto the badge's centre
+    im.alpha_composite(loot_art.sack(64 * SS, k * SS, (32 - k * cx) * SS, (32 - k * cy) * SS, GOLD, BLACK, WHITE))
     return finish(im, 64)
 
 
