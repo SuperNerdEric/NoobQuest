@@ -252,7 +252,8 @@ USED_COUNTS = set()   # (quest id, key) the build used: a table key a built ques
 # objective) -> what is wrong with the QuestieDB data, from reading every quest against its Wowhead page
 # (notes/kill_review_findings.md, notes/quest_data_fixes/README.md).
 #   exclude: droppers that are not how anyone gets the item (another zone or continent, a dungeon boss)
-#   mobs:    the real droppers when QuestieDB lists none of them
+#   mobs:    the real droppers when QuestieDB lists none of them; for kill credit, the credited NPCs the route goes to
+#            (the others still give credit in game)
 #   talk:    the "monster" is a friendly NPC you talk to, watch or use an item on: no kills, no fight
 #   gather:  the item is picked up from the ground; its monsters still count for danger but are not farmed
 #   level [lo, hi], rate: the monsters' level, the drop rate %
@@ -519,8 +520,14 @@ def objectives(q, fac, qid=None):
             if o and o[0] and not dropped(o[0] if not isinstance(o[0], list) else o[0][0]):
                 ids = o[0] if isinstance(o[0], list) else [o[0]]
                 nm = next((x for x in o[1:] if isinstance(x, str)), None) or (qdb.N.get(str(ids[0])) or {}).get('name')
-                # every credited NPC: the seventh injured druid of The Wounds of Betrayal, Pyrewood's last councilmen
-                add('killcredit', ids[0], nm, cnt_of('killcredit', ids[0], nm), [mobinfo(i) for i in ids], [])
+                # every credited NPC: the seventh injured druid of The Wounds of Betrayal, Pyrewood's last councilmen.
+                # Hand fix "mobs": only the credited NPCs the route goes to; the others still give credit in game
+                # (Discipline: the Deathguards around Brill, not the ones in Deathknell or out west)
+                go = (fx.get(str(ids[0])) or {}).get('mobs') or ids
+                stray = [i for i in go if i not in ids]
+                if stray:
+                    sys.exit(f'quest_objective_fixes.json {qid}/{ids[0]}: {stray} give no credit for this objective')
+                add('killcredit', ids[0], nm, cnt_of('killcredit', ids[0], nm), [mobinfo(i) for i in go], [])
     for o in objs:
         # "*" (every kill/item objective) and the objective's own id both apply; the objective's own keys win
         f = dict((fx.get('*') or {}) if o['kind'] in ('kill', 'killcredit', 'item') else {}, **(fx.get(str(o.get('id'))) or {}))
