@@ -58,7 +58,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: g-${{ matrix.vi }}-${{ matrix.race }}${{ matrix.dungeons && '_D' || '' }}
-          path: summary.json
+          path: |
+            summary.json
+            data/route_*_v${{ matrix.vi }}.json
           retention-days: 7
 
   report:
