@@ -1,0 +1,1261 @@
+{
+ "_doc": "Hand-checked fixes to QuestieDB quest objectives, from reading every quest against its Wowhead Forever page (notes/kill_review_findings.md). quest id -> objective id (\"*\" = every kill/item objective) -> exclude: [npc ids] droppers nobody gets it from (other zone/continent, dungeon boss); mobs: [npc ids] the real droppers; talk: friendly NPC you talk to / watch / use an item on (no kills, no fight); gather: picked up from the ground (monsters still count for danger, not farmed); count; level [lo, hi]; rate (drop %). \"why\" says what was wrong.",
+ "771": {
+  "why": "Well Stone listed only from Razorlash (Maraudon boss L48); it is picked up at the Mulgore wells",
+  "4808": {
+   "exclude": [
+    12258
+   ]
+  }
+ },
+ "8505": {
+  "why": "Purple Lotus listed from Razorlash (Maraudon boss); it is an herb",
+  "8831": {
+   "exclude": [
+    12258
+   ]
+  }
+ },
+ "8506": {
+  "why": "Purple Lotus listed from Razorlash (Maraudon boss); it is an herb",
+  "8831": {
+   "exclude": [
+    12258
+   ]
+  }
+ },
+ "8582": {
+  "why": "Purple Lotus listed from Razorlash (Maraudon boss); it is an herb",
+  "8831": {
+   "exclude": [
+    12258
+   ]
+  }
+ },
+ "8583": {
+  "why": "Purple Lotus listed from Razorlash (Maraudon boss); it is an herb",
+  "8831": {
+   "exclude": [
+    12258
+   ]
+  }
+ },
+ "92": {
+  "why": "Crisp Spider Meat listed from Forest Lurkers in Loch Modan; Redridge tarantulas drop it",
+  "1081": {
+   "mobs": [
+    442,
+    505,
+    271898
+   ]
+  }
+ },
+ "90": {
+  "why": "Lean Wolf Flank listed from Ghostpaw Runners in Ashenvale; the Duskwood wolves drop it",
+  "1015": {
+   "exclude": [
+    3823
+   ]
+  }
+ },
+ "93": {
+  "why": "Gooey Spider Leg listed from Hillsbrad and Ashenvale spiders; any Duskwood spider drops it",
+  "2251": {
+   "exclude": [
+    2350,
+    3819
+   ]
+  }
+ },
+ "38": {
+  "why": "Murloc Eye listed from Darkshore Greymist murlocs; the Westfall murlocs drop it",
+  "730": {
+   "mobs": [
+    456,
+    513,
+    126,
+    515,
+    458,
+    171,
+    127,
+    517
+   ]
+  }
+ },
+ "92110": {
+  "why": "Murloc Eye listed from Darkshore Greymist murlocs; the Westfall murlocs drop it",
+  "730": {
+   "mobs": [
+    456,
+    513,
+    126,
+    515,
+    458,
+    171,
+    127,
+    517
+   ]
+  }
+ },
+ "418": {
+  "why": "Boar Intestines from Westfall Young Goretusks and Bear Meat from Darkshore Thistle Bears; Loch Modan has its own",
+  "3172": {
+   "exclude": [
+    454
+   ]
+  },
+  "3173": {
+   "exclude": [
+    2163,
+    2164
+   ]
+  }
+ },
+ "555": {
+  "why": "Turtle Meat listed from Thousand Needles Sparkleshells; Hillsbrad Snapjaws drop it",
+  "3712": {
+   "exclude": [
+    4142,
+    4144
+   ]
+  }
+ },
+ "7321": {
+  "why": "Turtle Meat listed from Thousand Needles Sparkleshells; Hillsbrad Snapjaws drop it",
+  "3712": {
+   "exclude": [
+    4142,
+    4144
+   ]
+  }
+ },
+ "621": {
+  "why": "Zanzil's Mixture listed only from Yenniku (one captive troll); the Zanzil trolls and naga carry it",
+  "4016": {
+   "mobs": [
+    1488,
+    1489,
+    1490,
+    1491
+   ]
+  }
+ },
+ "703": {
+  "why": "Buzzard Wing listed from Arathi and Desolace birds; Wowhead pins the Badlands buzzards",
+  "3404": {
+   "mobs": [
+    2829,
+    2830,
+    2831
+   ]
+  }
+ },
+ "881": {
+  "why": "Echeyakee is a level 16 cat; QuestieDB says level 16-60",
+  "5100": {
+   "level": [
+    16,
+    16
+   ]
+  }
+ },
+ "969": {
+  "why": "Frostmaul Shards are gathered in the canyon (175324); the giants only sometimes carry them",
+  "12334": {
+   "gather": true
+  }
+ },
+ "1485": {
+  "why": "Vile Familiar Head: 4.8% is diluted by non-warlocks, warlocks get it about 60% of the time",
+  "6487": {
+   "rate": 60
+  }
+ },
+ "7842": {
+  "why": "Long Elegant Feather listed from Hillsbrad gryphons; Wowhead pins Hinterlands birds",
+  "4589": {
+   "mobs": [
+    2657,
+    2658,
+    2659,
+    2651
+   ]
+  }
+ },
+ "8256": {
+  "why": "Ichor of Undeath listed from Stranglethorn zombies; Wowhead pins the Azshara Highborne undead",
+  "7972": {
+   "mobs": [
+    6116,
+    6117,
+    7864
+   ]
+  }
+ },
+ "8410": {
+  "why": "Elemental Air listed only from The Windreaver (rare elite L60); any air elemental drops it",
+  "7069": {
+   "exclude": [
+    14454
+   ]
+  }
+ },
+ "8411": {
+  "why": "Elemental Air listed only from The Windreaver (rare elite L60); any air elemental drops it",
+  "7069": {
+   "exclude": [
+    14454
+   ]
+  }
+ },
+ "91569": {
+  "why": "Mana-Siphoning Wand listed from two friendly L20 vendors; Wowhead: Blood Elf Arcanists in Azshara",
+  "246680": {
+   "mobs": [
+    246920
+   ]
+  }
+ },
+ "91920": {
+  "why": "Murloc Eye for Silverpine: the Vile Fin murlocs there, not Darkshore/Westfall",
+  "730": {
+   "mobs": [
+    1767,
+    1768,
+    1908,
+    1909,
+    1957,
+    1958
+   ]
+  }
+ },
+ "92553": {
+  "why": "Zephras Isle quest: the island hippogryphs lay the eggs and its Galestriders give the meat, not L11-13 mobs elsewhere",
+  "6889": {
+   "mobs": [
+    251291,
+    251284
+   ]
+  },
+  "5469": {
+   "mobs": [
+    251661
+   ]
+  }
+ },
+ "94466": {
+  "why": "Fire Tar for the Alliance (Loch Modan): Stonesplinter Seers and Tunnel Rat Geomancers, not Barrens Razormane",
+  "5026": {
+   "mobs": [
+    1166,
+    1174
+   ]
+  }
+ },
+ "812": {
+  "why": "Kor'ghan hands over the antidote (friendly NPC, not a fight)",
+  "4904": {
+   "talk": true
+  }
+ },
+ "1654": {
+  "why": "Bailor Stonehand and Thundris Windweaver hand the items over (friendly NPC, not a fight)",
+  "6993": {
+   "talk": true
+  },
+  "7083": {
+   "talk": true
+  }
+ },
+ "1858": {
+  "why": "Gamon is pickpocketed, not killed (friendly NPC, not a fight)",
+  "7208": {
+   "talk": true
+  }
+ },
+ "3449": {
+  "why": "Xiggs Fuselighter hands out the flare gun (friendly NPC, not a fight)",
+  "10444": {
+   "talk": true
+  }
+ },
+ "3909": {
+  "why": "Gregan Brewspewer brews the elixir (friendly NPC, not a fight)",
+  "11243": {
+   "talk": true
+  }
+ },
+ "3912": {
+  "why": "Gregan Brewspewer brews the elixir (friendly NPC, not a fight)",
+  "11243": {
+   "talk": true
+  }
+ },
+ "4022": {
+  "why": "Cyrus Therepentous is shown the molt (friendly NPC, not a fight)",
+  "9459": {
+   "talk": true
+  }
+ },
+ "4784": {
+  "why": "Xizk Goodstitch hands over the thread (friendly NPC, not a fight)",
+  "12293": {
+   "talk": true
+  }
+ },
+ "5386": {
+  "why": "Jinar'Zillen trades the fish (friendly NPC, not a fight)",
+  "13546": {
+   "talk": true
+  }
+ },
+ "6571": {
+  "why": "Pixel trades the saw blades (friendly NPC, not a fight)",
+  "16742": {
+   "talk": true
+  }
+ },
+ "92643": {
+  "why": "kill credit and a dead cultist you search (friendly NPC, not a fight)",
+  "*": {
+   "talk": true
+  }
+ },
+ "92693": {
+  "why": "Aamelia Windfield is talked to (Ferauu stays a fight) (friendly NPC, not a fight)",
+  "252800": {
+   "talk": true
+  }
+ },
+ "92947": {
+  "why": "Hyusaa Quickbreeze is reported to (friendly NPC, not a fight)",
+  "253576": {
+   "talk": true
+  }
+ },
+ "93404": {
+  "why": "Woodwyrd is put out with the vial (friendly NPC, not a fight)",
+  "254674": {
+   "talk": true
+  }
+ },
+ "93737": {
+  "why": "Riaani Nightwind is talked to (friendly NPC, not a fight)",
+  "256083": {
+   "talk": true
+  }
+ },
+ "94748": {
+  "why": "the Rog'mar Scouts are rescued (friendly NPC, not a fight)",
+  "257450": {
+   "talk": true
+  }
+ },
+ "99411": {
+  "why": "Kyle is fed (friendly NPC, not a fight)",
+  "277154": {
+   "talk": true
+  }
+ },
+ "99134": {
+  "why": "friendly Deathguards are slapped into shape (friendly NPC, not a fight)",
+  "*": {
+   "talk": true,
+   "count": 5
+  }
+ },
+ "2278": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "2460": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "2744": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "2755": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "2765": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "2784": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "2801": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "2843": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "2954": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "2992": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "3141": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "3321": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "3377": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "3441": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "3453": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "3625": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "3702": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "4185": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "4224": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "4786": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "4964": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "4975": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "5126": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "5163": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "5211": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "5621": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "5624": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "5625": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "5648": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "5650": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "5727": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "5742": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "5721": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "5929": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "5930": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "6627": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "6628": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "6981": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "8286": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "8304": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99141": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "91209": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "91208": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "91294": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "91770": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "92064": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "92514": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "92595": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "92596": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "92640": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "92708": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "92709": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "92679": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "92434": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "93065": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "93159": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "93461": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "92849": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "93739": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "93963": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "93836": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "93926": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "94369": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "94568": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "94414": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "94481": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "95034": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "95125": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "95321": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "95432": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "95511": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96082": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96204": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96241": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96392": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96626": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96629": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96634": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96646": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96655": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96658": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96661": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97018": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97074": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97170": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96982": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96989": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96994": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96996": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "96997": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97017": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97045": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97046": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97171": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97188": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97194": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97200": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97203": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97204": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97205": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "97446": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "98067": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "98166": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "98319": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99201": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99202": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99203": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99204": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99205": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99206": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99207": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99208": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99209": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99210": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99211": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99212": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99213": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99214": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99215": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99216": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99217": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99218": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "99326": {
+  "why": "talk to / watch / inspect friendly NPCs (or a kill-credit dummy), not a fight",
+  "*": {
+   "talk": true
+  }
+ },
+ "91772": {
+  "why": "objective count is 6 (Wowhead)",
+  "563442": {
+   "count": 6
+  }
+ },
+ "2118": {
+  "why": "objective count is 1 (Wowhead)",
+  "2164": {
+   "count": 1
+  }
+ },
+ "3520": {
+  "why": "objective count is 3 (Wowhead)",
+  "8612": {
+   "count": 3
+  }
+ },
+ "5581": {
+  "why": "objective count is 6 (Wowhead)",
+  "11937": {
+   "count": 6
+  }
+ },
+ "7029": {
+  "why": "objective count is 8 (Wowhead)",
+  "13696": {
+   "count": 8
+  }
+ },
+ "7041": {
+  "why": "objective count is 8 (Wowhead)",
+  "13696": {
+   "count": 8
+  }
+ },
+ "99108": {
+  "why": "objective count is 3 (Wowhead)",
+  "10721": {
+   "count": 3
+  }
+ },
+ "95163": {
+  "why": "objective count is 10 (Wowhead)",
+  "*": {
+   "count": 10
+  }
+ },
+ "6061": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "6062": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "6063": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "6064": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "6082": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "6083": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "6084": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "6085": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "6087": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "6088": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "6101": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "6102": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "94013": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "94792": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "94863": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "94864": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "94978": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ },
+ "94979": {
+  "why": "objective count is 1 (Wowhead)",
+  "*": {
+   "count": 1
+  }
+ }
+}
