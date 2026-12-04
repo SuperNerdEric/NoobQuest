@@ -22,7 +22,7 @@ G.steps = {}          -- upcoming steps (index 1 = current)
 G.planLevel = nil     -- live plan: projected level at the start of the current step (drift check)
 G.replanWhy = nil     -- why a background re-plan runs while the current steps stay shown (the window's top line)
 G.skipAbandon = {}    -- quests skipped while in the log whose slot the route needs: shown as an Abandon step first
-local checkDrift
+local checkDrift, restoreLive
 local lastNav
 
 local function questName(id)
@@ -658,6 +658,10 @@ function G.Refresh()
 	-- nothing completed): a level-48 character then "fit" the start of the guide route (Dwarven Outfitters) and kept
 	-- it. Nothing is planned or shown until G.Start, after the state is read.
 	if not G.started then return end
+	if G.restorePending and NQ.state.pos then
+		G.restorePending = false
+		if restoreLive() then NQ.Print(string.format("route restored: %d steps (nothing changed since you left)", #G.steps)) end
+	end
 	if dropUnoffered(G.steps) and G.mode == "live" then G.steps = {} end
 	local gone = checkVia()
 	if gone then
@@ -1022,7 +1026,41 @@ function G.UseCached()
 	G.mode = "cached"; lastNav = nil; G.Refresh()
 end
 
-function G.Start() G.started = true; G.Refresh() end
+-- The live plan survives /reload and logging off: G.SaveLive (at PLAYER_LOGOUT) keeps it in NoobQuestCharDB.liveRoute
+-- with the level, position and build it was saved at. Back in the world it is shown again instead of planning afresh
+-- when nothing has moved on: the same level with XP within KEEP_XP of a level, within KEEP_YARDS of where you were,
+-- and the same build of the addon (NQ.BuildKey: version and data fingerprint). Otherwise the usual re-plan.
+local KEEP_XP, KEEP_YARDS = 0.05, 50
+G.restorePending = false   -- a saved plan waits for the first position after login to be checked
+
+function G.SaveLive()
+	local c = NQ.char
+	if G.restorePending then return end   -- logged out before it was checked: keep it for next time
+	c.liveRoute = nil
+	local pos, key = NQ.state.pos, NQ.BuildKey()
+	-- a re-plan under way means the shown steps no longer hold: nothing to keep
+	if not G.started or G.mode ~= "live" or #G.steps == 0 or NQ.Router.Busy() or not pos or not key then return end
+	c.liveRoute = { build = key, level = NQ.state.level, pos = { pos[1], pos[2], pos[3] },
+		steps = G.steps, planLevel = G.planLevel, rung = G.rung }
+end
+
+-- the saved plan, if it still holds -> true (shown as the live plan)
+function restoreLive()
+	local saved = NQ.char.liveRoute
+	NQ.char.liveRoute = nil
+	if type(saved) ~= "table" or type(saved.steps) ~= "table" or #saved.steps == 0 then return false end
+	local key, lv, pos, p = NQ.BuildKey(), NQ.state.level, NQ.state.pos, saved.pos
+	if not key or saved.build ~= key then return false end
+	if type(saved.level) ~= "number" or floor(lv) ~= floor(saved.level) or abs(lv - saved.level) > KEEP_XP then return false end
+	if type(p) ~= "table" or pos[1] ~= p[1] or (pos[2] - p[2]) ^ 2 + (pos[3] - p[3]) ^ 2 > KEEP_YARDS * KEEP_YARDS then return false end
+	G.mode, G.steps, G.planLevel, G.rung, G.driftSince, lastNav = "live", saved.steps, saved.planLevel, saved.rung, nil, nil
+	return true
+end
+
+function G.Start()
+	if not G.started then G.restorePending = NQ.char.liveRoute ~= nil end
+	G.started = true; G.Refresh()
+end
 function G.OnQuest(kind) G.Refresh() end   -- (a drifting level re-plans from G.Refresh: checkDrift)
 function G.OnLevel() G.Refresh() end
 function G.OnMove() G.Refresh() end

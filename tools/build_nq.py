@@ -5,6 +5,7 @@
   - Lua sources from nq_src/, Nav/ (embedded ShortestPathForever, SavedVariables renamed), Bindings.xml
 Runs the API audit on every non-Nav Lua file (allowlist below); the build fails on unknown calls.
 """
+import hashlib
 import math, glob, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import qdb
@@ -792,13 +793,19 @@ def main():
     nwalks = write_walks()
     srcs = sorted(glob.glob(os.path.join(SRC, '*.lua')))
     for f in srcs: shutil.copy(f, os.path.join(OUT, os.path.basename(f)))
+    # build stamp: a fingerprint of the code and data the game loads. A saved live route (Guide.lua G.SaveLive) is only
+    # reused by the same build, so a local rebuild between releases (same VERSION) does not bring back a stale plan
+    h = hashlib.sha1()
+    for f in sorted(glob.glob(os.path.join(OUT, '*.lua')) + glob.glob(os.path.join(OUT, 'Data', '*.lua'))):
+        h.update(os.path.relpath(f, OUT).replace(os.sep, '/').encode()); h.update(open(f, 'rb').read())
+    build = h.hexdigest()[:12]
     # TOC: navigation files first (same order as the old addon), then data, then NoobQuest
     old_toc = open(os.path.join(VENDOR, 'nav_toc.txt'), encoding='utf-8-sig').read()
     nav = [l for l in old_toc.splitlines() if l.startswith('Nav\\')]
     meta = [l for l in old_toc.splitlines() if l.startswith('## X-NoobQuestNav') or l.startswith('## OptionalDeps')]
     order = ['Data.lua', 'Core.lua', 'Travel.lua', 'Router.lua', 'Guide.lua', 'Automation.lua', 'UI.lua']
     toc = ['## Interface: 16001', '## Title: NoobQuest', '## Notes: Safety-first leveling router for WoW Forever: picks, orders and re-routes quests for you. /noobquest or /nq',
-           '## Author: personal (navigation: ShortestPathForever by cjber, GPL-3.0-or-later)', f'## Version: {VERSION}',
+           '## Author: personal (navigation: ShortestPathForever by cjber, GPL-3.0-or-later)', f'## Version: {VERSION}', f'## X-Build: {build}',
            '## X-License: GPL-3.0-or-later', '## SavedVariables: NoobQuestDB, NoobQuestNavDB', '## SavedVariablesPerCharacter: NoobQuestCharDB, NoobQuestNavCharDB',
            *meta, *nav, 'Data\\World.lua', 'Data\\Quests_H.lua', 'Data\\Quests_A.lua', 'Data\\Notes.lua', 'Data\\ObjIcons.lua',
            *(['Data\\Walks.lua'] if nwalks else []),
