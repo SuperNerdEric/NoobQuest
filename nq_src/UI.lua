@@ -314,8 +314,7 @@ function UI.Update()
 	local G = NQ.Guide
 	local lv = NQ.state.level or 1
 	local P = NQ.Router.progress
-	status:SetText(string.format("Level %.2f  |  %s  |  %s", lv, hearthText(),
-		G.mode == "cached" and "guide route" or "live route"))
+	status:SetText(string.format("Level %.2f  |  %s", lv, hearthText()))
 	local busy = NQ.Router.Busy()
 	UI.firstStep = 1
 	if busy and P and not G.steps[1] then
