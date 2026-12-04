@@ -242,6 +242,38 @@ def count_for(name, text, default):
     return int(m.group(1)) if m and int(m.group(1)) < 100 else default
 
 
+_WH_COUNT_RE = re.compile(r"^(.+?)(?: slain)? \((\d+)\)$")
+
+
+def wowhead_counts(qid):
+    """objective counts from the Wowhead Forever page's quest text: "Venture Co. Worker slain (14)", "Snickerfang Jowl (3)"
+    (name lower-cased -> count). The game's own objective lines, so they beat reading numbers out of the prose."""
+    out = {}
+    p = os.path.join(ROOT, 'wowhead', 'quests', f'{qid}.txt')
+    if not qid or not os.path.exists(p): return out
+    t = open(p, encoding='utf-8').read()
+    i = t.find('## Quest text')
+    if i < 0: return out
+    j = t.find('## Map pins', i)
+    for line in t[i:j if j > 0 else len(t)].splitlines():
+        m = _WH_COUNT_RE.match(line.strip())
+        if m and '(Provided)' not in line: out.setdefault(m.group(1).strip().lower(), int(m.group(2)))
+    return out
+
+
+# Hand-checked objective fixes (data/quest_objective_fixes.json): quest id -> objective id ("*": every kill/item
+# objective) -> what is wrong with the QuestieDB data, from reading every quest against its Wowhead page
+# (notes/kill_review_findings.md).
+#   exclude: droppers that are not how anyone gets the item (another zone or continent, a dungeon boss)
+#   mobs:    the real droppers when QuestieDB lists none of them
+#   talk:    the "monster" is a friendly NPC you talk to, watch or use an item on: no kills, no fight
+#   gather:  the item is picked up from the ground; its monsters still count for danger but are not farmed
+#   count, level [lo, hi], rate: the objective count, the monsters' level, the drop rate %
+_OF = os.path.join(ROOT, 'data', 'quest_objective_fixes.json')
+OBJ_FIXES = {k: v for k, v in json.load(open(_OF, encoding='utf-8')).items() if not k.startswith('_')} \
+    if os.path.exists(_OF) else {}
+
+
 REWARDS = defaultdict(list)
 for iid, it in qdb.I.items():
     for q in it.get('questRewards') or []: REWARDS[str(q)].append({'id': int(iid), 'name': it.get('name')})
@@ -335,8 +367,13 @@ def tradeable(it):
     return True
 
 
-def objectives(q, fac):
+def objectives(q, fac, qid=None):
     objs, text = [], ' '.join(q.get('objectivesText') or [])
+    whc = wowhead_counts(qid)
+    fx = OBJ_FIXES.get(str(qid)) or {}
+
+    def cnt_of(name, default):
+        return whc.get((name or '').lower()) or count_for(name, text, default)
     raw = q.get('objectives') or []
     if isinstance(raw, dict): raw = [raw.get(str(i)) for i in range(1, 7)]
     raw = [(list(g.values()) if isinstance(g, dict) else g) for g in raw]
@@ -368,12 +405,12 @@ def objectives(q, fac):
         for o in raw[0]:
             if o and o[0] is not None:
                 n = qdb.N.get(str(o[0])) or {}
-                add('kill', o[0], n.get('name'), count_for(n.get('name'), text, 1 if (n.get('rank') or 0) or len(spawns(n)) <= 2 else 8), [mobinfo(o[0])], [])   # no number in the text: 8, but 1 for an elite or a named NPC (<= 2 spawns: 'Captain Perrine')
+                add('kill', o[0], n.get('name'), cnt_of(n.get('name'), 1 if (n.get('rank') or 0) or len(spawns(n)) <= 2 else 8), [mobinfo(o[0])], [])   # no number in the text: 8, but 1 for an elite or a named NPC (<= 2 spawns: 'Captain Perrine')
     if len(raw) > 1 and raw[1]:
         for o in raw[1]:
             if o and o[0] is not None:
                 e = qdb.O.get(str(o[0])) or {}
-                add('object', o[0], o[1] if len(o) > 1 and o[1] else e.get('name'), count_for(e.get('name'), text, 1), [], [o[0]])
+                add('object', o[0], o[1] if len(o) > 1 and o[1] else e.get('name'), cnt_of(o[1] if len(o) > 1 and o[1] else e.get('name'), 1), [], [o[0]])
     # items the quest needs but does not list as objectives (requiredSourceItems: keys, picks, the War Horn
     # Mouthpiece for Khan Hratha) unless the quest giver hands them out: treated as extra item objectives (count 1),
     # so the router farms / buys them, or marks the quest undoable when they have no source
@@ -385,14 +422,16 @@ def objectives(q, fac):
         for o in raw[2]:
             if not o or o[0] is None: continue
             it = qdb.I.get(str(o[0])) or {}
-            cnt = 1 if o[0] in extra else count_for(it.get('name'), text, 1)
+            cnt = (whc.get((it.get('name') or '').lower()) or 1) if o[0] in extra else cnt_of(it.get('name'), 1)
             rates = DROPS.get(int(o[0])) or DROPS.get(str(o[0])) or {}
             dm = lambda ids: [dict(mobinfo(n), dropRate=rates.get(n) or rates.get(str(n))) for n in ids]
-            allm = dm((it.get('npcDrops') or [])[:15])
+            f = fx.get(str(o[0])) or {}
+            drops = list(f['mobs']) if f.get('mobs') else [n for n in (it.get('npcDrops') or []) if n not in (f.get('exclude') or [])]
+            allm = dm(drops[:15])
             if any(spawns(qdb.N.get(str(x['id']))) for x in allm) and not any(on_map(x) for x in allm):
                 # only rares of the first 15 are in the open world: a farmable one may be further down the list
                 # (Twisted Evils' Cursed Centaur is first, the Nameless Prophet 32nd)
-                allm = dm(it.get('npcDrops') or [])
+                allm = dm(drops)
             mobs = practical_droppers(allm)
             best = max([m['dropRate'] for m in mobs if m.get('dropRate')] or [None]) if mobs else None
             vend = it.get('vendors') or []
@@ -450,7 +489,32 @@ def objectives(q, fac):
             if o and o[0]:
                 ids = o[0] if isinstance(o[0], list) else [o[0]]
                 nm = next((x for x in o[1:] if isinstance(x, str)), None) or (qdb.N.get(str(ids[0])) or {}).get('name')
-                add('killcredit', ids[0], nm, count_for(nm, text, 1), [mobinfo(i) for i in ids[:6]], [])
+                add('killcredit', ids[0], nm, cnt_of(nm, 1), [mobinfo(i) for i in ids[:6]], [])
+    for o in objs:
+        f = fx.get(str(o.get('id'))) or (fx.get('*') if o['kind'] in ('kill', 'killcredit', 'item') else None) or {}
+        if not f: continue
+        if f.get('count'):
+            o['count'] = f['count']
+            if o.get('buy'): o['buy']['count'] = f['count']
+        if f.get('rate'): o['dropRate'] = f['rate']
+        for m in o.get('mobs', []):
+            if f.get('rate'): m['dropRate'] = f['rate']
+            if f.get('level'): m['minLevel'], m['maxLevel'] = f['level']
+        if f.get('talk') and o.get('mobs'):
+            # a friendly NPC you talk to, watch, heal or use an item on: where to go, nothing to kill
+            o['talkTo'] = [{'npc': m['id'], 'name': m.get('name')} for m in o['mobs']]
+            o['mobs'] = []
+        if f.get('gather') and o.get('mobs'):
+            # picked up from the ground: the monsters there still make it dangerous, but you do not farm them
+            o['dangerMobs'] = o['mobs']
+            o['mobs'] = []
+            op = [sp for x in o.get('objects') or [] for sp in spawns(qdb.O.get(str(x['id'])))]
+            if op: o['locations'] = clusters(op)
+        if o['kind'] in ('kill', 'killcredit'):
+            o['killsNeeded'] = o['count'] if o.get('mobs') and o['kind'] == 'kill' else None
+        elif o['kind'] == 'item':
+            o['killsNeeded'] = math.ceil(o['count'] * 100 / max(o.get('dropRate') or 35.0, 1)) if o.get('mobs') else None
+        o['handFixed'] = True
     if len(raw) > 5 and raw[5]:
         objs.append({'kind': 'spell', 'data': raw[5]})
     if q.get('triggerEnd'):
@@ -546,9 +610,9 @@ def build(fac):
         if (fac == 'H' and 'Horde' not in f) or (fac == 'A' and 'Alliance' not in f): continue
         lvl, xp = qdb.quest_xp(qid)
         src = (qdb.QXP.get(str(qid)) or [None, None, None])[2]
-        objs, targets, pts = objectives(q, fac)
+        objs, targets, pts = objectives(q, fac, qid)
         txt = ' '.join(q.get('objectivesText') or [])
-        fight = [m for o in objs for m in o.get('mobs', []) if m.get('maxLevel')]
+        fight = [m for o in objs for m in o.get('mobs', []) + o.get('dangerMobs', []) if m.get('maxLevel')]
         guards = near_hostiles(pts, fac, targets)
         starters = giver(q.get('startedBy'))
         escort_elites = False
