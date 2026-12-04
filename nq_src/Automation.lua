@@ -52,6 +52,17 @@ end
 
 local handlers = {}
 
+-- quests an NPC just showed us (detail window) or we just accepted: proof the giver offers them. Right after an accept
+-- the gossip window comes back without the quest before the quest log (and NQ.state.log) has it, so the safety net
+-- below must not read that as "not offered".
+local seen = {}
+local SEEN_FOR = 120   -- seconds
+local function markSeen(id) if id and id > 0 then seen[id] = GetTime() end end
+local function recentlySeen(id)
+	local t = seen[id]
+	return t ~= nil and GetTime() - t < SEEN_FOR
+end
+
 -- Safety net: at the giver of the current accept step, the quest is not in the NPC's list although we are high enough
 -- (the data missed a rule that closes it). Leave it out from now on and plan again, so the guide never waits on a
 -- quest the game will not give. ids: available quest ids (gossip), or nil with titles (old-style greeting).
@@ -62,6 +73,11 @@ local function checkOffered(ids, titles)
 	local id = s[2]
 	local q = NQ.Q and NQ.Q[id]
 	if not q or NQ.state.log[id] or NQ.state.completed[id] or NQ.char.skipped[id] then return end
+	if recentlySeen(id) then return end                               -- just offered / accepted: the log lags behind
+	if C_QuestLog and C_QuestLog.IsOnQuest then
+		local ok, onq = pcall(C_QuestLog.IsOnQuest, id)
+		if ok and onq then return end
+	end
 	local npc = UnitName("npc")
 	if npc == nil or (issecretvalue and issecretvalue(npc)) then return end
 	if npc ~= q[NQ.F.SNAME] then return end                          -- not this quest's giver
@@ -111,7 +127,12 @@ end
 
 function handlers.QUEST_DETAIL()
 	local id = GetQuestID()
+	markSeen(id)
 	if A.WantAccept(id) then AcceptQuest() end
+end
+
+function handlers.QUEST_ACCEPTED(id)
+	markSeen(id)
 end
 
 -- a party member started an escort / shared a quest: only with autoEscort
