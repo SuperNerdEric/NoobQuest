@@ -3,7 +3,8 @@
     python tools/make_media.py [out_root]   (default: vendor/Nav)
 
 Every image is drawn from shapes (8x supersampled, then reduced): here, the Flight icon's winged boot in
-tools/flight_art.py and the Loot icon's sack in tools/loot_art.py. So the addon ships no art copied from another addon. Map pins are gold and bronze, with a
+tools/flight_art.py, the Loot icon's sack in tools/loot_art.py and the Kill icon's crossed swords in tools/kill_art.py.
+So the addon ships no art copied from another addon. Map pins are gold and bronze, with a
 market stall, a zeppelin, a white route dot and two dark gold-framed icons; the arrow is a notched yellow arrowhead and its centre wears an objective icon (white, gold and black: what
 you do where it leads), not ShortestPathForever's notched rings or the client's arrow. Glyphs use DejaVu Serif Bold
 and Sans Bold (free licences, bundled with matplotlib). Output: uncompressed 32-bit TGA, the sizes the Lua code expects.
@@ -11,6 +12,7 @@ and Sans Bold (free licences, bundled with matplotlib). Output: uncompressed 32-
 import math, os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import flight_art
+import kill_art
 import loot_art
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -404,29 +406,10 @@ def turnin():
 
 
 def kill():
-    """Two crossed swords: white blades, gold crossguards, grips and pommels."""
+    """Two crossed swords after the game's old in-combat portrait icon, steel and gold (tools/kill_art.py draws them)."""
     im = badge_base()
-    d = ImageDraw.Draw(im)
-    swords = []
-    for flip in (1, -1):
-        tip, base = (32 + flip * 15, 14), (32 - flip * 9.5, 40)
-        ux, uy = base[0] - tip[0], base[1] - tip[1]
-        n = math.hypot(ux, uy); ux, uy = ux / n, uy / n
-        px, py = -uy, ux
-        guard = (base[0] + ux * 0.5, base[1] + uy * 0.5)
-        grip = (base[0] + ux * 7, base[1] + uy * 7)
-        pommel = (base[0] + ux * 9.5, base[1] + uy * 9.5)
-        swords.append((tip, base, guard, grip, pommel, px, py))
-    for tip, base, guard, grip, pommel, px, py in swords:   # every outline first, so the blades cross cleanly
-        line(d, tip, base, 8.4, BLACK)
-        line(d, (guard[0] + px * 7, guard[1] + py * 7), (guard[0] - px * 7, guard[1] - py * 7), 6.6, BLACK)
-        line(d, base, grip, 6, BLACK)
-        disc(d, pommel[0], pommel[1], 4.6, BLACK)
-    for tip, base, guard, grip, pommel, px, py in swords:
-        line(d, tip, base, 5, WHITE)
-        line(d, (guard[0] + px * 6, guard[1] + py * 6), (guard[0] - px * 6, guard[1] - py * 6), 3.4, GOLD['mid'])
-        line(d, base, grip, 2.8, GOLD['lo'])
-        disc(d, pommel[0], pommel[1], 3, GOLD['mid'])
+    k, cx, cy = 2.0, 15.0, 17.1   # the icon's 32 px frame, scaled up about (cx, cy) onto the badge's centre
+    im.alpha_composite(kill_art.crossed_swords(64 * SS, k * SS, (32 - k * cx) * SS, (32 - k * cy) * SS, GOLD, BLACK, WHITE))
     return finish(im, 64)
 
 
