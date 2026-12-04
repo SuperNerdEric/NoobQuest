@@ -7484,7 +7484,6 @@
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 8254 comments (Thottbot, Allakhazam, Slice)",
-  "accept": "Atop cliffs north of Eldarath ruins",
   "turnin": "On cliff top; stay north of ruins"
  },
  "8256": {
@@ -7616,7 +7615,6 @@
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 5925 comments (description: second floor of Fandral Staghelm's tree)",
-  "turnin": "Second floor of the tree",
   "accept": "Upstairs in the building"
  },
  "6121": {
@@ -13570,16 +13568,13 @@
  "3448,3450": {
   "replaces": [],
   "steps": [],
-  "source": "Wowhead review: Wowhead Forever quest 3448 comments (Allakhazam, Thottbot)",
-  "turnin": "Hall of Arms, back of Military Ward",
-  "accept": "Upstairs in unmarked building"
+  "source": "Wowhead review: Wowhead Forever quest 3448 comments (Allakhazam, Thottbot)"
  },
  "3448": {
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 3448 comments (Allakhazam, Thottbot)",
-  "turnin": "Upstairs in unmarked building",
-  "accept": "Upstairs in unmarked building"
+  "turnin": "Upstairs in unmarked building"
  },
  "3449": {
   "replaces": [],
@@ -13600,8 +13595,8 @@
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 3448 comments (Allakhazam, Thottbot)",
-  "turnin": "Hall of Arms, back of Military Ward",
-  "accept": "Upstairs in unmarked building"
+  "accept": "Upstairs in unmarked building",
+  "turnin": "Hall of Arms, back of Military Ward"
  },
  "3461": {
   "replaces": [],
@@ -21139,5 +21134,25 @@
   "steps": [],
   "source": "Wowhead review: Gracina Spiritmight's place (player report; Wowhead Forever quest 4267 comments)",
   "accept": "Upstairs in the Temple of the Moon"
+ },
+ "8255,8256": {
+  "replaces": [
+   "Ichor of Undeath"
+  ],
+  "steps": [
+   {
+    "text": "Kill Highborne undead for an Ichor of Undeath",
+    "uiMap": 1447,
+    "x": 16.0,
+    "y": 70.0,
+    "minutes": 10.0,
+    "target": "Highborne Apparition;Highborne Lichling",
+    "haveItem": 7972,
+    "objName": "Ichor of Undeath"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 8254 comments (Thottbot, Allakhazam, Slice)",
+  "accept": "Atop cliffs north of Eldarath ruins",
+  "turnin": "On cliff top; stay north of ruins"
  }
 }

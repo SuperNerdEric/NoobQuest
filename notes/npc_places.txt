@@ -1,0 +1,174 @@
+# Where an NPC or object stands, shared by every quest that deals with it there (tools/build_nq.py: the accept,
+# the turn-in and objectives that are that one NPC/object get the hint unless they have their own one that is not
+# one of the "was" wordings). One line per place, hand-picked from the Wowhead review hints:
+# <npc|object> <id>[,<id> same NPC under another id at the same spot] | <hint, < 7 words> [| was: <wording>; ...]
+# Not listed: hints about the quest rather than the place (timers, items to use, events) and plain "click the X".
+npc 2501 | Top floor, house by hanging shark   # "Sea Wolf" MacKinley
+object 161504 | Pack underwater, south of raft   # A Small Pack
+object 2553 | Soggy scroll in water under bridge | was: Scroll in water under the bridge   # A Soggy Scroll
+npc 7024 | Hidden under a tree by river   # Agent Kearnen
+npc 253279 | Outside the Deadmines back exit   # Alba Fairmoon
+npc 7826 | Top of the tower   # Ambassador Ardalan
+npc 3419 | Cave under Spirit Rise | was: Inside the cave under Spirit Rise   # Apothecary Zamah
+npc 5204 | Down the ramp in Apothecarium   # Apothecary Zinge
+npc 3516 | Top floor of the Enclave tower | was: Top floor of first Enclave house; Top floor of the Enclave; Top of the center tower; Top room, middle building   # Arch Druid Fandral Staghelm
+npc 2911 | Upstairs in the Deepwater Tavern   # Archaeologist Flagongut
+npc 2543 | In the Violet Citadel tower   # Archmage Ansirem Runeweaver
+npc 252085 | Violet Citadel, inside Dalaran   # Archmage Celindra
+npc 8379 | Top floor of the tower | was: Top room of the tower   # Archmage Xylem
+npc 5598 | Ledge left of the temple stairs | was: Drop down left of temple stairs   # Atal'ai Exile
+npc 272054 | Up on the hill   # Avatar of Saeyleenan
+npc 2496 | Top floor of the tavern   # Baron Revilgaz
+npc 1646 | Inside City Hall   # Baros Alexston
+npc 276170 | Inside Dalaran, near skyboat platform   # Belanaa Windveil
+npc 1498 | Magic Quarter, top of the green stairs | was: Magic Quarter, upstairs outer ring; Top of the green stairs   # Bethor Iceshard
+object 20992 | Shield hangs on the chimney   # Black Shield
+npc 302 | Inside the house   # Blind Mary
+object 287 | Upstairs in the two-story house   # Bookie Herod's Records
+npc 2705 | Inn basement   # Brewmeister Bilger
+npc 1182 | Inside the inn   # Brother Anton
+npc 257597 | Cave atop the trail   # Bruegs Kindleborn
+npc 3057 | Atop central mesa; take lift   # Cairne Bloodhoof
+object 179913 | Notice board beside the stable master   # Call to Arms!
+npc 4944 | Upstairs in Foothold Citadel | was: Upstairs in the Theramore keep   # Captain Garran Vimes
+npc 2104 | Upstairs in the keep | was: Upstairs in the keep, war room   # Captain Stoutfist
+object 424007 | On ledge below the dam camp   # Carved Figurine
+object 176192 | Book upstairs in the inn   # Catalogue of the Wayward
+npc 2542 | Second floor of the inn   # Catelyn the Blade
+npc 13717 | Wanders the road nearby   # Centaur Pariah
+npc 10667 | Upstairs in the inn | was: Upstairs in the ruined inn; Top floor of the inn   # Chromie
+npc 14722 | Upstairs in Duncan's Textiles   # Clavicus Knavingham
+npc 15181 | Back of the main building   # Commander Mar'alith
+npc 4964 | Upstairs in Foothold Citadel   # Commander Samaul
+npc 5644 | Center of the main building   # Dalinda Malem
+npc 2129 | Upstairs in Brill inn   # Dark Cleric Beryl
+npc 7907 | Upstairs in the house   # Daryn Lightwind
+object 410369 | Chest in cabin outside Pyrewood Village | was: Chest in house outside Pyrewood Village   # Dead Drop
+npc 257655 | Downstairs in the keep   # Deathguard Billmuth
+npc 2488 | Top floor of the inn   # Deeg
+npc 11802 | Upstairs in the house | was: Upstairs in the building   # Dendrite Starblaze
+npc 7623 | Top floor of the house   # Dispatch Commander Ruag
+npc 7207 | Cellar below the barracks   # Doc Mixilpixil
+npc 2504 | Library inside Stormwind Keep   # Donyal Tovald
+object 112888 | Click Dusty Shelf, southwest tower top   # Dusty Shelf
+npc 8417 | Underground, in the Slag Pit   # Dying Archaeologist
+object 2652 | Corpse downstairs inside bridge tower | was: Down stairs inside bridge tower   # Ebenezer Rustlocke's Corpse
+npc 5768 | Cave in left eye of face   # Ebru
+npc 14757 | Atop Jintha'alor, lying on the altar   # Elder Torntusk
+npc 258098 | In Forlorn Cavern, by the puddle   # Eldrun Stormbreaker
+npc 482 | Upstairs in the cheese shop   # Elling Trias
+npc 2317 | Elysa is in the upstairs bedroom   # Elysa
+npc 10321 | Left tunnel inside the cave   # Emberstrife
+object 1585 | Click the keg below the dam   # Explosive Charge
+npc 6707 | Upstairs on the balcony   # Fahrad
+npc 8418 | Hut on top of mountain   # Falla Sagewind
+npc 2546 | Below decks on the Crimson Veil | was: One deck down, captain's quarters; Inside the Crimson Veil ship   # Fleet Master Firallon
+npc 2487 | Inn top floor, on the bow   # Fleet Master Seahorn
+npc 8888 | Only visible when dead; ghost in tomb   # Franclorn Forgewright
+npc 2107 | Upstairs in the first house   # Gaerolas Talvethren
+npc 5693 | Upper level of the temple   # Godrick Farsan
+npc 2316 | Second floor of the inn   # Gol'dir
+npc 4256 | Basement of the mining guild   # Golnir Bouldertoe
+npc 7740 | Upstairs in the Temple of the Moon   # Gracina Spiritmight
+npc 5908 | Inside quilboar hut, guarded by elite   # Grunt Dogran
+npc 1442 | Upstairs in building beside inn   # Helgrum the Swift
+npc 258203 | Cave above the southern falls   # Hervdana Saegrund
+npc 5694 | Top of sanctum, outside portal room   # High Sorcerer Andromath
+npc 1842 | Upstairs in Mardenholde Keep   # Highlord Taelan Fordring
+object 21015,21016 | Hoofprints in grass outside inn   # Hoofprints
+npc 258963 | Hurley is on the wagon's back   # Hurley
+npc 269127 | Outside the city, by dungeon entrance   # Image of Archmage Modera
+object 112948 | Strongbox: seaward hull hole, ship bottom   # Intrepid's Locked Strongbox
+object 2701 | Back of cave, high ledge   # Iridescent Shards
+npc 8584 | Up gully west of spider cave   # Iverron
+npc 10778 | Upstairs in the farmhouse   # Janice Felstone
+npc 5497 | Top of tower; take the portal   # Jennea Cannon
+npc 8403 | Under bank stairs, cockroach vendor   # Jeremiah Payson
+npc 8659 | Top of Yelmak's tower   # Jes'rimon
+npc 10976 | Jeziba upstairs in the inn   # Jeziba
+npc 661 | In building behind Calor   # Jonathan Carevin
+npc 10665 | Wanders around the graveyard   # Junior Apothecary Holland
+npc 8582 | Upstairs in the eastern tower | was: Second floor of the right tower; Top of the eastern tower; Upstairs in the right tower   # Kadrak
+object 151286 | Click the tome in stone circle   # Kaldorei Tome of Summoning
+npc 737 | Upstairs in the Salty Sailor inn   # Kebok
+npc 11558 | Kernda under the bridge in tunnel   # Kernda
+npc 7956 | Up the hidden ramp behind Mojache   # Kindal Moonweaver
+npc 773 | Top floor of the Salty Sailor inn | was: Top floor of the inn   # Krazek
+npc 267008 | Upstairs; take the left ramp   # Leonid Barthalomew the Revered
+object 175924 | Locked cabinet upstairs in house   # Locked Cabinet
+object 20985 | Dirt mound beside the house | was: from the loose dirt mound on the side of the house   # Loose Dirt
+npc 263 | Inside the Town Hall   # Lord Ello Ebonlocke
+npc 928 | Left room inside the cathedral   # Lord Grayson Shadowbreaker
+npc 11034 | Inside the church   # Lord Maxwell Tyrosus
+npc 248755 | Caged in the castle basement   # Lumina Windsinger
+npc 332 | Second floor of SI:7, Old Town | was: Upstairs in the barracks, Old Town; Second floor of the SI:7 building; Second floor of SI:7 building   # Master Mathias Shaw
+npc 4217 | Middle floor of the Enclave tree | was: Second floor; One floor down; Middle floor of the Enclave; Upstairs in Fandral's tree; Second floor of the tree; Upstairs in the central building   # Mathrengyl Bearwalker
+npc 1440 | Royal Library in the Keep   # Milton Sheaf
+npc 2151 | Patrols the road, not at marker   # Moon Priestess Amara
+object 424012 | Jump down the cliff from camp   # Mound of Dirt
+npc 1343 | Top floor of Algaz Station   # Mountaineer Stormpike
+object 2555 | Musty scroll on a rock in cave   # Musty Scroll
+npc 5767 | Cave in left eye of face   # Nalpak
+npc 3156 | Nartok is inside the Den   # Nartok
+npc 5394 | On top of Kargath tower | was: Top floor of the tower   # Neeka Bloodscar
+npc 7406 | Upstairs, middle of town   # Oglethorpe Obnoticus
+npc 8405 | Atop cliffs north of Eldarath ruins | was: Hilltop above ruins, not below; On cliff top; stay north of ruins   # Ogtinc
+npc 3520 | Wanders canal near her house   # Ol' Emma
+object 3643 | Small footlocker right of stairs   # Old Footlocker
+npc 1078 | Hilltop inside the Whelgar dig site   # Ormer Ironbraid
+npc 252155 | Interact with the corpse by the road   # Peacekeeper Vaaniel
+npc 254644 | Tree trunk in the pit   # Personal Survival Pack
+npc 5905 | On a high ledge   # Prate Cloudseer
+npc 11401 | Up the ramp inside temple   # Priestess Alathea
+npc 377 | Upstairs in Lion's Pride Inn   # Priestess Josetta
+npc 4966 | On the dock by the tents   # Private Hendel
+npc 1077 | Cave above the dig site | was: Prospector is inside the cave   # Prospector Whelgar
+npc 1951 | Upstairs in the house   # Quinn Yorick
+npc 3980 | Upstairs in the inn   # Raleigh the Devout
+npc 3389 | Top of the bunker   # Regthar Deathgate
+npc 3517 | Walks Cenarion Enclave paths   # Rellian Greenspyre
+npc 6946 | Upstairs in SI:7 headquarters   # Renzik "The Shiv"
+object 142127 | Stone tablet on small island   # Rin'ji's Secret
+npc 10782 | Upstairs in City Hall   # Royal Factor Bathrilor
+npc 6394 | Inside the trainers' hut   # Ruga Ragetotem
+npc 8395 | Dismount; he teleports you up   # Sanath Lim-yo
+npc 2984 | Inside the small cave   # Seer Wiserunner
+npc 9136 | Click her remains, talk to ghost   # Sha'ni Proudtusk
+npc 3595 | Upstairs in Aldrassil tree   # Shanda
+npc 268 | Inside the Town Hall   # Sirra Von'Indi
+npc 217300 | Up a hidden path   # Skonk
+object 661778 | Statue at bottom of slime pool   # Statue of Malorne
+object 2702 | Small stone beside the big crystal   # Stone of Inner Binding
+npc 14242 | Up in the tree   # Sulhasa
+npc 264078 | Outside the tent, near the windmill   # Sutara Plainstalker
+object 1740,556628 | Documents on table between tents   # Syndicate Documents
+npc 4163 | Underground inside the Enclave tree   # Syurna
+npc 5900 | Follow narrow winding path to top   # Telf Joolam
+npc 3514 | Top room of Aldrassil   # Tenaron Stormgrip
+object 177491 | Click the crate inside the mill   # Termite Barrel
+npc 8022 | Top floor of the tower   # Thadius Grimshade
+npc 313 | Top of the Tower of Azora   # Theocritus
+object 21042 | Tiny badge on floor plank in inn   # Theramore Guard Badge
+npc 6179 | Upstairs in Hall of Mysteries | was: Upstairs, up the ramp   # Tiza Battleforge
+npc 8507 | Upstairs in unmarked building   # Tymor
+npc 7999 | Upstairs in Temple of the Moon | was: Temple of the Moon, top floor   # Tyrande Whisperwind
+npc 7766 | Garden inside Stormwind Keep   # Tyrion
+object 270 | In the basement   # Unguarded Thunder Ale Barrel
+npc 253590 | Up the ramp inside the sanctum   # Valennia Stormfist
+npc 2425 | Royal Quarter, behind the Apothecarium   # Varimathras
+npc 14524 | Go to top of the island's hill   # Vartrus the Ancient
+npc 15182 | Top of the watchtower   # Vish Kozus
+object 1763,556670 | Wanted poster by the chapel entrance   # WANTED
+npc 261366 | On top of the ridge   # Walton
+npc 9077 | Goretooth on tower near inn   # Warlord Goretooth
+npc 576 | Patrols near the tavern   # Watcher Ladimore
+npc 266 | Upstairs in the Lakeshire inn   # Wiley the Black
+npc 7438 | Ursa on the hilltop ridge   # Winterfall Ursa
+npc 3666 | Upstairs in the Auberdine inn   # Wizbang Cranktoggle
+object 173265 | Click outhouse on hill above digsite   # Wooden Outhouse
+object 164909 | Underwater boat, just off shore   # Wrecked Row Boat
+npc 8517 | Hall of Arms, back of Military Ward   # Xiggs Fuselighter
+npc 6777 | In the manor basement   # Zan Shivsproket
+npc 5910 | Right of the wind rider bridge   # Zankaja
+npc 1435 | Warlock basement under Slaughtered Lamb   # Zardeth of the Black Claw
+npc 7010 | Upper level, past the cooking trainer   # Zilzibin Drumlore

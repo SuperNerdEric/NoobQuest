@@ -20,10 +20,83 @@ FLAG_BITS = {'repeatable': 1, 'dungeon': 2, 'escort': 4, 'timed': 8, 'event': 16
              'classQuest': 128, 'profession': 256, 'unknownObjectives': 512, 'diesOnPurpose': 1024}
 
 
-def note_ids():
-    """quest id -> note entry from data/quest_notes.json (ids or name+objective matches)"""
+def read_places():
+    """notes/npc_places.txt -> {(kind, id): (hint, {wordings it replaces})}: where an NPC / object stands"""
+    path, out = os.path.join(ROOT, 'notes', 'npc_places.txt'), {}
+    if not os.path.exists(path): return out
+    for line in open(path, encoding='utf-8'):
+        line = line.split('#', 1)[0].strip()
+        if not line: continue
+        parts = [x.strip() for x in line.split('|')]
+        kind, ids = parts[0].split(None, 1)
+        was = {w.strip() for w in parts[2][4:].split(';')} if len(parts) > 2 and parts[2].startswith('was:') else set()
+        assert kind in ('npc', 'object') and parts[1] and len(parts[1].split()) <= 7, ('bad npc_places line', line)
+        for i in ids.split(','): out[(kind, int(i))] = (parts[1], frozenset(was))
+    return out
+
+
+_NOTES = None
+
+
+def load_notes():
+    """data/quest_notes.json with notes/npc_places.txt applied: every quest that deals with a listed NPC / object at
+    its spot (the one giver, the one turn-in, an objective that is that NPC / object) gets its place hint, unless it
+    has a hint of its own that is not one of the place's old wordings. A quest whose note it shares with others gets
+    a note of its own (key = its id, last, so it wins)."""
+    global _NOTES
+    if _NOTES is not None: return _NOTES
     src = os.path.join(ROOT, 'data', 'quest_notes.json')
     notes = json.load(open(src, encoding='utf-8')) if os.path.exists(src) else {}
+    places = read_places()
+    if not places:
+        _NOTES = notes
+        return notes
+    qdb = {}
+    for fac in ('H', 'A'):
+        for k, v in json.load(open(os.path.join(ROOT, 'data', f'questdb_{fac}.json'), encoding='utf-8')).items():
+            qdb.setdefault(int(k), v)
+    eff = {}   # quest id -> its note (the last key covering it wins, as everywhere below)
+    for key, n in notes.items():
+        if key.startswith('_'): continue
+        for qid in note_ids_of(key, n, {str(k): v for k, v in qdb.items()} if n.get('match') else None): eff[qid] = n
+    changed, nq = {}, 0
+    for qid, q in sorted(qdb.items()):
+        n = eff.get(qid) or {}
+        new = {}
+        for f, src_ in (('accept', 'start'), ('turnin', 'end')):
+            ents = [g for g in q.get(src_) or [] if g.get('kind') in ('npc', 'object')]
+            pl = places.get((ents[0]['kind'], ents[0]['id'])) if len(ents) == 1 else None
+            if pl and (not n.get(f) or n[f] in pl[1]) and n.get(f) != pl[0]: new[f] = pl[0]
+        hints = dict(n.get('hints') or {})
+        for oi, o in enumerate(q.get('objectives') or [], 1):
+            if not o.get('locations') or len(o['locations']) > 2: continue   # one NPC / object at one spot
+            if o['kind'] in ('kill', 'killcredit'): keys = [('npc', m['id']) for m in o.get('mobs') or []] or [('npc', o.get('id'))]
+            elif o['kind'] == 'object': keys = [('object', o.get('id'))]
+            elif o['kind'] == 'item': keys = [('npc', m['id']) for m in o.get('mobs') or []] + [('object', m['id']) for m in o.get('objects') or []]
+            else: continue
+            pls = {places[k] for k in keys if k in places}
+            if len(pls) != 1: continue
+            h, was = next(iter(pls))
+            cur = hints.get(str(oi))
+            if (not cur or cur in was) and cur != h: hints[str(oi)] = h
+        if hints != (n.get('hints') or {}): new['hints'] = hints
+        if new:
+            e = json.loads(json.dumps(n)) if n else {'replaces': [], 'steps': [], 'source': 'notes/npc_places.txt'}
+            e.pop('match', None)
+            e.update(new)
+            changed[str(qid)] = e
+            nq += 1
+    for k, e in changed.items():
+        notes.pop(k, None)
+        notes[k] = e
+    print(f'  NPC / object place hints (notes/npc_places.txt): {nq} quests given one')
+    _NOTES = notes
+    return notes
+
+
+def note_ids():
+    """quest id -> note entry from data/quest_notes.json (ids or name+objective matches)"""
+    notes = load_notes()
     out = {}
     for key, n in notes.items():
         if key.startswith('_'): continue
@@ -444,8 +517,7 @@ def snap_vias(out):
 def write_notes():
     """data/quest_notes.json -> Data/Notes.lua: N[questID] = {replaces = {objective names}, steps = {{text, uiMap, x, y,
     continent, worldX, worldY, workSeconds, haveItem, objName}, ...}}"""
-    src = os.path.join(ROOT, 'data', 'quest_notes.json')
-    notes = json.load(open(src, encoding='utf-8')) if os.path.exists(src) else {}
+    notes = load_notes()
     out = {}
     QDB = {}
     for fac in ('H', 'A'): QDB.update(json.load(open(os.path.join(ROOT, 'data', f'questdb_{fac}.json'))))
