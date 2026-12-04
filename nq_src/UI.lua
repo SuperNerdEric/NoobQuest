@@ -136,6 +136,13 @@ local function restorePos(f)
 	return true
 end
 
+-- a frame named in UISpecialFrames is hidden by Escape; listed or not
+local function escapeCloses(name, on)
+	if not UISpecialFrames then return end
+	for i = #UISpecialFrames, 1, -1 do if UISpecialFrames[i] == name then tremove(UISpecialFrames, i) end end
+	if on then tinsert(UISpecialFrames, name) end
+end
+
 local function button(parent, text, w, onClick)
 	local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
 	b:SetSize(w, 20); b:SetText(text)
@@ -754,7 +761,10 @@ local function buildChain()
 	if not restorePos(cpanel) then cpanel:SetPoint("CENTER", 280, 0) end
 	cpanel:SetFrameStrata("DIALOG"); cpanel:SetToplevel(true)
 	cpanel:Hide()
-	if UISpecialFrames then tinsert(UISpecialFrames, "NoobQuestChain") end   -- Escape closes it
+	-- Escape closes it first: while it is open the full route window is out of UISpecialFrames, so the same press
+	-- does not close that too; it goes back in the next frame after this one hides (the game's Escape loop may still
+	-- be walking the list), so the next Escape closes the full route
+	escapeCloses("NoobQuestChain", true)
 	local head = headerBand(cpanel, CH_HEAD, function() cpanel:Hide() end)
 	ctitle = text(head, "GameFontNormalLarge"); ctitle:SetPoint("TOPLEFT", CH_PAD, -6); ctitle:SetWidth(CH_W - 50)
 	ctitle:SetWordWrap(false)
@@ -768,7 +778,10 @@ local function buildChain()
 	legend:SetText("|cff6fd36fdone|r     " .. ACCENT_HEX .. "current|r     |cffd8d8d8step N|r = still ahead in the full route     "
 		.. "|cff6a6c70not in route|r")
 	legend:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	cpanel:SetScript("OnShow", function(self) self:Raise() end)
+	cpanel:SetScript("OnShow", function(self) self:Raise(); escapeCloses("NoobQuestRoute", false) end)
+	cpanel:SetScript("OnHide", function()
+		C_Timer.After(0, function() if not cpanel:IsShown() then escapeCloses("NoobQuestRoute", true) end end)
+	end)
 end
 
 -- opens the chain window on a quest's chain, scrolled so that quest is in view
@@ -1344,13 +1357,6 @@ local PAGES = {}
 local pages, current = {}, nil   -- built pages: name -> {holder, scroll, fill}; the page shown
 local titleFs, backBtn, mainButtons, okBtn, escBack
 local BACK_ART = "Interface\\AddOns\\NoobQuest\\media\\Back"   -- tools/make_media.py
-
--- a frame named in UISpecialFrames is hidden by Escape; listed or not
-local function escapeCloses(name, on)
-	if not UISpecialFrames then return end
-	for i = #UISpecialFrames, 1, -1 do if UISpecialFrames[i] == name then tremove(UISpecialFrames, i) end end
-	if on then tinsert(UISpecialFrames, name) end
-end
 
 -- The main page has the same search row as the full route window: typing 2+ letters shows only the settings whose
 -- label, description or section name holds the text, under their section headings (a sub-option brings the options
