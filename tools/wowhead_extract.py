@@ -5,10 +5,12 @@ Pulls only the page's standard sections, without filtering their content:
   - the quest text block (objective text, the icon list of required items/kills, provided items)
   - the map pins (Mapper JSON: start / end / objective points, one coord + spawn count each)
   - Description / Progress / Completion / Rewards / Gains
-  - XP from the page's scaling-reward data (base XP per level and the Forever multiplier)
   - every comment and reply (All eras), with rating, date and author
 
-Writes wowhead/quests/<id>.txt and wowhead/xp.json ({id: {name, level, xp, mult, gain}}).
+Writes wowhead/quests/<id>.txt. It reads no number out of a page for the addon: each quest's level and XP are read by
+hand from these pages (data/quest_xp.json, notes/quest_xp/README.md), and so are the objective counts
+(data/quest_counts.json). Pages saved before December 2026 still carry an "XP data:" line from an older version of
+this tool (the page's hidden level and XP data); nothing reads it.
 
   python tools/wowhead_extract.py <folder with quest-*.html> [--only id,id]
 """
@@ -56,7 +58,7 @@ def extract(path):
         out.append("\nWowhead Forever has no page for this quest (\"doesn't exist. It may have been removed from the game\").")
         os.makedirs(OUT, exist_ok=True)
         open(os.path.join(OUT, f'{qid}.txt'), 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n')
-        return qid, {'name': None, 'missing': True}
+        return qid
 
     m = re.search(r'<div id="infobox-contents-0">(.*?)</div>\s*<script', s, re.S)
     if m: out.append('Quick facts: ' + ' | '.join(l for l in text_of(m.group(1)).split('\n') if l.strip()))
@@ -96,21 +98,6 @@ def extract(path):
             if mapper.get('missing'): out.append(f"- (wowhead: {mapper['missing']} objective(s) not mapped)")
         if len(parts) > 1: out.append('\n' + parts[1].strip())
 
-    xp = js_value(s, 'WH.Wow.Quest.setupScalingRewards(')
-    gq = js_value(s, '$.extend(g_quests[' + str(qid) + '], ')
-    rec = {'name': name}
-    if gq:
-        rec['level'] = gq.get('level'); rec['reqlevel'] = gq.get('reqlevel')
-        if gq.get('xp') is not None: rec['xp'] = gq['xp']
-    if xp and xp.get('xp'):
-        lv = xp['xp'].get('levels') or {}
-        rec['mult'] = xp['xp'].get('multiplier')
-        if lv:
-            k = min(lv, key=lambda v: int(v)); rec['xpAtLevel'] = [int(k), lv[k]]
-    m = re.search(r'<div id="quest-reward-xp">([\d,]+) experience', s)
-    if m: rec['gain'] = int(m.group(1).replace(',', ''))
-    out.append(f"\nXP data: {json.dumps(rec)}")
-
     com = js_value(s, 'var lv_comments0 = ')
     out.append(f'\n## Comments ({len(com or [])})')
 
@@ -125,7 +112,7 @@ def extract(path):
     for c in com or []: emit(c, '')
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, f'{qid}.txt'), 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n')
-    return qid, rec
+    return qid
 
 
 def main():
@@ -134,14 +121,9 @@ def main():
     if '--only' in sys.argv: only = set(sys.argv[sys.argv.index('--only') + 1].split(','))
     files = sorted(glob.glob(os.path.join(src, 'quest-*.html')))
     if only: files = [f for f in files if re.search(r'quest-(\d+)', f).group(1) in only]
-    xpath = os.path.join(ROOT, 'wowhead', 'xp.json')
-    allxp = json.load(open(xpath)) if os.path.exists(xpath) and only else {}
     with ProcessPoolExecutor() as ex:
-        for qid, rec in ex.map(extract, files, chunksize=8):
-            allxp[str(qid)] = rec
-    rows = [f'"{k}": {json.dumps(allxp[k])}' for k in sorted(allxp, key=int)]
-    open(xpath, 'w').write('{\n' + ',\n'.join(rows) + '\n}\n')
-    print(len(files), 'pages ->', OUT)
+        done = list(ex.map(extract, files, chunksize=8))
+    print(len(done), 'pages ->', OUT)
 
 
 if __name__ == '__main__':

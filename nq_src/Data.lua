@@ -20,7 +20,8 @@ NQ.F = { NAME = 1, QL = 2, RL = 3, RMAX = 4, XP = 5, FLO = 6, FHI = 7, FLAGS = 8
 	ITEMS = 34,
 	NEAR = 35,
 	REPGAIN = 36,
-	AHALT = 37 }   -- 37: items farmed in the world the Auction House sells too {{objName, item, count, kills, {buy points}}} or 0 (Router.lua objStops)   -- 36: standing the turn-in gives with factions some quest needs {{faction, amount}} or 0 (guide simulation)   -- 35: the dungeon it is filed under although nothing of it is inside (an ordinary quest; Router.lua QuestsOfDungeon)
+	AHALT = 37,
+	OPENS = 38 }   -- 38: a quest that gives no XP: the quests that need it first {id, ...} (it is worth only its chain), else 0   -- 37: items farmed in the world the Auction House sells too {{objName, item, count, kills, {buy points}}} or 0 (Router.lua objStops)   -- 36: standing the turn-in gives with factions some quest needs {{faction, amount}} or 0 (guide simulation)   -- 35: the dungeon it is filed under although nothing of it is inside (an ordinary quest; Router.lua QuestsOfDungeon)
    -- 34: items the quest uses {{itemID, count, role [, objectiveName]}} or 0; role 1 objective (with its objective name), 2 needed, 3 given to use   -- 33: when the quest is offered (Questie's IsDoable): 0 or {blockDone {}, blockActive {}, needActive, needStarted, altFor {[pre] = {exclusive alternatives}}}   -- 31/32: item that starts the quest (bags)   -- 29/30: quest giver / turn-in NPC name (clickable verbs)  -- monsters within 250 yd of the quest's spots {{level, elite 0/1, count}, ...} (walking in and out)  -- reputation to pick it up {minFaction, minStanding, maxFaction, maxStanding}   -- dungeon id, giver / ender inside the dungeon
 NQ.FLAG = { repeatable = 1, dungeon = 2, escort = 4, timed = 8, event = 16, itemStarted = 32, eliteTarget = 64,
 	classQuest = 128, profession = 256, unknownObjectives = 512, diesOnPurpose = 1024 }

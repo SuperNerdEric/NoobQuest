@@ -179,7 +179,7 @@ function R.AhAlt(id, item)
 	return false
 end
 
-function R.Usable(q)
+function R.Usable(q, depth)
 	local fl = q[F.FLAGS]
 	if NQ.db.buyAuction == false and R.NeedsAuction(q) then return false end
 	local dq = R.DungeonOf(q) or R.NearMust(q)
@@ -192,7 +192,17 @@ function R.Usable(q)
 	if rm and rm > 0 and not HasBit(rm, NQ.RACE_BITS[NQ.race] or 0) then return false end
 	local cm = q[F.CLASS]
 	if cm and cm > 0 and not HasBit(cm, NQ.CLASS_BITS[NQ.class] or 0) then return false end
-	return q[F.XP] and q[F.XP] > 0
+	if q[F.XP] and q[F.XP] > 0 then return true end
+	-- no XP of its own (many quests give none: a step of a chain, a quest for reputation): worth only the chain it
+	-- opens, so usable while a quest that needs it first (F.OPENS) is (chainValue adds those quests' XP)
+	local op = q[F.OPENS]
+	if op and op ~= 0 and (depth or 0) < 8 then
+		for _, f in ipairs(op) do
+			local fq = NQ.Q[f]
+			if fq and R.Usable(fq, (depth or 0) + 1) then return true end
+		end
+	end
+	return false
 end
 
 -- level window {lo, hi, fightLo} under rules r = {above, below, guard}. A dungeon quest also returns runLo, the level
@@ -1277,6 +1287,19 @@ local function prereqsPlanned(q, done, turnAt, log)
 	return true, after
 end
 
+-- XP a follow-up is worth at level L: its own; for a step that gives none (F.OPENS), half of what the steps it opens
+-- are worth in turn, so that a chain that starts with no-XP steps still draws the plan to it
+local function followXP(fq, L, db, done, depth)
+	local x = NQ.QuestXP(floor(L), fq[F.QL] > 0 and fq[F.QL] or floor(L), fq[F.XP], db.restBonus)
+	local op = fq[F.OPENS]
+	if x > 0 or not op or op == 0 or depth >= 8 then return x end
+	for _, f in ipairs(op) do
+		local gq = NQ.Q[f]
+		if gq and not (done and done[f]) and R.Usable(gq) then x = x + 0.5 * followXP(gq, L, db, done, depth + 1) end
+	end
+	return x
+end
+
 -- value of a quest at level L: XP (+ kills), with half the XP of the follow-ups it opens (chains)
 local function chainValue(id, q, L, fl, db, done)
 	local v = R.Value(q, L, fl, db)
@@ -1305,7 +1328,7 @@ local function chainValue(id, q, L, fl, db, done)
 	for _, f in ipairs(followups[id] or {}) do
 		local fq = NQ.Q[f]
 		if fq and not done[f] and R.Usable(fq) then
-			v = v + 0.5 * NQ.QuestXP(floor(L), fq[F.QL] > 0 and fq[F.QL] or floor(L), fq[F.XP], db.restBonus)
+			v = v + 0.5 * followXP(fq, L, db, done, 0)
 		end
 	end
 	return v
@@ -1340,7 +1363,7 @@ local function logValue(id, q, L, db, logDone, done)
 	for _, f in ipairs(followups[id] or {}) do
 		local fq = NQ.Q[f]
 		if fq and not (done and done[f]) and R.Usable(fq) then   -- (a follow-up already done opens nothing)
-			v = v + 0.5 * NQ.QuestXP(floor(L), fq[F.QL] > 0 and fq[F.QL] or floor(L), fq[F.XP], db.restBonus)
+			v = v + 0.5 * followXP(fq, L, db, done, 0)
 		end
 	end
 	return v

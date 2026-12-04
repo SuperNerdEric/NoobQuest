@@ -4,11 +4,12 @@ Per quest: level/requirements (faction, races, classes, reputation, skill, spell
 (prereqs any/all, exclusive, breadcrumbs, next, parent/child), start/end givers with every spawn (zone name,
 map %, world yards) and patrol paths, objectives (kind, target, level, rank, count, drop rate, kills
 needed, location clusters), monsters near the objectives that will attack (hostility from FactionTemplate
-EnemyGroup), items (provided, required, buyable with vendor locations, rewards), base XP + level, flags
+EnemyGroup), items (provided, required, buyable with vendor locations, rewards), XP + level, flags
 (repeatable, dungeon, escort, timed, event, item-started, elite), and a time estimate.
 
-Sources: QuestieDB Forever (quests/npcs/objects/items, factionTemplate, wowhead drop rates), Questie Forever
-XP traces, ShortestPathForever zone bounds. XP at a given player level: xpmath.quest_xp (Forever formula).
+Sources: QuestieDB Forever (quests/npcs/objects/items, factionTemplate, wowhead drop rates), the level, XP and
+objective counts read by hand from every quest's Wowhead Forever page (data/quest_xp.json, data/quest_counts.json),
+ShortestPathForever zone bounds. XP at a given player level: xpmath.quest_xp (Forever formula).
 """
 import csv, json, math, os, re, sys
 from collections import defaultdict
@@ -628,8 +629,8 @@ for _fac in ('H', 'A'):
 #   hidden: true                     not in WoW Forever: left out, like Questie's own blacklist
 #   side: Alliance / Horde / both    who can take it (every race of that side; replaces QuestieDB's races)
 #   races: [race names], classes: [class names]   only these (qdb.RACE_BITS / CLASS_BITS names)
-#   questLevel, requiredLevel        the quest's level and the level needed to take it
-#   xp: n                            the experience it gives (0: none, the page's Gains list only reputation)
+#   questLevel, requiredLevel        the quest's level and the level needed to take it (questLevel wins over the
+#                                    hand-read level of data/quest_xp.json)
 #   repeatable: true / false
 #   startedBy, finishedBy: [npc ids] who gives it, who you turn it in to
 #   exclusiveTo: [quest ids]         doing any of them closes this one (replaces QuestieDB's list)
@@ -641,11 +642,21 @@ _QFX = os.path.join(ROOT, 'data', 'quest_fixes.json')
 QUEST_FIXES = {k: v for k, v in json.load(open(_QFX, encoding='utf-8')).items() if not k.startswith('_')} \
     if os.path.exists(_QFX) else {}
 _SIDES = {'Alliance': qdb.ALLIANCE_MASK, 'Horde': qdb.HORDE_MASK, 'both': qdb.ALLIANCE_MASK | qdb.HORDE_MASK}
-_QFX_KEYS = {'name', 'why', 'hidden', 'side', 'races', 'classes', 'questLevel', 'requiredLevel', 'xp', 'repeatable',
+_QFX_KEYS = {'name', 'why', 'hidden', 'side', 'races', 'classes', 'questLevel', 'requiredLevel', 'repeatable',
              'startedBy', 'finishedBy', 'exclusiveTo', 'requiredSourceItems', 'closedBy'}
 for _qid, _f in QUEST_FIXES.items():
     if set(_f) - _QFX_KEYS or not _f.get('why') or _qid not in qdb.Q:
-        sys.exit(f'data/quest_fixes.json {_qid}: unknown quest, no "why" or unknown keys {sorted(set(_f) - _QFX_KEYS)}')
+        sys.exit(f'data/quest_fixes.json {_qid}: unknown quest, no "why" or unknown keys {sorted(set(_f) - _QFX_KEYS)}'
+                 + (' (XP lives in data/quest_xp.json)' if 'xp' in _f else ''))
+
+# Quest level and XP (data/quest_xp.json, loaded by qdb as qdb.QXP): read by hand from every quest's Wowhead Forever
+# page and checked by a second, independent reading (notes/quest_xp/README.md). quest id -> {"level": the quick
+# facts' "Level:" (null when the page gives none: QuestieDB's level is used), "xp": the experience of the page's Gains
+# section (0 when it shows none: no Gains section, or reputation only), "read": the words read, "by": how it was
+# settled}. The XP is what WoW Forever gives at the quest's level, the multiplier of dungeon quests included, and is
+# copied as it is. Nothing here estimates, scales or parses one: a quest without an entry stops the build (read its
+# page and add it to the table).
+NO_XP = {}   # quest id -> name: built quests the table has no entry for
 for _fac in ('H', 'A'):
     _fx = RUNTIME['fixes'].setdefault(_fac, {})
     for _qid, _f in QUEST_FIXES.items():
@@ -698,9 +709,12 @@ def build(fac):
         if qid in fixes: q = dict(q, **fixes[qid])
         f = factions(q.get('requiredRaces'))
         if (fac == 'H' and 'Horde' not in f) or (fac == 'A' and 'Alliance' not in f): continue
-        lvl, xp = qdb.quest_xp(qid)
+        hx = qdb.QXP.get(qid)
+        if hx is None: NO_XP[qid] = q.get('name')
+        hx = hx or {}
+        lvl = hx.get('level') or q.get('questLevel')   # the page's level (hand-read), else QuestieDB's
         if 'questLevel' in (QUEST_FIXES.get(qid) or {}): lvl = QUEST_FIXES[qid]['questLevel']   # hand-checked level
-        src = (qdb.QXP.get(str(qid)) or [None, None, None])[2]
+        xp, src = hx.get('xp') or 0, hx.get('by')
         objs, targets, pts = objectives(q, fac, qid)
         txt = ' '.join(q.get('objectivesText') or [])
         fight = [m for o in objs for m in o.get('mobs', []) + o.get('dangerMobs', []) if m.get('maxLevel')]
@@ -854,57 +868,7 @@ def build(fac):
             'flags': flags, 'minutes': round(t, 1),
         }
         tag_dungeon(out[qid], q)
-    finalize_xp(out)
     return out
-
-
-# ---- Forever XP corrections (data/wowhead_forever_xp.json, read from Wowhead's Forever quest pages: base XP, level and
-# the XP "multiplier" Forever applies - dungeon quests get 1.95-2.675x). QuestieDB's XP tables hold the base value only
-# (Classic numbers for old quests, nothing for many Forever-new quests).
-#   - fetched quest: its base XP / level, times its multiplier
-#   - dungeon quest not fetched: its dungeon's multiplier (median of that dungeon's fetched quests), else the median of
-#     all dungeon multipliers
-#   - no base XP anywhere: the median base XP of quests of the same level (better than 0, which excluded the quest)
-def finalize_xp(out):
-    import statistics
-    path = os.path.join(ROOT, 'data', 'wowhead_forever_xp.json')
-    WH = json.load(open(path)) if os.path.exists(path) else {}
-    dm = {}
-    for qid, w in WH.items():
-        o = out.get(qid)
-        d = o and (o.get('dungeon') or o.get('nearDungeon'))
-        if d and (w.get('mult') or 1) > 1: dm.setdefault(d, []).append(w['mult'])
-    dmult = {d: statistics.median(v) for d, v in dm.items()}
-    gmult = statistics.median([m for v in dm.values() for m in v]) if dm else 2.2
-    by_level = {}
-    for o in out.values():
-        if o['xp']['base'] and o['questLevel']: by_level.setdefault(o['questLevel'], []).append(o['xp']['base'])
-    med = {l: statistics.median(v) for l, v in by_level.items()}
-    for qid, o in out.items():
-        x = o['xp']; w = WH.get(qid)
-        base, lvl, mult, src = x['base'], x['level'] or o['questLevel'], 1.0, x['source']
-        if w and w.get('xp'):
-            base, src = w['xp'], 'wowhead'
-            lvl = lvl or w.get('level')
-        if w and w.get('mult'):
-            mult = w['mult']
-        elif o.get('dungeon') or o.get('nearDungeon'):
-            mult, src = dmult.get(o.get('dungeon') or o['nearDungeon'], gmult), (src or '') + '+dungeon-mult-estimate'
-        if 'xp' in (QUEST_FIXES.get(qid) or {}):
-            # hand-checked (data/quest_fixes.json): the page's own experience, 0 when it gives only reputation
-            if lvl and not o['questLevel']: o['questLevel'] = lvl
-            o['xp'] = {'base': QUEST_FIXES[qid]['xp'], 'raw': QUEST_FIXES[qid]['xp'], 'mult': 1.0, 'level': lvl, 'source': 'hand'}
-            continue
-        if not base and not (lvl and lvl > 0):
-            # no level either (Forever-new quests): its monsters' level, else required level + 3
-            fl = o.get('fightLevels')
-            lvl = fl[1] if fl else ((o.get('requiredLevel') or 0) + 3 if o.get('requiredLevel') else None)
-            src = 'level-estimate'
-        if not base and lvl and lvl > 0:
-            near = [med[l] for l in (lvl, lvl - 1, lvl + 1) if l in med]
-            if near: base, src = round(near[0] / 50) * 50, 'level-median-estimate'
-        if lvl and not o['questLevel']: o['questLevel'] = lvl
-        o['xp'] = {'base': round(base * mult) if base else base, 'raw': base, 'mult': mult, 'level': lvl, 'source': src}
 
 
 # ---- dungeon quests: which dungeon (data/dungeons.json from tools/dungeons.py), which objectives are done inside
@@ -1004,6 +968,12 @@ if __name__ == '__main__':
         for (qid, key), (qname, oname) in sorted(NO_COUNT.items(), key=lambda kv: (int(kv[0][0]), kv[0][1])):
             print(f'  quest {qid} "{qname}": {key} "{oname}"')
         sys.exit(f'{len(NO_COUNT)} objectives have no hand-read count in data/quest_counts.json (listed above): read each '
+                 f'quest\'s Wowhead page and add them. Nothing was written.')
+    if NO_XP:
+        # no guessing: every level and XP is read by hand from the quest's Wowhead page (notes/quest_xp/README.md)
+        for qid, qname in sorted(NO_XP.items(), key=lambda kv: int(kv[0])):
+            print(f'  quest {qid} "{qname}"')
+        sys.exit(f'{len(NO_XP)} quests have no hand-read level and XP in data/quest_xp.json (listed above): read each '
                  f'quest\'s Wowhead page and add them. Nothing was written.')
     built = {qid for tab in tabs.values() for qid in tab}
     left = sorted(((qid, k) for qid in built for k, v in (HAND_COUNTS.get(qid) or {}).items()

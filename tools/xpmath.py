@@ -2,8 +2,8 @@
 
 Sources / assumptions:
 - Level curve identical to Classic (sum 1->60 = 4,084,700).
-- Quest XP: Questie traced values (data/questxp.json) are full-value XP; classic level
-  penalty applies when player level > quest level + 5.
+- Quest XP: the full value is what the quest's Wowhead Forever page gives at the quest's level (data/quest_xp.json,
+  read by hand); the level penalty applies when player level > quest level + 5.
 - Mob XP: classic formula for same/higher level mobs. For LOWER level mobs Forever uses the
   mob's level for the base (bug report: lvl10 vs lvl5 mob -> 40 XP Forever vs 54 Classic,
   both rested-doubled; matches base=mobLvl*5+45). Elites x2.
