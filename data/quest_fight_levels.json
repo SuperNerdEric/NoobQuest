@@ -1,0 +1,420 @@
+{
+ "_about": "Hand-checked monster levels for quests that QuestieDB gives no kill objective (missing objectives, named bosses you summon, ambushes on escorts, drops from mobs it does not list). Each was reviewed against its Wowhead Forever page (pins and comments) and the NPC levels in data/npcs.json. build_questdb.py uses these as the quest's fightLevels when it finds none of its own; elite: the fight needs the 'Elite and group quests' setting.",
+ "309": {
+  "levels": [
+   10,
+   14
+  ],
+  "mobs": "Dark Iron Ambusher 10, Dark Iron Raider 14",
+  "why": "escort: two Dark Iron raiders ambush Miran (Wowhead comments)"
+ },
+ "665": {
+  "levels": [
+   38,
+   40
+  ],
+  "mobs": "Cresting Exile water elementals 38-40",
+  "why": "escort: water elementals spawn in waves at the cave (Wowhead comments)"
+ },
+ "667": {
+  "levels": [
+   38,
+   41
+  ],
+  "mobs": "Daggerspine Raider/Sorceress/Marauder 38-41",
+  "why": "defend Shakes: three waves of level 40 naga (Wowhead comments)"
+ },
+ "1173": {
+  "levels": [
+   45,
+   45
+  ],
+  "mobs": "Overlord Mok'Morokk 45 elite",
+  "why": "duel the overlord; Wowhead type Elite",
+  "elite": true
+ },
+ "1843": {
+  "levels": [
+   26,
+   28
+  ],
+  "mobs": "Bleakheart satyrs 26-28",
+  "why": "class quest: farm Uncloven Satyr Hooves from Bleakheart satyrs (quest notes)"
+ },
+ "1845": {
+  "levels": [
+   28,
+   28
+  ],
+  "mobs": "Chimaera Matriarch 28",
+  "why": "class quest: the matriarch's drop (quest notes)"
+ },
+ "1847": {
+  "levels": [
+   26,
+   28
+  ],
+  "mobs": "Dragonmaw Raider/Bonewarder/Swamprunner 26-28",
+  "why": "class quest: Dragonmaw drops (quest notes)"
+ },
+ "2721": {
+  "levels": [
+   55,
+   55
+  ],
+  "mobs": "Kirith the Damned 55 elite",
+  "why": "kill Kirith in the Blasted Lands cave, then talk to his spirit; Wowhead type Elite",
+  "elite": true
+ },
+ "3367": {
+  "levels": [
+   43,
+   45
+  ],
+  "mobs": "Dark Iron Geologist/Watchman 43-45",
+  "why": "escort: Dorius is ambushed by Dark Irons in the Searing Gorge (Wowhead comments)"
+ },
+ "3382": {
+  "levels": [
+   48,
+   50
+  ],
+  "mobs": "Spitelash naga 49",
+  "why": "defend the crew from naga waves (Wowhead comments: level 49 naga)"
+ },
+ "4021": {
+  "levels": [
+   15,
+   20
+  ],
+  "mobs": "Kolkar Invader/Stormseer 15-17, Warlord Krom'zar 20 elite",
+  "why": "battle at the bunkers; Krom'zar is an elite with bodyguards (Wowhead comments)",
+  "elite": true
+ },
+ "4122": {
+  "levels": [
+   56,
+   56
+  ],
+  "mobs": "Grark Lorkrub 56 elite",
+  "why": "beat Grark to 20% in Blackrock Stronghold, then shackle him (Wowhead comments)",
+  "elite": true
+ },
+ "4763": {
+  "levels": [
+   19,
+   19
+  ],
+  "mobs": "Xabraxxis 19",
+  "why": "the summoned satyr corruptor drops the talisman (Wowhead comments)"
+ },
+ "5803": {
+  "levels": [
+   61,
+   61
+  ],
+  "mobs": "Araj the Summoner 61 elite",
+  "why": "destroy Araj in Andorhal; Wowhead type Elite",
+  "elite": true
+ },
+ "5804": {
+  "levels": [
+   61,
+   61
+  ],
+  "mobs": "Araj the Summoner 61 elite",
+  "why": "destroy Araj in Andorhal; Wowhead type Elite",
+  "elite": true
+ },
+ "6621": {
+  "levels": [
+   23,
+   26
+  ],
+  "mobs": "Enraged Foulweald 23-24, Chief Murgut 26",
+  "why": "defend the banner, then defeat Chief Murgut"
+ },
+ "7583": {
+  "levels": [
+   61,
+   61
+  ],
+  "mobs": "Doomguard Commander 61 elite",
+  "why": "warlock quest: capture a Doomguard Commander; Wowhead type Elite",
+  "elite": true
+ },
+ "79939": {
+  "levels": [
+   38,
+   39
+  ],
+  "mobs": "Burning Blade Summoner 38-39",
+  "why": "the Torn Letter drops from Burning Blade Summoners (Wowhead comments)"
+ },
+ "81924": {
+  "levels": [
+   47,
+   50
+  ],
+  "mobs": "Treant/Hippogryph/Moonkin Avatar 47-50",
+  "why": "druid quest: prove yourself to the three guardian spirits (Wowhead pins)"
+ },
+ "84213": {
+  "levels": [
+   60,
+   60
+  ],
+  "mobs": "Harvest Golem V000-A 60 elite",
+  "why": "the golem you demo the transmitter on; Wowhead type Elite",
+  "elite": true
+ },
+ "86747": {
+  "levels": [
+   51,
+   52
+  ],
+  "mobs": "Legashi Satyr 51-52",
+  "why": "horns from slain Legashi satyrs"
+ },
+ "86812": {
+  "levels": [
+   50,
+   53
+  ],
+  "mobs": "Mosshoof Courser 52-53, Thunderhead Skystormer 50-51",
+  "why": "weaken them to 35% before using the tincture (Wowhead comments)"
+ },
+ "87491": {
+  "levels": [
+   27,
+   31
+  ],
+  "mobs": "Dun Modr Dark Iron dwarves 27-31 elite",
+  "why": "escort: the Dark Irons attack on the way out; Wowhead type Elite",
+  "elite": true
+ },
+ "88812": {
+  "levels": [
+   53,
+   55
+  ],
+  "mobs": "Spitelash Battlemaster 53-54, Spitelash Enchantress 54-55",
+  "why": "kill objectives missing from QuestieDB (Wowhead pins)"
+ },
+ "88857": {
+  "levels": [
+   45,
+   47
+  ],
+  "mobs": "Haldarr Satyr/Trickster/Felsworn 45-47",
+  "why": "escort: two Haldarr ambushes (Wowhead comments)"
+ },
+ "88917": {
+  "levels": [
+   52,
+   52
+  ],
+  "mobs": "Lady Sesspira 52",
+  "why": "kill Lady Sesspira for the key to the staff's cache (Wowhead comments)"
+ },
+ "92169": {
+  "levels": [
+   60,
+   60
+  ],
+  "mobs": "Blackthorne Priest/Courier 60 elite",
+  "why": "slay 10 Blackthorne Pact members; Wowhead type Elite",
+  "elite": true
+ },
+ "92329": {
+  "levels": [
+   61,
+   61
+  ],
+  "mobs": "Ghansurok 61 elite",
+  "why": "draw Ghansurok in and fight it; Wowhead type Elite",
+  "elite": true
+ },
+ "92646": {
+  "levels": [
+   13,
+   13
+  ],
+  "mobs": "Duke Anvillaxx 13",
+  "why": "fight the Lorthuna event alongside Elaadrin and Ayessa"
+ },
+ "92894": {
+  "levels": [
+   39,
+   41
+  ],
+  "mobs": "Haggard Bones 39-41",
+  "why": "summon or slay Haggard Bones (Wowhead pins)"
+ },
+ "92959": {
+  "levels": [
+   56,
+   56
+  ],
+  "mobs": "Sunderbark 56 elite",
+  "why": "summon and kill Sunderbark; Wowhead type Elite",
+  "elite": true
+ },
+ "93429": {
+  "levels": [
+   36,
+   38
+  ],
+  "mobs": "Lost One Hunter/Muckdweller/Seer/Riftseeker 36-38",
+  "why": "slay 10 Lost Ones (Wowhead pins)"
+ },
+ "93444": {
+  "levels": [
+   57,
+   61
+  ],
+  "mobs": "Nightsaber Guardian 57-59, Ghansurok 61 elite",
+  "why": "kill a Nightsaber for the haunch, then Ghansurok; Wowhead type Elite",
+  "elite": true
+ },
+ "93835": {
+  "levels": [
+   13,
+   13
+  ],
+  "mobs": "Duke Anvillaxx 13",
+  "why": "fight the Lorthuna event alongside Elaadrin and Ayessa"
+ },
+ "94618": {
+  "levels": [
+   36,
+   37
+  ],
+  "mobs": "Coyote Prowler/Plains Coyote 36-37",
+  "why": "escort: two coyote ambushes on the way back (Wowhead comments)"
+ },
+ "94829": {
+  "levels": [
+   39,
+   40
+  ],
+  "mobs": "Twilight Raider 39-40",
+  "why": "mementos drop from Twilight Raiders (Wowhead pins)"
+ },
+ "94861": {
+  "levels": [
+   37,
+   38
+  ],
+  "mobs": "Hungry Crocolisk 37-38",
+  "why": "kill two waves of crocolisks while Curly is freed (Wowhead comments)"
+ },
+ "94888": {
+  "levels": [
+   43,
+   44
+  ],
+  "mobs": "Twilight Champion 43-44",
+  "why": "cage keys drop from Twilight Champions (Wowhead pins)"
+ },
+ "94963": {
+  "levels": [
+   38,
+   38
+  ],
+  "mobs": "Fuzzle 38 and two gnolls",
+  "why": "Fuzzle betrays you at the end of the escort (Wowhead comments)"
+ },
+ "95108": {
+  "levels": [
+   58,
+   58
+  ],
+  "mobs": "Deadwood Death Mystic 58",
+  "why": "kill two Death Mystics (Wowhead pins)"
+ },
+ "95273": {
+  "levels": [
+   59,
+   59
+  ],
+  "mobs": "Murkborn Elemental 59 elite",
+  "why": "the tonic summons an elite water elemental to kill (Wowhead comments)",
+  "elite": true
+ },
+ "95642": {
+  "levels": [
+   38,
+   41
+  ],
+  "mobs": "Empowered Brute 38-39, Twilight Ritualist 39-41",
+  "why": "samples come from their corpses (Wowhead comments)"
+ },
+ "96060": {
+  "levels": [
+   41,
+   43
+  ],
+  "mobs": "Blind Screecher/Prowler/Bear 41-43",
+  "why": "weaken wildlife to 25% and finish it with the blade (Wowhead pins)"
+ },
+ "96085": {
+  "levels": [
+   42,
+   42
+  ],
+  "mobs": "Krek the Noxious 42 elite",
+  "why": "kill the elite turtle upstream; Wowhead type Elite",
+  "elite": true
+ },
+ "96558": {
+  "levels": [
+   61,
+   61
+  ],
+  "mobs": "Spectral Frostwyrm 61 elite",
+  "why": "opening the cache summons an elite frostwyrm (Wowhead comments)",
+  "elite": true
+ },
+ "96786": {
+  "levels": [
+   35,
+   37
+  ],
+  "mobs": "Syndicate guards 35-37 elite",
+  "why": "rogue quest: the box is guarded at the Stromgarde Syndicate camp",
+  "elite": true
+ },
+ "97663": {
+  "levels": [
+   38,
+   40
+  ],
+  "mobs": "Dustbelcher Ogre/Brute 38-40",
+  "why": "Mus'hale's supplies drop from Dustbelcher ogres (Wowhead pins)"
+ },
+ "98430": {
+  "levels": [
+   5,
+   8
+  ],
+  "mobs": "Palemane gnolls 5-8",
+  "why": "escort out of Palemane Rock"
+ },
+ "99053": {
+  "levels": [
+   6,
+   9
+  ],
+  "mobs": "Gnarlpine furbolgs 6-9",
+  "why": "escort out of Ban'ethil Barrow Den"
+ },
+ "99144": {
+  "levels": [
+   6,
+   7
+  ],
+  "mobs": "Scarlet Warrior 6-7",
+  "why": "escort out of Crusader's Outpost; fast-respawning Scarlets on the tower stairs (Wowhead comments)"
+ }
+}
