@@ -283,6 +283,10 @@ G.Satisfied = satisfied   -- (tests)
 -- does a cached quest step still fit this character (rules, level)?
 local function fits(s)
 	local t, id = s[1], s[2]
+	-- an Auction House buy of an item the quest can farm instead: not with the setting off or once skipped
+	if t == STEP.BUY and NQ.Router.AhAlt(id, s[12]) then
+		return NQ.db.buyAuction ~= false and not NQ.Router.ahSkip[id .. ":" .. tostring(s[12])]
+	end
 	if t ~= STEP.ACCEPT then return true end
 	local q = NQ.Q[id]
 	if not q or not NQ.Router.Usable(q) then return false end
@@ -838,6 +842,16 @@ function G.Skip()
 	elseif s[1] == STEP.GO then   -- already past it (or found another way in): the quest stays
 		G.ViaMark(s[2], s[12] or 1, s[13])
 		G.ViaPin(s[2], s[12] or 1, s[13])   -- and stays reached when you are far from it (checkVia)
+	elseif s[1] == STEP.BUY and NQ.Router.AhAlt(s[2], s[12]) then
+		-- an Auction House buy of an item that drops (or lies about) in the world: farm it instead. Remembered for
+		-- this session's plans only; the quest stays
+		NQ.Router.ahSkip[s[2] .. ":" .. tostring(s[12])] = true
+		NQ.Print("not buying " .. tostring(s[14] ~= "" and s[14] or "the item") .. " - farming it for " .. questLink(s[2]) .. " instead")
+		table.remove(G.steps, 1)
+		G.mode = "live"   -- (the guide route counts on the buy: a live plan from here)
+		if not NQ.Router.Busy() then G.replanWhy = "Farming instead of buying"; G.Replan() end
+		G.Refresh()
+		return
 	elseif s[1] == STEP.ACCEPT or s[1] == STEP.OBJ or s[1] == STEP.TURNIN or s[1] == STEP.BUY then   -- (no item, no turn-in)
 		NQ.char.skipped[s[2]] = "player"
 		NQ.Print("skipped " .. questLink(s[2]) .. SKIP_NOTE)

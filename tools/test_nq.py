@@ -1583,6 +1583,69 @@ return "ok | quest " .. id .. " (" .. q[1] .. ")"
 print('auction house option:', _ah)
 if not _ah.startswith('ok'): sys.exit(1)
 
+# items the Auction House sells too (F.AHALT): the farm stop carries the buy as its alternative, the insertion keeps the
+# cheaper (farming credited its kills' XP at the grind rate), the setting off drops the alternative, and skipping the
+# buy step farms instead for this session without skipping the quest
+_ahalt = L.execute('''
+local R, NQ, F, STEP, G = NoobQuest.Router, NoobQuest, NoobQuest.F, NoobQuest.STEP, NoobQuest.Guide
+local fails = {}
+local id, q
+for qid, qq in pairs(NQ.Q) do
+  if type(qq[F.AHALT]) == "table" and R.Usable(qq) and not NQ.state.log[qid] then
+    if not id or qid < id then id, q = qid, qq end
+  end
+end
+if not id then return "no quest with an Auction House alternative" end
+local a = q[F.AHALT][1]
+local function farmStop(stops) for _, st in ipairs(stops) do if st[1] == "obj" and st.ah then return st end end end
+local pos = R.W(q[F.S])
+local stops = R.QuestStops(id, q, false, false, pos)
+local fs = farmStop(stops)
+if not fs then return "quest " .. id .. ": no farm stop with a buy alternative" end
+if not (fs.ah[1] == "buy" and fs.ah.alts and #fs.ah.alts > 0 and fs.ah.farmWork == fs[4]) then fails[#fails+1] = "bad buy alternative" end
+-- the choice: both variants tried, the cheaper kept after the kill credit
+local function variant(useBuy)
+  local out = {}
+  for _, st in ipairs(stops) do
+    if st == fs then
+      if useBuy then out[#out+1] = st.ah else local c = {} for k, v in pairs(st) do c[k] = v end c.ah = nil out[#out+1] = c end
+    else out[#out+1] = st end
+  end
+  return out
+end
+local ahPos = R.W(fs.ah.alts[1])
+for _, base in ipairs({ { { "obj", 1, ahPos, 60 } }, {} }) do
+  local _, a1 = R.InsertStops(base, variant(false), pos, 1)
+  local _, a2 = R.InsertStops(base, variant(true), pos, 1)
+  local r, add = R.InsertStops(base, stops, pos, 1)
+  local L, xp = R.planLevel or NQ.state.level, 0
+  for _, kk in ipairs(a[4]) do xp = xp + kk[1] * NQ.MobXP(math.floor(L), kk[2]) end
+  local wantBuy = a2 < a1 - xp / R.GrindRate(L)
+  local bought = false
+  for _, st in ipairs(r or {}) do if st[1] == "buy" and st[2] == id then bought = true end end
+  if bought ~= wantBuy then fails[#fails+1] = "picked " .. (bought and "buy" or "farm") .. " (farm " .. math.floor(a1) .. " s - kill credit " .. math.floor(xp / R.GrindRate(L)) .. " s, buy " .. math.floor(a2) .. " s)" end
+  if bought then for _, st in ipairs(r) do if st[1] == "buy" and st[2] == id and st.farmWork ~= fs[4] then fails[#fails+1] = "placed buy lost farmWork" end end end
+end
+-- the setting off: no alternative
+NQ.db.buyAuction = false
+if farmStop(R.QuestStops(id, q, false, false, pos)) then fails[#fails+1] = "alternative with the setting off" end
+NQ.db.buyAuction = true
+-- skip the buy step: farmed from now on, the quest stays
+local was = { G.mode, G.steps, NQ.char.skipped[id] }
+G.mode = "live"
+G.steps = { { STEP.BUY, id, 1, 50, 50, NQ.state.level, 1, 0, 0, "at the X Auction House", 0, a[2], a[3], "item" } }
+G.Skip()
+if not R.ahSkip[id .. ":" .. a[2]] then fails[#fails+1] = "skip not remembered" end
+if NQ.char.skipped[id] then fails[#fails+1] = "skipping the buy skipped the quest" end
+if farmStop(R.QuestStops(id, q, false, false, pos)) then fails[#fails+1] = "alternative after the skip" end
+R.ahSkip = {}
+while R.Busy() do runTimers(1) end
+G.mode, G.steps, NQ.char.skipped[id] = was[1], was[2], was[3]
+return #fails == 0 and ("ok | quest " .. id .. " (" .. q[1] .. "), " .. tostring(a[5][1][10])) or table.concat(fails, "; ")
+''')
+print('auction house alternative:', _ahalt)
+if not _ahalt.startswith('ok'): sys.exit(1)
+
 print('looted quest items:', _slot)
 if not _slot.startswith('ok'): sys.exit(1)
 _w = NQ.Travel.stats

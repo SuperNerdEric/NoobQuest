@@ -124,6 +124,7 @@ function S.Build(opts)
 
 	local rows, xpTotal, grindS, stats = {}, 0, 0, { quests = 0, windows = 0, hearths = 0 }
 	local objWork = {}             -- quest -> its objective stops' work when picked up (each stop earns its share of kills)
+	local boughtWork = {}          -- quest -> farm work of items bought at the Auction House before the accept (kills never earned)
 	S.levelClock = {}              -- level -> seconds played when it was reached (comparing journeys level by level)
 	local function addXP(x)
 		local L0 = state.level
@@ -200,7 +201,7 @@ function S.Build(opts)
 			for _, s in ipairs(R.QuestStops(id, q, true, false, state.pos)) do
 				if s[1] == "obj" and not s.rep then w = w + s[4] end
 			end
-			objWork[id] = w
+			objWork[id] = w + (boughtWork[id] or 0)
 			if leftStops(id, q) == 0 then state.logDone[id] = true end
 		elseif kind == "obj" or kind == "buy" then
 			local p = stop[5]
@@ -212,6 +213,8 @@ function S.Build(opts)
 				if plan and (plan.sideFaction or 0) ~= 0 then rep[plan.sideFaction] = NQ.Rep(plan.sideFaction) - (plan.sideLoss or 0) end   -- sideLoss: standing lost
 			elseif kind == "buy" then
 				if p and p[8] then bags[p[8]] = (bags[p[8]] or 0) + (p[9] or 1) end
+				-- bought instead of farmed: picked up already, its farm stop is in objWork; before, it is added at the accept
+				if stop.farmWork and not state.log[id] then boughtWork[id] = (boughtWork[id] or 0) + stop.farmWork end
 			else
 				local full = stop.full or stop[4]
 				if objWork[id] and objWork[id] > 0 then
