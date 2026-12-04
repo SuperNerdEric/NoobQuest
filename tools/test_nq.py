@@ -797,7 +797,7 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('complete dungeon/elite turn-ins:', _doneTurnin)
 if not _doneTurnin.startswith('ok'): sys.exit(1)
 
-# "Set your hearthstone" off: the plan adds no bind step at the inn it keeps returning to, and a guide's bind step
+# "Route hearthstone changes" off: the plan adds no bind step at the inn it keeps returning to, and a guide's bind step
 # counts as done (skipped)
 _sethearth = L.execute('''
 local NQ = NoobQuest
