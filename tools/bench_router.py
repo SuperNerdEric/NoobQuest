@@ -172,6 +172,20 @@ def journeys():
     return out
 
 
+def rxp_states():
+    """the RestedXP reference: each race's RestedXP Forever guides (non-dungeon, data/rxp_routes.json) followed step by
+    step from level 1 in the same simulated world, no planning (tools/rxp_extract.py; Simulate.lua opts.follow)"""
+    p = os.path.join(ROOT, 'data', 'rxp_routes.json')
+    if not os.path.exists(p): return []
+    R = json.load(open(p, encoding='utf-8'))['races']
+    return [{'id': f'RXP-{race}', 'fac': r['fac'], 'race': race, 'level': 1, 'skip': 0.0, 'dungeons': False, 'behind': 0,
+             'to': 60.0, 'maxHours': JOURNEY_HOURS, 'rxp': True, 'guides': r['guides']} for race, r in R.items()]
+
+
+def rxp_steps(race):
+    return json.load(open(os.path.join(ROOT, 'data', 'rxp_routes.json'), encoding='utf-8'))['races'][race]['steps']
+
+
 def start_of(st, root):
     """the character at state st, from the guide route it followed: completed quests, position, flight paths, bind"""
     if st['level'] <= 1: return None
@@ -233,10 +247,13 @@ def run_state(st, root, sim, runtime, lns, seed, fresh, var=None):
             'maxHours': st.get('maxHours', MAX_HOURS), 'onPlan': on_plan}
     if var['db']: opts['db'] = L.table_from(var['db'])
     if start: opts['start'] = lt(start)
+    if st.get('rxp'): opts['follow'], opts['useCached'] = lt(rxp_steps(st['race'])), False
     t0 = time.process_time()
     rows, summary = L.eval('NoobQuest.Sim.Build')(L.table_from(opts))
     cpu = time.process_time() - t0
     walked = [[rows[i][k] for k in range(1, 7)] for i in range(1, len(rows) + 1)]
+    lc = L.eval('NoobQuest.Sim.levelClock')   # (older harness: none)
+    fol = summary['follow']
     return {
         'id': st['id'], 'state': st, 'runtime': runtime, 'lns': lns, 'seed': seed, 'fresh': fresh,
         'hours': summary['hours'], 'levelReached': summary['level'], 'quests': summary['quests'],
@@ -249,6 +266,9 @@ def run_state(st, root, sim, runtime, lns, seed, fresh, var=None):
         # what the greedy loop took (single quests, dungeon runs, hub bundles) and, on whole journeys, each turn-in
         'picks': {k: v for k, v in (L.eval('NoobQuest.Router.picks') or {}).items()},   # older routers: none
         'turnins': [[w[1], w[5]] for w in walked if w[0] == 3] if st.get('to') else None,
+        # whole journeys and the RestedXP reference: hours played when each level was reached
+        'levelHours': {int(k): v / 3600 for k, v in lc.items()} if lc and st.get('to') else None,
+        'follow': {k: fol[k] for k in fol} if fol else None,
     }
 
 
@@ -260,12 +280,13 @@ def cmd_run(args):
     sim = os.path.abspath(opt('--sim', os.path.join(ROOT, 'nq_src', 'Simulate.lua')))
     runtime, lns, seeds, fresh = opt('--runtime', 'lua51'), int(opt('--lns', 0)), int(opt('--seeds', 1)), '--fresh' in args
     var = opt('--variant')
-    todo = journeys() if '--journeys' in args else states()
+    todo = rxp_states() if '--rxp' in args else journeys() if '--journeys' in args else states()
+    if '--rxp' in args: var = None   # a fixed route: no planner variant
     if opt('--only'): todo = [s for s in todo if s['id'] in opt('--only').split(',')]
     if opt('--shard'):
         i, n = map(int, opt('--shard').split('/'))
         todo = todo[i::n]
-    sides = [('base', pair), ('head', root)] if pair else [(var or '', root)]
+    sides = [('base', pair), ('head', root)] if pair else [('rxp' if '--rxp' in args else var or '', root)]
     for side, _ in sides: os.makedirs(os.path.join(out, side), exist_ok=True)
     print(f'{len(todo)} states, {runtime}, lns {lns} x {seeds} seed(s){", fresh" if fresh else ""}, router from '
           + ', '.join(f'{n or "this run"} {r}' for n, r in sides), flush=True)
@@ -289,7 +310,7 @@ def run_one(st, side, root, sim, runtime, lns, seeds, fresh, out, var=None):
     json.dump(best, open(os.path.join(out, side, st['id'] + '.json'), 'w'))
     if 'error' in best: print(f"{side:4s} {st['id']:24s} ERROR {best['error'][:300]}", flush=True)
     else:
-        print(f"{side:4s} {st['id']:24s} {best['hours']:6.2f} h to {best['levelReached']:.1f}, score {best['score']:9.0f}, "
+        print(f"{side:4s} {st['id']:24s} {best['hours']:6.2f} h to {best['levelReached']:.1f}, score {best['score'] or 0:9.0f}, "
               f"{best['windows']} plans, plan cpu {best['planCpu']:6.1f}s (worst {best['planCpuMax']:.1f}s), "
               f"slice {best['maxSliceMs']:.0f} ms", flush=True)
 
@@ -404,8 +425,10 @@ def cmd_matrix(args):
     ns, nl = int(opt('--short', 2)), int(opt('--long', 4))
     parts = ([(f's{i}', f'--shard {i}/{ns}', f'mid-game states (part {i + 1} of {ns})') for i in range(ns)]
              + [(f'j{i}', f'--journeys --shard {i}/{nl}', f'1-60 journeys (part {i + 1} of {nl})') for i in range(nl)])
-    print(json.dumps({'include': [{'variant': n, 'part': p, 'args': a, 'label': f'{n}: {d}'}
-                                  for n in names for p, a, d in parts]}))
+    inc = [{'variant': n, 'part': p, 'args': a, 'label': f'{n}: {d}'} for n in names for p, a, d in parts]
+    if rxp_states():   # the RestedXP reference, once (no planner: the same for every variant)
+        inc.append({'variant': 'rxp', 'part': 'r0', 'args': '--rxp', 'label': 'RestedXP guides (reference)'})
+    print(json.dumps({'include': inc}))
 
 
 def cmd_leaderboard(args):
@@ -413,7 +436,8 @@ def cmd_leaderboard(args):
     def opt(name, d=None): return args[args.index(name) + 1] if name in args else d
     res = args[0]
     best = load(opt('--best'))
-    names = sorted(d for d in os.listdir(res) if os.path.isdir(os.path.join(res, d)))
+    names = sorted(d for d in os.listdir(res) if os.path.isdir(os.path.join(res, d)) and d != 'rxp')
+    rxp = load(os.path.join(res, 'rxp'))
     data = {n: load(os.path.join(res, n)) for n in names}
     bname = opt('--base', 'base')
     base = data.get(bname, {})
@@ -468,12 +492,63 @@ def cmd_leaderboard(args):
             L.append(f"| {r['name']} | " + ' | '.join(f"{r['perJourney'][i]:.1f}" if i in r['perJourney'] else '–'
                                                   for i in jids) + ' |')
         L += ['', '</details>']
-    errs = [f"- {n} `{i}`: {data[n][i]['error'][:300]}" for n in names for i in data[n] if 'error' in data[n][i]]
+    L += rxp_section(rxp, data, bname, [r['name'] for r in rows])
+    errs = [f"- {n} `{i}`: {d[i]['error'][:300]}" for n, d in list(data.items()) + [('rxp', rxp)] for i in d if 'error' in d[i]]
     if errs: L += ['', '**Errors:**'] + errs[:40]
     text = '\n'.join(L) + '\n'
     if opt('--out'): open(opt('--out'), 'w', encoding='utf-8').write(text)
     if opt('--json'): json.dump(rows, open(opt('--json'), 'w'))
     print(text)
+
+
+def rxp_section(rxp, data, bname, order):
+    """our whole journeys against the RestedXP guides, played in the same world: hours to reach the level each race's
+    RestedXP guides end at (they stop around 21-22), and at checkpoints on the way"""
+    if not rxp: return []
+    def at(r, lv):
+        if not r or 'error' in r or not r.get('levelHours'): return None
+        lh = r['levelHours']
+        return lh.get(str(lv), lh.get(lv))
+    base = data.get(bname, {})
+    L = ['', '## Against the RestedXP guides', '',
+         'Each race\'s RestedXP Forever speedrun guides (non-dungeon, Warrior; `data/rxp_routes.json`, from '
+         '`tools/rxp_extract.py`) followed step by step from level 1 in the same simulated world as our journeys (same '
+         'travel, kill, quest-XP and grind model; steps skipped by level and quest checks as RestedXP does), against our '
+         f'journey (`{bname}`, no dungeons) to the same level. Lower is better; Δ is ours against RestedXP.', '',
+         '| race | RXP guides | RXP ends at | RXP hours | ours | Δ | to 10: RXP / ours | to 15: RXP / ours | RXP quests | RXP grind min | RXP route fidelity |',
+         '|---|---|---|---|---|---|---|---|---|---|---|']
+    tr = to = 0.0
+    ends = {}
+    for sid in sorted(rxp):
+        r = rxp[sid]; race = sid[4:]
+        if 'error' in r: L.append(f'| {race} | error |' + ' |' * 9); continue
+        k = int(r['levelReached'] + 1e-9)
+        ends[race] = k
+        b = base.get(f'J-{race}')
+        rh, oh = at(r, k), at(b, k)
+        cell = lambda lv: f"{at(r, lv):.1f} / {at(b, lv):.1f}" if at(r, lv) is not None and at(b, lv) is not None else '–'
+        f = r.get('follow') or {}
+        fid = (f"{f.get('missing', 0):.0f} quests not in our data, {f.get('prereq', 0):.0f} before our prereqs, "
+               f"{f.get('forcedObj', 0):.0f} objectives done at the turn-in, {f.get('levelGrindMinutes', 0):.0f} min ground for a quest's level"
+               + (f"; slowest quest {f['worstQuest']:.0f} ({f['worstMinutes']:.0f} min)" if f.get('worstQuest') else ''))
+        fmt = lambda h: f'{h:.2f}' if h is not None else '–'
+        d = f'{pct(oh, rh):+.1f}%' if rh and oh is not None else '–'
+        if rh is not None and oh is not None: tr += rh; to += oh
+        L.append(f"| {race} | {len(r['state'].get('guides') or [])} | {k} | {fmt(rh)} | {fmt(oh)} | {d} | {cell(10)} "
+                 f"| {cell(15)} | {r['quests']} | {r['grindMinutes']:.0f} | {fid} |")
+    if tr:
+        L += ['', f'**All races, to where RestedXP ends:** RestedXP {tr:.1f} h, ours ({bname}) {to:.1f} h ({pct(to, tr):+.1f}%).']
+    vs = []
+    for n in order:
+        d = data.get(n, {})
+        pairs = [(at(rxp.get(f'RXP-{race}'), k), at(d.get(f'J-{race}'), k)) for race, k in ends.items()]
+        pairs = [(a, b) for a, b in pairs if a is not None and b is not None]
+        if pairs:
+            a, b = sum(p[0] for p in pairs), sum(p[1] for p in pairs)
+            vs.append(f'| {n} | {b:.1f} h ({len(pairs)} races) | {a:.1f} h | {pct(b, a):+.1f}% |')
+    if vs:
+        L += ['', '| variant | hours to RestedXP\'s end levels | RestedXP | against RestedXP |', '|---|---|---|---|'] + vs
+    return L
 
 
 if __name__ == '__main__':
