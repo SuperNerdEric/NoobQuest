@@ -1697,7 +1697,7 @@ function R.PlanWindow(state, rules, region, opts)
 		local rr = q[F.REPREQ]
 		if not state.log[id] and rr and rr ~= 0 then   -- standing needed to pick it up
 			if rr[1] > 0 and NQ.Rep(rr[1]) < rr[2] then return "repneed" end
-			if rr[3] > 0 and NQ.Rep(rr[3]) > rr[4] then return "repneed" end
+			if rr[3] > 0 and NQ.Rep(rr[3]) >= rr[4] then return "repneed" end   -- offered only below it (RequiredMaxRepValue)
 		end
 		local rp = R.RepPlan(q, L, rules.above)
 		if rp == nil then return "rep" end           -- no safe way to reach the standing it needs

@@ -202,6 +202,8 @@ def quest_rows(fac):
     global NOTES
     NOTES = note_ids()
     T = json.load(open(os.path.join(ROOT, 'data', f'questdb_{fac}.json')))
+    # factions some quest needs a standing with: their turn-in gains go in [36] so the guide simulation earns them
+    gating = {r[k][0] for r in (q.get('reputation') for q in T.values()) if r for k in ('min', 'max') if r[k]}
     rows = []
     for qid, q in T.items():
         fl = q['flags']
@@ -308,7 +310,8 @@ def quest_rows(fac):
                                 int(sitem['id']) if sitem else 0, (sitem or {}).get('name') or '',   # 31, 32: start item
                                 gate_row(q.get('gate')),   # 33: when Questie offers it (see nq_src/Data.lua GATE)
                                 quest_items(q),   # 34: items the quest uses (bag tooltips)
-                                near if str(near) in DUNGEONS else 0]))   # 35: dungeon it is filed under, done outside
+                                near if str(near) in DUNGEONS else 0,   # 35: dungeon it is filed under, done outside
+                                [[f, a] for f, a in q.get('repReward') or [] if f in gating and a] or 0]))   # 36: standing gained
     return rows
 
 

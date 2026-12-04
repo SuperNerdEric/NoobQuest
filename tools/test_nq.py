@@ -132,7 +132,10 @@ for q in COMPQ: L.execute(f'P.completed[{q}] = true')
 REPS = {}
 if '--rep' in sys.argv:   # standings, e.g. --rep "93=-10000,92=5000"
     i = sys.argv.index('--rep'); REPS = dict(x.split('=') for x in sys.argv[i + 1].split(',')); del sys.argv[i:i + 2]
-L.execute('P.rep = {}; C_Reputation = {GetFactionDataByID = function(f) return {factionID = f, name = "Faction " .. f, currentStanding = P.rep[f] or 0} end}')
+L.execute('''P.rep = {}; C_Reputation = {GetFactionDataByID = function(f)
+  local v = P.rep[f] or 0
+  local r = v >= 42000 and 8 or v >= 21000 and 7 or v >= 9000 and 6 or v >= 3000 and 5 or v >= 0 and 4 or v >= -3000 and 3 or v >= -6000 and 2 or 1
+  return {factionID = f, name = "Faction " .. f, currentStanding = v, reaction = r} end}''')
 for f, v in REPS.items(): L.execute(f'P.rep[{int(f)}] = {int(v)}')
 DONEQ = []
 if '--done' in sys.argv:   # quests in the log that are complete (ready to turn in)
@@ -473,6 +476,43 @@ return (#fails == 0 and "ok" or table.concat(fails, "; "))
 ''')
 print('shared caves and giver waypoints:', _cave)
 if not _cave.startswith('ok'): sys.exit(1)
+
+# reputation to pick up (data/quest_rep.json): Encroaching Corruption (86799) needs Neutral with Timbermaw Hold; the
+# repeatable Kirin Tor turn-in is offered only below Honored; a faction not met yet reads as its starting standing
+_rep = L.execute('''
+local NQ, R = NoobQuest, NoobQuest.Router
+local fails = {}
+local q = NQ.Q[86799]
+if not q then return "no quest 86799" end
+local rr = q[NQ.F.REPREQ]
+if not (type(rr) == "table" and rr[1] == 576 and rr[2] == 0) then fails[#fails + 1] = "86799 has no Timbermaw Neutral requirement" end
+local function planned(standing)
+  P.rep[576] = standing; NQ.ResetRep()
+  local st = {}
+  for k, v in pairs(NQ.state) do st[k] = v end
+  st.level = 51; st.completed = {}; st.log = {}; st.logDone = {}; st.logCount = 0
+  local s = q[NQ.F.S]
+  st.pos = { s[4], s[5], s[6], s[1], s[2], s[3] }
+  local route = R.PlanWindow(st, R.Ladder()[1], nil, { only = { [86799] = true }, lookahead = 1000 })
+  for _, stop in ipairs(route or {}) do if stop[2] == 86799 then return true end end
+  return false
+end
+local hostile, neutral = planned(-3500), planned(0)
+if hostile then fails[#fails + 1] = "planned at Hostile" end
+if not neutral then fails[#fails + 1] = "not planned at Neutral" end
+P.rep[576] = nil; NQ.ResetRep()
+-- not met yet: the client reads 0 without a Neutral reaction -> the starting standing (Hostile)
+local real = C_Reputation.GetFactionDataByID
+C_Reputation.GetFactionDataByID = function(f) return { factionID = f, currentStanding = 0 } end
+NQ.ResetRep()
+local unmet = NQ.Rep(576)
+C_Reputation.GetFactionDataByID = real; NQ.ResetRep()
+if unmet >= 0 then fails[#fails + 1] = "unmet Timbermaw reads " .. unmet end
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | 86799 at Hostile: %s, at Neutral: %s; unmet Timbermaw %d",
+  tostring(hostile), tostring(neutral), unmet)
+''')
+print('reputation to pick up:', _rep)
+if not _rep.startswith('ok'): sys.exit(1)
 
 # quest links: step lines and the quest log panel carry |Hquest links; plain text strips them
 _links = L.execute('''

@@ -500,6 +500,18 @@ for _fac in ('H', 'A'):
         if 'preQuestSingle' in _fix: _fix['preQuestGroup'] = None
         _fx[_qid] = dict(_fx.get(_qid, {}), **_fix)
 
+# Hand-checked reputation needed to pick a quest up (data/quest_rep.json, quest id -> {min: [faction, standing] or
+# null, max: [faction, standing] or null}), from the Wowhead Forever pages and comments: new Forever quests come with
+# none (Encroaching Corruption: Neutral with Timbermaw Hold), and a few of Questie's are wrong for Forever.
+# Replaces Questie's requiredMinRep / requiredMaxRep for both factions.
+_REP = os.path.join(ROOT, 'data', 'quest_rep.json')
+REPS = {k: v for k, v in json.load(open(_REP, encoding='utf-8')).items() if not k.startswith('_')} \
+    if os.path.exists(_REP) else {}
+for _fac in ('H', 'A'):
+    _fx = RUNTIME['fixes'].setdefault(_fac, {})
+    for _qid, _r in REPS.items():
+        _fx[_qid] = dict(_fx.get(_qid, {}), requiredMinRep=_r.get('min'), requiredMaxRep=_r.get('max'))
+
 
 def gate(q, QF):
     """when Questie offers a quest, beyond level and prerequisites (QuestieDB.IsDoable):
@@ -662,6 +674,7 @@ def build(fac):
             'races': bits(q.get('requiredRaces'), RACES) if q.get('requiredRaces') and len(f) < 2 or (q.get('requiredRaces') and bin(q.get('requiredRaces')).count('1') < 5) else [],
             'classes': bits(q.get('requiredClasses'), CLASSES),
             'reputation': {'min': q.get('requiredMinRep'), 'max': q.get('requiredMaxRep')} if q.get('requiredMinRep') or q.get('requiredMaxRep') else None,
+            'repReward': q.get('reputationReward') or [],   # [[faction, amount]] gained on turn-in
             'skill': q.get('requiredSkill'), 'spell': q.get('requiredSpell'),
             # Questie checks preQuestGroup only when there is no preQuestSingle; negative entries: that quest exactly
             'prereqAll': [] if q.get('preQuestSingle') else [abs(p) for p in q.get('preQuestGroup') or []],
