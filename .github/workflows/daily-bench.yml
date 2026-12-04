@@ -1,6 +1,6 @@
 # Daily benchmark of main (tools/bench_router.py): once a day, and only when code or data changed since the last
 # benchmarked commit. Every run's results are kept for good on the bench-history branch (run artifacts expire):
-#   HISTORY.md                     one line per run (journey and state totals), newest last
+#   HISTORY.md                     one line per run (journey and state totals, the gap to the RestedXP guides), newest last
 #   history/<date>_<sha>/          that run's per-state results (JSON) and summary.md: the comparison with the run before,
 #                                  with the commits in between
 # A bug fix that moves the numbers shows up as a step in HISTORY.md. Run it by hand: gh workflow run daily-bench.yml
@@ -66,6 +66,8 @@ jobs:
           - { label: '1-60 journeys (part 4 of 6)', args: '--journeys --shard 3/6', runtime: luajit }
           - { label: '1-60 journeys (part 5 of 6)', args: '--journeys --shard 4/6', runtime: luajit }
           - { label: '1-60 journeys (part 6 of 6)', args: '--journeys --shard 5/6', runtime: luajit }
+          # the RestedXP guides followed in the same world (out/rxp): the yardstick for the journeys
+          - { label: 'RestedXP guides (reference)', args: '--rxp', runtime: luajit }
     steps:
       - uses: actions/checkout@v4
         with: { ref: '${{ needs.check.outputs.sha }}' }
@@ -75,6 +77,8 @@ jobs:
       - name: Build the addon data
         run: python -I tools/build_nq.py > build.log 2>&1 || { tail -50 build.log; exit 1; }
       - name: Play
+        # the key of the whole 1-60 RestedXP route (data/rxp_routes_full.json.enc: paid guides, never in the clear here)
+        env: { RXP_KEY: '${{ secrets.RXP_KEY }}' }
         run: python -I tools/bench_router.py run ${{ matrix.args }} --out out --runtime ${{ matrix.runtime }}
       - uses: actions/upload-artifact@v4
         with: { name: 'daily-${{ strategy.job-index }}', path: out }
@@ -104,6 +108,7 @@ jobs:
           d="$(date -u +%Y-%m-%d)_${SHA:0:7}"
           dir="hist/history/$d"
           mkdir -p "$dir" && cp today/*.json "$dir/"
+          [ -d today/rxp ] && cp -r today/rxp "$dir/"   # the RestedXP reference (no turn-in order: the paid route stays private)
           prev="$(cat hist/latest-dir.txt 2>/dev/null || true)"
           {
             echo "# Benchmark of main at ${SHA:0:7} ($(date -u +%Y-%m-%d))"
@@ -123,6 +128,7 @@ jobs:
           [ -f hist/HISTORY.md ] || {
             printf '# Daily benchmark history (main)\n\nOne line per run, oldest first. A jump between two lines is a change in the code or data between those commits: open that run'"'"'s summary.\n\n' > hist/HISTORY.md
             python -I code/tools/bench_router.py history-row --header >> hist/HISTORY.md; }
+          python -I code/tools/bench_router.py history-row --fix-header hist/HISTORY.md   # adds the RestedXP column once
           python -I code/tools/bench_router.py history-row "$dir" --date "$(date -u +%Y-%m-%d)" --sha "$SHA" --link "history/$d/summary.md" >> hist/HISTORY.md
           echo "$SHA" > hist/latest.txt
           echo "$d" > hist/latest-dir.txt
