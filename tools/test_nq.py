@@ -850,42 +850,72 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('skip with a full log:', _skipfull)
 if not _skipfull.startswith('ok'): sys.exit(1)
 
-# a quest skipped long ago, still in a full log: the plan never looks at skipped quests (not in R.dropped), so the
-# abandon list must still offer it, first (Brutal Politics at level 51 was never suggested; low-value quests were)
+# the quest log at its cap: the finished route gets an Abandon step only where a pickup would overflow it, one per
+# slot it needs (no fixed slack), from the log quests it does not use - skipped-for-good first (Brutal Politics was
+# never suggested), kept ones never; with none left, the quest worth least to the route there leaves it
 _abskip = L.execute('''
 local NQ = NoobQuest
 local R = NQ.Router
 local F, FLAG = NQ.F, NQ.FLAG
-local pick = {}   -- two quests of this faction that are not dungeon or elite quests
+local pick = {}   -- quests that are not dungeon or elite quests
 for id, q in pairs(NQ.Q) do
-	if #pick < 2 and not R.DungeonOf(q) and not NQ.HasBit(q[F.FLAGS], FLAG.eliteTarget) and not NQ.DungeonChain[id] then pick[#pick + 1] = id end
+	if #pick < 6 and not R.DungeonOf(q) and not NQ.HasBit(q[F.FLAGS], FLAG.eliteTarget) and not NQ.DungeonChain[id] then pick[#pick + 1] = id end
 end
-local A, B = pick[1], pick[2]
+table.sort(pick)
+local A, B, C, D, E, G = pick[1], pick[2], pick[3], pick[4], pick[5], pick[6]
 local fails = {}
 local savedDrop, savedSkip, savedKeep = R.dropped, NQ.char.skipped, NQ.char.keepInLog
-NQ.char.skipped, NQ.char.keepInLog = { [A] = true }, {}
-R.dropped = { { B, "value" } }
-local state = { log = { [A] = true, [B] = true }, logDone = {}, completed = {}, level = NQ.state.level, logCount = NQ.LOG_CAP }
-local out = R.AbandonList(state)
-if not (out[1] and out[1][1] == A and out[1][2] == "skipped") then fails[#fails + 1] = "skipped quest not first: " .. tostring(out[1] and out[1][1]) end
-if not (out[2] and out[2][1] == B and out[2][2] == "") then fails[#fails + 1] = "low-value quest not second" end
-state.logCount = NQ.LOG_CAP - 7   -- one slot to free: the skipped quest is the one
-out = R.AbandonList(state)
-if not (#out == 1 and out[1][1] == A) then fails[#fails + 1] = "one slot: " .. #out .. " quests, first " .. tostring(out[1] and out[1][1]) end
-local savedLim = NQ.db.logLimit
-NQ.db.logLimit = 20   -- a lower quest log limit: the same 33 quests are now 21 over (20 - 8 slack)
-out = R.AbandonList(state)
-if #out ~= 2 then fails[#fails + 1] = "limit 20: " .. #out .. " quests (want both)" end
-NQ.db.logLimit = 5    -- below the slider: clamped to 10
-if NQ.LogCap() ~= 10 then fails[#fails + 1] = "limit 5 not clamped: " .. NQ.LogCap() end
-NQ.db.logLimit = savedLim
-NQ.char.keepInLog[A] = true   -- kept: never suggested
-out = R.AbandonList(state)
-if out[1] and out[1][1] == A then fails[#fails + 1] = "kept quest suggested" end
+local town = { 1, -7112, -3828, 1446, 52.3, 26.89 }
+local cap = NQ.LogCap()
+local function st(n) return { log = { [A] = true, [B] = true, [C] = true }, logDone = {}, completed = {}, level = NQ.state.level, logCount = n, pos = town } end
+local function route() return { { "accept", D, town, 5 }, { "turnin", D, town, 5 }, { "accept", E, town, 5 }, { "accept", G, town, 5 },
+	{ "turnin", E, town, 5 }, { "turnin", G, town, 5 } } end
+local function abandons(at) local n = 0; for _, l in pairs(at) do n = n + #l end; return n end
+NQ.char.skipped, NQ.char.keepInLog, R.dropped = { [A] = true }, {}, {}
+-- one under the cap: the second of two open pickups (stop 4) needs a slot; the skipped quest goes, right there
+local r, at = R.FitLog(route(), st(cap - 1))
+if abandons(at) ~= 1 then fails[#fails + 1] = abandons(at) .. " abandons (want 1)" end
+if not (at[4] and at[4][1][1] == A and at[4][1][2] == "skipped") then fails[#fails + 1] = "skipped quest not abandoned before the overflowing pickup" end
+if #r ~= 6 then fails[#fails + 1] = "route changed: " .. #r .. " stops" end
+-- at the cap: one at the first pickup, one more at the second (skipped first, then a log quest the route does not use)
+r, at = R.FitLog(route(), st(cap))
+if abandons(at) ~= 2 then fails[#fails + 1] = "at the cap: " .. abandons(at) .. " abandons (want 2)" end
+if not (at[1] and at[1][1][1] == A) then fails[#fails + 1] = "skipped quest not first" end
+if not (at[4] and (at[4][1][1] == B or at[4][1][1] == C)) then fails[#fails + 1] = "no unused log quest at the second pickup" end
+-- room in the log: nothing
+r, at = R.FitLog(route(), st(cap - 2))
+if abandons(at) ~= 0 then fails[#fails + 1] = "room in the log: " .. abandons(at) .. " abandons" end
+-- the route uses B: never abandoned
+r, at = R.FitLog({ { "accept", D, town, 5 }, { "turnin", B, town, 5 }, { "turnin", D, town, 5 } }, st(cap))
+for _, l in pairs(at) do for _, a in ipairs(l) do if a[1] == B then fails[#fails + 1] = "abandons a quest the route uses" end end end
+-- a log quest dropped as unsafe is not abandoned for the route
+R.dropped = { { B, "unsafe" }, { C, "value" } }
+NQ.char.skipped = {}
+r, at = R.FitLog(route(), st(cap - 1))
+if not (at[4] and at[4][1][1] == C) then fails[#fails + 1] = "unsafe quest abandoned (or none)" end
+R.dropped = {}
+-- every log quest kept: the route itself gives way (one pickup goes, no abandon)
+NQ.char.keepInLog = { [A] = true, [B] = true, [C] = true }
+r, at = R.FitLog(route(), st(cap - 1))
+if abandons(at) ~= 0 then fails[#fails + 1] = "kept quest abandoned" end
+local accepts = 0
+for _, s in ipairs(r) do if s[1] == "accept" then accepts = accepts + 1 end end
+if accepts ~= 2 then fails[#fails + 1] = "kept log: " .. accepts .. " pickups left (want 2)" end
+-- the Abandon step lands right before its pickup in the step rows
+NQ.char.keepInLog = {}
+NQ.char.skipped = { [A] = true }
+local s0 = st(cap - 1)
+local rr, steps = R.Finish(route(), s0)
+local ai, gi
+for i, s in ipairs(steps) do
+	if s[1] == NQ.STEP.ABANDON and s[2] == A then ai = i end
+	if s[1] == NQ.STEP.ACCEPT and s[2] == G then gi = gi or i end
+end
+if not (ai and gi and ai == gi - 1) then fails[#fails + 1] = "abandon row not right before the pickup (" .. tostring(ai) .. ", " .. tostring(gi) .. ")" end
 R.dropped, NQ.char.skipped, NQ.char.keepInLog = savedDrop, savedSkip, savedKeep
 return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
-print('abandon skipped first:', _abskip)
+print('quest log fit:', _abskip)
 if not _abskip.startswith('ok'): sys.exit(1)
 
 # a complete dungeon / elite quest in the log is just its turn-in: planned with "Allow dungeon quests" and "Include

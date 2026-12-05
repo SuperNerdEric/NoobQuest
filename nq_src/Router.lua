@@ -1837,7 +1837,8 @@ function R.PlanNow(state)
 	local set
 	set, R.nowFeeds = R.NowSet(state)
 	local route = R.PlanWindow(state, R.Ladder()[1], nil, { only = set, lookahead = 1000 })
-	local steps = #route > 0 and R.ToSteps(route, state) or nil
+	local steps
+	if #route > 0 then route, steps = R.Finish(route, state) end
 	R.nowPlan = false
 	if steps then R.lastRoute = route; return steps, 1 end
 	return { { NQ.STEP.GRIND, 0, 0, 0, 0, state.level, -1, 0, 0,
@@ -1859,6 +1860,19 @@ function R.PlanWindow(state, rules, region, opts)
 	local fits = fitsFor(rules, region, skipped, state.log)   -- follow-ups a chain stretch may take
 	local lookahead = opts.lookahead or R.lookOver or db.lookahead or 200
 	local cap = NQ.LogCap()
+	-- log quests the plan may have the player abandon (R.FreeableLog): each one the route does not use frees a slot
+	-- where the log would overflow (R.FitLog puts the Abandon step there), so the route may count on it. The cap stays
+	-- hard for everything the route itself holds
+	local freeable = R.FreeableLog(state)
+	local unsafe, unplaceable = {}, {}   -- (filled below: log quests the plan cannot take now are not freed for it)
+	local function freeIn(r)   -- freeable log quests route r does not use
+		local inR, n = {}, 0
+		for _, st in ipairs(r) do if st[1] ~= "dungeon" then inR[st[2]] = true end end
+		for id in pairs(freeable) do
+			if not inR[id] and not unsafe[id] and not unplaceable[id] then n = n + 1 end
+		end
+		return n
+	end
 	-- opts.only = {[questID] = true}: the greedy adds only these quests (R.SlotIn: one looted quest into a seed plan)
 	local pool = Q
 	if opts.only then pool = {}; for id in pairs(opts.only) do pool[id] = Q[id] end end
@@ -1881,8 +1895,10 @@ function R.PlanWindow(state, rules, region, opts)
 
 	-- per-round route facts: projected level at each stop, turn-in index per quest, log occupancy
 	local levels, turnAt, occ, maxOcc, capSlack   -- (capSlack: dungeon priority, R.RunSlack)
+	local curCap = cap   -- the cap for the route as last scanned: its own slots plus the log quests it would free
 	local function scan()
 		levels, turnAt, occ = {}, {}, {}
+		curCap = cap + freeIn(route)
 		local shared = sharedKillShare(route)
 		local lv, used = L, state.logCount or 0
 		maxOcc = used
@@ -1922,18 +1938,17 @@ function R.PlanWindow(state, rules, region, opts)
 		levels[#route + 1] = lv
 		capSlack = R.Prioritize() and R.RunSlack(route, levels) or nil
 	end
-	local function logFits(r)   -- quest-log cap along a candidate route
-		local used = state.logCount or 0
+	local function logFits(r)   -- quest-log cap along a candidate route (with the log quests it leaves out freed)
+		local used, c = state.logCount or 0, cap + freeIn(r)
 		for _, st in ipairs(r) do
 			if st[1] == "dungeon" then -- no log slot
-			elseif st[1] == "accept" then used = used + 1; if used > cap then return false end
+			elseif st[1] == "accept" then used = used + 1; if used > c then return false end
 			elseif st[1] == "turnin" then used = used - 1 end
 		end
 		return true
 	end
 
 	-- the candidate pool: quests in the log, and quests we could pick up (rules, region, prerequisites done or planned)
-	local unplaceable, unsafe = {}, {}
 	R.curLevel, R.curAbove = L, rules.above
 	-- reputation the quests in the log must keep (their reputation objectives): {faction = highest target}
 	local repKeep = {}
@@ -2225,7 +2240,9 @@ function R.PlanWindow(state, rules, region, opts)
 			local r, add, first, last, runAdded = insertQuest(rt, id, q, inLog, state.logDone[id], pos, from, runFrom, runTo)
 			if not r and inLog then unplaceable[id] = true end
 			if not r then return nil end
-			if not (inLog or maxOcc < cap or logFits(r)) then R.blocked = true; return nil, "log", r end   -- log full (maxOcc: the route as last scanned)
+			-- log full (maxOcc: the route as last scanned). A freeable log quest taken into the route is one slot less to free
+			local fr = inLog and freeable[id] and not unsafe[id] and not unplaceable[id]
+			if not ((inLog and not fr) or maxOcc < curCap - (fr and 1 or 0) or logFits(r)) then R.blocked = true; return nil, "log", r end
 			local at = levels[min(first or from, #levels)] or L
 			if at < need or at > hi then return nil end
 			if capSlack and not R.CapOk(r, last, q, at, capSlack) then return nil end   -- would outlevel a run
@@ -2296,7 +2313,7 @@ function R.PlanWindow(state, rules, region, opts)
 		local prio = R.Prioritize()
 		local P = prio and { route = function() return route end, setRoute = function(r) route = r; scan() end, try = try,
 			level = function(i) return levels[i] end, endLevel = function() return levels[#levels] end, rules = rules,
-			done = done, planned = planned, skipped = skipped, log = state.log, logCount = state.logCount or 0, cap = cap, L = L,
+			done = done, planned = planned, skipped = skipped, log = state.log, logCount = state.logCount or 0, cap = curCap, L = L,
 			routeOk = function(r, ids, out)   -- every pickup offered and at its level, with ids planned and out not
 				local was = {}
 				for _, id in ipairs(ids) do was[id] = planned[id]; planned[id] = true end
@@ -2477,42 +2494,121 @@ function R.PlanWindow(state, rules, region, opts)
 	return improve(route, pos, function(r) return R.RouteOk(r, done, state.log, planned, L, state.logDone) end)
 end
 
--- When the full quest log blocks the plan: which log quests to abandon, and in what order. Only quests the plan left
--- out (not worth doing now). Quests the player skipped for good go first (the plan never looks at them, so they are not
--- in R.dropped, but they still hold a slot); then quests that are not dungeon quests and do not lead to one (lowest
--- value first); quests in a chain toward a dungeon go last, since the player may want them for dungeon runs. Dungeon
--- quests themselves are never suggested, nor quests the player chose to keep. Frees enough slots to leave 8 open.
--- Returns {{questID, "skipped" | "dungeon" | ""}, ...}
-function R.AbandonList(state)
-	local db, Q = NQ.db, NQ.Q
-	local keep = NQ.char.keepInLog or {}
-	local skipped = NQ.char.skipped or {}
-	local list = {}
-	if not followups then buildFollowups() end
-	local fits = fitsFor(R.Ladder()[1], nil, skipped, state.log)
-	for id in pairs(state.log) do
-		local q = Q[id]
-		if skipped[id] and not keep[id] and q and not R.DungeonOf(q) and not HasBit(q[F.FLAGS], FLAG.eliteTarget) then
-			list[#list + 1] = { id, "skipped", -1, 0 }
-		end
-	end
-	for _, d in ipairs(R.dropped or {}) do
-		local id, why = d[1], d[2]
-		if why == "value" and not keep[id] and Q[id] and not HasBit(Q[id][F.FLAGS], FLAG.eliteTarget) then   -- elite/group: kept like dungeons
-			local chain = NQ.DungeonChain[id] and true or false
-			list[#list + 1] = { id, chain and "dungeon" or "", chain and 1 or 0,
-				logValue(id, Q[id], state.level, db, state.logDone[id], state.completed, nil, fits) }
-		end
-	end
-	table.sort(list, function(a, b)
-		if a[3] ~= b[3] then return a[3] < b[3] end   -- skipped first, dungeon chains last
-		if a[4] ~= b[4] then return a[4] < b[4] end   -- then the least XP first
-		return a[1] < b[1]
-	end)
-	local need = max(1, (state.logCount or 0) - (NQ.LogCap() - 8))
+-- Log quests the plan may have the player abandon when the log would overflow: in the log, not kept by the player
+-- (Skip on an Abandon step), not dungeon quests and not elite/group quests (kept for groups, like dungeons).
+-- Returns {[questID] = true}
+function R.FreeableLog(state)
+	local Q, keep = NQ.Q, NQ.char.keepInLog or {}
 	local out = {}
-	for k = 1, min(need, #list) do out[k] = { list[k][1], list[k][2] } end
+	for id in pairs(state.log or {}) do
+		local q = Q[id]
+		if q and not keep[id] and not R.DungeonOf(q) and not HasBit(q[F.FLAGS], FLAG.eliteTarget) then out[id] = true end
+	end
 	return out
+end
+
+-- Fit the finished route to the quest log cap. The planner counted on freeing slots by abandoning log quests it does
+-- not use (R.FreeableLog); here, walking the route, each pickup that would take the log past the cap gets one of those
+-- abandoned right before it: quests the player skipped for good first, then the least valuable, quests in a chain
+-- toward a dungeon last. Only as many as the route needs, each where its slot is needed (nothing up front "to make
+-- room"). Should no such quest be left (later passes may have used one), the quest that is worth least to the route at
+-- that point goes - its stops and its follow-ups in the route - by what it adds: its XP less the route's XP per second
+-- over the time it takes. Returns the route and {[stop index] = {{questID, why}, ...}} (why: "skipped", "dungeon", "")
+function R.FitLog(route, state)
+	local db, Q = NQ.db, NQ.Q
+	local cap = NQ.LogCap()
+	local skipped = NQ.char.skipped or {}
+	if not followups then buildFollowups() end
+	local bad = {}   -- log quests the plan left out for a reason other than their value: not abandoned for it
+	for _, d in ipairs(R.dropped or {}) do if d[2] ~= "value" then bad[d[1]] = true end end
+	local fits
+	for _ = 1, 40 do
+		local inR = {}
+		for _, st in ipairs(route) do if st[1] ~= "dungeon" then inR[st[2]] = true end end
+		local list = {}
+		for id in pairs(R.FreeableLog(state)) do
+			if not inR[id] and not bad[id] then
+				if skipped[id] then list[#list + 1] = { id, "skipped", -1, 0 }
+				else
+					fits = fits or fitsFor(R.Ladder()[1], nil, skipped, state.log)
+					local chain = NQ.DungeonChain[id] and true or false
+					list[#list + 1] = { id, chain and "dungeon" or "", chain and 1 or 0,
+						logValue(id, Q[id], state.level, db, state.logDone[id], state.completed, nil, fits) }
+				end
+			end
+		end
+		table.sort(list, function(a, b)
+			if a[3] ~= b[3] then return a[3] < b[3] end   -- skipped first, dungeon chains last
+			if a[4] ~= b[4] then return a[4] < b[4] end   -- then the least XP first
+			return a[1] < b[1]
+		end)
+		local at, used, k, over = {}, state.logCount or 0, 1, nil
+		for i, st in ipairs(route) do
+			tick()
+			if st[1] == "accept" then
+				used = used + 1
+				if used > cap then
+					local a = list[k]
+					if not a then over = i; break end
+					k = k + 1
+					at[i] = at[i] or {}
+					at[i][#at[i] + 1] = { a[1], a[2] }
+					used = used - 1
+				end
+			elseif st[1] == "turnin" then used = used - 1 end
+		end
+		if not over then return route, at end
+		-- nothing left to abandon: take out the quest worth least to the route among those holding a slot there
+		local open = {}
+		for id in pairs(state.log) do if inR[id] then open[id] = true end end
+		for i = 1, over do
+			local st = route[i]
+			if st[1] == "accept" then open[st[2]] = true elseif st[1] == "turnin" then open[st[2]] = nil end
+		end
+		local function without(id)   -- the route without id and its follow-ups in it
+			local gone, todo = { [id] = true }, { id }
+			while #todo > 0 do
+				local x = table.remove(todo)
+				for _, f in ipairs(followups[x] or {}) do
+					if inR[f] and not gone[f] then gone[f] = true; todo[#todo + 1] = f end
+				end
+			end
+			local r2 = {}
+			for _, st in ipairs(route) do if st[1] == "dungeon" or not gone[st[2]] then r2[#r2 + 1] = st end end
+			return R.Reglue(r2, state.log), gone
+		end
+		local full = R.Play(route, state, R.runQuests)
+		local tEnd, xEnd = full[#full] and full[#full][1] or 0, full[#full] and full[#full][2] or 0
+		local rate = tEnd > 0 and xEnd / tEnd or 0
+		local pick, pickR, pickCost
+		for id in pairs(open) do
+			local q = Q[id]
+			if q and not R.DungeonOf(q) and not NQ.DungeonChain[id] and not (NQ.char.keepInLog or {})[id] then
+				local r2, gone = without(id)
+				local ok = true
+				for g in pairs(gone) do if Q[g] and R.DungeonOf(Q[g]) then ok = false; break end end
+				if ok then
+					local c = R.Play(r2, state, R.runQuests)
+					local t2, x2 = c[#c] and c[#c][1] or 0, c[#c] and c[#c][2] or 0
+					local cost = (xEnd - x2) - rate * (tEnd - t2)   -- what the route loses without it
+					if not pickCost or cost < pickCost or (cost == pickCost and id < pick) then pick, pickR, pickCost = id, r2, cost end
+				end
+			end
+		end
+		if not pick then return route, at end   -- (nothing that may go: the route stays as it is)
+		R.Debug("quest log: %s taken out of the route to keep the log under %d (worth %.0f XP to it)",
+			Q[pick][F.NAME] or tostring(pick), cap, pickCost)
+		route = pickR
+	end
+	return route, {}
+end
+
+-- the finished route as step rows: fitted to the quest log first (R.FitLog), its Abandon steps where their slots are
+-- needed
+function R.Finish(route, state)
+	local at
+	route, at = R.FitLog(route, state)
+	return route, R.ToSteps(route, state, at)
 end
 
 -- Full plan with the rule ladder. Returns steps (route rows like the cached route) or a grind step.
@@ -2775,8 +2871,10 @@ function R.SlotIn(state, id, rows, i0, maxLevel, rung)
 	if not has then restore(); return nil, "no place where it pays" end
 	local ws = R.Score(with, state, R.runQuests)
 	if ws <= bs + 1e-6 then restore(); return nil, string.format("the plan projects %.0f XP less with it", bs - ws) end
+	local steps
+	with, steps = R.Finish(with, state)
 	R.lastRoute = with
-	return R.ToSteps(with, state), ws - bs
+	return steps, ws - bs
 end
 
 -- debug lines in chat (/nq debug toggles): which plan was picked and why
@@ -3541,28 +3639,10 @@ function R.Plan(state)
 	for ri, region in ipairs(regions) do
 		for li, rules in ipairs(ladder) do
 			R.stage = (region and "nearby zones" or "all zones") .. (li > 1 and (", loosened rules " .. li - 1) or "")
+			-- (the plan may count on abandoning log quests it does not use where the log would overflow: R.FitLog puts
+			-- those Abandon steps in once the whole route is known)
 			local route = R.PlanPair(state, rules, region or nil)
-			local abandon
-			if R.blocked then
-				-- the full log kept better quests out: suggest dropping log quests the plan does not use, then re-plan
-				abandon = R.AbandonList(state)
-				if #abandon > 0 then
-					local s2 = {}
-					for k, v in pairs(state) do s2[k] = v end
-					s2.log = {}
-					for id in pairs(state.log) do s2.log[id] = true end
-					for _, a in ipairs(abandon) do s2.log[a[1]] = nil end
-					s2.logCount = max(0, (state.logCount or 0) - #abandon)
-					-- and never picked up again by this plan: it reads them as "not in the log", so without this it could
-					-- re-accept a quest it says to abandon, and those steps (already done in the real log) drop at once
-					s2.skipped = {}
-					for id, v in pairs(NQ.char.skipped or {}) do s2.skipped[id] = v end
-					for _, a in ipairs(abandon) do s2.skipped[a[1]] = "abandon" end
-					R.stage = R.stage .. ", after abandoning " .. #abandon
-					route = R.PlanPair(s2, rules, region or nil)
-				end
-			end
-			if #route > 0 and not (abandon and #abandon > 0) then
+			if #route > 0 then
 				dbg("planning at level %.2f (%s)", state.level, R.stage or "")
 				-- experiment: zone first (R.ZonePlan); alone, the plan is that one visit, as it is
 				local zr = R.X.zone and R.ZonePlan(state, rules, region or nil, route) or nil
@@ -3574,15 +3654,10 @@ function R.Plan(state)
 					if R.X.extend and R.X.fallback then route = R.ExtendPlan(route, state, ladder, region or nil) end
 					if R.X.hindsight then route = R.Hindsight(route, state, rules, region or nil) end
 				end
-			end
-			if #route > 0 then
+				local steps
+				route, steps = R.Finish(route, state)
 				R.lastRoute = route   -- the stops behind the steps (tests check the shared-kill pairs on it)
 				if R.X.warm then R.warmPrev = route end
-				local steps = R.ToSteps(route, state)
-				for k = #(abandon or {}), 1, -1 do
-					local a = abandon[k]
-					table.insert(steps, 1, { NQ.STEP.ABANDON, a[1], 0, 0, 0, state.level, -1, 0, 0, a[2], 0 })
-				end
 				return steps, li
 			end
 		end
@@ -3607,9 +3682,11 @@ function R.Plan(state)
 		if #route > 0 then
 			dbg("planning at level %.2f (%s)", state.level, R.stage)
 			R.picked = "fallback"
+			local steps
+			route, steps = R.Finish(route, state)
 			R.lastRoute = route
 			if R.X.warm and not R.X.fbNoWarm then R.warmPrev = route end
-			return R.ToSteps(route, state), #ladder + 1
+			return steps, #ladder + 1
 		end
 	end
 	local lv = floor(state.level)
@@ -3617,11 +3694,15 @@ function R.Plan(state)
 end
 
 local KIND = { accept = NQ.STEP.ACCEPT, obj = NQ.STEP.OBJ, turnin = NQ.STEP.TURNIN, buy = NQ.STEP.BUY, dungeon = NQ.STEP.DUNGEON }
-function R.ToSteps(route, state)
+-- abandonAt (R.FitLog): {[stop index] = {{questID, why}, ...}}: Abandon steps right before that stop
+function R.ToSteps(route, state, abandonAt)
 	local steps, viaShown = {}, {}
 	local clock = R.Play(route, state, R.runQuests)   -- {seconds, xp, level at the end of the stop}, one per stop
 	for i, st in ipairs(route) do
 		tick()
+		for _, a in ipairs(abandonAt and abandonAt[i] or {}) do
+			steps[#steps + 1] = { NQ.STEP.ABANDON, a[1], 0, 0, 0, state.level, -1, 0, 0, a[2], 0 }
+		end
 		local p = st[3]
 		local via, vk = nil, nil
 		local vkind, vkey = viaKindKey(st)
