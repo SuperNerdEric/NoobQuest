@@ -96,6 +96,12 @@ VARIANTS = {
     # rollout lookahead: the k best first picks each followed by 2 more greedy picks, the first pick of the sequence
     # with the best value over added time taken (Router.lua X.rollout)
     'roll3': {'x': {'rollout': 3}}, 'roll5': {'x': {'rollout': 5}},
+    # zone first (Router.lua R.ZonePlan): pick a zone visit by XP/s with one visit of lookahead, plan only that visit.
+    # zoneKeep: the zone plan still competes with the repaired guide / warm start / hindsight by the 6 h projection.
+    # zoneNoLook: no lookahead (best visit by its own XP/s); zoneStay<N>: leave when the zone pays under N% of the
+    # best other zone (default 95); zoneTop<N>: zones looked at (default 6)
+    'zone': {'x': {'zone': True}}, 'zoneKeep': {'x': {'zone': True, 'zoneKeep': True}},
+    'zoneNoLook': {'x': {'zone': True}, 'lua': 'NoobQuest.Router.ZONE.beam = 0'},
 }
 
 
@@ -106,6 +112,10 @@ def numeric(part):
     import re
     m = re.fullmatch(r'fbp(\d+(?:_\d+)*)', part)   # progressive fallback: bars in turn, e.g. fbp40_20_0
     if m: return {'x': {'fallback': True}, 'lua': 'NoobQuest.Router.FALLBACK_STEPS = {' + m.group(1).replace('_', ',') + '}'}
+    m = re.fullmatch(r'zone(Stay|Top)(\d+)', part)   # zone first: leave bar (% of the best other zone) / zones looked at
+    if m:
+        k, n = m.group(1), int(m.group(2))
+        return {'x': {'zone': True}, 'lua': f'NoobQuest.Router.ZONE.{"stay" if k == "Stay" else "top"} = {n / 100 if k == "Stay" else n}'}
     m = re.fullmatch(r'(minVs|g|look|lns|H|k|fb|fq)(\d+(?:\.\d+)?)', part)
     if not m: raise KeyError(f'unknown variant {part}')
     k, n = m.group(1), float(m.group(2))
@@ -236,6 +246,22 @@ def sources(root, fac, sim):
     return out + [open(sim, encoding='utf-8').read()]
 
 
+def zone_switches(walked):
+    """zone changes along a walked route: the maps of its accept / objective / turn-in rows, runs of fewer than 3 rows
+    (a cave, a one-off stop) folded into the run before, then the changes between runs counted"""
+    runs = []
+    for w in walked:
+        if w[0] in (1, 2, 3) and w[2]:
+            if runs and runs[-1][0] == w[2]: runs[-1][1] += 1
+            else: runs.append([w[2], 1])
+    kept = []
+    for m, n in runs:
+        if kept and kept[-1][0] == m: kept[-1][1] += n
+        elif kept and n < 3: continue
+        else: kept.append([m, n])
+    return max(0, len(kept) - 1)
+
+
 def run_state(st, root, sim, runtime, lns, seed, fresh, var=None):
     import lupa
     rt = getattr(lupa, 'luajit21' if runtime == 'luajit' else 'lua51')
@@ -290,6 +316,8 @@ def run_state(st, root, sim, runtime, lns, seed, fresh, var=None):
         # whole journeys and the RestedXP reference: hours played when each level was reached
         'levelHours': {int(k): v / 3600 for k, v in lc.items()} if lc and st.get('to') else None,
         'follow': {k: fol[k] for k in fol} if fol else None,
+        'zoneSwitches': zone_switches(walked),
+        'zoneStats': {k: v for k, v in (L.eval('NoobQuest.Router.ZS') or {}).items()},   # older routers: none
     }
 
 
@@ -523,20 +551,26 @@ def cmd_leaderboard(args):
                 'errors': sum(1 for i in d if not ok(d[i])), 'gap': statistics.mean(gap) if gap else nan,
                 'picks': {k: sum((d[i].get('picks') or {}).get(k, 0) for i in d if ok(d[i]))
                           for k in ('single', 'dungeon', 'hub', 'pilotHub', 'hubQuests', 'pilotHubQuests', 'rollRounds', 'rollChanged')},
-                'perJourney': {i: d[i]['hours'] for i in jids if ok(d.get(i))}}
+                'perJourney': {i: d[i]['hours'] for i in jids if ok(d.get(i))},
+                'zoneSw': statistics.mean([d[i]['zoneSwitches'] for i in jb if 'zoneSwitches' in d[i]] or [nan]),
+                'zoneUsed': sum((d[i].get('zoneStats') or {}).get('used', 0) for i in jb),
+                'plansLong': sum(d[i].get('windows', 0) for i in jb)}
     key = lambda r: (r['long'] if r['long'] == r['long'] else 999, r['short'] if r['short'] == r['short'] else 999)
     rows = sorted((row(n) for n in names), key=key)
     L = ['## Planner variants against base', '',
          f'**1-60**: total hours of {len(jids)} whole journeys, level 1 to 60 (lower is better: the headline), and in how '
          f'many journeys the variant was faster / slower. **5 levels**: {len(sids)} mid-game states, hours to gain {SPAN} '
          'levels against base (mean / median). **Score**: first plan, frozen 6 h yardstick. **CPU**: planner time against '
-         'base (geometric mean, different runners: ±15% is noise). **Worst plan**: the longest single plan (s).', '',
-         '| variant | 1-60 hours Δ | 1-60 faster / slower (worst) | 5-level Δ mean / median | faster / slower | score Δ | 5-level gap to best-known | CPU × | worst plan s | picks: single / dungeon / hub (quests) | errors |',
-         '|---|---|---|---|---|---|---|---|---|---|---|']
+         'base (geometric mean, different runners: ±15% is noise). **Worst plan**: the longest single plan (s). **Zone '
+         'switches**: per 1-60 journey (map changes between runs of 3+ quest steps), and how many of the journeys\' plans '
+         'were zone visits (R.ZonePlan).', '',
+         '| variant | 1-60 hours Δ | 1-60 faster / slower (worst) | 5-level Δ mean / median | faster / slower | score Δ | 5-level gap to best-known | CPU × | worst plan s | zone switches / journey (zone plans of all) | picks: single / dungeon / hub (quests) | errors |',
+         '|---|---|---|---|---|---|---|---|---|---|---|---|']
     for r in rows:
         L.append(f"| {r['name']} | {r['long']:+.2f}% ({r['longH']:.0f} h, {r['nLong']}) | {r['longWins']} / {r['longLosses']} "
                  f"({r['longWorst']:+.1f}%) | {r['short']:+.2f}% / {r['shortMed']:+.2f}% | {r['wins']} / {r['losses']} of "
                  f"{r['nShort']} | {r['score']:+.2f}% | {r['gap']:+.2f}% | {r['cpu']:.2f} | {r['worstPlan']:.1f} "
+                 f"| {r['zoneSw']:.0f} ({r['zoneUsed']} of {r['plansLong']}) "
                  f"| {r['picks']['single']} / {r['picks']['dungeon']} / {r['picks']['hub'] + r['picks']['pilotHub']} "
                  f"({r['picks']['hubQuests'] + r['picks']['pilotHubQuests']})"
                  + (f"; rollout changed {r['picks']['rollChanged']} of {r['picks']['rollRounds']}" if r['picks']['rollRounds'] else '')
