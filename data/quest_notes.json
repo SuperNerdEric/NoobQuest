@@ -18815,13 +18815,34 @@
  "974": {
   "replaces": [],
   "steps": [],
-  "source": "Wowhead review: Wowhead Forever quest 974 comments (Daftex, Stealtho, 9655)",
+  "source": "Wowhead review: Wowhead Forever quest 974 comments (Daftex, Stealtho, 9655, Ranadicus)",
+  "via": [
+   {
+    "text": "Take the path up the ridge",
+    "uiMap": 1449,
+    "x": 52.0,
+    "y": 41.0
+   }
+  ],
   "hints": {
    "1": "Top of volcano, not lower spots"
   },
   "objUse": {
    "1": 12472
   }
+ },
+ "4502": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 974 comments (Ranadicus) and 3962 comments (Kraagor55): the only way up Fire Plume Ridge starts at 52, 41",
+  "via": [
+   {
+    "text": "Take the path up the ridge",
+    "uiMap": 1449,
+    "x": 52.0,
+    "y": 41.0
+   }
+  ]
  },
  "3844": {
   "replaces": [],
