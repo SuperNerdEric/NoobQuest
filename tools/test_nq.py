@@ -624,6 +624,10 @@ local dowse = { STEP.OBJ, 992 }; dowse[15] = "Tapped Dowsing Widget"   -- Gadget
 UI.SetLine(1, dowse, "Tapped Dowsing Widget", "Do", nil, false)        -- at the pool (an item objective from an object)
 a = NoobQuestStepButton1.attr or {}
 if a.type ~= "macro" or a.macrotext ~= "/use item:8584" then fails[#fails+1] = "item-objective click: " .. tostring(a.macrotext) end
+local hot = { STEP.OBJ, 974 }; hot[15] = "Fire Plume Ridge Hot Spot"   -- Finding the Source: the thermometer, named
+local hd = G.Plain(G.Describe(hot))
+if not hd:find("^Use Krakle's Thermometer for .-Finding the Source.-: Fire Plume Ridge Hot Spot") or hd:find("Krakle in Un'Goro", 1, true) then
+	fails[#fails+1] = "use-item text: " .. hd end
 local plain = { STEP.OBJ, 92102 }; plain[16] = nil; plain[15] = "nothing"
 if G.UseItem(plain) then fails[#fails+1] = "item on a step without one" end
 return #fails == 0 and "ok" or table.concat(fails, "; ")

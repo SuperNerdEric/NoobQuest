@@ -204,7 +204,9 @@ function G.Describe(s)
 				.. left .. " to go (~" .. kills .. " kills)"
 		end
 		local q = NQ.Q[id]
-		local text = q and q[F.TEXT] or ""
+		-- the objective's own name ("Fire Plume Ridge Hot Spot") when the client's line does not carry it; the whole
+		-- quest text only when the objective has no name
+		local text = (type(s[15]) == "string" and s[15] ~= "") and s[15] or (q and q[F.TEXT] or "")
 		local _, _, o = NQ.ObjProgress(id, s[15])
 		if o then text = o.text end   -- the client's own line, e.g. "Mottled Boar slain: 3/10"
 		local shared = q and G.SharedText(id, q, s[15])
@@ -213,7 +215,10 @@ function G.Describe(s)
 		for _, op in ipairs(q and q[F.OBJ] or {}) do
 			if op[12] == s[15] and type(op[18]) == "string" and op[18] ~= "" then hint = op[18]; break end
 		end
-		return "Do " .. questLink(id) .. (text ~= "" and (": " .. text) or "") .. (hint and (" - " .. hint) or "")
+		-- done with an item (the verb click uses it): say so, "Use Krakle's Thermometer for [Finding the Source]: ..."
+		local useID, useName = G.UseItem(s)
+		local lead = useID and ("Use |cffffff00" .. ((useName and useName ~= "") and useName or "the quest item") .. "|r for ") or "Do "
+		return lead .. questLink(id) .. (text ~= "" and (": " .. text) or "") .. (hint and (" - " .. hint) or "")
 	elseif t == STEP.TURNIN then
 		local note = NQ.Notes[id]
 		return "Turn in " .. questLink(id) .. ((note and note.turnin ~= "") and (" - " .. note.turnin) or "")
