@@ -251,7 +251,7 @@ function G.Describe(s)
 		if s[10] == "skipped" then
 			return "Abandon " .. questLink(id) .. " - skipped, and the route needs its quest log slot - Skip to keep it"
 		end
-		return "Abandon " .. questLink(id) .. " - quest log full, not worth doing now"
+		return "Abandon " .. questLink(id) .. " - the route needs its quest log slot, not worth doing now"
 			.. (s[10] == "dungeon" and " (leads to a dungeon quest)" or "") .. " - Skip to keep it"
 	elseif t == STEP.GRIND then return tostring(s[10] ~= "" and s[10] or "Grind nearby monsters") .. " until the next quest opens up"
 	end
@@ -909,6 +909,10 @@ function G.Skip()
 		for _, qid in ipairs(held) do
 			if not NQ.char.keepInLog[qid] then G.skipAbandon[qid] = true end
 		end
+	end
+	-- a quest the plan had you abandon, kept: the pickup that needed its slot no longer fits, so plan again around it
+	if G.mode == "live" and s[1] == STEP.ABANDON and s[10] ~= "skipped" and logOverflows(G.steps) then
+		if not NQ.Router.Busy() then G.replanWhy = "Keeping " .. plain(questLink(s[2])) .. " in the quest log"; G.Replan() end
 	end
 	G.Refresh()
 end
