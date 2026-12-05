@@ -18,7 +18,7 @@ local HasBit = NQ.HasBit
 -- that share of the plan's own projected XP/s; pilot: N plans each opening with one of the top hubs; warm: re-plan
 -- from the previous plan too; tailOwn / smooth: score variants; lnsWorst / lnsHub: extra ruin moves; rollout: each
 -- pick judged by the k best first picks each followed by rollDepth (2) greedy picks.
-R.X = { warm = true, killLvl = true, fallback = true, extend = true, extendFb = true, hindsight = true }   -- (zone, zoneKeep: R.ZonePlan, off)
+R.X = { warm = true, killLvl = true, fallback = true, extend = true, extendFb = true, hindsight = true }   -- (zone, zone2, zoneKeep: R.ZonePlan, off)
 -- Auction House buys the player skipped ("questID:itemID" -> true): farm those items instead. This session only;
 -- the plans made from now on leave the buy out (Guide.lua G.Skip)
 R.ahSkip = {}
@@ -433,6 +433,7 @@ end
 -- every stop of the quest inside the region (bought items: at least one of the shops)
 local function inRegion(q, region)
 	if not region then return true end
+	if region.__extra and region.__extra[q] then return true end   -- (zone2: a quest over the border, close to the zone)
 	-- (region.__anyEnd: a zone visit, R.ZonePlan - the turn-in may be anywhere, a later visit can take it)
 	if not region[q[F.S][1]] or (not region.__anyEnd and not region[q[F.E][1]]) then return false end
 	local buyOk = {}
@@ -3256,8 +3257,14 @@ end
 -- that visit, so the next plan chooses again from where it ends. Forward only (static quest data and travel times).
 -- Not with a dungeon run in the normal plan (the normal plan goes ahead then). R.X.zoneKeep: the zone plan then still
 -- competes with the repaired guide, warm start and the rest by the 6 h projection, as the normal plan does.
-R.ZONE = { top = 6, beam = 3, top2 = 4, stay = 0.95, minTurnins = 3 }
-R.ZS = { plans = 0, used = 0, visits = 0, stripped = 0, normal = 0 }
+-- R.X.zone2, the same with what the first try taught: the zone takes in the quests just over its border ("connections":
+-- quests started in an adjacent zone whose every stop lies within R.ZONE.reach yards of the zone's own quest points);
+-- we stay where we stand while that zone's visit pays at least R.ZONE.sticky x the best one (fewer zone changes); the
+-- chosen visit is refined like any plan (warm start and hindsight, inside the zone) and cut again where leaving pays
+-- (R.ZONE.polish); and a visit lasts at least R.ZONE.minStay minutes unless the zone runs out. Level rules as always:
+-- every quest still goes through the player's level window (R.Window) under the rule ladder's rung.
+R.ZONE = { top = 6, beam = 3, top2 = 4, stay = 0.95, minTurnins = 3, sticky = 0.85, reach = 150, polish = true, minStay = 0 }
+R.ZS = { plans = 0, used = 0, visits = 0, stripped = 0, normal = 0, sticky = 0 }
 
 local zoneSets, byStart, byStartQ = {}, nil, nil
 -- a zone and its adjacent cities (their quests and turn-ins count as the zone's)
@@ -3271,6 +3278,68 @@ local function zoneSet(z)
 		if zi and zi[2] == 1 then s[v] = true end
 	end
 	zoneSets[z] = s
+	return s
+end
+-- zone2: the zone set plus its connections (quests from adjacent zones close to the zone's quest points), cached
+local zoneSets2 = {}
+local function zoneSet2(z)
+	local s = zoneSets2[z]
+	if s and s.__q == NQ.Q then return s end
+	local base = zoneSet(z)
+	s = { __anyEnd = true, __extra = {}, __q = NQ.Q }
+	for k, v in pairs(base) do if k ~= "__anyEnd" then s[k] = v end end
+	local reach = R.ZONE.reach or 0
+	zoneSets2[z] = s
+	if reach <= 0 then return s end
+	local Q = NQ.Q
+	local function pts(q, f)
+		if q[F.S] then f(q[F.S]) end
+		if q[F.E] then f(q[F.E]) end
+		for _, p in ipairs(q[F.OBJ] or {}) do if not (p[8] and p[8] > 0) then f(p) end end
+	end
+	local grid = {}
+	local function key(c, x, y) return c .. ":" .. floor(x / reach) .. ":" .. floor(y / reach) end
+	local Wd = NQ.W
+	local near = {}
+	for _, v in ipairs((Wd.adj and Wd.adj[z]) or {}) do if not s[v] then near[v] = true end end
+	for _, q in pairs(Q) do
+		local m = q[F.S] and q[F.S][1]
+		if m and base[m] then
+			pts(q, function(p)
+				local w = W(p)
+				if w and w[1] and w[1] >= 0 then
+					local k = key(w[1], w[2], w[3])
+					grid[k] = grid[k] or {}
+					table.insert(grid[k], w)
+				end
+			end)
+		end
+	end
+	local r2 = reach * reach
+	local function close(w)
+		local cx, cy = floor(w[2] / reach), floor(w[3] / reach)
+		for dx = -1, 1 do
+			for dy = -1, 1 do
+				for _, g in ipairs(grid[w[1] .. ":" .. (cx + dx) .. ":" .. (cy + dy)] or {}) do
+					local ax, ay = g[2] - w[2], g[3] - w[3]
+					if ax * ax + ay * ay <= r2 then return true end
+				end
+			end
+		end
+		return false
+	end
+	for _, q in pairs(Q) do
+		local m = q[F.S] and q[F.S][1]
+		if m and near[m] then
+			local ok, any = true, false
+			pts(q, function(p)
+				if not ok then return end
+				local w = W(p)
+				if not (w and w[1] and w[1] >= 0) or not close(w) then ok = false else any = true end
+			end)
+			if ok and any then s.__extra[q] = true end
+		end
+	end
 	return s
 end
 -- quest ids by the map their giver is on (built once per quest table)
@@ -3287,10 +3356,11 @@ end
 
 -- the quests a visit to zone z may plan: those picked up in it (and its cities), and log quests with a stop left there
 local function zonePool(z, state)
-	local set, idx, only = zoneSet(z), startIndex(), {}
+	local set, idx, only = (R.X.zone2 and zoneSet2 or zoneSet)(z), startIndex(), {}
 	for m in pairs(set) do
-		if m ~= "__anyEnd" then for _, id in ipairs(idx[m] or {}) do only[id] = true end end
+		if type(m) == "number" then for _, id in ipairs(idx[m] or {}) do only[id] = true end end
 	end
+	for id, q in pairs(NQ.Q) do if set.__extra and set.__extra[q] then only[id] = true end end
 	for id in pairs(state.log) do
 		local q = NQ.Q[id]
 		if q then
@@ -3356,7 +3426,7 @@ local function stripBridges(r, set, state)
 	local out, n = {}, 0
 	for _, s in ipairs(r) do
 		local q = NQ.Q[s[2]]
-		if s[1] == "turnin" and q and not need[s[2]] and not set[q[F.E][1]] then n = n + 1 else out[#out + 1] = s end
+		if s[1] == "turnin" and q and not need[s[2]] and not set[q[F.E][1]] and not (set.__extra and set.__extra[q]) then n = n + 1 else out[#out + 1] = s end
 	end
 	if n == 0 then return r, 0 end
 	local used, cap = state.logCount or 0, NQ.LogCap()
@@ -3452,10 +3522,14 @@ end
 -- leave where XP - stay x A x time is highest (A: the best other zone's XP/s); the visit cut there, played again
 local function leaveAt(v, A, st)
 	local bi, bg = #v.r, -huge
-	for _, p in ipairs(cutPoints(v)) do
+	local minT = R.X.zone2 and (R.ZONE.minStay or 0) * 60 or 0
+	local pts = cutPoints(v)
+	for k, p in ipairs(pts) do
 		local c = v.c[p[1]]
-		local g = c[2] - R.ZONE.stay * A * c[1]
-		if g > bg + 1e-9 then bi, bg = p[1], g end
+		if c[1] >= minT or k == #pts then   -- (zone2: not before the minimum stay, unless the zone runs out)
+			local g = c[2] - R.ZONE.stay * A * c[1]
+			if g > bg + 1e-9 then bi, bg = p[1], g end
+		end
 	end
 	local r, partial = cutAt(v.r, bi, st.log)
 	if #r == 0 then return nil end
@@ -3464,7 +3538,7 @@ local function leaveAt(v, A, st)
 	return { z = v.z, r = r, c = c, xp = c[#c][2], t = c[#c][1], partial = partial, bridged = v.bridged }
 end
 
-function R.ZonePlan(state, rules, region, normal)
+function R.ZonePlan(state, rules, region, normal, prev)
 	local Z = R.ZONE
 	R.ZS.plans = R.ZS.plans + 1
 	for _, s in ipairs(normal) do if s[1] == "dungeon" then R.ZS.normal = R.ZS.normal + 1; return nil end end
@@ -3508,8 +3582,37 @@ function R.ZonePlan(state, rules, region, normal)
 		if not bestR or seqR > bestR + 1e-9 then best, bestR = v, seqR end
 	end
 	if not best then best = visits[1]; bestR = best.xp / best.t end   -- (beam 0: no look further)
+	local v2 = R.X.zone2
+	local here = v2 and state.pos and state.pos[4]
+	if here and best.z ~= here then   -- zone2: stay where we are while it pays nearly as well
+		for _, v in ipairs(visits) do
+			if v.z == here and v.xp / v.t >= (Z.sticky or 1) * best.xp / best.t then best = v; R.ZS.sticky = (R.ZS.sticky or 0) + 1; break end
+		end
+	end
 	restore()
 	R.stage = stage
+	if v2 and Z.polish then   -- zone2: refined inside the zone (warm start, hindsight), bridges held back, cut again
+		local set = zoneSet2(best.z)
+		if region then
+			local s2 = { __anyEnd = true, __extra = {} }
+			for k, v in pairs(set) do if type(k) == "number" and region[k] then s2[k] = v end end
+			for q in pairs(set.__extra) do if region[q[F.S][1]] then s2.__extra[q] = true end end
+			set = s2
+		end
+		R.lastOpts, R.runQuests = { noDungeons = true }, {}
+		local r = R.Variants(best.r, state, rules, set, prev)
+		r = stripBridges(r, set, state)
+		local c = #r > 0 and R.Play(r, state, nil) or {}
+		local cut = #c > 0 and leaveAt({ z = best.z, r = r, c = c }, other(best.z), state)
+		if cut then r = cut.r end
+		if R.X.hindsight and #r > 0 then r = R.Hindsight(r, state, rules, set) end
+		if #r > 0 then
+			c = R.Play(r, state, nil)
+			if #c > 0 and c[#c][1] > 0 then best = { z = best.z, r = r, c = c, xp = c[#c][2], t = c[#c][1], bridged = best.bridged } end
+		end
+		restore()
+		R.stage = stage
+	end
 	-- the plan: that visit only. Log quests the normal plan leaves out (and this visit does not use) may be dropped
 	local set = questSet(best.r)
 	local dropped = {}
@@ -3565,7 +3668,7 @@ function R.Plan(state)
 			if #route > 0 and not (abandon and #abandon > 0) then
 				dbg("planning at level %.2f (%s)", state.level, R.stage or "")
 				-- experiment: zone first (R.ZonePlan); alone, the plan is that one visit, as it is
-				local zr = R.X.zone and R.ZonePlan(state, rules, region or nil, route) or nil
+				local zr = (R.X.zone or R.X.zone2) and R.ZonePlan(state, rules, region or nil, route, prev) or nil
 				if zr then route = zr; R.picked = "zone" end
 				if not zr or R.X.zoneKeep then
 					route = withRepaired(route, state, rules, region or nil)
