@@ -244,7 +244,7 @@ function G.Describe(s)
 	elseif t == STEP.TURNIN then
 		local note = NQ.Notes[id]
 		return "Turn in " .. questLink(id) .. ((note and note.turnin ~= "") and (" - " .. note.turnin) or "") .. G.TimerWarning(id)
-	elseif t == STEP.GO then return tostring(s[10]) .. string.format(" (%.1f, %.1f) - for ", s[4], s[5]) .. questLink(id)
+	elseif t == STEP.GO then return tostring(s[10]) .. " - for " .. questLink(id)
 	elseif t == STEP.FP then return "Get the flight path: " .. tostring(s[10])
 	elseif t == STEP.FLY then
 		return "Fly to |cff00ff00" .. tostring(s[10]) .. "|r" .. (s[19] and (" from " .. s[19]) or "")
