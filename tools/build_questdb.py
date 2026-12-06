@@ -1226,14 +1226,17 @@ def tag_dungeon(o, q):
         zs += [(qdb.O.get(str(x['id'])) or {}).get('zoneID') for x in ob.get('objects', [])]
         if did is None:
             did = next((dm[z] for z in zs if z in dm), None)
-        if ob['kind'] in ('item', 'kill', 'killcredit', 'object') and (any(inside_zone(z) for z in zs) or not ob.get('locations')):
+        # (an item already in the bags is not looted in the run: State Secrets' Document Box, from More Valuable Than Gold)
+        if ob['kind'] in ('item', 'kill', 'killcredit', 'object') and not ob.get('carried')                 and (any(inside_zone(z) for z in zs) or not ob.get('locations')):
             ob['inDungeon'] = True
         # an area to explore inside: Questie gives it no position, or puts it at the entrance (Zul'Farrak's Tablet of
         # Theka)
         if ob['kind'] == 'explore' and (not ob.get('locations') or any(_at_entrance(l) for l in ob['locations'])):
             ob['inDungeon'] = True
     if did is None: return
-    giver_inside = lambda gl: bool(gl) and all(not g.get('spawns') or inside_zone((qdb.N.get(str(g.get('id'))) or {}).get('zoneID')) for g in gl)
+    # no giver / turn-in in the data for a hand-tagged quest: it starts or ends inside (Mason Connery in his Alcaz cell;
+    # The Secret Prison completes in the prison and pushes Somber News)
+    giver_inside = lambda gl: (not gl and bool(tagged)) or bool(gl) and all(not g.get('spawns') or inside_zone((qdb.N.get(str(g.get('id'))) or {}).get('zoneID')) for g in gl)
     sin, ein = giver_inside(o['start']), giver_inside(o['end'])
     if not tagged and not sin and not ein and not any(ob.get('inDungeon') for ob in o['objectives']):
         # filed under the dungeon but nothing of it is inside: monsters in the open-world caves and tunnels in front of
