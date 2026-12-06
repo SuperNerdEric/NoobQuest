@@ -782,6 +782,40 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('collapsed log header:', _col)
 if not _col.startswith('ok'): sys.exit(1)
 
+# a quest with no objectives is complete the moment it is accepted (The Hidden Key 328): its hand-written sub-steps
+# ("Enter the Kurzen cave", "Open the strongbox") must stay due until reached, not vanish straight to the turn-in
+_noobj = L.execute('''
+local NQ, STEP, F = NoobQuest, NoobQuest.STEP, NoobQuest.F
+local G, R, st = NQ.Guide, NQ.Router, NQ.state
+local fails = {}
+local id = 999328
+NQ.Q[id] = { "Test Hidden Key", 37, 30 }; NQ.Q[id][F.OBJ] = {}
+NQ.Notes[id] = { replaces = {}, steps = {
+	{ "Enter the cave.", 1434, 45, 8, 0, -11509, -650, 60, 0, "", "", 1, 0, "" },
+	{ "Open the strongbox.", 1434, 49.6, 7.6, 0, -11492, -944, 60, 0, "", "", 1, 2719, "Small Brass Key" } } }
+local savedPos = st.pos
+st.log[id], st.logDone[id] = true, true
+st.pos = { 0, -11000, -900, 1434, 50, 50 }
+local function step(k) local s = { STEP.OBJ, id, 1434, 45, 8, 30, 0, -11509, -650, "", 0, 0, 0, "", "" }; s[16] = k; return s end
+if not R.NoObjectives(id) then fails[#fails+1] = "not seen as objective-less" end
+if G.Satisfied(step(1)) then fails[#fails+1] = "cave step done while far away" end
+if G.Satisfied(step(2)) then fails[#fails+1] = "strongbox step done while far away" end
+local stops = 0
+for _, s in ipairs(R.QuestStops(id, NQ.Q[id], true, true, st.pos)) do if s[1] == "obj" then stops = stops + 1 end end
+if stops ~= 2 then fails[#fails+1] = "planner kept " .. stops .. " sub-step stops" end
+st.pos = { 0, -11505, -652, 1434, 45, 8 }   -- at the cave mouth
+if not G.Satisfied(step(1)) then fails[#fails+1] = "cave step not done on arrival" end
+st.pos = { 0, -11492, -944, 1434, 49.6, 7.6 }   -- at the strongbox: using the key is the turn-in, not arriving
+if G.Satisfied(step(2)) then fails[#fails+1] = "item step done by standing there" end
+st.completed[id] = true
+if not G.Satisfied(step(2)) then fails[#fails+1] = "item step not done after the turn-in" end
+NQ.Q[id], NQ.Notes[id], st.log[id], st.logDone[id], st.completed[id], st.pos = nil, nil, nil, nil, nil, savedPos
+NQ.char.noteDone[id .. ":1"], NQ.char.noteDone[id .. ":2"] = nil, nil
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('objective-less sub-steps:', _noobj)
+if not _noobj.startswith('ok'): sys.exit(1)
+
 # quests not picked up yet keep their objective steps in a live plan: "not in the log" must not read as done before
 # the accept (Slay the Spitelash / Skulk Rock Clean-up showed only Accept and Turn in, the kills were dropped)
 _pend = L.execute('''
