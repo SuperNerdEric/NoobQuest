@@ -1231,7 +1231,10 @@ local function buildFollowups()
 end
 
 -- prerequisites met by quests done or planned; returns ok and the route index the accept must come after
-local function prereqsPlanned(q, done, turnAt, log)
+-- at: where the quest is picked up in the route, when known (a seed route being checked): a quest that closes this one
+-- (exclusive) only counts when its turn-in comes before that pickup - The Hunter's Way picked up before Plainstrider
+-- Menace (exclusive to it) is turned in is fine. Without at (the greedy, adding a quest) any planned one counts.
+local function prereqsPlanned(q, done, turnAt, log, at)
 	local after = 0
 	local g = gateOf(q)
 	local pa = q[F.PREALL]
@@ -1259,7 +1262,7 @@ local function prereqsPlanned(q, done, turnAt, log)
 		after = max(after, best)
 	end
 	local ex = q[F.EXCL]
-	if ex then for _, p in ipairs(ex) do if done[p] or turnAt[p] then return false end end end
+	if ex then for _, p in ipairs(ex) do if done[p] or (turnAt[p] and (not at or turnAt[p] < at)) then return false end end end
 	if g then
 		for _, x in ipairs(g[1]) do if done[x] then return false end end   -- closed for good
 		log = log or {}
@@ -1277,10 +1280,11 @@ end
 -- R.STRETCH_SLACK levels. A step that gives no XP scores only as part of a stretch.
 R.STRETCH_STEPS = 3
 R.STRETCH_SLACK = 1
-local stopCache = {}   -- a quest's stops (picked up fresh), per plan
+local stopCache = {}   -- a quest's stops (picked up fresh), per plan and per level they are costed at (R.planLevel)
 local function stopsOf(id, q)
-	local s = stopCache[id]
-	if not s then s = questStops(id, q, false, false, nil); stopCache[id] = s end
+	local key = id * 100 + floor(R.planLevel or 1)
+	local s = stopCache[key]
+	if not s then s = questStops(id, q, false, false, nil); stopCache[key] = s end
 	return s
 end
 -- the time a quest's stops take (work and the walks between them), its first and its last point
@@ -1987,12 +1991,16 @@ function R.PlanWindow(state, rules, region, opts)
 		return lo, hi, fl, runLo
 	end
 	local cand, shortlist, hubs
+	local shortLevel   -- the projected level the shortlist was built at
 	local function rescore()
 		cand = {}
 		local anchors = { pos }
 		local step = max(1, floor(#route / 12))
 		for k = 1, #route, step do anchors[#anchors + 1] = route[k][3] end
 		local Lnow = levels and levels[#levels] or L
+		shortLevel = Lnow
+		local planLevel0 = R.planLevel
+		R.planLevel = Lnow   -- kills and danger costed at the level the plan has reached (the quests go in from there)
 		-- dungeon priority: a dungeon's quests join one by one only once its run is planned (the bundle brings the run)
 		local runIn = R.Prioritize() and {} or nil
 		if runIn then for _, st in ipairs(route) do if st[1] == "dungeon" then runIn[st[2]] = true end end end
@@ -2029,6 +2037,7 @@ function R.PlanWindow(state, rules, region, opts)
 				end
 			end
 		end
+		R.planLevel = planLevel0
 		table.sort(cand, function(a, b) return a[2] > b[2] end)
 		-- the best 60 by that estimate, plus every quest in the log (at most 40): those always get the full evaluation
 		shortlist = {}
@@ -2118,7 +2127,7 @@ function R.PlanWindow(state, rules, region, opts)
 					if not lo then why = "rules"
 					else
 						if not state.log[id] then
-							local ok, after = prereqsPlanned(q, done, turnAt, state.log)
+							local ok, after = prereqsPlanned(q, done, turnAt, state.log, acc[id])
 							if not acc[id] then why = "no pickup"
 							elseif not ok or acc[id] <= (after or 0) then why = "prerequisite" end
 						end
@@ -2208,6 +2217,23 @@ function R.PlanWindow(state, rules, region, opts)
 				for i = (after or 0) + 1, #levels do if levels[i] >= need then from = i; break end end
 				if not from then return nil end
 			end
+			-- not offered while a planned quest in its gate's blockActive list is in the log (The Adventurer, the breadcrumb
+			-- of The Great Outdoors, handed in to the same NPC): the pickup goes after that quest's turn-in. Without this
+			-- the two stops tie at the one NPC, the pickup lands first and R.RouteOk throws the whole insertion away.
+			-- A blocker that also closes the quest once done (blockDone: The Hunter's Way and its 844 / 860) is not waited
+			-- for: after its turn-in the quest is gone for good
+			local g = not inLog and gateOf(q)
+			if g and #g[2] > 0 then
+				local block, closes = {}, {}
+				for _, x in ipairs(g[1] or {}) do closes[x] = true end
+				for _, x in ipairs(g[2]) do if not closes[x] and (planned[x] or state.log[x]) then block[x] = true end end
+				if next(block) then
+					for i = #rt, 1, -1 do
+						local st = rt[i]
+						if st[1] == "turnin" and block[st[2]] then from = max(from, i + 1); break end
+					end
+				end
+			end
 			local runFrom, runTo   -- a dungeon quest: the run where the plan reaches the level its monsters need
 			if runLo and not state.logDone[id] then
 				for i = 1, #levels do if levels[i] >= runLo - 0.05 then runFrom = i; break end end
@@ -2215,7 +2241,21 @@ function R.PlanWindow(state, rules, region, opts)
 				-- (the dungeon right now: the run may come anywhere after its quests are in hand)
 				if not R.nowPlan then for i = runFrom, #levels do if levels[i] >= runLo + 1 then runTo = i; break end end end
 			end
+			-- its kills and danger are costed at the level it is done at, as its XP is: first at the level the plan has
+			-- reached (most quests go in near its end), again at the level it landed at when that is another one (the
+			-- plan's starting level made level-6 Wendigos at a projected 7 cost 88 minutes, as if fought at level 1)
+			local planLevel0 = R.planLevel
+			local lvIns = max(levels[#levels] or L, need)
+			R.planLevel = lvIns
 			local r, add, first, last, runAdded = insertQuest(rt, id, q, inLog, state.logDone[id], pos, from, runFrom, runTo)
+			if r then
+				local lvAt = levels[min(first or from, #levels)] or L
+				if floor(lvAt) ~= floor(lvIns) then
+					R.planLevel = lvAt
+					r, add, first, last, runAdded = insertQuest(rt, id, q, inLog, state.logDone[id], pos, from, runFrom, runTo)
+				end
+			end
+			R.planLevel = planLevel0
 			if not r and inLog then unplaceable[id] = true end
 			if not r then return nil end
 			-- log full (maxOcc: the route as last scanned). A freeable log quest taken into the route is one slot less to free
@@ -2240,7 +2280,10 @@ function R.PlanWindow(state, rules, region, opts)
 				planned[id] = was
 				if not okR then return nil end
 			end
+			local planLevel1 = R.planLevel
+			R.planLevel = max(at, L)   -- (the chain's follow-ups costed at that level too)
 			local v = inLog and logValue(id, q, at, db, state.logDone[id], done, planned, fits) or chainValue(id, q, max(at, L), fl, db, done, planned, fits)
+			R.planLevel = planLevel1
 			if runAdded then v = v + NQ.DungeonRunXP(R.DungeonOf(q), at) end   -- the run's kill XP comes with it
 			-- shared kills: their XP is already counted with the other quest (the cost was cut the same way)
 			local work, saved = 0, 0
@@ -2442,8 +2485,20 @@ function R.PlanWindow(state, rules, region, opts)
 			end
 			scan()
 			sinceRescore = sinceRescore + 1
-			-- follow-ups opened, level moved on (the dungeon right now: every pick, the next chain step comes first)
-			if sinceRescore >= (R.nowPlan and 1 or 10) then rescore(); sinceRescore = 0 end
+			-- follow-ups opened, level moved on (the dungeon right now: every pick, the next chain step comes first).
+			-- The shortlist is rebuilt at once when the pick opens a follow-up quest or the projected level has moved a
+			-- quarter level since it was built: quests that just became available compete from the next pick on (a
+			-- list built before Dwarven Outfitters was planned hid A New Threat and sent the plan to Northshire)
+			local stale = levels and shortLevel and levels[#levels] >= shortLevel + 0.25
+			if not stale and X.shortFresh ~= false then
+				for _, pid in ipairs(best[2]) do
+					for _, f in ipairs(followups[pid] or {}) do
+						if pool[f] and not planned[f] and not done[f] then stale = true; break end
+					end
+					if stale then break end
+				end
+			elseif X.shortFresh == false then stale = false end
+			if stale or sinceRescore >= (R.nowPlan and 1 or 10) then rescore(); sinceRescore = 0 end
 		end
 	end
 	-- quests in the log that did not earn a place: tell the player they can drop them
@@ -3751,6 +3806,19 @@ function R.Plan(state)
 			if #route > 0 then break end
 		end
 		if #route > 0 and R.X.extendFb then route = R.ExtendPlan(route, state, ladder) end
+		-- the same improvement passes as a normal plan (ruin-and-recreate, hindsight), under the fallback's rules and its
+		-- lowest bar (the extension goes down to it; R.Score decides what is kept). Without them the first plan of every
+		-- character (levels 1 to ~9: the normal rules find nothing at level 1) was the raw greedy, never looked at again
+		-- (a Dwarf's 24-minute trip to Teldrassil for one quest 10% better than Dun Morogh's). Off: R.X.fbImprove = false
+		if #route > 0 and R.X.fbImprove ~= false then
+			local stage, low = R.stage, bar or 35
+			for _, b in ipairs(R.FALLBACK_STEPS or { R.FALLBACK_BAR }) do low = min(low, b) end
+			R.barOver = low
+			if (R.LNS.iters or 0) > 0 then route = R.Improve(route, state, rules, nil) end
+			if R.X.hindsight then route = R.Hindsight(route, state, rules, nil) end
+			R.barOver = nil
+			R.stage = stage
+		end
 		if #route > 0 then
 			dbg("planning at level %.2f (%s)", state.level, R.stage)
 			R.picked = "fallback"
