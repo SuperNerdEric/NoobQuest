@@ -48,8 +48,6 @@ JOURNEY_HOURS = 600
 # the build, R.X switches, db setting overrides, ruin-and-recreate iterations per plan. 'base' is the router as shipped.
 VARIANTS = {
     'base': {},
-    'minVs20': {'db': {'minVsGrind': 20}}, 'minVs50': {'db': {'minVsGrind': 50}},
-    'minVs65': {'db': {'minVsGrind': 65}}, 'minVs80': {'db': {'minVsGrind': 80}},
     'H4': {'lua': 'NoobQuest.Router.SCORE_HOURS = 4'}, 'H9': {'lua': 'NoobQuest.Router.SCORE_HOURS = 9'},
     'H12': {'lua': 'NoobQuest.Router.SCORE_HOURS = 12'}, 'H20': {'lua': 'NoobQuest.Router.SCORE_HOURS = 20'},
     'short30': {'x': {'short': 30}}, 'short120': {'x': {'short': 120}},
@@ -70,7 +68,6 @@ VARIANTS = {
     # the chains the chain study says skip (data/chain_verdicts.json, tools/chain_study.py)
     'chainOwn': {'x': {'chainOwn': True}}, 'chainDeep0.5': {'x': {'chainDecay': 0.5}},
     'chainDeep0.8': {'x': {'chainDecay': 0.8}}, 'chainSkip': {'chainSkip': True},
-    'minVs57': {'db': {'minVsGrind': 57}}, 'minVs72': {'db': {'minVsGrind': 72}},
     # the simulated world grinds at 60% of the planner's grind model (combine with others: is a gain real or does it
     # lean on optimistic grinding?)
     'g60': {'lua': 'NoobQuest.Sim.GRIND_REAL = 0.6'},
@@ -81,13 +78,13 @@ VARIANTS = {
     'early0': {'lua': 'NoobQuest.Router.DUNGEON_EARLY = 0'},
     # kill time by monster level (Router.lua R.KillSeconds): the world (wK, as shipped: the simulator's kills take time
     # by level whatever the planner charged; wFlat: every kill 30 s) and the planner (killLvl as shipped, killFlat).
-    # fallback: any quest that gives XP (any monster level below, one above) instead of a grind step (as shipped;
+    # fallback: when nothing fits the player's rules, quests with any monster level below instead of a grind step (as shipped;
     # noFallback: grind). warm is shipped too (noWarm: off). The on-names stay so older variant lists still run.
     'wK': {'lua': 'NoobQuest.Sim.KILL_LVL = true'}, 'wFlat': {'lua': 'NoobQuest.Sim.KILL_LVL = false'},
     'killLvl': {'x': {'killLvl': True}}, 'killFlat': {'x': {'killLvl': False}},
     'fallback': {'x': {'fallback': True}}, 'noFallback': {'x': {'fallback': False}}, 'noWarm': {'x': {'warm': False}},
     'fbNoWarm': {'x': {'fbNoWarm': True}},
-    # a plan that ran out early filled on to db.lookahead with the fallback's bars (extendFb: a fallback plan too)
+    # a plan that ran out early filled on to db.lookahead with the fallback's rules (extendFb: a fallback plan too)
     'extend': {'x': {'extend': True}}, 'extendFb': {'x': {'extendFb': True}},
     'noExtend': {'x': {'extend': False, 'extendFb': False}},
     # Auction House / vendor buys only between a quest's accept and its turn-in (as before), not anywhere before the
@@ -111,12 +108,10 @@ VARIANTS = {
 
 
 def numeric(part):
-    """variants spelled with a number: minVs<N> (weak-quest bar), g<N> (world grinds at N% of the model), look<N>
+    """variants spelled with a number: g<N> (world grinds at N% of the model), fq<N> (quests in a fallback plan), look<N>
     (lookahead), lns<N> (ruin-and-recreate per plan), H<N> (score horizon, hours), k<N> (in the world every kill and
     objective takes N% of the planner's time, and grinding runs at the matching pace: a slower or faster killer)"""
     import re
-    m = re.fullmatch(r'fbp(\d+(?:_\d+)*)', part)   # progressive fallback: bars in turn, e.g. fbp40_20_0
-    if m: return {'x': {'fallback': True}, 'lua': 'NoobQuest.Router.FALLBACK_STEPS = {' + m.group(1).replace('_', ',') + '}'}
     m = re.fullmatch(r'zone2(Sticky|Reach|MinStay)(\d+)', part)   # zone first, second try: its knobs
     if m:
         k, n = m.group(1), int(m.group(2))
@@ -126,12 +121,10 @@ def numeric(part):
     if m:
         k, n = m.group(1), int(m.group(2))
         return {'x': {'zone': True}, 'lua': f'NoobQuest.Router.ZONE.{"stay" if k == "Stay" else "top"} = {n / 100 if k == "Stay" else n}'}
-    m = re.fullmatch(r'(minVs|g|look|lns|H|k|fb|fq)(\d+(?:\.\d+)?)', part)
+    m = re.fullmatch(r'(g|look|lns|H|k|fq)(\d+(?:\.\d+)?)', part)
     if not m: raise KeyError(f'unknown variant {part}')
     k, n = m.group(1), float(m.group(2))
-    if k == 'minVs': return {'db': {'minVsGrind': n}}
     if k == 'fq': return {'lua': f'NoobQuest.Router.FALLBACK_QUESTS = {int(n)}'}   # quests in a fallback plan
-    if k == 'fb': return {'x': {'fallback': True}, 'lua': f'NoobQuest.Router.FALLBACK_STEPS = {{{n}}}'}   # fallback, one bar N
     if k == 'k': return {'lua': f'NoobQuest.Sim.WORK_REAL = {n / 100}; NoobQuest.Sim.GRIND_REAL = {100 / n}'}
     if k == 'g': return {'lua': f'NoobQuest.Sim.GRIND_REAL = {n / 100}'}
     if k == 'look': return {'db': {'lookahead': int(n)}}

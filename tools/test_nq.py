@@ -205,7 +205,6 @@ print('after first quest ->', desc(1))
 
 # live re-route timing
 t0 = time.time()
-if os.environ.get('NQ_MINVS'): L.execute('NoobQuest.db.minVsGrind = ' + os.environ['NQ_MINVS'])
 if os.environ.get('NQ_ELITE'): L.execute('NoobQuest.db.includeElite = true')
 if os.environ.get('NQ_DUNG'): L.execute('NoobQuest.db.includeDungeons = true')
 if os.environ.get('NQ_DPRIO'): L.execute('NoobQuest.db.prioritizeDungeons = true')
@@ -1376,6 +1375,8 @@ _drift = L.execute('''
 local G, R, UI = NoobQuest.Guide, NoobQuest.Router, NoobQuest.UI
 local fails = {}
 G.mode = "live"; NoobQuest.db.hidden = false
+local w = 0
+while R.Busy() and w < 20000 do runTimers(1); w = w + 1 end   -- (an earlier test's re-plan may still be running)
 if not G.steps[1] then return "no live steps" end
 local lv = NoobQuest.state.level
 NoobQuest.state.level = lv + 3
@@ -1879,9 +1880,10 @@ return "ok | " .. n .. " kept, " .. usable .. " usable for this character"
 print('quests without XP:', _nox)
 if not _nox.startswith('ok'): sys.exit(1)
 
-# elite packs at an objective block it within the player's objective radius (NQ.db.guard), also under the loosened rules
-# (guard 5 yd: R.Ladder rungs 2-3, R.ExtendPlan, the fallback). Release Them 3372 (Searing Gorge): Highlord Mastrogonde
-# and Twilight elites 11-15 yd from the artifact were planned with elites off once the rules were loosened.
+# elite packs at an objective block it within the player's objective radius (NQ.db.guard), whatever radius the rules
+# passed to R.Window say. Release Them 3372 (Searing Gorge): Highlord Mastrogonde and Twilight elites 11-15 yd from the
+# artifact were planned with elites off under the old loosened rules (guard 5 yd). The rule ladder and the fallback
+# never lower the guard radius now: checked too.
 _elitepack = L.execute('''
 local NQ, R, F = NoobQuest, NoobQuest.Router, NoobQuest.F
 local fails = {}
@@ -1909,6 +1911,12 @@ if not win(10, 5) then fails[#fails + 1] = "blocked though the player's radius (
 db.includeElite = true
 if not win(30, 30) then fails[#fails + 1] = "blocked with elite quests on" end
 db.guard, db.includeElite, db.above = saved[1], saved[2], saved[3]
+local ladder = R.Ladder()
+if #ladder ~= 1 then fails[#fails + 1] = "rule ladder has " .. #ladder .. " rungs (the player's rules are never loosened)" end
+for _, rules in ipairs({ ladder[1], R.FallbackRules(ladder[1]) }) do
+  if rules.guard ~= db.guard then fails[#fails + 1] = "rules lower the guard radius to " .. tostring(rules.guard) end
+  if rules.above ~= db.above then fails[#fails + 1] = "rules change the top monster level to " .. tostring(rules.above) end
+end
 local rt = NQ.Q[3372]
 if rt then   -- Alliance data only
   local n = 0

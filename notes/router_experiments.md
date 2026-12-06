@@ -284,6 +284,11 @@ In the g60 world, bar 57 measures −7.0% with warm start and −5.2% without.
 - `minVsGrind` defaults to 57. A saved 35 migrates.
 - `Sim.KILL_LVL` is on, so the guides' times use kill time by level.
 
+**Later (2026-12-06), a product decision rather than a benchmark win:** the bar against grinding (`minVsGrind`) and
+"Loosen rules" are gone. Every quest within the player's rules may be planned, best XP/s first. The guard radius and
+top monster level are never loosened. The fallback only allows lower monster levels, and only when no quest fits the
+player's rules. The `minVs<N>`, `fb<N>` and `fbp…` variants went with them. The measurements above were made with the bar.
+
 Benchmark off-switches: `noWarm`, `killFlat`, `noFallback`, `wFlat`. Daily-bench hours before and after this change are
 measured in different worlds.
 

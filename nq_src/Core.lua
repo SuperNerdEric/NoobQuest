@@ -15,7 +15,6 @@ NQ.defaults = {
 	guard = 30,         -- hostile monsters within this many yards of an objective count as fights (elite packs too)
 	preferLo = 2,       -- preferred band: monsters this many levels below us ...
 	preferHi = 3,       -- ... to this many
-	loosen = true,      -- before grinding, loosen guard distance / low limit (never the top: a hard wall)
 	avoidDanger = 2,    -- 0-3: extra time for quests whose surroundings hold monsters 3+ above us or near-level elites
 	autoQuests = true,  -- accept planned quests and turn in completed ones at the NPC (hold Ctrl to pause)
 	autoEscort = false, -- also auto-accept escort quests (off: they start at once - accept when your party is ready)
@@ -26,7 +25,6 @@ NQ.defaults = {
 	prioritizeDungeons = false, -- gather each dungeon's quests (and their chains) for one run, before it goes grey (Router.lua "dungeon priority")
 	logLimit = 40,      -- quest log slots the plan may fill (10-40; the game's log holds 40)
 	lookahead = 200,    -- quests planned ahead (follow-ups that open inside the plan count too)
-	minVsGrind = 57,    -- plan a quest only if its XP per minute (travel included) beats this % of grinding's
 	repMaxMin = 90,     -- plan a reputation objective only if its kills take at most this many minutes (0: none)
 	buyAuction = true,  -- quests may need an item bought at the Auction House (off: those quests are skipped unless it's in the bags)
 	buyAuctionHardOnly = false, -- ... only items nothing in the world gives (never instead of farming: Router.lua objStops)
@@ -378,12 +376,10 @@ function handlers.ADDON_LOADED(name)
 	db.horizon = nil   -- the plan's time cap is gone: it plans lookahead quests, or until none is left
 	if db.version < 3 then db.version = 3 end
 	db.logcap = nil    -- an old setting (now logLimit, which starts fresh at 40)
-	-- v4: the weak-quest bar's default went from 35% to 57% (with kill time by level and the quest fallback): a saved
-	-- value still at the old default moves with it; one the player chose stays
-	if db.version < 4 then
-		if db.minVsGrind == 35 then db.minVsGrind = NQ.defaults.minVsGrind end
-		db.version = 4
-	end
+	if db.version < 4 then db.version = 4 end
+	-- old settings: the weak-quest bar against grinding and loosening the rules are gone (every quest within the
+	-- player's rules may be planned; the guard distance and top monster level are never loosened)
+	db.minVsGrind, db.loosen = nil, nil
 	-- v5: the objective radius default went from 15 to 30 yd (elite camps 11-15 yd from an objective slipped through):
 	-- a saved value still at the old default moves with it; one the player chose stays
 	if db.version < 5 then
