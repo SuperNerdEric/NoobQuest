@@ -34,10 +34,11 @@ Note: `/NoobQuest/` (the built addon) is gitignored and the game's AddOns juncti
 
 ## 2. Do the work
 
-Do the task as you normally would, following the repo's conventions and your memory/feedback rules. Verify it where you can:
+Do the task as you normally would, following the repo's conventions and your memory/feedback rules. **Keep it quick and fit the checks to what changed**: a small change should be done in a few minutes. Don't re-check what is already clear from the code, and don't run slow checks that can't catch a problem in this change.
 
-- `python tools/build_nq.py` when `nq_src/` or the data pipeline changed
-- `python tools/test_nq.py` (and `tools/test_repair.py` or `tools/check_routes.py` when routing changed)
+- **Text, labels, layout or other UI-only changes** (`UI.lua`, `Guide.lua` display code, strings, docs, notes, tooling): `python tools/build_nq.py` only. Its API audit catches broken calls. No `test_nq.py`.
+- **Router, travel or quest data changes** (`Router.lua`, `Travel.lua`, `Data.lua`, `Core.lua`, `Simulate.lua`, questdb, `quest_notes.json`, walk costs): `python tools/build_nq.py`, then `python tools/test_nq.py` in the background (it takes several minutes), plus `tools/test_repair.py` or `tools/check_routes.py` when routing rules changed.
+- **Nothing in `nq_src/` or the data pipeline changed** (docs, notes, `.claude/`, CI config): no build or test.
 
 Commit in logical commits with clear messages (and the attribution trailer the session tells you to use). If you can't verify something, say so in the final report. Don't hide it.
 
@@ -77,7 +78,7 @@ For each conflicted file (`git diff --name-only --diff-filter=U`):
 4. **Generated files**: don't merge them line by line. Resolve the sources, then rerun the quick generators (`python tools/build_questdb.py`, `python tools/build_nq.py`) and stage their output. **Route files** (`data/route_*.json`) are the exception: take main's version (`git checkout --ours -- data/route_*.json`) and let the Actions rebuild replace them, so the merge doesn't wait. If any other generator can't run, take `theirs` and flag it.
 5. Make sure no conflict markers remain (`git grep -nE '^(<<<<<<<|=======|>>>>>>>)'` on the touched files), then `git add` the files.
 
-After resolving, run the same builds/tests as in step 2 on the merged result. If they fail because of the merge, fix the problem on this merge (amend the merge commit, or add a follow-up commit on the detached HEAD). Then finish with `git commit --no-edit` (or `git merge --continue`).
+After resolving, run the step 2 checks that fit the merged files on the merged result. If they fail because of the merge, fix the problem on this merge (amend the merge commit, or add a follow-up commit on the detached HEAD). Then finish with `git commit --no-edit` (or `git merge --continue`).
 
 Note each conflict for the report: the file, what each side wanted, how you resolved it, and whether it's **risky**. A conflict is risky when one side's behavior was dropped or changed, when logic was combined in a non-obvious way, when a generated file couldn't be regenerated, or when tests couldn't confirm it.
 
