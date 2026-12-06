@@ -1523,8 +1523,14 @@ for k = 1, math.min(#cands, 6) do
   local id = cands[k]
   local q = Q[id]
   local before = #G.steps
-  local had = {}
-  for _, s in ipairs(G.steps) do if s[1] == S.ACCEPT or s[1] == S.TURNIN then had[s[2]] = true end end
+  -- (each quest's place in the plan: slot-in re-plans only the first db.lookahead quests, so the plan's last ones
+  -- falling off its end when it grows is its horizon, not a quest pushed out)
+  local had, order, nq = {}, {}, 0
+  for _, s in ipairs(G.steps) do
+    if (s[1] == S.ACCEPT or s[1] == S.TURNIN or s[1] == S.OBJ) and not order[s[2]] then nq = nq + 1; order[s[2]] = nq end
+    if s[1] == S.ACCEPT or s[1] == S.TURNIN then had[s[2]] = true end
+  end
+  local cap = NoobQuest.db.lookahead or 200
   HAVE[q[F.SITEM]] = 1
   G.CheckStartItems()
   if not R.Busy() then fails[#fails+1] = q[F.NAME] .. ": nothing tried"; HAVE[q[F.SITEM]] = nil; break end
@@ -1540,7 +1546,12 @@ for k = 1, math.min(#cands, 6) do
   if G.mode ~= "live" then fails[#fails+1] = "left the live plan" end
   local now = {}
   for _, s in ipairs(G.steps) do now[s[2]] = true end
-  for qid in pairs(had) do if not now[qid] then fails[#fails+1] = q[F.NAME] .. " pushed " .. Q[qid][F.NAME] .. " out of the plan" end end
+  for qid in pairs(had) do
+    if not now[qid] then
+      if order[qid] < cap then fails[#fails+1] = q[F.NAME] .. " pushed " .. Q[qid][F.NAME] .. " out of the plan (quest " .. order[qid] .. " of " .. nq .. ")"
+      else got[#got+1] = Q[qid][F.NAME] .. " fell off the plan's end (quest " .. order[qid] .. " of " .. nq .. ")" end
+    end
+  end
 end
 for k = 1, math.min(#cands, 6) do HAVE[Q[cands[k]][F.SITEM]] = nil end
 -- on the guide route: slotted in means a live plan from the guide's next stretch with the quest; else the guide stays

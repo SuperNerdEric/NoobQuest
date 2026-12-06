@@ -1231,7 +1231,10 @@ local function buildFollowups()
 end
 
 -- prerequisites met by quests done or planned; returns ok and the route index the accept must come after
-local function prereqsPlanned(q, done, turnAt, log)
+-- at: where the quest is picked up in the route, when known (a seed route being checked): a quest that closes this one
+-- (exclusive) only counts when its turn-in comes before that pickup - The Hunter's Way picked up before Plainstrider
+-- Menace (exclusive to it) is turned in is fine. Without at (the greedy, adding a quest) any planned one counts.
+local function prereqsPlanned(q, done, turnAt, log, at)
 	local after = 0
 	local g = gateOf(q)
 	local pa = q[F.PREALL]
@@ -1259,7 +1262,7 @@ local function prereqsPlanned(q, done, turnAt, log)
 		after = max(after, best)
 	end
 	local ex = q[F.EXCL]
-	if ex then for _, p in ipairs(ex) do if done[p] or turnAt[p] then return false end end end
+	if ex then for _, p in ipairs(ex) do if done[p] or (turnAt[p] and (not at or turnAt[p] < at)) then return false end end end
 	if g then
 		for _, x in ipairs(g[1]) do if done[x] then return false end end   -- closed for good
 		log = log or {}
@@ -2124,7 +2127,7 @@ function R.PlanWindow(state, rules, region, opts)
 					if not lo then why = "rules"
 					else
 						if not state.log[id] then
-							local ok, after = prereqsPlanned(q, done, turnAt, state.log)
+							local ok, after = prereqsPlanned(q, done, turnAt, state.log, acc[id])
 							if not acc[id] then why = "no pickup"
 							elseif not ok or acc[id] <= (after or 0) then why = "prerequisite" end
 						end
