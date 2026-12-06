@@ -10,9 +10,9 @@ local F, FLAG = NQ.F, NQ.FLAG
 local huge, floor, max, min, sqrt = math.huge, math.floor, math.max, math.min, math.sqrt
 local HasBit = NQ.HasBit
 -- Planner switches (tools/bench_router.py variants, notes/router_plan.md, notes/router_experiments.md). On in game:
--- warm (re-plan from the previous plan too), killLvl (kills take time by monster level, R.KillSeconds), fallback (any
--- quest that gives XP instead of a grind step, R.FALLBACK_STEPS), extend / extendFb (a plan that runs out of quests
--- before db.lookahead is filled on with the fallback's rules, R.ExtendPlan). The rest are experiments, off in game, and off means
+-- warm (re-plan from the previous plan too), killLvl (kills take time by monster level, R.KillSeconds), fallback (when
+-- no quest fits the player's rules, quests with monsters below their low limit instead of a grind step), extend /
+-- extendFb (a plan that runs out of quests before db.lookahead is filled on with the fallback's rules, R.ExtendPlan). The rest are experiments, off in game, and off means
 -- the planner behaves exactly as without them. short: shortlist size; hubs: hub bundles judged together (top N grid cells);
 -- urgency: rank boost for quests about to leave their window; bar / profit: re-plan with a bar or a profit pick at
 -- that share of the plan's own projected XP/s; pilot: N plans each opening with one of the top hubs; warm: re-plan
@@ -228,8 +228,8 @@ function R.Window(q, r)
 	local fh, fl = q[F.FHI] or 0, q[F.FLO]
 	if fl and fl < 0 then fl = nil end
 	local elites, boss = 0, false
-	-- elite packs and bosses always count within the player's own radius: the loosened rungs (guard 5 yd) only relax
-	-- which normal monsters set the level window (Release Them 3372: four elites 11-15 yd from the artifact)
+	-- elite packs and bosses always count within the player's own radius, whatever radius the rules passed in (Release
+	-- Them 3372: four elites 11-15 yd from the artifact)
 	local eliteGuard = max(r.guard, NQ.db.guard or 0)
 	for _, g in ipairs(q[F.GUARDS] or {}) do -- {maxL, minL, yards, rank}
 		if g[4] == 1 or g[4] == 2 then
@@ -1778,7 +1778,7 @@ function R.MustMissing(C)
 end
 
 -- Plan from the current state: db.lookahead quests (default 200; chains extend through follow-ups that open inside
--- the plan), or fewer only when no quest is left that can be done (and beats db.minVsGrind). No time cap. Quests already in the log compete like any other quest (no pickup
+-- the plan), or fewer only when no quest is left that can be done within the rules. No time cap. Quests already in the log compete like any other quest (no pickup
 -- needed); the ones not worth doing now are left out (R.dropped). The quest-log cap is kept along the route.
 -- state: {pos, level, completed, log, logDone, logCount}
 -- opts: {noDungeons = true} plans the questing-only alternative; {rate = XP/s} is that alternative's rate, the bar a
@@ -1874,14 +1874,12 @@ function R.PlanWindow(state, rules, region, opts)
 	-- opts.only = {[questID] = true}: the greedy adds only these quests (R.SlotIn: one looted quest into a seed plan)
 	local pool = Q
 	if opts.only then pool = {}; for id in pairs(opts.only) do pool[id] = Q[id] end end
-	-- a quest must beat this share of grinding XP per second at the level it is done (else grinding is better)
+	-- every quest within the rules may go in, best XP per second first: no bar against grinding (opts.bar: the bar
+	-- experiment's, R.X.bar)
 	local X = R.X
 	local function minRatio(lv)
 		if R.nowPlan then return -huge end   -- (the dungeon right now: every quest of R.NowSet goes in)
-		lv = floor(lv)
-		local r = (R.barOver or db.minVsGrind or 35) / 100 * NQ.MobXP(lv, max(1, lv - 2)) * 2.2 / 60
-		if opts.bar and opts.bar > r then r = opts.bar end
-		return r
+		return opts.bar or 0
 	end
 	-- the rank a pick competes by (ratio unless an experiment switch says otherwise)
 	local function rankOf(ratio, v, add, at, hi)
@@ -2661,17 +2659,15 @@ function R.Finish(route, state)
 end
 
 -- Full plan with the rule ladder. Returns steps (route rows like the cached route) or a grind step.
--- the rule ladder: the player's rules, then (if "loosen" is on) guard 5 yd, below +4 (never above: the top monster
--- level is a hard wall)
+-- the rule ladder: the player's rules, never loosened (the guard distance and the top monster level are walls; only
+-- the fallback, when no quest fits at all, lowers the low limit: R.FallbackRules)
 function R.Ladder()
 	local db = NQ.db
-	local base = { above = db.above, below = db.below, guard = db.guard }
-	local ladder = { base }
-	if db.loosen then
-		ladder[2] = { above = base.above, below = base.below, guard = min(base.guard, 5) }
-		ladder[3] = { above = base.above, below = base.below + 4, guard = min(base.guard, 5) }
-	end
-	return ladder
+	return { { above = db.above, below = db.below, guard = db.guard } }
+end
+-- the fallback's rules: the player's, with monsters of any level below allowed (safer, only less XP)
+function R.FallbackRules(base)
+	return { above = base.above, below = 99, guard = base.guard }
 end
 
 -- grinding XP/s at level L (2.2 kills a minute of monsters 2 levels below: the same model the guide builder plays)
@@ -3307,7 +3303,7 @@ function R.Hindsight(route, state, rules, region)
 				local Lq = min(top, max(state.level, lo or state.level, q[F.RL] or 1))
 				local own = R.Value(q, Lq, nil, db)
 				local rate, _, path = bestStretch(id, q, own, Lq, db, done, set, fits)
-				if path and rate >= (db.minVsGrind or 35) / 100 * R.GrindRate(Lq) then
+				if path and rate >= 0 then
 					cands[#cands + 1] = { rate, id, path }
 				end
 			end
@@ -3346,16 +3342,11 @@ function R.Hindsight(route, state, rules, region)
 	return route
 end
 
--- the fallback (R.X.fallback): bars tried in turn (% of grinding's XP a minute, as db.minVsGrind, never above it): the
--- best quests left first, anything that gives XP last. FALLBACK_BAR: the one bar when FALLBACK_STEPS is nil.
-R.FALLBACK_STEPS = { 40, 20, 0 }
-R.FALLBACK_QUESTS = 16  -- quests in a fallback plan (fewer: it flips between "nothing passes" and short detours)
-R.FALLBACK_BAR = 0
+R.FALLBACK_QUESTS = 16  -- quests in a fallback plan (once a few are done the player's rules usually find quests again)
 
 -- Extending a plan that ran out of quests early (R.X.extend; R.X.extendFb also a fallback plan): the planner stops when
--- no quest left beats the bar, often well short of db.lookahead. The plan is kept as it is and the greedy fills on
--- around it with the fallback's rules and bars in turn (R.FALLBACK_STEPS), up to db.lookahead quests. region: the
--- plan's own.
+-- no quest left fits the rules, sometimes short of db.lookahead. The plan is kept as it is and the greedy fills on
+-- around it with the fallback's rules (R.FallbackRules), up to db.lookahead quests. region: the plan's own.
 local function questCount(route)
 	local seen, n = {}, 0
 	for _, st in ipairs(route) do
@@ -3367,19 +3358,12 @@ function R.ExtendPlan(route, state, ladder, region)
 	local db = NQ.db
 	local look = db.lookahead or 200
 	if questCount(route) >= look then return route end
-	local base = ladder[1]
-	local rules = { above = base.above, below = 99, guard = min(base.guard, 5) }
-	local bar = db.minVsGrind
+	local rules = R.FallbackRules(ladder[1])
 	local keep = { R.dropped, R.runQuests, R.blocked }
 	local n0, stage = questCount(route), R.stage
-	R.stage = (stage or "") .. ", extended with any quest that gives XP"
-	for _, b in ipairs(R.FALLBACK_STEPS or { R.FALLBACK_BAR }) do
-		R.barOver = min(bar or 35, b)
-		local r = R.PlanWindow(state, rules, region, { seed = route, trustSeed = true, keepDungeons = true, noDungeons = true })
-		R.barOver = nil
-		if questCount(r) > questCount(route) then route = r; keep[1], keep[3] = R.dropped, R.blocked end
-		if questCount(route) >= look then break end
-	end
+	R.stage = (stage or "") .. ", extended with lower-level quests"
+	local r = R.PlanWindow(state, rules, region, { seed = route, trustSeed = true, keepDungeons = true, noDungeons = true })
+	if questCount(r) > questCount(route) then route = r; keep[1], keep[3] = R.dropped, R.blocked end
 	R.dropped, R.runQuests, R.blocked = keep[1], keep[2], keep[3]
 	local n1 = questCount(route)
 	if n1 > n0 then dbg("plan ran out at %d quests: extended to %d with the fallback's rules", n0, n1) else R.stage = stage end
@@ -3766,19 +3750,19 @@ function R.ZonePlan(state, rules, region, normal, prev)
 	return best.r
 end
 
--- R.barOver / R.lookOver: the fallback's bar and plan size for PlanWindow in place of db.minVsGrind / db.lookahead,
--- without touching the saved settings (and no pcall: planning yields, and Lua 5.1 cannot yield across a pcall)
+-- R.lookOver: the fallback's plan size for PlanWindow in place of db.lookahead, without touching the saved settings
+-- (and no pcall: planning yields, and Lua 5.1 cannot yield across a pcall)
 function R.Plan(state)
 	R.nowPlan = false   -- (in case a plan "right now" stopped half way)
 	R.picked, R.pickedInfo = nil, nil   -- which plan won (withRepaired): the window's chat line after a re-plan
-	R.barOver, R.lookOver = nil, nil   -- (and the fallback's, in case a plan errored inside it)
+	R.lookOver = nil   -- (the fallback's, in case a plan errored inside it)
 	if R.NowOn() then return R.PlanNow(state) end
 	local prev = R.warmPrev   -- the previous plan (experiment R.X.warm)
 	local ladder = R.Ladder()
 	NQ.Travel.SetLevel(state.level)
 	local db = NQ.db
 	for li, rules in ipairs(ladder) do
-		R.stage = "all zones" .. (li > 1 and (", loosened rules " .. li - 1) or "")
+		R.stage = "all zones"
 		-- (the plan may count on abandoning log quests it does not use where the log would overflow: R.FitLog puts
 		-- those Abandon steps in once the whole route is known)
 		local route = R.PlanPair(state, rules, nil)
@@ -3805,34 +3789,24 @@ function R.Plan(state)
 			end
 		end
 	end
-	-- nothing passes the rules: rather than "go grind", any quest that gives XP (no bar against grinding), however low
-	-- its monsters (never above the top monster level: R.X.fallback). Grinding only when not even that is left. A short
-	-- plan (FALLBACK_QUESTS): once a few are done the normal rules usually find quests again.
+	-- no quest fits the player's rules: rather than "go grind", quests however low their monsters (R.X.fallback; the
+	-- guard distance and the top monster level stay the player's). Grinding only when not even that is left. A short
+	-- plan (FALLBACK_QUESTS): once a few are done the player's rules usually find quests again.
 	if R.X.fallback then
-		local base = ladder[1]
-		local rules = { above = base.above, below = 99, guard = min(base.guard, 5) }
-		local bar = db.minVsGrind
-		-- progressive (R.FALLBACK_STEPS): each bar in turn, the first that finds quests wins
-		local route = {}
-		for _, b in ipairs(R.FALLBACK_STEPS or { R.FALLBACK_BAR }) do
-			R.barOver, R.lookOver = min(bar or 35, b), R.FALLBACK_QUESTS
-			R.stage = "all zones, any quest that gives XP"
-			route = R.PlanPair(state, rules, nil)
-			R.barOver, R.lookOver = nil, nil
-			if #route > 0 then break end
-		end
+		local rules = R.FallbackRules(ladder[1])
+		R.lookOver = R.FALLBACK_QUESTS
+		R.stage = "all zones, lower-level quests"
+		local route = R.PlanPair(state, rules, nil)
+		R.lookOver = nil
 		if #route > 0 and R.X.extendFb then route = R.ExtendPlan(route, state, ladder) end
-		-- the same improvement passes as a normal plan (ruin-and-recreate, hindsight), under the fallback's rules and its
-		-- lowest bar (the extension goes down to it; R.Score decides what is kept). Without them the first plan of every
+		-- the same improvement passes as a normal plan (ruin-and-recreate, hindsight), under the fallback's rules (R.Score
+		-- decides what is kept). Without them the first plan of every
 		-- character (levels 1 to ~9: the normal rules find nothing at level 1) was the raw greedy, never looked at again
 		-- (a Dwarf's 24-minute trip to Teldrassil for one quest 10% better than Dun Morogh's). Off: R.X.fbImprove = false
 		if #route > 0 and R.X.fbImprove ~= false then
-			local stage, low = R.stage, bar or 35
-			for _, b in ipairs(R.FALLBACK_STEPS or { R.FALLBACK_BAR }) do low = min(low, b) end
-			R.barOver = low
+			local stage = R.stage
 			if (R.LNS.iters or 0) > 0 then route = R.Improve(route, state, rules, nil) end
 			if R.X.hindsight then route = R.Hindsight(route, state, rules, nil) end
-			R.barOver = nil
 			R.stage = stage
 		end
 		if #route > 0 then

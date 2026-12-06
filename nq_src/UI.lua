@@ -1123,9 +1123,7 @@ local SECTIONS = {
 	{ "Planning", {
 		{ "logLimit", "Quest log limit", "The plan keeps at most this many quests in your log at once.", 10, 40, 1, function(v) return v .. " quests" end },
 		{ "lookahead", "Plan ahead", "The plan holds this many quests, unless fewer are left to do.", 20, 300, 10, function(v) return v .. " quests" end },
-		{ "minVsGrind", "Minimum quest value", "Skip quests paying under this share of grinding XP per minute.", 0, 100, 5, function(v) return v .. "%" end },
 		{ "repMaxMin", "Longest reputation grind", "Skip quests whose reputation objective takes longer than this.", 0, 600, 15, function(v) return v == 0 and "None" or v < 60 and v .. " min" or string.format("%g h", v / 60) end },
-		{ "loosen", "Loosen rules before grinding", "Widen the low monster level limit and radius before falling back to grinding." },
 		{ "buyAuction", "Buy items on the Auction House", "Buy quest items there when only it sells them, or when faster than farming." },
 		{ "buyAuctionHardOnly", "Only buy items on the Auction House that can't be obtained easily", "Farm items monsters drop or the world holds; buy only the rest.",
 			parent = "buyAuction" },

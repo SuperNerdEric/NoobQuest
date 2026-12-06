@@ -1132,12 +1132,11 @@ function G.PickedText(rung)
 	if R.picked == "repaired" and R.pickedInfo then
 		local i = R.pickedInfo
 		s = string.format("the guide route, modified (%d of its quests kept, %d dropped, %d added)", i.kept, i.dropped, i.added)
-	elseif R.picked == "fallback" then s = "a newly planned route (any quest that gives XP: nothing passed the usual rules)"
+	elseif R.picked == "fallback" then s = "a newly planned route (lower-level quests: none left within your monster level limits)"
 	elseif R.picked == "fresh" then s = "a newly planned route (projects more XP than the guide route modified)"
 	elseif R.picked == "noguide" then s = "a newly planned route (no guide route to follow from here)"
-	elseif #G.steps == 1 and G.steps[1][1] == STEP.GRIND then s = "no quests worth doing - grinding"
+	elseif #G.steps == 1 and G.steps[1][1] == STEP.GRIND then s = "no quests left within your rules - grinding"
 	else s = "a newly planned route" end
-	if rung and rung > 1 and R.picked ~= "fallback" then s = s .. " - rules loosened (step " .. rung .. " of the ladder) to find quests" end
 	return s
 end
 
