@@ -50,6 +50,7 @@ H #<objective number from the packet> | <hint, < 7 words>
 U #<objective number from the packet> | <itemID>
 A <accept hint, < 7 words: "Wanted poster by the inn door", "upstairs in the inn">
 T <turn-in hint, < 7 words>
+I <dungeon quests: what to do for it inside, <= 12 words, added to the dungeon run step>
 E [| #<n>;#<n> objectives the escort covers; default all]
 E no                          (the data flags it as an escort but it is not one)
 P [@<zone>] <x>,<y>
@@ -68,6 +69,7 @@ D
   for a big cave (e.g. `R 150`) or a small one (`R 40`).
 - `H` hint: appended to the data objective's step. `U`: the item that objective is done with (its button uses it).
 - `A`/`T`: appended to the accept / turn-in step.
+- `I`: shown on the dungeon run step after the quest's name ("use the Amulet on Maraudos and Veng inside").
 - `E` escort: once accepted nothing else is slotted in until the escort is done (monsters for other quests met right
   on the escort's path may still be counted). `P` = the escort path's turning points, in order.
 - `D` = completing it means dying.

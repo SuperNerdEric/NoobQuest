@@ -263,7 +263,10 @@ function G.Describe(s)
 			.. (#others > 0 and (", " .. table.concat(others, ", ")) or "") .. ")"
 	elseif t == STEP.DUNGEON then
 		local names = {}
-		for _, qid in ipairs(type(s[12]) == "table" and s[12] or {}) do names[#names + 1] = questLink(qid) end
+		for _, qid in ipairs(type(s[12]) == "table" and s[12] or {}) do
+			local run = NQ.Notes[qid] and NQ.Notes[qid].run   -- what to do for it inside (the Wowhead review)
+			names[#names + 1] = questLink(qid) .. (run and (" (" .. run .. ")") or "")
+		end
 		local miss = {}   -- a checked dungeon ("Prioritize specific dungeons"): its quests the plan leaves out, and why
 		for _, m in ipairs(type(s[25]) == "table" and s[25] or {}) do miss[#miss + 1] = questLink(m[1]) .. " (" .. tostring(m[2]) .. ")" end
 		return "Run |cffff8040" .. tostring(s[10]) .. "|r (about " .. tostring(s[11]) .. " min with a group)"

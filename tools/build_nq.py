@@ -671,6 +671,9 @@ def write_notes():
             if vias['accept']: out[qid]['viaAccept'] = vias['accept']
             if vias['turnin']: out[qid]['viaTurnin'] = vias['turnin']
             if n.get('viaLeash'): out[qid]['viaLeash'] = int(n['viaLeash'])
+            if n.get('run'):   # dungeon quests: what to do for it inside, shown on the run step after its name
+                assert len(n['run'].split()) <= 12, ('run text must stay at 12 words or fewer', key)
+                out[qid]['run'] = n['run']
             # timer: the quest's time limit in minutes (hand-read), kept in seconds (Router.TimeLimit)
             if n.get('timer'): out[qid]['timer'] = int(round(float(n['timer']) * 60))
             if only and vias['obj']:

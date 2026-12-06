@@ -13082,16 +13082,61 @@
   "source": "Wowhead review: Wowhead Forever quest 7028 page text"
  },
  "7067": {
-  "replaces": [],
-  "steps": [],
+  "replaces": [
+   "Amulet of Spirits",
+   "Amulet of Union",
+   "Gem of the Fifth Kahn",
+   "Gem of the First Khan",
+   "Gem of the Fourth Kahn",
+   "Gem of the Second Kahn",
+   "Gem of the Third Kahn"
+  ],
+  "steps": [
+   {
+    "text": "Kill The Nameless Prophet (elite) under the first bridge for the Amulet",
+    "uiMap": 1443,
+    "x": 28.2,
+    "y": 64.1,
+    "minutes": 2.0,
+    "target": "The Nameless Prophet",
+    "haveItem": 17757,
+    "objName": "Amulet of Spirits"
+   },
+   {
+    "text": "Use the Amulet on Spirit of Kolk down the middle path; kill him",
+    "uiMap": 1443,
+    "x": 29.7,
+    "y": 60.5,
+    "minutes": 2.0,
+    "target": "Spirit of Kolk",
+    "haveItem": 17761,
+    "useItem": 17757
+   },
+   {
+    "text": "Use the Amulet on Spirit of Gelk by the purple-side fountain; kill him",
+    "uiMap": 1443,
+    "x": 29.4,
+    "y": 56.9,
+    "minutes": 2.0,
+    "target": "Spirit of Gelk",
+    "haveItem": 17762,
+    "useItem": 17757
+   },
+   {
+    "text": "Use the Amulet on Spirit of Magra past the orange-side pool; kill him",
+    "uiMap": 1443,
+    "x": 35.8,
+    "y": 60.4,
+    "minutes": 2.0,
+    "target": "Spirit of Magra",
+    "haveItem": 17763,
+    "useItem": 17757
+   }
+  ],
   "source": "Wowhead review: Wowhead Forever quest 7067 comments (2335, JGPenfield, Tbzz, Saffranspajen)",
-  "objUse": {
-   "3": 17757,
-   "4": 17757,
-   "5": 17757
-  },
   "accept": "Wanders the road nearby",
-  "turnin": "Wanders the road nearby"
+  "turnin": "Wanders the road nearby",
+  "run": "use the Amulet on Maraudos and Veng inside, then right-click a gem"
  },
  "93404": {
   "replaces": [],
