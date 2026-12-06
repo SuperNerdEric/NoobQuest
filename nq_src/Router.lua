@@ -407,29 +407,6 @@ function R.QuestsOfDungeon(did, near)
 	return (near and byNear[did] or byDungeon[did]) or {}
 end
 
--- low-level safe region: zones (uiMaps) reachable on foot from `map` without entering a zone whose minimum level
--- is above level + margin (cities always safe). Returns a set {uiMap = true}, or nil when the map is unknown.
-function R.SafeRegion(map, level, margin)
-	local W = NQ.W
-	if not map or not W.adj or not W.zoneInfo then return nil end
-	if not W.zoneInfo[map] then
-		local info = C_Map.GetMapInfo(map)
-		map = info and info.parentMapID
-		if not map or not W.zoneInfo[map] then return nil end
-	end
-	local seen, todo = { [map] = true }, { map }
-	while #todo > 0 do
-		local u = table.remove(todo)
-		for _, v in ipairs(W.adj[u] or {}) do
-			local zi = W.zoneInfo[v]
-			if not seen[v] and zi and (zi[2] == 1 or (zi[1] > 0 and zi[1] <= level + margin)) then
-				seen[v] = true; todo[#todo + 1] = v
-			end
-		end
-	end
-	return seen
-end
-
 -- every stop of the quest inside the region (bought items: at least one of the shops)
 local function inRegion(q, region)
 	if not region then return true end
@@ -2852,11 +2829,7 @@ function R.SlotIn(state, id, rows, i0, maxLevel, rung)
 	local ladder = R.Ladder()
 	local rules = ladder[rung or 1] or ladder[1]
 	NQ.Travel.SetLevel(state.level)
-	local db = NQ.db
-	local region
-	if state.level < (db.homeUntil or 0) then
-		region = R.SafeRegion(state.pos and state.pos[4], state.level, db.safeMargin or 3)
-	end
+	local region = nil   -- (every zone)
 	local seed = R.SeedFromRows(rows, i0, maxLevel, state)
 	if #seed == 0 then return nil, "no plan to slot it into" end
 	local keep = { R.dropped, R.runQuests, R.blocked }
@@ -3311,7 +3284,7 @@ R.FALLBACK_BAR = 0
 -- Extending a plan that ran out of quests early (R.X.extend; R.X.extendFb also a fallback plan): the planner stops when
 -- no quest left beats the bar, often well short of db.lookahead. The plan is kept as it is and the greedy fills on
 -- around it with the fallback's rules and bars in turn (R.FALLBACK_STEPS), up to db.lookahead quests. region: the
--- plan's own (below homeUntil the extension stays in the safe region too).
+-- plan's own.
 local function questCount(route)
 	local seen, n = {}, 0
 	for _, st in ipairs(route) do
@@ -3732,40 +3705,32 @@ function R.Plan(state)
 	local prev = R.warmPrev   -- the previous plan (experiment R.X.warm)
 	local ladder = R.Ladder()
 	NQ.Travel.SetLevel(state.level)
-	-- below homeUntil the whole ladder runs inside the safe region first, then the whole world
 	local db = NQ.db
-	local regions = { false }
-	if state.level < (db.homeUntil or 0) then
-		local region = R.SafeRegion(state.pos and state.pos[4], state.level, db.safeMargin or 3)
-		if region then regions = { region, false } end
-	end
-	for ri, region in ipairs(regions) do
-		for li, rules in ipairs(ladder) do
-			R.stage = (region and "nearby zones" or "all zones") .. (li > 1 and (", loosened rules " .. li - 1) or "")
-			-- (the plan may count on abandoning log quests it does not use where the log would overflow: R.FitLog puts
-			-- those Abandon steps in once the whole route is known)
-			local route = R.PlanPair(state, rules, region or nil)
+	for li, rules in ipairs(ladder) do
+		R.stage = "all zones" .. (li > 1 and (", loosened rules " .. li - 1) or "")
+		-- (the plan may count on abandoning log quests it does not use where the log would overflow: R.FitLog puts
+		-- those Abandon steps in once the whole route is known)
+		local route = R.PlanPair(state, rules, nil)
+		if #route > 0 then
+			dbg("planning at level %.2f (%s)", state.level, R.stage or "")
+			-- experiment: zone first (R.ZonePlan); alone, the plan is that one visit, as it is
+			local zr = (R.X.zone or R.X.zone2) and R.ZonePlan(state, rules, nil, route, prev) or nil
+			if zr then route = zr; R.picked = "zone" end
+			if not zr or R.X.zoneKeep then
+				route = withRepaired(route, state, rules, nil)
+				route = R.Variants(route, state, rules, nil, prev)
+				if (R.LNS.iters or 0) > 0 then route = R.Improve(route, state, rules, nil) end
+				if R.X.extend and R.X.fallback then route = R.ExtendPlan(route, state, ladder, nil) end
+				if R.X.hindsight then route = R.Hindsight(route, state, rules, nil) end
+			end
+			-- (a later pass may leave nothing, e.g. hindsight dropping every quest where grinding projects more:
+			-- then the next rung or the fallback plans instead of an empty route)
 			if #route > 0 then
-				dbg("planning at level %.2f (%s)", state.level, R.stage or "")
-				-- experiment: zone first (R.ZonePlan); alone, the plan is that one visit, as it is
-				local zr = (R.X.zone or R.X.zone2) and R.ZonePlan(state, rules, region or nil, route, prev) or nil
-				if zr then route = zr; R.picked = "zone" end
-				if not zr or R.X.zoneKeep then
-					route = withRepaired(route, state, rules, region or nil)
-					route = R.Variants(route, state, rules, region or nil, prev)
-					if (R.LNS.iters or 0) > 0 then route = R.Improve(route, state, rules, region or nil) end
-					if R.X.extend and R.X.fallback then route = R.ExtendPlan(route, state, ladder, region or nil) end
-					if R.X.hindsight then route = R.Hindsight(route, state, rules, region or nil) end
-				end
-				-- (a later pass may leave nothing, e.g. hindsight dropping every quest where grinding projects more:
-				-- then the next rung, region or the fallback plans instead of an empty route)
-				if #route > 0 then
-					local steps
-					route, steps = R.Finish(route, state)
-					R.lastRoute = route   -- the stops behind the steps (tests check the shared-kill pairs on it)
-					if R.X.warm then R.warmPrev = route end
-					return steps, li
-				end
+				local steps
+				route, steps = R.Finish(route, state)
+				R.lastRoute = route   -- the stops behind the steps (tests check the shared-kill pairs on it)
+				if R.X.warm then R.warmPrev = route end
+				return steps, li
 			end
 		end
 	end

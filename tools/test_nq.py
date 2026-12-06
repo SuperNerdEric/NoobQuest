@@ -594,7 +594,7 @@ if not (info2 and info2:find("1 of " .. #all, 1, true)) then fails[#fails+1] = "
 k = UI.SettingsSearch("right now")   -- through colour codes; its parents come along, in order
 if table.concat(k, ",") ~= "prioritizeDungeons,prioritizeSpecific,dungeonNow" then fails[#fails+1] = "'right now' found " .. table.concat(k, ",") end
 k = UI.SettingsSearch("safety")      -- a section's name finds all of it
-if #k ~= 3 then fails[#fails+1] = "'safety' found " .. #k end
+if #k ~= 1 then fails[#fails+1] = "'safety' found " .. #k end
 local none, info3 = UI.SettingsSearch("zzqqxxnothing")
 if #none ~= 0 or not (info3 and info3:find("Clear shows every setting", 1, true)) then fails[#fails+1] = "nonsense search: " .. #none .. ", " .. tostring(info3) end
 NoobQuestSettings.scripts.OnHide(NoobQuestSettings); NoobQuestSettings.scripts.OnShow(NoobQuestSettings)

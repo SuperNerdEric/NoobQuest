@@ -438,12 +438,14 @@ def objectives(q, fac, qid=None):
     raw = [(list(g.values()) if isinstance(g, dict) else g) for g in raw]
     target_ids = set()
     pts_all = []
+    obj_pts = []   # (objective, its spawn points): narrowed to the spot the route goes to at the end
 
     def add(kind, oid, name, count, mobs, objs_src, rate=None):
         pts = []
         for m in mobs: pts += [(z, x, y) for z, x, y in spawns(qdb.N.get(str(m['id'])))]
         for o in objs_src: pts += spawns(qdb.O.get(str(o)))
         pts_all.extend(pts)
+        obj_pts.append((len(objs), pts))
         kills = None
         if kind == 'kill': kills = count
         elif kind == 'item' and mobs:
@@ -633,7 +635,47 @@ def objectives(q, fac, qid=None):
         te = q['triggerEnd']
         objs.append({'kind': 'explore', 'text': te[0] if isinstance(te, list) else te,
                      'locations': [point(z, p[0], p[1]) for z, ps in qdb._zmap(te[1] if isinstance(te, list) and len(te) > 1 else {}).items() for p in (ps or [])[:4] if p]})
+    # the monsters around an objective are looked for only around the spot the route goes to (its first location):
+    # spawns of the same droppers in other zones (Dwarven Outfitters' wolves in Elwynn) are never visited, so their
+    # neighbours (Mangy Wolves, Defias) must not guard it
+    far = set()
+    for i, pts in obj_pts:
+        o = objs[i]
+        locs = o.get('locations') or []
+        if o.get('buy') or not locs or not locs[0].get('areaId'): continue
+        far.update(p for p in pts if not at_spot(p, locs[0]))
+    if far: pts_all = [p for p in pts_all if p not in far]
     return objs, target_ids, pts_all
+
+
+# how far from an objective's spot (its first location) its spawns still count as the same place
+SPOT_YD = 400
+
+
+def at_spot(p, loc, yd=SPOT_YD):
+    z, x, y = p
+    if int(z) != int(loc['areaId']): return False
+    d = yards(z, (x, y), (loc['x'], loc['y']))
+    return d is not None and d <= yd
+
+
+def fight_mobs(o):
+    """the monsters an objective makes you fight. Of several droppers / credited monsters at the objective's spot, you
+    pick the lowest-level one with enough spawns (a third of them), unless higher ones attack on sight: every
+    aggressive one counts, the neutral ones above it (yellow beasts: Coldridge's level 2 wolves) do not"""
+    mobs = [m for m in o.get('mobs', []) if m.get('maxLevel')]
+    if len(mobs) < 2: return mobs
+    locs = o.get('locations') or []
+    loc = locs[0] if locs and locs[0].get('areaId') else None
+    near = {}
+    for m in mobs:
+        sp = spawns(qdb.N.get(str(m['id'])))
+        near[m['id']] = sum(1 for p in sp if at_spot(p, loc)) if loc else len(sp)
+    local = [m for m in mobs if near[m['id']]] or mobs
+    total = sum(near[m['id']] for m in local) or 1
+    local.sort(key=lambda m: (m['maxLevel'], m['minLevel'] or 0))
+    low = next((m for m in local if near[m['id']] * 3 >= total), local[-1])
+    return [low] + [m for m in local if m is not low and m.get('hostile') is not False]
 
 
 DUNGEON_NAMES = re.compile(r"Ragefire|Deadmines|Wailing Caverns|Shadowfang|Blackfathom|Stockade|Gnomeregan|Razorfen|Scarlet Monastery|"
@@ -782,7 +824,11 @@ def build(fac):
         xp, src = hx.get('xp') or 0, hx.get('by')
         objs, targets, pts = objectives(q, fac, qid)
         txt = ' '.join(q.get('objectivesText') or [])
-        fight = [m for o in objs for m in o.get('mobs', []) + o.get('dangerMobs', []) if m.get('maxLevel')]
+        fight = [m for o in objs for m in fight_mobs(o) + o.get('dangerMobs', []) if m.get('maxLevel')]
+        # the low end stays every target's lowest level (the quest stays worth doing while any of them is), only the
+        # top follows fight_mobs
+        fight_lo = min([m['minLevel'] for o in objs for m in o.get('mobs', []) + o.get('dangerMobs', [])
+                        if m.get('maxLevel') and m.get('minLevel')] or [None], key=lambda v: 999 if v is None else v)
         guards = near_hostiles(pts, fac, targets)
         starters = giver(q.get('startedBy'))
         escort_elites = False
@@ -923,7 +969,7 @@ def build(fac):
             'zone': zname(q['zoneOrSort']) if (q.get('zoneOrSort') or 0) > 0 else q.get('zoneOrSort'),
             'xp': {'base': xp, 'level': lvl, 'source': src},
             'start': starters, 'end': enders, 'objectives': objs, 'objectivesText': txt,
-            'fightLevels': [min(m['minLevel'] for m in fight), max(m['maxLevel'] for m in fight)] if fight else None,
+            'fightLevels': [min([m['minLevel'] for m in fight] + ([fight_lo] if fight_lo else [])), max(m['maxLevel'] for m in fight)] if fight else None,
             # every elite, boss and unique named monster (they block the objective at whatever radius the player
             # picks), plus the nearest others
             'nearbyHostiles': [h for i, h in enumerate(guards) if i < 15 or h['rank'] != 'normal' or (h.get('spawnCount') or 99) <= 2],

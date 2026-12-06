@@ -1119,8 +1119,6 @@ local SECTIONS = {
 	} },
 	{ "Safety", {
 		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of monsters 3+ levels above you and near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
-		{ "homeUntil", "Stay in safe zones until level", "Below this level, quest in nearby low zones first (no zeppelins).", 0, 20, 1, function(v) return v == 0 and "Off" or tostring(v) end },
-		{ "safeMargin", "Safe zone margin", "A zone is safe when its minimum level is at most yours plus this.", 0, 10, 1, function(v) return "+" .. v end },
 	} },
 	{ "Planning", {
 		{ "logLimit", "Quest log limit", "The plan keeps at most this many quests in your log at once.", 10, 40, 1, function(v) return v .. " quests" end },
