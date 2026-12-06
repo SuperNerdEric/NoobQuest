@@ -3757,11 +3757,15 @@ function R.Plan(state)
 					if R.X.extend and R.X.fallback then route = R.ExtendPlan(route, state, ladder, region or nil) end
 					if R.X.hindsight then route = R.Hindsight(route, state, rules, region or nil) end
 				end
-				local steps
-				route, steps = R.Finish(route, state)
-				R.lastRoute = route   -- the stops behind the steps (tests check the shared-kill pairs on it)
-				if R.X.warm then R.warmPrev = route end
-				return steps, li
+				-- (a later pass may leave nothing, e.g. hindsight dropping every quest where grinding projects more:
+				-- then the next rung, region or the fallback plans instead of an empty route)
+				if #route > 0 then
+					local steps
+					route, steps = R.Finish(route, state)
+					R.lastRoute = route   -- the stops behind the steps (tests check the shared-kill pairs on it)
+					if R.X.warm then R.warmPrev = route end
+					return steps, li
+				end
 			end
 		end
 	end
