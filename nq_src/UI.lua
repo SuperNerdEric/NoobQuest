@@ -1586,6 +1586,7 @@ PAGES.dungeons = { "Prioritize specific dungeons", function(content, width)
 	intro:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	intro:SetText("Checked dungeons get every quest that fits your level planned before their run.")
 	local rows = {}
+	local AKA = { [1477] = "Sunken Temple" }   -- common names, shown after the dungeon's own
 	return function()   -- (counts follow quests done since the page last opened)
 		local list = NQ.Router.DungeonList()
 		local must = NQ.char.mustDungeons
@@ -1606,7 +1607,7 @@ PAGES.dungeons = { "Prioritize specific dungeons", function(content, width)
 			end
 			r:SetPoint("TOPLEFT", 0, -(DL_TOP + (i - 1) * DL_ROW))
 			r.did = e[1]
-			r.name:SetText(e[2] .. "  |cff8a8c90" .. e[3] .. "-" .. e[4] .. "|r")
+			r.name:SetText(e[2] .. (AKA[e[1]] and (" (" .. AKA[e[1]] .. ")") or "") .. "  |cff8a8c90" .. e[3] .. "-" .. e[4] .. "|r")
 			r.info:SetText("up to " .. e[5] .. (e[5] == 1 and " quest" or " quests") .. (e[6] > 0 and (" (" .. e[6] .. " done)") or ""))
 			r.box:Set(must[e[1]])
 			r:Show()
