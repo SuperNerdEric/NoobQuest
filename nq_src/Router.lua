@@ -3499,6 +3499,13 @@ function R.ExtendPlan(route, state, ladder, region)
 	local db = NQ.db
 	local look = db.lookahead or 200
 	if questCount(route) >= look then return route end
+	-- a plan that already takes us to 60 did not run out of quests: it ran out of levels (lower-level quests would
+	-- only be grey detours worth next to nothing on the way, e.g. a level-6 talk quest on Zephras Isle at 53)
+	local c = #route > 0 and R.Play(route, state, R.runQuests) or nil
+	if c and #c > 0 and (c[#c][3] or 0) >= 60 then
+		dbg("plan reaches level 60 at %d quests: not extended", questCount(route))
+		return route
+	end
 	local rules = R.FallbackRules(ladder[1])
 	local keep = { R.dropped, R.runQuests, R.blocked }
 	local n0, stage = questCount(route), R.stage
