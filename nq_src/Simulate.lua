@@ -250,7 +250,13 @@ function S.Build(opts)
 				local dq = NQ.Q[qid]
 				if dq and not state.completed[qid] then
 					if not state.log[qid] and dq[F.SIN] == 1 then state.log[qid] = true; state.logCount = state.logCount + 1 end
-					if state.log[qid] then
+					local note = NQ.Notes[qid]
+					if state.log[qid] and note and note.afterRun and note.runObjs then
+						-- the item from the run is in hand; the objectives done with it come after the run (R.RunDone)
+						objDone[qid] = objDone[qid] or {}
+						for _, nm in ipairs(note.runObjs) do objDone[qid][nm:lower()] = true end
+						if leftStops(qid, dq) == 0 then state.logDone[qid] = true end
+					elseif state.log[qid] then
 						state.logDone[qid] = true   -- its objectives are inside
 						if dq[F.EIN] == 1 then
 							addXP(NQ.QuestXP(floor(state.level), dq[F.QL] > 0 and dq[F.QL] or floor(state.level), dq[F.XP], NQ.db.restBonus))
