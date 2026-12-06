@@ -8,3 +8,4 @@ One line per run, oldest first. A jump between two lines is a change in the code
 | 2026-12-04 | [ea2e719](../../commit/ea2e7195910af6382e4b5597bed442d18246cf8f) | 2258.8 (12) | 637.07 (44) | 4324214 | 1228 | 0 | +2.4% (1889.4 / 1844.3, 10 races) | [summary](history/2026-12-04_ea2e719/summary.md) |
 | 2026-12-04 | [f701e15](../../commit/f701e15e150e124ad488314d6273d4d71de4b9d3) | 2297.3 (12) | 623.10 (44) | 4433592 | 1471 | 0 | +3.5% (1913.8 / 1848.3, 10 races) | [summary](history/2026-12-04_f701e15/summary.md) |
 | 2026-12-05 | [7476636](../../commit/7476636960c037a65ae4d0e7cd4f1e96d66c49bc) | 2424.2 (12) | 748.81 (44) | 4213727 | 878 | 0 | +9.5% (2024.9 / 1848.9, 10 races) | [summary](history/2026-12-05_7476636/summary.md) |
+| 2026-12-06 | [124016d](../../commit/124016d01fbd44e66d1396b37c0ac4b4aab2f15d) | 2381.1 (12) | 749.30 (44) | 4224954 | 2375 | 0 | +7.3% (1983.2 / 1848.0, 10 races) | [summary](history/2026-12-06_124016d/summary.md) |
