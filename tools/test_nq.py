@@ -731,6 +731,25 @@ st.pos = { 1, -7150, -3850, 1446, 51, 29 }
 lines = G.PinnedLines()
 if not (#lines == 1 and lines[1].step[16] == 2) then fails[#fails+1] = "after done: " .. #lines .. " lines" end
 st.log[990001], NQ.Notes[990001], NQ.char.noteDone["990001:1"], st.pos = nil, nil, nil, saved
+-- zone reminder: Un'Goro Power Crystals while Crystals of Power is not turned in and any colour is short of 7
+local savedCount, savedDone = NQ.ItemCount, st.completed[4284]
+local bag = { [11184] = 7, [11185] = 7, [11186] = 7, [11188] = 3 }
+NQ.ItemCount = function(i) return bag[i] or 0 end
+st.completed[4284] = nil
+st.pos = { 1, -7100, -1000, 1449, 50, 50 }
+lines = G.PinnedLines()
+if not (#lines == 1 and lines[1].text:find("Power Crystals", 1, true) and not lines[1].step) then fails[#fails+1] = "ungoro short: " .. #lines end
+UI.Update()
+if not (NoobQuestStepButton1.rest.text or ""):find("Power Crystals", 1, true) then fails[#fails+1] = "ungoro line: " .. tostring(NoobQuestStepButton1.rest.text) end
+bag[11188] = 7
+if #G.PinnedLines() ~= 0 then fails[#fails+1] = "ungoro with 7 of each" end
+bag[11188] = 0
+st.completed[4284] = true
+if #G.PinnedLines() ~= 0 then fails[#fails+1] = "ungoro after turn-in" end
+st.completed[4284] = nil
+st.pos = { 1, -7150, -3850, 1446, 51, 29 }
+if #G.PinnedLines() ~= 0 then fails[#fails+1] = "crystals outside Un'Goro" end
+NQ.ItemCount, st.completed[4284], st.pos = savedCount, savedDone, saved
 UI.Update()
 return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
