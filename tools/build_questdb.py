@@ -26,12 +26,20 @@ for m in re.finditer(r'\[(\d+)\]\s*=\s*(\d+)', open(os.path.join(SUP, 'FactionTe
     FT[int(m.group(1))] = int(m.group(2))
 
 
+# Forever-new NPCs with no faction template that are not monsters: the goblin towns' guards, and capital townsfolk
+NEUTRAL_TOWNSFOLK = {'Booty Bay Enforcer', 'Everlook Enforcer', 'Gadgetzan Enforcer', 'Ratchet Enforcer'}
+CAPITALS = {'Ironforge': 'A', 'Stormwind City': 'A', 'Darnassus': 'A', 'Orgrimmar': 'H', 'Thunder Bluff': 'H', 'Undercity': 'H'}
+
+
 def hostile_to(npc, fac):
     ft = npc.get('factionID')
     f = npc.get('friendlyToFaction') or ''
     if fac in f: return False
     if ft is None:                         # Forever-new NPCs without template: hostile unless marked friendly
         if npc.get('questStarts') or npc.get('questEnds'): return False   # or they give / take quests (Korsa, Graal)
+        if npc.get('name') in NEUTRAL_TOWNSFOLK: return False
+        sp = spawns(npc)                   # townsfolk of a capital (Boborus Overvolt in Ironforge): its own side's
+        if sp and all(CAPITALS.get(qdb.zname(z)) == fac for z, _, _ in sp): return False
         return not f
     eg = FT.get(ft)
     if eg is None: return not f
@@ -195,6 +203,51 @@ def near_hostiles(pts, fac, exclude, radius_yd=NEAR_YD):
                                                'minYards': d, 'seen': 0, 'spawnCount': len(spawns(n))})
                     r['minYards'] = round(min(r['minYards'], d)); r['seen'] += 1
     return sorted(found.values(), key=lambda r: r['minYards'])
+
+
+def merge_hostiles(a, b):
+    """two near_hostiles lists as one: each monster once, at its nearest distance, nearest first"""
+    found = {}
+    for h in a + b:
+        r = found.get(h['id'])
+        if r is None: found[h['id']] = dict(h)
+        else:
+            r['minYards'] = min(r['minYards'], h['minYards']); r['seen'] = r.get('seen', 0) + h.get('seen', 0)
+    return sorted(found.values(), key=lambda r: r['minYards'])
+
+
+_AREA_OF_UIMAP = {}
+
+
+def area_of_uimap(u):
+    """the spawn data's area id for a uiMap (the one most monster spawns are filed under)"""
+    if u not in _AREA_OF_UIMAP:
+        areas = [a for a, m in UIMAP.items() if m == u]
+        cnt = defaultdict(int)
+        for (z, _cx, _cy) in INDEX:
+            if z in areas: cnt[z] += 1
+        _AREA_OF_UIMAP[u] = max(areas, key=lambda a: cnt[a]) if areas else None
+    return _AREA_OF_UIMAP[u]
+
+
+_NOTE_PTS = None
+
+
+def note_points(qid):
+    """(areaId, x, y) of a quest's hand-written sub-steps in data/quest_notes.json (keys: an id or "id,id,...")"""
+    global _NOTE_PTS
+    if _NOTE_PTS is None:
+        _NOTE_PTS = defaultdict(list)
+        notes = json.load(open(os.path.join(ROOT, 'data', 'quest_notes.json'), encoding='utf-8'))
+        for key, n in notes.items():
+            if key.startswith('_') or not isinstance(n, dict) or not all(k.strip().isdigit() for k in key.split(',')):
+                continue
+            for st in n.get('steps') or []:
+                if st.get('uiMap') and st.get('x') is not None and st.get('y') is not None:
+                    a = area_of_uimap(st['uiMap'])
+                    if a is None: continue
+                    for k in key.split(','): _NOTE_PTS[k.strip()].append((a, st['x'], st['y']))
+    return _NOTE_PTS.get(str(qid), [])
 
 
 APPROACH_YD = 250
@@ -831,6 +884,18 @@ def build(fac):
                         if m.get('maxLevel') and m.get('minLevel')] or [None], key=lambda v: 999 if v is None else v)
         guards = near_hostiles(pts, fac, targets)
         starters = giver(q.get('startedBy'))
+        # the spots you must reach besides the objectives: object givers / turn-ins (a strongbox in a cave, a book in an
+        # enemy camp; NPC givers stand in camps and towns) and the hand-written sub-steps (a cave's way in). The Hidden
+        # Key (328) has no objectives at all: its strongbox among the Kurzen set no level floor and it was routed at 30
+        # (a sub-step standing on a quest NPC - "Talk to Officer Garush", "Find Tokal at the Booty Bay inn" - only points
+        # at the giver: the city around it holds the other side's guards, not monsters to get past)
+        ge = starters + giver(q.get('finishedBy'))
+        npc_at = [(s0['areaId'], s0['x'], s0['y']) for g in ge if g['kind'] == 'npc' for s0 in (g.get('spawns') or [])]
+        extra = [(s0['areaId'], s0['x'], s0['y']) for g in ge if g['kind'] == 'object' for s0 in (g.get('spawns') or [])[:3]] + [
+            p for p in note_points(qid)
+            if not any(UIMAP.get(p[0]) == UIMAP.get(a) and (yards(p[0], p[1:], (x, y)) or 99) <= 15 for a, x, y in npc_at)]
+        if extra:
+            guards = merge_hostiles(guards, near_hostiles(extra, fac, targets))
         escort_elites = False
         if ESCORT_RE.search(txt) and not fight:
             # escorts: you fight the local mobs that ambush; use the normal hostiles around the start and end points

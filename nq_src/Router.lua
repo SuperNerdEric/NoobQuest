@@ -452,7 +452,23 @@ function R.NoteStepDone(id, k, st)
 	if NQ.char.noteDone[id .. ":" .. k] then return true end
 	if st[10] ~= "" and NQ.ObjProgress(id, st[10]) then return true end
 	if st[9] > 0 and NQ.HaveItem(st[9], 1) then NQ.char.noteDone[id .. ":" .. k] = true; return true end
+	-- a quest with no objectives of its own has nothing else to tell its sub-steps are done: reaching the spot does
+	-- (The Hidden Key: "Enter the Kurzen cave" is done at the cave mouth). A step with an item to use waits for the
+	-- turn-in instead - standing at the strongbox is not opening it
+	if R.NoObjectives(id) and (st[13] or 0) == 0 then
+		local p = NQ.state.pos
+		if p and p[1] == st[5] and st[6] and (p[2] - st[6]) ^ 2 + (p[3] - st[7]) ^ 2 <= R.NOTE_ARRIVE ^ 2 then
+			NQ.char.noteDone[id .. ":" .. k] = true; return true
+		end
+	end
 	return false
+end
+R.NOTE_ARRIVE = 15   -- yards from a sub-step's spot that count as reaching it
+-- a quest the client lists with no objectives: complete the moment it is accepted (The Hidden Key 328), so "complete"
+-- says nothing about its hand-written sub-steps (Data/Notes.lua): they stay due until reached or turned in
+function R.NoObjectives(id)
+	local q = NQ.Q[id]
+	return q ~= nil and NQ.Notes[id] ~= nil and #(q[F.OBJ] or {}) == 0
 end
 
 -- a quest with Data/Notes.lua 'via' waypoints (a cave entrance far from the spot above the objective): its objective
@@ -974,7 +990,7 @@ local function questStops(id, q, inLog, logDone, pos)
 		local tp, work = viaStop(id, q[F.S], 5, "accept")   -- the giver inside a cave: walk in through its waypoints
 		s[1] = { "accept", id, tp, work }
 	end
-	if not logDone then objStops(id, q, W(q[F.S]), s) end
+	if not logDone or R.NoObjectives(id) then objStops(id, q, W(q[F.S]), s) end   -- (its sub-steps: until reached)
 	-- escort: chain its objective stops (all of them, or the ones the note's 'escort' names) to the stop before
 	if not logDone and R.IsEscort(id, q) then
 		local n = NQ.Notes[id]
