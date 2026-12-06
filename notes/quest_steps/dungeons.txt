@@ -29,6 +29,12 @@ G 8258,97169,7629 | Scholomance
 G 8232,8236,8253,8257,8413,8418,8422,8425,9053,3374 | The Temple of Atal'Hakkar
 # Blackmaw Hold
 G 99187 | Blackmaw Hold
+# Alcaz Prison: the Forever data has no objectives, or no giver/turn-in, for these (Wowhead Forever pages 2026-12-06):
+#   The Secret Prison 95262 and Horde No Orc Left Behind 95309 / The Honor of the Kor'kron 95454 / Bad News for
+#   Folkar 96369 complete inside; A Bit of Wet Work 96381 / A Little Payback 96332 kill naga inside; The Man in the
+#   Iron Chains 96335 is given and turned in by Mason Connery in his cell; Somber News 95263, Thrall Needs to Know
+#   95483 and More Valuable Than Gold 96337 come from inside (Mason's note leads to Connery's Trunk in Moonbrook)
+G 95262,95263,96381,96332,95309,95454,96369,95483,96335,96337 | Alcaz Prison
 # Just Compensation: both pieces from one dungeon (or the other piece placed outside).
 # The Forever copies (841xx, 974xx) have no class in the data: the third field sets it.
 G 8931,8938 | Blackrock Spire

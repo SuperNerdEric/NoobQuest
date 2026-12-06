@@ -2077,5 +2077,17 @@
   "16722": {
    "auction": true
   }
+ },
+ "96377": {
+  "why": "State Secrets: the Document Box is not looted in Alcaz Prison; it is the reward of More Valuable Than Gold (96337 page: 'You will receive: Document Box', Connery's Trunk in Moonbrook), so the player already has it (96377 comment 2026-11-15 fuda: offered 'once you have [item=274041] in your inventory or bank')",
+  "274041": {
+   "carried": true
+  }
+ },
+ "96376": {
+  "why": "same as 96377 (Horde twin, Nazgrel)",
+  "274041": {
+   "carried": true
+  }
  }
 }
