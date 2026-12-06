@@ -273,6 +273,8 @@ USED_COUNTS = set()   # (quest id, key) the build used: a table key a built ques
 #   drop:    the objective is not in WoW Forever: left out
 #   replace: <item id> Forever asks for this item in the objective's place (same slot)
 #   name:    the objective's line as the game's quest log shows it (the addon matches progress by it)
+#   auction: players buy the item at the Auction House (crafted gear, potions the data calls untradeable, dungeon BoE
+#            drops): bought at our faction's auction houses like any other AH item, never farmed
 # Counts are not fixed here: they all live in data/quest_counts.json (an objective dropped or added here takes its
 # count out of / into that table by hand).
 _OF = os.path.join(ROOT, 'data', 'quest_objective_fixes.json')
@@ -282,7 +284,7 @@ _fix_counts = [f'{q}/{o}' for q, v in OBJ_FIXES.items() for o, f in v.items() if
 if _fix_counts:
     sys.exit(f'quest_objective_fixes.json holds counts ({", ".join(_fix_counts[:10])}): put them in data/quest_counts.json')
 _OF_KEYS = {'exclude', 'mobs', 'talk', 'gather', 'level', 'rate', 'objects', 'pickpocket', 'carried', 'fish', 'drop',
-            'replace', 'name'}
+            'replace', 'name', 'auction'}
 _bad_fix = [f'{q}/{o}: {sorted(set(f) - _OF_KEYS)}' for q, v in OBJ_FIXES.items() for o, f in v.items()
             if isinstance(f, dict) and set(f) - _OF_KEYS]
 if _bad_fix:
@@ -490,6 +492,14 @@ def objectives(q, fac, qid=None):
             rates = DROPS.get(int(o[0])) or DROPS.get(str(o[0])) or {}
             dm = lambda ids: [dict(mobinfo(n), dropRate=rates.get(n) or rates.get(str(n))) for n in ids]
             f = fx.get(str(o[0])) or {}
+            if f.get('auction'):
+                # hand fix: bought at the auction house (the data would call it untradeable or send us to its droppers)
+                add('item', o[0], it.get('name'), cnt, [], [], None)
+                ah = AUCTION_HOUSES[fac]
+                objs[-1]['locations'] = [dict(a['at'], count=1) for a in ah]
+                objs[-1]['buy'] = {'item': int(o[0]), 'name': it.get('name'), 'count': cnt, 'auction': True,
+                                   'vendors': [dict(a, label='at the ' + a['city'] + ' Auction House') for a in ah]}
+                continue
             if f.get('carried') or f.get('fish'):
                 # hand fix: already in the bags (handed over or made by the player), or caught by fishing: no droppers,
                 # no shop, no auction house
