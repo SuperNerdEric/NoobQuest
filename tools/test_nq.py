@@ -417,6 +417,47 @@ return (#fails == 0 and "ok" or table.concat(fails, "; "))
 print('escorts and scoped waypoints:', _esc)
 if not _esc.startswith('ok'): sys.exit(1)
 
+# timed quests (Notes 'timer', questdb timed flag): everything after the accept is chained to it, nothing goes in
+# between (not even a hunt right on the way), and a placement slower than TIMED_SPARE of a known limit is refused
+_timed = L.execute('''
+local NQ = NoobQuest
+local R, F = NQ.Router, NQ.F
+local fails = {}
+local tid
+for id, q in pairs(NQ.Q) do
+  if R.TimeLimit(id, q) and not R.DungeonOf(q) and R.W(q[F.S]) and R.W(q[F.E]) then tid = id; break end
+end
+if not tid then return "no timed quest to check" end
+local q = NQ.Q[tid]
+local stops = R.QuestStops(tid, q, false, false, R.W(q[F.S]))
+for _, st in ipairs(stops) do
+  if st[1] ~= "accept" and st[1] ~= "buy" and not st.chain then fails[#fails+1] = st[1] .. " stop not chained" end
+end
+local route = R.InsertStops({}, stops, R.W(q[F.S]))
+if not route then return "timed stops could not be placed" end
+local a, e = R.W(q[F.S]), R.W(q[F.E])
+local op = { 0, 0, 0, a[1], (a[2] + e[2]) / 2, (a[3] + e[3]) / 2, 0, 0, 0, "", "", "x", "Test Boar", 1 }
+local r2 = R.InsertStops(route, { { "obj", -1, R.W(op), 30, op } }, R.W(q[F.S]))
+if r2 then
+  local acc
+  for i, st in ipairs(r2) do
+    if st[2] == tid and st[1] == "accept" then acc = i end
+    if st[2] == -1 and acc and i > acc and r2[i + 1] and r2[i + 1][2] == tid then fails[#fails+1] = "a stop went in after the accept" end
+  end
+end
+local n = NQ.Notes[tid] or {}
+local was, had = n.timer, NQ.Notes[tid]
+NQ.Notes[tid] = n; n.timer = 1
+if R.TimedFits(route, tid, q, 1, #route) and #route > 1 then fails[#fails+1] = "a 1 s timer fits" end
+n.timer = 1000000
+if not R.TimedFits(route, tid, q, 1, #route) then fails[#fails+1] = "a huge timer does not fit" end
+n.timer = was; NQ.Notes[tid] = had
+if NQ.Guide.TimerWarning(tid) == "" then fails[#fails+1] = "no timer warning" end
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | quest " .. tid
+''')
+print('timed quests:', _timed)
+if not _timed.startswith('ok'): sys.exit(1)
+
 # shared caves: waypoints of different quests at one place share one key (build_nq.snap_vias), so reaching it for one
 # quest ticks off every other quest's "go" step there; the way in to a giver stays due until the quest is picked up
 _cave = L.execute('''

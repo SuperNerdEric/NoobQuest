@@ -798,6 +798,18 @@ end
 -- of another quest that hunts monsters right on the escort's path (within ESCORT_ALONG yards of it: they attack the
 -- escort, or stand on the road) may go in between - killing them is part of walking the escort.
 local ESCORT_ALONG = 45
+-- Timed quests (Notes 'timer': the limit in seconds; the questdb's timed flag: a limit we do not know, 0): the timer
+-- runs from the accept, so the quest's objective and turn-in stops are chained right after it like an escort's (the
+-- front of the route when it is already in the log) and nothing is slotted in between, not even monsters along the
+-- way. A placement whose accept-to-turn-in time is over TIMED_SPARE of a known limit is refused.
+R.TIMED_SPARE = 0.75
+function R.TimeLimit(id, q)
+	local n = NQ.Notes[id]
+	if n and n.timer then return n.timer end
+	q = q or NQ.Q[id]
+	if q and HasBit(q[F.FLAGS], FLAG.timed) then return 0 end
+	return nil
+end
 function R.IsEscort(id, q)
 	q = q or NQ.Q[id]
 	return q and HasBit(q[F.FLAGS], FLAG.escort) and not R.DungeonOf(q) or false
@@ -1017,6 +1029,9 @@ local function questStops(id, q, inLog, logDone, pos)
 		local tp, work = viaStop(id, q[F.E], 5, "turnin")
 		s[#s + 1] = { "turnin", id, tp, work }
 	end
+	if R.TimeLimit(id, q) then   -- timed: everything after the accept follows it at once (epath-less: no hunting in between)
+		for _, st in ipairs(s) do if st[1] ~= "accept" and st[1] ~= "buy" then st.chain, st.epath = true, nil end end
+	end
 	local danger = (not did) and R.Danger(q, R.planLevel) or 0
 	if danger > 0 and s[1] then
 		local first = {}
@@ -1044,6 +1059,19 @@ local function feedEnd(r)
 	return 1
 end
 
+-- a timed quest placed at r[first] (its accept) .. r[last] (its turn-in): done within TIMED_SPARE of its limit
+function R.TimedFits(r, id, q, first, last)
+	local lim = R.TimeLimit(id, q)
+	if not lim or lim <= 0 or not first or not last then return true end
+	local S, t = NQ.Travel.Seconds, 0
+	for i = first + 1, last do
+		local a, b = r[i - 1][3], r[i][3]
+		if a and b then t = t + S(a, b) end
+		t = t + (r[i][4] or 0)
+	end
+	return t <= lim * R.TIMED_SPARE
+end
+
 local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, runTo)
 	local stops = questStops(id, q, inLog, logDone, pos)
 	local did = R.DungeonOf(q)
@@ -1056,6 +1084,7 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, run
 			if hi and from and from > hi then return nil end
 		end
 		local r, add, first, last = insertStops(route, stops, pos, from, hi)
+		if r and not inLog and not R.TimedFits(r, id, q, first, last) then return nil end
 		return r, add, first, last, false
 	end
 	local before, after = {}, {}
