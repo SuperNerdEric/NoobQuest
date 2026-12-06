@@ -230,6 +230,7 @@ function S.Build(opts)
 		elseif kind == "turnin" then
 			local x = NQ.QuestXP(floor(state.level), q[F.QL] > 0 and q[F.QL] or floor(state.level), q[F.XP], NQ.db.restBonus)
 			if (objWork[id] or 0) == 0 then x = x + killXP(q, state.level) end   -- no objective stop: kills come with it
+			x = x + R.PathReal(q, state.level)   -- monsters in the way of its walk: the small share the router counts
 			addXP(x)
 			local gain = q[F.REPGAIN]   -- standing earned (gates later quests); 0 = none
 			if type(gain) == "table" then for _, g in ipairs(gain) do rep[g[1]] = NQ.Rep(g[1]) + g[2] end end
