@@ -301,6 +301,7 @@ for _, s in ipairs(NQ.Guide.steps or {}) do
     if q then   -- projected level: quest XP + its kill XP (same as the planner's scan)
       local x = NQ.QuestXP(math.floor(lv), q[2] > 0 and q[2] or math.floor(lv), q[5], NQ.db.restBonus)
       if not NQ.state.logDone[id] then for _, k in ipairs(q[18] or {}) do x = x + k[1] * NQ.MobXP(math.floor(lv), k[2]) end end
+      if not NQ.state.logDone[id] then x = x + NQ.Router.PathReal(q, lv) end   -- the share of its walk's kills the plan counts
       lv = NQ.AddXP(lv, x)
     end
   elseif t == S.OBJ and type(s[17]) == "table" then   -- reputation farm: its kills' XP (same as the planner's scan)
