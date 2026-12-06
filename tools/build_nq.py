@@ -666,6 +666,8 @@ def write_notes():
             if vias['accept']: out[qid]['viaAccept'] = vias['accept']
             if vias['turnin']: out[qid]['viaTurnin'] = vias['turnin']
             if n.get('viaLeash'): out[qid]['viaLeash'] = int(n['viaLeash'])
+            # timer: the quest's time limit in minutes (hand-read), kept in seconds (Router.TimeLimit)
+            if n.get('timer'): out[qid]['timer'] = int(round(float(n['timer']) * 60))
             if only and vias['obj']:
                 q2 = QDB.get(str(qid))
                 vo = {}
@@ -772,7 +774,7 @@ ALLOWED = {
     'C_TaxiMap.GetAllTaxiNodes', 'C_QuestLog.GetAllCompletedQuestIDs', 'C_QuestLog.IsQuestFlaggedCompleted',
     'C_QuestLog.GetNumQuestLogEntries', 'C_QuestLog.GetInfo', 'C_QuestLog.IsOnQuest', 'C_QuestLog.IsComplete',
     'C_QuestLog.GetQuestObjectives', 'C_QuestLog.GetQuestIDForLogIndex', 'C_Container.GetItemCooldown', 'C_Item.GetItemCount',
-    'GetBindLocation', 'GetTime', 'GetMoney', 'CreateFrame', 'C_Timer.After', 'C_Timer.NewTicker', 'canaccessvalue', 'issecretvalue',
+    'GetBindLocation', 'RaidNotice_AddMessage', 'RaidWarningFrame', 'ChatTypeInfo', 'GetTime', 'GetMoney', 'CreateFrame', 'C_Timer.After', 'C_Timer.NewTicker', 'canaccessvalue', 'issecretvalue',
     'InCombatLockdown', 'NoobQuestNav.API.Navigate', 'NoobQuestNav.API.Cancel', 'NoobQuestNav.API.PlanRoute',
     'NoobQuestNav.API.JourneyState', 'NoobQuestNav.API.Journey', 'NoobQuestNav.API.CurrentStop', 'NoobQuestNav.API.Ended',
     'pairs', 'ipairs', 'type', 'tostring', 'tonumber', 'select', 'next', 'print', 'format', 'pcall', 'error', 'assert', 'unpack',

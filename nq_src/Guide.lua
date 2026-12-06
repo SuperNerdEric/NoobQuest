@@ -196,6 +196,13 @@ function G.SharedText(id, q, name)
 	return name .. ": " .. math.min(NQ.ItemCount(item), total) .. "/" .. total .. " (" .. table.concat(others, ", ") .. " too)"
 end
 
+-- a timed quest's accept / turn-in line: say the clock runs, so nothing is stopped for on the way
+function G.TimerWarning(id)
+	local lim = NQ.Router and NQ.Router.TimeLimit(id)
+	if not lim then return "" end
+	return " |cffff4444- " .. (lim > 0 and (math.floor(lim / 60) .. " min timer") or "timed") .. ", go straight there|r"
+end
+
 function G.Describe(s)
 	local t, id = s[1], s[2]
 	if t == STEP.ACCEPT then
@@ -207,7 +214,7 @@ function G.Describe(s)
 		end
 		local note = NQ.Notes[id]
 		if extra == "" and note and note.accept and note.accept ~= "" then extra = " - " .. note.accept end
-		return "Accept " .. questLink(id) .. extra
+		return "Accept " .. questLink(id) .. extra .. G.TimerWarning(id)
 	elseif t == STEP.OBJ then
 		local note = s[16] and NQ.Notes[id] and NQ.Notes[id].steps[s[16]]
 		if note then return note[1] .. " (" .. questLink(id) .. ")" end
@@ -236,7 +243,7 @@ function G.Describe(s)
 		return lead .. questLink(id) .. (text ~= "" and (": " .. text) or "") .. (hint and (" - " .. hint) or "")
 	elseif t == STEP.TURNIN then
 		local note = NQ.Notes[id]
-		return "Turn in " .. questLink(id) .. ((note and note.turnin ~= "") and (" - " .. note.turnin) or "")
+		return "Turn in " .. questLink(id) .. ((note and note.turnin ~= "") and (" - " .. note.turnin) or "") .. G.TimerWarning(id)
 	elseif t == STEP.GO then return tostring(s[10]) .. string.format(" (%.1f, %.1f) - for ", s[4], s[5]) .. questLink(id)
 	elseif t == STEP.FP then return "Get the flight path: " .. tostring(s[10])
 	elseif t == STEP.FLY then

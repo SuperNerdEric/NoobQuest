@@ -424,6 +424,14 @@ end
 
 function handlers.QUEST_ACCEPTED(id)
 	NQ.RefreshLog(id); if NQ.Guide then NQ.Guide.OnQuest("accept", id) end
+	local lim = id and NQ.Router and NQ.Router.TimeLimit(id)
+	if lim then   -- a timed quest: the player may not see the timer start
+		local q = NQ.Q[id]
+		local msg = tostring(q and q[NQ.F.NAME] or "This quest") .. " is timed"
+			.. (lim > 0 and (" (" .. math.floor(lim / 60) .. " min)") or "") .. " - go straight to the turn-in!"
+		NQ.Print("|cffff4444" .. msg .. "|r")
+		if RaidNotice_AddMessage and RaidWarningFrame then RaidNotice_AddMessage(RaidWarningFrame, msg, ChatTypeInfo["RAID_WARNING"]) end
+	end
 end
 
 function handlers.QUEST_TURNED_IN(id)
