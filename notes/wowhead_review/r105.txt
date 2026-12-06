@@ -1,11 +1,15 @@
 # Batch 105 reviewed: 13 quests
 Q 7067 | Wowhead Forever quest 7067 comments (2335, JGPenfield, Tbzz, Saffranspajen)
-U #3 | 17757
-U #4 | 17757
-U #5 | 17757
+S 28.2,64.1 2 | Kill The Nameless Prophet (elite) under the first bridge for the Amulet | t=The Nameless Prophet | item=17757 | obj=Amulet of Spirits
+S 29.7,60.5 2 | Use the Amulet on Spirit of Kolk down the middle path; kill him | t=Spirit of Kolk | item=17761 | use=17757 | rep=#3
+S 29.4,56.9 2 | Use the Amulet on Spirit of Gelk by the purple-side fountain; kill him | t=Spirit of Gelk | item=17762 | use=17757 | rep=#4
+S 35.8,60.4 2 | Use the Amulet on Spirit of Magra past the orange-side pool; kill him | t=Spirit of Magra | item=17763 | use=17757 | rep=#5
+I use the Amulet on Maraudos and Veng inside, then right-click a gem
 A Wanders the road nearby
 T Wanders the road nearby
-# note: objectives 6 and 7 (Maraudos, Veng) are inside the dungeon entrances; use the Amulet of Spirits on them too.
+# note: the Nameless Prophet drops the Amulet of Spirits only with the quest (2335, Thottbot, JGPenfield). Kolk, Gelk and
+# Magra are in the outer caves (middle path, purple side, orange side); Maraudos (4th) and Veng (5th) are inside the purple
+# and orange instances. All five gems: right-click one to make the Amulet of Union (Saffranspajen).
 Q 93404 | Wowhead Forever quest 93404 comments (wowplayer22, Tbzz, Emsarrev, Jadgel)
 U #1 | 258296
 H #1 | Use on the burning tree

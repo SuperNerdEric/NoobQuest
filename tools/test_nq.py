@@ -1091,6 +1091,39 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('objective after the dungeon run:', _afterRun)
 if not _afterRun.startswith('ok'): sys.exit(1)
 
+# The Pariah's Instructions: the Nameless Prophet's amulet first, then the three Khans in the outer caves, all before
+# the Maraudon run; the run step says the other two Khans are inside
+_pariah = L.execute('''
+local NQ = NoobQuest
+local R, F, G = NQ.Router, NQ.F, NQ.Guide
+local id = 7067
+local q, n = NQ.Q[id], NQ.Notes[id]
+if not q then return "ok (not this faction)" end
+local fails = {}
+if not (n and n.run and n.run:find("Maraudos") and n.run:find("Veng")) then fails[#fails + 1] = "no run text" end
+local d = G.Describe({ NQ.STEP.DUNGEON, q[F.DUNGEON], 0, 0, 0, 0, 0, 0, 0, "Maraudon", 135, { id } })
+if not d:find("Veng", 1, true) then fails[#fails + 1] = "run step: " .. d end
+local savedInc, savedPri, savedLog, savedProg = NQ.db.includeDungeons, NQ.db.prioritizeDungeons, NQ.state.log, NQ.state.progress
+NQ.db.includeDungeons, NQ.db.prioritizeDungeons = true, false
+NQ.state.log, NQ.state.progress = { [id] = true }, {}
+local state = { pos = NQ.state.pos, level = 50, completed = {}, log = { [id] = true }, logDone = {}, logCount = 1 }
+local notes, run = {}, nil
+for i, st in ipairs(R.PlanWindow(state, R.Ladder()[1]) or {}) do
+	if st[2] == id and st.note then notes[#notes + 1] = st.note .. "@" .. i end
+	if st[1] == "dungeon" and st[2] == q[F.DUNGEON] and not run then run = i end
+end
+local order = table.concat(notes, " ")
+local ks = {}
+for k, at in order:gmatch("(%d+)@(%d+)") do ks[#ks + 1] = { tonumber(k), tonumber(at) } end
+if #ks ~= 4 then fails[#fails + 1] = "sub-steps planned: " .. order end
+for j = 2, #ks do if ks[j][1] ~= ks[j - 1][1] + 1 then fails[#fails + 1] = "sub-steps out of order: " .. order end end
+if run and ks[#ks] and ks[#ks][2] > run then fails[#fails + 1] = "Khans after the run: " .. order .. " run@" .. run end
+NQ.db.includeDungeons, NQ.db.prioritizeDungeons, NQ.state.log, NQ.state.progress = savedInc, savedPri, savedLog, savedProg
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print("pariah's instructions steps:", _pariah)
+if not _pariah.startswith('ok'): sys.exit(1)
+
 # "Route hearthstone changes" off: the plan adds no bind step at the inn it keeps returning to, and a guide's bind step
 # counts as done (skipped)
 _sethearth = L.execute('''

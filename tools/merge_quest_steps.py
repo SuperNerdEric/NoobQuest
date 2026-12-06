@@ -177,6 +177,9 @@ def parse_review(path):
                 cur.setdefault('hints', {})[str(_objref(parts[0], q, where))] = parts[1]
             elif tag == 'U':
                 cur.setdefault('objUse', {})[str(_objref(parts[0], q, where))] = int(parts[1].split()[0])
+            elif tag == 'I':   # added to the dungeon run step after the quest's name (what to do for it inside)
+                assert len(rest.split()) <= 12, (where, 'run text too long', rest)
+                cur['run'] = rest
             elif tag == 'A': cur['accept'] = rest
             elif tag == 'T': cur['turnin'] = rest
             elif tag == 'E':
@@ -254,7 +257,7 @@ def apply_reviews(out):
                 rep |= {st['objName'] for st in b['steps'] if st.get('objName')}
                 rep |= {r for st in b['steps'] for r in st.pop('_rep', []) if r}
                 e['replaces'] = sorted(rep)
-            for k in ('via', 'viaLeash', 'hints', 'objUse', 'accept', 'turnin', 'escort', 'escortPath', 'diesOnPurpose'):
+            for k in ('via', 'viaLeash', 'hints', 'objUse', 'accept', 'turnin', 'escort', 'escortPath', 'diesOnPurpose', 'run'):
                 if k in b: e[k] = b[k]
             own.setdefault(key, set()).update(k for k in ('accept', 'turnin') if k in b)
             own[key].update('hint' + o for o in b.get('hints') or {})
