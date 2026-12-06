@@ -592,6 +592,11 @@ local STEP_ICON = {
 }
 function G.IconFor(s)
 	if not s then return nil end
+	if s[1] == STEP.GO then   -- a waypoint can name its own marker (Notes 'via' icon: the flag for a jump spot)
+		local via = NQ.Router.ViaList(s[2], s[13])
+		local w = via and via[s[12] or 1]
+		if w and w[8] then return w[8] end
+	end
 	if s[1] ~= STEP.OBJ then return STEP_ICON[s[1]] or "Travel" end
 	if type(s[17]) == "table" then return "Kill" end   -- reputation farm
 	local e = NQ.ObjIcon and NQ.ObjIcon[s[2]]

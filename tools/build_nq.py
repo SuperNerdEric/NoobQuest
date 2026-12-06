@@ -637,7 +637,7 @@ def write_notes():
                             pin.get('text') or '', pin.get('place') or ''])
             steps.append(row)
         # 'via': waypoints walked to, in order, before the quest's objectives (cave entrances the arrow would miss):
-        # {text, uiMap, x, y, continent, worldX, worldY}; each is done once the player stands within a few yards of it
+        # {text, uiMap, x, y, continent, worldX, worldY[, icon]}; each is done once the player stands within a few yards of it
         # each waypoint is 'for' the objectives (default), the quest giver ('accept': viaAccept) or the turn-in
         # ('turnin': viaTurnin); viaLeash = yards from the path before reached waypoints reset (cave size, default 80)
         # viaOnly: the objective names / note step numbers the objective waypoints are for (none: all of them)
@@ -645,7 +645,11 @@ def write_notes():
         for w in n.get('via') or []:
             z, wx, wy = note_world(w)
             assert len(w['text'].split()) <= 12, ('via text must stay at 12 words or fewer', w['text'])
-            vias[w.get('for') or 'obj'].append([w['text'], w['uiMap'], w['x'], w['y'], z['continent'], round(wx), round(wy)])
+            row = [w['text'], w['uiMap'], w['x'], w['y'], z['continent'], round(wx), round(wy)]
+            if w.get('icon'):   # [8]: the arrow's marker for this go step (Nav/media/Markers), default Cave
+                assert w['icon'] in ('Travel', 'Cave', 'Use', 'Talk', 'Kill', 'Loot', 'Gather'), ('unknown via icon', w['icon'])
+                row.append(w['icon'])
+            vias[w.get('for') or 'obj'].append(row)
             only |= set(w.get('only') or [])
         ids = note_ids_of(key, n, QDB)
         assert ids, ('note matches no quest', key)
