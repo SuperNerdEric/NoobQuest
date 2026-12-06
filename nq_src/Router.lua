@@ -11,14 +11,14 @@ local huge, floor, max, min, sqrt = math.huge, math.floor, math.max, math.min, m
 local HasBit = NQ.HasBit
 -- Planner switches (tools/bench_router.py variants, notes/router_plan.md, notes/router_experiments.md). On in game:
 -- warm (re-plan from the previous plan too), killLvl (kills take time by monster level, R.KillSeconds), fallback (when
--- no quest fits the player's rules, quests with monsters below their low limit instead of a grind step), extend /
--- extendFb (a plan that runs out of quests before db.lookahead is filled on with the fallback's rules, R.ExtendPlan). The rest are experiments, off in game, and off means
+-- no quest fits the player's rules, quests with monsters below their low limit instead of a grind step). The rest are
+-- experiments, off in game, and off means
 -- the planner behaves exactly as without them. short: shortlist size; hubs: hub bundles judged together (top N grid cells);
 -- urgency: rank boost for quests about to leave their window; bar / profit: re-plan with a bar or a profit pick at
 -- that share of the plan's own projected XP/s; pilot: N plans each opening with one of the top hubs; warm: re-plan
 -- from the previous plan too; tailOwn / smooth: score variants; lnsWorst / lnsHub: extra ruin moves; rollout: each
 -- pick judged by the k best first picks each followed by rollDepth (2) greedy picks.
-R.X = { warm = true, killLvl = true, fallback = true, extend = true, extendFb = true, hindsight = true }   -- (zone, zone2, zoneKeep: R.ZonePlan, off)
+R.X = { warm = true, killLvl = true, fallback = true, hindsight = true }   -- (zone, zone2, zoneKeep: R.ZonePlan, off)
 -- Auction House buys the player skipped ("questID:itemID" -> true): farm those items instead. This session only;
 -- the plans made from now on leave the buy out (Guide.lua G.Skip)
 R.ahSkip = {}
@@ -3485,39 +3485,6 @@ end
 
 R.FALLBACK_QUESTS = 16  -- quests in a fallback plan (once a few are done the player's rules usually find quests again)
 
--- Extending a plan that ran out of quests early (R.X.extend; R.X.extendFb also a fallback plan): the planner stops when
--- no quest left fits the rules, sometimes short of db.lookahead. The plan is kept as it is and the greedy fills on
--- around it with the fallback's rules (R.FallbackRules), up to db.lookahead quests. region: the plan's own.
-local function questCount(route)
-	local seen, n = {}, 0
-	for _, st in ipairs(route) do
-		if st[1] ~= "dungeon" and not seen[st[2]] then seen[st[2]] = true; n = n + 1 end
-	end
-	return n
-end
-function R.ExtendPlan(route, state, ladder, region)
-	local db = NQ.db
-	local look = db.lookahead or 200
-	if questCount(route) >= look then return route end
-	-- a plan that already takes us to 60 did not run out of quests: it ran out of levels (lower-level quests would
-	-- only be grey detours worth next to nothing on the way, e.g. a level-6 talk quest on Zephras Isle at 53)
-	local c = #route > 0 and R.Play(route, state, R.runQuests) or nil
-	if c and #c > 0 and (c[#c][3] or 0) >= 60 then
-		dbg("plan reaches level 60 at %d quests: not extended", questCount(route))
-		return route
-	end
-	local rules = R.FallbackRules(ladder[1])
-	local keep = { R.dropped, R.runQuests, R.blocked }
-	local n0, stage = questCount(route), R.stage
-	R.stage = (stage or "") .. ", extended with lower-level quests"
-	local r = R.PlanWindow(state, rules, region, { seed = route, trustSeed = true, keepDungeons = true, noDungeons = true })
-	if questCount(r) > questCount(route) then route = r; keep[1], keep[3] = R.dropped, R.blocked end
-	R.dropped, R.runQuests, R.blocked = keep[1], keep[2], keep[3]
-	local n1 = questCount(route)
-	if n1 > n0 then dbg("plan ran out at %d quests: extended to %d with the fallback's rules", n0, n1) else R.stage = stage end
-	return route
-end
-
 -- ------------------------------------------------------------------ zone first (experiment, R.X.zone)
 -- Plan the way a person might: pick a zone, do its good quests, leave, pick the next. For each zone the character can
 -- do now (the best R.ZONE.top by a cheap bound: its quests' value over the walk there and their own time), a visit is
@@ -3923,7 +3890,6 @@ function R.Plan(state)
 				route = withRepaired(route, state, rules, nil)
 				route = R.Variants(route, state, rules, nil, prev)
 				if (R.LNS.iters or 0) > 0 then route = R.Improve(route, state, rules, nil) end
-				if R.X.extend and R.X.fallback then route = R.ExtendPlan(route, state, ladder, nil) end
 				if R.X.hindsight then route = R.Hindsight(route, state, rules, nil) end
 			end
 			-- (a later pass may leave nothing, e.g. hindsight dropping every quest where grinding projects more:
@@ -3946,7 +3912,6 @@ function R.Plan(state)
 		R.stage = "all zones, lower-level quests"
 		local route = R.PlanPair(state, rules, nil)
 		R.lookOver = nil
-		if #route > 0 and R.X.extendFb then route = R.ExtendPlan(route, state, ladder) end
 		-- the same improvement passes as a normal plan (ruin-and-recreate, hindsight), under the fallback's rules (R.Score
 		-- decides what is kept). Without them the first plan of every
 		-- character (levels 1 to ~9: the normal rules find nothing at level 1) was the raw greedy, never looked at again
