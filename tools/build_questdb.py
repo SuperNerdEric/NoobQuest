@@ -216,6 +216,37 @@ def merge_hostiles(a, b):
     return sorted(found.values(), key=lambda r: r['minYards'])
 
 
+_OUTER = None
+OUTER_HOLE_YD, OUTER_YD = 60, 20
+
+
+def outer_cave_hostiles(pts, fac, exclude):
+    """the monsters of a dungeon's outer cave (data/outer_caves.json, read by hand from Wowhead) for spots
+    inside it. QuestieDB files those monsters under the dungeon with no position (Uldaman's Sealed Hall, Maraudon's
+    orange and purple passages), so the spot looks empty: Solution to Doom (709) was routed at 30. A spot counts as
+    inside when it lies in the cave's box on the zone map and no placed normal monster stands within OUTER_HOLE_YD
+    (the ground above the cave has placed monsters: the Shadowforge camp at the Uldaman entrance). Each monster is put
+    at OUTER_YD, inside the default guard radius."""
+    global _OUTER
+    if _OUTER is None:
+        D = json.load(open(os.path.join(ROOT, 'data', 'outer_caves.json'), encoding='utf-8'))
+        _OUTER = [d for k, d in D.items() if not k.startswith('_')]
+    out = []
+    for c in _OUTER:
+        x0, x1, y0, y1 = c['box']
+        inside = [(z, x, y) for z, x, y in pts if UIMAP.get(int(z)) == c['uiMap'] and x0 <= x <= x1 and y0 <= y <= y1]
+        if not any(not [h for h in near_hostiles([p], fac, exclude, OUTER_HOLE_YD) if h['rank'] == 'normal'
+                        and (h.get('spawnCount') or 0) > 1] for p in inside):
+            continue
+        for m in c['mobs']:
+            if str(m['id']) in exclude or int(m['id']) in exclude: continue
+            n = qdb.N.get(str(m['id'])) or {}
+            if n and not hostile_to(n, fac): continue
+            out.append({'id': int(m['id']), 'name': m['name'], 'minLevel': m['minLevel'], 'maxLevel': m['maxLevel'],
+                        'rank': m['rank'], 'minYards': OUTER_YD, 'seen': 1, 'spawnCount': 99})
+    return out
+
+
 _AREA_OF_UIMAP = {}
 
 
@@ -896,6 +927,9 @@ def build(fac):
             if not any(UIMAP.get(p[0]) == UIMAP.get(a) and (yards(p[0], p[1:], (x, y)) or 99) <= 15 for a, x, y in npc_at)]
         if extra:
             guards = merge_hostiles(guards, near_hostiles(extra, fac, targets))
+        oc = outer_cave_hostiles(pts + extra, fac, targets)
+        if oc:
+            guards = merge_hostiles(guards, oc)
         escort_elites = False
         if ESCORT_RE.search(txt) and not fight:
             # escorts: you fight the local mobs that ambush; use the normal hostiles around the start and end points

@@ -1,0 +1,21 @@
+{
+  "_about": "Dungeon outer caves (open world, before the instance portal) whose monsters QuestieDB files under the dungeon with no position, so quest spots in them look empty. Read by hand from Wowhead (quest/NPC pages and comments); tools/build_questdb.py outer_cave_hostiles adds these monsters as guards to quest spots inside the box (zone map %, [minX, maxX, minY, maxY]) where no placed normal monster stands near. Maraudon has no entry: its outer purple-side monsters (Shadowshard Rumbler/Smasher, Rock Borer) already carry Desolace positions, and no orange-side monster could be placed by name.",
+  "1337": {
+    "name": "Uldaman",
+    "uiMap": 1418,
+    "box": [34, 43, 10, 24],
+    "boxSource": "Wowhead: cave entrance ~43,13 (Uldaman strategy guide map pin; the cave runs west and south of it, the Shadowforge dig site east of 43.8 is outdoors); Hammertoe's camp 37.9,10.5 (npc 2909 comment, quest 721); the Sealed Hall 39-40,18-19 (quest 709 comments); North Common Hall ~35,23 (quest 1360 comments); Digmaster Shovelphlange placed at 34.6,23.1",
+    "mobs": [
+      {"id": 4846, "name": "Shadowforge Digger", "minLevel": 35, "maxLevel": 36, "rank": "elite",
+       "source": "quest 709 comments: 'two diggers on your left, and a surveyor' at the Ancient Chest in the Sealed Hall; quest 704: Shadowforge miners fill the tunnel"},
+      {"id": 4844, "name": "Shadowforge Surveyor", "minLevel": 35, "maxLevel": 36, "rank": "elite",
+       "source": "quest 709 comments: a surveyor beside the Ancient Chest; quest 2283 comment: Surveyor outside the dungeon"},
+      {"id": 2932, "name": "Magregan Deepshadow", "minLevel": 38, "maxLevel": 38, "rank": "elite",
+       "source": "npc 2932 comments: outside the instance, patrols from the Sealed Hall to Dig One"},
+      {"id": 4856, "name": "Stonevault Cave Hunter", "minLevel": 36, "maxLevel": 37, "rank": "elite",
+       "source": "quest 2342 comments: 'Stonevault Cave Hunter are the guardians of this area' (South Common Hall, outside the instance)"},
+      {"id": 7057, "name": "Digmaster Shovelphlange", "minLevel": 38, "maxLevel": 38, "rank": "rare-elite",
+       "source": "quest 2342 comment: the named 38 elite in the Common Hall room; npc 7057 comments: outside the instance"}
+    ]
+  }
+}
