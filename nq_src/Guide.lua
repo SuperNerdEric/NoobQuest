@@ -87,6 +87,12 @@ end
 -- N s" while the step's item is on cooldown. Its click: use the step's item and / or target its NPC(s).
 -- 'along' steps (step[15], done along the way: Router stop.alongAt) pin by default. Each entry:
 -- {step = a pseudo step for the window (UseItem finds the item), text, verb, who, hostile, ready, why}
+-- zone reminders: a text-only pinned line on top while the player is in `zone`, the quest is not turned in and the
+-- bags hold fewer than `need` of any of `items` (things to pick up along the way, accepted or not)
+G.ZONE_PINS = {
+	{ zone = 1449, quest = 4284, items = { 11184, 11185, 11186, 11188 }, need = 7,   -- Un'Goro: Crystals of Power
+	  text = "While in the zone look out for Power Crystals for another quest, you need 7 of each" },
+}
 local function dist(pos, c, x, y) return pos[1] == c and math.sqrt((pos[2] - x) ^ 2 + (pos[3] - y) ^ 2) or math.huge end
 function G.PinnedLines()
 	local out, st, pos = {}, NQ.state, NQ.state.pos
@@ -125,6 +131,15 @@ function G.PinnedLines()
 		end
 	end
 	table.sort(out, function(x, y) return x.step[2] < y.step[2] or (x.step[2] == y.step[2] and x.step[16] < y.step[16]) end)
+	-- zone reminders go first: text only, no click
+	for i = #G.ZONE_PINS, 1, -1 do
+		local z = G.ZONE_PINS[i]
+		if pos and pos[4] == z.zone and not st.completed[z.quest] then
+			local short = false
+			for _, item in ipairs(z.items) do if NQ.ItemCount(item) < z.need then short = true; break end end
+			if short then table.insert(out, 1, { text = z.text, ready = true }) end
+		end
+	end
 	return out
 end
 
