@@ -1007,7 +1007,7 @@ end
 -- we are higher than we will be when fewer of them get killed. Monsters some other planned quest needs (exclude:
 -- npc id -> true) are left out of the choice: their kills help that quest along instead (R.PathOverlap).
 R.PATH_KILLS = 12      -- at most this many on one quest's walk
-R.PATH_SHARE = 1.5     -- share of their XP choosing quests counts (0: off)
+R.PATH_SHARE = 0.75    -- share of their XP choosing quests counts (0: off)
 R.PATH_REAL = 0.25     -- share counted as earned in the projected XP and level (0: none)
 function R.PathXP(q, L, exclude)
 	local lv = floor(L)
