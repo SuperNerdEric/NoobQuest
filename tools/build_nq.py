@@ -328,7 +328,12 @@ def quest_rows(fac):
                                 near if str(near) in DUNGEONS else 0,   # 35: dungeon it is filed under, done outside
                                 [[f, a] for f, a in q.get('repReward') or [] if f in gating and a] or 0,   # 36: standing gained
                                 ahalt or 0]))   # 37: auction house instead of farming
-    return chain_links(rows)
+    out = chain_links(rows)
+    for qid, r in out:   # after [38] (chain_links): the monsters on the quest's walk, and the ones it kills
+        q = T[str(qid)]
+        r.append([list(g) for g in q.get('pathMobs') or []] or 0)   # 39: {{npcId, level, elite, count}} (Router.lua R.Danger)
+        r.append(list(q.get('targetMobs') or []) or 0)               # 40: npc ids its kill/drop objectives count
+    return out
 
 
 def chain_links(rows):

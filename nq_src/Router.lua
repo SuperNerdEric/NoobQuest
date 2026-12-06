@@ -975,21 +975,80 @@ function insertBuys(route, rest, buys, pos, lo0, hi0)
 end
 R.InsertStops = insertStops
 
--- walking in and out past dangerous monsters (within 250 yd of the quest's spots): extra seconds at level L.
--- Normal monsters 3+ levels above us and elites from 3 below us up cost seconds each (detours, pulls), capped per quest.
--- db.avoidDanger: 0 off, 1 light (3 s / 15 s, 3 min), 2 medium (5 s / 20 s, 5 min), 3 strong (10 s / 30 s, 10 min)
-local DANGER_LEVELS = { { 3, 15, 180 }, { 5, 20, 300 }, { 10, 30, 600 } }
+-- walking in and out past dangerous monsters: extra seconds at level L. Only the monsters that block the quest's
+-- walk count (F.PATH, tools/build_questdb.py path_mobs: on the line giver -> objectives -> turn-in or at an
+-- objective spot, and in a camp or dense field - a lone monster off to the side is walked around). A normal monster
+-- above the player's monster levels ("above" setting) costs more the higher it is: base x k(k+1)/2 seconds for k
+-- levels over (1, 3, 6, 10, 15 x base): a little over is a detour, far over means pulls, dazes and corpse runs.
+-- Elites from 3 below us up cost their seconds each. Capped per quest.
+-- db.avoidDanger: 0 off, 1 light (2 s base / 15 s elite, 8 min), 2 medium (3 s / 20 s, 12 min), 3 strong (5 s / 30 s, 20 min)
+local DANGER_LEVELS = { { 2, 15, 480 }, { 3, 20, 720 }, { 5, 30, 1200 } }
 function R.Danger(q, L)
 	local lvlSetting = tonumber(NQ.db.avoidDanger) or 0
 	local d = DANGER_LEVELS[lvlSetting]
 	if not d then return 0 end
 	local t, lv = 0, floor(L)
-	for _, g in ipairs(q[F.APPROACH] or {}) do -- {level, elite, count}
-		if g[2] == 1 then
-			if g[1] >= lv - 3 then t = t + d[2] * g[3] end
-		elseif g[1] >= lv + 3 then t = t + d[1] * g[3] end
+	local top = lv + min(R.curAbove or NQ.db.above or 0, NQ.db.above or 0)   -- (the top monster level is a hard wall)
+	local path = q[F.PATH]
+	for _, g in ipairs((path and path ~= 0) and path or {}) do -- {npcId, level, elite, count}
+		if g[3] == 1 then
+			if g[2] >= lv - 3 then t = t + d[2] * g[4] end
+		elseif g[2] > top then
+			local k = g[2] - top
+			t = t + d[1] * k * (k + 1) / 2 * g[4]
+		end
 	end
 	return min(t, d[3])
+end
+
+-- monsters within the player's monster levels that block the quest's walk (F.PATH): you kill them on the way.
+-- R.PathXP is their XP. Choosing quests counts it strongly (R.PATH_SHARE, try: added to a pick's value); the projected
+-- XP and level count only a small share (R.PATH_REAL: scan, R.Play, the guide simulation), so the plan never thinks
+-- we are higher than we will be when fewer of them get killed. Monsters some other planned quest needs (exclude:
+-- npc id -> true) are left out of the choice: their kills help that quest along instead (R.PathOverlap).
+R.PATH_KILLS = 12      -- at most this many on one quest's walk
+R.PATH_SHARE = 1.5     -- share of their XP choosing quests counts (0: off)
+R.PATH_REAL = 0.25     -- share counted as earned in the projected XP and level (0: none)
+function R.PathXP(q, L, exclude)
+	local lv = floor(L)
+	local top, low = lv + min(R.curAbove or NQ.db.above or 0, NQ.db.above or 0), lv - (NQ.db.below or 8)
+	local left, xp = R.PATH_KILLS, 0
+	local path = q[F.PATH]
+	for _, g in ipairs((path and path ~= 0) and path or {}) do   -- (most first)
+		if left <= 0 then break end
+		if g[3] ~= 1 and g[2] <= top and g[2] >= low and not (exclude and exclude[g[1]]) then
+			local n = min(left, g[4])
+			xp = xp + n * NQ.MobXP(lv, g[2]); left = left - n
+		end
+	end
+	return xp
+end
+function R.PathBonus(q, L, exclude) return R.PATH_SHARE > 0 and R.PathXP(q, L, exclude) * R.PATH_SHARE or 0 end
+function R.PathReal(q, L) return R.PATH_REAL > 0 and R.PathXP(q, L) * R.PATH_REAL or 0 end
+
+-- kills on one quest's walk that another planned quest needs (its F.TARGETS): seconds of that quest's hunting saved
+-- ({npcId, level, count} groups of a's walk that b counts). Steers the choice only, like R.PathBonus.
+function R.PathOverlap(a, b, L)
+	local ta, pb = b[F.TARGETS], a[F.PATH]
+	if not ta or ta == 0 or not pb or pb == 0 then return 0 end
+	local need = 0
+	for _, k in ipairs(b[F.KILLS] or {}) do need = need + k[1] end
+	local lv = floor(L)
+	local top = lv + min(R.curAbove or NQ.db.above or 0, NQ.db.above or 0)
+	local secs = 0
+	for _, g in ipairs(pb) do
+		if need <= 0 then break end
+		if g[3] ~= 1 and g[2] <= top then
+			for _, t in ipairs(ta) do
+				if t == g[1] then
+					local n = min(need, g[4])
+					secs = secs + n * R.KillSeconds(lv, g[2]); need = need - n
+					break
+				end
+			end
+		end
+	end
+	return secs
 end
 R.planLevel = 1
 
@@ -1920,9 +1979,13 @@ function R.PlanWindow(state, rules, region, opts)
 
 	-- per-round route facts: projected level at each stop, turn-in index per quest, log occupancy
 	local levels, turnAt, occ, maxOcc, capSlack   -- (capSlack: dungeon priority, R.RunSlack)
+	-- the route's quests by monster: pathNpc[npc] = quests whose walk passes it (F.PATH), tgtNpc[npc] = quests with
+	-- hunting left that count it (F.TARGETS) - kills on one quest's walk that help another along (R.PathOverlap)
+	local pathNpc, tgtNpc = {}, {}
 	local curCap = cap   -- the cap for the route as last scanned: its own slots plus the log quests it would free
 	local function scan()
 		levels, turnAt, occ = {}, {}, {}
+		pathNpc, tgtNpc = {}, {}
 		curCap = cap + freeIn(route)
 		local shared = sharedKillShare(route)
 		local lv, used = L, state.logCount or 0
@@ -1941,10 +2004,19 @@ function R.PlanWindow(state, rules, region, opts)
 					end
 				end
 			elseif st[1] == "accept" then used = used + 1
+				local pq = Q[st[2]]
+				for _, g in ipairs((pq and pq[F.PATH] ~= 0 and pq[F.PATH]) or {}) do
+					local l = pathNpc[g[1]] or {}; pathNpc[g[1]] = l; l[#l + 1] = st[2]
+				end
 			elseif st[1] == "obj" and st.rep then   -- reputation farm: its kills' XP
 				lv = NQ.AddXP(lv, st.rep[4] * NQ.MobXP(floor(lv), st.repML or 0))
 			elseif st[1] == "turnin" then
 				local q = Q[st[2]]
+				if state.log[st[2]] and not state.logDone[st[2]] then   -- (in the log: its walk is still ahead too)
+					for _, g in ipairs((q[F.PATH] ~= 0 and q[F.PATH]) or {}) do
+						local l = pathNpc[g[1]] or {}; pathNpc[g[1]] = l; l[#l + 1] = st[2]
+					end
+				end
 				-- turn-in XP plus the quest's kill XP (about 40% of all XP: leaving it out made plans think we stay low)
 				local kills = 0
 				local left = state.log[st[2]] and leftShare(st[2], q, state.logDone[st[2]]) or 1
@@ -1953,9 +2025,18 @@ function R.PlanWindow(state, rules, region, opts)
 					kills = kills * left
 					kills = kills * (1 - (shared[st[2]] or 0))
 				end
+				if not state.logDone[st[2]] then kills = kills + R.PathReal(q, lv) end   -- (a small share of its walk's kills)
 				lv = NQ.AddXP(lv, NQ.QuestXP(floor(lv), q[F.QL] > 0 and q[F.QL] or floor(lv), q[F.XP], db.restBonus) + kills)
 				turnAt[st[2]] = i
 				used = used - 1
+			end
+			if st[1] == "obj" and not st.rep and st[5] and st[5][14] == 1 then   -- hunting left: kills on other walks help
+				local tq = Q[st[2]]
+				for _, t in ipairs((tq and tq[F.TARGETS] ~= 0 and tq[F.TARGETS]) or {}) do
+					local l = tgtNpc[t] or {}
+					if l[#l] ~= st[2] then l[#l + 1] = st[2] end
+					tgtNpc[t] = l
+				end
 			end
 			occ[i] = used
 			if used > maxOcc then maxOcc = used end
@@ -2241,6 +2322,27 @@ function R.PlanWindow(state, rules, region, opts)
 			R.progress = { string.format("Choosing quests (%d)", nPlanned), 0.5 }
 		end
 		local best
+		-- the choice's value of the quest's walk: XP of the monsters within our levels that block it (R.PathBonus) and the
+		-- hunting it saves other planned quests, or they save it (R.PathOverlap), at the plan's pace. The projected XP
+		-- and level (R.Play, scan) count only R.PATH_REAL of the first and none of the second.
+		local function pathValue(id, q, at)
+			local path, tg = q[F.PATH], q[F.TARGETS]
+			if (not path or path == 0) and (not tg or tg == 0) then return 0 end
+			local excl, saved, seen = {}, 0, {}
+			for _, g in ipairs((path ~= 0 and path) or {}) do
+				for _, b in ipairs(tgtNpc[g[1]] or {}) do
+					if b ~= id and not seen[b] then seen[b] = true; excl[g[1]] = true; saved = saved + R.PathOverlap(q, Q[b], at) end
+				end
+			end
+			seen = {}
+			for _, t in ipairs((tg ~= 0 and tg) or {}) do
+				for _, a in ipairs(pathNpc[t] or {}) do
+					if a ~= id and not seen[a] then seen[a] = true; saved = saved + R.PathOverlap(Q[a], q, at) end
+				end
+			end
+			local rate = max(opts.rate or 0, R.GrindRate(at))
+			return R.PathBonus(q, at, excl) + saved * rate * R.PATH_SHARE
+		end
 		-- insert one quest into route rt; returns r, add, value, level at its start, runAdded (nil if it does not fit;
 		-- nil, "log", r when it fits but overflows the quest log)
 		local function try(id, rt)
@@ -2343,6 +2445,7 @@ function R.PlanWindow(state, rules, region, opts)
 				if inLog then kills = kills * leftShare(id, q, state.logDone[id]) end
 				v = v - kills * saved / max(work, 1)
 			end
+			if not runLo and not state.logDone[id] then v = v + pathValue(id, q, at) end
 			return r, add, v, at, runAdded, hi
 		end
 		-- a hub's quests inserted one after another (best first): the prefix with the best combined ratio (2+ quests)
@@ -2744,6 +2847,7 @@ function R.Play(route, state, runQuests)
 		elseif st[1] == "turnin" and q then
 			dxp = NQ.QuestXP(floor(L), q[F.QL] > 0 and q[F.QL] or floor(L), q[F.XP], db.restBonus)
 			if not work[st[2]] then dxp = dxp + killXP(q, st[2], L) end   -- no objective stop left: kills come with it
+			if not state.logDone[st[2]] then dxp = dxp + R.PathReal(q, L) end   -- a small share of its walk's kills
 		elseif st[1] == "dungeon" then
 			dxp = NQ.DungeonRunXP(st[2], L)
 			for _, qid in ipairs((runQuests and runQuests[st[2]]) or {}) do

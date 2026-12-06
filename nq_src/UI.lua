@@ -1118,7 +1118,7 @@ local SECTIONS = {
 			parent = "prioritizeSpecific" },
 	} },
 	{ "Safety", {
-		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of monsters 3+ levels above you and near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
+		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of quests whose way is blocked by monsters above your monster levels (the higher, the more) or near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
 	} },
 	{ "Planning", {
 		{ "logLimit", "Quest log limit", "The plan keeps at most this many quests in your log at once.", 10, 40, 1, function(v) return v .. " quests" end },

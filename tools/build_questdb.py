@@ -306,6 +306,83 @@ def approach_danger(pts, fac, exclude, radius_yd=APPROACH_YD):
     return sorted([[lv, el, c] for (lv, el), c in groups.items()], key=lambda g: (-g[0], -g[1]))[:12]
 
 
+PATH_W = 30        # yards either side of the walk that a monster stands in the way
+PATH_SPOT = 40     # yards around an objective spot (you wander there while doing it)
+PATH_STEP = 20     # yards between the samples taken along a walk
+PATH_PACK_R = 40   # a monster is unavoidable when this many yards hold PATH_PACK others too (a camp, a dense
+PATH_PACK = 2      # field): a lone one can be walked around
+
+
+def _near_spawns(z, x, y, r):
+    """every present hostile-or-not NPC spawn within r yards of (x, y) in zone z: [(nx, ny, nid, yards)]"""
+    y5 = yards(z, (0, 0), (5, 0)) or 150
+    k = max(1, math.ceil(r / max(y5, 1)))
+    out = []
+    for dx in range(-k, k + 1):
+        for dy in range(-k, k + 1):
+            for (nx, ny, nid) in INDEX.get((z, int(x // 5) + dx, int(y // 5) + dy), ()):
+                d = yards(z, (x, y), (nx, ny))
+                if d is not None and d <= r: out.append((nx, ny, nid, d))
+    return out
+
+
+def path_mobs(starters, enders, objs, fac, exclude):
+    """monsters that block the walk of a quest: giver -> each objective's nearest spot -> turn-in, in straight lines
+    within a zone (PATH_W yards either side) plus PATH_SPOT yards around each objective spot. Only unavoidable ones:
+    a monster with PATH_PACK other hostile monsters within PATH_PACK_R yards (a camp, a dense field). A lone monster
+    off to the side can be walked around and is left out. The quest's own targets are left out (its kills count them).
+    Returns [[npcId, level, elite (0/1), count], ...] (most first, up to 16): the router charges time for the ones
+    above the player's monster levels (R.Danger) and credits the ones within them (R.PathBonus)."""
+    def first(gs):
+        for g in gs:
+            for s0 in (g.get('spawns') or [])[:1]:
+                return (s0['areaId'], s0['x'], s0['y'])
+        return None
+    g0, e0 = first(starters), first(enders)
+    spots = []
+    ref = g0
+    for o in objs:
+        locs = [l for l in (o.get('locations') or [])[:12] if l.get('areaId')]
+        if not locs: continue
+        same = [l for l in locs if ref and l['areaId'] == ref[0]]
+        if same:   # the spot nearest where we come from (Questie lists them by size, the first may be another zone)
+            l = min(same, key=lambda l: yards(l['areaId'], (ref[1], ref[2]), (l['x'], l['y'])) or 1e9)
+        else:
+            l = locs[0]
+        spots.append((l['areaId'], l['x'], l['y']))
+        ref = spots[-1]
+    walk = [p for p in [g0] + spots + [e0] if p]
+    hostile = {}
+
+    def is_hostile(nid):
+        if nid not in hostile:
+            n = qdb.N.get(nid)
+            hostile[nid] = bool(n) and present_hostile(nid, n) and hostile_to(n, fac)
+        return hostile[nid]
+
+    cand = {}   # (nid, nx, ny) -> zone
+    def take(z, x, y, r):
+        for nx, ny, nid, _ in _near_spawns(z, x, y, r):
+            if nid not in exclude and is_hostile(nid): cand[(nid, nx, ny)] = z
+    for a, b in zip(walk, walk[1:]):
+        if a[0] != b[0]: continue   # another zone: no straight line to follow (its spots still count below)
+        d = yards(a[0], (a[1], a[2]), (b[1], b[2])) or 0
+        n = max(1, int(d // PATH_STEP))
+        for i in range(n + 1):
+            t = i / n
+            take(a[0], a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, PATH_W)
+    for z, x, y in spots: take(z, x, y, PATH_SPOT)
+    groups = defaultdict(int)
+    for (nid, nx, ny), z in cand.items():
+        others = sum(1 for (mx, my, mid, d) in _near_spawns(z, nx, ny, PATH_PACK_R)
+                     if (mx, my, mid) != (nx, ny, nid) and is_hostile(mid))
+        if others < PATH_PACK: continue
+        n = qdb.N[nid]
+        rank = qdb.RANK.get(n.get('rank') or 0)
+        groups[(int(nid), n['maxLevel'], 1 if rank in ('elite', 'rare-elite', 'boss') else 0)] += 1
+    return sorted([[nid, lv, el, c] for (nid, lv, el), c in groups.items()], key=lambda g: (-g[3], -g[1]))[:16]
+
+
 # escorts and breakouts: you fight your way through with an NPC ("Help Graal break out of Legashi Stronghold",
 # "Help Therylune escape"); flags.escort and, when no objective names the monsters, fight levels from the area
 ESCORT_RE = re.compile(r"[Ee]scort|[Pp]rotect|[Dd]efend|[Hh]elp [\w']+ (?:survive|escape|break out|break free)")
@@ -1075,6 +1152,9 @@ def build(fac):
             'approach': approach_danger([(s0['areaId'], s0['x'], s0['y']) for g in starters + enders for s0 in (g.get('spawns') or [])[:2]]
                                         + [(l['areaId'], l['x'], l['y']) for o in objs for l in (o.get('locations') or [])[:2] if l.get('areaId')],
                                         fac, targets),
+            'pathMobs': path_mobs(starters, enders, objs, fac, targets),
+            # the monsters its kill and drop objectives count (other quests' walks through them help it along)
+            'targetMobs': sorted({int(m['id']) for o in objs if o.get('kills') for m in o.get('mobs') or [] if m.get('id')})[:12],
             'items': {'provided': q.get('sourceItemId'), 'required': q.get('requiredSourceItems') or [],
                       'buyable': [b for o in objs for b in o.get('buyFrom', [])], 'rewards': REWARDS.get(qid, [])[:8]},
             'flags': flags, 'minutes': round(t, 1),
