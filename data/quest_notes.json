@@ -1558,7 +1558,8 @@
     "y": 43.5,
     "minutes": 1.0
    }
-  ]
+  ],
+  "timer": 60
  },
  "654": {
   "source": "Wowhead Forever comments",
@@ -6184,7 +6185,8 @@
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 1955 comments (Nailer, flydian, Etuliela)",
   "turnin": "Turn in fast, 3 minute timer",
-  "escort": true
+  "escort": true,
+  "timer": 3
  },
  "1956": {
   "replaces": [
@@ -6206,7 +6208,8 @@
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 1957 comments (Allakhazam, Thottbot, amputec)",
-  "escort": true
+  "escort": true,
+  "timer": 10
  },
  "1961": {
   "replaces": [
@@ -6843,7 +6846,8 @@
   "objUse": {
    "1": 15877
   },
-  "accept": "Upstairs in the house"
+  "accept": "Upstairs in the house",
+  "timer": 30
  },
  "30": {
   "replaces": [
@@ -7388,7 +7392,8 @@
   "source": "Wowhead review: Wowhead Forever quest 4961 comments (Thottbot, Allakhazam, Wownomo, winphreak, virtueavatar)",
   "accept": "Clear nearby mobs first",
   "turnin": "Turn in before timer ends",
-  "escort": true
+  "escort": true,
+  "timer": 3
  },
  "4962": {
   "replaces": [],
@@ -7886,7 +7891,8 @@
  "1699": {
   "replaces": [],
   "steps": [],
-  "source": "Wowhead review: Wowhead Forever quest 1699 comments (GuyKopski, 2338, Allakhazam)"
+  "source": "Wowhead review: Wowhead Forever quest 1699 comments (GuyKopski, 2338, Allakhazam)",
+  "timer": 60
  },
  "1708": {
   "replaces": [],
@@ -7928,7 +7934,8 @@
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 1719 comments (Thottbot, vaindil, Arlcsun, Fyrelink)",
-  "escort": true
+  "escort": true,
+  "timer": 10
  },
  "1819": {
   "replaces": [],
@@ -8432,7 +8439,8 @@
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 3522 comments (Spilledstars, Thottbot)",
-  "turnin": "Up gully west of spider cave"
+  "turnin": "Up gully west of spider cave",
+  "timer": 5
  },
  "4495": {
   "replaces": [],
@@ -10250,7 +10258,8 @@
     "x": 41.7,
     "y": 89.8
    }
-  ]
+  ],
+  "timer": 25
  },
  "5713": {
   "replaces": [],
@@ -12231,7 +12240,8 @@
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 2845 comments (10559, Thottbot, Allakhazam)",
-  "escort": true
+  "escort": true,
+  "timer": 15
  },
  "2870": {
   "replaces": [],
@@ -16422,7 +16432,8 @@
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 1560 comments (Thottbot, diri, jalidi, Killaks)",
-  "escort": true
+  "escort": true,
+  "timer": 30
  },
  "2641": {
   "replaces": [],
@@ -16694,7 +16705,8 @@
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 938 comments (Allakhazam, Grans, swotam)",
-  "escort": true
+  "escort": true,
+  "timer": 9
  },
  "940": {
   "replaces": [],
@@ -16809,7 +16821,8 @@
     "for": "turnin"
    }
   ],
-  "turnin": "Inside the cave under Spirit Rise"
+  "turnin": "Inside the cave under Spirit Rise",
+  "timer": 45
  },
  "857": {
   "replaces": [],
@@ -18357,7 +18370,8 @@
     "for": "accept"
    }
   ],
-  "escort": true
+  "escort": true,
+  "timer": 25
  },
  "4492": {
   "replaces": [
@@ -18525,7 +18539,9 @@
     "y": 59.0,
     "for": "turnin"
    }
-  ]
+  ],
+  "timer": 5,
+  "timerSource": "Wowhead Forever quest 97891 comment (Artio: the timer is 5 minutes)"
  },
  "962": {
   "replaces": [],
@@ -20523,5 +20539,77 @@
   "source": "Wowhead review: Wowhead Forever quest 3785 comments (Allakhazam)",
   "accept": "Middle floor of the Enclave",
   "turnin": "Middle floor of the Enclave"
+ },
+ "212": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead Forever quest 212 Quick facts (Timer)",
+  "timer": 30
+ },
+ "257": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead Forever quest 257 Quick facts (Timer)",
+  "timer": 15
+ },
+ "258": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead Forever quest 258 Quick facts (Timer)",
+  "timer": 12
+ },
+ "812": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead Forever quest 812 Quick facts (Timer)",
+  "timer": 45
+ },
+ "1119": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead Forever quest 1119 Quick facts (Timer)",
+  "timer": 120
+ },
+ "1120": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead Forever quest 1120 Quick facts (Timer)",
+  "timer": 120
+ },
+ "1121": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead Forever quest 1121 Quick facts (Timer)",
+  "timer": 120
+ },
+ "1824": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead Forever quest 1824 Quick facts (Timer)",
+  "timer": 30
+ },
+ "2863": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead Forever quest 2863 Quick facts (Timer)",
+  "timer": 60
+ },
+ "2969": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead Forever quest 2969 Quick facts (Timer)",
+  "timer": 6
+ },
+ "3364": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead Forever quest 3364 Quick facts (Timer)",
+  "timer": 5
+ },
+ "95805": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead Forever quest 95805 quest text (incense burns to ash in ten minutes)",
+  "timer": 10
  }
 }
