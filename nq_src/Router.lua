@@ -2978,10 +2978,11 @@ function R.SeedFromRows(rows, i0, maxLevel, state)
 		local t, id = s[1], s[2]
 		if t == STEP.ACCEPT or t == STEP.OBJ or t == STEP.TURNIN or t == STEP.BUY then
 			local e = info[id]
-			if not e and #order < cap then e = { obj = {} }; info[id] = e; order[#order + 1] = id end
+			if not e and #order < cap then e = { obj = {}, buy = {} }; info[id] = e; order[#order + 1] = id end
 			if e then
 				if t == STEP.ACCEPT then e.acc = e.acc or i
 				elseif t == STEP.TURNIN then e.turn = e.turn or i
+				elseif t == STEP.BUY then e.buy[#e.buy + 1] = i   -- (apart: a buy may come before the accept)
 				else e.obj[#e.obj + 1] = i end
 			end
 		end
@@ -2996,12 +2997,19 @@ function R.SeedFromRows(rows, i0, maxLevel, state)
 				local at
 				if st[1] == "accept" then at = e.acc
 				elseif st[1] == "turnin" then at = e.turn
-				else   -- the row of the same objective (by name), else the next unused objective row of the quest
-					local name = st[5] and st[5][12]
+				elseif st[1] == "buy" then   -- the buy row of the same item, else the next unused buy row (any time
+					-- before the turn-in: buys may come before the accept)
+					local item = st[5] and st[5][8]
+					if item then for _, ri in ipairs(e.buy) do if not used[ri] and rows[ri][12] == item then at = ri; break end end end
+					if not at then for _, ri in ipairs(e.buy) do if not used[ri] then at = ri; break end end end
+					if at then used[at] = true else at = e.turn - 0.5 end
+				else   -- the objective row of the same objective (by name), else the next unused one; never before the
+					-- accept (a buy row placed ahead of it once took an objective there and the quest fell out of the plan)
+					local name, after = st[5] and st[5][12], (not inLog and e.acc) or 0
 					if name and name ~= "" then
-						for _, ri in ipairs(e.obj) do if not used[ri] and rows[ri][15] == name then at = ri; break end end
+						for _, ri in ipairs(e.obj) do if not used[ri] and ri > after and rows[ri][15] == name then at = ri; break end end
 					end
-					if not at then for _, ri in ipairs(e.obj) do if not used[ri] then at = ri; break end end end
+					if not at then for _, ri in ipairs(e.obj) do if not used[ri] and ri > after then at = ri; break end end end
 					if at then used[at] = true else at = e.turn - 0.5 end
 				end
 				k = k + 1
