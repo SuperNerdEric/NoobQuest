@@ -42,12 +42,6 @@ S @Un'Goro Crater 44.6,8.2 1 | Open A Small Pack in your bags; give items to Lin
 
 X 3570 | Seeping Corruption: no objectives or text; comments describe only the ending
 
-Q 98477
-S @Mulgore 33.4,22.5 2 | Buy 10 Motes of Unstable Magic on the Auction House. | item=274964
-
-Q 98476
-S @Mulgore 33.4,22.5 2 | Buy 5 Motes of Unstable Magic on the Auction House. | item=274964
-
 Q 338
 S @Stranglethorn Vale 35,30 30 | Loot Green Hills pages from Stranglethorn humanoids and trolls.
 S @Stranglethorn Vale 35,30 0.5 | Combine pages 1, 4, 6, 8 into Chapter I. | item=2756
@@ -56,15 +50,6 @@ S @Stranglethorn Vale 35,30 0.5 | Combine pages 18, 20, 21, 24 into Chapter III.
 S @Stranglethorn Vale 35,30 0.5 | Combine pages 25, 26, 27 into Chapter IV. | item=2759
 
 X 81858,81859,81860,81865,81789,81817,81820,81833,81834 | Nightmare Incursion missions: "no longer available" on Forever
-
-Q 3786
-S @Thunder Bluff 70.4,33.4 2 | Buy 10 Morrowgrain on the Auction House (or grow them). | item=11040
-
-Q 3785
-S @Darnassus 35.2,8 2 | Buy 10 Morrowgrain on the Auction House (or grow them). | item=11040
-
-Q 3791
-S @Feralas 32.4,43.8 2 | Buy 10 Morrowgrain on the Auction House (or grow them). | item=11040
 
 Q 2942
 S @Feralas 38.9,13.2 1 | Use the Stave at the Equinex Monolith for the stone. | item=9307

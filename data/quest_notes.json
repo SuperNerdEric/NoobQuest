@@ -795,51 +795,6 @@
    }
   ]
  },
- "92818": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Massive Iron Axe"
-  ],
-  "steps": [
-   {
-    "text": "Buy 2 unbound Massive Iron Axes on the Auction House.",
-    "uiMap": 1443,
-    "x": 69.8,
-    "y": 77.8,
-    "minutes": 2.0
-   }
-  ]
- },
- "92814": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "White Bandit Mask"
-  ],
-  "steps": [
-   {
-    "text": "Buy an unbound White Bandit Mask on the Auction House; don't equip.",
-    "uiMap": 1443,
-    "x": 35.6,
-    "y": 92.0,
-    "minutes": 2.0
-   }
-  ]
- },
- "92817": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Barbaric Harness"
-  ],
-  "steps": [
-   {
-    "text": "Buy an unbound Barbaric Harness on the Auction House.",
-    "uiMap": 1443,
-    "x": 34.5,
-    "y": 87.0,
-    "minutes": 2.0
-   }
-  ]
- },
  "96550": {
   "source": "Wowhead Forever comments",
   "replaces": [],
@@ -1502,38 +1457,6 @@
    }
   ]
  },
- "98477": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Mote of Unstable Magic"
-  ],
-  "steps": [
-   {
-    "text": "Buy 10 Motes of Unstable Magic on the Auction House.",
-    "uiMap": 1412,
-    "x": 33.4,
-    "y": 22.5,
-    "minutes": 2.0,
-    "haveItem": 274964
-   }
-  ]
- },
- "98476": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Mote of Unstable Magic"
-  ],
-  "steps": [
-   {
-    "text": "Buy 5 Motes of Unstable Magic on the Auction House.",
-    "uiMap": 1412,
-    "x": 33.4,
-    "y": 22.5,
-    "minutes": 2.0,
-    "haveItem": 274964
-   }
-  ]
- },
  "338": {
   "source": "Wowhead Forever comments",
   "replaces": [
@@ -1581,56 +1504,6 @@
     "y": 30.0,
     "minutes": 0.5,
     "haveItem": 2759
-   }
-  ]
- },
- "3786": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Morrowgrain"
-  ],
-  "steps": [
-   {
-    "text": "Buy 10 Morrowgrain on the Auction House (or grow them).",
-    "uiMap": 1456,
-    "x": 70.4,
-    "y": 33.4,
-    "minutes": 2.0,
-    "haveItem": 11040
-   }
-  ]
- },
- "3785": {
-  "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 3785 comments (Allakhazam)",
-  "replaces": [
-   "Morrowgrain"
-  ],
-  "steps": [
-   {
-    "text": "Buy 10 Morrowgrain on the Auction House (or grow them).",
-    "uiMap": 1457,
-    "x": 35.2,
-    "y": 8.0,
-    "minutes": 2.0,
-    "haveItem": 11040
-   }
-  ],
-  "accept": "Middle floor of the Enclave",
-  "turnin": "Middle floor of the Enclave"
- },
- "3791": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Morrowgrain"
-  ],
-  "steps": [
-   {
-    "text": "Buy 10 Morrowgrain on the Auction House (or grow them).",
-    "uiMap": 1444,
-    "x": 32.4,
-    "y": 43.8,
-    "minutes": 2.0,
-    "haveItem": 11040
    }
   ]
  },
@@ -1875,22 +1748,6 @@
    }
   ]
  },
- "1203": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Moonsteel Broadsword"
-  ],
-  "steps": [
-   {
-    "text": "Buy a Moonsteel Broadsword on the Auction House.",
-    "uiMap": 1445,
-    "x": 55.4,
-    "y": 26.2,
-    "minutes": 2.0,
-    "haveItem": 3853
-   }
-  ]
- },
  "1046": {
   "source": "Wowhead Forever comments",
   "replaces": [
@@ -2058,22 +1915,6 @@
    }
   ]
  },
- "565": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Hillman's Cloak"
-  ],
-  "steps": [
-   {
-    "text": "Buy a Hillman's Cloak on the Auction House.",
-    "uiMap": 1424,
-    "x": 49.5,
-    "y": 55.5,
-    "minutes": 2.0,
-    "haveItem": 3719
-   }
-  ]
- },
  "81900": {
   "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 81900 comments (krilvyn)",
   "replaces": [],
@@ -2127,22 +1968,6 @@
     "x": 49.4,
     "y": 12.9,
     "minutes": 1.0
-   }
-  ]
- },
- "716": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Patterned Bronze Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Patterned Bronze Bracers on the Auction House.",
-    "uiMap": 1418,
-    "x": 25.8,
-    "y": 44.5,
-    "minutes": 2.0,
-    "haveItem": 2868
    }
   ]
  },
@@ -2314,22 +2139,6 @@
     "x": 61.65,
     "y": 83.45,
     "minutes": 2.0
-   }
-  ]
- },
- "3842": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Elixir of Lesser Fortitude"
-  ],
-  "steps": [
-   {
-    "text": "Buy 2 Elixirs of Lesser Fortitude on the Auction House.",
-    "uiMap": 1441,
-    "x": 78.4,
-    "y": 74.6,
-    "minutes": 2.0,
-    "haveItem": 3825
    }
   ]
  },
@@ -2548,22 +2357,6 @@
     "uiMap": 1440,
     "x": 53.5,
     "y": 72.5
-   }
-  ]
- },
- "1073": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Elixir of Minor Fortitude"
-  ],
-  "steps": [
-   {
-    "text": "Buy 2 Elixirs of Minor Fortitude on the Auction House.",
-    "uiMap": 1455,
-    "x": 71.2,
-    "y": 51.0,
-    "minutes": 2.0,
-    "haveItem": 2458
    }
   ]
  },
@@ -4304,22 +4097,6 @@
    }
   ]
  },
- "1796": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Robes of Arcana"
-  ],
-  "steps": [
-   {
-    "text": "Buy Robes of Arcana on the Auction House.",
-    "uiMap": 1413,
-    "x": 62.5,
-    "y": 35.4,
-    "minutes": 2.0,
-    "haveItem": 5770
-   }
-  ]
- },
  "96784": {
   "source": "Wowhead Forever comments",
   "replaces": [],
@@ -4471,246 +4248,6 @@
    }
   ]
  },
- "8913": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Wildheart Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Wildheart Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16714
-   }
-  ]
- },
- "8914": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Beaststalker's Bindings"
-  ],
-  "steps": [
-   {
-    "text": "Buy Beaststalker's Bindings on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16681
-   }
-  ]
- },
- "8915": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Magister's Bindings"
-  ],
-  "steps": [
-   {
-    "text": "Buy Magister's Bindings on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16683
-   }
-  ]
- },
- "8916": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Devout Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Devout Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16697
-   }
-  ]
- },
- "8918": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Bindings of Elements"
-  ],
-  "steps": [
-   {
-    "text": "Buy Bindings of Elements on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16671
-   }
-  ]
- },
- "8919": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Dreadmist Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Dreadmist Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16703
-   }
-  ]
- },
- "8920": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Bracers of Valor"
-  ],
-  "steps": [
-   {
-    "text": "Buy Bracers of Valor on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16735
-   }
-  ]
- },
- "8905": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Wildheart Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Wildheart Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16714
-   }
-  ]
- },
- "8906": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Beaststalker's Bindings"
-  ],
-  "steps": [
-   {
-    "text": "Buy Beaststalker's Bindings on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16681
-   }
-  ]
- },
- "8907": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Magister's Bindings"
-  ],
-  "steps": [
-   {
-    "text": "Buy Magister's Bindings on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16683
-   }
-  ]
- },
- "8908": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Lightforge Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Lightforge Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16722
-   }
-  ]
- },
- "8909": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Devout Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Devout Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16697
-   }
-  ]
- },
- "8911": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Dreadmist Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Dreadmist Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16703
-   }
-  ]
- },
- "8912": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Bracers of Valor"
-  ],
-  "steps": [
-   {
-    "text": "Buy Bracers of Valor on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16735
-   }
-  ]
- },
- "84147": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Wildheart Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Wildheart Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16714
-   }
-  ]
- },
  "84135": {
   "source": "Wowhead Forever comments",
   "replaces": [],
@@ -4734,70 +4271,6 @@
     "x": 24.7,
     "y": 8.2,
     "minutes": 1.0
-   }
-  ]
- },
- "84150": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Lightforge Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Lightforge Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16722
-   }
-  ]
- },
- "84149": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Magister's Bindings"
-  ],
-  "steps": [
-   {
-    "text": "Buy Magister's Bindings on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16683
-   }
-  ]
- },
- "84153": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Dreadmist Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Dreadmist Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16703
-   }
-  ]
- },
- "84154": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Bracers of Valor"
-  ],
-  "steps": [
-   {
-    "text": "Buy Bracers of Valor on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16735
    }
   ]
  },
@@ -4930,166 +4403,6 @@
     "x": 56.1,
     "y": 44.4,
     "minutes": 1.0
-   }
-  ]
- },
- "84151": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Devout Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Devout Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16697
-   }
-  ]
- },
- "84148": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Beaststalker's Bindings"
-  ],
-  "steps": [
-   {
-    "text": "Buy Beaststalker's Bindings on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16681
-   }
-  ]
- },
- "97447": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Bindings of Elements"
-  ],
-  "steps": [
-   {
-    "text": "Buy Bindings of Elements on the Auction House; bring 20 gold.",
-    "uiMap": 1455,
-    "x": 43.2,
-    "y": 52.6,
-    "minutes": 2.0,
-    "haveItem": 16671
-   }
-  ]
- },
- "84155": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Wildheart Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Wildheart Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16714
-   }
-  ]
- },
- "84156": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Beaststalker's Bindings"
-  ],
-  "steps": [
-   {
-    "text": "Buy Beaststalker's Bindings on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16681
-   }
-  ]
- },
- "84157": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Magister's Bindings"
-  ],
-  "steps": [
-   {
-    "text": "Buy Magister's Bindings on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16683
-   }
-  ]
- },
- "84158": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Devout Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Devout Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16697
-   }
-  ]
- },
- "84160": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Bindings of Elements"
-  ],
-  "steps": [
-   {
-    "text": "Buy Bindings of Elements on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16671
-   }
-  ]
- },
- "84161": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Dreadmist Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Dreadmist Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16703
-   }
-  ]
- },
- "84162": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Bracers of Valor"
-  ],
-  "steps": [
-   {
-    "text": "Buy Bracers of Valor on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16735
    }
   ]
  },
@@ -5576,22 +4889,6 @@
     "x": 52.2,
     "y": 69.0,
     "minutes": 1.0
-   }
-  ]
- },
- "97411": {
-  "source": "Wowhead Forever comments",
-  "replaces": [
-   "Lightforge Bracers"
-  ],
-  "steps": [
-   {
-    "text": "Buy Lightforge Bracers on the Auction House; bring 20 gold.",
-    "uiMap": 1454,
-    "x": 34.6,
-    "y": 37.8,
-    "minutes": 2.0,
-    "haveItem": 16722
    }
   ]
  },
@@ -21208,5 +20505,12 @@
    "2": 213562,
    "3": 213562
   }
+ },
+ "3785": {
+  "replaces": [],
+  "steps": [],
+  "source": "Wowhead review: Wowhead Forever quest 3785 comments (Allakhazam)",
+  "accept": "Middle floor of the Enclave",
+  "turnin": "Middle floor of the Enclave"
  }
 }
