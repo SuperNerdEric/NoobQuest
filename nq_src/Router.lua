@@ -1052,6 +1052,17 @@ function R.PathOverlap(a, b, L)
 end
 R.planLevel = 1
 
+-- a dungeon quest with objectives done outside with an item looted in the run (note afterRun: Rot and Regret's vial
+-- from Maraudon puts out the burning tree): the run is done once its in-dungeon objectives are (the quest log says so)
+function R.RunDone(id)
+	local n = NQ.Notes[id]
+	if not (n and n.afterRun and n.runObjs and NQ.state and NQ.state.log and NQ.state.log[id]) then return false end
+	for _, nm in ipairs(n.runObjs) do
+		if not NQ.ObjProgress(id, nm) then return false end
+	end
+	return true
+end
+
 local function questStops(id, q, inLog, logDone, pos)
 	local s = {}
 	local did = R.DungeonOf(q)
@@ -1062,6 +1073,15 @@ local function questStops(id, q, inLog, logDone, pos)
 		s[1] = { "accept", id, tp, work }
 	end
 	if not logDone or R.NoObjectives(id) then objStops(id, q, W(q[F.S]), s) end   -- (its sub-steps: until reached)
+	-- objectives done with an item from the run go after it (insertQuest), until the run is done
+	local aft = did and NQ.Notes[id] and NQ.Notes[id].afterRun
+	if aft and not R.RunDone(id) then
+		local names = {}
+		for _, nm in ipairs(aft) do names[nm:lower()] = true end
+		for _, st in ipairs(s) do
+			if st[1] == "obj" and names[((st[5] and st[5][12]) or ""):lower()] then st.afterRun = true end
+		end
+	end
 	-- escort: chain its objective stops (all of them, or the ones the note's 'escort' names) to the stop before
 	if not logDone and R.IsEscort(id, q) then
 		local n = NQ.Notes[id]
@@ -1134,7 +1154,7 @@ end
 local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, runTo)
 	local stops = questStops(id, q, inLog, logDone, pos)
 	local did = R.DungeonOf(q)
-	if not did or logDone then
+	if not did or logDone or R.RunDone(id) then
 		-- (the dungeon right now: an earlier step of a chain into the dungeon, Hamuul Runetotem and Nara Wildmane before
 		-- Leaders of the Fang, comes before the run, or its follow-up could not join the run)
 		local hi
@@ -1147,7 +1167,9 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, run
 		return r, add, first, last, false
 	end
 	local before, after = {}, {}
-	for _, st in ipairs(stops) do if st[1] == "turnin" then after[#after + 1] = st else before[#before + 1] = st end end
+	for _, st in ipairs(stops) do
+		if st[1] == "turnin" or st.afterRun then after[#after + 1] = st else before[#before + 1] = st end
+	end
 	local k = runAt(route, did)
 	-- index in r of route[at] (r: route with stops added; skip: a stop taken out; nil: the end)
 	local function runLo(r, skip, at)
@@ -1223,7 +1245,7 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, run
 			for i, st in ipairs(r1) do
 				local sq = NQ.Q[st[2]]
 				if st[1] ~= "dungeon" and sq and st[2] ~= id and R.DungeonOf(sq) == did then
-					if st[1] == "turnin" then hi = min(hi, i) else lo = max(lo, i + 1) end
+					if st[1] == "turnin" or st.afterRun then hi = min(hi, i) else lo = max(lo, i + 1) end
 				end
 			end
 			if lo <= hi then
@@ -2380,7 +2402,7 @@ function R.PlanWindow(state, rules, region, opts)
 				end
 			end
 			local runFrom, runTo   -- a dungeon quest: the run where the plan reaches the level its monsters need
-			if runLo and not state.logDone[id] then
+			if runLo and not state.logDone[id] and not R.RunDone(id) then
 				for i = 1, #levels do if levels[i] >= runLo - 0.05 then runFrom = i; break end end
 				if not runFrom then return nil end
 				-- (the dungeon right now: the run may come anywhere after its quests are in hand)
@@ -2660,7 +2682,7 @@ function R.PlanWindow(state, rules, region, opts)
 	R.runQuests = {}
 	for pid in pairs(planned) do
 		local did = R.DungeonOf(Q[pid])
-		if did and not state.logDone[pid] then
+		if did and not state.logDone[pid] and not R.RunDone(pid) then
 			R.runQuests[did] = R.runQuests[did] or {}
 			table.insert(R.runQuests[did], pid)
 		end

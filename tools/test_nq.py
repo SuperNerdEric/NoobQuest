@@ -1041,7 +1041,7 @@ for _, c in ipairs(cases) do
 		local q = NQ.Q[id]
 		local lv = math.max(q[F.QL] or 1, q[F.RL] or 1)
 		local state = { pos = NQ.state.pos, level = lv, completed = {}, log = { [id] = true }, logDone = { [id] = true }, logCount = 1 }
-		local route = R.PlanPair(state, R.Ladder()[1]) or {}
+		local route = R.PlanWindow(state, R.Ladder()[1]) or {}
 		local turned = false
 		for _, st in ipairs(route) do if st[1] == "turnin" and st[2] == id then turned = true end end
 		if turned ~= c[3] then fails[#fails + 1] = c[1] .. " " .. id .. (turned and ": turned in" or ": no turn-in") end
@@ -1052,6 +1052,44 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
 print('complete dungeon/elite turn-ins:', _doneTurnin)
 if not _doneTurnin.startswith('ok'): sys.exit(1)
+
+# an objective done with an item looted in the dungeon (note afterRun) goes after the run: Rot and Regret's Vial of
+# Earth Song Water comes from Maraudon, then puts out Woodwyrd's burning tree. With the vial in hand, no second run.
+_afterRun = L.execute('''
+local NQ = NoobQuest
+local R, F = NQ.Router, NQ.F
+local id = 93404
+local q, n = NQ.Q[id], NQ.Notes[id]
+if not q then return "ok (not this faction)" end
+if not (n and n.afterRun and n.runObjs) then return "no afterRun note" end
+local savedInc, savedPri, savedLog, savedProg = NQ.db.includeDungeons, NQ.db.prioritizeDungeons, NQ.state.log, NQ.state.progress
+NQ.db.includeDungeons, NQ.db.prioritizeDungeons = true, false
+local fails = {}
+local function plan(vial)
+	NQ.state.log = { [id] = true }
+	NQ.state.progress = { [id] = { { low = "vial of earth song water: " .. (vial and "1/1" or "0/1"), need = 1, have = vial and 1 or 0, finished = vial },
+		{ low = "woodwyrd extinguished: 0/1", need = 1, have = 0, finished = false } } }
+	local state = { pos = NQ.state.pos, level = 50, completed = {}, log = { [id] = true }, logDone = {}, logCount = 1 }
+	local at = {}
+	for i, st in ipairs(R.PlanWindow(state, R.Ladder()[1]) or {}) do
+		local k = st[1] == "dungeon" and (st[2] == q[F.DUNGEON] and "run") or (st[2] == id and st[1]) or nil
+		if k and not at[k] then at[k] = i end
+	end
+	return at
+end
+local a = plan(false)
+if not (a.run and a.obj and a.turnin) then fails[#fails + 1] = string.format("no vial: run %s obj %s turnin %s", tostring(a.run), tostring(a.obj), tostring(a.turnin))
+elseif not (a.run < a.obj and a.obj < a.turnin) then fails[#fails + 1] = string.format("no vial: run %d, tree %d, turn-in %d", a.run, a.obj, a.turnin) end
+local b = plan(true)
+for _, qid in ipairs((R.runQuests or {})[q[F.DUNGEON]] or {}) do
+	if qid == id then fails[#fails + 1] = "vial in hand: Maraudon planned again for it" end
+end
+if not (b.obj and b.turnin and b.obj < b.turnin) then fails[#fails + 1] = "vial in hand: tree / turn-in missing" end
+NQ.db.includeDungeons, NQ.db.prioritizeDungeons, NQ.state.log, NQ.state.progress = savedInc, savedPri, savedLog, savedProg
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('objective after the dungeon run:', _afterRun)
+if not _afterRun.startswith('ok'): sys.exit(1)
 
 # "Route hearthstone changes" off: the plan adds no bind step at the inn it keeps returning to, and a guide's bind step
 # counts as done (skipped)
