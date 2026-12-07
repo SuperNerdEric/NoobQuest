@@ -1,0 +1,1017 @@
+{
+ "_readme": "PvP quests, read by hand from each quest's Wowhead Forever page (notes/pvp_quests/README.md); tools/build_questdb.py copies this into the pvp flag, which drops the quest from routing",
+ "5892": {
+  "name": "Irondeep Supplies",
+  "why": "Alterac Valley supply quest, given and turned in inside the battleground",
+  "read": "Bring 10 Irondeep Supplies to the Alliance Quartermaster in Dun Baldar.",
+  "by": "both readings"
+ },
+ "5893": {
+  "name": "Coldtooth Supplies",
+  "why": "Alterac Valley supply quest, given and turned in inside the battleground",
+  "read": "Bring 10 Coldtooth Supplies to the Horde Quatermaster in Frostwolf Keep.",
+  "by": "both readings"
+ },
+ "6741": {
+  "name": "More Booty!",
+  "why": "Given and turned in inside Alterac Valley battleground",
+  "read": "Alterac Valley [2597]: start npc 13176 \"Smith Regzar\"",
+  "by": "both readings"
+ },
+ "6781": {
+  "name": "More Armor Scraps",
+  "why": "Given and turned in inside Alterac Valley battleground",
+  "read": "Alterac Valley [2597]: start npc 13257 \"Murgot Deepforge\"",
+  "by": "both readings"
+ },
+ "6801": {
+  "name": "Lokholar the Ice Lord",
+  "why": "Alterac Valley quest asking Stormpike Soldier's Blood from enemy soldiers",
+  "read": "You must strike down our enemies and bring to me their blood.",
+  "by": "both readings"
+ },
+ "6825": {
+  "name": "Call of Air - Guse's Fleet",
+  "why": "Alterac Valley quest needing Stormpike Soldier's Flesh from enemy soldiers",
+  "read": "I need enough Stormpike Soldier Flesh to feed a fleet!",
+  "by": "both readings"
+ },
+ "6826": {
+  "name": "Call of Air - Jeztor's Fleet",
+  "why": "Alterac Valley quest needing Stormpike Lieutenant's Flesh",
+  "read": "they need the flesh of the Stormpike Lieutenants.",
+  "by": "both readings"
+ },
+ "6827": {
+  "name": "Call of Air - Mulverick's Fleet",
+  "why": "Alterac Valley quest needing Stormpike Commander's Flesh",
+  "read": "I'm going to need to feed them the flesh of Stormpike Commanders.",
+  "by": "both readings"
+ },
+ "6846": {
+  "name": "Begin the Attack!",
+  "why": "Alterac Valley assault orders quest giving Stormpike Guard reputation",
+  "read": "Stormpike Assault Orders (1)",
+  "by": "both readings"
+ },
+ "6881": {
+  "name": "Ivus the Forest Lord",
+  "why": "Alterac Valley quest, storm crystals from Frostwolf soldiers",
+  "read": "The Frostwolf soldiers carry elemental charms called storm crystals.",
+  "by": "both readings"
+ },
+ "6941": {
+  "name": "Call of Air - Vipore's Fleet",
+  "why": "Alterac Valley quest needing Frostwolf Lieutenant's Medals",
+  "read": "Return to me with medals from their lieutenants and legionnaires.",
+  "by": "both readings"
+ },
+ "6942": {
+  "name": "Call of Air - Slidore's Fleet",
+  "why": "Alterac Valley quest needing Frostwolf Soldier's Medals",
+  "read": "Rip those medals off their rotten corpses and bring them back here.",
+  "by": "both readings"
+ },
+ "6943": {
+  "name": "Call of Air - Ichman's Fleet",
+  "why": "Alterac Valley quest needing Frostwolf Commander's Medals",
+  "read": "Take down their commanders and guardians.",
+  "by": "both readings"
+ },
+ "6982": {
+  "name": "Coldtooth Supplies",
+  "why": "Alterac Valley supply quest, given in battleground",
+  "read": "Bring 10 Coldtooth Supplies to the Alliance Quartermaster in Dun Baldar.",
+  "by": "both readings"
+ },
+ "6985": {
+  "name": "Irondeep Supplies",
+  "why": "Alterac Valley supply quest, given in battleground",
+  "read": "Bring 10 Irondeep Supplies to the Horde Quartermaster in Frostwolf Keep.",
+  "by": "both readings"
+ },
+ "7001": {
+  "name": "Empty Stables",
+  "why": "Alterac Valley quest, given and done inside the battleground",
+  "read": "Locate a Frostwolf in Alterac Valley.",
+  "by": "both readings"
+ },
+ "7002": {
+  "name": "Ram Hide Harnesses",
+  "why": "Alterac Valley quest, given and done inside the battleground",
+  "read": "Alterac Valley [2597]: start npc 13441 \"Frostwolf Wolf Rider Commander\"",
+  "by": "both readings"
+ },
+ "7026": {
+  "name": "Ram Riding Harnesses",
+  "why": "Alterac Valley quest, given and done inside the battleground",
+  "read": "You must strike at our enemy's base, slaying the frostwolves they use as mounts and taking their hides.",
+  "by": "both readings"
+ },
+ "7027": {
+  "name": "Empty Stables",
+  "why": "Alterac Valley quest, given and done inside the battleground",
+  "read": "Locate an Alterac Ram in Alterac Valley.",
+  "by": "both readings"
+ },
+ "7081": {
+  "name": "Alterac Valley Graveyards",
+  "why": "Assault an enemy graveyard in Alterac Valley",
+  "read": "I want you to assault an enemy graveyard. Find a graveyard with a Horde banner in its midst, and pull it from the ground!",
+  "by": "both readings"
+ },
+ "7082": {
+  "name": "The Graveyards of Alterac",
+  "why": "Assault an enemy graveyard in Alterac Valley",
+  "read": "I want you to attack an Alliance held graveyard!",
+  "by": "both readings"
+ },
+ "7101": {
+  "name": "Towers and Bunkers",
+  "why": "Capture an enemy tower in Alterac Valley",
+  "read": "Capture an enemy tower, then return to Corporal Teeka Bloodsnarl in the Alterac Mountains.",
+  "by": "both readings"
+ },
+ "7102": {
+  "name": "Towers and Bunkers",
+  "why": "Destroy enemy tower banner in Alterac Valley",
+  "read": "Destroy the banner at an enemy tower or bunker, then return to Sergeant Durgen Stormpike in the Alterac Mountains.",
+  "by": "both readings"
+ },
+ "7121": {
+  "name": "The Quartermaster",
+  "why": "Given and turned in inside Alterac Valley, Stormpike Guard quartermaster",
+  "read": "Alterac Valley [2597]: start npc 13797 \"Mountaineer Boombellow\"",
+  "by": "both readings"
+ },
+ "7122": {
+  "name": "Capture a Mine",
+  "why": "Capture an Alterac Valley mine by killing its leader",
+  "read": "Capture a mine that the Stormpike does not control, then return to Sergeant Durgen Stormpike in the Alterac Mountains.",
+  "by": "both readings"
+ },
+ "7123": {
+  "name": "Speak with our Quartermaster",
+  "why": "Given and turned in inside Alterac Valley",
+  "read": "Alterac Valley [2597]: start npc 13798 \"Jotek\"",
+  "by": "both readings"
+ },
+ "7124": {
+  "name": "Capture a Mine",
+  "why": "Capture an Alterac Valley mine, given by AV quartermaster",
+  "read": "Capture a mine, then return to Corporal Teeka Bloodsnarl in the Alterac Mountains.",
+  "by": "both readings"
+ },
+ "7141": {
+  "name": "The Battle of Alterac",
+  "why": "Enter Alterac Valley and defeat the enemy general",
+  "read": "Enter Alterac Valley, defeat the Horde general Drek'thar, and then return to Prospector Stonehewer in the Alterac Mountains.",
+  "by": "both readings"
+ },
+ "7142": {
+  "name": "The Battle for Alterac",
+  "why": "Enter Alterac Valley and defeat the enemy general",
+  "read": "Enter Alterac Valley and defeat the dwarven general, Vanndar Stormpike.",
+  "by": "both readings"
+ },
+ "7161": {
+  "name": "Proving Grounds",
+  "why": "Alterac Valley initiation, Wildpaw cavern inside the battleground",
+  "read": "Travel to the Wildpaw cavern located southeast of the main base in Alterac Valley and find the Frostwolf Banner.",
+  "by": "both readings"
+ },
+ "7162": {
+  "name": "Proving Grounds",
+  "why": "Alterac Valley initiation, Icewing Caverns inside the battleground",
+  "read": "Travel to the Icewing Caverns located southwest of Dun Baldar in Alterac Valley and recover the Stormpike Banner.",
+  "by": "both readings"
+ },
+ "7163": {
+  "name": "Rise and Be Recognized",
+  "why": "Needs Frostwolf Insignia Rank 1, an AV PvP rank reward",
+  "read": "Present your initiate's insignia.",
+  "by": "both readings"
+ },
+ "7164": {
+  "name": "Honored Amongst the Clan",
+  "why": "Needs Frostwolf Insignia Rank 2, an AV PvP rank reward",
+  "read": "You have earned a new ranking and as such, a new insignia denoting this rise in stature.",
+  "by": "both readings"
+ },
+ "7165": {
+  "name": "Earned Reverence",
+  "why": "Needs Frostwolf Insignia Rank 3, an AV PvP rank reward",
+  "read": "You have led our armies to many victories. For this, then, soldier, you have earned a new rank.",
+  "by": "both readings"
+ },
+ "7166": {
+  "name": "Legendary Heroes",
+  "why": "Needs Frostwolf Insignia Rank 4, an AV PvP rank reward",
+  "read": "Present your insignia.\nFrostwolf Insignia Rank 4 (1)",
+  "by": "both readings"
+ },
+ "7167": {
+  "name": "The Eye of Command",
+  "why": "Needs Frostwolf Insignia Rank 5, an AV PvP rank reward",
+  "read": "Present your insignia, Commander <name>.",
+  "by": "both readings"
+ },
+ "7168": {
+  "name": "Rise and Be Recognized",
+  "why": "Needs Stormpike Insignia Rank 1, an AV PvP rank reward",
+  "read": "Present your insignia.\nStormpike Insignia Rank 1 (1)",
+  "by": "both readings"
+ },
+ "7169": {
+  "name": "Honored Amongst the Guard",
+  "why": "Needs Stormpike Insignia Rank 2, an AV PvP rank reward",
+  "read": "The base buzzes with news of your exploits in the Field of Strife!",
+  "by": "both readings"
+ },
+ "7170": {
+  "name": "Earned Reverence",
+  "why": "Needs Stormpike Insignia Rank 3, an AV PvP rank reward",
+  "read": "You have earned reverence among the Guard. Present your insignia!",
+  "by": "both readings"
+ },
+ "7171": {
+  "name": "Legendary Heroes",
+  "why": "Needs Stormpike Insignia Rank 4, an AV PvP rank reward",
+  "read": "Present your insignia.\nStormpike Insignia Rank 4 (1)",
+  "by": "both readings"
+ },
+ "7172": {
+  "name": "The Eye of Command",
+  "why": "Needs Stormpike Insignia Rank 5, an AV PvP rank reward",
+  "read": "Present your insignia.\nStormpike Insignia Rank 5 (1)",
+  "by": "both readings"
+ },
+ "7181": {
+  "name": "The Legend of Korrak",
+  "why": "Kill Korrak, who appears only inside Alterac Valley battleground",
+  "read": "the leader of the mighty Winterax trolls appears at will to wreak havoc on the denizens of Alterac Valley.",
+  "by": "both readings"
+ },
+ "7202": {
+  "name": "Korrak the Bloodrager",
+  "why": "Kill Korrak, who appears only inside Alterac Valley battleground",
+  "read": "the leader of the mighty Winterax trolls appears at will to wreak havoc on the denizens of Alterac Valley.",
+  "by": "both readings"
+ },
+ "7223": {
+  "name": "Armor Scraps",
+  "why": "Given and turned in inside Alterac Valley battleground",
+  "read": "Alterac Valley [2597]: start npc 13257 \"Murgot Deepforge\"",
+  "by": "both readings"
+ },
+ "7224": {
+  "name": "Enemy Booty",
+  "why": "Given and turned in inside Alterac Valley battleground",
+  "read": "Bring 20 Armor Scraps to Smith Regzar in Frostwolf Village.",
+  "by": "both readings"
+ },
+ "7241": {
+  "name": "In Defense of Frostwolf",
+  "why": "Alterac Valley enlistment: Wowhead files it PvP, it only signs you up for the battleground",
+  "read": "Find and speak with Warmaster Laggrond - who stands outside the tunnel entrance - to begin your career as a soldier of Frostwolf.",
+  "by": "judge"
+ },
+ "7261": {
+  "name": "The Sovereign Imperative",
+  "why": "Alterac Valley enlistment (Alliance side of 7241)",
+  "read": "Travel to Alterac Valley in the Hillsbrad Foothills. Outside of the entrance tunnel, find and speak with Lieutenant Haggerdin.",
+  "by": "judge"
+ },
+ "7281": {
+  "name": "Brotherly Love",
+  "why": "Given, done and turned in inside Alterac Valley battleground",
+  "read": "Travel into Stormpike territory and slay Commander Karl Philips. Return to Commander Louis Philips when the task is complete.",
+  "by": "both readings"
+ },
+ "7282": {
+  "name": "Brotherly Love",
+  "why": "Given, done and turned in inside Alterac Valley battleground",
+  "read": "Travel into Frostwolf territory and slay Commander Louis Philips. Return to Commander Karl Philips when the task is complete.",
+  "by": "both readings"
+ },
+ "7301": {
+  "name": "Fallen Sky Lords",
+  "why": "Given and turned in inside Alterac Valley battleground",
+  "read": "Travel to Frostwolf territory and search for Wing Commander Slidore, Wing Commander Vipore, and Wing Commander Ichman. Return to Commander Duffy should you complete your mission.",
+  "by": "both readings"
+ },
+ "7302": {
+  "name": "Fallen Sky Lords",
+  "why": "Given and turned in inside Alterac Valley battleground",
+  "read": "Find out what became of Wing Commander Guse, Wing Commander Jeztor, and Wing Commander Mulverick. Return to Commander Mulfort should you complete your mission.",
+  "by": "both readings"
+ },
+ "7385": {
+  "name": "A Gallon of Blood",
+  "why": "Turn in Stormpike Soldier's Blood inside Alterac Valley battleground",
+  "read": "You have the option of offering larger quantities of the blood taken from our enemies. I will be glad to accept gallon sized offerings, <name>.",
+  "by": "both readings"
+ },
+ "7386": {
+  "name": "Crystal Cluster",
+  "why": "Turn in Storm Crystals inside Alterac Valley battleground",
+  "read": "There are times which you may be entrenched in battle for days or weeks on end. During those longer periods of activity you may end up collecting large clusters of the Frostwolf's storm crystals.",
+  "by": "both readings"
+ },
+ "7838": {
+  "name": "Arena Grandmaster",
+  "why": "Gurubashi Arena trinkets, won in the free-for-all arena",
+  "read": "Much blood have you spilt on the Arena floor and I be glad to name you Grandmaster of the Arena!",
+  "by": "judge"
+ },
+ "7863": {
+  "name": "Sentinel Basic Care Package",
+  "why": "Warsong Gulch battleground care package, earned by proving yourself in the Gulch",
+  "read": "Inside it you'll find rations and bandages that are usable only inside Warsong Gulch.",
+  "by": "both readings"
+ },
+ "7864": {
+  "name": "Sentinel Standard Care Package",
+  "why": "Warsong Gulch battleground care package, earned by proving yourself in the Gulch",
+  "read": "Inside it you'll find rations and bandages that are usable only inside Warsong Gulch.",
+  "by": "both readings"
+ },
+ "7865": {
+  "name": "Sentinel Advanced Care Package",
+  "why": "Warsong Gulch battleground care package, earned by proving yourself in the Gulch",
+  "read": "Inside it you'll find rations and bandages that are usable only inside Warsong Gulch.",
+  "by": "both readings"
+ },
+ "7866": {
+  "name": "Outrider Basic Care Package",
+  "why": "Warsong Gulch battleground care package, earned by proving yourself in the Gulch",
+  "read": "Inside it you'll find rations and bandages that are usable only inside Warsong Gulch.",
+  "by": "both readings"
+ },
+ "7867": {
+  "name": "Outrider Standard Care Package",
+  "why": "Warsong Gulch battleground care package, earned by proving yourself in the Gulch",
+  "read": "Inside it you'll find rations and bandages that are usable only inside Warsong Gulch.",
+  "by": "both readings"
+ },
+ "7868": {
+  "name": "Outrider Advanced Care Package",
+  "why": "Warsong Gulch battleground care package, earned by proving yourself in the Gulch",
+  "read": "Inside it you'll find rations and bandages that are usable only inside Warsong Gulch.",
+  "by": "both readings"
+ },
+ "8105": {
+  "name": "The Battle for Arathi Basin!",
+  "why": "Assault four Arathi Basin bases by pulling enemy banners",
+  "read": "Assault the farm, the mine, the lumber mill and the blacksmith when they are controlled by the enemy. Find the enemy's banner and rip it from its flag post!",
+  "by": "both readings"
+ },
+ "8114": {
+  "name": "Control Four Bases",
+  "why": "Capture and control four bases in Arathi Basin at once",
+  "read": "Enter Arathi Basin, capture and control four bases at the same time, and then return to Field Marshal Oslight at Refuge Pointe.",
+  "by": "both readings"
+ },
+ "8115": {
+  "name": "Control Five Bases",
+  "why": "Control five Arathi Basin bases at once",
+  "read": "Control 5 bases in Arathi Basin at the same time, then return to Field Marshal Oslight at Refuge Pointe.",
+  "by": "both readings"
+ },
+ "8120": {
+  "name": "The Battle for Arathi Basin!",
+  "why": "Assault four Arathi Basin bases, pulling down enemy banners",
+  "read": "Assault the Arathi Basin mine, lumber mill, blacksmith and stable, and then return to Deathmaster Dwire in Hammerfall.",
+  "by": "both readings"
+ },
+ "8121": {
+  "name": "Take Four Bases",
+  "why": "Hold four bases in Arathi Basin at once",
+  "read": "Hold four bases at the same time in Arathi Basin, and then return to Deathmaster Dwire in Hammerfall.",
+  "by": "both readings"
+ },
+ "8122": {
+  "name": "Take Five Bases",
+  "why": "Hold five bases in Arathi Basin at once",
+  "read": "Hold five bases in Arathi Basin at the same time, then return to Deathmaster Dwire in Hammerfall.",
+  "by": "both readings"
+ },
+ "8166": {
+  "name": "The Battle for Arathi Basin!",
+  "why": "Assault four Arathi Basin bases by pulling enemy banners",
+  "read": "Assault the mine, the lumber mill, the blacksmith and the farm, then return to Field Marshal Oslight in Refuge Pointe.",
+  "by": "both readings"
+ },
+ "8167": {
+  "name": "The Battle for Arathi Basin!",
+  "why": "Assault four Arathi Basin bases by pulling enemy banners",
+  "read": "Assault the mine, the lumber mill, the blacksmith and the farm, then return to Field Marshal Oslight in Refuge Pointe.",
+  "by": "both readings"
+ },
+ "8168": {
+  "name": "The Battle for Arathi Basin!",
+  "why": "Assault four Arathi Basin bases by pulling enemy banners",
+  "read": "Assault the mine, the lumber mill, the blacksmith and the farm, then return to Field Marshal Oslight in Refuge Pointe.",
+  "by": "both readings"
+ },
+ "8169": {
+  "name": "The Battle for Arathi Basin!",
+  "why": "Assault four Arathi Basin bases, pulling down enemy banners",
+  "read": "Assault the Arathi Basin mine, lumber mill, blacksmith and stable, and then return to Deathmaster Dwire in Hammerfall.",
+  "by": "both readings"
+ },
+ "8170": {
+  "name": "The Battle for Arathi Basin!",
+  "why": "Assault four Arathi Basin bases, pulling down enemy banners",
+  "read": "Assault the Arathi Basin mine, lumber mill, blacksmith and stable, and then return to Deathmaster Dwire in Hammerfall.",
+  "by": "both readings"
+ },
+ "8171": {
+  "name": "The Battle for Arathi Basin!",
+  "why": "Assault four Arathi Basin bases, pulling down enemy banners",
+  "read": "Assault the Arathi Basin mine, lumber mill, blacksmith and stable, and then return to Deathmaster Dwire in Hammerfall.",
+  "by": "both readings"
+ },
+ "8260": {
+  "name": "Arathor Basic Care Package",
+  "why": "Needs League of Arathor Friendly; care package for use only inside Arathi Basin",
+  "read": "rations and bandages that are usable only inside Arathi Basin.",
+  "by": "both readings"
+ },
+ "8261": {
+  "name": "Arathor Standard Care Package",
+  "why": "Needs League of Arathor Friendly; care package for use only inside Arathi Basin",
+  "read": "rations and bandages that are usable only inside Arathi Basin.",
+  "by": "both readings"
+ },
+ "8262": {
+  "name": "Arathor Advanced Care Package",
+  "why": "Arathi Basin care package, rations and bandages usable only inside the Basin",
+  "read": "rations and bandages that are usable only inside Arathi Basin.",
+  "by": "both readings"
+ },
+ "8263": {
+  "name": "Defiler's Basic Care Package",
+  "why": "Needs Defilers Friendly; care package for use only inside Arathi Basin",
+  "read": "rations and bandages that are usable only inside Arathi Basin.",
+  "by": "both readings"
+ },
+ "8264": {
+  "name": "Defiler's Standard Care Package",
+  "why": "Needs Defilers Friendly; care package for use only inside Arathi Basin",
+  "read": "rations and bandages that are usable only inside Arathi Basin.",
+  "by": "both readings"
+ },
+ "8265": {
+  "name": "Defiler's Advanced Care Package",
+  "why": "Needs Defilers Friendly; care package for use only inside Arathi Basin",
+  "read": "rations and bandages that are usable only inside Arathi Basin.",
+  "by": "both readings"
+ },
+ "8271": {
+  "name": "Hero of the Stormpike",
+  "why": "Follow-up to The Battle of Alterac, Alterac Valley quest, Stormpike Guard",
+  "read": "Requires: The Battle of Alterac",
+  "by": "both readings"
+ },
+ "8272": {
+  "name": "Hero of the Frostwolf",
+  "why": "Follow-up to The Battle for Alterac, Alterac Valley quest, Frostwolf Clan",
+  "read": "Requires: The Battle for Alterac",
+  "by": "both readings"
+ },
+ "8367": {
+  "name": "For Great Honor",
+  "why": "Asks for Marks of Honor from all four battlegrounds",
+  "read": "Bring 3 Alterac Valley Marks of Honor, 3 Arathi Basin Marks of Honor, 3 Warsong Gulch Marks of Honor, and 3 Darkspear Islands Marks of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8368": {
+  "name": "Battle of Warsong Gulch",
+  "why": "Asks for Warsong Gulch Marks of Honor",
+  "read": "Bring 3 Warsong Marks of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8369": {
+  "name": "Invaders of Alterac Valley",
+  "why": "Asks for Alterac Valley Marks of Honor",
+  "read": "Bring 3 Alterac Valley Marks of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8370": {
+  "name": "Conquering Arathi Basin",
+  "why": "Asks for Arathi Basin Marks of Honor",
+  "read": "Bring 3 Arathi Basin Mark of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8371": {
+  "name": "Concerted Efforts",
+  "why": "Asks for Marks of Honor from all four battlegrounds",
+  "read": "Bring 3 Alterac Valley Marks of Honor, 3 Arathi Basin Marks of Honor, 3 Warsong Gulch Marks of Honor, and 3 Darkspear Islands Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8372": {
+  "name": "Fight for Warsong Gulch",
+  "why": "Asks for Warsong Gulch Marks of Honor",
+  "read": "Bring 3 Warsong Gulch Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8374": {
+  "name": "Claiming Arathi Basin",
+  "why": "Asks for Arathi Basin Marks of Honor",
+  "read": "Bring 3 Arathi Basin Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8375": {
+  "name": "Remember Alterac Valley!",
+  "why": "Asks for Alterac Valley Marks of Honor",
+  "read": "Bring 3 Alterac Valley Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8383": {
+  "name": "Remember Alterac Valley!",
+  "why": "Repeat turn-in of Alterac Valley Marks of Honor",
+  "read": "Alterac Valley Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8384": {
+  "name": "Claiming Arathi Basin",
+  "why": "Repeat turn-in of Arathi Basin Marks of Honor",
+  "read": "Arathi Basin Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8385": {
+  "name": "Concerted Efforts",
+  "why": "Repeat turn-in of Marks of Honor from all four battlegrounds",
+  "read": "Darkspear Islands Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8386": {
+  "name": "Fight for Warsong Gulch",
+  "why": "Repeat turn-in of Warsong Gulch Marks of Honor",
+  "read": "Warsong Gulch Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8387": {
+  "name": "Invaders of Alterac Valley",
+  "why": "Repeat turn-in of Alterac Valley Marks of Honor",
+  "read": "Alterac Valley Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8388": {
+  "name": "For Great Honor",
+  "why": "Repeat turn-in of Marks of Honor from all four battlegrounds",
+  "read": "Darkspear Islands Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8389": {
+  "name": "Battle of Warsong Gulch",
+  "why": "Repeat turn-in of Warsong Gulch Marks of Honor",
+  "read": "Warsong Gulch Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8390": {
+  "name": "Conquering Arathi Basin",
+  "why": "Repeat turn-in of Arathi Basin Marks of Honor",
+  "read": "Arathi Basin Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8391": {
+  "name": "Claiming Arathi Basin",
+  "why": "Repeat turn-in of Arathi Basin Marks of Honor",
+  "read": "Arathi Basin Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8392": {
+  "name": "Claiming Arathi Basin",
+  "why": "Repeat turn-in of Arathi Basin Marks of Honor",
+  "read": "Arathi Basin Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8393": {
+  "name": "Claiming Arathi Basin",
+  "why": "Asks for Arathi Basin Marks of Honor",
+  "read": "Bring 3 Arathi Basin Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8394": {
+  "name": "Claiming Arathi Basin",
+  "why": "Asks for Arathi Basin Marks of Honor",
+  "read": "Bring 3 Arathi Basin Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8395": {
+  "name": "Claiming Arathi Basin",
+  "why": "Asks for Arathi Basin Marks of Honor",
+  "read": "Bring 3 Arathi Basin Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8396": {
+  "name": "Claiming Arathi Basin",
+  "why": "Asks for Arathi Basin Marks of Honor",
+  "read": "Bring 3 Arathi Basin Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8397": {
+  "name": "Claiming Arathi Basin",
+  "why": "Repeat turn-in of Arathi Basin Marks of Honor",
+  "read": "Arathi Basin Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8398": {
+  "name": "Claiming Arathi Basin",
+  "why": "Repeat turn-in of Arathi Basin Marks of Honor",
+  "read": "Arathi Basin Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8399": {
+  "name": "Fight for Warsong Gulch",
+  "why": "Asks for Warsong Gulch Marks of Honor",
+  "read": "Bring 3 Warsong Gulch Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8400": {
+  "name": "Fight for Warsong Gulch",
+  "why": "Asks for Warsong Gulch Marks of Honor",
+  "read": "Bring 3 Warsong Gulch Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8401": {
+  "name": "Fight for Warsong Gulch",
+  "why": "Asks for Warsong Gulch Marks of Honor",
+  "read": "Bring 3 Warsong Gulch Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8402": {
+  "name": "Fight for Warsong Gulch",
+  "why": "Asks for Warsong Gulch Marks of Honor",
+  "read": "Bring 3 Warsong Gulch Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8403": {
+  "name": "Fight for Warsong Gulch",
+  "why": "Asks for Warsong Gulch Marks of Honor",
+  "read": "Bring 3 Warsong Gulch Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8404": {
+  "name": "Fight for Warsong Gulch",
+  "why": "Repeat turn-in of Warsong Gulch Marks of Honor",
+  "read": "Warsong Gulch Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8405": {
+  "name": "Fight for Warsong Gulch",
+  "why": "Repeat turn-in of Warsong Gulch Marks of Honor",
+  "read": "Warsong Gulch Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8406": {
+  "name": "Fight for Warsong Gulch",
+  "why": "Repeat turn-in of Warsong Gulch Marks of Honor",
+  "read": "Warsong Gulch Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8407": {
+  "name": "Fight for Warsong Gulch",
+  "why": "Repeat turn-in of Warsong Gulch Marks of Honor",
+  "read": "Warsong Gulch Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8408": {
+  "name": "Fight for Warsong Gulch",
+  "why": "Repeat turn-in of Warsong Gulch Marks of Honor",
+  "read": "Warsong Gulch Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8426": {
+  "name": "Battle of Warsong Gulch",
+  "why": "Asks for Warsong Gulch Marks of Honor",
+  "read": "Bring 3 Warsong Gulch Marks of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8427": {
+  "name": "Battle of Warsong Gulch",
+  "why": "Asks for Warsong Gulch Marks of Honor",
+  "read": "Bring 3 Warsong Gulch Marks of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8428": {
+  "name": "Battle of Warsong Gulch",
+  "why": "Asks for Warsong Gulch Marks of Honor",
+  "read": "Bring 3 Warsong Gulch Marks of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8429": {
+  "name": "Battle of Warsong Gulch",
+  "why": "Asks for Warsong Gulch Marks of Honor",
+  "read": "Bring 3 Warsong Gulch Marks of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8430": {
+  "name": "Battle of Warsong Gulch",
+  "why": "Asks for Warsong Gulch Marks of Honor",
+  "read": "Bring 3 Warsong Gulch Marks of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8431": {
+  "name": "Battle of Warsong Gulch",
+  "why": "Repeat turn-in of Warsong Gulch Marks of Honor",
+  "read": "Warsong Gulch Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8432": {
+  "name": "Battle of Warsong Gulch",
+  "why": "Repeat turn-in of Warsong Gulch Marks of Honor",
+  "read": "Warsong Gulch Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8433": {
+  "name": "Battle of Warsong Gulch",
+  "why": "Repeat turn-in of Warsong Gulch Marks of Honor",
+  "read": "Warsong Gulch Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8434": {
+  "name": "Battle of Warsong Gulch",
+  "why": "Repeat turn-in of Warsong Gulch Marks of Honor",
+  "read": "Warsong Gulch Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8435": {
+  "name": "Battle of Warsong Gulch",
+  "why": "Repeat turn-in of Warsong Gulch Marks of Honor",
+  "read": "Warsong Gulch Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8436": {
+  "name": "Conquering Arathi Basin",
+  "why": "Asks for Arathi Basin Marks of Honor",
+  "read": "Bring 3 Arathi Basin Mark of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8437": {
+  "name": "Conquering Arathi Basin",
+  "why": "Asks for Arathi Basin Marks of Honor",
+  "read": "Bring 3 Arathi Basin Mark of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8438": {
+  "name": "Conquering Arathi Basin",
+  "why": "Asks for Arathi Basin Marks of Honor",
+  "read": "Bring 3 Arathi Basin Mark of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8439": {
+  "name": "Conquering Arathi Basin",
+  "why": "Asks for Arathi Basin Marks of Honor",
+  "read": "Bring 3 Arathi Basin Mark of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "8440": {
+  "name": "Conquering Arathi Basin",
+  "why": "Repeat turn-in of Arathi Basin Marks of Honor",
+  "read": "Arathi Basin Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8441": {
+  "name": "Conquering Arathi Basin",
+  "why": "Repeat turn-in of Arathi Basin Marks of Honor",
+  "read": "Arathi Basin Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8442": {
+  "name": "Conquering Arathi Basin",
+  "why": "Repeat turn-in of Arathi Basin Marks of Honor",
+  "read": "Arathi Basin Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "8443": {
+  "name": "Conquering Arathi Basin",
+  "why": "Repeat turn-in of Arathi Basin Marks of Honor",
+  "read": "Arathi Basin Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "9419": {
+  "name": "Scouring the Desert",
+  "why": "Silithyst world PvP race against Horde in Silithus; Type PvP",
+  "read": "We must keep the bounty of the desert from falling into the hands of the Horde.",
+  "by": "both readings"
+ },
+ "9422": {
+  "name": "Scouring the Desert",
+  "why": "Silithyst world PvP race against Alliance in Silithus; Type PvP",
+  "read": "It is now a race between us to capture the natural resources, and keep them from the other.",
+  "by": "both readings"
+ },
+ "9664": {
+  "name": "Establishing New Outposts",
+  "why": "Capture Eastern Plaguelands towers, world PvP objective",
+  "read": "Capture Crown Guard Tower, Eastwall Tower, Northpass Tower and Plaguewood Tower in the Eastern Plaguelands",
+  "by": "both readings"
+ },
+ "9665": {
+  "name": "Bolstering Our Defenses",
+  "why": "Capture Eastern Plaguelands towers, world PvP objective",
+  "read": "Capture Crown Guard Tower, Eastwall Tower, Northpass Tower and Plaguewood Tower in the Eastern Plaguelands",
+  "by": "both readings"
+ },
+ "96912": {
+  "name": "Field of Honor: Week 1",
+  "why": "Win 10 duels against players; rewards Honor Points",
+  "read": "Win 10 duels.",
+  "by": "both readings"
+ },
+ "96913": {
+  "name": "Field of Honor: Week 2",
+  "why": "Requires completing Warsong Gulch battlegrounds",
+  "read": "Complete 3 Warsong Gulch battles.",
+  "by": "both readings"
+ },
+ "96914": {
+  "name": "Field of Honor: Week 3",
+  "why": "Kill enemy players in Warsong Gulch",
+  "read": "Kill 25 players of the enemy faction in Warsong Gulch.",
+  "by": "both readings"
+ },
+ "96915": {
+  "name": "Field of Honor: Week 4",
+  "why": "Requires completing Arathi Basin battlegrounds",
+  "read": "Complete 3 Arathi Basin battles.",
+  "by": "both readings"
+ },
+ "98887": {
+  "name": "Conflict at Darkspear Islands",
+  "why": "Asks for Darkspear Islands Marks of Honor from the battleground",
+  "read": "Bring 3 Darkspear Islands Marks of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "98888": {
+  "name": "Conflict at Darkspear Islands",
+  "why": "Turn-in of 3 Darkspear Islands Marks of Honor, rewards Honor Points",
+  "read": "Darkspear Islands Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "98889": {
+  "name": "Conflict at Darkspear Islands",
+  "why": "Asks for Darkspear Islands Marks of Honor from the battleground",
+  "read": "Bring 3 Darkspear Islands Marks of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "98890": {
+  "name": "Conflict at Darkspear Islands",
+  "why": "Turn-in of 3 Darkspear Islands Marks of Honor, rewards Honor Points",
+  "read": "Darkspear Islands Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "98891": {
+  "name": "Conflict at Darkspear Islands",
+  "why": "Asks for Darkspear Islands Marks of Honor from the battleground",
+  "read": "Bring 3 Darkspear Islands Marks of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "98892": {
+  "name": "Conflict at Darkspear Islands",
+  "why": "Turn-in of 3 Darkspear Islands Marks of Honor, rewards Honor Points",
+  "read": "Darkspear Islands Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "98893": {
+  "name": "Conflict at Darkspear Islands",
+  "why": "Asks for Darkspear Islands Marks of Honor from the battleground",
+  "read": "Bring 3 Darkspear Islands Marks of Honor to a Horde Warbringer outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "98894": {
+  "name": "Conflict at Darkspear Islands",
+  "why": "Turn-in of 3 Darkspear Islands Marks of Honor, rewards Honor Points",
+  "read": "Darkspear Islands Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "98895": {
+  "name": "Darkspear Islands Clash",
+  "why": "Asks for Darkspear Islands Marks of Honor from the battleground",
+  "read": "Bring 3 Darkspear Islands Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "98896": {
+  "name": "Darkspear Islands Clash",
+  "why": "Turn-in of 3 Darkspear Islands Marks of Honor, rewards Honor Points",
+  "read": "Darkspear Islands Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "98897": {
+  "name": "Darkspear Islands Clash",
+  "why": "Asks for Darkspear Islands Marks of Honor (battleground item)",
+  "read": "Bring 3 Darkspear Islands Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "98898": {
+  "name": "Darkspear Islands Clash",
+  "why": "Asks for Darkspear Islands Marks of Honor (battleground item)",
+  "read": "Darkspear Islands Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "98899": {
+  "name": "Darkspear Islands Clash",
+  "why": "Asks for Darkspear Islands Marks of Honor (battleground item)",
+  "read": "Bring 3 Darkspear Islands Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "98900": {
+  "name": "Darkspear Islands Clash",
+  "why": "Asks for Darkspear Islands Marks of Honor (battleground item)",
+  "read": "Darkspear Islands Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "98901": {
+  "name": "Darkspear Islands Clash",
+  "why": "Asks for Darkspear Islands Marks of Honor (battleground item)",
+  "read": "Bring 3 Darkspear Islands Marks of Honor to an Alliance Brigadier General outside the battlegrounds.",
+  "by": "both readings"
+ },
+ "98902": {
+  "name": "Darkspear Islands Clash",
+  "why": "Asks for Darkspear Islands Marks of Honor (battleground item)",
+  "read": "Darkspear Islands Mark of Honor (3)",
+  "by": "both readings"
+ },
+ "98903": {
+  "name": "The Battle for Darkspear Islands!",
+  "why": "Requires winning a Darkspear Islands battleground",
+  "read": "Win a Darkspear Islands battleground and return back to Brelinda McFarry at Northwatch Hold.",
+  "by": "both readings"
+ },
+ "98904": {
+  "name": "The Battle for Darkspear Islands!",
+  "why": "Requires winning a Darkspear Islands battleground",
+  "read": "Win a Darkspear Islands battleground and return back to Brelinda McFarry at Northwatch Hold.",
+  "by": "both readings"
+ },
+ "98905": {
+  "name": "The Battle for Darkspear Islands!",
+  "why": "Requires winning a Darkspear Islands battleground",
+  "read": "Win a Darkspear Islands battleground and return back to Brelinda McFarry at Northwatch Hold.",
+  "by": "both readings"
+ },
+ "98906": {
+  "name": "The Battle for Darkspear Islands!",
+  "why": "Requires winning a Darkspear Islands battleground",
+  "read": "Win a Darkspear Islands battleground and return back to Nizook Boof at The Merchant Coast.",
+  "by": "both readings"
+ },
+ "98907": {
+  "name": "The Battle for Darkspear Islands!",
+  "why": "Requires winning a Darkspear Islands battleground",
+  "read": "Win a Darkspear Islands battleground and return back to Nizook Boof at The Merchant Coast.",
+  "by": "both readings"
+ },
+ "98908": {
+  "name": "The Battle for Darkspear Islands!",
+  "why": "Requires winning a Darkspear Islands battleground",
+  "read": "Win a Darkspear Islands battleground and return back to Nizook Boof at The Merchant Coast.",
+  "by": "both readings"
+ },
+ "98910": {
+  "name": "Darkspear's Basic Care Package",
+  "why": "Battleground care-package quest, needs Darkspear Raiders Friendly standing",
+  "read": "You be finding rations and bandages in this package here that will serve you well in the Darkspear Islands.",
+  "by": "both readings"
+ },
+ "98911": {
+  "name": "Darkspear's Standard Care Package",
+  "why": "Battleground care-package quest, needs Darkspear Raiders Friendly standing",
+  "read": "Darkspear Raiders (Friendly)",
+  "by": "both readings"
+ },
+ "98912": {
+  "name": "Darkspear's Advanced Care Package",
+  "why": "Battleground care-package quest, needs Darkspear Raiders Friendly standing",
+  "read": "You be finding rations and bandages in this package here that will serve you well in the Darkspear Islands.",
+  "by": "both readings"
+ },
+ "98913": {
+  "name": "Theramore Basic Care Package",
+  "why": "Battleground care-package quest, needs Theramore Expeditionary Force Friendly standing",
+  "read": "Theramore Expeditionary Force (Friendly)",
+  "by": "both readings"
+ },
+ "98914": {
+  "name": "Theramore Standard Care Package",
+  "why": "Battleground care-package quest, needs Theramore Expeditionary Force Friendly standing",
+  "read": "Theramore Expeditionary Force (Friendly)",
+  "by": "both readings"
+ },
+ "98915": {
+  "name": "Theramore Advanced Care Package",
+  "why": "Battleground care-package quest, needs Theramore Expeditionary Force Friendly standing",
+  "read": "Theramore Expeditionary Force (Friendly)",
+  "by": "both readings"
+ },
+ "98919": {
+  "name": "Conquering the Island",
+  "why": "Requires winning Darkspear Islands battleground while holding three bases",
+  "read": "Win in Darkspear Islands while holding at least three bases at the same time, then return to Nizook Boof at The Merchant Coast.",
+  "by": "both readings"
+ }
+}
