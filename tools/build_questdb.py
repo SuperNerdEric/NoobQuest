@@ -490,15 +490,8 @@ for iid, it in qdb.I.items():
 
 EVENT_RE = re.compile(r'Flickering Flames|Needs Your Help|Honoring a Hero|Festival|Midsummer|Hallow|Winter Veil|Winter.s Presents|Great-father Winter|Greatfather Winter|Lunar|Love is|Brewfest|Noblegarden|Children|Darkmoon|Arena Master|Scouring the Desert', re.I)
 
-# PvP: never routed. A quest whose QuestieDB zone is a battleground, or whose objectives ask for marks of honor, a
-# battleground or honorable kills (Concerted Efforts / For Great Honor are filed under the capital cities)
-PVP_ZONES = {'Alterac Valley', 'Warsong Gulch', 'Arathi Basin', 'Darkspear Islands'}
-PVP_RE = re.compile(r'Marks? of Honor|battlegrounds?|honorable kills?|Alterac Valley|Warsong Gulch|Arathi Basin', re.I)
-
-
-def is_pvp(q, objs, txt):
-    zone = zname(q['zoneOrSort']) if (q.get('zoneOrSort') or 0) > 0 else None
-    return zone in PVP_ZONES or bool(PVP_RE.search(' '.join([o.get('name') or '' for o in objs] + [txt])))
+# PvP: never routed. Which quests are PvP was read by hand from every quest's Wowhead page (notes/pvp_quests/README.md)
+PVP = {k for k in json.load(open(os.path.join(ROOT, 'data', 'pvp_quests.json'), encoding='utf-8')) if not k.startswith('_')}
 
 
 def giver(lst):
@@ -1083,7 +1076,7 @@ def build(fac):
             'dungeon': qdb.is_dungeon_quest(q),
             'escort': bool(ESCORT_RE.search(txt)),
             'timed': bool(re.search(r'time limit|within \d+ minutes|before time', txt, re.I)),
-            'pvp': is_pvp(q, objs, txt),
+            'pvp': str(qid) in PVP,   # hand-read (data/pvp_quests.json)
             'event': bool(EVENT_RE.search(q.get('name') or '')) or (lvl or 0) >= 60 and (q.get('requiredLevel') or 0) <= 1,
             'itemStarted': bool(starters) and all(s['kind'] == 'item' or s.get('name') == 'Flesh Eater' for s in starters),
             # an objective we cannot place (no spawn, vendor or object location; crafted items) -> the router cannot do it.
