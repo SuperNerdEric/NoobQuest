@@ -80,8 +80,9 @@ end
 -- turn-in takes them away. So the stack is shared out: the quests in the log that want the item take their counts
 -- from it in turn-in order (the guide's steps, then quest id), and a quest's objective is done only once the bags hold
 -- its own count on top of what the quests before it take. ObjItem: the item and count of a quest's item objective by
--- its objective name (F.ITEMS role 1). ItemSharers: {{questID, count}, ...} of the quests in the log (and quest id,
--- in the log or not) wanting the item, in turn-in order; nil when id is the only one.
+-- its objective name (F.ITEMS role 1). ItemSharers: {{questID, count}, ...} of the quests wanting the item - in the
+-- log, with a buy step of it in the guide (bought before the accept), and quest id itself - in turn-in order; nil when
+-- id is the only one.
 function R.ObjItem(q, name)
 	if type(q[F.ITEMS]) ~= "table" or not name or name == "" then return nil end
 	name = name:lower()
@@ -105,9 +106,23 @@ function R.ItemSharers(id, item, n)
 		local c = q and itemCount(q, item)
 		if c then list[#list + 1] = { qid, c } end
 	end
+	local steps = NQ.Guide and NQ.Guide.steps or {}
+	-- quests not in the log yet with a buy step for the item (the route may buy before the accept): the stack bought
+	-- for one is not the other's too. (Not the simulator's: its bags credit each buy apart, R.SHARED_DROPS)
+	if R.SHARED_DROPS then
+		local seen = {}
+		for _, e in ipairs(list) do seen[e[1]] = true end
+		for _, s in ipairs(steps) do
+			local qid = s[2]
+			if s[1] == NQ.STEP.BUY and s[12] == item and not seen[qid] and not st.log[qid]
+				and not (st.completed and st.completed[qid]) and not (NQ.char and NQ.char.skipped and NQ.char.skipped[qid]) then
+				seen[qid] = true
+				list[#list + 1] = { qid, s[13] or 1 }
+			end
+		end
+	end
 	if #list < 2 then return nil end
 	local turnAt = {}   -- the guide's turn-in order; quests without a turn-in step after, by quest id
-	local steps = NQ.Guide and NQ.Guide.steps or {}
 	for i, s in ipairs(steps) do
 		if s[1] == NQ.STEP.TURNIN and not turnAt[s[2]] then turnAt[s[2]] = i end
 	end

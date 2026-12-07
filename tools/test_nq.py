@@ -1838,6 +1838,36 @@ return #fails == 0 and ("ok | " .. d) or table.concat(fails, "; ")
 print('shared quest items:', _shared)
 if not _shared.startswith('ok'): sys.exit(1)
 
+# two quests that each buy the same item before their accepts (Mageweave Cloth off the Auction House): the stack bought
+# for one must not finish the other's buy step too
+_sharedBuy = L.execute('''
+local R, NQ, STEP, G = NoobQuest.Router, NoobQuest, NoobQuest.STEP, NoobQuest.Guide
+local fails = {}
+local a, b, item = nil, nil, 4338   -- any two quests of this faction not done (the buy steps alone make them share)
+for qid in pairs(NQ.Q) do
+  if not NQ.state.completed[qid] then if not a then a = qid elseif not b and qid ~= a then b = qid end end
+end
+if a > b then a, b = b, a end
+local was = { G.steps, P.log[a], P.log[b] }
+P.log[a], P.log[b] = nil, nil; NQ.RefreshLog()
+local buyA = { STEP.BUY, a, 1, 50, 50, 1, 0, 0, 0, "", 0, item, 10, "Mageweave Cloth" }
+local buyB = { STEP.BUY, b, 1, 50, 50, 1, 0, 0, 0, "", 0, item, 10, "Mageweave Cloth" }
+G.steps = { buyA, buyB, { STEP.TURNIN, a, 1, 50, 50, 1, 0, 0, 0, "", 0 }, { STEP.TURNIN, b, 1, 50, 50, 1, 0, 0, 0, "", 0 } }
+HAVE[item] = 10
+if not G.Satisfied(buyA) then fails[#fails+1] = "first buy not done on 10" end
+if G.Satisfied(buyB) then fails[#fails+1] = "second buy done on the first's 10" end
+local d = G.Plain(G.Describe(buyA))
+if not d:find("20 x", 1, true) then fails[#fails+1] = "step text: " .. d end
+HAVE[item] = 20
+if not G.Satisfied(buyB) then fails[#fails+1] = "second buy not done on 20" end
+HAVE[item] = nil
+P.log[a], P.log[b] = was[2], was[3]; NQ.RefreshLog()
+G.steps = was[1]
+return #fails == 0 and ("ok | " .. d) or table.concat(fails, "; ")
+''')
+print('shared buys:', _sharedBuy)
+if not _sharedBuy.startswith('ok'): sys.exit(1)
+
 # the arrow's objective icon: every step of the guide route (and the live plan) gets one, and every objective step's comes from the
 # catalog (data/objective_icons.json), not the fallback for quests it does not know
 _icons = L.execute('''
