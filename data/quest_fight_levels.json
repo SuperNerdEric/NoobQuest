@@ -82,6 +82,15 @@
   "mobs": "Spitelash naga 49",
   "why": "defend the crew from naga waves (Wowhead comments: level 49 naga)"
  },
+ "3528": {
+  "levels": [
+   49,
+   50
+  ],
+  "elite": true,
+  "mobs": "Avatar of Hakkar 49-50",
+  "why": "the Filled Egg of Hakkar needs the Essence of Hakkar from the Avatar of Hakkar, the Sunken Temple boss you summon; QuestieDB lists only its level 1 friendly stand-in, the Shade of Hakkar (Wowhead Forever quest 3528, data/npcs.json 8443)"
+ },
  "4021": {
   "levels": [
    15,
