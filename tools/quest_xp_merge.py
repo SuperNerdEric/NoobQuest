@@ -180,7 +180,7 @@ def routable(u):
     """the addon's quest table kept it before (tools/build_nq.py quest_rows; dungeon quests count, as the dungeon
     guides use them)"""
     fl = u['flags']
-    return not (fl.get('event') or fl.get('profession') or fl.get('repeatable') or fl.get('removed'))
+    return not (fl.get('event') or fl.get('profession') or fl.get('repeatable') or fl.get('removed') or fl.get('pvp'))
 
 
 def show_level(r):

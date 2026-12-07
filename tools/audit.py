@@ -26,7 +26,7 @@ for f in glob.glob(os.path.join(qdb.ROOT, 'guides', 'src', '*.txt')):
 def window(q):
     """(minLevel, maxLevel) at which the quest satisfies the rules, or None + reason."""
     fl = q['flags']
-    if fl['dungeon'] or fl['event'] or fl['classQuest'] or fl['profession'] or fl['repeatable']: return None, 'excluded type'
+    if fl['dungeon'] or fl['event'] or fl.get('pvp') or fl['classQuest'] or fl['profession'] or fl['repeatable']: return None, 'excluded type'
     if fl['eliteTarget']: return None, 'elite target'
     if not q['xp']['base']: return None, 'no xp data'
     if fl['itemStarted']: return None, 'item-started'

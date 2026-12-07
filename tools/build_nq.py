@@ -210,7 +210,7 @@ def quest_rows(fac):
         fl = q['flags']
         did = q.get('dungeon') if str(q.get('dungeon')) in DUNGEONS else None
         near = q.get('nearDungeon') or 0
-        if (fl['dungeon'] and not did) or fl['event'] or fl['profession'] or fl['repeatable'] or fl.get('removed'): continue
+        if (fl['dungeon'] and not did) or fl['event'] or fl['profession'] or fl['repeatable'] or fl.get('removed') or fl.get('pvp'): continue
         ent = pt(DUNGEONS[str(did)]['entrances'][0]) if did else None
         s = ent if did and q.get('startInDungeon') else next((pt(sp) for g in q['start'] for sp in (g.get('spawns') or [])), None)
         e = ent if did and q.get('endInDungeon') else next((pt(sp) for g in q['end'] for sp in (g.get('spawns') or [])), None)
@@ -418,7 +418,7 @@ def write_chains(fh, fac, T):
     (all or any) or Questie's nextQuestInChain, kept or not (no-XP steps the router drops still belong to the chain).
     C[id] = {name, questLevel, raceMask, classMask, {quests it needs first}}; the window walks this graph both ways
     and keeps the quests the player's race and class can take. Removed, event and repeatable quests are left out."""
-    def ok(q): return q and not any(q['flags'].get(k) for k in ('removed', 'event', 'repeatable'))
+    def ok(q): return q and not any(q['flags'].get(k) for k in ('removed', 'event', 'repeatable', 'pvp'))
     pre = {}
     for k, q in T.items():
         if not ok(q): continue
