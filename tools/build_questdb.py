@@ -839,6 +839,27 @@ def fight_mobs(o):
     return [low] + [m for m in local if m is not low and m.get('hostile') is not False]
 
 
+def placeholder(m, qlvl):
+    """a level 1 objective NPC that is no fight: a credit marker, a doodad, a spirit you capture, a boss's friendly
+    stand-in (Screecher Spirit 3520, Shade of Hakkar 3528, Andorhal Tower One 5097), in a quest of level 8 and up
+    (below that a level 1 monster can be the real one). Taken as the fight, its level 1 made the quest grey at once and
+    the router dropped it"""
+    return (m.get('maxLevel') or 0) <= 1 and (qlvl or 0) >= 8
+
+
+def extra_fight_mobs(q, qlvl):
+    """the monsters the quest's extra objectives name (QuestieDB extraObjectives: [icon, text, ..., [["monster", id]]])"""
+    out = []
+    for eo in q.get('extraObjectives') or []:
+        for ref in (eo[4] if len(eo) > 4 and isinstance(eo[4], list) else []):
+            if not (isinstance(ref, list) and len(ref) == 2 and ref[0] == 'monster'): continue
+            n = qdb.N.get(str(ref[1])) or {}
+            m = {'id': ref[1], 'name': n.get('name'), 'minLevel': n.get('minLevel'), 'maxLevel': n.get('maxLevel'),
+                 'rank': qdb.RANK.get(n.get('rank') or 0, 'normal')}
+            if m['maxLevel'] and m['maxLevel'] < 99 and not placeholder(m, qlvl): out.append(m)
+    return out
+
+
 DUNGEON_NAMES = re.compile(r"Ragefire|Deadmines|Wailing Caverns|Shadowfang|Blackfathom|Stockade|Gnomeregan|Razorfen|Scarlet Monastery|"
                            r"Uldaman|Zul'Farrak|Maraudon|Atal'Hakkar|Sunken Temple|Blackrock (Depths|Spire)|Dire Maul|Scholomance|"
                            r"Stratholme|Molten Core|Blackwing|Zul'Gurub|Ahn'Qiraj|Onyxia|Naxxramas", re.I)
@@ -985,11 +1006,16 @@ def build(fac):
         xp, src = hx.get('xp') or 0, hx.get('by')
         objs, targets, pts = objectives(q, fac, qid)
         txt = ' '.join(q.get('objectivesText') or [])
-        fight = [m for o in objs for m in fight_mobs(o) + o.get('dangerMobs', []) if m.get('maxLevel')]
+        fight = [m for o in objs for m in fight_mobs(o) + o.get('dangerMobs', []) if m.get('maxLevel') and not placeholder(m, lvl)]
         # the low end stays every target's lowest level (the quest stays worth doing while any of them is), only the
         # top follows fight_mobs
         fight_lo = min([m['minLevel'] for o in objs for m in o.get('mobs', []) + o.get('dangerMobs', [])
-                        if m.get('maxLevel') and m.get('minLevel')] or [None], key=lambda v: 999 if v is None else v)
+                        if m.get('maxLevel') and m.get('minLevel') and not placeholder(m, lvl)] or [None],
+                       key=lambda v: 999 if v is None else v)
+        if not fight and any(placeholder(m, lvl) for o in objs for m in o.get('mobs', [])):
+            # the credit NPC was a placeholder: the monsters you really kill are in the quest's extra objectives
+            # (Screecher Spirits 3520: slay Vale Screechers, then use the bramble on their corpses)
+            fight = extra_fight_mobs(q, lvl)
         guards = near_hostiles(pts, fac, targets)
         starters = giver(q.get('startedBy'))
         # the spots you must reach besides the objectives: object givers / turn-ins (a strongbox in a cave, a book in an
