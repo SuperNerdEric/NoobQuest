@@ -1108,7 +1108,7 @@ local function kinds()
 end
 local fails = {}
 local a = kinds()
-if a ~= "obj,obj,accept,turnin" then fails[#fails + 1] = "no key: " .. a end
+if a ~= "obj,obj,obj,accept,turnin" then fails[#fails + 1] = "no key: " .. a end
 HAVE[12739] = 1
 local b = kinds()
 HAVE[12739] = nil

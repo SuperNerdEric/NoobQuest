@@ -673,6 +673,9 @@ def write_notes():
             if n.get('viaLeash'): out[qid]['viaLeash'] = int(n['viaLeash'])
             # acceptLast: the giver offers the quest only once its objectives are done (Locked Away's cabinet opens with
             # its key in the bags): the router puts its accept after them, the guide keeps them due before the pickup
+            # doneQuest: a step done once that quest is turned in (Mrs. Dalson's Diary read before the key hunt)
+            dq = {k + 1: int(st['doneQuest']) for k, st in enumerate(n.get('steps') or []) if st.get('doneQuest')}
+            if dq: out[qid]['doneQuest'] = dq
             if n.get('acceptLast'):
                 assert n.get('steps'), ('acceptLast needs sub-steps that tell from the bags when they are done', key)
                 out[qid]['acceptLast'] = True

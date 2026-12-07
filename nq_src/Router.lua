@@ -468,6 +468,8 @@ local function placed(p) local w = W(p); return w and w[1] and w[1] >= 0 end   -
 -- a note step is done once its item is in the bags, its client objective is finished, or it was seen done before
 function R.NoteStepDone(id, k, st)
 	if NQ.char.noteDone[id .. ":" .. k] then return true end
+	local dq = NQ.Notes[id] and NQ.Notes[id].doneQuest and NQ.Notes[id].doneQuest[k]   -- that quest turned in
+	if dq and NQ.state and NQ.state.completed and NQ.state.completed[dq] then return true end
 	if st[10] ~= "" and NQ.ObjProgress(id, st[10]) then return true end
 	if st[9] > 0 and NQ.HaveItem(st[9], 1) then NQ.char.noteDone[id .. ":" .. k] = true; return true end
 	-- a quest with no objectives of its own has nothing else to tell its sub-steps are done: reaching the spot does
