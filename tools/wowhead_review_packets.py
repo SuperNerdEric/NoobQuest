@@ -79,7 +79,7 @@ def main():
     dun = json.load(open(os.path.join(ROOT, 'data', 'dungeons.json')))
     def routed(q):   # the quests tools/build_nq.py puts in the addon (the router never offers the rest)
         fl = q['flags']
-        return not ((fl['dungeon'] and str(q.get('dungeon')) not in dun) or fl['event'] or fl['profession']
+        return not ((fl['dungeon'] and str(q.get('dungeon')) not in dun) or fl['event'] or fl.get('pvp') or fl['profession']
                     or fl['repeatable'] or fl.get('removed') or not q['xp']['base'])
     ids = [k for k in db if routed(db[k]) and os.path.exists(os.path.join(ROOT, 'wowhead', 'quests', f'{k}.txt'))]
     ids.sort(key=lambda k: (str(db[k].get('zone') or 'zzz'), int(k)))
