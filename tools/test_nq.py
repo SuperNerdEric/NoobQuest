@@ -1091,6 +1091,37 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('objective after the dungeon run:', _afterRun)
 if not _afterRun.startswith('ok'): sys.exit(1)
 
+# Locked Away (5060): the Locked Cabinet offers the quest only with the Dalson Cabinet Key in the bags (note acceptLast):
+# the key's sub-steps come first, then the accept and the turn-in; with the key in hand only those two are left
+_acceptLast = L.execute('''
+local NQ = NoobQuest
+local R, F = NQ.Router, NQ.F
+local id = 5060
+local q = NQ.Q[id]
+if not q then return "ok (not this faction)" end
+if not R.AcceptLast(id) then return "no acceptLast note" end
+local function kinds()
+	NQ.char.noteDone = {}
+	local out = {}
+	for _, st in ipairs(R.QuestStops(id, q, false, false, R.W(q[F.S]))) do out[#out + 1] = st[1] end
+	return table.concat(out, ",")
+end
+local fails = {}
+local a = kinds()
+if a ~= "obj,obj,accept,turnin" then fails[#fails + 1] = "no key: " .. a end
+HAVE[12739] = 1
+local b = kinds()
+HAVE[12739] = nil
+NQ.char.noteDone = {}
+if b ~= "accept,turnin" then fails[#fails + 1] = "key in the bags: " .. b end
+if not (R.StopRank({ "accept", id }) > R.StopRank({ "obj", id }) and R.StopRank({ "accept", id }) < R.StopRank({ "turnin", id })) then
+	fails[#fails + 1] = "accept not ranked between the objectives and the turn-in"
+end
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('accept after the objectives (Locked Away):', _acceptLast)
+if not _acceptLast.startswith('ok'): sys.exit(1)
+
 # The Pariah's Instructions: the Nameless Prophet's amulet first, then the three Khans in the outer caves, all before
 # the Maraudon run; the run step says the other two Khans are inside
 _pariah = L.execute('''

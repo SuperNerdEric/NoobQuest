@@ -484,6 +484,18 @@ end
 R.NOTE_ARRIVE = 15   -- yards from a sub-step's spot that count as reaching it
 -- a quest the client lists with no objectives: complete the moment it is accepted (The Hidden Key 328), so "complete"
 -- says nothing about its hand-written sub-steps (Data/Notes.lua): they stay due until reached or turned in
+-- a quest the giver offers only once its objectives are done (note acceptLast: the Locked Cabinet of Locked Away opens
+-- with its key in the bags): its sub-steps come first, then the accept and the turn-in at the same spot
+function R.AcceptLast(id)
+	local n = NQ.Notes[id]
+	return n ~= nil and n.acceptLast == true
+end
+-- a stop's place in its quest's order: accept 0, objectives and buys 1, turn-in 2 (an acceptLast accept: 1.5)
+local STOP_RANK = { accept = 0, obj = 1, buy = 1, turnin = 2 }
+function R.StopRank(st)
+	if st[1] == "accept" and R.AcceptLast(st[2]) then return 1.5 end
+	return STOP_RANK[st[1]]
+end
 function R.NoObjectives(id)
 	local q = NQ.Q[id]
 	return q ~= nil and NQ.Notes[id] ~= nil and #(q[F.OBJ] or {}) == 0
@@ -1091,6 +1103,9 @@ local function questStops(id, q, inLog, logDone, pos)
 		s[1] = { "accept", id, tp, work }
 	end
 	if not logDone or R.NoObjectives(id) then objStops(id, q, W(q[F.S]), s) end   -- (its sub-steps: until reached)
+	if s[1] and s[1][1] == "accept" and R.AcceptLast(id) then   -- offered once the objectives are done: accept after them
+		table.insert(s, table.remove(s, 1))
+	end
 	-- objectives done with an item from the run go after it (insertQuest), until the run is done
 	local aft = did and NQ.Notes[id] and NQ.Notes[id].afterRun
 	if aft and not R.RunDone(id) then
@@ -1288,11 +1303,10 @@ end
 
 -- order check: accept before obj before turnin for every quest; a buy anywhere before the turn-in (R.X.ahLate: after
 -- the accept, as an objective)
-local RANK = { accept = 0, obj = 1, buy = 1, turnin = 2 }
 local function orderOk(r)
 	local seen, noteAt = {}, {}
 	for _, st in ipairs(r) do
-		local rk = RANK[st[1]] or -1
+		local rk = R.StopRank(st) or -1
 		if st[1] == "buy" and not R.X.ahLate then
 			if (seen[st[2]] or -1) >= 2 then return false end
 			rk = -1
@@ -2248,7 +2262,6 @@ function R.PlanWindow(state, rules, region, opts)
 		-- their level or above their window, stops out of order - until all that is left fits; then the greedy loop
 		-- below fills the gaps and extends it
 		route = R.Reglue(opts.seed, state.log)
-		local RANKS = { accept = 0, obj = 1, buy = 1, turnin = 2 }
 		R.seedDropped, R.seedWhy, R.seedEx = 0, {}, {}
 		local function drop(bad, id, why)
 			if not bad[id] then bad[id] = why end
@@ -2265,7 +2278,7 @@ function R.PlanWindow(state, rules, region, opts)
 				elseif st[1] ~= "dungeon" then
 					if not first[id] then first[id] = i end
 					if st[1] == "accept" then acc[id] = i end
-					local rk = RANKS[st[1]] or 1
+					local rk = R.StopRank(st) or 1
 					if rk < (rank[id] or -1) then drop(bad, id, "order"); any = true end
 					rank[id] = max(rank[id] or -1, rk)
 				end

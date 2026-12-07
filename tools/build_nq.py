@@ -671,6 +671,11 @@ def write_notes():
             if vias['accept']: out[qid]['viaAccept'] = vias['accept']
             if vias['turnin']: out[qid]['viaTurnin'] = vias['turnin']
             if n.get('viaLeash'): out[qid]['viaLeash'] = int(n['viaLeash'])
+            # acceptLast: the giver offers the quest only once its objectives are done (Locked Away's cabinet opens with
+            # its key in the bags): the router puts its accept after them, the guide keeps them due before the pickup
+            if n.get('acceptLast'):
+                assert n.get('steps'), ('acceptLast needs sub-steps that tell from the bags when they are done', key)
+                out[qid]['acceptLast'] = True
             if n.get('run'):   # dungeon quests: what to do for it inside, shown on the run step after its name
                 assert len(n['run'].split()) <= 12, ('run text must stay at 12 words or fewer', key)
                 out[qid]['run'] = n['run']

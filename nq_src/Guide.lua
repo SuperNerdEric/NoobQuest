@@ -288,7 +288,9 @@ local function satisfied(s)
 	local st, t, id = NQ.state, s[1], s[2]
 	if t == STEP.ACCEPT then return st.completed[id] or st.log[id] or NQ.char.skipped[id] end
 	if t == STEP.OBJ then
-		if st.completed[id] or NQ.char.skipped[id] or not st.log[id] then return true end
+		if st.completed[id] or NQ.char.skipped[id] then return true end
+		-- not in the log: abandoned, except a quest picked up only once its objectives are done (its sub-steps say)
+		if not st.log[id] and not NQ.Router.AcceptLast(id) then return true end
 		-- complete in the log: done, except a sub-step of a quest with no objectives (complete on accept: The Hidden Key)
 		if st.logDone[id] and not (s[16] and NQ.Router.NoObjectives(id)) then return true end
 		if type(s[17]) == "table" then return NQ.Rep(s[17][1]) >= s[17][2] end   -- reputation reached
@@ -792,7 +794,9 @@ function G.Refresh()
 		-- which satisfied() takes as abandoned: its objective and cave steps stay while its accept is still ahead
 		-- (dropping them left only "Accept" and "Turn in", and accepting never brought the kills back)
 		local pending, keep = {}, {}
-		for _, s in ipairs(G.steps) do if s[1] == STEP.ACCEPT and not satisfied(s) then pending[s[2]] = true end end
+		for _, s in ipairs(G.steps) do
+			if s[1] == STEP.ACCEPT and not satisfied(s) and not NQ.Router.AcceptLast(s[2]) then pending[s[2]] = true end
+		end
 		for _, s in ipairs(G.steps) do
 			local t = s[1]
 			if not satisfied(s) or (pending[s[2]] and (t == STEP.OBJ or t == STEP.GO)) then
