@@ -221,7 +221,9 @@ function R.Window(q, r)
 			fl, fh = NQ.W.dungeons[did][2], NQ.W.dungeons[did][3]
 		end
 		local runLo = max(fh - R.DUNGEON_ABOVE, q[F.RL] or 1)
-		local hi = fl + r.below
+		-- too low: the quest's own level or its monsters', whichever is higher, is r.below under us (the game greys a
+		-- quest by its level; a level 1 credit NPC or stand-in never makes a level 53 quest look grey)
+		local hi = max(fl, (q[F.QL] or 0) > 0 and q[F.QL] or fl) + r.below
 		if runLo > hi then return nil end
 		return max(q[F.RL] or 1, runLo - R.DUNGEON_EARLY), hi, fl, runLo
 	end
@@ -247,7 +249,8 @@ function R.Window(q, r)
 	-- the player's top monster level is a hard wall: no rung, fallback or extension raises it
 	local lo = q[F.RL] or 1
 	if fh > 0 then lo = max(lo, fh - min(r.above, NQ.db.above or 0)) end
-	local hi = fl and (fl + r.below) or 60
+	-- too low: by the quest's own level or its monsters', whichever is higher (as in the dungeon case above)
+	local hi = fl and (max(fl, (q[F.QL] or 0) > 0 and q[F.QL] or fl) + r.below) or 60
 	if (q[F.RMAX] or 0) > 0 then hi = min(hi, q[F.RMAX]) end
 	if lo > hi then return nil end
 	return lo, hi, fl

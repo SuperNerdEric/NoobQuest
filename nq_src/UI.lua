@@ -1094,7 +1094,7 @@ local DANGER = { [0] = "Off", "Light", "Medium", "Strong" }
 local SECTIONS = {
 	{ "Monsters", {
 		-- level ranges: one track, two thumbs, monster level relative to yours (left = further below you)
-		{ "below", "Allowed monster levels", "Quests whose monsters fall outside this range are skipped.", range = {
+		{ "below", "Allowed monster levels", "Quests whose monsters fall outside this range are skipped. A quest stays on offer until it is that many levels below you by its own level or its monsters', whichever is higher.", range = {
 			min = -15, max = 3, lo = { -15, -2 }, hi = { -3, 3 }, keys = { "below", "above" },
 			get = function(db) return -db.below, db.above end,
 			set = function(db, lo, hi) db.below, db.above = -lo, hi end } },
