@@ -1108,7 +1108,8 @@ NQ.db.includeDungeons, NQ.db.prioritizeDungeons = true, false
 NQ.state.log, NQ.state.progress = { [id] = true }, {}
 local state = { pos = NQ.state.pos, level = 50, completed = {}, log = { [id] = true }, logDone = {}, logCount = 1 }
 local notes, run = {}, nil
-for i, st in ipairs(R.PlanWindow(state, R.Ladder()[1]) or {}) do
+-- (only this quest: the test is the order of its steps, not whether the greedy picks Maraudon over other quests)
+for i, st in ipairs(R.PlanWindow(state, R.Ladder()[1], nil, { only = { [id] = true } }) or {}) do
 	if st[2] == id and st.note then notes[#notes + 1] = st.note .. "@" .. i end
 	if st[1] == "dungeon" and st[2] == q[F.DUNGEON] and not run then run = i end
 end
