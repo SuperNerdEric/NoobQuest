@@ -1,5 +1,5 @@
 {
- "_about": "Hand-written sub-steps for quests whose data alone gives vague steps. Each step: text (< 20 words), uiMap, x, y (map %), minutes (work at that spot), haveItem (step done once the bags hold it) and/or objName (done when that client objective is finished). 'replaces' = objective names these steps stand in for. Sources noted per quest. Keys are quest IDs (comma-separated) or a label with 'match': {name, objective} - the notes then attach to every quest (both factions, every variant) with that name and objective. Optional: 'turnin' (text added to the turn-in step), 'accept' (text added to the accept step), 'diesOnPurpose' (completing it means dying: never routed on Hardcore realms; clears the 'unknown objectives' flag the item would otherwise set). Maps without offline bounds (Shen'dralas) are placed in game. Optional per step: target ('A;B' NPC names the clickable verb targets and marks), friendly (true = star instead of skull). Optional 'via': waypoints {text, uiMap, x, y} (a cave entrance far from the spot right above the objective). Each becomes its own 'go' step before the objective: a checkpoint (not quest progress) reached within 15 yards, each after the one before it on that quest's path. Reached waypoints are shared by every quest using the same point and reset once the player is more than 80 yards from every path through them (waypoints, then objective). Both routers travel to the first one and charge the walk through the rest to the objective and back out as work. Optional per step: useItem (item ID; clicking the step's verb uses that item, after targeting 'target' if set). Steps that name the quest's provided item after a use-verb (Use/Throw/Drink/Open/Plant... the Pouch of Tomb Dust) get it automatically; useItem 0 turns that off. Optional per step: 'along' {uses, cooldown (s), awayFrom {uiMap, x, y}, yards, place} - the step is using its item `uses` times, `cooldown` seconds apart, anywhere in that zone at least `yards` from awayFrom (outside a town): the router does it while the route is out there anyway (the step's x, y is the spot used when it is not), and pins a line for it (see 'pin'); needs an item to use and an objName. Optional per step: 'pin' {zone (uiMap), awayFrom {uiMap, x, y, yards}, near {uiMap, x, y, yards}, text, place} - a line pinned on top of the window while the quest is open and the step not done: shown only in that zone / within `near`, greyed ('leave town first') within `awayFrom`, greyed while the step's item is on cooldown; its click uses the step's item or targets its NPC(s); progress n/N from objName; text defaults to the item and place, else the step text. 'along' steps pin by default.",
+ "_about": "Hand-written sub-steps for quests whose data alone gives vague steps. Each step: text (< 20 words), uiMap, x, y (map %), minutes (work at that spot), haveItem (step done once the bags hold it) and/or objName (done when that client objective is finished). 'replaces' = objective names these steps stand in for. Sources noted per quest. Keys are quest IDs (comma-separated) or a label with 'match': {name, objective} - the notes then attach to every quest (both factions, every variant) with that name and objective. Optional: 'turnin' (text added to the turn-in step), 'accept' (text added to the accept step), per step 'doneQuest' (quest id: the step is done once that quest is turned in), 'acceptLast' (the giver offers the quest only once its sub-steps are done, e.g. a key in the bags: the accept goes after them), 'diesOnPurpose' (completing it means dying: never routed on Hardcore realms; clears the 'unknown objectives' flag the item would otherwise set). Maps without offline bounds (Shen'dralas) are placed in game. Optional per step: target ('A;B' NPC names the clickable verb targets and marks), friendly (true = star instead of skull). Optional 'via': waypoints {text, uiMap, x, y} (a cave entrance far from the spot right above the objective). Each becomes its own 'go' step before the objective: a checkpoint (not quest progress) reached within 15 yards, each after the one before it on that quest's path. Reached waypoints are shared by every quest using the same point and reset once the player is more than 80 yards from every path through them (waypoints, then objective). Both routers travel to the first one and charge the walk through the rest to the objective and back out as work. Optional per step: useItem (item ID; clicking the step's verb uses that item, after targeting 'target' if set). Steps that name the quest's provided item after a use-verb (Use/Throw/Drink/Open/Plant... the Pouch of Tomb Dust) get it automatically; useItem 0 turns that off. Optional per step: 'along' {uses, cooldown (s), awayFrom {uiMap, x, y}, yards, place} - the step is using its item `uses` times, `cooldown` seconds apart, anywhere in that zone at least `yards` from awayFrom (outside a town): the router does it while the route is out there anyway (the step's x, y is the spot used when it is not), and pins a line for it (see 'pin'); needs an item to use and an objName. Optional per step: 'pin' {zone (uiMap), awayFrom {uiMap, x, y, yards}, near {uiMap, x, y, yards}, text, place} - a line pinned on top of the window while the quest is open and the step not done: shown only in that zone / within `near`, greyed ('leave town first') within `awayFrom`, greyed while the step's item is on cooldown; its click uses the step's item or targets its NPC(s); progress n/N from objName; text defaults to the item and place, else the step text. 'along' steps pin by default.",
  "3444": {
   "source": "user report 2026-12-04; chest spot from data/objects.json (Marvon's Chest, object 149036)",
   "replaces": [
@@ -18673,9 +18673,39 @@
   "turnin": "Upstairs in the farmhouse"
  },
  "5060": {
-  "replaces": [],
-  "steps": [],
-  "source": "Wowhead review: Wowhead Forever quest 5060 comments (Highone, wraithslayer, Mike21daisu)",
+  "replaces": [
+   "Dalson Cabinet Key"
+  ],
+  "steps": [
+   {
+    "text": "Click Mrs. Dalson's Diary inside the barn and complete it.",
+    "uiMap": 1422,
+    "x": 47.8,
+    "y": 50.7,
+    "minutes": 1.0,
+    "doneQuest": 5058
+   },
+   {
+    "text": "Kill the Wandering Skeleton by the barn for the outhouse key.",
+    "uiMap": 1422,
+    "x": 47.7,
+    "y": 49.9,
+    "minutes": 3.0,
+    "haveItem": 12738,
+    "target": "Wandering Skeleton"
+   },
+   {
+    "text": "Open the outhouse behind the barn, kill Farmer Dalson for his key.",
+    "uiMap": 1422,
+    "x": 48.11,
+    "y": 49.65,
+    "minutes": 1.5,
+    "haveItem": 12739,
+    "target": "Farmer Dalson"
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 5060 comments (Highone, wraithslayer, Mike21daisu); key first: user report 2026-12-07 (the cabinet offers the quest only with the Dalson Cabinet Key in the bags), Wowhead Forever 5058/5059/5060 comments (Mike21daisu: the diary first, then the key from the Wandering Skeleton opens the outhouse, Farmer Dalson comes out and drops the cabinet key); spots from QuestieDB (Wandering Skeleton drop spot, Outhouse object 175925)",
+  "acceptLast": true,
   "accept": "Locked cabinet upstairs in house",
   "turnin": "Locked cabinet upstairs in house"
  },

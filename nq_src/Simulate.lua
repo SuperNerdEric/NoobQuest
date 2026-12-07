@@ -188,7 +188,7 @@ function S.Build(opts)
 			if state.completed[id] or state.log[id] or not (force or R.PrereqsMet(q, state.completed, state.log))
 				or floor(state.level + 1e-9) < (q[F.RL] or 1) then return false end
 		elseif kind == "obj" then
-			if not state.log[id] then return false end
+			if not state.log[id] and not R.AcceptLast(id) then return false end
 		elseif kind == "buy" then   -- (may come before the accept)
 			if state.completed[id] then return false end
 		elseif kind == "turnin" then
@@ -326,8 +326,10 @@ function S.Build(opts)
 			if floor(state.level + 1e-9) < (q[F.RL] or 1) then fs.levelGrindMinutes = fs.levelGrindMinutes + grindTo(q[F.RL]) / 60 end
 			if not R.PrereqsMet(q, state.completed, state.log) then fs.prereq = fs.prereq + 1 end
 			R.planLevel = state.level
-			local s = R.QuestStops(id, q, false, false, state.pos)[1]
-			if s and s[1] == "accept" then walk(s, true) end
+			for _, s in ipairs(R.QuestStops(id, q, false, false, state.pos)) do   -- (acceptLast: after its objectives)
+				if s[1] == "accept" then walk(s, true); break end
+				if s[1] == "obj" or s[1] == "buy" then walk(s) end
+			end
 		end
 		local function turnin(id)
 			local q = NQ.Q[id]
