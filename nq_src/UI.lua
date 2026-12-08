@@ -1108,7 +1108,7 @@ local SECTIONS = {
 		{ "includeElite", "Elite and group quests", "Elite targets, elite packs or bosses near the objectives." },
 		{ "includeDungeons", "Allow dungeon quests", "One run does all of a dungeon's quests. /reload to load the guide route." },
 		{ "prioritizeDungeons", "Prioritize dungeon quests", "Gather most of a dungeon's quests and chains before its run." },
-		{ "prioritizeSpecific", "Prioritize specific dungeons", "Plan every quest of the dungeons you check.",
+		{ "prioritizeSpecific", "Prioritize specific dungeons", "Plan every quest of the dungeons you check, and ONLY those dungeons: no other dungeon is routed. With none checked, all dungeons are prioritized.",
 			parent = "prioritizeDungeons", page = "dungeons", summary = function()
 				local n = 0
 				for did in pairs(NQ.char and NQ.char.mustDungeons or {}) do if NQ.W.dungeons[did] then n = n + 1 end end
@@ -1584,7 +1584,7 @@ end
 PAGES.dungeons = { "Prioritize specific dungeons", function(content, width)
 	local intro = text(content, "GameFontHighlightSmall"); intro:SetPoint("TOPLEFT", 4, -8); intro:SetWidth(width - 8)
 	intro:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	intro:SetText("Checked dungeons get every quest that fits your level planned before their run.")
+	intro:SetText("Only checked dungeons are routed: each gets every quest that fits your level planned before its run. Other dungeons are left out.")
 	local rows = {}
 	local AKA = { [1477] = "Sunken Temple" }   -- common names, shown after the dungeon's own
 	return function()   -- (counts follow quests done since the page last opened)

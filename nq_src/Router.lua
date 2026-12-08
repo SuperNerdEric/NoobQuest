@@ -234,6 +234,8 @@ function R.Usable(q, depth)
 	local fl = q[F.FLAGS]
 	if NQ.db.buyAuction == false and R.NeedsAuction(q) then return false end
 	local dq = R.DungeonOf(q) or R.NearMust(q) or R.MustFeeder(q)
+	-- "Prioritize specific dungeons" with dungeons checked: no other dungeon's quests are planned
+	if dq and R.DungeonOf(q) and R.AnyMust() and not R.IsMust(R.DungeonOf(q)) then return false end
 	if (HasBit(fl, FLAG.dungeon) and not dq) or HasBit(fl, FLAG.event) or HasBit(fl, FLAG.profession) or HasBit(fl, FLAG.repeatable)
 		or (HasBit(fl, FLAG.itemStarted) and not ((q[F.SITEM] or 0) > 0 and NQ.HaveItem(q[F.SITEM], 1))   -- the item is in our bags
 			and not R.DropInside(q))   -- (or it drops in the run of a checked dungeon)
@@ -1807,13 +1809,20 @@ function R.Prioritize() return (R.DungeonsOn() and NQ.db.prioritizeDungeons and 
 -- "Prioritize specific dungeons": the dungeons checked in its list (NQ.char.mustDungeons, per character) are a must.
 -- Each round they are tried before any ordinary pick, with every quest of theirs that fits; no near-zone rule, not
 -- counted among R.PRIORITY_OPEN, up to R.MUST_CULL ordinary quests culled for log room. Their run step names the quests
--- still missing and why (R.mustMissing). Unchecked dungeons keep the plain priority rules.
+-- still missing and why (R.mustMissing). With any dungeon checked, unchecked dungeons' quests are not planned at all
+-- (R.AnyMust, R.Usable); with none checked, every dungeon keeps the plain priority rules.
 function R.MustOn() return (R.DungeonsOn() and NQ.db.prioritizeDungeons and NQ.db.prioritizeSpecific) and true or false end
 -- "I need to do the dungeon right now" (under "Prioritize specific dungeons"): the plan is the checked dungeons' quests
 -- and nothing else (R.PlanNow)
 function R.NowOn() return (R.MustOn() and NQ.db.dungeonNow) and true or false end
 function R.IsMust(did)
 	return R.MustOn() and NQ.char and NQ.char.mustDungeons and NQ.char.mustDungeons[did] and true or false
+end
+-- at least one dungeon is checked: then only the checked dungeons' quests are planned (R.Usable)
+function R.AnyMust()
+	if not (R.MustOn() and NQ.char and NQ.char.mustDungeons) then return false end
+	for did, on in pairs(NQ.char.mustDungeons) do if on and NQ.W.dungeons and NQ.W.dungeons[did] then return true end end
+	return false
 end
 
 -- every quest of a dungeon this character could ever do (faction, race, class; not events, professions, repeatables),
