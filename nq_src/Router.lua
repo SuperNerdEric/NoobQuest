@@ -2354,6 +2354,7 @@ function R.PlanWindow(state, rules, region, opts)
 	local function minRatio(lv)
 		if R.nowPlan then return -huge end   -- (the dungeon right now: every quest of R.NowSet goes in)
 		if R.NearOn() then return max(opts.bar or 0, R.NearBar(lv or L)) end   -- (questing mode "Shortest near me")
+		if X.minVs then return max(opts.bar or 0, X.minVs * R.GrindRate(lv or L)) end   -- experiment: a weak-quest bar
 		return opts.bar or 0
 	end
 	-- the rank a pick competes by (ratio unless an experiment switch says otherwise)

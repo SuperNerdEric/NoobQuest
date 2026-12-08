@@ -93,6 +93,8 @@ VARIANTS = {
     # questing modes (Settings > Planning > Questing mode; the default, Best XP, is base): Zone by zone (Router.lua
     # R.ZoneChain) and Shortest near me (R.NearOrder, at its default 50% of grinding XP)
     'modeZone': {'db': {'questMode': 'zone'}}, 'modeNear': {'db': {'questMode': 'near'}},
+    # splitting Shortest near me: its 50% bar alone (Best XP), its nearest-first order alone (no bar)
+    'bestBar50': {'x': {'minVs': 0.5}}, 'modeNear0': {'db': {'questMode': 'near', 'nearPct': 0}},
 }
 
 
