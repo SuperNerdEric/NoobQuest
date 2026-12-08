@@ -75,6 +75,42 @@ function R.NearMust(q)
 	return n and n > 0 and R.IsMust(n) or false
 end
 
+-- an earlier step of a checked dungeon's chain (Dragonkin Menace and the True Masters before Marshal Windsor,
+-- Overmaster Pyron before Incendius!): group content like the dungeon itself, so its elite monsters do not keep it out
+-- of the plan. {[quest row] = true}, rebuilt when the checked dungeons change
+local feeders, feedersKey
+function R.MustFeeder(q)
+	if not R.MustOn() then return false end
+	local key = ""
+	for did, on in pairs(NQ.char.mustDungeons or {}) do if on then key = key .. did .. "," end end
+	if key ~= feedersKey then
+		feeders, feedersKey = {}, key
+		local seen = {}
+		local function mark(id, depth)
+			if seen[id] or depth > 30 then return end
+			seen[id] = true
+			local fq = NQ.Q[id]
+			if not fq then return end
+			for _, list in ipairs({ fq[F.PREALL] or {}, fq[F.PREANY] or {} }) do
+				for _, p in ipairs(list) do
+					if NQ.Q[p] then feeders[NQ.Q[p]] = true end
+					mark(p, depth + 1)
+				end
+			end
+		end
+		for did, on in pairs(NQ.char.mustDungeons or {}) do
+			if on and NQ.W.dungeons[did] then for _, id in ipairs(R.QuestsOfDungeon(did, true)) do mark(id, 0) end end
+		end
+	end
+	return feeders[q] or false
+end
+
+-- a checked dungeon's quest that starts from an item dropped inside (A Crumpled Up Note): picked up during the run
+function R.DropInside(q)
+	local did = R.DungeonOf(q)
+	return did and q[F.SIN] == 1 and (q[F.SITEM] or 0) > 0 and R.IsMust(did) and not NQ.HaveItem(q[F.SITEM], 1) or false
+end
+
 -- Items several quests ask for (two quests each wanting 8 Chunks of Boar Meat). The client counts the whole stack in
 -- the bags towards every quest wanting it ("Chunk of Boar Meat: 8/8" on both with 8 in the bags), and the first
 -- turn-in takes them away. So the stack is shared out: the quests in the log that want the item take their counts
@@ -197,9 +233,10 @@ end
 function R.Usable(q, depth)
 	local fl = q[F.FLAGS]
 	if NQ.db.buyAuction == false and R.NeedsAuction(q) then return false end
-	local dq = R.DungeonOf(q) or R.NearMust(q)
+	local dq = R.DungeonOf(q) or R.NearMust(q) or R.MustFeeder(q)
 	if (HasBit(fl, FLAG.dungeon) and not dq) or HasBit(fl, FLAG.event) or HasBit(fl, FLAG.profession) or HasBit(fl, FLAG.repeatable)
-		or (HasBit(fl, FLAG.itemStarted) and not ((q[F.SITEM] or 0) > 0 and NQ.HaveItem(q[F.SITEM], 1)))   -- the item is in our bags
+		or (HasBit(fl, FLAG.itemStarted) and not ((q[F.SITEM] or 0) > 0 and NQ.HaveItem(q[F.SITEM], 1))   -- the item is in our bags
+			and not R.DropInside(q))   -- (or it drops in the run of a checked dungeon)
 		or HasBit(fl, FLAG.unknownObjectives)
 		or (HasBit(fl, FLAG.diesOnPurpose) and NQ.IsHardcore())
 		or (HasBit(fl, FLAG.eliteTarget) and not NQ.db.includeElite and not dq) then return false end
@@ -1098,7 +1135,7 @@ end
 local function questStops(id, q, inLog, logDone, pos)
 	local s = {}
 	local did = R.DungeonOf(q)
-	if not inLog and (q[F.SITEM] or 0) > 0 and pos then
+	if not inLog and (q[F.SITEM] or 0) > 0 and pos and not R.DropInside(q) then
 		s[1] = { "accept", id, pos, 5, byItem = q[F.SITEM] }   -- use the item from the bags: no walk to a giver
 	elseif not inLog and not (did and q[F.SIN] == 1) then
 		local tp, work = viaStop(id, q[F.S], 5, "accept")   -- the giver inside a cave: walk in through its waypoints
@@ -1161,6 +1198,80 @@ local function runAt(route, did)
 	for i, st in ipairs(route) do if st[1] == "dungeon" and (did == nil or st[2] == did) then return i end end   -- (nil: any)
 end
 
+-- a checked dungeon gets as many runs as its quests need: a follow-up that opens only after one run's turn-ins (The
+-- Fate of the Kingdom after The Bearer of Bad News) goes in a later run. Other dungeons keep one run.
+local function multiRun(did) return did and R.IsMust(did) end
+
+-- the run indices of each dungeon in route ({did = {i, ...}}), and whether any dungeon has more than one
+local function runsOf(route)
+	local runs, many = {}, false
+	for i, st in ipairs(route) do
+		if st[1] == "dungeon" then
+			local l = runs[st[2]] or {}; runs[st[2]] = l; l[#l + 1] = i
+			if #l > 1 then many = true end
+		end
+	end
+	return runs, many
+end
+
+-- which run of its dungeon serves each dungeon quest of ids ({[questID] = true} or a list): the first run after its
+-- own stops that come before a run (pickup, objectives outside) and after its earlier chain steps (their turn-in, or
+-- the run that serves one done inside: the same run may take both). also: other quests (planned) that may be earlier
+-- chain steps. Returns {[questID] = route index}; nil when no dungeon has more than one run (each quest: its one run).
+function R.RunServes(route, ids, also)
+	local runs, many = runsOf(route)
+	if not many then return nil end
+	local Q = NQ.Q
+	local lastBefore, turnIdx = {}, {}
+	for i, st in ipairs(route) do
+		if st[1] == "turnin" then turnIdx[st[2]] = turnIdx[st[2]] or i
+		elseif st[1] ~= "dungeon" and not st.afterRun then lastBefore[st[2]] = i end
+	end
+	local set = {}
+	for k, v in pairs(ids or {}) do set[type(k) == "number" and v == true and k or v] = true end
+	local out, busy = {}, {}
+	local function serve(id)
+		if out[id] ~= nil then return out[id] or nil end
+		local q = Q[id]
+		local did = q and R.DungeonOf(q)
+		local list = did and runs[did]
+		if not list or busy[id] then return nil end
+		busy[id] = true
+		local lo = lastBefore[id] or 0
+		local function bound(p)   -- the route index p's completion is at (nil: done already / not in the plan)
+			if turnIdx[p] then return turnIdx[p] end
+			if set[p] or (also and also[p]) then
+				local s = serve(p)
+				if s then return s - 1 end   -- (done inside that run: the follow-up may come in the same run)
+			end
+		end
+		for _, p in ipairs(q[F.PREALL] or {}) do local b = bound(p); if b then lo = max(lo, b) end end
+		local py = q[F.PREANY]
+		if py and #py > 0 then
+			local best
+			for _, p in ipairs(py) do local b = bound(p); if b and (not best or b < best) then best = b end end
+			if best then lo = max(lo, best) end
+		end
+		busy[id] = nil
+		local at = list[#list]
+		for _, k in ipairs(list) do if k > lo then at = k; break end end
+		out[id] = at
+		return at
+	end
+	for id in pairs(set) do serve(id) end
+	for id in pairs(also or {}) do if out[id] == nil then serve(id) end end
+	return out
+end
+
+-- the quests the run at route[i] serves (of R.runQuests' list for its dungeon). serveAt: R.RunServes' result
+function R.RunList(route, i, serveAt, runQuests)
+	local all = (runQuests or R.runQuests or {})[route[i][2]] or {}
+	if not serveAt then return all end
+	local out = {}
+	for _, id in ipairs(all) do if (serveAt[id] or i) == i then out[#out + 1] = id end end
+	return out
+end
+
 -- insert a quest. A dungeon quest needs its dungeon's run between its pickup / outside objectives and its turn-in;
 -- the run is shared: the first quest of that dungeon brings it (and its kill XP), the others only add their stops.
 -- Returns route, added seconds, first index, last index, runAdded; nil if it cannot be placed.
@@ -1195,7 +1306,11 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, run
 		local hi
 		if R.nowPlan and R.nowFeeds and R.nowFeeds[id] then
 			hi = runAt(route, nil)
-			if hi and from and from > hi then return nil end
+			if hi and from and from > hi then
+				-- (past the first run: a later run of a checked dungeon may still take its follow-up)
+				hi = nil
+				for i = from, #route do if route[i][1] == "dungeon" then hi = i; break end end
+			end
 		end
 		local r, add, first, last = insertStops(route, stops, pos, from, hi)
 		if r and not inLog and not R.TimedFits(r, id, q, first, last) then return nil end
@@ -1216,7 +1331,9 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, run
 		for i, st in ipairs(r) do if st == anchor then return i end end
 		return #r + 1
 	end
-	if not k and ((runFrom and runFrom > (from or 1)) or R.nowPlan) then   -- a new run, later than the pickups
+	-- a new run, later than the pickups (and, for another run of a checked dungeon, after this quest's earlier chain
+	-- steps: from)
+	local function newRun()
 		local d = NQ.W.dungeons[did]
 		local r1, add1, first, last1 = route, 0, nil, (from or 1) - 1
 		if #before > 0 then
@@ -1235,6 +1352,7 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, run
 		end
 		return r3, add1 + add2 + add3, first or kr, l3, true
 	end
+	if not k and ((runFrom and runFrom > (from or 1)) or R.nowPlan) then return newRun() end
 	if not k then
 		local d = NQ.W.dungeons[did]
 		local all = {}
@@ -1244,28 +1362,38 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, run
 		local r, add, first, last = insertStops(route, all, pos, from)
 		return r, add, first, last, true
 	end
-	-- (A) join the run where it is: pickups before it, turn-ins after it
+	-- (A) join the run where it is: pickups before it, turn-ins after it. A checked dungeon may have several runs: any
+	-- of them that comes after the quest's earlier chain steps (from; one done inside a run may share that run)
 	local bestR, bestAdd, bestFirst, bestLast
-	if not (k < from and #before > 0) then
-		local r, add, first = route, 0, k
-		local ok = true
-		if #before > 0 then
-			r, add, first = insertStops(route, before, pos, from, k)
-			ok = r ~= nil
-		end
-		if ok then
-			local k2 = runAt(r, did)
-			local last = k2
-			if #after > 0 then
-				local r2, add2, _, l2 = insertStops(r, after, pos, k2 + 1)
-				if r2 then r, add, last = r2, add + add2, l2 else ok = false end
+	local multi = multiRun(did)
+	local joinAt = { k }
+	if multi then joinAt = (runsOf(route))[did] end
+	for _, kk in ipairs(joinAt) do
+		local can = not (kk < (from or 1) and #before > 0)
+		if multi and #before == 0 and kk < (from or 1) - 1 then can = false end
+		if can then
+			local r, add, first = route, 0, kk
+			local ok = true
+			if #before > 0 then
+				r, add, first = insertStops(route, before, pos, from, kk)
+				ok = r ~= nil
 			end
-			if ok then bestR, bestAdd, bestFirst, bestLast = r, add, first, last end
+			if ok then
+				local k2 = kk
+				local run = route[kk]
+				for i, st in ipairs(r) do if st == run then k2 = i; break end end
+				local last = k2
+				if #after > 0 then
+					local r2, add2, _, l2 = insertStops(r, after, pos, k2 + 1)
+					if r2 then r, add, last = r2, add + add2, l2 else ok = false end
+				end
+				if ok and (not bestAdd or add < bestAdd) then bestR, bestAdd, bestFirst, bestLast = r, add, first, last end
+			end
 		end
 	end
 	-- (B) move the run later: take it out, insert this quest's pickups, put the run back after them (and after every
-	-- planned pickup for this dungeon, before every planned turn-in for it), then the turn-ins
-	if #before > 0 then
+	-- planned pickup for this dungeon, before every planned turn-in for it), then the turn-ins (one run only)
+	if #before > 0 and #joinAt == 1 then
 		local S = NQ.Travel.Seconds
 		local run = route[k]
 		local prev = k > 1 and route[k - 1][3] or pos
@@ -1299,6 +1427,8 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, run
 			end
 		end
 	end
+	-- (C) a checked dungeon: another run, after this quest's pickups, when it cannot join or move the runs there are
+	if not bestR and multi then return newRun() end
 	if not bestR then return nil end
 	return bestR, max(bestAdd, 0), bestFirst, bestLast, false
 end
@@ -1885,6 +2015,28 @@ function R.MustPick(P)
 	return best
 end
 
+-- a quest the game does not offer because of another quest (its gate, Questie's IsDoable): why, or nil. Ragnar
+-- Thunderbrew is not offered once Hurley Blackbreath (the other way into that chain) is in the log or done.
+local function questTitle(x)
+	local q = NQ.Q[x]
+	return (q and q[F.NAME]) or (C_QuestLog and C_QuestLog.GetTitleForQuestID and C_QuestLog.GetTitleForQuestID(x))
+		or ("quest " .. x)
+end
+local function gateWhy(q, C)
+	local g = gateOf(q)
+	if not g then return nil end
+	for _, x in ipairs(g[1]) do
+		if C.done[x] then return "no longer offered: you did " .. questTitle(x) end
+	end
+	for _, x in ipairs(g[2]) do
+		if C.log[x] then return "not offered while " .. questTitle(x) .. " is in your log" end
+	end
+	if g[3] > 0 and not C.log[g[3]] and not C.planned[g[3]] then
+		return "offered only while " .. questTitle(g[3]) .. " is in your log"
+	end
+	return nil
+end
+
 -- the quests of each checked dungeon with a run in the plan that the plan still leaves out, and why:
 -- R.mustMissing[did] = {{questID, why}, ...} (shown on the run step). C: {route, planned, done, skipped, log, turnAt,
 -- rules}
@@ -1911,6 +2063,7 @@ function R.MustMissing(C)
 					elseif not C.log[id] and (q[F.SITEM] or 0) > 0 and not R.Usable(q) then why = "it starts from an item you don't have yet"
 					elseif not C.log[id] and NQ.db.buyAuction == false and R.NeedsAuction(q) then why = "it needs an Auction House item"
 					elseif not C.log[id] and not R.Usable(q) then why = "it can't be picked up yet"
+					elseif not C.log[id] and gateWhy(q, C) then why = gateWhy(q, C)
 					elseif not C.log[id] and not prereqsPlanned(q, C.done, C.turnAt, C.log) then why = "an earlier quest of its chain can't be fitted"
 					else why = "it doesn't fit the route" end
 					list[#list + 1] = { id, why }
@@ -1959,6 +2112,14 @@ function R.NowSet(state)
 	for did in pairs(NQ.char.mustDungeons or {}) do
 		if NQ.W.dungeons[did] then for _, id in ipairs(R.QuestsOfDungeon(did, true)) do can(id, 0) end end
 	end
+	-- a quest in the log that keeps one of the set from being offered until it is handed in (the breadcrumb Yuka
+	-- Screwspigot before Ribbly Screwspigot): its turn-in goes first
+	local hold = {}
+	for id in pairs(out) do
+		local g = not log[id] and Q[id] and gateOf(Q[id])
+		for _, x in ipairs(g and g[2] or {}) do if log[x] and Q[x] and not skipped[x] then hold[x] = true end end
+	end
+	for x in pairs(hold) do out[x] = true end
 	-- the earlier chain steps of the set's quests (marked once the whole set is known: a step may be in it on its own)
 	for id in pairs(out) do
 		if not log[id] then
@@ -1967,6 +2128,7 @@ function R.NowSet(state)
 			for _, p in ipairs(q[F.PREANY] or {}) do if out[p] then feeds[p] = true end end
 		end
 	end
+	for x in pairs(hold) do feeds[x] = true end
 	return out, feeds
 end
 
@@ -2047,6 +2209,7 @@ function R.PlanWindow(state, rules, region, opts)
 		local lv, used = L, state.logCount or 0
 		maxOcc = used
 		mountAt = huge
+		local serveAt = R.RunServes(route, planned)   -- (several runs of a checked dungeon: which one each quest is in)
 		for i, st in ipairs(route) do
 			levels[i] = lv
 			if mountAt == huge and lv >= NQ.Travel.MOUNT_LEVEL then mountAt = i end
@@ -2054,7 +2217,7 @@ function R.PlanWindow(state, rules, region, opts)
 				lv = NQ.AddXP(lv, NQ.DungeonRunXP(st[2], lv))
 				for pid in pairs(planned) do
 					local pq = Q[pid]
-					if pq[F.EIN] == 1 and R.DungeonOf(pq) == st[2] then
+					if pq[F.EIN] == 1 and R.DungeonOf(pq) == st[2] and (not serveAt or (serveAt[pid] or i) == i) then
 						lv = NQ.AddXP(lv, NQ.QuestXP(floor(lv), pq[F.QL] > 0 and pq[F.QL] or floor(lv), pq[F.XP], db.restBonus))
 						turnAt[pid] = i
 					end
@@ -2361,6 +2524,18 @@ function R.PlanWindow(state, rules, region, opts)
 			if st[1] ~= "dungeon" or alive[st[2]] ~= nil then r2[#r2 + 1] = st; if st[1] == "dungeon" then runs[st[2]] = true end end
 		end
 		route = r2
+		-- several runs of one dungeon: a run no planned quest is in goes too
+		local serveAt = R.RunServes(route, planned)
+		if serveAt then
+			local used = {}
+			for id, i in pairs(serveAt) do if planned[id] then used[i] = true end end
+			local per = runsOf(route)
+			r2 = {}
+			for i, st in ipairs(route) do
+				if st[1] ~= "dungeon" or #per[st[2]] == 1 or used[i] then r2[#r2 + 1] = st end
+			end
+			route = r2
+		end
 		for id in pairs(opts.seedPlanned or {}) do
 			local d = Q[id] and R.DungeonOf(Q[id])
 			if d and runs[d] and not planned[id] and not done[id] then planned[id] = true; nPlanned = nPlanned + 1 end
@@ -2467,6 +2642,8 @@ function R.PlanWindow(state, rules, region, opts)
 			if runLo then   -- a dungeon quest: picked up from its required level, but the run comes in its monsters' window
 				local did = R.DungeonOf(q)
 				local ri = did and runAt(r, did)
+				local sv = ri and R.RunServes(r, { [id] = true }, planned)
+				if sv and sv[id] then ri = sv[id] end
 				if ri then
 					local k = 0   -- (this quest's stops before the run add no XP: the run's level is the route's there)
 					for j = 1, ri - 1 do if r[j][2] == id and r[j][1] ~= "dungeon" then k = k + 1 end end
@@ -2884,7 +3061,10 @@ function R.Play(route, state, runQuests)
 		for _, kk in ipairs(q[F.KILLS] or {}) do k = k + kk[1] * NQ.MobXP(floor(lv), kk[2]) end
 		return k * (state.log[id] and leftShare(id, q, state.logDone[id]) or 1)
 	end
-	for _, st in ipairs(route) do
+	local runIds = {}
+	for _, ids in pairs(runQuests or {}) do for _, id in ipairs(ids) do runIds[id] = true end end
+	local serveAt = R.RunServes(route, runIds)   -- (several runs of one dungeon: which run each quest is in)
+	for i, st in ipairs(route) do
 		tick()
 		local leg = NQ.Travel.SecondsAt(pos, st[3], L)   -- mounted once the projected level reaches 40
 		if bind and t >= hsIn then
@@ -2905,7 +3085,7 @@ function R.Play(route, state, runQuests)
 			if not state.logDone[st[2]] then dxp = dxp + R.PathReal(q, L) end   -- a small share of its walk's kills
 		elseif st[1] == "dungeon" then
 			dxp = NQ.DungeonRunXP(st[2], L)
-			for _, qid in ipairs((runQuests and runQuests[st[2]]) or {}) do
+			for _, qid in ipairs(R.RunList(route, i, serveAt, runQuests)) do
 				local rq = Q[qid]
 				if rq and rq[F.EIN] == 1 then dxp = dxp + NQ.QuestXP(floor(L), rq[F.QL] > 0 and rq[F.QL] or floor(L), rq[F.XP], db.restBonus) end
 			end
@@ -3996,6 +4176,9 @@ local KIND = { accept = NQ.STEP.ACCEPT, obj = NQ.STEP.OBJ, turnin = NQ.STEP.TURN
 function R.ToSteps(route, state, abandonAt)
 	local steps, viaShown = {}, {}
 	local clock = R.Play(route, state, R.runQuests)   -- {seconds, xp, level at the end of the stop}, one per stop
+	local runIds = {}
+	for _, ids in pairs(R.runQuests or {}) do for _, id in ipairs(ids) do runIds[id] = true end end
+	local finServe = R.RunServes(route, runIds)   -- (several runs of one dungeon: the quests each one is for)
 	for i, st in ipairs(route) do
 		tick()
 		for _, a in ipairs(abandonAt and abandonAt[i] or {}) do
@@ -4028,7 +4211,7 @@ function R.ToSteps(route, state, abandonAt)
 		if st.rep then row[17] = st.rep end     -- reputation farm {faction, target, mob, kills}
 		if st[1] == "dungeon" then
 			local d = NQ.W.dungeons[st[2]]
-			row[10], row[11], row[12] = d[1], floor(d[4] / 60), (R.runQuests and R.runQuests[st[2]]) or {}
+			row[10], row[11], row[12] = d[1], floor(d[4] / 60), R.RunList(route, i, finServe)
 			row[25] = R.mustMissing and R.mustMissing[st[2]] or nil   -- checked dungeon: {{questID, why}, ...} left out
 		end
 		if st[1] == "buy" then

@@ -328,7 +328,7 @@ def quest_rows(fac):
                                 near if str(near) in DUNGEONS else 0,   # 35: dungeon it is filed under, done outside
                                 [[f, a] for f, a in q.get('repReward') or [] if f in gating and a] or 0,   # 36: standing gained
                                 ahalt or 0]))   # 37: auction house instead of farming
-    out = chain_links(rows)
+    out = chain_links(rows, {int(k): int(q['breadcrumbFor']) for k, q in T.items() if q.get('breadcrumbFor')})
     for qid, r in out:   # after [38] (chain_links): the monsters on the quest's walk, and the ones it kills
         q = T[str(qid)]
         r.append([list(g) for g in q.get('pathMobs') or []] or 0)   # 39: {{npcId, level, elite, count}} (Router.lua R.Danger)
@@ -336,16 +336,19 @@ def quest_rows(fac):
     return out
 
 
-def chain_links(rows):
+def chain_links(rows, crumbs=None):
     """Quests that give no XP (data/quest_xp.json, read by hand: a step of a chain, a quest for reputation) are worth
     only the chain they open: keep one while a quest that needs it first (prerequisite, all or any) is kept, through
-    other no-XP steps, and drop the rest. Row [38]: the kept quests it opens (nq_src/Router.lua R.Usable), 0 for a
+    other no-XP steps, and drop the rest. A breadcrumb opens the quest it leads to (crumbs: {breadcrumb: target}):
+    Yuka Screwspigot, in the log, keeps Ribbly Screwspigot from being offered until it is handed in. Row [38]: the kept quests it opens (nq_src/Router.lua R.Usable), 0 for a
     quest with XP of its own."""
     byid = dict(rows)
     opens = {}
     for qid, r in rows:
         for p in set(r[10]) | set(r[11]):
             if p in byid and p != qid: opens.setdefault(p, []).append(qid)
+    for b, t in (crumbs or {}).items():
+        if b in byid and t in byid and b != t and t not in opens.get(b, []): opens.setdefault(b, []).append(t)
     keep = {qid for qid, r in rows if r[4] > 0}
     grew = True
     while grew:   # a no-XP step is kept once a quest it opens is kept (chains of no-XP steps take several rounds)
