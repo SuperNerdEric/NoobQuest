@@ -2134,3 +2134,53 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | copied quest "
 ''')
 print('elite packs at objectives:', _elitepack)
 if not _elitepack.startswith('ok'): sys.exit(1)
+
+# questing mode "Shortest near me": only quests at nearPct % of grinding XP/s (travel included), walked nearest first.
+# The re-ordered route holds the same stops, keeps every quest's rules (R.RouteOk) and each quest's stop order, opens
+# with the closest stop it may, takes fewer quests at a higher bar, and never follows the guide route.
+_near = L.execute('''
+local NQ, R = NoobQuest, NoobQuest.Router
+local db = NQ.db
+local saved = { db.questMode, db.nearPct, db.includeDungeons, db.prioritizeDungeons }
+db.includeDungeons, db.prioritizeDungeons = false, false
+local fails = {}
+if NQ.defaults.questMode ~= "best" then fails[#fails + 1] = "default questing mode " .. tostring(NQ.defaults.questMode) end
+local function st0() return { pos = NQ.state.pos, level = NQ.state.level, completed = {}, log = {}, logDone = {}, logCount = 0 } end
+local function quests(r) local s, n = {}, 0; for _, x in ipairs(r) do if x[1] ~= "dungeon" and not s[x[2]] then s[x[2]] = true; n = n + 1 end end; return n end
+db.questMode = "near"
+if R.UseGuide() then fails[#fails + 1] = "near mode follows the guide route" end
+db.nearPct = 0
+local lo = R.PlanWindow(st0(), R.Ladder()[1]) or {}
+db.nearPct = 150
+local hi = R.PlanWindow(st0(), R.Ladder()[1]) or {}
+db.nearPct = 100
+local route = R.PlanWindow(st0(), R.Ladder()[1]) or {}
+if #route < 2 then fails[#fails + 1] = "near plan has " .. #route .. " stops" end
+if quests(hi) > quests(lo) then fails[#fails + 1] = "a higher bar took more quests (" .. quests(hi) .. " > " .. quests(lo) .. ")" end
+local state = st0()
+local out = R.NearOrder(route, state)
+local function key(x) return x[1] .. ":" .. x[2] .. ":" .. tostring(x.note) end
+local cnt = {}
+for _, x in ipairs(route) do cnt[key(x)] = (cnt[key(x)] or 0) + 1 end
+for _, x in ipairs(out) do cnt[key(x)] = (cnt[key(x)] or 0) - 1 end
+for k, v in pairs(cnt) do if v ~= 0 then fails[#fails + 1] = "stop " .. k .. " count off by " .. v; break end end
+local planned = {}
+for _, x in ipairs(out) do if x[1] ~= "dungeon" then planned[x[2]] = true end end
+if not R.RouteOk(out, {}, {}, planned, state.level, {}) then fails[#fails + 1] = "re-ordered route breaks R.RouteOk" end
+local seen = {}
+for _, x in ipairs(out) do
+	local rk = R.StopRank(x)
+	if rk and x[1] ~= "buy" then
+		if rk < (seen[x[2]] or -1) then fails[#fails + 1] = "quest " .. x[2] .. " stops out of order"; break end
+		seen[x[2]] = rk
+	end
+end
+local T = NQ.Travel.SecondsAt
+if out[1] and route[1] and T(state.pos, out[1][3], state.level) > T(state.pos, route[1][3], state.level) + 1e-6 then
+	fails[#fails + 1] = "first stop is farther than the plan's own first stop"
+end
+db.questMode, db.nearPct, db.includeDungeons, db.prioritizeDungeons = saved[1], saved[2], saved[3], saved[4]
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | %d stops, quests %d at 0%%, %d at 100%%, %d at 150%%", #out, quests(lo), quests(route), quests(hi))
+''')
+print('shortest near me:', _near)
+if not _near.startswith('ok'): sys.exit(1)
