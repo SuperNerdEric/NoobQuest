@@ -1250,7 +1250,10 @@ def tag_dungeon(o, q):
     if (q.get('zoneOrSort') or 0) in dm or tagged: o['flags']['dungeon'] = True   # Questie misses some (Shaper's Terrace)
     if not o['flags'].get('dungeon'): return
     did = tagged or dm.get(q.get('zoneOrSort') or 0)
-    inside_zone = lambda z: z is not None and dm.get(z) is not None and (did is None or dm.get(z) == did)
+    # several dungeons (Show Me the Money!'s Real drops from the bosses of any 55+ dungeon): inside any of them
+    alts = tag.get('dungeons')
+    inside_zone = lambda z: z is not None and dm.get(z) is not None and (did is None or dm.get(z) == did
+                                                                         or (alts and dm.get(z) in alts))
     for ob in o['objectives']:
         zs = [(qdb.N.get(str(m['id'])) or {}).get('zoneID') for m in ob.get('mobs', [])]
         zs += [(qdb.O.get(str(x['id'])) or {}).get('zoneID') for x in ob.get('objects', [])]
@@ -1279,6 +1282,7 @@ def tag_dungeon(o, q):
         o['nearDungeon'] = did
         return
     o['dungeon'] = did
+    if alts: o['dungeons'] = list(alts)
     o['startInDungeon'] = sin
     o['endInDungeon'] = ein
     # only objectives outside the dungeon can make it undoable now

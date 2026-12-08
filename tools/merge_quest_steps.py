@@ -6,7 +6,7 @@ Format, one quest per block:
   T <turn-in reminder>        (optional)
   D                           (optional: completing it means dying)
   X <ids> | <why it cannot be solved>   (unsolved; collected into notes/unsolved_quests.md)
-  G <ids> | <dungeon name or id> [| <class>]   (dungeon quest; class: for quests whose data lacks it: -> data/dungeon_tags.json, read by build_questdb.tag_dungeon;
+  G <ids> | <dungeon name or id>[, <another>...] [| <class>]   (dungeon quest; class: for quests whose data lacks it: -> data/dungeon_tags.json, read by build_questdb.tag_dungeon;
                                          "Allow dungeon quests" then batches it into that dungeon's run)
 Default map = the quest's start (else end) map. 'replaces' = every item/kill/object objective the data cannot place.
 """
@@ -50,13 +50,18 @@ def parse(path):
             cur = None
         elif tag == 'G':
             parts = [p.strip() for p in rest.split('|')]
-            d = parts[1]
-            did = int(d) if d.isdigit() else DUN_BY_NAME[d.lower()]
-            assert str(did) in DUN, (where, 'unknown dungeon', d)
+            # several dungeons (comma-separated): its objectives drop in any of them, and it joins whichever of their
+            # runs the plan already has (nq_src/Router.lua R.Riders); one run is never planned just for it
+            dids = []
+            for d in (x.strip() for x in parts[1].split(',')):
+                did = int(d) if d.isdigit() else DUN_BY_NAME[d.lower()]
+                assert str(did) in DUN, (where, 'unknown dungeon', d)
+                dids.append(did)
             cls = parts[2] if len(parts) > 2 else None
             for i in parts[0].split(','):
                 assert int(i) in DB, (where, 'quest not in questdb', i)
-                tags[int(i)] = {'dungeon': did, **({'class': cls} if cls else {})}
+                tags[int(i)] = {'dungeon': dids[0], **({'dungeons': dids} if len(dids) > 1 else {}),
+                                **({'class': cls} if cls else {})}
             cur = None
         elif tag == 'T': cur['turnin'] = rest
         elif tag == 'D': cur['diesOnPurpose'] = True

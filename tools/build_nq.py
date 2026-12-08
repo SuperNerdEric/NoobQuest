@@ -318,7 +318,10 @@ def quest_rows(fac):
                                 (q['fightLevels'] or [-1, 0])[0], (q['fightLevels'] or [-1, 0])[1], flags, race_mask(q['races']),
                                 class_mask(q['classes']), [int(x) for x in q['prereqAll']], [int(x) for x in q['prereqAny']],
                                 [int(x) for x in q['exclusiveTo']], s, objs, e, round(q['minutes'] * 60), kills, guards, buy, patrol,
-                                (q['objectivesText'] or '')[:160], did or 0, 1 if did and q.get('startInDungeon') else 0,
+                                # 23: its dungeon; 0 for a quest of several dungeons (41: it rides along with one of
+                                # their runs the plan has, never brings one: Router.lua R.Riders)
+                                (q['objectivesText'] or '')[:160], 0 if q.get('dungeons') else did or 0,
+                                1 if did and q.get('startInDungeon') else 0,
                                 1 if did and q.get('endInDungeon') else 0, rep, repreq,
                                 [list(g) for g in (q.get('approach') or [])],   # 28: monsters around the quest's spots
                                 giver_name(q['start']), giver_name(q['end']),   # 29, 30: quest giver / turn-in NPC (targeting)
@@ -333,6 +336,8 @@ def quest_rows(fac):
         q = T[str(qid)]
         r.append([list(g) for g in q.get('pathMobs') or []] or 0)   # 39: {{npcId, level, elite, count}} (Router.lua R.Danger)
         r.append(list(q.get('targetMobs') or []) or 0)               # 40: npc ids its kill/drop objectives count
+        alts = [d for d in q.get('dungeons') or [] if str(d) in DUNGEONS]
+        r.append(alts if q.get('dungeons') and alts else 0)            # 41: its dungeons, when several (Router.lua R.Riders)
     return out
 
 
