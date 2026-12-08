@@ -1705,6 +1705,12 @@ local function stopsTime(stops)
 end
 
 -- the follow-ups a stretch may take, under the rules (and region) a plan is made with: fits(id, q, L)
+-- the region a chain's follow-ups are valued in: a zone visit in questing mode "Zone by zone" counts the whole chain
+-- (follow-ups in other zones too: a later visit does them), only the visit's own quests are planned (inRegion)
+local function chainRegion(region)
+	if region and region.__anyEnd and NQ.db.questMode == "zone" then return nil end
+	return region
+end
 local function fitsFor(rules, region, skipped, log)
 	return function(f, fq, Lv)
 		if (skipped and skipped[f]) or (log and log[f]) or R.DungeonOf(fq) then return false end
@@ -2323,7 +2329,7 @@ function R.PlanWindow(state, rules, region, opts)
 	local route, planned, nPlanned = {}, {}, 0
 	R.riderRoute = opts.seed or route   -- (quests of several dungeons: the runs of the route being built)
 	stopCache = {}
-	local fits = fitsFor(rules, region, skipped, state.log)   -- follow-ups a chain stretch may take
+	local fits = fitsFor(rules, chainRegion(region), skipped, state.log)   -- follow-ups a chain stretch may take
 	local lookahead = opts.lookahead or R.lookOver or db.lookahead or 200
 	local cap = NQ.LogCap()
 	-- log quests the plan may have the player abandon (R.FreeableLog): each one the route does not use frees a slot
@@ -3835,6 +3841,7 @@ function R.Hindsight(route, state, rules, region)
 	-- 2. pull in: chain starts the plan leaves out whose stretch (with its follow-ups) pays, best rate first
 	local set = questSet(route)
 	local fits = fitsFor(rules, region, skipped, log)
+	local chainFits = fitsFor(rules, chainRegion(region), skipped, log)   -- (zone by zone: the chain's follow-ups anywhere)
 	local top = state.level
 	for _, lv in pairs(base.at) do top = max(top, lv) end
 	local cands = {}
@@ -3846,7 +3853,7 @@ function R.Hindsight(route, state, rules, region)
 				local lo = R.Window(q, rules)
 				local Lq = min(top, max(state.level, lo or state.level, q[F.RL] or 1))
 				local own = R.Value(q, Lq, nil, db)
-				local rate, _, path = bestStretch(id, q, own, Lq, db, done, set, fits)
+				local rate, _, path = bestStretch(id, q, own, Lq, db, done, set, chainFits)
 				if path and rate >= 0 then
 					cands[#cands + 1] = { rate, id, path }
 				end
