@@ -2194,7 +2194,7 @@ db.includeDungeons, db.prioritizeDungeons = false, false
 local fails = {}
 db.questMode = "zone"
 if R.UseGuide() then fails[#fails + 1] = "zone mode follows the guide route" end
-if not R.Zone2() then fails[#fails + 1] = "zone mode does not use the second try" end
+if not R.ZoneOn() then fails[#fails + 1] = "zone mode not on" end
 local state = { pos = NQ.state.pos, level = NQ.state.level, completed = {}, log = {}, logDone = {}, logCount = 0 }
 local rules = R.Ladder()[1]
 local normal = R.PlanWindow(state, rules) or {}
@@ -2217,7 +2217,7 @@ local planned = {}
 for id in pairs(seenq) do planned[id] = true end
 if not R.RouteOk(chain, {}, {}, planned, state.level, {}) then fails[#fails + 1] = "the chained route breaks R.RouteOk" end
 db.questMode = "best"
-if R.Zone2() and not R.X.zone2 then fails[#fails + 1] = "best mode plays the zone planner" end
+if R.ZoneOn() then fails[#fails + 1] = "best mode plays the zone planner" end
 db.questMode, db.includeDungeons, db.prioritizeDungeons = saved[1], saved[2], saved[3]
 return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | normal %d stops, zone visit %s stops, chain %d quests in %d stops (plan ahead 60, %.1f s)", #normal, zr and type(zr) == "table" and #zr or "none", cq, #chain, secs)
 ''')

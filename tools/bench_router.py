@@ -90,17 +90,9 @@ VARIANTS = {
     # rollout lookahead: the k best first picks each followed by 2 more greedy picks, the first pick of the sequence
     # with the best value over added time taken (Router.lua X.rollout)
     'roll3': {'x': {'rollout': 3}}, 'roll5': {'x': {'rollout': 5}},
-    # zone first (Router.lua R.ZonePlan): pick a zone visit by XP/s with one visit of lookahead, plan only that visit.
-    # zoneKeep: the zone plan still competes with the repaired guide / warm start / hindsight by the 6 h projection.
-    # zoneNoLook: no lookahead (best visit by its own XP/s); zoneStay<N>: leave when the zone pays under N% of the
-    # best other zone (default 95); zoneTop<N>: zones looked at (default 6)
-    'zone': {'x': {'zone': True}}, 'zoneKeep': {'x': {'zone': True, 'zoneKeep': True}},
-    'zoneNoLook': {'x': {'zone': True}, 'lua': 'NoobQuest.Router.ZONE.beam = 0'},
-    # zone first, second try (R.X.zone2): border quests count as the zone's, stay put while it pays 85% of the best, the
-    # visit refined (warm start, hindsight) inside the zone. zone2Keep: competes with the normal plan as zoneKeep does.
-    # zone2NoPolish: no refining; zone2Sticky<N> (%, 100 = off) / zone2Reach<N> (yd, 0 = off) / zone2MinStay<N> (min)
-    'zone2': {'x': {'zone2': True}}, 'zone2Keep': {'x': {'zone2': True, 'zoneKeep': True}},
-    'zone2NoPolish': {'x': {'zone2': True}, 'lua': 'NoobQuest.Router.ZONE.polish = false'},
+    # questing modes (Settings > Planning > Questing mode; the default, Best XP, is base): Zone by zone (Router.lua
+    # R.ZoneChain) and Shortest near me (R.NearOrder, at its default 50% of grinding XP)
+    'modeZone': {'db': {'questMode': 'zone'}}, 'modeNear': {'db': {'questMode': 'near'}},
 }
 
 
@@ -109,15 +101,6 @@ def numeric(part):
     (lookahead), lns<N> (ruin-and-recreate per plan), H<N> (score horizon, hours), k<N> (in the world every kill and
     objective takes N% of the planner's time, and grinding runs at the matching pace: a slower or faster killer)"""
     import re
-    m = re.fullmatch(r'zone2(Sticky|Reach|MinStay)(\d+)', part)   # zone first, second try: its knobs
-    if m:
-        k, n = m.group(1), int(m.group(2))
-        val = {'Sticky': n / 100, 'Reach': n, 'MinStay': n}[k]
-        return {'x': {'zone2': True}, 'lua': f'NoobQuest.Router.ZONE.{k[0].lower() + k[1:]} = {val}'}
-    m = re.fullmatch(r'zone(Stay|Top)(\d+)', part)   # zone first: leave bar (% of the best other zone) / zones looked at
-    if m:
-        k, n = m.group(1), int(m.group(2))
-        return {'x': {'zone': True}, 'lua': f'NoobQuest.Router.ZONE.{"stay" if k == "Stay" else "top"} = {n / 100 if k == "Stay" else n}'}
     m = re.fullmatch(r'(g|look|lns|H|k|fq)(\d+(?:\.\d+)?)', part)
     if not m: raise KeyError(f'unknown variant {part}')
     k, n = m.group(1), float(m.group(2))

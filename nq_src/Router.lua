@@ -18,7 +18,7 @@ local HasBit = NQ.HasBit
 -- that share of the plan's own projected XP/s; pilot: N plans each opening with one of the top hubs; warm: re-plan
 -- from the previous plan too; tailOwn / smooth: score variants; lnsWorst / lnsHub: extra ruin moves; rollout: each
 -- pick judged by the k best first picks each followed by rollDepth (2) greedy picks.
-R.X = { warm = true, killLvl = true, fallback = true, hindsight = true }   -- (zone, zone2, zoneKeep: R.ZonePlan, off)
+R.X = { warm = true, killLvl = true, fallback = true, hindsight = true }
 -- Auction House buys the player skipped ("questID:itemID" -> true): farm those items instead. This session only;
 -- the plans made from now on leave the buy out (Guide.lua G.Skip)
 R.ahSkip = {}
@@ -3895,28 +3895,23 @@ end
 
 R.FALLBACK_QUESTS = 16  -- quests in a fallback plan (once a few are done the player's rules usually find quests again)
 
--- ------------------------------------------------------------------ zone first (experiment, R.X.zone)
--- Plan the way a person might: pick a zone, do its good quests, leave, pick the next. For each zone the character can
--- do now (the best R.ZONE.top by a cheap bound: its quests' value over the walk there and their own time), a visit is
--- planned with the greedy limited to that zone's quests (they start there; their objectives there or in its adjacent
--- cities; the turn-in anywhere). Turn-ins outside the zone wait for a later visit ("bridges": picked up here, handed in
--- where the route goes next, nearly free there), unless a quest of this visit needs them first. The visit is cut where
--- leaving pays: the last turn-in where its XP minus R.ZONE.stay x (the best other zone's XP/s) x time is highest (the
--- best other zone: its best XP/s over a stay of at least R.ZONE.minTurnins turn-ins, the walk there counted). Then
--- R.ZONE.beam of the best visits (by XP/s) are followed by each of the R.ZONE.top2 best zones from where they end (the
--- level, quests and log they leave), and the first visit of the pair with the most XP per second is the plan: only
--- that visit, so the next plan chooses again from where it ends. Forward only (static quest data and travel times).
--- Not with a dungeon run in the normal plan (the normal plan goes ahead then). R.X.zoneKeep: the zone plan then still
--- competes with the repaired guide, warm start and the rest by the 6 h projection, as the normal plan does.
--- R.X.zone2, the same with what the first try taught: the zone takes in the quests just over its border ("connections":
--- quests started in an adjacent zone whose every stop lies within R.ZONE.reach yards of the zone's own quest points);
--- we stay where we stand while that zone's visit pays at least R.ZONE.sticky x the best one (fewer zone changes); the
--- chosen visit is refined like any plan (warm start and hindsight, inside the zone) and cut again where leaving pays
--- (R.ZONE.polish); and a visit lasts at least R.ZONE.minStay minutes unless the zone runs out. Level rules as always:
--- every quest still goes through the player's level window (R.Window) under the rule ladder's rung.
--- Questing mode "Zone by zone" (settings: questMode = "zone") plays this second try in game (R.ZoneOn).
+-- ------------------------------------------------------------------ questing mode "Zone by zone"
+-- (settings: questMode = "zone"; R.ZoneChain). Plan the way a person might: pick a zone, do its good quests, leave,
+-- pick the next. The zones the character can do now are shortlisted by a cheap bound (their quests' value over the
+-- walk there and their own time; a log quest counts where its objectives are, a complete one at its turn-in) and each
+-- shortlisted zone's visit is planned with the greedy limited to its quests: started there or just over its border
+-- ("connections": quests started in an adjacent zone whose every stop lies within R.ZONE.reach yards of the zone's own
+-- quest points), objectives there or in its adjacent cities, the turn-in anywhere; the chain bonus counts follow-ups in
+-- any zone (chainRegion). Turn-ins outside the zone wait for a later visit ("bridges"), unless a quest of this visit
+-- needs them first. A visit is cut where leaving pays: the last turn-in where its XP minus R.ZONE.stay x (the best other
+-- zone's XP/s) x time is highest (that zone's best XP/s over a stay of at least R.ZONE.minTurnins turn-ins, the walk
+-- there counted), and lasts at least R.ZONE.minStay minutes unless the zone runs out. R.ZONE.beam of the best visits
+-- are followed by each of the R.ZONE.top2 best zones from where they end, and the first visit of the pair with the most
+-- XP per second wins; we stay where we stand while that zone's visit pays at least R.ZONE.sticky x the best one. The
+-- chosen visit is refined like any plan (warm start and hindsight, inside the zone) and cut again (R.ZONE.polish).
+-- Forward only (static quest data and travel times); every quest still goes through the player's level window.
+-- Not with a dungeon run in the normal plan (the normal plan goes ahead then).
 function R.ZoneOn() return NQ.db.questMode == "zone" end
-function R.Zone2() return (R.X.zone2 or R.ZoneOn()) and true or false end
 R.ZONE = { top = 6, beam = 3, top2 = 4, stay = 0.95, minTurnins = 3, sticky = 0.85, reach = 150, polish = true, minStay = 0 }
 R.ZS = { plans = 0, used = 0, visits = 0, stripped = 0, normal = 0, sticky = 0 }
 
@@ -4010,7 +4005,7 @@ end
 
 -- the quests a visit to zone z may plan: those picked up in it (and its cities), and log quests with a stop left there
 local function zonePool(z, state)
-	local set, idx, only = (R.Zone2() and zoneSet2 or zoneSet)(z), startIndex(), {}
+	local set, idx, only = zoneSet2(z), startIndex(), {}
 	for m in pairs(set) do
 		if type(m) == "number" then for _, id in ipairs(idx[m] or {}) do only[id] = true end end
 	end
@@ -4185,7 +4180,7 @@ end
 -- leave where XP - stay x A x time is highest (A: the best other zone's XP/s); the visit cut there, played again
 local function leaveAt(v, A, st)
 	local bi, bg = #v.r, -huge
-	local minT = R.Zone2() and (R.ZONE.minStay or 0) * 60 or 0
+	local minT = (R.ZONE.minStay or 0) * 60
 	local pts = cutPoints(v)
 	for k, p in ipairs(pts) do
 		local c = v.c[p[1]]
@@ -4251,16 +4246,15 @@ function R.ZonePlan(state, rules, region, normal, prev)
 		if not bestR or seqR > bestR + 1e-9 then best, bestR = v, seqR end
 	end
 	if not best then best = visits[1]; bestR = best.xp / best.t end   -- (beam 0: no look further)
-	local v2 = R.Zone2()
-	local here = v2 and state.pos and state.pos[4]
-	if here and best.z ~= here then   -- zone2: stay where we are while it pays nearly as well
+	local here = state.pos and state.pos[4]
+	if here and best.z ~= here then   -- stay where we are while it pays nearly as well
 		for _, v in ipairs(visits) do
 			if v.z == here and v.xp / v.t >= (Z.sticky or 1) * best.xp / best.t then best = v; R.ZS.sticky = (R.ZS.sticky or 0) + 1; break end
 		end
 	end
 	restore()
 	R.stage = stage
-	if v2 and Z.polish and not R.zoneQuick then   -- zone2: refined inside the zone (warm start, hindsight), bridges held back, cut again
+	if Z.polish and not R.zoneQuick then   -- refined inside the zone (warm start, hindsight), bridges held back, cut again
 		local set = zoneSet2(best.z)
 		if region then
 			local s2 = { __anyEnd = true, __extra = {} }
@@ -4515,15 +4509,13 @@ function R.Plan(state)
 		local route = R.PlanPair(state, rules, nil)
 		if #route > 0 then
 			dbg("planning at level %.2f (%s)", state.level, R.stage or "")
-			-- experiment: zone first (R.ZonePlan); alone, the plan is that one visit, as it is
+			-- questing modes: zone by zone (R.ZoneChain: visit after visit, as it is) or shortest near me (R.NearOrder)
 			local near = R.NearOn()
-			local zr
-			if R.ZoneOn() then zr = R.ZoneChain(state, rules, nil, route, prev)
-			elseif not near and (R.X.zone or R.X.zone2) then zr = R.ZonePlan(state, rules, nil, route, prev) end
+			local zr = R.ZoneOn() and R.ZoneChain(state, rules, nil, route, prev) or nil
 			if zr then route = zr; R.picked = "zone" end
 			if near then
 				route = R.NearOrder(route, state); R.picked = "near"
-			elseif not zr or R.X.zoneKeep then
+			elseif not zr then
 				route = withRepaired(route, state, rules, nil)
 				route = R.Variants(route, state, rules, nil, prev)
 				if (R.LNS.iters or 0) > 0 then route = R.Improve(route, state, rules, nil) end
