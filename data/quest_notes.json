@@ -5844,8 +5844,7 @@
     "text": "Enter the root cellar",
     "uiMap": 1420,
     "x": 12.9,
-    "y": 65.7,
-    "icon": "Travel"
+    "y": 65.7
    }
   ],
   "viaLeash": 60,
@@ -10649,8 +10648,7 @@
     "y": 41.0,
     "only": [
      "#1"
-    ],
-    "icon": "Travel"
+    ]
    }
   ],
   "viaLeash": 40,
@@ -11387,8 +11385,7 @@
     "y": 38.8,
     "only": [
      "#3"
-    ],
-    "icon": "Travel"
+    ]
    }
   ],
   "viaLeash": 40
@@ -14227,8 +14224,7 @@
     "y": 46.0,
     "only": [
      "#1"
-    ],
-    "icon": "Travel"
+    ]
    }
   ],
   "viaLeash": 40,
@@ -14294,8 +14290,7 @@
     "uiMap": 2548,
     "x": 50.0,
     "y": 46.0,
-    "for": "accept",
-    "icon": "Travel"
+    "for": "accept"
    }
   ],
   "viaLeash": 40
@@ -14523,23 +14518,20 @@
     "uiMap": 2548,
     "x": 50.0,
     "y": 46.0,
-    "for": "accept",
-    "icon": "Travel"
+    "for": "accept"
+   },
+   {
+    "text": "Enter the cellar",
+    "uiMap": 2548,
+    "x": 50.0,
+    "y": 46.0
    },
    {
     "text": "Enter the cellar",
     "uiMap": 2548,
     "x": 50.0,
     "y": 46.0,
-    "icon": "Travel"
-   },
-   {
-    "text": "Enter the cellar",
-    "uiMap": 2548,
-    "x": 50.0,
-    "y": 46.0,
-    "for": "turnin",
-    "icon": "Travel"
+    "for": "turnin"
    }
   ]
  },
@@ -14735,8 +14727,7 @@
     "text": "Enter the basement",
     "uiMap": 2548,
     "x": 45.7,
-    "y": 51.2,
-    "icon": "Travel"
+    "y": 51.2
    }
   ],
   "viaLeash": 40
@@ -17938,8 +17929,7 @@
     "text": "Enter the crypt",
     "uiMap": 1420,
     "x": 52.3,
-    "y": 26.7,
-    "icon": "Travel"
+    "y": 26.7
    }
   ],
   "viaLeash": 40,
@@ -18003,8 +17993,7 @@
     "text": "Enter the basement",
     "uiMap": 1420,
     "x": 12.9,
-    "y": 65.7,
-    "icon": "Travel"
+    "y": 65.7
    }
   ],
   "viaLeash": 60
@@ -18018,8 +18007,7 @@
     "text": "Enter the crypt basement",
     "uiMap": 1458,
     "x": 12.9,
-    "y": 65.7,
-    "icon": "Travel"
+    "y": 65.7
    }
   ],
   "viaLeash": 60
@@ -18208,8 +18196,7 @@
     "text": "Enter the crypt basement",
     "uiMap": 1420,
     "x": 12.9,
-    "y": 65.7,
-    "icon": "Travel"
+    "y": 65.7
    }
   ],
   "viaLeash": 60
@@ -18223,8 +18210,7 @@
     "text": "Enter the crypt basement",
     "uiMap": 1420,
     "x": 12.9,
-    "y": 65.7,
-    "icon": "Travel"
+    "y": 65.7
    }
   ],
   "viaLeash": 60
