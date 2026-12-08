@@ -27,6 +27,11 @@ def _load(name):
 
 Q = _load('quests.json')
 N = _load('npcs.json')
+# hand-checked NPC places (data/npc_place_fixes.json): NPCs QuestieDB files under a zone with no usable map (Blackrock
+# Mountain) get their Wowhead Forever pin instead
+for _nid, _fx in _load('npc_place_fixes.json').items():
+    if _nid.startswith('_') or _nid not in N: continue
+    N[_nid] = dict(N[_nid], spawns={str(_fx['zone']): [list(p) for p in _fx['spawns']]}, zoneID=_fx['zone'])
 O = _load('objects.json')
 I = _load('items.json')
 # quest id -> {"level", "xp", "from", "read", "by", ...}: each quest's level and XP, read by hand from its Wowhead
