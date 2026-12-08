@@ -1336,7 +1336,7 @@
   "5057": {"N1": "Talk"},
   "5058": {"N1": "Gather"},
   "5059": {"O1": "Loot"},
-  "5060": {"O1": "Loot"},
+  "5060": {"O1": "Loot", "N1": "Talk", "N2": "Kill", "N3": "Kill"},
   "5062": {"O1": "Gather"},
   "5063": {"O1": "Buy", "O2": "Loot", "O3": "Gather", "O4": "Gather"},
   "5064": {"O1": "Gather", "O2": "Gather", "O3": "Gather"},

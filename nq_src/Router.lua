@@ -1154,6 +1154,14 @@ local function questStops(id, q, inLog, logDone, pos)
 			if st[1] == "obj" and names[((st[5] and st[5][12]) or ""):lower()] then st.afterRun = true end
 		end
 	end
+	-- picked up inside a checked dungeon with objectives outside (The Love Potion: Mistress Nagmara in the Grim
+	-- Guzzler hands over the vial, the veins and the water are far away): taken in one run (an accept stop right
+	-- after it, insertQuest), its objectives done after it, handed in on a later run
+	if did and not inLog and q[F.SIN] == 1 and R.IsMust(did) and NQ.W.dungeons[did] then
+		local outside = false
+		for _, st in ipairs(s) do if st[1] == "obj" and not st.afterRun then outside = true end end
+		if outside then table.insert(s, 1, { "accept", id, W(NQ.W.dungeons[did][6]), 0, inRun = did }) end
+	end
 	-- escort: chain its objective stops (all of them, or the ones the note's 'escort' names) to the stop before
 	if not logDone and R.IsEscort(id, q) then
 		local n = NQ.Notes[id]
@@ -1222,10 +1230,11 @@ function R.RunServes(route, ids, also)
 	local runs, many = runsOf(route)
 	if not many then return nil end
 	local Q = NQ.Q
-	local lastBefore, turnIdx = {}, {}
+	local lastBefore, turnIdx, pickIn = {}, {}, {}
 	for i, st in ipairs(route) do
 		if st[1] == "turnin" then turnIdx[st[2]] = turnIdx[st[2]] or i
 		elseif st[1] ~= "dungeon" and not st.afterRun then lastBefore[st[2]] = i end
+		if st.inRun then pickIn[st[2]] = i end
 	end
 	local set = {}
 	for k, v in pairs(ids or {}) do set[type(k) == "number" and v == true and k or v] = true end
@@ -1238,6 +1247,8 @@ function R.RunServes(route, ids, also)
 		if not list or busy[id] then return nil end
 		busy[id] = true
 		local lo = lastBefore[id] or 0
+		-- picked up in a run, handed in outside: that run is the one it is in
+		if pickIn[id] and q[F.EIN] ~= 1 then lo = 0; for _, k in ipairs(list) do if k < pickIn[id] then lo = k - 1 end end end
 		local function bound(p)   -- the route index p's completion is at (nil: done already / not in the plan)
 			if turnIdx[p] then return turnIdx[p] end
 			if set[p] or (also and also[p]) then
@@ -1330,6 +1341,67 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, run
 		if not anchor then return #r + 1 end
 		for i, st in ipairs(r) do if st == anchor then return i end end
 		return #r + 1
+	end
+	-- picked up inside, objectives outside (questStops: an accept stop marked inRun): the accept right after a run
+	-- (one there is, or a new one), the objectives after it, then a later run (one there is, or a new one) to hand it
+	-- in, or its turn-in outside when that is not inside
+	if before[1] and before[1].inRun then
+		local d = NQ.W.dungeons[did]
+		local acc, mid = before[1], {}
+		for i = 2, #before do mid[#mid + 1] = before[i] end
+		local einside = q[F.EIN] == 1
+		local cands = {}
+		for _, kk in ipairs((runsOf(route))[did] or {}) do
+			if kk >= (from or 1) - 1 then cands[#cands + 1] = { route, kk, 0, false } end
+		end
+		if #cands == 0 then
+			local lo = max(from or 1, runLo(route), feedEnd(route))
+			local hi = runTo and max(lo, runLo(route, nil, runTo)) or nil
+			local r0, a0, k0 = insertStops(route, { { "dungeon", did, W(d[6]), d[4] } }, pos, lo, hi)
+			if r0 then cands[1] = { r0, k0, a0, true } end
+		end
+		local best
+		for _, c in ipairs(cands) do
+			local r, kk, add, newR = c[1], c[2], c[3], c[4]
+			local r1, a1, f1 = insertStops(r, { acc }, pos, kk + 1, kk + 1)
+			-- where it is handed in: before each later run there is (its objectives in between), or a new run after them
+			local outs = {}
+			if r1 and einside then
+				for i = f1 + 1, #r1 do if r1[i][1] == "dungeon" and r1[i][2] == did then outs[#outs + 1] = r1[i] end end
+			end
+			outs[#outs + 1] = false
+			for _, runSt in ipairs(r1 and outs or {}) do
+				local hiM
+				if runSt then for i, st in ipairs(r1) do if st == runSt then hiM = i end end end
+				local r2, a2, l2 = r1, 0, f1
+				if #mid > 0 then
+					local x, ax, _, lx = insertStops(r1, mid, pos, f1 + 1, hiM)
+					r2, a2, l2 = x, ax, lx
+				end
+				if r2 then
+					local r3, a3, k2, nr = r2, 0, l2, newR
+					if einside and runSt then
+						for i, st in ipairs(r2) do if st == runSt then k2 = i end end
+					elseif einside then
+						local x, ax, kx = insertStops(r2, { { "dungeon", did, W(d[6]), d[4] } }, pos, l2 + 1)
+						r3, a3, k2, nr = x, ax, kx, true
+					end
+					if r3 then
+						local r4, a4, l4 = r3, 0, k2
+						if #after > 0 then
+							local x, ax, _, lx = insertStops(r3, after, pos, k2 + 1)
+							r4, a4, l4 = x, ax, lx
+						end
+						if r4 then
+							local tot = add + a1 + a2 + a3 + (a4 or 0)
+							if not best or tot < best[2] then best = { r4, tot, f1, l4, nr } end
+						end
+					end
+				end
+			end
+		end
+		if not best then return nil end
+		return best[1], best[2], best[3], best[4], best[5]
 	end
 	-- a new run, later than the pickups (and, for another run of a checked dungeon, after this quest's earlier chain
 	-- steps: from)
