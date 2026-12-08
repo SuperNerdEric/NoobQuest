@@ -1121,7 +1121,7 @@ local SECTIONS = {
 		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of quests whose way is blocked by monsters above your monster levels (the higher, the more) or near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
 	} },
 	{ "Planning", {
-		{ "questMode", "Questing mode", "Best XP: the most XP over the whole plan. Shortest near me: always the closest objective or pickup.",
+		{ "questMode", "Questing mode", "Best XP: most XP overall. Shortest near me: the closest objective next.",
 			choice = { { "best", "Best XP" }, { "near", "Shortest near me" } } },
 		{ "nearPct", "XP threshold", "Only quests giving at least this share of grinding XP per hour, travel included.", 0, 200, 5,
 			function(v) return v .. "%" end, parent = "questMode", parentIs = "near" },
@@ -1315,8 +1315,8 @@ local function settingRow(content, y, def, controls)
 				NQ.db[key] = opt[1]
 				for _, f in ipairs(controls) do f() end   -- sub-options follow at once
 			end)
-			b:SetHeight(22)
-			if right then b:SetPoint("RIGHT", right, "LEFT", -4, 0) else b:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -5) end
+			b:SetHeight(18)   -- (on the label line: a taller one runs over the description under it)
+			if right then b:SetPoint("RIGHT", right, "LEFT", -4, 0) else b:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -6) end
 			right = b; btns[k] = b
 		end
 		controls[#controls + 1] = function()
