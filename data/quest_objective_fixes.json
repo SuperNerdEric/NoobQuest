@@ -1,5 +1,23 @@
 {
  "_doc": "Hand-checked fixes to QuestieDB quest objectives, from reading every quest against its Wowhead Forever page (notes/kill_review_findings.md). quest id -> objective id (\"*\" = every kill/item objective) -> exclude: [npc ids] droppers nobody gets it from (other zone/continent, dungeon boss); mobs: [npc ids] the real droppers; talk: friendly NPC you talk to / watch / use an item on (no kills, no fight); gather: picked up from the ground (monsters still count for danger, not farmed); level [lo, hi]; rate (drop %); objects: [object ids] the objects the item really comes from ([] = none); pickpocket: pickpocketed from its NPCs in stealth, not looted from a kill; carried: the player already has it (handed over by the quest or an earlier one, or made by the player); fish: caught by fishing; drop: not part of the quest on WoW Forever (left out); replace: <item id> the item WoW Forever asks for in this one's place; name: the objective's line as the quest log shows it. \"why\" says what was wrong and quotes the page. Counts are not here: they are in data/quest_counts.json. Edited by hand only (notes/quest_data_fixes/README.md).",
+ "83934": {
+  "why": "The Tarnished Undermine Real drops from the bosses of the level 55+ dungeons (item data: Blackrock Depths, Blackrock Spire, Stratholme, Scholomance, Dire Maul, raids); planned in the Blackrock Depths run (notes/quest_steps/dungeons.txt), its bosses only. Only a Real looted with the quest in the log counts: comment 2026-11-15 kaihi: 'you need to have the quest in the quest log when you loot a new Tarnished Undermine Real. Reals that you've looted before accepting the quest do not count.'; 2026-11-21 cybertuna: 'go back into BRD and loot another one'. Rate 100: a boss kill gives one (the coin is a currency, not a rare drop)",
+  "226404": {
+   "mobs": [
+    8983,
+    9016,
+    9017,
+    9019,
+    9033,
+    9056,
+    9156,
+    9502,
+    9537,
+    9938
+   ],
+   "rate": 100
+  }
+ },
  "771": {
   "why": "Well Stone listed only from Razorlash (Maraudon boss L48); it is picked up at the Mulgore wells",
   "4808": {
