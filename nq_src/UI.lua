@@ -1108,7 +1108,7 @@ local SECTIONS = {
 		{ "includeElite", "Elite and group quests", "Elite targets, elite packs or bosses near the objectives." },
 		{ "includeDungeons", "Allow dungeon quests", "One run does all of a dungeon's quests. /reload to load the guide route." },
 		{ "prioritizeDungeons", "Prioritize dungeon quests", "Gather most of a dungeon's quests and chains before its run." },
-		{ "prioritizeSpecific", "Prioritize specific dungeons", "Plan every quest of the dungeons you check, and ONLY those dungeons: no other dungeon is routed. With none checked, all dungeons are prioritized.",
+		{ "prioritizeSpecific", "Prioritize specific dungeons", "Route only the dungeons you check, with all their quests.",
 			parent = "prioritizeDungeons", page = "dungeons", summary = function()
 				local n = 0
 				for did in pairs(NQ.char and NQ.char.mustDungeons or {}) do if NQ.W.dungeons[did] then n = n + 1 end end
