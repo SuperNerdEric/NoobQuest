@@ -4217,7 +4217,7 @@ function R.ZonePlan(state, rules, region, normal, prev)
 	end)
 	-- 2. look one visit further from where each of the best ends: the pair with the most XP per second wins
 	local best, bestR
-	for k = 1, min(Z.beam, #visits) do
+	for k = 1, min(R.zoneQuick and 0 or Z.beam, #visits) do   -- (R.ZoneChain's later visits: no look further)
 		local v = visits[k]
 		local s2 = stateAfter(state, v.r, v.c, v.partial)
 		local seqR = v.xp / v.t
@@ -4238,7 +4238,7 @@ function R.ZonePlan(state, rules, region, normal, prev)
 	end
 	restore()
 	R.stage = stage
-	if v2 and Z.polish then   -- zone2: refined inside the zone (warm start, hindsight), bridges held back, cut again
+	if v2 and Z.polish and not R.zoneQuick then   -- zone2: refined inside the zone (warm start, hindsight), bridges held back, cut again
 		local set = zoneSet2(best.z)
 		if region then
 			local s2 = { __anyEnd = true, __extra = {} }
@@ -4251,11 +4251,12 @@ function R.ZonePlan(state, rules, region, normal, prev)
 		r = stripBridges(r, set, state)
 		local c = #r > 0 and R.Play(r, state, nil) or {}
 		local cut = #c > 0 and leaveAt({ z = best.z, r = r, c = c }, other(best.z), state)
-		if cut then r = cut.r end
+		local partial = best.partial
+		if cut then r, partial = cut.r, cut.partial end
 		if R.X.hindsight and #r > 0 then r = R.Hindsight(r, state, rules, set) end
 		if #r > 0 then
 			c = R.Play(r, state, nil)
-			if #c > 0 and c[#c][1] > 0 then best = { z = best.z, r = r, c = c, xp = c[#c][2], t = c[#c][1], bridged = best.bridged } end
+			if #c > 0 and c[#c][1] > 0 then best = { z = best.z, r = r, c = c, xp = c[#c][2], t = c[#c][1], bridged = best.bridged, partial = partial } end
 		end
 		restore()
 		R.stage = stage
@@ -4268,7 +4269,49 @@ function R.ZonePlan(state, rules, region, normal, prev)
 	R.ZS.used, R.ZS.visits, R.ZS.stripped = R.ZS.used + 1, R.ZS.visits + #first, R.ZS.stripped + (best.bridged or 0)
 	dbg("zone first: %d zones looked at; map %d for %.0f min, %.0f XP (%.0f XP/h; with the next visit %.0f XP/h), %d turn-ins held for a later visit",
 		#first, best.z, best.t / 60, best.xp, best.xp / best.t * 3600, bestR * 3600, best.bridged or 0)
-	return best.r
+	return best.r, best.partial
+end
+-- Questing mode "Zone by zone": visit after visit, each planned from where the one before ends (level, position,
+-- quests done, the log: stateAfter), until the plan holds the "Plan ahead" quest count or no zone has a visit left.
+-- The first visit is planned in full (R.ZonePlan); the later ones skip the look one visit further and the polish
+-- (R.zoneQuick): they are planned again once reached.
+function R.ZoneChain(state, rules, region, normal, prev)
+	local first, partial = R.ZonePlan(state, rules, region, normal, prev)
+	if not first or #first == 0 then return nil end
+	local dropped0, blocked0 = R.dropped, R.blocked
+	local want = R.lookOver or NQ.db.lookahead or 200
+	local route, seen, n = {}, {}, 0
+	local function add(r)
+		local n0 = n
+		for _, s in ipairs(r) do
+			route[#route + 1] = s
+			if s[1] ~= "dungeon" and not seen[s[2]] then seen[s[2]] = true; n = n + 1 end
+		end
+		return n > n0
+	end
+	add(first)
+	local stage = R.stage
+	local st = stateAfter(state, first, R.Play(first, state, nil), partial)
+	R.zoneQuick = true
+	for k = 2, 100 do
+		if n >= want then break end
+		R.stage = "zone by zone, visit " .. k
+		local r, p = R.ZonePlan(st, rules, region, {}, nil)
+		if not r or #r == 0 then break end
+		local fresh = false
+		for _, s in ipairs(r) do if s[1] ~= "dungeon" and not seen[s[2]] then fresh = true; break end end
+		if not fresh then break end
+		add(r)
+		st = stateAfter(st, r, R.Play(r, st, nil), p)
+	end
+	R.zoneQuick = false
+	R.stage = stage
+	NQ.Travel.SetLevel(state.level)
+	local dropped = {}
+	for _, d in ipairs(dropped0 or {}) do if not seen[d[1]] then dropped[#dropped + 1] = d end end
+	R.dropped, R.runQuests, R.blocked = dropped, {}, blocked0
+	dbg("zone by zone: %d quests planned over the visits (plan ahead %d)", n, want)
+	return route
 end
 
 -- R.lookOver: the fallback's plan size for PlanWindow in place of db.lookahead, without touching the saved settings
@@ -4437,6 +4480,7 @@ end
 
 function R.Plan(state)
 	R.nowPlan = false   -- (in case a plan "right now" stopped half way)
+	R.zoneQuick = false   -- (in case a zone-by-zone chain stopped half way)
 	R.picked, R.pickedInfo = nil, nil   -- which plan won (withRepaired): the window's chat line after a re-plan
 	R.lookOver = nil   -- (the fallback's, in case a plan errored inside it)
 	R.riders = {}   -- (each quest of several dungeons gets a run of this plan: PlanWindow)
@@ -4454,7 +4498,9 @@ function R.Plan(state)
 			dbg("planning at level %.2f (%s)", state.level, R.stage or "")
 			-- experiment: zone first (R.ZonePlan); alone, the plan is that one visit, as it is
 			local near = R.NearOn()
-			local zr = not near and (R.X.zone or R.Zone2()) and R.ZonePlan(state, rules, nil, route, prev) or nil
+			local zr
+			if R.ZoneOn() then zr = R.ZoneChain(state, rules, nil, route, prev)
+			elseif not near and (R.X.zone or R.X.zone2) then zr = R.ZonePlan(state, rules, nil, route, prev) end
 			if zr then route = zr; R.picked = "zone" end
 			if near then
 				route = R.NearOrder(route, state); R.picked = "near"
