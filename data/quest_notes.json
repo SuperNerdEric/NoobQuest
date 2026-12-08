@@ -20629,5 +20629,22 @@
   "steps": [],
   "source": "Wowhead Forever quest 95805 quest text (incense burns to ash in ten minutes)",
   "timer": 10
+ },
+ "4262": {
+  "source": "Wowhead Forever quest 4262: map pin Searing Gorge 26,76.3 for Overmaster Pyron (QuestieDB files him under zone 10074 on the Eastern Kingdoms map, which lands elsewhere in game); comments (Thottbot 2005-10-08): 'Overmaster Pyron can be found directly in front of the entrance to Blackrock Depths', 'Pyron roams the hall before the entrance'",
+  "replaces": [
+   "Overmaster Pyron"
+  ],
+  "steps": [
+   {
+    "text": "Kill Overmaster Pyron, roaming in front of the BRD entrance.",
+    "uiMap": 1427,
+    "x": 26.0,
+    "y": 76.3,
+    "minutes": 1.0,
+    "target": "Overmaster Pyron",
+    "objName": "Overmaster Pyron"
+   }
+  ]
  }
 }

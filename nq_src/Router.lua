@@ -2391,7 +2391,9 @@ function R.PlanWindow(state, rules, region, opts)
 			if state.logDone[id] and q[F.EIN] ~= 1 and not (HasBit(fl, FLAG.diesOnPurpose) and NQ.IsHardcore()) then
 				return 0, 99, nil
 			end
-			if (HasBit(fl, FLAG.eliteTarget) and not db.includeElite and not R.NearMust(q)) or HasBit(fl, FLAG.dungeon)
+			-- (a checked dungeon's quest done outside, or an earlier step of its chain: group content like the run)
+			local grp = R.NearMust(q) or R.MustFeeder(q)
+			if (HasBit(fl, FLAG.eliteTarget) and not db.includeElite and not grp) or (HasBit(fl, FLAG.dungeon) and not grp)
 				or (HasBit(fl, FLAG.diesOnPurpose) and NQ.IsHardcore()) then
 				unsafe[id] = HasBit(fl, FLAG.diesOnPurpose) and "hardcore" or true; return nil
 			end
