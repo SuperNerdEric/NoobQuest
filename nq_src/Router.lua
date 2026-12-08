@@ -3897,14 +3897,15 @@ end
 R.FALLBACK_QUESTS = 16  -- quests in a fallback plan (once a few are done the player's rules usually find quests again)
 
 -- ------------------------------------------------------------------ questing mode "Zone by zone"
--- (settings: questMode = "zone"; R.ZoneChain). Plan the way a person might: pick a zone, do its good quests, leave,
+-- (settings: questMode = "zone"; R.ZoneChain). Plan the way a person might: pick a zone, do its quests, leave,
 -- pick the next. The zones the character can do now are shortlisted by a cheap bound (their quests' value over the
 -- walk there and their own time; a log quest counts where its objectives are, a complete one at its turn-in) and each
 -- shortlisted zone's visit is planned with the greedy limited to its quests: started there or just over its border
 -- ("connections": quests started in an adjacent zone whose every stop lies within R.ZONE.reach yards of the zone's own
 -- quest points), objectives there or in its adjacent cities, the turn-in anywhere; the chain bonus counts follow-ups in
 -- any zone (chainRegion). Turn-ins outside the zone wait for a later visit ("bridges"), unless a quest of this visit
--- needs them first. A visit is cut where leaving pays: the last turn-in where its XP minus R.ZONE.stay x (the best other
+-- needs them first. With R.ZONE.finish (on) a visit does every quest of the zone the player's rules allow; without it,
+-- a visit is cut where leaving pays: the last turn-in where its XP minus R.ZONE.stay x (the best other
 -- zone's XP/s) x time is highest (that zone's best XP/s over a stay of at least R.ZONE.minTurnins turn-ins, the walk
 -- there counted), and lasts at least R.ZONE.minStay minutes unless the zone runs out. R.ZONE.beam of the best visits
 -- are followed by each of the R.ZONE.top2 best zones from where they end, and the first visit of the pair with the most
@@ -3913,7 +3914,7 @@ R.FALLBACK_QUESTS = 16  -- quests in a fallback plan (once a few are done the pl
 -- Forward only (static quest data and travel times); every quest still goes through the player's level window.
 -- Not with a dungeon run in the normal plan (the normal plan goes ahead then).
 function R.ZoneOn() return NQ.db.questMode == "zone" end
-R.ZONE = { top = 6, beam = 3, top2 = 4, stay = 0.95, minTurnins = 3, sticky = 0.85, reach = 150, polish = true, minStay = 0 }
+R.ZONE = { top = 6, beam = 3, top2 = 4, stay = 0.95, minTurnins = 3, sticky = 0.85, reach = 150, polish = true, minStay = 0, finish = true }
 R.ZS = { plans = 0, used = 0, visits = 0, stripped = 0, normal = 0, sticky = 0 }
 
 local zoneSets, byStart, byStartQ = {}, nil, nil
@@ -4178,9 +4179,11 @@ local function bestRate(v)
 	end
 	return best
 end
--- leave where XP - stay x A x time is highest (A: the best other zone's XP/s); the visit cut there, played again
+-- leave where XP - stay x A x time is highest (A: the best other zone's XP/s); the visit cut there, played again.
+-- R.ZONE.finish: never leave early, the visit does every quest of the zone it planned (the player's rules decide which)
 local function leaveAt(v, A, st)
 	local bi, bg = #v.r, -huge
+	if R.ZONE.finish then A = 0; bg = huge end
 	local minT = (R.ZONE.minStay or 0) * 60
 	local pts = cutPoints(v)
 	for k, p in ipairs(pts) do
@@ -4315,8 +4318,14 @@ function R.ZoneChain(state, rules, region, normal, prev)
 		R.stage = "zone by zone, visit " .. k
 		local r, p = R.ZonePlan(st, rules, region, {}, nil)
 		if not r or #r == 0 then break end
-		add(r)   -- (a visit of turn-ins held from an earlier one adds no new quest but still moves on)
-		st = stateAfter(st, r, R.Play(r, st, nil), p)
+		local c = R.Play(r, st, nil)
+		-- (a visit of turn-ins held from an earlier one adds no new quest but still moves on; one that adds no quest
+		-- and earns nothing would repeat itself to the 100th visit: an objective stateAfter cannot mark done)
+		if not add(r) and (#c == 0 or c[#c][2] <= 0) then
+			for _ = 1, #r do route[#route] = nil end
+			break
+		end
+		st = stateAfter(st, r, c, p)
 	end
 	R.zoneQuick = false
 	R.stage = stage

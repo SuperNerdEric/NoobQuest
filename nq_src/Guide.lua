@@ -1153,7 +1153,7 @@ function G.PickedText(rung)
 		s = string.format("the guide route, modified (%d of its quests kept, %d dropped, %d added)", i.kept, i.dropped, i.added)
 	elseif R.picked == "fallback" then s = "a newly planned route (lower-level quests: none left within your monster level limits)"
 	elseif R.picked == "fresh" then s = "a newly planned route (projects more XP than the guide route modified)"
-	elseif R.picked == "zone" then s = "a zone-by-zone route (this zone's good quests, then the next zone)"
+	elseif R.picked == "zone" then s = "a zone-by-zone route (every quest of this zone, then the next zone)"
 	elseif R.picked == "near" then s = string.format("a nearest-first route (quests at %d%%+ of grinding XP)", NQ.db.nearPct or 50)
 	elseif R.picked == "noguide" then s = "a newly planned route (no guide route to follow from here)"
 	elseif #G.steps == 1 and G.steps[1][1] == STEP.GRIND then s = "no quests left within your rules - grinding"
