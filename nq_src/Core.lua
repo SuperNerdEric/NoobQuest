@@ -23,6 +23,8 @@ NQ.defaults = {
 	prioritizeSpecific = false,
 	dungeonNow = false,         -- ... and the plan is only those dungeons' quests, right now (Router.lua R.PlanNow) -- ... and the dungeons checked in its list (NoobQuestCharDB.mustDungeons) are a must
 	prioritizeDungeons = false, -- gather each dungeon's quests (and their chains) for one run, before it goes grey (Router.lua "dungeon priority")
+	questMode = "best", -- "best": the most XP over the plan (the guide route while it fits); "near": "Shortest near me" (Router.lua R.NearOrder)
+	nearPct = 100,      -- "near": quests must give at least this % of the grinding XP rate (their travel included)
 	logLimit = 40,      -- quest log slots the plan may fill (10-40; the game's log holds 40)
 	lookahead = 200,    -- quests planned ahead (follow-ups that open inside the plan count too)
 	repMaxMin = 90,     -- plan a reputation objective only if its kills take at most this many minutes (0: none)
@@ -426,6 +428,7 @@ function handlers.ADDON_LOADED(name)
 	-- the level ranges were two separate sliders each and could cross (an empty range): put them back in order
 	if db.preferLo > db.preferHi then db.preferLo, db.preferHi = db.preferHi, db.preferLo end
 	if -db.below > db.above then db.below = -db.above end
+	if db.questMode ~= "best" and db.questMode ~= "near" then db.questMode = NQ.defaults.questMode end
 	initChar(c)
 	NQ.db, NQ.char = db, NoobQuestCharDB
 	NQ.faction = UnitFactionGroup("player")

@@ -1855,7 +1855,7 @@ function R.DungeonList()
 	table.sort(out, function(a, b) if a[3] ~= b[3] then return a[3] < b[3] end return a[2] < b[2] end)
 	return out
 end
-function R.UseGuide() return NQ.db.useCached and not NQ.db.prioritizeDungeons end
+function R.UseGuide() return NQ.db.useCached and not NQ.db.prioritizeDungeons and NQ.db.questMode ~= "near" end
 
 -- the highest level at which most of the dungeon's monsters still give XP (not grey, and Forever's rule: none from
 -- monsters more than 12 levels below us)
@@ -2310,6 +2310,7 @@ function R.PlanWindow(state, rules, region, opts)
 	local X = R.X
 	local function minRatio(lv)
 		if R.nowPlan then return -huge end   -- (the dungeon right now: every quest of R.NowSet goes in)
+		if R.NearOn() then return max(opts.bar or 0, R.NearBar(lv or L)) end   -- (questing mode "Shortest near me")
 		return opts.bar or 0
 	end
 	-- the rank a pick competes by (ratio unless an experiment switch says otherwise)
@@ -4229,6 +4230,168 @@ end
 
 -- R.lookOver: the fallback's plan size for PlanWindow in place of db.lookahead, without touching the saved settings
 -- (and no pcall: planning yields, and Lua 5.1 cannot yield across a pcall)
+-- ------------------------------------------------------------------ questing mode "Shortest near me"
+-- (settings: questMode = "near", nearPct). The plan takes only quests whose XP per second, its travel included, is at
+-- least nearPct % of the grinding rate at that level (PlanWindow's minRatio), and then R.NearOrder walks its stops
+-- nearest first. No guide route, no improvement passes: those optimize the whole plan's XP, which this mode trades for
+-- always doing what is closest.
+function R.NearOn() return NQ.db.questMode == "near" end
+function R.NearBar(L) return (tonumber(NQ.db.nearPct) or 100) / 100 * R.GrindRate(L) end
+
+-- The planned route re-ordered greedily: always the closest stop (by travel time) that may go next. Stops that must
+-- stay together move as one block: an escort's or timed quest's chained stops with everything between them and the
+-- quest's stop before, a stop glued to the one before (shared kills), a stop done along the way. A block may go once
+-- every earlier stop of its quests is taken; a pickup also once its prerequisites are met (R.PrereqsMet: done and in
+-- the log as taken so far) and the projected level has reached the one the plan picked it up at; a dungeon run once
+-- the pickups of its quests the plan had before it are taken; a stop of a dungeon's quest the plan had after its run
+-- only after that run. A pickup that would overflow the quest log waits while anything else may go. The plan's own
+-- next block may always go, so the walk never gets stuck. Should the result fail R.RouteOk, the plan stays as it was.
+local NEAR_EUCLID = 10   -- the blocks closest in a straight line on our continent whose travel time is asked
+function R.NearOrder(route, state)
+	if #route < 2 then return route end
+	local Q = NQ.Q
+	local clock = R.Play(route, state, R.runQuests)
+	local n = #route
+	-- blocks (contiguous runs of the route)
+	local blocks, blockOf = {}, {}
+	local lastOf = {}   -- quest -> its latest stop index so far
+	for i, st in ipairs(route) do
+		tick()
+		local b = blocks[#blocks]
+		if b and (st.glued or st.alongAt) then
+			b.last = i
+		elseif st.chain then
+			local j = st[1] ~= "dungeon" and lastOf[st[2]] or nil
+			if not j then   -- (in the log already: chained to the front of the route)
+				blocks[#blocks + 1] = { first = i, last = i, front = true }
+			else
+				while #blocks > 1 and blocks[#blocks].first > j do   -- merge back to the block holding the stop before
+					local top = table.remove(blocks)
+					blocks[#blocks].last = top.last
+				end
+				blocks[#blocks].last = i
+			end
+		else
+			blocks[#blocks + 1] = { first = i, last = i }
+		end
+		if st[1] ~= "dungeon" then lastOf[st[2]] = i end
+	end
+	for k, b in ipairs(blocks) do for i = b.first, b.last do blockOf[i] = k end end
+	-- what each block waits for: other blocks, and a level
+	local prevSame, runOf = {}, {}
+	local lastRun = {}   -- dungeon -> latest run index so far
+	for i, st in ipairs(route) do
+		local k = blockOf[i]
+		local b = blocks[k]
+		b.needs = b.needs or {}
+		local function need(j) if j and blockOf[j] ~= k then b.needs[blockOf[j]] = true end end
+		if st[1] == "dungeon" then
+			local did = st[2]
+			for j = 1, i - 1 do
+				local sj = route[j]
+				local qj = sj[1] == "accept" and Q[sj[2]]
+				if qj and R.DungeonOf(qj) == did then need(j) end
+			end
+			lastRun[did] = i
+		else
+			need(prevSame[st[2]])
+			local q = Q[st[2]]
+			local did = q and R.DungeonOf(q)
+			if st.inRun then need(lastRun[st.inRun]) elseif did then need(lastRun[did]) end
+			prevSame[st[2]] = i
+		end
+		if st[1] == "accept" or st[1] == "dungeon" then
+			local lv = i > 1 and clock[i - 1] and clock[i - 1][3] or state.level
+			b.level = max(b.level or 0, lv)
+		end
+	end
+	-- the walk
+	local Lv, pos, xp0 = state.level, state.pos, 0
+	local done = setmetatable({}, { __index = state.completed or {} })
+	local active = {}
+	for id in pairs(state.log or {}) do active[id] = true end
+	local inR = {}
+	for _, st in ipairs(route) do if st[1] ~= "dungeon" then inR[st[2]] = true end end
+	local cap = NQ.LogCap()
+	for id in pairs(R.FreeableLog(state)) do if not inR[id] then cap = cap + 1 end end
+	local used = state.logCount or 0
+	local taken, out, left = {}, {}, #blocks
+	local function ready(k, b, logOk)
+		for d in pairs(b.needs) do if not taken[d] then return false end end
+		if b.level and Lv + 1e-6 < b.level then return false end
+		local adds = 0
+		for i = b.first, b.last do
+			local st = route[i]
+			if st[1] == "accept" then
+				local q = Q[st[2]]
+				if q and i == b.first and not prereqsMet(q, done, active) then return false end
+				adds = adds + 1
+			end
+		end
+		if logOk and adds > 0 and used + adds > cap then return false end
+		return true
+	end
+	while left > 0 do
+		local pick
+		-- a block chained to the front (a timed or escort quest already in the log) goes first
+		for k, b in ipairs(blocks) do
+			if not taken[k] and b.front and ready(k, b, false) then pick = k; break end
+		end
+		if not pick then
+			-- the closest few in a straight line on this continent, then by travel time
+			local near, far = {}, {}
+			for k, b in ipairs(blocks) do
+				tick()
+				if not taken[k] and ready(k, b, true) then
+					local p = route[b.first][3]
+					if p and pos and p[1] == pos[1] and p[2] and pos[2] then
+						local dx, dy = p[2] - pos[2], p[3] - pos[3]
+						near[#near + 1] = { k, dx * dx + dy * dy }
+					else
+						far[#far + 1] = k
+					end
+				end
+			end
+			table.sort(near, function(a, c) if a[2] ~= c[2] then return a[2] < c[2] end return a[1] < c[1] end)
+			local ask = {}
+			for x = 1, min(#near, NEAR_EUCLID) do ask[#ask + 1] = near[x][1] end
+			if #near == 0 then ask = far end
+			local bestT
+			for _, k in ipairs(ask) do
+				local t = NQ.Travel.SecondsAt(pos, route[blocks[k].first][3], Lv)
+				if not bestT or t < bestT or (t == bestT and k < pick) then pick, bestT = k, t end
+			end
+		end
+		if not pick then   -- nothing may go by the rules above (the log is full): the plan's own next block
+			for k in ipairs(blocks) do if not taken[k] then pick = k; break end end
+		end
+		taken[pick] = true; left = left - 1
+		local b = blocks[pick]
+		for i = b.first, b.last do
+			local st = route[i]
+			out[#out + 1] = st
+			local x1 = clock[i] and clock[i][2] or xp0
+			local x0 = i > 1 and clock[i - 1] and clock[i - 1][2] or 0
+			if x1 > x0 then Lv = NQ.AddXP(Lv, x1 - x0) end
+			if st[1] == "accept" then active[st[2]] = true; used = used + 1
+			elseif st[1] == "turnin" then active[st[2]] = nil; done[st[2]] = true; used = used - 1
+			elseif st[1] == "dungeon" then
+				for _, qid in ipairs(R.QuestsOfDungeon(st[2])) do
+					if active[qid] and Q[qid][F.EIN] == 1 then active[qid] = nil; done[qid] = true; used = used - 1 end
+				end
+			end
+			if st[3] then pos = st[3] end
+		end
+	end
+	local planned = {}
+	for id in pairs(inR) do planned[id] = true end
+	if not R.RouteOk(out, state.completed or {}, state.log or {}, planned, state.level, state.logDone) then
+		dbg("shortest near me: the nearest-first order breaks a quest's rules - keeping the plan's order")
+		return route
+	end
+	return R.Reglue(out, state.log or {})
+end
+
 function R.Plan(state)
 	R.nowPlan = false   -- (in case a plan "right now" stopped half way)
 	R.picked, R.pickedInfo = nil, nil   -- which plan won (withRepaired): the window's chat line after a re-plan
@@ -4246,9 +4409,12 @@ function R.Plan(state)
 		if #route > 0 then
 			dbg("planning at level %.2f (%s)", state.level, R.stage or "")
 			-- experiment: zone first (R.ZonePlan); alone, the plan is that one visit, as it is
-			local zr = (R.X.zone or R.X.zone2) and R.ZonePlan(state, rules, nil, route, prev) or nil
+			local near = R.NearOn()
+			local zr = not near and (R.X.zone or R.X.zone2) and R.ZonePlan(state, rules, nil, route, prev) or nil
 			if zr then route = zr; R.picked = "zone" end
-			if not zr or R.X.zoneKeep then
+			if near then
+				route = R.NearOrder(route, state); R.picked = "near"
+			elseif not zr or R.X.zoneKeep then
 				route = withRepaired(route, state, rules, nil)
 				route = R.Variants(route, state, rules, nil, prev)
 				if (R.LNS.iters or 0) > 0 then route = R.Improve(route, state, rules, nil) end
@@ -4260,7 +4426,7 @@ function R.Plan(state)
 				local steps
 				route, steps = R.Finish(route, state)
 				R.lastRoute = route   -- the stops behind the steps (tests check the shared-kill pairs on it)
-				if R.X.warm then R.warmPrev = route end
+				if R.X.warm and not R.NearOn() then R.warmPrev = route end
 				return steps, li
 			end
 		end
@@ -4278,7 +4444,9 @@ function R.Plan(state)
 		-- decides what is kept). Without them the first plan of every
 		-- character (levels 1 to ~9: the normal rules find nothing at level 1) was the raw greedy, never looked at again
 		-- (a Dwarf's 24-minute trip to Teldrassil for one quest 10% better than Dun Morogh's). Off: R.X.fbImprove = false
-		if #route > 0 and R.X.fbImprove ~= false then
+		if #route > 0 and R.NearOn() then
+			route = R.NearOrder(route, state)
+		elseif #route > 0 and R.X.fbImprove ~= false then
 			local stage = R.stage
 			if (R.LNS.iters or 0) > 0 then route = R.Improve(route, state, rules, nil) end
 			if R.X.hindsight then route = R.Hindsight(route, state, rules, nil) end
@@ -4290,7 +4458,7 @@ function R.Plan(state)
 			local steps
 			route, steps = R.Finish(route, state)
 			R.lastRoute = route
-			if R.X.warm and not R.X.fbNoWarm then R.warmPrev = route end
+			if R.X.warm and not R.X.fbNoWarm and not R.NearOn() then R.warmPrev = route end
 			return steps, #ladder + 1
 		end
 	end

@@ -1121,6 +1121,10 @@ local SECTIONS = {
 		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of quests whose way is blocked by monsters above your monster levels (the higher, the more) or near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
 	} },
 	{ "Planning", {
+		{ "questMode", "Questing mode", "Best XP: the most XP over the whole plan. Shortest near me: always the closest objective or pickup.",
+			choice = { { "best", "Best XP" }, { "near", "Shortest near me" } } },
+		{ "nearPct", "XP threshold", "Only quests giving at least this share of grinding XP per hour, travel included.", 0, 200, 5,
+			function(v) return v .. "%" end, parent = "questMode", parentIs = "near" },
 		{ "logLimit", "Quest log limit", "The plan keeps at most this many quests in your log at once.", 10, 40, 1, function(v) return v .. " quests" end },
 		{ "lookahead", "Plan ahead", "The plan holds this many quests, unless fewer are left to do.", 20, 300, 10, function(v) return v .. " quests" end },
 		{ "repMaxMin", "Longest reputation grind", "Skip quests whose reputation objective takes longer than this.", 0, 600, 15, function(v) return v == 0 and "None" or v < 60 and v .. " min" or string.format("%g h", v / 60) end },
@@ -1244,6 +1248,17 @@ local sbox, squery = nil, ""   -- the settings search box (main page) and what i
 local sentries, sinfo, sfill   -- main page: its lines (headers and setting rows), the match count line, its layout
 local setSettingsQuery
 
+-- a sub-option is usable while every option it hangs from is on (a choice: set to its parentIs value)
+local function settingEnabled(def)
+	local c, p = def, def._up
+	while p do
+		if p.choice then if NQ.db[p[1]] ~= c.parentIs then return false end
+		elseif not NQ.db[p[1]] then return false end
+		c, p = p, p._up
+	end
+	return true
+end
+
 -- one setting: label and its control on the first line, a grey description under it; returns the row height
 local function settingRow(content, y, def, controls)
 	local key, label, desc = def[1], def[2], def[3]
@@ -1257,7 +1272,7 @@ local function settingRow(content, y, def, controls)
 	do local p = def._up; while p do depth = depth + 1; p = p._up end end
 	local indent = 28 * depth
 	local fs = text(row, "GameFontHighlight"); fs:SetPoint("TOPLEFT", 10 + indent, -8)
-	fs:SetWidth(((def[4] or def.range) and CONTENT_W - 310 or def.page and CONTENT_W - 330 or CONTENT_W - 80) - indent); fs:SetText(label)
+	fs:SetWidth(((def[4] or def.range or def.choice) and CONTENT_W - 310 or def.page and CONTENT_W - 330 or CONTENT_W - 80) - indent); fs:SetText(label)
 	local d = text(row, "GameFontHighlightSmall"); d:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	d:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", 0, -3); d:SetWidth(CONTENT_W - 20 - indent); d:SetText(desc)
 	if def.parent then   -- a thin accent bar ties it to the option above
@@ -1287,7 +1302,30 @@ local function settingRow(content, y, def, controls)
 			NQ.db[key] = v; value:SetText(fmt(v))
 		end)
 		s:SetPoint("RIGHT", value, "LEFT", -10, 0)
-		controls[#controls + 1] = function() s:SetValue(NQ.db[key]); value:SetText(fmt(NQ.db[key])) end
+		controls[#controls + 1] = function()
+			s:SetValue(NQ.db[key]); value:SetText(fmt(NQ.db[key]))
+			local on = settingEnabled(def)   -- (greyed out while its parent is off)
+			row:SetAlpha(on and 1 or 0.4); s:EnableMouse(on)
+		end
+	elseif def.choice then   -- one of a few values: a button each, the chosen one lit
+		local btns, right = {}, nil
+		for k = #def.choice, 1, -1 do
+			local opt = def.choice[k]
+			local b = flatButton(row, opt[2], k == 1 and 90 or 130, false, function()
+				NQ.db[key] = opt[1]
+				for _, f in ipairs(controls) do f() end   -- sub-options follow at once
+			end)
+			b:SetHeight(22)
+			if right then b:SetPoint("RIGHT", right, "LEFT", -4, 0) else b:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -5) end
+			right = b; btns[k] = b
+		end
+		controls[#controls + 1] = function()
+			for k, b in ipairs(btns) do
+				local c = NQ.db[key] == def.choice[k][1] and C.accent or C.border
+				b:SetBackdropBorderColor(c[1], c[2], c[3], 1)
+				b:SetAlpha(NQ.db[key] == def.choice[k][1] and 1 or 0.7)
+			end
+		end
 	else
 		local sw = switch(row, function(on)
 			NQ.db[key] = on
@@ -1312,8 +1350,7 @@ local function settingRow(content, y, def, controls)
 		end
 		controls[#controls + 1] = function()
 			sw:Set(NQ.db[key])
-			enabled = true   -- greyed out while its parent (or theirs) is off
-			do local p = def._up; while p do if not NQ.db[p[1]] then enabled = false end; p = p._up end end
+			enabled = settingEnabled(def)   -- greyed out while its parent (or theirs) is off
 			row:SetAlpha(enabled and 1 or 0.4); sw:EnableMouse(enabled)
 			if choose then choose:EnableMouse(enabled) end
 			if sumFs then
