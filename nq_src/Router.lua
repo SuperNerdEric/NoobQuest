@@ -511,8 +511,10 @@ function R.NoteStepDone(id, k, st)
 	if st[9] > 0 and NQ.HaveItem(st[9], 1) then NQ.char.noteDone[id .. ":" .. k] = true; return true end
 	-- a quest with no objectives of its own has nothing else to tell its sub-steps are done: reaching the spot does
 	-- (The Hidden Key: "Enter the Kurzen cave" is done at the cave mouth). A step with an item to use waits for the
-	-- turn-in instead - standing at the strongbox is not opening it
-	if R.NoObjectives(id) and (st[13] or 0) == 0 then
+	-- turn-in instead - standing at the strongbox is not opening it. So does a step with an item to loot or a client
+	-- objective to watch: those say when it is done (Brewer's Trade: the hops lie 11 yd from the fireplace, and
+	-- reaching them must not tick off the hops, and with them the case not yet placed there)
+	if R.NoObjectives(id) and (st[13] or 0) == 0 and st[9] == 0 and st[10] == "" then
 		local p = NQ.state.pos
 		if p and p[1] == st[5] and st[6] and (p[2] - st[6]) ^ 2 + (p[3] - st[7]) ^ 2 <= R.NOTE_ARRIVE ^ 2 then
 			NQ.char.noteDone[id .. ":" .. k] = true; return true
