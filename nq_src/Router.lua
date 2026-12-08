@@ -4048,9 +4048,18 @@ local function zoneCands(state, rules, region, n)
 			end
 		end
 	end
+	-- log quests: a complete one counts where it is turned in (30 s); one with objectives left counts where they are,
+	-- with their time (at its turn-in zone at 30 s, a zone with nothing else to do there topped the list)
 	for id in pairs(log) do
 		local q = Q[id]
-		if q and not skipped[id] and not R.DungeonOf(q) then add(q[F.E][1], R.Value(q, L, nil, db), 30, W(q[F.E])) end
+		if q and not skipped[id] and not R.DungeonOf(q) then
+			if state.logDone[id] then add(q[F.E][1], R.Value(q, L, nil, db), 30, W(q[F.E]))
+			else
+				local o = q[F.OBJ] and q[F.OBJ][1]
+				local t, first = stopsTime(stopsOf(id, q))
+				add(o and o[1] or q[F.E][1], R.Value(q, L, nil, db), max(t, 30), (o and W(o)) or first)
+			end
+		end
 	end
 	for _, e in ipairs(list) do e.b = e.v / max((e.near < huge and e.near or 3600) + e.t, 30) end
 	table.sort(list, function(a, b) if a.b ~= b.b then return a.b > b.b end return a.z < b.z end)
@@ -4185,6 +4194,7 @@ local function leaveAt(v, A, st)
 	return { z = v.z, r = r, c = c, xp = c[#c][2], t = c[#c][1], partial = partial, bridged = v.bridged }
 end
 
+local ZONE_LOOK = 4   -- candidate zones looked at per visit wanted (R.ZONE.top / top2)
 function R.ZonePlan(state, rules, region, normal, prev)
 	local Z = R.ZONE
 	R.ZS.plans = R.ZS.plans + 1
@@ -4193,8 +4203,11 @@ function R.ZonePlan(state, rules, region, normal, prev)
 	local function restore() R.dropped, R.runQuests, R.blocked = keep[1], keep[2], keep[3]; NQ.Travel.SetLevel(state.level) end
 	local stage = R.stage
 	-- 1. this zone's visits: planned, each zone's best rate, then each cut where leaving pays
+	-- (the cheap bound only shortlists: each of the best Z.top x ZONE_LOOK zones is planned, and every zone with a visit
+	-- competes by what its visit earns - a zone whose quests all fall out when planned, or whose bound flatters it, does
+	-- not crowd out a better one further down: Azshara at 41k XP/h was 16th by the bound for a level-56 character)
 	local first, rates = {}, {}
-	for _, zc in ipairs(zoneCands(state, rules, region, Z.top)) do
+	for _, zc in ipairs(zoneCands(state, rules, region, Z.top * (R.zoneQuick and 2 or ZONE_LOOK))) do
 		local v = planVisit(zc, state, rules)
 		if v then first[#first + 1] = v; rates[zc.z] = bestRate(v) end
 	end
@@ -4221,10 +4234,12 @@ function R.ZonePlan(state, rules, region, normal, prev)
 		local v = visits[k]
 		local s2 = stateAfter(state, v.r, v.c, v.partial)
 		local seqR = v.xp / v.t
-		for _, zc in ipairs(zoneCands(s2, rules, region, Z.top2)) do
+		local got = 0
+		for _, zc in ipairs(zoneCands(s2, rules, region, Z.top2 * ZONE_LOOK)) do
 			local w = planVisit(zc, s2, rules)
 			local cut = w and leaveAt(w, other(zc.z), s2)
-			if cut then seqR = max(seqR, (v.xp + cut.xp) / (v.t + cut.t)) end
+			if cut then seqR = max(seqR, (v.xp + cut.xp) / (v.t + cut.t)); got = got + 1 end
+			if got >= Z.top2 then break end
 		end
 		if not bestR or seqR > bestR + 1e-9 then best, bestR = v, seqR end
 	end
@@ -4298,10 +4313,7 @@ function R.ZoneChain(state, rules, region, normal, prev)
 		R.stage = "zone by zone, visit " .. k
 		local r, p = R.ZonePlan(st, rules, region, {}, nil)
 		if not r or #r == 0 then break end
-		local fresh = false
-		for _, s in ipairs(r) do if s[1] ~= "dungeon" and not seen[s[2]] then fresh = true; break end end
-		if not fresh then break end
-		add(r)
+		add(r)   -- (a visit of turn-ins held from an earlier one adds no new quest but still moves on)
 		st = stateAfter(st, r, R.Play(r, st, nil), p)
 	end
 	R.zoneQuick = false
