@@ -2201,10 +2201,25 @@ local normal = R.PlanWindow(state, rules) or {}
 local ok, zr = pcall(R.ZonePlan, state, rules, nil, normal, nil)
 if not ok then fails[#fails + 1] = "R.ZonePlan error: " .. tostring(zr)
 elseif zr and #zr == 0 then fails[#fails + 1] = "empty zone visit" end
+local t0 = os.clock()
+local savedLook = db.lookahead
+db.lookahead = 60
+local chain = R.ZoneChain(state, rules, nil, normal, nil) or {}
+db.lookahead = savedLook
+local secs = os.clock() - t0
+local cq, seenq = 0, {}
+for _, x in ipairs(chain) do if x[1] ~= "dungeon" and not seenq[x[2]] then seenq[x[2]] = true; cq = cq + 1 end end
+local vq, seenv = 0, {}
+for _, x in ipairs(zr or {}) do if x[1] ~= "dungeon" and not seenv[x[2]] then seenv[x[2]] = true; vq = vq + 1 end end
+if cq <= vq then fails[#fails + 1] = "the chain holds no more than the first visit (" .. cq .. " quests)" end
+if R.zoneQuick then fails[#fails + 1] = "R.zoneQuick left on" end
+local planned = {}
+for id in pairs(seenq) do planned[id] = true end
+if not R.RouteOk(chain, {}, {}, planned, state.level, {}) then fails[#fails + 1] = "the chained route breaks R.RouteOk" end
 db.questMode = "best"
 if R.Zone2() and not R.X.zone2 then fails[#fails + 1] = "best mode plays the zone planner" end
 db.questMode, db.includeDungeons, db.prioritizeDungeons = saved[1], saved[2], saved[3]
-return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | normal %d stops, zone visit %s stops", #normal, zr and type(zr) == "table" and #zr or "none")
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | normal %d stops, zone visit %s stops, chain %d quests in %d stops (plan ahead 60, %.1f s)", #normal, zr and type(zr) == "table" and #zr or "none", cq, #chain, secs)
 ''')
 print('zone by zone:', _zone)
 if not _zone.startswith('ok'): sys.exit(1)
