@@ -181,7 +181,7 @@ function S.Build(opts)
 
 	-- one stop of the plan, as the player does it. Returns "turnin" for a turn-in, true for any other done stop.
 	-- force: accept even when our data says its prerequisites are not done (a fixed route that knows better)
-	local function walk(stop, force)
+	local function walk(stop, force, row)   -- row: its step row (a run's row lists the quests that run is for)
 		local kind, id = stop[1], stop[2]
 		local q = NQ.Q[id]
 		if kind == "accept" then
@@ -246,7 +246,7 @@ function S.Build(opts)
 			return "turnin"
 		elseif kind == "dungeon" then
 			addXP(NQ.DungeonRunXP(id, state.level))
-			for _, qid in ipairs((R.runQuests and R.runQuests[id]) or {}) do
+			for _, qid in ipairs((row and type(row[12]) == "table" and row[12]) or (R.runQuests and R.runQuests[id]) or {}) do
 				local dq = NQ.Q[qid]
 				if dq and not state.completed[qid] then
 					if not state.log[qid] and dq[F.SIN] == 1 then state.log[qid] = true; state.logCount = state.logCount + 1 end
@@ -458,7 +458,7 @@ function S.Build(opts)
 					si = si + 1
 					if not stop then break end
 					if turned >= S.COMMIT and stop[1] ~= "turnin" then break end
-					local r = walk(stop)
+					local r = walk(stop, nil, row)
 					if r then
 						emit(row); did = did + 1
 						if r == "turnin" then turned = turned + 1 end
