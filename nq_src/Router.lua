@@ -298,7 +298,9 @@ function R.Window(q, r)
 			if not fl or gl < fl then fl = gl end
 		end
 	end
-	if (elites >= 2 or boss) and not NQ.db.includeElite and not R.NearMust(q) then return nil end
+	-- (a checked dungeon's quest done outside, or an earlier step of its chain - Kurzen's Mystery before The Drowned
+	-- City's quests: group content like the run)
+	if (elites >= 2 or boss) and not NQ.db.includeElite and not R.NearMust(q) and not R.MustFeeder(q) then return nil end
 	-- (above may be negative: monsters must then be below us; a quest with no monsters has no such floor)
 	-- the player's top monster level is a hard wall: no rung, fallback or extension raises it
 	local lo = q[F.RL] or 1
@@ -1934,7 +1936,8 @@ local function mostOpen(r, log)
 end
 
 -- the quests to gather for a dungeon, in insertion order, and the level the plan must reach before the dungeon is
--- taken on (where its quests open, up to its cap). Its quests go highest level first (the run then lands after the
+-- taken on (where its quests open, up to its cap; for a checked dungeon also where the earlier steps of their chains
+-- open, so the run comes after the whole chain). Its quests go highest level first (the run then lands after the
 -- last of them, and the lower ones fit in front of it), then most XP; each after the quests its chain needs first
 -- (prerequisites not done or planned; one of an "any of" group).
 function R.PrioritySet(did, P)
@@ -1961,13 +1964,52 @@ function R.PrioritySet(did, P)
 		end
 		out[#out + 1] = id
 	end
+	-- a checked dungeon waits for its quests' whole chains: the level the earlier steps of id's chain (not done,
+	-- planned or in the log; outside this dungeon) open at, 0 for none, nil when one of them can't be done at all
+	-- (Troll Witchery at 42 before Take Two With Water, whose own run level is 38)
+	local must = R.IsMust(did)
+	local function chainNeed(id, depth, vis)
+		if vis[id] or depth > 25 then return 0 end
+		vis[id] = true
+		local q = Q[id]
+		if not q or P.done[id] or P.planned[id] or P.log[id] then return 0 end
+		if P.skipped[id] or not R.Usable(q) then return nil end
+		local d, lv = R.DungeonOf(q), 0
+		if depth > 0 then
+			if d and d ~= did then return nil end
+			if not d then lv = R.Window(q, P.rules); if not lv then return nil end end
+		end
+		for _, p in ipairs(q[F.PREALL] or {}) do
+			local n = chainNeed(p, depth + 1, vis)
+			if not n then return nil end
+			lv = max(lv, n)
+		end
+		local py = q[F.PREANY]
+		if py and #py > 0 then
+			local met, low = false, nil
+			for _, p in ipairs(py) do if P.done[p] or P.planned[p] or P.log[p] then met = true; break end end
+			if not met then
+				for _, p in ipairs(py) do
+					local n = chainNeed(p, depth + 1, vis)
+					if n and (not low or n < low) then low = n end
+				end
+				if not low then return nil end
+				lv = max(lv, low)
+			end
+		end
+		return lv
+	end
 	local roots = {}
-	for _, id in ipairs(R.QuestsOfDungeon(did, R.IsMust(did))) do
+	for _, id in ipairs(R.QuestsOfDungeon(did, must)) do
 		local q = Q[id]
 		if not (P.done[id] or P.planned[id] or P.skipped[id]) and (P.log[id] or R.Usable(q)) then
 			local lo, _, _, runLo = R.Window(q, P.rules)   -- (the run's level: pickups may come earlier)
 			if lo then
 				need[id] = runLo or lo
+				if must then   -- (sorted by it too: the chain's quests go in first and the run lands after the chain)
+					local cn = chainNeed(id, 0, {})
+					if cn and cn > need[id] and cn <= cap then need[id] = cn end
+				end
 				if need[id] <= cap then roots[#roots + 1] = id; ready = max(ready, need[id]) end
 			end
 		end
