@@ -184,6 +184,38 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
 print(f'per-character settings: {_perchar} ({time.time() - _t0:.2f}s)')
 if _perchar != 'ok': sys.exit(1)
+# a character deleted and made again with the same name: the save's progress is the old one's (keyed by name)
+_t0 = time.time()
+_recreated = L.execute('''
+local NQ, fails = NoobQuest, {}
+local loadData, placeInns = NQ.LoadData, NQ.PlaceInns
+NQ.LoadData, NQ.PlaceInns = function() end, function() end
+local print0 = NQ.Print; NQ.Print = function() end
+local guid = "Player-1-0000AAAA"
+UnitGUID = function() return guid end
+NoobQuestCharDB = { routeIndex = 6, skipped = { [1] = "player" }, noteDone = { ["1:1"] = true }, knownTaxi = { [2] = true },
+  liveRoute = {}, bindInn = 5, mustDungeons = { [3] = true }, settings = { maxSteps = 7 } }
+NoobQuestNavCharDB = { taxi = { [2] = true }, avoided = {} }
+local navTaxi = NoobQuestNavCharDB.taxi
+fire("ADDON_LOADED", "NoobQuest")
+NQ.CheckRecreated()   -- no GUID saved yet (from before this check): just recorded
+if NQ.char.routeIndex ~= 6 or NQ.char.guid ~= guid then fails[#fails+1] = "first GUID not just recorded" end
+NQ.CheckRecreated()
+if NQ.char.routeIndex ~= 6 then fails[#fails+1] = "same character lost its progress" end
+guid = "Player-1-0000BBBB"   -- re-created
+NQ.CheckRecreated()
+local c = NQ.char
+if c ~= NoobQuestCharDB then fails[#fails+1] = "NQ.char no longer the save" end
+if c.routeIndex ~= 1 or next(c.skipped) or next(c.noteDone) or next(c.knownTaxi) or c.liveRoute or c.bindInn then fails[#fails+1] = "old progress kept" end
+if not c.mustDungeons[3] or c.settings.maxSteps ~= 7 then fails[#fails+1] = "settings or dungeon picks lost" end
+if c.guid ~= guid then fails[#fails+1] = "new GUID not saved" end
+if next(navTaxi) or NoobQuestNavCharDB.taxi ~= navTaxi then fails[#fails+1] = "navigation's taxi list not cleared in place" end
+UnitGUID, NoobQuestCharDB, NoobQuestNavCharDB = nil, nil, nil
+NQ.LoadData, NQ.PlaceInns, NQ.Print = loadData, placeInns, print0
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print(f're-created character: {_recreated} ({time.time() - _t0:.2f}s)')
+if _recreated != 'ok': sys.exit(1)
 L.execute('fire("ADDON_LOADED", "NoobQuest"); fire("PLAYER_ENTERING_WORLD")')
 NQ = L.eval('NoobQuest')
 print('quests loaded', L.eval('(function() local n=0 for _ in pairs(NoobQuest.Q) do n=n+1 end return n end)()'), 'route rows', L.eval('#NoobQuest.Route'))

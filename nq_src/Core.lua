@@ -347,6 +347,36 @@ end
 -- ------------------------------------------------------------------ events
 local handlers = {}
 
+-- the per-character progress tables, filled in where missing
+local function initChar(c)
+	c.skipped = c.skipped or {}
+	c.keepInLog = c.keepInLog or {}       -- quests the player chose to keep when NoobQuest suggested abandoning them
+	c.mustDungeons = c.mustDungeons or {}   -- "Prioritize specific dungeons": {[dungeonID] = true}
+	c.logSeen = c.logSeen or {}       -- quests seen in the log or accepted (found again under a collapsed header)
+	c.noteDone = c.noteDone or {}     -- quest sub-steps already done ("questID:step"), e.g. the mouthpiece was found
+	c.knownTaxi = c.knownTaxi or {}
+	c.routeIndex = c.routeIndex or 1
+end
+
+-- The per-character save is keyed by name and realm, so a character deleted and made again with the same name got
+-- the old one's progress: a fresh level 1 started its guide route at a turn-in the old character had worked toward.
+-- The save remembers the character's GUID; a different one wipes the progress (settings and the dungeon picks stay).
+-- (UnitGUID may not be known at ADDON_LOADED: checked at PLAYER_ENTERING_WORLD, before the guide starts.)
+local KEEP = { settings = true, mustDungeons = true, bindAlias = true }
+local function checkRecreated()
+	local c, guid = NoobQuestCharDB, UnitGUID and UnitGUID("player")
+	if type(c) ~= "table" or type(guid) ~= "string" then return end
+	if c.guid and c.guid ~= guid then
+		for k in pairs(c) do if not KEEP[k] then c[k] = nil end end
+		initChar(c)
+		local nav = type(NoobQuestNavCharDB) == "table" and NoobQuestNavCharDB.taxi   -- (cleared in place: the
+		if type(nav) == "table" then for k in pairs(nav) do nav[k] = nil end end    -- navigation holds this table)
+		NQ.Print("New character with this name: the old one's route progress was reset")
+	end
+	c.guid = guid
+end
+NQ.CheckRecreated = checkRecreated   -- (tests)
+
 function handlers.ADDON_LOADED(name)
 	if name ~= "NoobQuest" then return end
 	-- Settings are per character (NoobQuestCharDB.settings). They used to be shared by the whole account
@@ -396,13 +426,7 @@ function handlers.ADDON_LOADED(name)
 	-- the level ranges were two separate sliders each and could cross (an empty range): put them back in order
 	if db.preferLo > db.preferHi then db.preferLo, db.preferHi = db.preferHi, db.preferLo end
 	if -db.below > db.above then db.below = -db.above end
-	c.skipped = c.skipped or {}
-	c.keepInLog = c.keepInLog or {}
-	c.mustDungeons = c.mustDungeons or {}   -- "Prioritize specific dungeons": {[dungeonID] = true}
-	c.logSeen = c.logSeen or {}       -- quests seen in the log or accepted (found again under a collapsed header)
-	c.noteDone = c.noteDone or {}     -- quest sub-steps already done ("questID:step"), e.g. the mouthpiece was found   -- quests the player chose to keep when NoobQuest suggested abandoning them
-	c.knownTaxi = c.knownTaxi or {}
-	c.routeIndex = c.routeIndex or 1
+	initChar(c)
 	NQ.db, NQ.char = db, NoobQuestCharDB
 	NQ.faction = UnitFactionGroup("player")
 	-- the client's race token -> our data key: Undead report "Scourge"; Skyborne get the faction suffix (SkyborneH/A)
@@ -417,6 +441,7 @@ function handlers.ADDON_LOADED(name)
 end
 
 function handlers.PLAYER_ENTERING_WORLD()
+	checkRecreated()
 	NQ.SyncTaxi()
 	NQ.RefreshCompleted(); NQ.RefreshAll()
 	if NQ.Guide then NQ.Guide.Start() end
