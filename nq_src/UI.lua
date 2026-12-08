@@ -1121,7 +1121,7 @@ local SECTIONS = {
 		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of quests whose way is blocked by monsters above your monster levels (the higher, the more) or near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
 	} },
 	{ "Planning", {
-		{ "questMode", "Questing mode", "Best XP: the most XP overall. Shortest near me: always the closest objective. Zone by zone: a zone's good quests, then the next zone.",
+		{ "questMode", "Questing mode", "Best XP: the most XP overall. Shortest near me: always the closest objective. Zone by zone: every quest of a zone, then the next zone.",
 			choice = { { "best", "Best XP" }, { "near", "Shortest near me" }, { "zone", "Zone by zone" } } },
 		{ "nearPct", "XP threshold", "Only quests giving at least this share of grinding XP per hour, travel included.", 0, 200, 5,
 			function(v) return v .. "%" end, parent = "questMode", parentIs = "near" },
