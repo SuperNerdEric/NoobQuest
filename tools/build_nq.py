@@ -794,7 +794,7 @@ def write_routes():
 
 # ------------------------------------------------------------------ API audit
 ALLOWED = {
-    'UnitFactionGroup', 'UnitName', 'UnitLevel', 'UnitRace', 'UnitClass', 'UnitXP', 'UnitXPMax',
+    'UnitFactionGroup', 'UnitName', 'UnitLevel', 'UnitRace', 'UnitClass', 'UnitGUID', 'UnitXP', 'UnitXPMax',
     'C_Map.GetBestMapForUnit', 'C_Map.GetPlayerMapPosition', 'C_Map.GetMapInfo', 'C_Map.GetWorldPosFromMapPos', 'CreateVector2D', 'C_Reputation.GetFactionDataByID', 'date', 'Settings.RegisterCanvasLayoutCategory', 'IsControlKeyDown', 'C_GossipInfo.GetActiveQuests', 'C_GossipInfo.GetAvailableQuests',
     'C_GossipInfo.SelectActiveQuest', 'C_GossipInfo.SelectAvailableQuest', 'GetNumActiveQuests', 'GetActiveTitle', 'SelectActiveQuest',
     'GetNumAvailableQuests', 'GetAvailableTitle', 'SelectAvailableQuest', 'GetQuestID', 'AcceptQuest', 'ConfirmAcceptQuest',
