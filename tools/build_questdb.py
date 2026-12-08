@@ -890,12 +890,12 @@ FIGHT_LEVELS = {k: v for k, v in json.load(open(_FL, encoding='utf-8')).items() 
     if os.path.exists(_FL) else {}
 
 # Hand-checked chain links QuestieDB lacks (data/quest_prereqs.json, quest id -> its preQuestSingle and/or
-# breadcrumbForQuestId/breadcrumbs): new Forever chains often come with none, so the router offers a later step before
+# breadcrumbForQuestId/breadcrumbs/availableStartingWith): new Forever chains often come with none, so the router offers a later step before
 # the game does, or a breadcrumb the game has already withdrawn. Applied on top of Questie's own fixes for both factions.
 _PRE = os.path.join(ROOT, 'data', 'quest_prereqs.json')
 PREREQS = {k: v for k, v in json.load(open(_PRE, encoding='utf-8')).items() if not k.startswith('_')} \
     if os.path.exists(_PRE) else {}
-_LINKS = ('preQuestSingle', 'breadcrumbForQuestId', 'breadcrumbs')
+_LINKS = ('preQuestSingle', 'breadcrumbForQuestId', 'breadcrumbs', 'availableStartingWith')
 for _fac in ('H', 'A'):
     _fx = RUNTIME['fixes'].setdefault(_fac, {})
     for _qid, _pre in PREREQS.items():
