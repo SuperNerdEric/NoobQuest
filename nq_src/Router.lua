@@ -1891,7 +1891,7 @@ function R.DungeonList()
 	table.sort(out, function(a, b) if a[3] ~= b[3] then return a[3] < b[3] end return a[2] < b[2] end)
 	return out
 end
-function R.UseGuide() return NQ.db.useCached and not NQ.db.prioritizeDungeons and NQ.db.questMode ~= "near" end
+function R.UseGuide() return NQ.db.useCached and not NQ.db.prioritizeDungeons and (NQ.db.questMode or "best") == "best" end
 
 -- the highest level at which most of the dungeon's monsters still give XP (not grey, and Forever's rule: none from
 -- monsters more than 12 levels below us)
@@ -3907,6 +3907,9 @@ R.FALLBACK_QUESTS = 16  -- quests in a fallback plan (once a few are done the pl
 -- chosen visit is refined like any plan (warm start and hindsight, inside the zone) and cut again where leaving pays
 -- (R.ZONE.polish); and a visit lasts at least R.ZONE.minStay minutes unless the zone runs out. Level rules as always:
 -- every quest still goes through the player's level window (R.Window) under the rule ladder's rung.
+-- Questing mode "Zone by zone" (settings: questMode = "zone") plays this second try in game (R.ZoneOn).
+function R.ZoneOn() return NQ.db.questMode == "zone" end
+function R.Zone2() return (R.X.zone2 or R.ZoneOn()) and true or false end
 R.ZONE = { top = 6, beam = 3, top2 = 4, stay = 0.95, minTurnins = 3, sticky = 0.85, reach = 150, polish = true, minStay = 0 }
 R.ZS = { plans = 0, used = 0, visits = 0, stripped = 0, normal = 0, sticky = 0 }
 
@@ -4000,7 +4003,7 @@ end
 
 -- the quests a visit to zone z may plan: those picked up in it (and its cities), and log quests with a stop left there
 local function zonePool(z, state)
-	local set, idx, only = (R.X.zone2 and zoneSet2 or zoneSet)(z), startIndex(), {}
+	local set, idx, only = (R.Zone2() and zoneSet2 or zoneSet)(z), startIndex(), {}
 	for m in pairs(set) do
 		if type(m) == "number" then for _, id in ipairs(idx[m] or {}) do only[id] = true end end
 	end
@@ -4166,7 +4169,7 @@ end
 -- leave where XP - stay x A x time is highest (A: the best other zone's XP/s); the visit cut there, played again
 local function leaveAt(v, A, st)
 	local bi, bg = #v.r, -huge
-	local minT = R.X.zone2 and (R.ZONE.minStay or 0) * 60 or 0
+	local minT = R.Zone2() and (R.ZONE.minStay or 0) * 60 or 0
 	local pts = cutPoints(v)
 	for k, p in ipairs(pts) do
 		local c = v.c[p[1]]
@@ -4226,7 +4229,7 @@ function R.ZonePlan(state, rules, region, normal, prev)
 		if not bestR or seqR > bestR + 1e-9 then best, bestR = v, seqR end
 	end
 	if not best then best = visits[1]; bestR = best.xp / best.t end   -- (beam 0: no look further)
-	local v2 = R.X.zone2
+	local v2 = R.Zone2()
 	local here = v2 and state.pos and state.pos[4]
 	if here and best.z ~= here then   -- zone2: stay where we are while it pays nearly as well
 		for _, v in ipairs(visits) do
@@ -4451,7 +4454,7 @@ function R.Plan(state)
 			dbg("planning at level %.2f (%s)", state.level, R.stage or "")
 			-- experiment: zone first (R.ZonePlan); alone, the plan is that one visit, as it is
 			local near = R.NearOn()
-			local zr = not near and (R.X.zone or R.X.zone2) and R.ZonePlan(state, rules, nil, route, prev) or nil
+			local zr = not near and (R.X.zone or R.Zone2()) and R.ZonePlan(state, rules, nil, route, prev) or nil
 			if zr then route = zr; R.picked = "zone" end
 			if near then
 				route = R.NearOrder(route, state); R.picked = "near"

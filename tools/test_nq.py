@@ -2184,3 +2184,27 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | 
 ''')
 print('shortest near me:', _near)
 if not _near.startswith('ok'): sys.exit(1)
+
+# questing mode "Zone by zone": the zone-first planner (second try, R.ZonePlan with zone2's rules) in game; no guide route
+_zone = L.execute('''
+local NQ, R = NoobQuest, NoobQuest.Router
+local db = NQ.db
+local saved = { db.questMode, db.includeDungeons, db.prioritizeDungeons }
+db.includeDungeons, db.prioritizeDungeons = false, false
+local fails = {}
+db.questMode = "zone"
+if R.UseGuide() then fails[#fails + 1] = "zone mode follows the guide route" end
+if not R.Zone2() then fails[#fails + 1] = "zone mode does not use the second try" end
+local state = { pos = NQ.state.pos, level = NQ.state.level, completed = {}, log = {}, logDone = {}, logCount = 0 }
+local rules = R.Ladder()[1]
+local normal = R.PlanWindow(state, rules) or {}
+local ok, zr = pcall(R.ZonePlan, state, rules, nil, normal, nil)
+if not ok then fails[#fails + 1] = "R.ZonePlan error: " .. tostring(zr)
+elseif zr and #zr == 0 then fails[#fails + 1] = "empty zone visit" end
+db.questMode = "best"
+if R.Zone2() and not R.X.zone2 then fails[#fails + 1] = "best mode plays the zone planner" end
+db.questMode, db.includeDungeons, db.prioritizeDungeons = saved[1], saved[2], saved[3]
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | normal %d stops, zone visit %s stops", #normal, zr and type(zr) == "table" and #zr or "none")
+''')
+print('zone by zone:', _zone)
+if not _zone.startswith('ok'): sys.exit(1)

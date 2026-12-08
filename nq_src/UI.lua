@@ -1121,8 +1121,8 @@ local SECTIONS = {
 		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of quests whose way is blocked by monsters above your monster levels (the higher, the more) or near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
 	} },
 	{ "Planning", {
-		{ "questMode", "Questing mode", "Best XP: most XP overall. Shortest near me: the closest objective next.",
-			choice = { { "best", "Best XP" }, { "near", "Shortest near me" } } },
+		{ "questMode", "Questing mode", "Best XP: the most XP overall. Shortest near me: always the closest objective. Zone by zone: a zone's good quests, then the next zone.",
+			choice = { { "best", "Best XP" }, { "near", "Shortest near me" }, { "zone", "Zone by zone" } } },
 		{ "nearPct", "XP threshold", "Only quests giving at least this share of grinding XP per hour, travel included.", 0, 200, 5,
 			function(v) return v .. "%" end, parent = "questMode", parentIs = "near" },
 		{ "logLimit", "Quest log limit", "The plan keeps at most this many quests in your log at once.", 10, 40, 1, function(v) return v .. " quests" end },
@@ -1272,13 +1272,15 @@ local function settingRow(content, y, def, controls)
 	do local p = def._up; while p do depth = depth + 1; p = p._up end end
 	local indent = 28 * depth
 	local fs = text(row, "GameFontHighlight"); fs:SetPoint("TOPLEFT", 10 + indent, -8)
-	fs:SetWidth(((def[4] or def.range or def.choice) and CONTENT_W - 310 or def.page and CONTENT_W - 330 or CONTENT_W - 80) - indent); fs:SetText(label)
+	fs:SetWidth(((def[4] or def.range) and CONTENT_W - 310 or def.page and CONTENT_W - 330 or CONTENT_W - 80) - indent); fs:SetText(label)
 	local d = text(row, "GameFontHighlightSmall"); d:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	d:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", 0, -3); d:SetWidth(CONTENT_W - 20 - indent); d:SetText(desc)
 	if def.parent then   -- a thin accent bar ties it to the option above
 		local bar = tex(row, "ARTWORK", C.accent); bar:SetSize(2, 26); bar:SetAlpha(0.5); bar:SetPoint("TOPLEFT", 16 + 28 * (depth - 1), -8)
 	end
 	local h = 8 + math.max(fs:GetStringHeight() or 0, 16) + 3 + math.max(d:GetStringHeight() or 0, 11) + 9
+	local segY = -(h - 3)   -- a choice: its buttons get a line of their own under the description
+	if def.choice then h = h + 28 end
 	row:SetHeight(h)
 	if def.button then   -- a way into its page: the button (or a click anywhere on the row) opens it
 		local b = flatButton(row, def.button, 84, false, function() UI.OpenSettingsPage(def.page) end)
@@ -1307,23 +1309,26 @@ local function settingRow(content, y, def, controls)
 			local on = settingEnabled(def)   -- (greyed out while its parent is off)
 			row:SetAlpha(on and 1 or 0.4); s:EnableMouse(on)
 		end
-	elseif def.choice then   -- one of a few values: a button each, the chosen one lit
-		local btns, right = {}, nil
-		for k = #def.choice, 1, -1 do
-			local opt = def.choice[k]
-			local b = flatButton(row, opt[2], k == 1 and 90 or 130, false, function()
+	elseif def.choice then   -- one of a few values: a segmented bar on its own line, the chosen part filled
+		local segs, SEG_W, x = {}, 150, 10 + indent
+		for k, opt in ipairs(def.choice) do
+			local b = CreateFrame("Button", nil, row, "BackdropTemplate")
+			b:SetSize(SEG_W, 22); b:SetPoint("TOPLEFT", row, "TOPLEFT", x, segY)
+			x = x + SEG_W + 2
+			b.label = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+			b.label:SetPoint("CENTER"); b.label:SetText(opt[2])
+			local hl = b:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(true); hl:SetColorTexture(1, 1, 1, 0.10)
+			b:SetScript("OnClick", function()
 				NQ.db[key] = opt[1]
 				for _, f in ipairs(controls) do f() end   -- sub-options follow at once
 			end)
-			b:SetHeight(18)   -- (on the label line: a taller one runs over the description under it)
-			if right then b:SetPoint("RIGHT", right, "LEFT", -4, 0) else b:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -6) end
-			right = b; btns[k] = b
+			segs[k] = b
 		end
 		controls[#controls + 1] = function()
-			for k, b in ipairs(btns) do
-				local c = NQ.db[key] == def.choice[k][1] and C.accent or C.border
-				b:SetBackdropBorderColor(c[1], c[2], c[3], 1)
-				b:SetAlpha(NQ.db[key] == def.choice[k][1] and 1 or 0.7)
+			for k, b in ipairs(segs) do
+				local on = NQ.db[key] == def.choice[k][1]
+				flatBackdrop(b, on and C.accent or C.button, on and C.accent or C.border)
+				if on then b.label:SetTextColor(0.08, 0.08, 0.08) else b.label:SetTextColor(0.85, 0.86, 0.88) end
 			end
 		end
 	else
