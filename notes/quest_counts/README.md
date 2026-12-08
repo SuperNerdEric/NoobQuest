@@ -53,6 +53,16 @@ objectives have no count; quests with none of these need no count.)
 - The readers' notes in `a###` / `b###.jsonl` also list problems that are not counts (wrong item or object ids,
   missing objectives, quests not in Forever); those are left for a separate fix.
 
+## QuestieDB refresh (2026-12-08)
+
+`data/quests|npcs|objects|items.json` were re-extracted from the installed QuestieDB Forever (19 new quests, 631
+changed). 72 quests got 122 objectives without a count; each was read twice blind from its page
+(`refresh_20261208/r00?a|b.jsonl`, `s00?a|b.jsonl`) and the two readings agreed on every count, so no judge was needed.
+14 quests had no saved page: 13 were read on the live page (saved as `wowhead/quests/<id>.txt`, marked "read live"),
+and 100282 has no Wowhead page at all. Plan-on counts from comments: 96018 Coalesced Mana Crystal 8 (4 per pylon), 5386
+Shellfish 10 (5 per Bloodbelly Fish). 99366 / 99367 An Epic Ride list three horses with no number; each is 1, though
+inspecting only the chosen one may be enough.
+
 ## Adding or fixing a count
 
 Read the quest's Wowhead page and edit its entry in `data/quest_counts.json` by hand (`n`, `from`, `read`). New quests

@@ -206,7 +206,10 @@ def _mob(nid, kind, text):
 
 def is_dungeon_quest(q):
     z = q.get('zoneOrSort') or 0
-    if z > 0 and z in DUNGEON:
+    # 1216 is Blackmaw Hold Azshara in Forever's zone enum, but as a quest's zoneOrSort it is Classic's Timbermaw Hold
+    # quest-log header (Runecloth, Deadwood of the North...: outdoor Felwood quests). Blackmaw Hold quests are still
+    # found by their mobs' spawn zone below.
+    if z > 0 and z in DUNGEON and z != 1216:
         return True
     for m in objective_mobs(q):
         loc = m.get('loc')
