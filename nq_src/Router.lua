@@ -61,8 +61,20 @@ function R.DungeonsOn() return (NQ.db.includeDungeons or NQ.db.prioritizeDungeon
 -- dungeon but done outside (F.NEAR) with elite monsters (in front of the portal: the Deadmines' tunnel, the Wailing
 -- Caverns' outer cave) goes with the run's group too; with dungeon quests off it is an ordinary elite quest
 local function nearElite(q) return (q[F.NEAR] or 0) > 0 and HasBit(q[F.FLAGS], FLAG.eliteTarget) end
+-- A quest of several dungeons (F.ALTDUN: Show Me the Money!, whose coin drops from the bosses of every 55+ dungeon)
+-- has no dungeon of its own and never brings a run: while a plan is built (R.riderRoute, PlanWindow) it goes with the
+-- first run of one of them the route already has (insertQuest puts its pickup before that run), and once the plan is
+-- made with the run it was given (R.riders: {[quest row] = did}). No such run: it is not planned.
+R.riders = {}
+local function riderRun(alt, route)
+	for _, st in ipairs(route or {}) do
+		if st[1] == "dungeon" then for _, d in ipairs(alt) do if d == st[2] then return d end end end
+	end
+end
 function R.DungeonOf(q)
 	local did = q[F.DUNGEON]
+	local alt = q[F.ALTDUN]
+	if alt and alt ~= 0 then did = R.riderRoute and riderRun(alt, R.riderRoute) or R.riders[q] end
 	if not (did and did > 0) and nearElite(q) then did = q[F.NEAR] end
 	if did and did > 0 and R.DungeonsOn() and NQ.W.dungeons and NQ.W.dungeons[did] then return did end
 end
@@ -271,6 +283,8 @@ function R.Window(q, r)
 		-- group content: the quest's monsters (the bosses it needs included) may be up to 2 levels above us at the run,
 		-- and not grey; quests without monster data use the dungeon's published range
 		local fl, fh = q[F.FLO], q[F.FHI]
+		-- a quest of several dungeons: its monsters are every one of their bosses; the run it joins is the measure
+		if q[F.ALTDUN] and q[F.ALTDUN] ~= 0 then fl, fh = NQ.W.dungeons[did][2], NQ.W.dungeons[did][2] end
 		if not fl or fl < 0 or not fh or fh <= 0 then   -- no monster data: the dungeon's published range
 			fl, fh = NQ.W.dungeons[did][2], NQ.W.dungeons[did][3]
 		end
@@ -444,6 +458,25 @@ function R.Value(q, L, fl, db)
 	local rp = R.RepPlan(q, L)
 	if rp then kills = kills + rp.xp end   -- reputation kills (grey ones give nothing)
 	return (xp + kills) * bonus, xp, kills
+end
+
+-- each planned quest of several dungeons (F.ALTDUN) keeps the first run of one of them after its pickup (in the
+-- log: the first one); the rest have none. At the end of each plan pass and on the plan picked (R.Finish)
+function R.AssignRiders(route, log)
+	R.riderRoute = nil
+	R.riders = {}
+	for i, st in ipairs(route) do
+		local q = st[1] ~= "dungeon" and NQ.Q[st[2]]
+		if q and type(q[F.ALTDUN]) == "table" and not R.riders[q] then
+			local d
+			for j = log[st[2]] and 1 or i, #route do
+				local rs = route[j]
+				if rs[1] == "dungeon" then for _, a in ipairs(q[F.ALTDUN]) do if a == rs[2] then d = a end end end
+				if d then break end
+			end
+			R.riders[q] = d
+		end
+	end
 end
 
 -- quests of each dungeon (built once from the quest table)
@@ -1315,6 +1348,7 @@ function R.TimedFits(r, id, q, first, last)
 end
 
 local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, runTo)
+	if R.riderRoute then R.riderRoute = route end   -- (a quest of several dungeons: a run of this route)
 	local stops = questStops(id, q, inLog, logDone, pos)
 	local did = R.DungeonOf(q)
 	if not did or logDone or R.RunDone(id) then
@@ -1338,6 +1372,8 @@ local function insertQuest(route, id, q, inLog, logDone, pos, from, runFrom, run
 		if st[1] == "turnin" or st.afterRun then after[#after + 1] = st else before[#before + 1] = st end
 	end
 	local k = runAt(route, did)
+	-- a quest of several dungeons only joins a run that is there (R.DungeonOf): it never brings one
+	if not k and q[F.ALTDUN] and q[F.ALTDUN] ~= 0 then return nil end
 	-- index in r of route[at] (r: route with stops added; skip: a stop taken out; nil: the end)
 	local function runLo(r, skip, at)
 		at = at or runFrom
@@ -2285,6 +2321,7 @@ function R.PlanWindow(state, rules, region, opts)
 	if not followups then buildFollowups() end
 	local done = state.completed
 	local route, planned, nPlanned = {}, {}, 0
+	R.riderRoute = opts.seed or route   -- (quests of several dungeons: the runs of the route being built)
 	stopCache = {}
 	local fits = fitsFor(rules, region, skipped, state.log)   -- follow-ups a chain stretch may take
 	local lookahead = opts.lookahead or R.lookOver or db.lookahead or 200
@@ -2464,6 +2501,7 @@ function R.PlanWindow(state, rules, region, opts)
 	local cand, shortlist, hubs
 	local shortLevel   -- the projected level the shortlist was built at
 	local function rescore()
+		R.riderRoute = route
 		cand = {}
 		local anchors = { pos }
 		local step = max(1, floor(#route / 12))
@@ -3016,6 +3054,7 @@ function R.PlanWindow(state, rules, region, opts)
 				or u and "unsafe" or unplaceable[id] and "place" or "value" }
 		end
 	end
+	R.AssignRiders(route, state.log)
 	-- which planned quests each run serves (shown on the run step)
 	R.runQuests = {}
 	for pid in pairs(planned) do
@@ -3146,6 +3185,7 @@ end
 -- needed
 function R.Finish(route, state)
 	local at
+	R.AssignRiders(route, state.log)
 	route, at = R.FitLog(route, state)
 	return route, R.ToSteps(route, state, at)
 end
@@ -4396,6 +4436,7 @@ function R.Plan(state)
 	R.nowPlan = false   -- (in case a plan "right now" stopped half way)
 	R.picked, R.pickedInfo = nil, nil   -- which plan won (withRepaired): the window's chat line after a re-plan
 	R.lookOver = nil   -- (the fallback's, in case a plan errored inside it)
+	R.riders = {}   -- (each quest of several dungeons gets a run of this plan: PlanWindow)
 	if R.NowOn() then return R.PlanNow(state) end
 	local prev = R.warmPrev   -- the previous plan (experiment R.X.warm)
 	local ladder = R.Ladder()
