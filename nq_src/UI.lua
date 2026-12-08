@@ -1125,6 +1125,8 @@ local SECTIONS = {
 			choice = { { "best", "Best XP" }, { "near", "Shortest near me" }, { "zone", "Zone by zone" } } },
 		{ "nearPct", "XP threshold", "Only quests giving at least this share of grinding XP per hour, travel included.", 0, 200, 5,
 			function(v) return v .. "%" end, parent = "questMode", parentIs = "near" },
+		{ "zoneXPWeight", "Total XP weight", "How much a zone's total XP counts against its XP per hour. 0%: XP per hour only. Higher favors zones with more quests.", 0, 100, 5,
+			function(v) return v .. "%" end, parent = "questMode", parentIs = "zone" },
 		{ "logLimit", "Quest log limit", "The plan keeps at most this many quests in your log at once.", 10, 40, 1, function(v) return v .. " quests" end },
 		{ "lookahead", "Plan ahead", "The plan holds this many quests, unless fewer are left to do.", 20, 300, 10, function(v) return v .. " quests" end },
 		{ "repMaxMin", "Longest reputation grind", "Skip quests whose reputation objective takes longer than this.", 0, 600, 15, function(v) return v == 0 and "None" or v < 60 and v .. " min" or string.format("%g h", v / 60) end },

@@ -4229,8 +4229,15 @@ function R.ZonePlan(state, rules, region, normal, prev)
 		if cut then visits[#visits + 1] = cut end
 	end
 	if #visits == 0 then restore(); R.ZS.normal = R.ZS.normal + 1; return nil end
+	-- a visit's score blends its XP per hour and its total XP: (XP/h)^(1-w) x XP^w, w the "Total XP weight" setting,
+	-- so a zone with a quest or two at a high rate does not win over a zone full of good quests (w 30%: a zone with a
+	-- quarter of the XP needs about 1.8x the rate). A pair of visits (the look one visit further): their scores
+	-- averaged over their time
+	local w = min(1, max(0, (tonumber(NQ.db.zoneXPWeight) or 30) / 100))
+	local function blend(v) return (v.xp / v.t * 3600) ^ (1 - w) * max(v.xp, 1) ^ w end
+	for _, v in ipairs(visits) do v.s = blend(v) end
 	table.sort(visits, function(a, b)
-		local ra, rb = a.xp / a.t, b.xp / b.t
+		local ra, rb = a.s, b.s
 		if ra ~= rb then return ra > rb end
 		return a.z < b.z
 	end)
@@ -4239,21 +4246,21 @@ function R.ZonePlan(state, rules, region, normal, prev)
 	for k = 1, min(R.zoneQuick and 0 or Z.beam, #visits) do   -- (R.ZoneChain's later visits: no look further)
 		local v = visits[k]
 		local s2 = stateAfter(state, v.r, v.c, v.partial)
-		local seqR = v.xp / v.t
+		local seqR = v.s
 		local got = 0
 		for _, zc in ipairs(zoneCands(s2, rules, region, Z.top2 * ZONE_LOOK)) do
 			local w = planVisit(zc, s2, rules)
 			local cut = w and leaveAt(w, other(zc.z), s2)
-			if cut then seqR = max(seqR, (v.xp + cut.xp) / (v.t + cut.t)); got = got + 1 end
+			if cut then seqR = max(seqR, (v.s * v.t + blend(cut) * cut.t) / (v.t + cut.t)); got = got + 1 end
 			if got >= Z.top2 then break end
 		end
 		if not bestR or seqR > bestR + 1e-9 then best, bestR = v, seqR end
 	end
-	if not best then best = visits[1]; bestR = best.xp / best.t end   -- (beam 0: no look further)
+	if not best then best = visits[1]; bestR = best.s end   -- (beam 0: no look further)
 	local here = state.pos and state.pos[4]
 	if here and best.z ~= here then   -- stay where we are while it pays nearly as well
 		for _, v in ipairs(visits) do
-			if v.z == here and v.xp / v.t >= (Z.sticky or 1) * best.xp / best.t then best = v; R.ZS.sticky = (R.ZS.sticky or 0) + 1; break end
+			if v.z == here and v.s >= (Z.sticky or 1) * best.s then best = v; R.ZS.sticky = (R.ZS.sticky or 0) + 1; break end
 		end
 	end
 	restore()
@@ -4281,14 +4288,15 @@ function R.ZonePlan(state, rules, region, normal, prev)
 		restore()
 		R.stage = stage
 	end
+	best.s = best.s or blend(best)   -- (a polished visit is scored again for the debug line)
 	-- the plan: that visit only. Log quests the normal plan leaves out (and this visit does not use) may be dropped
 	local set = questSet(best.r)
 	local dropped = {}
 	for _, d in ipairs(keep[1] or {}) do if not set[d[1]] then dropped[#dropped + 1] = d end end
 	R.dropped, R.runQuests, R.blocked = dropped, {}, keep[3]
 	R.ZS.used, R.ZS.visits, R.ZS.stripped = R.ZS.used + 1, R.ZS.visits + #first, R.ZS.stripped + (best.bridged or 0)
-	dbg("zone first: %d zones looked at; map %d for %.0f min, %.0f XP (%.0f XP/h; with the next visit %.0f XP/h), %d turn-ins held for a later visit",
-		#first, best.z, best.t / 60, best.xp, best.xp / best.t * 3600, bestR * 3600, best.bridged or 0)
+	dbg("zone first: %d zones looked at; map %d for %.0f min, %.0f XP (%.0f XP/h; score %.0f, with the next visit %.0f), %d turn-ins held for a later visit",
+		#first, best.z, best.t / 60, best.xp, best.xp / best.t * 3600, best.s or 0, bestR, best.bridged or 0)
 	return best.r, best.partial
 end
 -- Questing mode "Zone by zone": visit after visit, each planned from where the one before ends (level, position,
