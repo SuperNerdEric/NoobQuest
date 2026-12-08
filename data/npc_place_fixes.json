@@ -1,0 +1,15 @@
+{
+ "_about": "Hand-checked NPC places for WoW Forever: QuestieDB files a few NPCs under zone 10074 (Blackrock Mountain), which has no map of its own; it maps to the Eastern Kingdoms continent map (uiMap 1415), which has no offline bounds and puts the NPC in the wrong spot in game. Each entry replaces the NPC's spawns with its Wowhead Forever map pin (zone = area id, spawns = [[x, y]] on that zone's map), read by hand from the saved pages (wowhead/quests/<id>.txt); 'why' quotes the page. tools/qdb.py applies it when it loads data/npcs.json, so every quest that deals with the NPC gets the place. Edited by hand only.",
+ "9026": {
+  "name": "Overmaster Pyron",
+  "zone": 51,
+  "spawns": [[26.0, 76.3]],
+  "why": "QuestieDB: zone 10074 at 46.818,67.705. Wowhead Forever quests 4262 and 3906 pin him at 'Searing Gorge [51]: requirement npc 9026 \"Overmaster Pyron\" at 26,76.3', about 60 yd from the Blackrock Depths portal; 4262 comment (Thottbot 2005-10-08): 'Overmaster Pyron can be found directly in front of the entrance to Blackrock Depths'"
+ },
+ "16033": {
+  "name": "Bodley",
+  "zone": 46,
+  "spawns": [[32.2, 25.6]],
+  "why": "QuestieDB: zone 10074 at 48.896,63.93. Wowhead Forever quests 8960, 8961 and 8970 pin him at 'Burning Steppes [46]: start npc 16033 \"Bodley\" at 32.2,25.6'"
+ }
+}

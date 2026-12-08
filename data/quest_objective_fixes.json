@@ -2089,5 +2089,90 @@
   "274041": {
    "carried": true
   }
+ },
+ "4742": {
+  "why": "Unadorned Seal of Ascension listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page pins Lower Blackrock Spire mobs (Scarshield Acolyte, Legionnaire, Spellbinder, Quartermaster Zigris) and comments say 'Unadorned Seal of Ascension = random drop from any mob in instance (or buy it off AH)' (Allakhazam)",
+  "12219": {
+   "exclude": [
+    9046
+   ]
+  }
+ },
+ "8935": {
+  "why": "Shadowcraft Belt listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Shadow Hunter Vosh'gajin in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9236 \"Shadow Hunter Vosh'gajin\"')",
+  "16713": {
+   "exclude": [
+    9046
+   ],
+   "mobs": [
+    9236
+   ]
+  }
+ },
+ "8941": {
+  "why": "Shadowcraft Belt listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Shadow Hunter Vosh'gajin in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9236 \"Shadow Hunter Vosh'gajin\"') (Horde twin of 8935)",
+  "16713": {
+   "exclude": [
+    9046
+   ],
+   "mobs": [
+    9236
+   ]
+  }
+ },
+ "84168": {
+  "why": "Shadowcraft Belt listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Shadow Hunter Vosh'gajin in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9236 \"Shadow Hunter Vosh'gajin\"') (later copy of 8935)",
+  "16713": {
+   "exclude": [
+    9046
+   ],
+   "mobs": [
+    9236
+   ]
+  }
+ },
+ "84175": {
+  "why": "Shadowcraft Belt listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Shadow Hunter Vosh'gajin in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9236 \"Shadow Hunter Vosh'gajin\"') (later copy of 8941)",
+  "16713": {
+   "exclude": [
+    9046
+   ],
+   "mobs": [
+    9236
+   ]
+  }
+ },
+ "8942": {
+  "why": "Cord of Elements listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Pyroguard Emberseer in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9816 \"Pyroguard Emberseer\"')",
+  "16673": {
+   "exclude": [
+    9046
+   ],
+   "mobs": [
+    9816
+   ]
+  }
+ },
+ "84176": {
+  "why": "Cord of Elements listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Pyroguard Emberseer in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9816 \"Pyroguard Emberseer\"') (later copy of 8942)",
+  "16673": {
+   "exclude": [
+    9046
+   ],
+   "mobs": [
+    9816
+   ]
+  }
+ },
+ "97448": {
+  "why": "Cord of Elements listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Pyroguard Emberseer in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9816 \"Pyroguard Emberseer\"') (Alliance twin of 84176)",
+  "16673": {
+   "exclude": [
+    9046
+   ],
+   "mobs": [
+    9816
+   ]
+  }
  }
 }
