@@ -4276,7 +4276,7 @@ end
 -- nearest first. No guide route, no improvement passes: those optimize the whole plan's XP, which this mode trades for
 -- always doing what is closest.
 function R.NearOn() return NQ.db.questMode == "near" end
-function R.NearBar(L) return (tonumber(NQ.db.nearPct) or 100) / 100 * R.GrindRate(L) end
+function R.NearBar(L) return (tonumber(NQ.db.nearPct) or 50) / 100 * R.GrindRate(L) end
 
 -- The planned route re-ordered greedily: always the closest stop (by travel time) that may go next. Stops that must
 -- stay together move as one block: an escort's or timed quest's chained stops with everything between them and the
