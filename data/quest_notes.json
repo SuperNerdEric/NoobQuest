@@ -1227,7 +1227,8 @@
     "y": 48.0,
     "only": [
      "S2"
-    ]
+    ],
+    "icon": "Travel"
    }
   ]
  },
@@ -2357,7 +2358,8 @@
     "text": "Follow the torches uphill",
     "uiMap": 1440,
     "x": 53.5,
-    "y": 72.5
+    "y": 72.5,
+    "icon": "Travel"
    }
   ]
  },
@@ -4094,7 +4096,8 @@
     "text": "Take the ramp into Highperch",
     "uiMap": 1441,
     "x": 14.0,
-    "y": 33.0
+    "y": 33.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -4799,7 +4802,8 @@
     "y": 55.8,
     "only": [
      "S1"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "viaLeash": 150
@@ -5556,7 +5560,8 @@
     "text": "Drop from the north rim onto the metal walkway below.",
     "uiMap": 1427,
     "x": 48.8,
-    "y": 44.1
+    "y": 44.1,
+    "icon": "Travel"
    },
    {
     "text": "Enter the far-right Slag Pit cave; stay left.",
@@ -5839,7 +5844,8 @@
     "text": "Enter the root cellar",
     "uiMap": 1420,
     "x": 12.9,
-    "y": 65.7
+    "y": 65.7,
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60,
@@ -6251,7 +6257,8 @@
     "uiMap": 1457,
     "x": 33.0,
     "y": 16.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "turnin": "Underground inside the Enclave tree"
@@ -6266,7 +6273,8 @@
     "uiMap": 1457,
     "x": 33.0,
     "y": 16.0,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -6410,7 +6418,8 @@
     "text": "Take the hidden path up",
     "uiMap": 1424,
     "x": 75.4,
-    "y": 24.3
+    "y": 24.3,
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -6428,7 +6437,8 @@
     "uiMap": 1424,
     "x": 75.4,
     "y": 24.3,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -6442,7 +6452,8 @@
     "uiMap": 1447,
     "x": 28.2,
     "y": 50.3,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -6982,7 +6993,8 @@
     "text": "Climb the ridge up the peak",
     "uiMap": 1413,
     "x": 51.1,
-    "y": 22.7
+    "y": 22.7,
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -7102,7 +7114,8 @@
     "text": "Take the path up the mountain",
     "uiMap": 2521,
     "x": 57.72,
-    "y": 60.92
+    "y": 60.92,
+    "icon": "Travel"
    }
   ]
  },
@@ -7831,7 +7844,8 @@
     "uiMap": 1413,
     "x": 55.07,
     "y": 31.39,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "turnin": "On top of Thorn Hill"
@@ -7846,14 +7860,16 @@
     "uiMap": 1413,
     "x": 55.07,
     "y": 31.39,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    },
    {
     "text": "Climb the ridge up",
     "uiMap": 1413,
     "x": 55.07,
     "y": 31.39,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "accept": "On top of Thorn Hill",
@@ -7884,7 +7900,8 @@
     "text": "Take the lit path up",
     "uiMap": 1438,
     "x": 48.8,
-    "y": 62.8
+    "y": 62.8,
+    "icon": "Travel"
    }
   ]
  },
@@ -7911,7 +7928,8 @@
     "text": "Take the ramp into Highperch",
     "uiMap": 1441,
     "x": 14.0,
-    "y": 33.0
+    "y": 33.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -7925,7 +7943,8 @@
     "uiMap": 1456,
     "x": 66.0,
     "y": 48.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60
@@ -8013,7 +8032,8 @@
     "uiMap": 1413,
     "x": 36.0,
     "y": 57.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60,
@@ -8028,7 +8048,8 @@
     "text": "Take the ramp above ravine",
     "uiMap": 1411,
     "x": 53.0,
-    "y": 38.0
+    "y": 38.0,
+    "icon": "Travel"
    },
    {
     "text": "Enter Dustwind Cave",
@@ -8067,7 +8088,8 @@
     "uiMap": 1454,
     "x": 54.0,
     "y": 45.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "viaLeash": 40,
@@ -8083,7 +8105,8 @@
     "uiMap": 1456,
     "x": 54.0,
     "y": 45.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "viaLeash": 40,
@@ -8155,7 +8178,8 @@
     "uiMap": 1426,
     "x": 86.5,
     "y": 47.2,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "turnin": "Cave atop the trail"
@@ -8170,7 +8194,8 @@
     "uiMap": 1432,
     "x": 31.4,
     "y": 58.2,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -8229,7 +8254,8 @@
     "uiMap": 1426,
     "x": 86.5,
     "y": 47.2,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "accept": "Click the brazier atop the shrine",
@@ -8381,7 +8407,8 @@
     "uiMap": 1424,
     "x": 87.5,
     "y": 47.7,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    }
   ]
  },
@@ -8554,7 +8581,8 @@
     "text": "Take the mountain trail up",
     "uiMap": 1426,
     "x": 26.0,
-    "y": 68.7
+    "y": 68.7,
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60
@@ -8586,7 +8614,8 @@
     "text": "Enter through the wall crack",
     "uiMap": 1416,
     "x": 34.0,
-    "y": 53.3
+    "y": 53.3,
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60
@@ -8679,7 +8708,8 @@
     "uiMap": 1417,
     "x": 80.98,
     "y": 39.99,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    },
    {
     "text": "Enter the cave",
@@ -8773,7 +8803,8 @@
     "text": "Enter through the wall hole",
     "uiMap": 1417,
     "x": 21.0,
-    "y": 70.0
+    "y": 70.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -8786,7 +8817,8 @@
     "text": "Enter through the wall hole",
     "uiMap": 1417,
     "x": 21.0,
-    "y": 70.0
+    "y": 70.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -8799,7 +8831,8 @@
     "text": "Enter through the wall hole",
     "uiMap": 1417,
     "x": 21.0,
-    "y": 70.0
+    "y": 70.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -8843,7 +8876,8 @@
     "uiMap": 1417,
     "x": 57.3,
     "y": 71.8,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60,
@@ -8858,7 +8892,8 @@
     "text": "Take the path left of Stromgarde",
     "uiMap": 1417,
     "x": 31.5,
-    "y": 63.5
+    "y": 63.5,
+    "icon": "Travel"
    },
    {
     "text": "Enter the cave",
@@ -8980,7 +9015,8 @@
     "text": "Take the ridge path up",
     "uiMap": 1413,
     "x": 51.1,
-    "y": 22.7
+    "y": 22.7,
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60,
@@ -9018,7 +9054,8 @@
     "uiMap": 1440,
     "x": 55.0,
     "y": 51.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "turnin": "Click the Hidden Shrine"
@@ -9032,7 +9069,8 @@
     "text": "Take the path to Iris Lake",
     "uiMap": 1440,
     "x": 41.0,
-    "y": 50.0
+    "y": 50.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -9350,7 +9388,8 @@
     "text": "Climb the cliff here",
     "uiMap": 1447,
     "x": 53.5,
-    "y": 78.5
+    "y": 78.5,
+    "icon": "Travel"
    }
   ],
   "viaLeash": 120
@@ -9514,7 +9553,8 @@
     "uiMap": 1428,
     "x": 75.0,
     "y": 37.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "turnin": "Click her remains, talk to ghost"
@@ -9544,7 +9584,8 @@
     "text": "Walk up the crater here",
     "uiMap": 1418,
     "x": 25.0,
-    "y": 65.0
+    "y": 65.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -9727,7 +9768,8 @@
     "uiMap": 1452,
     "x": 52.0,
     "y": 56.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "viaLeash": 150
@@ -9757,14 +9799,16 @@
     "uiMap": 1452,
     "x": 52.0,
     "y": 56.0,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    },
    {
     "text": "Step on the blue rune",
     "uiMap": 1452,
     "x": 52.0,
     "y": 56.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -9883,7 +9927,8 @@
     "text": "Step on the teleport rune",
     "uiMap": 1435,
     "x": 48.0,
-    "y": 23.0
+    "y": 23.0,
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -9950,7 +9995,8 @@
     "y": 37.0,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    }
   ]
  },
@@ -10088,7 +10134,8 @@
     "y": 44.0,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60
@@ -10160,7 +10207,8 @@
     "text": "Take the path up the slope",
     "uiMap": 1439,
     "x": 52.4,
-    "y": 35.8
+    "y": 35.8,
+    "icon": "Travel"
    },
    {
     "text": "Enter the den cave",
@@ -10591,7 +10639,8 @@
     "y": 44.8,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    },
    {
     "text": "Enter the crypt",
@@ -10600,7 +10649,8 @@
     "y": 41.0,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "viaLeash": 40,
@@ -10681,7 +10731,8 @@
     "y": 76.1,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -10729,14 +10780,16 @@
     "uiMap": 1426,
     "x": 36.3,
     "y": 52.5,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    },
    {
     "text": "Climb the path up the ridge",
     "uiMap": 1426,
     "x": 36.3,
     "y": 52.5,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -10749,7 +10802,8 @@
     "text": "Take the hidden path up",
     "uiMap": 1426,
     "x": 59.5,
-    "y": 50.4
+    "y": 50.4,
+    "icon": "Travel"
    }
   ]
  },
@@ -10762,7 +10816,8 @@
     "text": "Take the path up east",
     "uiMap": 1426,
     "x": 37.0,
-    "y": 42.0
+    "y": 42.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -10811,7 +10866,8 @@
     "uiMap": 1426,
     "x": 63.5,
     "y": 59.5,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -10825,7 +10881,8 @@
     "uiMap": 1426,
     "x": 63.5,
     "y": 59.5,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    }
   ]
  },
@@ -10839,7 +10896,8 @@
     "uiMap": 1426,
     "x": 63.5,
     "y": 59.5,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -11134,7 +11192,8 @@
     "text": "Take the eastbound trail",
     "uiMap": 1411,
     "x": 49.7,
-    "y": 28.6
+    "y": 28.6,
+    "icon": "Travel"
    },
    {
     "text": "Go through the tunnel",
@@ -11173,7 +11232,8 @@
     "text": "Enter the canyon",
     "uiMap": 1411,
     "x": 39.0,
-    "y": 32.0
+    "y": 32.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -11327,7 +11387,8 @@
     "y": 38.8,
     "only": [
      "#3"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "viaLeash": 40
@@ -11354,7 +11415,8 @@
     "text": "Take the ramp up",
     "uiMap": 1441,
     "x": 14.0,
-    "y": 33.0
+    "y": 33.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -11948,7 +12010,8 @@
     "uiMap": 1437,
     "x": 53.17,
     "y": 65.67,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -11962,14 +12025,16 @@
     "uiMap": 1437,
     "x": 53.17,
     "y": 65.67,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    },
    {
     "text": "Take the path up the hill",
     "uiMap": 1437,
     "x": 53.17,
     "y": 65.67,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -11983,7 +12048,8 @@
     "uiMap": 1412,
     "x": 39.7,
     "y": 16.9,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -11997,14 +12063,16 @@
     "uiMap": 1437,
     "x": 34.0,
     "y": 40.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    },
    {
     "text": "Take the long ramp up",
     "uiMap": 1437,
     "x": 37.0,
     "y": 43.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -12018,14 +12086,16 @@
     "uiMap": 1437,
     "x": 34.0,
     "y": 40.0,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    },
    {
     "text": "Take the long ramp up",
     "uiMap": 1437,
     "x": 37.0,
     "y": 43.0,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    }
   ]
  },
@@ -12064,7 +12134,8 @@
     "text": "Enter the narrow ravine",
     "uiMap": 1448,
     "x": 36.0,
-    "y": 67.0
+    "y": 67.0,
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60,
@@ -12103,7 +12174,8 @@
     "y": 67.0,
     "only": [
      "S1"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60,
@@ -12122,7 +12194,8 @@
     "y": 20.0,
     "only": [
      "#4"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60
@@ -12406,7 +12479,8 @@
     "text": "Take the hidden ramp up",
     "uiMap": 1444,
     "x": 51.0,
-    "y": 32.0
+    "y": 32.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -12419,7 +12493,8 @@
     "text": "Take the path up",
     "uiMap": 1444,
     "x": 74.7,
-    "y": 35.6
+    "y": 35.6,
+    "icon": "Travel"
    }
   ]
  },
@@ -12432,7 +12507,8 @@
     "text": "Take the path up",
     "uiMap": 1444,
     "x": 68.5,
-    "y": 39.6
+    "y": 39.6,
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -12846,7 +12922,8 @@
     "uiMap": 1443,
     "x": 67.0,
     "y": 15.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -13000,7 +13077,8 @@
     "text": "Take the path up",
     "uiMap": 1432,
     "x": 40.0,
-    "y": 67.0
+    "y": 67.0,
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -13919,14 +13997,16 @@
     "uiMap": 1458,
     "x": 52.4,
     "y": 64.1,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    },
    {
     "text": "Take the stairs down",
     "uiMap": 1458,
     "x": 52.4,
     "y": 64.1,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -14011,7 +14091,8 @@
     "y": 73.0,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -14146,7 +14227,8 @@
     "y": 46.0,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "viaLeash": 40,
@@ -14212,7 +14294,8 @@
     "uiMap": 2548,
     "x": 50.0,
     "y": 46.0,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    }
   ],
   "viaLeash": 40
@@ -14440,20 +14523,23 @@
     "uiMap": 2548,
     "x": 50.0,
     "y": 46.0,
-    "for": "accept"
-   },
-   {
-    "text": "Enter the cellar",
-    "uiMap": 2548,
-    "x": 50.0,
-    "y": 46.0
+    "for": "accept",
+    "icon": "Travel"
    },
    {
     "text": "Enter the cellar",
     "uiMap": 2548,
     "x": 50.0,
     "y": 46.0,
-    "for": "turnin"
+    "icon": "Travel"
+   },
+   {
+    "text": "Enter the cellar",
+    "uiMap": 2548,
+    "x": 50.0,
+    "y": 46.0,
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -14502,7 +14588,8 @@
     "text": "Enter the church",
     "uiMap": 2548,
     "x": 61.47,
-    "y": 84.83
+    "y": 84.83,
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -14648,7 +14735,8 @@
     "text": "Enter the basement",
     "uiMap": 2548,
     "x": 45.7,
-    "y": 51.2
+    "y": 51.2,
+    "icon": "Travel"
    }
   ],
   "viaLeash": 40
@@ -14729,7 +14817,8 @@
     "y": 32.0,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -14862,7 +14951,8 @@
     "y": 50.0,
     "only": [
      "#3"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -14878,7 +14968,8 @@
     "text": "Drop onto the metal walkway",
     "uiMap": 1427,
     "x": 48.8,
-    "y": 44.1
+    "y": 44.1,
+    "icon": "Travel"
    },
    {
     "text": "Enter the far-right cave",
@@ -14900,7 +14991,8 @@
     "text": "Drop onto the metal walkway",
     "uiMap": 1427,
     "x": 48.8,
-    "y": 44.1
+    "y": 44.1,
+    "icon": "Travel"
    },
    {
     "text": "Enter the left cave",
@@ -15068,7 +15160,8 @@
     "text": "Take the ramp up the mountain",
     "uiMap": 1451,
     "x": 41.0,
-    "y": 91.0
+    "y": 91.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -15081,7 +15174,8 @@
     "text": "Take the path up the mountain",
     "uiMap": 1451,
     "x": 41.0,
-    "y": 91.0
+    "y": 91.0,
+    "icon": "Travel"
    }
   ],
   "turnin": "Top of the watchtower"
@@ -15343,7 +15437,8 @@
     "text": "Enter through the wall break",
     "uiMap": 1458,
     "x": 47.0,
-    "y": 75.0
+    "y": 75.0,
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -15392,7 +15487,8 @@
     "text": "Take the hidden path up",
     "uiMap": 1421,
     "x": 60.4,
-    "y": 74.8
+    "y": 74.8,
+    "icon": "Travel"
    },
    {
     "text": "Enter the cave",
@@ -15550,7 +15646,8 @@
     "text": "Take the hidden path up",
     "uiMap": 1442,
     "x": 69.0,
-    "y": 40.0
+    "y": 40.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -15563,7 +15660,8 @@
     "text": "Take the back path west",
     "uiMap": 1442,
     "x": 44.0,
-    "y": 64.0
+    "y": 64.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -15577,7 +15675,8 @@
     "uiMap": 1442,
     "x": 44.0,
     "y": 64.0,
-    "for": "obj"
+    "for": "obj",
+    "icon": "Travel"
    }
   ],
   "objUse": {
@@ -15593,19 +15692,22 @@
     "text": "Follow the ravine road",
     "uiMap": 1442,
     "x": 67.7,
-    "y": 86.8
+    "y": 86.8,
+    "icon": "Travel"
    },
    {
     "text": "Follow the ravine road",
     "uiMap": 1442,
     "x": 65.1,
-    "y": 91.7
+    "y": 91.7,
+    "icon": "Travel"
    },
    {
     "text": "Follow the ravine road",
     "uiMap": 1442,
     "x": 63.6,
-    "y": 94.2
+    "y": 94.2,
+    "icon": "Travel"
    },
    {
     "text": "Enter the cave",
@@ -15659,7 +15761,8 @@
     "uiMap": 1424,
     "x": 87.5,
     "y": 47.7,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "accept": "On ledge below the dam camp"
@@ -16038,7 +16141,8 @@
     "only": [
      "S2",
      "S3"
-    ]
+    ],
+    "icon": "Travel"
    }
   ]
  },
@@ -16265,7 +16369,8 @@
     "y": 39.99,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    },
    {
     "text": "Enter the cave",
@@ -16350,7 +16455,8 @@
     "uiMap": 1434,
     "x": 49.8,
     "y": 38.3,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    }
   ]
  },
@@ -16567,7 +16673,8 @@
     "text": "Take the ramp up the ridge",
     "uiMap": 1449,
     "x": 53.0,
-    "y": 42.8
+    "y": 42.8,
+    "icon": "Travel"
    }
   ],
   "objUse": {
@@ -16596,7 +16703,8 @@
     "text": "Enter the Isle valley",
     "uiMap": 1444,
     "x": 35.0,
-    "y": 88.0
+    "y": 88.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -16667,7 +16775,8 @@
     "text": "Take the hidden path up",
     "uiMap": 1438,
     "x": 39.56,
-    "y": 76.64
+    "y": 76.64,
+    "icon": "Travel"
    }
   ]
  },
@@ -16947,7 +17056,8 @@
     "uiMap": 1442,
     "x": 71.8,
     "y": 91.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -16963,7 +17073,8 @@
     "y": 52.0,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -17070,7 +17181,8 @@
     "uiMap": 1413,
     "x": 44.3,
     "y": 12.2,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "turnin": "On top of the ridge"
@@ -17103,7 +17215,8 @@
     "text": "Take the path up",
     "uiMap": 1413,
     "x": 63.7,
-    "y": 44.2
+    "y": 44.2,
+    "icon": "Travel"
    }
   ]
  },
@@ -17355,14 +17468,16 @@
     "uiMap": 1441,
     "x": 54.66,
     "y": 44.67,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    },
    {
     "text": "Take the ramp up",
     "uiMap": 1441,
     "x": 54.66,
     "y": 44.67,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -17424,7 +17539,8 @@
     "text": "Climb up from the bay",
     "uiMap": 1445,
     "x": 55.8,
-    "y": 50.0
+    "y": 50.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -17448,7 +17564,8 @@
     "text": "Take the ramp up to Highperch",
     "uiMap": 1441,
     "x": 14.0,
-    "y": 33.0
+    "y": 33.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -17462,7 +17579,8 @@
     "uiMap": 1441,
     "x": 14.0,
     "y": 33.0,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    }
   ],
   "escort": true
@@ -17477,7 +17595,8 @@
     "uiMap": 1441,
     "x": 31.1,
     "y": 36.9,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    }
   ],
   "escort": true
@@ -17505,7 +17624,8 @@
     "text": "Take the ramp up the pinnacle",
     "uiMap": 1441,
     "x": 31.1,
-    "y": 36.9
+    "y": 36.9,
+    "icon": "Travel"
    }
   ]
  },
@@ -17518,7 +17638,8 @@
     "text": "Take the ramp up",
     "uiMap": 1456,
     "x": 31.2,
-    "y": 37.0
+    "y": 37.0,
+    "icon": "Travel"
    }
   ],
   "objUse": {
@@ -17534,7 +17655,8 @@
     "text": "Take the ramp up",
     "uiMap": 1441,
     "x": 31.1,
-    "y": 36.9
+    "y": 36.9,
+    "icon": "Travel"
    }
   ]
  },
@@ -17816,7 +17938,8 @@
     "text": "Enter the crypt",
     "uiMap": 1420,
     "x": 52.3,
-    "y": 26.7
+    "y": 26.7,
+    "icon": "Travel"
    }
   ],
   "viaLeash": 40,
@@ -17880,7 +18003,8 @@
     "text": "Enter the basement",
     "uiMap": 1420,
     "x": 12.9,
-    "y": 65.7
+    "y": 65.7,
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60
@@ -17894,7 +18018,8 @@
     "text": "Enter the crypt basement",
     "uiMap": 1458,
     "x": 12.9,
-    "y": 65.7
+    "y": 65.7,
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60
@@ -18083,7 +18208,8 @@
     "text": "Enter the crypt basement",
     "uiMap": 1420,
     "x": 12.9,
-    "y": 65.7
+    "y": 65.7,
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60
@@ -18097,7 +18223,8 @@
     "text": "Enter the crypt basement",
     "uiMap": 1420,
     "x": 12.9,
-    "y": 65.7
+    "y": 65.7,
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60
@@ -18119,7 +18246,8 @@
     "text": "Take the path up the ridge",
     "uiMap": 1449,
     "x": 52.0,
-    "y": 41.0
+    "y": 41.0,
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -18138,7 +18266,8 @@
     "text": "Take the path up the ridge",
     "uiMap": 1449,
     "x": 52.0,
-    "y": 41.0
+    "y": 41.0,
+    "icon": "Travel"
    }
   ]
  },
@@ -18238,7 +18367,8 @@
     "text": "Take the path up the ridge",
     "uiMap": 1449,
     "x": 52.0,
-    "y": 41.0
+    "y": 41.0,
+    "icon": "Travel"
    }
   ],
   "hints": {
@@ -18525,7 +18655,8 @@
     "uiMap": 1458,
     "x": 49.0,
     "y": 59.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "timer": 5,
@@ -18564,28 +18695,32 @@
     "uiMap": 1413,
     "x": 50.4,
     "y": 35.5,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    },
    {
     "text": "Climb the mountain ramp",
     "uiMap": 1413,
     "x": 50.4,
     "y": 35.5,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    },
    {
     "text": "Drop down to left eye",
     "uiMap": 1413,
     "x": 46.0,
     "y": 33.3,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    },
    {
     "text": "Drop down to left eye",
     "uiMap": 1413,
     "x": 46.0,
     "y": 33.3,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "accept": "Cave in left eye of face",
@@ -18614,14 +18749,16 @@
     "uiMap": 1413,
     "x": 48.4,
     "y": 29.96,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    },
    {
     "text": "Follow the path up",
     "uiMap": 1413,
     "x": 47.85,
     "y": 31.67,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "turnin": "Hut on top of mountain"
@@ -18907,7 +19044,8 @@
     "y": 64.0,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    },
    {
     "text": "Enter the naga camp",
@@ -18916,7 +19054,8 @@
     "y": 63.0,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60
@@ -18963,7 +19102,8 @@
     "uiMap": 1436,
     "x": 26.7,
     "y": 17.8,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
@@ -19061,7 +19201,8 @@
     "y": 49.1,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    },
    {
     "text": "Cross the planks to the ledge",
@@ -19070,7 +19211,8 @@
     "y": 50.93,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "viaLeash": 40,
@@ -19093,14 +19235,16 @@
     "uiMap": 1437,
     "x": 34.0,
     "y": 40.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    },
    {
     "text": "Take the ramp up",
     "uiMap": 1437,
     "x": 37.0,
     "y": 43.0,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60
@@ -19115,14 +19259,16 @@
     "uiMap": 1437,
     "x": 34.0,
     "y": 40.0,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    },
    {
     "text": "Take the ramp up",
     "uiMap": 1437,
     "x": 37.0,
     "y": 43.0,
-    "for": "accept"
+    "for": "accept",
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60
@@ -19304,7 +19450,8 @@
     "y": 49.1,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    },
    {
     "text": "Turn left along the ledge",
@@ -19313,7 +19460,8 @@
     "y": 49.0,
     "only": [
      "#1"
-    ]
+    ],
+    "icon": "Travel"
    }
   ],
   "viaLeash": 60,
@@ -19352,7 +19500,8 @@
     "only": [
      "#2",
      "S1"
-    ]
+    ],
+    "icon": "Travel"
    },
    {
     "text": "Enter the cave",
@@ -19502,7 +19651,8 @@
     "uiMap": 1446,
     "x": 59.0,
     "y": 95.2,
-    "for": "turnin"
+    "for": "turnin",
+    "icon": "Travel"
    }
   ]
  },
