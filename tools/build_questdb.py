@@ -41,8 +41,10 @@ def hostile_to(npc, fac):
         sp = spawns(npc)                   # townsfolk of a capital (Boborus Overvolt in Ironforge): its own side's
         if sp and all(CAPITALS.get(qdb.zname(z)) == fac for z, _, _ in sp): return False
         # spawns in capitals of both sides: ambient or event, never a monster of the wild (town Cat 165189 at levels
-        # 7-30, the Infernal 278863 of an invasion, tents): no monster lives in Stormwind and Orgrimmar alike
-        if {CAPITALS.get(qdb.zname(z)) for z, _, _ in sp} >= {'A', 'H'}: return False
+        # 7-30, the Infernal 278863 of an invasion, tents): no monster lives in Stormwind and Orgrimmar alike. Only
+        # capitals: a warlock's summoning circles (Summoned Incubus 185335, killed for The Binding) stay hostile
+        caps = [CAPITALS.get(qdb.zname(z)) for z, _, _ in sp]
+        if set(caps) >= {'A', 'H'} and None in caps: return False
         return not f
     eg = FT.get(ft)
     if eg is None: return not f
