@@ -2277,8 +2277,14 @@ local zq = R.ZoneQuests(state, rules)[pick.z] or {}
 for _, st in ipairs(R.lastRoute or {}) do
 	if st[1] ~= "dungeon" and zq[st[2]] ~= true then fails[#fails + 1] = "zone by zone: quest " .. st[2] .. " not the zone's within the rules"; break end
 end
-local to = R.ZoneGrindTo(state, rules, pick.z, 60)
-if to ~= nil and not (to > state.level) then fails[#fails + 1] = "zone by zone: grind to " .. tostring(to) end
+for _, s in ipairs(zs) do if s[1] == NQ.STEP.GRIND then fails[#fails + 1] = "zone by zone: a grind step"; break end end
+-- a visit of tier 2 (no quest within the rules left anywhere): any monster level; tier 3 elites too, for its plan only
+local t2 = R.ZoneTierRules(rules, 2)
+if t2.above ~= 99 or R.zoneElite then fails[#fails + 1] = "zone by zone: tier 2 rules" end
+local t3 = R.ZoneTierRules(rules, 3)
+if not (R.EliteOn() and t3.anyElite and t3.guard == 0) then fails[#fails + 1] = "zone by zone: tier 3 rules" end
+R.Plan(state)
+if R.zoneElite then fails[#fails + 1] = "zone by zone: elites left on after a plan" end
 NQ.ZoneRoute = {}
 R.Plan(state)
 if R.zoneState ~= "noseq" or not (G.ZonePin() or ""):find("no zone route") then fails[#fails + 1] = "zone by zone with no route" end
