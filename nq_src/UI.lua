@@ -229,7 +229,7 @@ local main, lines, status, title
 -- and macros are only refreshed out of combat (texts still update).
 local SLOT_H, TOP, WIDTH, MAIN_HEAD, MAIN_FOOT = 28, -48, 330, 40, 38
 local layoutPending = false
-local ITEM_SIZE = 20   -- a step's item button (UI.SetLine), left of the verb
+UI.ITEM_SIZE = 20   -- a step's item button (UI.SetLine), left of the verb (a field: UI.lua is at Lua's 200-locals limit)
 
 local function lineButton(i)
 	local b = CreateFrame("Button", "NoobQuestStepButton" .. i, main, "SecureActionButtonTemplate")
@@ -255,7 +255,7 @@ local function lineButton(i)
 	-- the item the step uses, as a square icon button left of the verb (like Questie's tracker): click uses it,
 	-- hover shows the item, a cooldown spiral and the count in the bags (greyed when none)
 	local ib = CreateFrame("Button", "NoobQuestStepItem" .. i, main, "SecureActionButtonTemplate")
-	ib:SetSize(ITEM_SIZE, ITEM_SIZE)
+	ib:SetSize(UI.ITEM_SIZE, UI.ITEM_SIZE)
 	ib:SetPoint("TOPLEFT", main, "TOPLEFT", 10, TOP - (i - 1) * SLOT_H + 3)
 	if ib.RegisterForClicks then ib:RegisterForClicks("AnyUp", "AnyDown") end
 	tex(ib, "BACKGROUND", C.border):SetAllPoints(true)
@@ -280,7 +280,7 @@ local function lineButton(i)
 end
 
 -- icon, count and cooldown of a line's item button (not secure: also fine in combat)
-local function itemIcon(id)
+function UI.ItemIcon(id)
 	if C_Item and C_Item.GetItemIconByID then
 		local ok, icon = pcall(C_Item.GetItemIconByID, id)
 		if ok and icon then return icon end
@@ -288,10 +288,10 @@ local function itemIcon(id)
 	return "Interface\\Icons\\INV_Misc_QuestionMark"
 end
 
-local function refreshItem(ib)
+function UI.RefreshItem(ib)
 	local id = ib.itemID
 	if not id then return end
-	ib.icon:SetTexture(itemIcon(id))
+	ib.icon:SetTexture(UI.ItemIcon(id))
 	local n = NQ.ItemCount and NQ.ItemCount(id) or 0
 	ib.count:SetText(n > 1 and n or "")
 	ib.icon:SetDesaturated(n == 0 or ib.off)
@@ -431,16 +431,16 @@ function UI.SetLine(i, s, rest, verb, who, hostile, off)
 	b.verb:SetText(verb and (prefix .. (off and GREY or clickable and LINK or PLAIN) .. verb .. "|r") or prefix)
 	b.rest:SetText(rest or "")
 	local ib = b.item
-	if ib.itemID and ib.itemID == shownItem and ib:IsShown() then ib.off = off; refreshItem(ib) end
+	if ib.itemID and ib.itemID == shownItem and ib:IsShown() then ib.off = off; UI.RefreshItem(ib) end
 	if InCombatLockdown() then layoutPending = true; return end   -- secure button: size and macro after combat
 	local x0 = 10
 	if shownItem then
 		ib.itemID, ib.off = shownItem, off
 		ib:SetAttribute("type", not off and "item" or nil)
 		ib:SetAttribute("item", "item:" .. shownItem)
-		refreshItem(ib)
+		UI.RefreshItem(ib)
 		ib:Show()
-		x0 = 10 + ITEM_SIZE + 4
+		x0 = 10 + UI.ITEM_SIZE + 4
 	else
 		ib.itemID = nil
 		ib:SetAttribute("type", nil)
@@ -503,7 +503,7 @@ regen:RegisterEvent("BAG_UPDATE_COOLDOWN")
 regen:RegisterEvent("BAG_UPDATE_DELAYED")
 regen:SetScript("OnEvent", function(_, event)
 	if event ~= "PLAYER_REGEN_ENABLED" then
-		for _, b in ipairs(lines or {}) do if b.item.itemID and b.item:IsShown() then refreshItem(b.item) end end
+		for _, b in ipairs(lines or {}) do if b.item.itemID and b.item:IsShown() then UI.RefreshItem(b.item) end end
 		return
 	end
 	if layoutPending then layoutPending = false; UI.Update() end
