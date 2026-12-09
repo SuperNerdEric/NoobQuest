@@ -14,6 +14,7 @@ on:
       - '!data/route_*.json'
       - '!data/zones_*.json'
       - '!data/rxp_routes*'
+      - '!data/objective_icons.json'   # the arrow's icons: the planner never reads them
       - 'nq_src/Router.lua'
       - 'nq_src/Travel.lua'
       - 'nq_src/Data.lua'
@@ -101,7 +102,7 @@ jobs:
           for i in 1 2 3 4 5; do
             git reset -q --hard
             git fetch -q origin main
-            if ! git diff --quiet "$GITHUB_SHA" origin/main -- $INPUTS ':!data/route_*.json' ':!data/zones_*.json'; then
+            if ! git diff --quiet "$GITHUB_SHA" origin/main -- $INPUTS ':!data/route_*.json' ':!data/zones_*.json' ':!data/objective_icons.json'; then
               echo "main changed the zone route inputs since $built; leaving it to the newer run" | tee -a "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
