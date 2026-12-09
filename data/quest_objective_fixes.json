@@ -2244,5 +2244,119 @@
     9816
    ]
   }
+ },
+ "93016": {
+  "why": "Mordent Evenshade is spoken to, not fought: the page's objective 'Speak with Mordent Evenshade (1)'; quest text 'Speak with Mordent Evenshade in Shen'dralas for information about the crystals you repaired.'",
+  "253471": {
+   "talk": true
+  }
+ },
+ "79940": {
+  "why": "Katherine the Pure is spoken to, not fought: the page's objective 'Speak with Katherine and Learn More (1)'",
+  "5492": {
+   "talk": true
+  }
+ },
+ "79945": {
+  "why": "Katherine the Pure takes the orders, not a fight: the page's objective 'Report back to Katherine the Pure (1)'; quest text 'Bring the Orders from the Grand Crusader back to Katherine the Pure.'",
+  "5492": {
+   "talk": true
+  }
+ },
+ "97891": {
+  "why": "Doctor Martin Felben takes the potion, not a fight: quest text 'Bring the Unstable Potion to Doctor Martin Felben in the Apothecarium within the time limit.'",
+  "11044": {
+   "talk": true
+  }
+ },
+ "91697": {
+  "why": "The elders are spoken to, not fought: the page's objectives 'Elder Pinespeaker met (1)', 'Elder Mistpaw met (1)'; quest text 'Find and speak with Elder Mistpaw and Elder Pinespeaker within Barkskin Burrow.'",
+  "256650": {
+   "talk": true
+  },
+  "256627": {
+   "talk": true
+  }
+ },
+ "93551": {
+  "why": "The Veteran of the Third War is met, not fought: the page's objective 'Veteran of the Third War met in Mount Hyjal (1)'",
+  "265375": {
+   "talk": true
+  }
+ },
+ "92102": {
+  "why": "The Veteran of the Third War is met, not fought: the page's objective 'Veteran of the Third War met in Mount Hyjal (1)'",
+  "265375": {
+   "talk": true
+  }
+ },
+ "93615": {
+  "why": "Shalla'kal's kittens are found, not fought: the page's objectives 'Solstice found (1)', 'Whisperfur found (1)', 'Brie found (1)'; quest text 'Find Shalla'kal's kittens in the wilds of Mount Hyjal.'",
+  "255685": {
+   "talk": true
+  },
+  "255771": {
+   "talk": true
+  },
+  "255773": {
+   "talk": true
+  }
+ },
+ "96622": {
+  "why": "Enho and Maruke are given the poultice, not fought: the page's objectives 'Poultice Delivered to Enho (1)', 'Poultice Delivered to Maruke (1)'",
+  "265862": {
+   "talk": true
+  },
+  "265895": {
+   "talk": true
+  }
+ },
+ "95198": {
+  "why": "Jaina's guard is relieved in disguise, not fought: the page's objective 'Relieve Jaina's guard and eavesdrop (1)'; quest text 'Use the SI:7 Disguise Kit to eavesdrop on Jaina and her inner circle at the Theramore Mage Tower.'",
+  "261485": {
+   "talk": true
+  }
+ },
+ "93044": {
+  "why": "Mulara is spoken to, not fought: the page's objective 'Speak with Mulara (1)'; description 'seek out Mulara. Ask for Tears of Theradras on my behalf.'",
+  "253713": {
+   "talk": true
+  }
+ },
+ "94434": {
+  "why": "Linen Cloth is looted from humanoids or bought, not taken from the random chests our item data lists (Hidden Strongbox and unnamed boxes, the first cluster in Dalaran among its townsfolk, which set the quest's monsters to level 35): quest text 'Bring 10 Linen Cloth to Tanis Alderwood in the Undercity.'",
+  "2589": {
+   "objects": []
+  }
+ },
+ "1644": {
+  "why": "Linen Cloth is looted from humanoids or bought, not taken from the random chests our item data lists (Hidden Strongbox and unnamed boxes, the first cluster in Dalaran among its townsfolk, which set the quest's monsters to level 35): quest text 'Bring 10 Linen Cloth to Stephanie Turner in Stormwind.'; comment 2004-12-06 Allakhazam: 'linen cloth drops from Defias rogues, kobolds, and gnolls. The quest does not care how you come by the linen.'",
+  "2589": {
+   "objects": []
+  }
+ },
+ "1648": {
+  "why": "Linen Cloth is looted from humanoids or bought, not taken from the random chests our item data lists (Hidden Strongbox and unnamed boxes, the first cluster in Dalaran among its townsfolk, which set the quest's monsters to level 35): quest text 'Bring 10 Linen Cloth to John Turner in Ironforge.'",
+  "2589": {
+   "objects": []
+  }
+ },
+ "1921": {
+  "why": "Linen Cloth is looted from humanoids or bought, not taken from the random chests our item data lists (Hidden Strongbox and unnamed boxes, the first cluster in Dalaran among its townsfolk, which set the quest's monsters to level 35): quest text 'Bring 10 Linen and the 6 Charged Rift Gems to Wynne Larson in Stormwind.'; description 'The robe will be made of linen which is easy to find'",
+  "2589": {
+   "objects": []
+  }
+ },
+ "1961": {
+  "why": "Linen Cloth is looted from humanoids or bought, not taken from the random chests our item data lists (Hidden Strongbox and unnamed boxes, the first cluster in Dalaran among its townsfolk, which set the quest's monsters to level 35): quest text 'Bring 10 Linen and 6 Dalaran Mana Gems to Josef Gregorian.'",
+  "2589": {
+   "objects": []
+  }
+ },
+ "9267": {
+  "why": "Linen Cloth is looted from humanoids or bought, not taken from the random chests our item data lists (Hidden Strongbox and unnamed boxes, the first cluster in Dalaran among its townsfolk, which set the quest's monsters to level 35): quest text 'Lend us a hand by bringing linen cloth for bandages and empty vials for potions.'",
+  "2589": {
+   "objects": []
+  }
  }
 }
