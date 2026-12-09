@@ -1,0 +1,126 @@
+{
+ "faction": "A",
+ "race": "Human",
+ "toLevel": 60.0,
+ "beam": 6,
+ "width": 8,
+ "iters": 8,
+ "grindGap": 1.0,
+ "builder": "nq_src/Simulate.lua S.ZoneSearch",
+ "level": 60,
+ "nvisits": 12,
+ "grindHours": 114.87650994406268,
+ "hours": 154.01573355333645,
+ "plans": 1777,
+ "cpu": 76.0,
+ "visits": [
+  {
+   "minutes": 354,
+   "to": 12.1,
+   "from": 1,
+   "name": "Elwynn Forest",
+   "grindMinutes": 87,
+   "quests": 57,
+   "zone": 1429
+  },
+  {
+   "minutes": 886,
+   "to": 22.25,
+   "from": 12.1,
+   "name": "Darkshore",
+   "grindMinutes": 540,
+   "quests": 45,
+   "zone": 1439
+  },
+  {
+   "minutes": 306,
+   "to": 25.08,
+   "from": 22.25,
+   "name": "Redridge Mountains",
+   "grindMinutes": 220,
+   "quests": 14,
+   "zone": 1433
+  },
+  {
+   "minutes": 259,
+   "to": 27,
+   "from": 25.08,
+   "name": "Wetlands",
+   "grindMinutes": 155,
+   "quests": 15,
+   "zone": 1437
+  },
+  {
+   "minutes": 281,
+   "to": 29,
+   "from": 27,
+   "name": "Ashenvale",
+   "grindMinutes": 143,
+   "quests": 17,
+   "zone": 1440
+  },
+  {
+   "minutes": 302,
+   "to": 31,
+   "from": 29,
+   "name": "Hillsbrad Foothills",
+   "grindMinutes": 263,
+   "quests": 2,
+   "zone": 1424
+  },
+  {
+   "minutes": 1629,
+   "to": 40.14,
+   "from": 31,
+   "name": "Desolace",
+   "grindMinutes": 1265,
+   "quests": 21,
+   "zone": 1443
+  },
+  {
+   "minutes": 1210,
+   "to": 46,
+   "from": 40.14,
+   "name": "Riverglades",
+   "grindMinutes": 897,
+   "quests": 48,
+   "zone": 2548
+  },
+  {
+   "minutes": 804,
+   "to": 49.18,
+   "from": 46,
+   "name": "Feralas",
+   "grindMinutes": 651,
+   "quests": 21,
+   "zone": 1444
+  },
+  {
+   "minutes": 1929,
+   "to": 56.04,
+   "from": 49.18,
+   "name": "Un'Goro Crater",
+   "grindMinutes": 1695,
+   "quests": 21,
+   "zone": 1449
+  },
+  {
+   "minutes": 315,
+   "to": 57.05,
+   "from": 56.04,
+   "name": "Felwood",
+   "grindMinutes": 179,
+   "quests": 9,
+   "zone": 1448
+  },
+  {
+   "minutes": 966,
+   "to": 60,
+   "from": 57.05,
+   "name": "Silithus",
+   "grindMinutes": 798,
+   "quests": 9,
+   "zone": 1451
+  }
+ ]
+}
