@@ -1264,7 +1264,18 @@ local function rangeText(lo, hi) return lo == hi and signed(lo) or signed(lo) ..
 
 local sbox, squery = nil, ""   -- the settings search box (main page) and what is typed in it
 local sentries, sinfo, sfill   -- main page: its lines (headers and setting rows), the match count line, its layout
+local srelayout   -- main page: lays it out again (a choice shows only its own sub-options)
 local setSettingsQuery
+
+-- a sub-option hangs under a choice set to another value: hidden, not just greyed out
+local function settingHidden(def)
+	local c, p = def, def._up
+	while p do
+		if p.choice and NQ.db[p[1]] ~= c.parentIs then return true end
+		c, p = p, p._up
+	end
+	return false
+end
 
 -- a sub-option is usable while every option it hangs from is on (a choice: set to its parentIs value)
 local function settingEnabled(def)
@@ -1290,15 +1301,14 @@ local function settingRow(content, y, def, controls)
 	do local p = def._up; while p do depth = depth + 1; p = p._up end end
 	local indent = 28 * depth
 	local fs = text(row, "GameFontHighlight"); fs:SetPoint("TOPLEFT", 10 + indent, -8)
-	fs:SetWidth(((def[4] or def.range) and CONTENT_W - 310 or def.page and CONTENT_W - 330 or CONTENT_W - 80) - indent); fs:SetText(label)
+	fs:SetWidth(((def[4] or def.range) and CONTENT_W - 310 or (def.page or def.choice) and CONTENT_W - 330 or CONTENT_W - 80) - indent)
+	fs:SetText(label)
 	local d = text(row, "GameFontHighlightSmall"); d:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	d:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", 0, -3); d:SetWidth(CONTENT_W - 20 - indent); d:SetText(desc)
 	if def.parent then   -- a thin accent bar ties it to the option above
 		local bar = tex(row, "ARTWORK", C.accent); bar:SetSize(2, 26); bar:SetAlpha(0.5); bar:SetPoint("TOPLEFT", 16 + 28 * (depth - 1), -8)
 	end
 	local h = 8 + math.max(fs:GetStringHeight() or 0, 16) + 3 + math.max(d:GetStringHeight() or 0, 11) + 9
-	local segY = -(h - 3)   -- a choice: its buttons get a line of their own under the description
-	if def.choice then h = h + 28 end
 	row:SetHeight(h)
 	if def.button then   -- a way into its page: the button (or a click anywhere on the row) opens it
 		local b = flatButton(row, def.button, 84, false, function() UI.OpenSettingsPage(def.page) end)
@@ -1331,28 +1341,51 @@ local function settingRow(content, y, def, controls)
 			local on = settingEnabled(def)   -- (greyed out while its parent is off)
 			row:SetAlpha(on and 1 or 0.4); s:EnableMouse(on)
 		end
-	elseif def.choice then   -- one of a few values: a segmented bar on its own line, the chosen part filled
-		local segs, SEG_W, x = {}, 150, 10 + indent
+	elseif def.choice then   -- one of a few values: a dropdown on the right, its list opening under it
+		local function labelOf(v) for _, o in ipairs(def.choice) do if o[1] == v then return o[2] end end return "" end
+		local dd = CreateFrame("Button", nil, row, "BackdropTemplate")
+		dd:SetSize(180, 22); dd:SetPoint("TOPRIGHT", row, "TOPRIGHT", -10, -5)
+		flatBackdrop(dd, C.button, C.border)
+		local ddText = dd:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		ddText:SetPoint("LEFT", 8, 0); ddText:SetPoint("RIGHT", -22, 0); ddText:SetJustifyH("LEFT")
+		local arrow = dd:CreateTexture(nil, "OVERLAY"); arrow:SetTexture("Interface\\Buttons\\UI-SortArrow")
+		arrow:SetSize(9, 8); arrow:SetPoint("RIGHT", -8, 0); arrow:SetTexCoord(0, 0.5625, 0, 1)
+		arrow:SetVertexColor(C.accent[1], C.accent[2], C.accent[3])
+		local ddhl = dd:CreateTexture(nil, "HIGHLIGHT"); ddhl:SetAllPoints(true); ddhl:SetColorTexture(1, 1, 1, 0.10)
+		-- the list: over everything, closed by a pick, a click anywhere else or the window hiding
+		local catcher = CreateFrame("Button", nil, UIParent)
+		catcher:SetAllPoints(UIParent); catcher:SetFrameStrata("FULLSCREEN_DIALOG"); catcher:Hide()
+		local list = CreateFrame("Frame", nil, catcher, "BackdropTemplate")
+		list:SetPoint("TOPRIGHT", dd, "BOTTOMRIGHT", 0, -2); list:SetWidth(180)
+		flatBackdrop(list, C.header, C.border)
+		catcher:SetScript("OnClick", function() catcher:Hide() end)
+		row:HookScript("OnHide", function() catcher:Hide() end)
+		local items = {}
 		for k, opt in ipairs(def.choice) do
-			local b = CreateFrame("Button", nil, row, "BackdropTemplate")
-			b:SetSize(SEG_W, 22); b:SetPoint("TOPLEFT", row, "TOPLEFT", x, segY)
-			x = x + SEG_W + 2
+			local b = CreateFrame("Button", nil, list)
+			b:SetSize(178, 22); b:SetPoint("TOPLEFT", 1, -1 - 22 * (k - 1))
 			b.label = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-			b.label:SetPoint("CENTER"); b.label:SetText(opt[2])
+			b.label:SetPoint("LEFT", 8, 0); b.label:SetText(opt[2])
 			local hl = b:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(true); hl:SetColorTexture(1, 1, 1, 0.10)
 			b:SetScript("OnClick", function()
+				catcher:Hide()
+				if NQ.db[key] == opt[1] then return end
 				NQ.db[key] = opt[1]
 				for _, f in ipairs(controls) do f() end   -- sub-options follow at once
+				if srelayout then srelayout() end   -- and only the chosen mode's show
 			end)
-			segs[k] = b
+			items[k] = b
 		end
-		controls[#controls + 1] = function()
-			for k, b in ipairs(segs) do
-				local on = NQ.db[key] == def.choice[k][1]
-				flatBackdrop(b, on and C.accent or C.button, on and C.accent or C.border)
-				if on then b.label:SetTextColor(0.08, 0.08, 0.08) else b.label:SetTextColor(0.85, 0.86, 0.88) end
+		list:SetHeight(22 * #def.choice + 2)
+		dd:SetScript("OnClick", function()
+			if catcher:IsShown() then catcher:Hide(); return end
+			for k, b in ipairs(items) do
+				if NQ.db[key] == def.choice[k][1] then b.label:SetTextColor(C.accent[1], C.accent[2], C.accent[3])
+				else b.label:SetTextColor(0.85, 0.86, 0.88) end
 			end
-		end
+			catcher:Show()
+		end)
+		controls[#controls + 1] = function() ddText:SetText(labelOf(NQ.db[key])) end
 	else
 		local sw = switch(row, function(on)
 			NQ.db[key] = on
@@ -1448,6 +1481,7 @@ PAGES.main = { "Settings", search = true, function(content, _, holder, scroll)
 		if current == "main" then scroll:SetContentHeight(sfill()); scroll.ScrollToTop() end
 	end
 	sbox = searchBox(holder, HEAD_H, PAD, "Search settings...", setSettingsQuery)
+	srelayout = function() if current == "main" then scroll:SetContentHeight(sfill()) end end
 	-- lays the page out for the search; returns its content height
 	sfill = function()
 		local q = searchQuery(squery)
@@ -1477,7 +1511,7 @@ PAGES.main = { "Settings", search = true, function(content, _, holder, scroll)
 		end
 		local any = false
 		for _, e in ipairs(sentries) do
-			if q == "" or show[e] then
+			if (q == "" or show[e]) and not (e.def and settingHidden(e.def)) then
 				if e.kind == "section" and any then y = y - 6 end   -- a gap before each section after the first
 				any = true
 				e.frame:ClearAllPoints(); e.frame:SetPoint("TOPLEFT", content, "TOPLEFT", 0, y); e.frame:Show()
@@ -1716,7 +1750,7 @@ do   -- (its own block: the file is near Lua 5.1's 200 locals)
 	local ZL_ROW, ZL_INTRO = 22, 46
 	local ZL_HEAD = ZL_INTRO + 36   -- rows start under the intro, the group titles and the column headers
 	local zoneRows, zonePicked0 = 0, nil
-	local SORT_ART = "Interface\Buttons\UI-SortArrow"
+	local SORT_ART = "Interface\\Buttons\\UI-SortArrow"
 
 	local function kxp(v)
 		if v >= 1000 then return string.format("%.1fk", v / 1000) end
