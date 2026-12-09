@@ -1708,37 +1708,114 @@ function UI.ShowDungeonList()
 end
 
 -- ------------------------------------------------------------------ page: zone picker ("Zone by zone" > Zone)
--- Every zone with a quest this character can still do (NQ.Router.ZoneList), lowest level first: its level range, and
+-- Every zone with a quest this character can still do (NQ.Router.ZoneList) as a table: the zone, its level range, and
 -- for the quests within the player's settings and for all of them: how many, their XP and an estimate of XP per hour
--- (Router.lua zoneEstimate). One zone at a time (NoobQuestCharDB.zonePick); a new pick re-routes when the page is left.
+-- (Router.lua zoneEstimate). A column's header sorts the rows by it (again: the other way); lowest level first at
+-- the start. One zone at a time (NoobQuestCharDB.zonePick); a new pick re-routes when the page is left.
 do   -- (its own block: the file is near Lua 5.1's 200 locals)
-	local ZL_ROW, ZL_TOP = 40, 46
+	local ZL_ROW, ZL_INTRO = 22, 46
+	local ZL_HEAD = ZL_INTRO + 36   -- rows start under the intro, the group titles and the column headers
 	local zoneRows, zonePicked0 = 0, nil
+	local SORT_ART = "Interface\Buttons\UI-SortArrow"
 
 	local function kxp(v)
 		if v >= 1000 then return string.format("%.1fk", v / 1000) end
 		return tostring(math.floor(v + 0.5))
 	end
-	local function zoneStats(e)
-		if e.n == 0 then return "none" end
-		local rate = e.secs > 0 and (e.xp / e.secs * 3600) or 0
-		return e.n .. (e.n == 1 and " quest" or " quests") .. "  " .. kxp(e.xp) .. " XP  ~" .. kxp(rate) .. " XP/h"
+	local function rate(s) return s.secs > 0 and (s.xp / s.secs * 3600) or 0 end
+	-- the columns: x, width, header, the value it sorts by, its cell text; numbers sort highest first at first click
+	local COLS = {
+		{ 32, 160, "Zone", function(e) return e.name end, nil, asc = true },
+		{ 192, 50, "Levels", function(e) return e.low * 100 + e.high end,
+			function(e) return e.low > 0 and (e.low .. (e.high > e.low and ("-" .. e.high) or "")) or "" end, asc = true },
+	}
+	for g, part in ipairs({ "fit", "all" }) do
+		local x = 250 + (g - 1) * 152
+		COLS[#COLS + 1] = { x, 40, "Quests", function(e) return e[part].n end, function(e) return tostring(e[part].n) end }
+		COLS[#COLS + 1] = { x + 40, 52, "XP", function(e) return e[part].xp end, function(e) return kxp(e[part].xp) end }
+		COLS[#COLS + 1] = { x + 92, 56, "XP/h", function(e) return rate(e[part]) end,
+			function(e) return e[part].n > 0 and kxp(rate(e[part])) or "-" end }
 	end
+	local sortCol, sortAsc = 2, true
 
 	PAGES.zones = { "Zone by zone: choose a zone", function(content, width)
 		local intro = text(content, "GameFontHighlightSmall"); intro:SetPoint("TOPLEFT", 4, -8); intro:SetWidth(width - 8)
 		intro:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 		intro:SetText("One zone at a time. Its quests within your settings come first, in the quickest order; then the rest of "
-			.. "its quests. Numbers are for quests you can still do: within your settings, and all of them. XP per hour is an estimate.")
-		local rows = {}
+			.. "its quests. Numbers are for quests you can still do. XP per hour is an estimate. Click a column to sort by it.")
+		for g, label in ipairs({ "Within your settings", "All quests" }) do
+			local x = COLS[3 + (g - 1) * 3][1]
+			local fs = text(content, "GameFontNormalSmall", "CENTER"); fs:SetWordWrap(false)
+			fs:SetPoint("TOPLEFT", x, -ZL_INTRO); fs:SetWidth(148); fs:SetText(label)
+			local line = tex(content, "ARTWORK", C.border); line:SetHeight(1)
+			line:SetPoint("TOPLEFT", x + 4, -(ZL_INTRO + 14)); line:SetWidth(140)
+		end
+		local rows, heads, list = {}, {}, {}
 		local function refresh()
 			for _, r in ipairs(rows) do if r:IsShown() then r.box:Set(NQ.char.zonePick == r.z) end end
 		end
+		local function draw()
+			local c = COLS[sortCol]
+			local key = c[4]
+			local sorted = {}
+			for i, e in ipairs(list) do sorted[i] = e end
+			table.sort(sorted, function(a, b)
+				local ka, kb = key(a), key(b)
+				if ka ~= kb then if sortAsc then return ka < kb end return ka > kb end
+				if a.low ~= b.low then return a.low < b.low end
+				return a.name < b.name
+			end)
+			for i, h in ipairs(heads) do
+				local on = i == sortCol
+				local col = on and C.accent or C.dim
+				h.fs:SetTextColor(col[1], col[2], col[3])
+				if on then
+					h.arrow:SetTexCoord(0, 0.5625, sortAsc and 1 or 0, sortAsc and 0 or 1)
+					h.arrow:Show()
+				else h.arrow:Hide() end
+			end
+			for i, e in ipairs(sorted) do
+				local r = rows[i]
+				r:SetPoint("TOPLEFT", 0, -(ZL_HEAD + (i - 1) * ZL_ROW))
+				r.z = e.z
+				local cr, cg, cb = UI.LevelColor(e.low, e.high)
+				r.cells[1]:SetText(e.name .. (e.z == r.here and "  |cff8a8c90(here)|r" or ""))
+				r.cells[1]:SetTextColor(cr, cg, cb)
+				for j = 2, #COLS do r.cells[j]:SetText(COLS[j][5](e)) end
+				r.cells[2]:SetTextColor(cr, cg, cb)
+				for j = 3, #COLS do
+					local dim = e[j <= 5 and "fit" or "all"].n == 0
+					local col = dim and C.dim or { 1, 1, 1 }
+					r.cells[j]:SetTextColor(col[1], col[2], col[3])
+				end
+			end
+			refresh()
+		end
+		for i, c in ipairs(COLS) do
+			local h = CreateFrame("Button", nil, content)
+			h:SetPoint("TOPLEFT", c[1], -(ZL_INTRO + 18)); h:SetSize(c[2], 16)
+			local hl = h:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(true); hl:SetColorTexture(1, 1, 1, 0.08)
+			h.fs = text(h, "GameFontHighlightSmall", i == 1 and "LEFT" or "RIGHT"); h.fs:SetWordWrap(false)
+			h.fs:SetText(c[3])
+			h.arrow = h:CreateTexture(nil, "ARTWORK"); h.arrow:SetTexture(SORT_ART); h.arrow:SetSize(9, 8)
+			if i == 1 then
+				h.fs:SetPoint("LEFT", 0, 0)
+				h.arrow:SetPoint("LEFT", h.fs, "RIGHT", 3, 0)
+			else
+				h.fs:SetPoint("RIGHT", -4, 0)
+				h.arrow:SetPoint("RIGHT", h.fs, "LEFT", -2, 0)
+			end
+			h:SetScript("OnClick", function()
+				if sortCol == i then sortAsc = not sortAsc else sortCol, sortAsc = i, c.asc or false end
+				draw()
+			end)
+			heads[i] = h
+		end
 		return function()
 			zonePicked0 = zonePicked0 == nil and (NQ.char.zonePick or false) or zonePicked0
-			local list = NQ.Router.ZoneList(NQ.state)
+			list = NQ.Router.ZoneList(NQ.state)
 			local here = NQ.state.pos and NQ.state.pos[4]
-			for i, e in ipairs(list) do
+			for i = 1, #list do
 				local r = rows[i]
 				if not r then
 					r = CreateFrame("Button", nil, content)
@@ -1748,27 +1825,22 @@ do   -- (its own block: the file is near Lua 5.1's 200 locals)
 					r.box = checkBox(r, function() NQ.char.zonePick = r.z; refresh() end)   -- (one at a time: a click picks)
 					r.box:SetPoint("LEFT", 8, 0)
 					r:SetScript("OnClick", function() r.box:Click() end)   -- the whole row picks it
-					r.name = text(r, "GameFontHighlight"); r.name:SetPoint("TOPLEFT", r.box, "TOPRIGHT", 10, 8)
-					r.range = text(r, "GameFontHighlightSmall"); r.range:SetPoint("TOPLEFT", r.name, "BOTTOMLEFT", 0, -3)
-					r.range:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-					r.fit = text(r, "GameFontHighlightSmall", "RIGHT"); r.fit:SetPoint("TOPRIGHT", -8, -7)
-					r.all = text(r, "GameFontHighlightSmall", "RIGHT"); r.all:SetPoint("TOPRIGHT", r.fit, "BOTTOMRIGHT", 0, -4)
-					r.all:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+					r.cells = {}
+					for j, c in ipairs(COLS) do
+						local fs = text(r, j == 1 and "GameFontHighlight" or "GameFontHighlightSmall", j == 1 and "LEFT" or "RIGHT")
+						fs:SetWordWrap(false); fs:SetWidth(c[2] - 4)
+						fs:SetPoint("LEFT", c[1], 0)
+						r.cells[j] = fs
+					end
 					rows[i] = r
 				end
-				r:SetPoint("TOPLEFT", 0, -(ZL_TOP + (i - 1) * ZL_ROW))
-				r.z = e.z
-				r.name:SetText(e.name .. (e.z == here and "  |cff8a8c90(you are here)|r" or ""))
-				r.name:SetTextColor(UI.LevelColor(e.low, e.high))
-				r.range:SetText(e.low > 0 and ("Levels " .. e.low .. (e.high > e.low and ("-" .. e.high) or "")) or "")
-				r.fit:SetText("Within your settings: " .. zoneStats(e.fit))
-				r.all:SetText("All quests: " .. zoneStats(e.all))
+				r.here = here
 				r:Show()
 			end
 			for i = #list + 1, #rows do rows[i]:Hide() end
-			refresh()
+			draw()
 			zoneRows = #list
-			return ZL_TOP + #list * ZL_ROW + 4
+			return ZL_HEAD + #list * ZL_ROW + 4
 		end
 	end, leave = function()
 		local was = zonePicked0
