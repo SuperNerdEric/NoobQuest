@@ -1635,6 +1635,24 @@ end
 local DL_ROW, DL_TOP = 30, 30
 local dungeonCount = 0
 
+-- a zone's or dungeon's level range coloured like the game colours quests, against our level: inside the range
+-- yellow; below it by its lowest level (yellow up to 2 above us, orange 3-4, red 5+), above it by its highest level
+-- (yellow within 2, then green, grey once the game counts it trivial: Classic's grey level). Returns r, g, b.
+function UI.LevelColor(low, high)
+	local L = math.floor(NQ.state.level or UnitLevel("player") or 1)
+	high = math.max(high or low, low)
+	if low <= 0 or (L >= low and L <= high) then return 1, 0.82, 0 end
+	if L < low then
+		local d = low - L
+		if d >= 5 then return 1, 0.1, 0.1 elseif d >= 3 then return 1, 0.5, 0.25 end
+		return 1, 0.82, 0
+	end
+	local grey = L <= 5 and 0 or L < 40 and (L - math.floor(L / 10) - 5) or (L - math.floor(L / 5) - 1)
+	if high <= grey then return 0.5, 0.5, 0.5 end
+	if L - high <= 2 then return 1, 0.82, 0 end
+	return 0.25, 0.75, 0.25
+end
+
 local function checkBox(parent, onToggle)
 	local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
 	b:SetSize(16, 16)
@@ -1672,6 +1690,7 @@ PAGES.dungeons = { "Prioritize specific dungeons", function(content, width)
 			r:SetPoint("TOPLEFT", 0, -(DL_TOP + (i - 1) * DL_ROW))
 			r.did = e[1]
 			r.name:SetText(e[2] .. (AKA[e[1]] and (" (" .. AKA[e[1]] .. ")") or "") .. "  |cff8a8c90" .. e[3] .. "-" .. e[4] .. "|r")
+			r.name:SetTextColor(UI.LevelColor(e[3], e[4]))
 			r.info:SetText("up to " .. e[5] .. (e[5] == 1 and " quest" or " quests") .. (e[6] > 0 and (" (" .. e[6] .. " done)") or ""))
 			r.box:Set(must[e[1]])
 			r:Show()
@@ -1740,6 +1759,7 @@ do   -- (its own block: the file is near Lua 5.1's 200 locals)
 				r:SetPoint("TOPLEFT", 0, -(ZL_TOP + (i - 1) * ZL_ROW))
 				r.z = e.z
 				r.name:SetText(e.name .. (e.z == here and "  |cff8a8c90(you are here)|r" or ""))
+				r.name:SetTextColor(UI.LevelColor(e.low, e.high))
 				r.range:SetText(e.low > 0 and ("Levels " .. e.low .. (e.high > e.low and ("-" .. e.high) or "")) or "")
 				r.fit:SetText("Within your settings: " .. zoneStats(e.fit))
 				r.all:SetText("All quests: " .. zoneStats(e.all))
