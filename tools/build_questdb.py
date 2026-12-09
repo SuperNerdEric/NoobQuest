@@ -28,7 +28,8 @@ for m in re.finditer(r'\[(\d+)\]\s*=\s*(\d+)', open(os.path.join(SUP, 'FactionTe
 
 # Forever-new NPCs with no faction template that are not monsters: the goblin towns' guards, and capital townsfolk
 NEUTRAL_TOWNSFOLK = {'Booty Bay Enforcer', 'Everlook Enforcer', 'Gadgetzan Enforcer', 'Ratchet Enforcer',
-                     'Tavern Regular'}   # (the Wetlands inn's patrons, level 50)
+                     'Tavern Regular',   # (the Wetlands inn's patrons, level 50)
+                     'Performer'}        # (Menethil's dancers <The Daring Dancers>, level 52: no reaction on Wowhead Forever)
 # ... and mounts on show at a stable or vendor (Brill's Skeletal Warhorses, Goldshire's Swift Steeds, Mulgore's Great
 # White Kodo): level 1-2 (no level: a riding mount by name) and a mount's name. Real monsters with such names are
 # higher level
@@ -197,6 +198,12 @@ def present_hostile(nid, n):
 NEAR_YD, GUARD_DEFAULT = 100, 30
 
 
+# monsters that only stand there for the quest that makes them: a warlock's own summoning (The Binding's Summoned Incubus
+# appears when the warlock uses the circle), never in the way of another quest (Hidden Enemies, The Binding for the
+# Voidwalker, Need for a Cure: the incubus at Orgrimmar's circle set them to level 20)
+ONLY_FOR_ITS_QUEST = {'185335'}
+
+
 def near_hostiles(pts, fac, exclude, radius_yd=NEAR_YD):
     found = {}
     for z, x, y in pts[:40]:
@@ -205,7 +212,7 @@ def near_hostiles(pts, fac, exclude, radius_yd=NEAR_YD):
         for dx in range(-k, k + 1):
             for dy in range(-k, k + 1):
                 for (nx, ny, nid) in INDEX.get((z, int(x // 5) + dx, int(y // 5) + dy), ()):
-                    if nid in exclude: continue
+                    if nid in exclude or nid in ONLY_FOR_ITS_QUEST: continue
                     d = yards(z, (x, y), (nx, ny))
                     if d is None or d > radius_yd: continue
                     n = qdb.N[nid]
@@ -628,6 +635,10 @@ def objectives(q, fac, qid=None):
         pts = []
         for m in mobs: pts += [(z, x, y) for z, x, y in spawns(qdb.N.get(str(m['id'])))]
         for o in objs_src: pts += spawns(qdb.O.get(str(o)))
+        # never in the other side's capital while it is found elsewhere: an Alliance warlock binds the Incubus of The
+        # Binding (65603) at Stormwind's circle, not among the Undercity Guardians (it was routed there at level 55)
+        ours = [p for p in pts if CAPITALS.get(qdb.zname(p[0])) not in ('H' if fac == 'A' else 'A',)]
+        if ours: pts = ours
         pts_all.extend(pts)
         obj_pts.append((len(objs), pts))
         kills = None
@@ -704,9 +715,10 @@ def objectives(q, fac, qid=None):
             shops = [v for v in vend if is_shop(qdb.N.get(str(v)), fac)]
             if shops:
                 # buy it: faster and safer than farming drops. Vendor spawns are where we go.
+                # (the shops are not the quest's spots: the route buys at whichever is handy, so monsters around some
+                # far one - Grom'gol's thread vendor among the Carnivorous Weeds for Kodo Hide Bag - guard nothing)
                 vp = [sp for v in shops[:6] for sp in spawns(qdb.N.get(str(v)))[:3]]
                 add('item', o[0], it.get('name'), cnt, [], [], None)
-                pts_all.extend(vp)
                 objs[-1]['locations'] = clusters(vp)
                 objs[-1]['buy'] = {'item': int(o[0]), 'name': it.get('name'), 'count': cnt,
                                    'vendors': [{'npc': v, 'name': (qdb.N.get(str(v)) or {}).get('name'),
