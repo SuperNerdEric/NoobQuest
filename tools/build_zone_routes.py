@@ -1,4 +1,4 @@
-"""Build the "Zone by zone" zone routes: for each race the fewest zone visits from 1 to 60 (nq_src/Simulate.lua
+"""Build the "Zone by zone" zone routes: for each race the zone visits that reach 60 soonest (nq_src/Simulate.lua
 S.ZoneSearch with the addon's own zone plan), one process per race. Writes data/zones_<F>_<race>.json, which
 python -I build_nq.py packs into Data/Zones_<F>_<race>.lua. Like the guides, built on GitHub Actions
 (.github/workflows/zones.yml), not on the dev machine.

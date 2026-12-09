@@ -40,6 +40,11 @@ def hostile_to(npc, fac):
         if npc.get('name') in NEUTRAL_TOWNSFOLK: return False
         sp = spawns(npc)                   # townsfolk of a capital (Boborus Overvolt in Ironforge): its own side's
         if sp and all(CAPITALS.get(qdb.zname(z)) == fac for z, _, _ in sp): return False
+        # spawns in capitals of both sides: ambient or event, never a monster of the wild (town Cat 165189 at levels
+        # 7-30, the Infernal 278863 of an invasion, tents): no monster lives in Stormwind and Orgrimmar alike. Only
+        # capitals: a warlock's summoning circles (Summoned Incubus 185335, killed for The Binding) stay hostile
+        caps = [CAPITALS.get(qdb.zname(z)) for z, _, _ in sp]
+        if set(caps) >= {'A', 'H'} and None in caps: return False
         return not f
     eg = FT.get(ft)
     if eg is None: return not f
@@ -503,8 +508,15 @@ def giver(lst):
         for i in ids or []:
             if ki == 2:
                 it = qdb.I.get(str(i)) or {}
-                out.append({'kind': 'item', 'id': i, 'name': it.get('name'),
-                            'dropsFrom': [{'npc': d, 'name': (qdb.N.get(str(d)) or {}).get('name')} for d in (it.get('npcDrops') or [])[:10]]})
+                drops = []
+                for d in (it.get('npcDrops') or [])[:10]:
+                    n = qdb.N.get(str(d)) or {}
+                    sp = spawns(n) if n else []
+                    drops.append({'npc': d, 'name': n.get('name'), 'minLevel': n.get('minLevel'), 'maxLevel': n.get('maxLevel'),
+                                  'rank': qdb.RANK.get(n.get('rank') or 0),
+                                  # where it lives: the router walks there to loot the item (nq_src/Router.lua questStops)
+                                  'spawns': [point(z, x, y) for z, x, y in sp[:20]]})
+                out.append({'kind': 'item', 'id': i, 'name': it.get('name'), 'dropsFrom': drops})
                 continue
             src = qdb.N if ki == 0 else qdb.O
             e = src.get(str(i))

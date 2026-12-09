@@ -117,6 +117,13 @@ function R.MustFeeder(q)
 	return feeders[q] or false
 end
 
+-- a quest started by an item normal monsters out in the world drop (The Collector's Gold Pickup Schedule from the
+-- Riverpaw gnolls), not yet in the bags: its accept is a stop where they live, farming the drop (F.SDROP)
+function R.DropFarm(q)
+	local d = q[F.SDROP]
+	return d and d ~= 0 and (q[F.SITEM] or 0) > 0 and not NQ.HaveItem(q[F.SITEM], 1) or false
+end
+
 -- a checked dungeon's quest that starts from an item dropped inside (A Crumpled Up Note): picked up during the run
 function R.DropInside(q)
 	local did = R.DungeonOf(q)
@@ -250,7 +257,8 @@ function R.Usable(q, depth)
 	if dq and R.DungeonOf(q) and R.AnyMust() and not R.IsMust(R.DungeonOf(q)) then return false end
 	if (HasBit(fl, FLAG.dungeon) and not dq) or HasBit(fl, FLAG.event) or HasBit(fl, FLAG.profession) or HasBit(fl, FLAG.repeatable)
 		or (HasBit(fl, FLAG.itemStarted) and not ((q[F.SITEM] or 0) > 0 and NQ.HaveItem(q[F.SITEM], 1))   -- the item is in our bags
-			and not R.DropInside(q))   -- (or it drops in the run of a checked dungeon)
+			and not R.DropInside(q)   -- (or it drops in the run of a checked dungeon)
+			and not R.DropFarm(q))   -- (or monsters out in the world drop it: looted where they live)
 		or HasBit(fl, FLAG.unknownObjectives)
 		or (HasBit(fl, FLAG.diesOnPurpose) and NQ.IsHardcore())
 		or (HasBit(fl, FLAG.eliteTarget) and not NQ.db.includeElite and not dq) then return false end
@@ -831,9 +839,16 @@ local SHARE_SECONDS = 60     -- the two stops are at most this far apart (travel
 local SHARE_MIN = 0.25       -- a glued stop still costs at least this share of its own work (extra drops, looting)
 local nameSets = {}
 local function huntNames(st)
-	if st[1] ~= "obj" or st.note or st.rep then return nil end
-	local p = st[5]
-	local s = p and p[14] == 1 and p[13]
+	local s
+	if st.dropFarm then   -- an accept that loots its starting item: its droppers (F.SDROP), shared like an objective's
+		local q = NQ.Q[st[2]]
+		local d = q and q[F.SDROP]
+		s = d and d ~= 0 and d[4]
+	else
+		if st[1] ~= "obj" or st.note or st.rep then return nil end
+		local p = st[5]
+		s = p and p[14] == 1 and p[13]
+	end
 	if not s or s == "" then return nil end
 	local set = nameSets[s]
 	if not set then
@@ -892,7 +907,8 @@ function R.Reglue(route, log)
 		local q = NQ.Q[s[2]]
 		local names = q and not R.DungeonOf(q) and huntNames(s)
 		if names then
-			local w, g = sharedWork(out, #out + 1, s, s[3], names, log[s[2]] and 0 or acc[s[2]] or #out + 1)
+			-- (a drop farm needs nothing in the log: its kills loot the item whoever asks for them)
+			local w, g = sharedWork(out, #out + 1, s, s[3], names, (s.dropFarm or log[s[2]]) and 0 or acc[s[2]] or #out + 1)
 			if g then local c = copyStop(s); c[4], c.full, c.glued = w, s[4], true; s = c end
 		end
 		out[#out + 1] = s
@@ -1048,6 +1064,7 @@ local function insertStops(route, stops, pos, lo0, hi0, keepBuys)
 		if sp.note then st.note = sp.note end
 		if sp.chain then st.chain, st.epath = true, sp.epath end
 		if sp.byItem then st.byItem = sp.byItem end
+		if sp.dropFarm then st.dropFarm = sp.dropFarm end
 		if sp.rep then st.rep, st.repML = sp.rep, sp.repML end
 		if sp[1] == "accept" then accAt = bestI end
 		table.insert(r, bestI, st); lo = bestI + 1; add = add + bestC
@@ -1174,7 +1191,11 @@ end
 local function questStops(id, q, inLog, logDone, pos)
 	local s = {}
 	local did = R.DungeonOf(q)
-	if not inLog and (q[F.SITEM] or 0) > 0 and pos and not R.DropInside(q) then
+	if not inLog and R.DropFarm(q) then
+		-- loot the item where its monsters live, then use it from the bags
+		local tp, work = viaStop(id, q[F.S], q[F.SDROP][1], "accept")
+		s[1] = { "accept", id, tp, work, dropFarm = q[F.SITEM] }
+	elseif not inLog and (q[F.SITEM] or 0) > 0 and pos and not R.DropInside(q) then
 		s[1] = { "accept", id, pos, 5, byItem = q[F.SITEM] }   -- use the item from the bags: no walk to a giver
 	elseif not inLog and not (did and q[F.SIN] == 1) then
 		local tp, work = viaStop(id, q[F.S], 5, "accept")   -- the giver inside a cave: walk in through its waypoints
@@ -4178,7 +4199,7 @@ end
 R.ZoneOrder, R.StateAfter, R.QuestCount = zoneOrder, stateAfter, questCount   -- (Simulate.lua S.ZoneSearch)
 
 -- Zone by zone (settings: questMode = "zone"): the race's zone route (NQ.ZoneRoute, Data/Zones_<F>_<race>.lua: the
--- fewest zone visits from 1 to 60, found offline by Simulate.lua S.ZoneSearch with this same zone plan), followed in
+-- zone visits that reach 60 soonest, found offline by Simulate.lua S.ZoneSearch with this same zone plan), followed in
 -- order. Each visit is a Specific zone plan of that zone's quests within the rules only. When the visit we are on
 -- has nothing to plan now but a quest of the zone within the rules opens within R.ZONE_GRIND_GAP levels, we grind
 -- there up to it (the second result: that level; as the search did). Otherwise the visit is passed for good
@@ -4534,6 +4555,8 @@ function R.ToSteps(route, state, abandonAt)
 		-- [20] NPC(s) the window's clickable verb targets ("A;B"), [21] 1 = hostile (skull) / 0 = friendly (star)
 		local q = NQ.Q[st[2]]
 		if st[1] == "accept" and q and st.byItem then row[22] = st.byItem   -- [22] item to use (starts the quest)
+		elseif st[1] == "accept" and q and st.dropFarm then   -- [27] item to loot here (starts the quest); its droppers
+			row[27], row[20], row[21] = st.dropFarm, q[F.SDROP][4], 1
 		elseif st[1] == "accept" and q then row[20], row[21] = q[F.SNAME], 0
 		elseif st[1] == "turnin" and q then row[20], row[21] = q[F.ENAME], 0
 		elseif st.note and NQ.Notes[st[2]] then

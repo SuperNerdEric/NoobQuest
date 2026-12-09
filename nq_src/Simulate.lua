@@ -512,12 +512,15 @@ function S.Build(opts)
 end
 
 -- ------------------------------------------------------------------ questing mode "Zone by zone": the zone route
--- The fewest zone visits from level 1 to toLevel for a fresh character of the race (tools/build_zone_routes.py ->
+-- The zone visits that reach toLevel soonest for a fresh character of the race (tools/build_zone_routes.py ->
 -- data/zones_<F>_<race>.json -> Data/Zones_<F>_<race>.lua, NQ.ZoneRoute). A visit is the game's Specific zone plan
 -- of that zone's quests within the default settings (Router.lua R.ZonePlan's first part: R.ZoneOrder), its end state
 -- the planner's own forward model (R.Play, R.StateAfter). Beam search: each state takes the `width` zones whose
--- quests within the rules we may do now give the most XP (passing zones whose plan is empty); the `beam` states with the highest level after as many visits go on
--- (one per set of zones visited); the first visit count at which one reaches toLevel wins (the soonest of those).
+-- quests within the rules we may do now give the most XP (passing zones whose plan is empty); the `beam` states that
+-- would reach toLevel soonest go on (one per set of zones visited): time so far plus grinding the rest of the way
+-- (forward only: the same grind rate the visits grind at, so a visit gains only where its quests beat grinding and
+-- another zone's quests always win over grinding). The search goes on while a state may still beat the soonest
+-- one at toLevel; that one wins, however many visits it takes.
 -- Where no zone has a quest left that can be planned, the character grinds a level (not a visit). Within a visit, a
 -- zone whose next quest within the rules opens within grindGap levels is ground up to it (R.ZoneGrindTo; game too).
 -- opts: faction, race, toLevel, beam, width, iters, seed, grindGap (R.ZONE_GRIND_GAP), log.
@@ -639,6 +642,19 @@ function S.ZoneSearch(opts)
 		return out
 	end
 
+	-- seconds to grind from level L to toLevel (what a state still needs if no quest helped any more)
+	local function grindLeft(L)
+		local t = 0
+		while L < toLevel - 1e-9 do
+			local lv = floor(L)
+			local up = min(toLevel, lv + 1)
+			t = t + (up - L) * (xpTo[lv] or 0) / R.GrindRate(L)
+			L = up
+		end
+		return t
+	end
+	local function eta(k) return k.clock + grindLeft(k.st.level) end
+
 	local beam = { { st = state, clock = 0, path = {}, grind = 0 } }
 	local won
 	for depth = 1, opts.maxVisits or 100 do
@@ -657,20 +673,30 @@ function S.ZoneSearch(opts)
 				kids = children(node)
 			end
 			for _, k in ipairs(kids) do nxt[#nxt + 1] = k end
+			-- (ground all the way to toLevel: done as it is)
+			if #kids == 0 and (not won or node.clock < won.clock) then won = node end
 		end
 		if #nxt == 0 then break end
-		local done
+		local open = {}
 		for _, k in ipairs(nxt) do
-			if k.st.level >= toLevel - 1e-9 and (not done or k.clock < done.clock) then done = k end
+			if k.st.level >= toLevel - 1e-9 then
+				if not won or k.clock < won.clock then won = k end
+			else
+				k.eta = eta(k)
+				open[#open + 1] = k
+			end
 		end
-		if done then won = done; break end
-		table.sort(nxt, function(a, b)
-			if math.abs(a.st.level - b.st.level) > 1e-6 then return a.st.level > b.st.level end
-			return a.clock < b.clock
+		-- (a state goes on only while it may still beat the soonest one at toLevel)
+		local live = {}
+		for _, k in ipairs(open) do if not won or k.eta < won.clock then live[#live + 1] = k end end
+		if #live == 0 then break end
+		table.sort(live, function(a, b)
+			if math.abs(a.eta - b.eta) > 1e-6 then return a.eta < b.eta end
+			return a.st.level > b.st.level
 		end)
 		beam = {}
 		local seen = {}
-		for _, k in ipairs(nxt) do
+		for _, k in ipairs(live) do
 			local zs = {}
 			for _, v in ipairs(k.path) do zs[#zs + 1] = v.zone end
 			table.sort(zs)
@@ -682,9 +708,13 @@ function S.ZoneSearch(opts)
 			end
 		end
 		local top = beam[1]
-		log(string.format("%d visits: level %.2f after %.1f h (%d plans)", depth, top.st.level, top.clock / 3600, plans))
+		log(string.format("%d visits: level %.2f after %.1f h, %.1f h to go (%d plans)", depth, top.st.level, top.clock / 3600,
+			(top.eta - top.clock) / 3600, plans))
 	end
-	won = won or beam[1]   -- (toLevel not reached: the highest state)
+	if not won then   -- (toLevel not reached: the highest state)
+		won = beam[1]
+		for _, k in ipairs(beam) do if k.st.level > won.st.level then won = k end end
+	end
 	return won.path, { nvisits = #won.path, hours = won.clock / 3600, level = won.st.level, grindHours = won.grind / 3600,
 		plans = plans }
 end

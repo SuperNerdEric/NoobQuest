@@ -1,5 +1,5 @@
-# Zone routes (data/zones_<F>_<race>.json, questing mode "Zone by zone"): for each race the fewest zone visits from 1
-# to 60 (tools/build_zone_routes.py: nq_src/Simulate.lua S.ZoneSearch). Built here, never on the dev machine. One
+# Zone routes (data/zones_<F>_<race>.json, questing mode "Zone by zone"): for each race the zone visits that reach level
+# 60 soonest (tools/build_zone_routes.py: nq_src/Simulate.lua S.ZoneSearch). Built here, never on the dev machine. One
 # runner per race and grind gap (how many levels a visit may grind in its zone up to its next quest): the default gap
 # (1) is committed to main; the others are uploaded and shown in the run summary, to compare.
 # Starts on its own when a push to main changes what the zone plan uses; a newer push cancels an older run.
