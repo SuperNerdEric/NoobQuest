@@ -884,7 +884,7 @@ ALLOWED = {
     'IsQuestCompletable', 'CompleteQuest', 'GetNumQuestChoices', 'GetQuestReward', 'C_GameRules.IsHardcoreActive', 'Settings.RegisterAddOnCategory', 'InterfaceOptions_AddCategory', 'IsSecureCmd',
     'C_TaxiMap.GetAllTaxiNodes', 'C_QuestLog.GetAllCompletedQuestIDs', 'C_QuestLog.IsQuestFlaggedCompleted',
     'C_QuestLog.GetNumQuestLogEntries', 'C_QuestLog.GetInfo', 'C_QuestLog.IsOnQuest', 'C_QuestLog.IsComplete',
-    'C_QuestLog.GetQuestObjectives', 'C_QuestLog.GetQuestIDForLogIndex', 'C_Container.GetItemCooldown', 'C_Item.GetItemCount',
+    'C_QuestLog.GetQuestObjectives', 'C_QuestLog.GetQuestIDForLogIndex', 'C_Container.GetItemCooldown', 'C_Item.GetItemCount', 'C_Item.GetItemIconByID',
     'GetBindLocation', 'RaidNotice_AddMessage', 'RaidWarningFrame', 'ChatTypeInfo', 'GetTime', 'GetMoney', 'CreateFrame', 'C_Timer.After', 'C_Timer.NewTicker', 'canaccessvalue', 'issecretvalue',
     'InCombatLockdown', 'NoobQuestNav.API.Navigate', 'NoobQuestNav.API.Cancel', 'NoobQuestNav.API.PlanRoute',
     'NoobQuestNav.API.JourneyState', 'NoobQuestNav.API.Journey', 'NoobQuestNav.API.CurrentStop', 'NoobQuestNav.API.Ended',
@@ -909,7 +909,7 @@ METHODS = {'lower', 'upper', 'HookScript', 'sub', 'match', 'gmatch', 'SetOwner',
            'SetContentHeight', 'SetShown', 'GetEffectiveScale', 'GetLeft',
            'CreateAnimationGroup', 'CreateAnimation', 'SetFromAlpha', 'SetToAlpha', 'SetDuration', 'SetLooping', 'Play', 'Stop',
            'SetBlendMode', 'SetTexture', 'SetTexCoord', 'SetVertexColor', 'IsVisible', 'GetBagID', 'GetID',
-           'ClearFocus', 'HasFocus', 'SetAutoFocus', 'SetMaxLetters', 'SetTextInsets'}   # EditBox (Full Route search)
+           'SetItemByID', 'SetDesaturated', 'SetCooldown', 'Clear', 'ClearFocus', 'HasFocus', 'SetAutoFocus', 'SetMaxLetters', 'SetTextInsets'}   # EditBox (Full Route search)
 
 
 def audit(path):

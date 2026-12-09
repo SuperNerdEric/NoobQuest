@@ -229,6 +229,7 @@ local main, lines, status, title
 -- and macros are only refreshed out of combat (texts still update).
 local SLOT_H, TOP, WIDTH, MAIN_HEAD, MAIN_FOOT = 28, -48, 330, 40, 38
 local layoutPending = false
+local ITEM_SIZE = 20   -- a step's item button (UI.SetLine), left of the verb
 
 local function lineButton(i)
 	local b = CreateFrame("Button", "NoobQuestStepButton" .. i, main, "SecureActionButtonTemplate")
@@ -251,7 +252,54 @@ local function lineButton(i)
 	b.rest = main:CreateFontString(nil, "OVERLAY", i == 1 and "GameFontHighlight" or "GameFontHighlightSmall")
 	b.rest:SetJustifyH("LEFT"); b.rest:SetJustifyV("TOP"); b.rest:SetWordWrap(true)
 	if b.rest.SetMaxLines then b.rest:SetMaxLines(2) end
+	-- the item the step uses, as a square icon button left of the verb (like Questie's tracker): click uses it,
+	-- hover shows the item, a cooldown spiral and the count in the bags (greyed when none)
+	local ib = CreateFrame("Button", "NoobQuestStepItem" .. i, main, "SecureActionButtonTemplate")
+	ib:SetSize(ITEM_SIZE, ITEM_SIZE)
+	ib:SetPoint("TOPLEFT", main, "TOPLEFT", 10, TOP - (i - 1) * SLOT_H + 3)
+	if ib.RegisterForClicks then ib:RegisterForClicks("AnyUp", "AnyDown") end
+	tex(ib, "BACKGROUND", C.border):SetAllPoints(true)
+	ib.icon = ib:CreateTexture(nil, "ARTWORK")
+	ib.icon:SetPoint("TOPLEFT", 1, -1); ib.icon:SetPoint("BOTTOMRIGHT", -1, 1)
+	ib.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+	ib.cd = CreateFrame("Cooldown", nil, ib, "CooldownFrameTemplate")
+	ib.cd:SetAllPoints(ib.icon)
+	ib.count = ib:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall")
+	ib.count:SetPoint("BOTTOMRIGHT", 1, 0)
+	local ihl = ib:CreateTexture(nil, "HIGHLIGHT"); ihl:SetAllPoints(ib.icon); ihl:SetColorTexture(1, 1, 1, 0.2)
+	ib:SetScript("OnEnter", function(self)
+		if not self.itemID then return end
+		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+		GameTooltip:SetItemByID(self.itemID)
+		GameTooltip:Show()
+	end)
+	ib:SetScript("OnLeave", function() GameTooltip:Hide() end)
+	ib:Hide()
+	b.item = ib
 	return b
+end
+
+-- icon, count and cooldown of a line's item button (not secure: also fine in combat)
+local function itemIcon(id)
+	if C_Item and C_Item.GetItemIconByID then
+		local ok, icon = pcall(C_Item.GetItemIconByID, id)
+		if ok and icon then return icon end
+	end
+	return "Interface\\Icons\\INV_Misc_QuestionMark"
+end
+
+local function refreshItem(ib)
+	local id = ib.itemID
+	if not id then return end
+	ib.icon:SetTexture(itemIcon(id))
+	local n = NQ.ItemCount and NQ.ItemCount(id) or 0
+	ib.count:SetText(n > 1 and n or "")
+	ib.icon:SetDesaturated(n == 0 or ib.off)
+	ib.icon:SetAlpha((n == 0 or ib.off) and 0.6 or 1)
+	if C_Container and C_Container.GetItemCooldown then
+		local start, dur, enable = C_Container.GetItemCooldown(id)
+		if start and dur and dur > 1.5 and enable ~= 0 and enable ~= false then ib.cd:SetCooldown(start, dur) else ib.cd:Clear() end
+	end
 end
 
 local function buildMain()
@@ -376,16 +424,35 @@ function UI.SetLine(i, s, rest, verb, who, hostile, off)
 	local b = lines[i]
 	local prefix = (i == (UI.firstStep or 1) and "> " or "")   -- the current step (below the re-plan line if shown)
 	local useID, useName = NQ.Guide.UseItem(s)
+	local startItem = s and s[1] == NQ.STEP.ACCEPT and s[22] and s[22] ~= 0 and s[22]
+	local shownItem = useID or startItem   -- the icon: shown greyed (not usable) on an 'off' line too
 	if off then s, who, useID = nil, nil, nil end
 	local clickable = who or useID or (s and s[1] == NQ.STEP.ACCEPT and s[22] and s[22] ~= 0) or (s and NQ.Guide.ObjectSpots(s))
 	b.verb:SetText(verb and (prefix .. (off and GREY or clickable and LINK or PLAIN) .. verb .. "|r") or prefix)
 	b.rest:SetText(rest or "")
+	local ib = b.item
+	if ib.itemID and ib.itemID == shownItem and ib:IsShown() then ib.off = off; refreshItem(ib) end
 	if InCombatLockdown() then layoutPending = true; return end   -- secure button: size and macro after combat
+	local x0 = 10
+	if shownItem then
+		ib.itemID, ib.off = shownItem, off
+		ib:SetAttribute("type", not off and "item" or nil)
+		ib:SetAttribute("item", "item:" .. shownItem)
+		refreshItem(ib)
+		ib:Show()
+		x0 = 10 + ITEM_SIZE + 4
+	else
+		ib.itemID = nil
+		ib:SetAttribute("type", nil)
+		ib:Hide()
+	end
 	local w = verb and (b.verb:GetStringWidth() + 2) or (prefix ~= "" and b.verb:GetStringWidth() or 1)
 	b:SetSize(math.max(w, 1), 14)
+	b:ClearAllPoints()
+	b:SetPoint("TOPLEFT", main, "TOPLEFT", x0, TOP - (i - 1) * SLOT_H)
 	b.rest:ClearAllPoints()
-	b.rest:SetPoint("TOPLEFT", main, "TOPLEFT", 10 + w + (verb and 3 or 0), TOP - (i - 1) * SLOT_H)
-	b.rest:SetWidth(WIDTH - w - 3)
+	b.rest:SetPoint("TOPLEFT", main, "TOPLEFT", x0 + w + (verb and 3 or 0), TOP - (i - 1) * SLOT_H)
+	b.rest:SetWidth(WIDTH - w - 3 - (x0 - 10))
 	b.who, b.tip, b.objStep = who, nil, nil
 	local item = s and s[1] == NQ.STEP.ACCEPT and s[22] and s[22] ~= 0 and s[22]
 	local spots, oname = nil, nil
@@ -431,7 +498,16 @@ end
 -- secure buttons were not touched in combat: lay them out now
 local regen = CreateFrame("Frame")
 regen:RegisterEvent("PLAYER_REGEN_ENABLED")
-regen:SetScript("OnEvent", function() if layoutPending then layoutPending = false; UI.Update() end end)
+-- the step items' counts and cooldown spirals follow the bags
+regen:RegisterEvent("BAG_UPDATE_COOLDOWN")
+regen:RegisterEvent("BAG_UPDATE_DELAYED")
+regen:SetScript("OnEvent", function(_, event)
+	if event ~= "PLAYER_REGEN_ENABLED" then
+		for _, b in ipairs(lines or {}) do if b.item.itemID and b.item:IsShown() then refreshItem(b.item) end end
+		return
+	end
+	if layoutPending then layoutPending = false; UI.Update() end
+end)
 
 function UI.Toggle()
 	if InCombatLockdown() then NQ.Print("the window can be shown or hidden after combat"); return end
