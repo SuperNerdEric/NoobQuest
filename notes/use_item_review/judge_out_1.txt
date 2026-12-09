@@ -1,0 +1,257 @@
+Q 503 | Gol'dir
+NONE | the key is handed to Gol'dir at turn-in ("Give me the key"), not used
+
+Q 553 | Helcular's Revenge
+U O1 3710
+U O2 3710
+U O3 3710
+# driving the rod into the grave is the turn-in click on the Helcular's Grave object, no extra step
+
+Q 2845 | Wandering Shay
+U O2 9189
+# Shay's Bell (9189, items.json) is rung to call Shay back when she wanders off during the escort
+
+Q 2942 | The Morrow Stone
+NONE | the stave is used in 2879; A Sparkling Stone is 2879's reward, this quest only carries both back
+# N1 note ("Use the Stave at the Equinex Monolith for the stone") describes 2879, not this quest
+
+Q 2946 | Seeing What Happens
+NONE | no shown step; the discs go in by clicking the Uldum Pedestal (end object)
+
+Q 4512 | A Little Slime Goes a Long Way
+U O1 11914
+U O2 11948
+# N1/N2 already carry the jars; O1/O2 are shown too and are made by using the jar on the ooze corpse
+
+Q 4513 | A Little Slime Goes a Long Way
+U O1 11953
+# N1 already carries the jar; O1 is shown too and is made by using the jar on the corpse
+
+Q 95599 | The Old Key
+NONE | no shown step; the Old Chest is the end object, opened by clicking it at turn-in
+
+Q 7029 | Vyletongue Corruption
+U O2 17693
+
+Q 7041 | Vyletongue Corruption
+U O2 17693
+
+Q 91698 | Barkskin Breakout
+NONE | the key is only looted and turned in to the Barkskin Matriarch
+
+Q 91770 | Bark Bite
+U O1 247963
+# Herbal Soil Poultice = 247963 (items.json exact name)
+
+Q 92833 | Ve'han's Fall
+U O1 267079
+# Staff of the Mountain = 267079 (items.json); comments: use it on him before engaging
+
+Q 92959 | The Dying Ancients
+U N3 248975
+# comment: "I was able to use the seed on his remains"
+
+Q 93444 | Bait the Beast
+U N2 274151
+
+Q 93510 | Wake Memories
+NONE | O1 rightly uses the scabbard: comments say use it at the anchor to summon the Veteran
+# readers asked X O1; overruled (FreddyStaal: walk to anchor, click the scabbard, talk to the Veteran)
+
+Q 93830 | Water of Hyjal
+U N1 263029
+
+Q 95316 | The Experimental Method
+U N1 273323
+U N2 273323
+U N3 273323
+U N4 273323
+
+Q 95379 | A Revenge So Sweet
+U O1 274414
+# description says use the crystal on him first; one comment says it is not really needed
+
+Q 96301 | Power Wash
+NONE | just reach the Well of Eternity with the heart in your bags; comments confirm no use
+
+Q 96302 | Arch Absolution
+U N1 273801
+# Marn's Warding Incense = 273801 (items.json); comments: use the incense in front of the skeleton
+
+Q 96435 | A Fitting End
+U O1 273296
+# comment: "Don't click on the bonepile, use the bag in your inventory"; N1 already carries it
+
+Q 76156 | Stalk With The Earthmother
+U O1 206159
+# the mask is right-clicked for a disguise buff while collecting; comments say it does little
+
+Q 96561 | Last Wishes
+U N1 274795
+# inferred from the chain: every other step uses the Embroidered Scabbard to summon the Veteran; no comment confirms it here
+
+Q 96971 | To Outfox a Demon
+U O1 275957
+# Tuft of Fox Fur = 275957 (items.json); description: use it on demons while grabbing supplies
+
+Q 96979 | Sacred Refreshment
+U O1 275991
+U N1 275991
+# comment: right-click the gourd (no use text shown, but it works)
+
+Q 98477 | Unstable Magic
+NONE | O1 buys the motes; the Attractor only gives a buff for dungeon drops
+
+Q 94 | A Watchful Eye
+NONE | the glyph is placed by clicking the Old Lion Statue, the quest's end object
+
+Q 248 | Looking Further
+NONE | the glyph goes in by clicking An Empty Jar, the quest's end object
+
+Q 94618 | Wheeler's Fleeing Steeds
+NONE | the quest ends at the Lost Horse NPC; feeding it is the turn-in
+
+Q 95124 | Admiral Lamora
+NONE | the key only has to be in your bags to open the chest object
+
+Q 95615 | In Memoriam
+NONE | comment: "You have to click the candles on the ground" (world objects)
+
+Q 95951 | Fetch 'n' Fletch
+U N2 271629
+# comment: loot the wood piles, then click them (Wood Bundles) to make spears
+
+Q 96084 | Something's in the Water
+U N1 281229
+
+Q 1089 | The Den
+NONE | keys only open caches/hoard by clicking the objects; the hoard is the end object
+
+Q 4451 | The Key to Freedom
+NONE | the Wooden Outhouse is the end object; clicking it is the turn-in
+
+Q 8315 | The Calling
+U O1 20464
+# the Glyphs are used at the Bones of Grakkarond to summon the emissary, where the O1 kill/loot happens
+
+Q 8743 | Bang a Gong!
+NONE | the Scarab Gong is the start/end object; the scepter only has to be carried
+
+Q 92894 | Bone Raising
+U N1 255403
+
+Q 93546 | Spectral Iron Ore
+NONE | the pickaxe only has to be in your bags; nothing says it is right-clicked
+
+Q 96018 | Powering the Pylons
+U O1 271882
+U O2 271882
+# the Mana Sieve is not used: crystals come from standing in the rift orbs (N2 stays without an item)
+# O1/O2 (pylon steps) are shown and are repaired by using the Pile of Pylon Parts, like N3/N4
+
+Q 93176 | My Little Friends
+NONE | net steps already right; the Field Guide is not used
+
+Q 95748 | The Gurubashi Legends of Old
+NONE | comments: no hide or charcoal needed, the rubbing is looted like any item
+
+Q 97047 | The Cook in the Cage
+NONE | key and uniform are only turned in to Wendel
+
+Q 97222 | Gatehouse Goods
+NONE | O1 already uses 277198; comments confirm right-clicking the box by the door
+
+Q 654 | Tanaris Field Sampling
+U O5 9437
+U O6 9439
+U O7 9442
+# comments: right-click each Untested Sample to test it, not the kit; the loot steps are where that happens
+
+Q 868 | Egg Hunt
+NONE | eggs are looted by clicking mounds; the claw just has to be in your bags
+
+Q 2741 | The Super Egg-O-Matic
+NONE | the Egg-O-Matic is the start/end object; the egg is fed by turning it in
+
+Q 3161 | Gahz'ridian
+U O1 9978
+# description: "Just put it on, and the search begins"; comments say the ornaments are easy to find without it
+
+Q 3514 | Horde Presence
+U O1 10622
+# description: plant the flag in the den after the kill; some comments say turn-in worked without it
+
+Q 3924 | Samophlange Manual
+U N1 11148
+# comment: "right-click on the missing 5 pages, which will reconstruct the full manual"
+
+Q 8620 | The Only Prescription
+S 440 65.2,18.6 | Use the Magical Book Binding on the 8 chapters | use=21112 | obj=Draconic For Dummies: Volume II | t=Narain Soothfancy
+# the binding can be used anywhere once all 8 chapters are in the bags; point is Narain (end NPC) so it happens before turn-in
+
+Q 264 | Until Death Do Us Part
+NONE | comment: click the tomb (end object), "DO NOT TRY TO USE THE PENDANT"
+
+Q 3786 | Morrowgrain Research
+U O1 11020
+# the guide gathers soil and buys seeds, which exist only for the Evergreen Pouch to make Morrowgrain
+
+Q 5902 | A Plague Upon Thee
+NONE | comments: click the crate, then the Termite Barrel (end object); no bag use
+
+Q 97485 | Traditions of the Bluff
+NONE | O1 is an object objective: interact with the Incense Burner at the ceremonial site
+# combining the four items (N1): no source names which item is right-clicked, so left alone
+
+Q 3568 | Seeping Corruption
+U O1 10687
+U O2 10688
+U O3 10689
+U O4 10690
+
+Q 4293 | A Sample of Slime...
+U O1 15103
+# click the Testing Equipment (object), get a Corrupt Tested Sample (15103, items.json), right-click it to open; 12230 has no use
+
+Q 4294 | ... and a Batch of Ooze
+U O1 15102
+# same as 4293: the Un'Goro Tested Sample (15102, items.json) is opened from the bags; 12235 has no use
+
+Q 5051 | Two Halves Become One
+U N2 12722
+# readers said 12721; no comment says which half is right-clicked. 12722 (the dropped half) has the use flag in items.json, 12721 has none
+
+Q 5216 | Target: Felstone Field
+NONE | the key and bottle only have to be carried; the cauldron is the end object
+
+Q 5219 | Target: Dalson's Tears
+NONE | the key and bottle only have to be carried; the cauldron is the end object
+
+Q 5222 | Target: Writhing Haunt
+NONE | the key and bottle only have to be carried; the cauldron is the end object
+
+Q 5225 | Target: Gahrron's Withering
+NONE | the key and bottle only have to be carried; the cauldron is the end object
+
+Q 5229 | Target: Felstone Field
+NONE | the key and bottle only have to be carried; the cauldron is the end object
+
+Q 5231 | Target: Dalson's Tears
+NONE | the key and bottle only have to be carried; the cauldron is the end object
+
+Q 5233 | Target: Writhing Haunt
+NONE | the key and bottle only have to be carried; the cauldron is the end object
+
+Q 5235 | Target: Gahrron's Withering
+NONE | the key and bottle only have to be carried; the cauldron is the end object
+
+Q 5904 | A Plague Upon Thee
+NONE | click the crate, then the Termite Barrel (end object); no bag use
+
+Q 290 | Lifting the Curse
+NONE | the strongbox is the end object; the key only has to be in your bags
+
+Q 94489 | The Wounds of Betrayal
+NONE | comments: click each druid directly; no item in the bags is needed
+
+# DONE

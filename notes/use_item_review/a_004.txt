@@ -1,0 +1,28 @@
+# Batch 004: 240 quests read
+Q 1026 | Raene's Cleansing
+U O1 5475
+Q 1028 | Raene's Cleansing
+M 5547 | Place the Reconstructed Rod in the hidden shrine
+Q 1030 | Raene's Cleansing
+U N1 5462
+Q 1038 | Velinde's Effects
+U O1 5521
+Q 3602 | Azsharite
+U N1 10831
+Q 78830 | Terror of the Desert Skies
+? N2 "use the caged critter at the nest" uses an item whose name/ID is not in the packet (filled cage after N1)
+Q 88917 | Slithering Looters
+U O1 "Lady Sesspira's Key"
+Q 97663 | Supplies and Studies
+U O1 "Mus'hale's Stolen Supplies"
+U O2 "Mus'hale's Stolen Supplies"
+? N2/N3 are duplicates of O1/O2 (rubbings); I put the item on the O steps
+Q 91685 | Ley of the Land
+M 247238 | Use the Mana-Siphoning Wand on the Leyline Rift in Lake Mennar
+Q 793 | Broken Alliances
+? N1 placing the three runestones in the Seal of the Earth may be a click with items in bags, not an item use
+Q 717 | Tremors of the Earth
+? placing runestones in the Seal of the Earth has no step; same doubt as quest 793
+Q 6504 | The Lost Pages
+? combining pages into chapters (N2-N4) is probably right-click use of a page, but text does not say so
+# DONE

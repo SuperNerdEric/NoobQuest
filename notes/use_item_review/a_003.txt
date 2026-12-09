@@ -1,0 +1,30 @@
+# Batch 003: 240 quests read
+Q 97257 | Call of Fire
+U N1 277329
+? N2 (place lit torch in the Brazier of Eternal Flame) may also use the torch; left as is
+
+Q 84137 | Mechanical Romance
+U N1 226856
+
+Q 84213 | Rift Away
+X O1
+? O1 "Demo the technology" is the later event; N1 already carries the device
+
+Q 96337 | More Valuable Than Gold
+U O1 274077
+? quest says use the note to find the treasure; not sure it is a right-click item
+
+Q 652 | Breaking the Keystone
+M "Rod of Order" | Use it on the Keystone to open it
+
+Q 696 | Attack on the Tower
+U N1 4529
+? the agate is pressed to a pedestal at the tower base before entering
+
+Q 702 | Guile of the Raptor
+M 4528 | Use its energy on Gor'mul
+? quest text says use the orb's energy; no step exists for it
+
+Q 3791 | The Mystery of Morrowgrain
+? Evergreen Pouch (11020) may be used with soil and seeds; text does not say, left alone
+# DONE

@@ -1,0 +1,170 @@
+Q 1783 | The Tome of Divinity
+U N1 6866
+Q 1786 | The Tome of Divinity
+U N1 6866
+Q 1858 | The Shattered Hand
+NONE | N2 right-clicks the locked Satchel (key in bags opens it); 7209 is right
+Q 1920 | Investigate the Blue Recluse
+U N1 7308
+U N2 7247
+Q 1960 | Investigate the Alchemist Shop
+U N1 7308
+U N2 7247
+Q 2381 | Plundering the Plunderers
+NONE | E.C.A.C. is right-clicked on Polly, who drops the treasure: O1 is that step
+Q 78092 | It Must Be Destroyed
+NONE | the orb is shattered by turning the quest in at the Spear object
+Q 84318 | Oi!
+S 1423 53.5,58.6 | Rub Orthas' Gold Tooth to summon Orthas | use=227687
+# "Give it a rub when you've found me weapon"; Orthas' end spawn sits at the hammer; point is the hammer object
+Q 84330 | A Wee Bit O' Necromancy
+NONE | ends at the Rotting Dwarf Corpse; nothing says the tooth is used
+Q 84414 | Send Me On Me Way
+NONE | an event to watch; nothing says the tooth is used
+Q 91862 | Lumina Windsinger
+NONE | the key is handed in to Lumina (comments: turn in the key before the escort)
+Q 94438 | A Lesson in Divinity
+U N1 6866
+Q 63 | Call of Water
+NONE | bracers and drops go on the Brazier by turning in at it (the end object); N1 already drinks the sapta
+Q 1526 | Call of Fire
+NONE | O2 already drinks the Fire Sapta; the ember goes in the brazier by turning in at it (end object)
+Q 1699 | The Rethban Gauntlet
+NONE | the Barleybrew Scalder swig comes with accepting from Yorus; no item by that name in items.json
+Q 1846 | Dragonmaw Shinbones
+U O1 7131
+# right-click each Dragonmaw Shinbone to test it; sturdy ones become the O1 objective (comments)
+Q 7623 | Lord Banehollow
+U N2 18802
+Q 65602 | What Is Love?
+U N2 190308
+# the Unlit Torch (190307) is first lit at a campfire; the Burning Torch is then used on the cart
+Q 65603 | The Binding
+U N1 190186
+Q 65604 | The Binding
+U N1 190187
+Q 79365 | With Wind Beneath Your Wings
+NONE | only objective is to return to Rau; the potion is optional storm protection with no place
+Q 94467 | Call of Fire
+U N1 6636
+# Fire Sapta is the item drunk at the shrine stone before the kill (description, comments); ember goes in by turning in at the brazier
+Q 94497 | Call of Water
+U N1 265732
+Q 94499 | Call of Water
+U N1 265747
+Q 94500 | Call of Water
+U N1 265772
+Q 94502 | Call of Water
+U N1 6637
+# bracers and drops are placed by turning in at the Forgotten Shrine (end object), not an item use
+Q 652 | Breaking the Keystone
+NONE | the Rod is handed in by clicking the Keystone, the quest's end object (comments)
+Q 696 | Attack on the Tower
+NONE | the Enchanted Agate on the tower device only summons optional helpers; rogues/druids skip it
+Q 702 | Guile of the Raptor
+NONE | the orb is handed to Gor'mul at turn-in
+Q 3791 | The Mystery of Morrowgrain
+U O1 11020
+# Morrowgrain is grown by right-clicking the Evergreen Pouch with soil and seeds in bags (comments); O1 is marked bought, it can also be bought
+Q 84137 | Mechanical Romance
+U N1 226856
+Q 84213 | Rift Away
+NONE | O1 is started by using the device at the spot; N1 also carries it, both fine
+Q 92434 | Blood in the Streets
+NONE | the quest ends by reaching the Image of Modera at the sewer; nothing says the key is clicked
+Q 96135 | Heed My Call
+NONE | O1 (kill the Tempest the totems summon) already uses 268582 at the steam pools
+Q 96337 | More Valuable Than Gold
+NONE | you click the Loose Floorboard; the note is only carried
+Q 97257 | Call of Fire
+U N1 277329
+# "hold your torch forth and capture the flame"; unsure whether N2 (light the brazier) is an item use or a click on the brazier NPC, left as is
+Q 717 | Tremors of the Earth
+NONE | runestones go in by clicking the Seal of the Earth object with them in bags (comments: "use the Seal")
+Q 793 | Broken Alliances
+NONE | N1 clicks the Seal of the Earth object; the runestones only have to be in bags
+Q 1026 | Raene's Cleansing
+NONE | the Wooden Key (keyring) opens the Worn Chest when you click the chest; nothing to right-click
+Q 1028 | Raene's Cleansing
+NONE | the rod is placed by turning in at the Hidden Shrine (the end object)
+Q 1030 | Raene's Cleansing
+U N1 5462
+Q 1038 | Velinde's Effects
+NONE | clicking Velinde's Locker opens it with the key from the keyring (comments); no item click
+Q 3602 | Azsharite
+U N1 10831
+# the Fel Orb comes from opening the Felhound Tracker Kit (10834); it summons the felhound in Azshara
+Q 6504 | The Lost Pages
+U N2 16645
+U N3 16649
+U N4 16653
+# "right click the pages to form them into chapters" (comments); any page of the chapter combines it
+Q 78830 | Terror of the Desert Skies
+U N2 211273
+# the caged critter has no name in the packet; 211273 "Trapped Critter" (class 15, next ID after Empty Bait Cage 211272) is the likely item, check it
+Q 86926 | Felfire Burn, Cauldron Bubble
+NONE | weed and mote are handed in at the Legashi Cauldron (start and end object)
+Q 88917 | Slithering Looters
+NONE | clicking Sesspira's Hoard uses up the key from bags; no item click
+Q 91685 | Ley of the Land
+U O1 247238
+# text: use the wand on the Leyline Rift in Lake Mennar, where Celegosa (O1) is; comments say killing her may work without it
+Q 97663 | Supplies and Studies
+NONE | with the supplies in bags the two Etched Stones become clickable (comments); no item click
+Q 1140 | The Tower of Althalaxx
+NONE | you right-click the glyph under the crystal (comments); no item
+Q 3627 | Uniting the Shattered Amulet
+NONE | no single item: the "Weaponry" is whichever Felbane Sword/Dagger/Staff (10696/10697/10698) you took, or Fel Salve (11582)
+# the item is used on each of O1-O3's bosses; no exact "Enchanted Azsharite Fel Weaponry" in items.json, so left out
+Q 3785 | Morrowgrain Research
+U O1 11020
+# "Just use the pouch when you have everything"; it grows the Morrowgrain O1 asks for
+Q 3825 | Ogre Head On A Stick = Party
+U O1 11079
+# the head item has a use flag; comments say right-click the Soft Dirt Mound, which O1 points at either way
+Q 4763 | The Blackwood Corrupted
+U N1 12347
+# N1 now uses the Empty bowl; the bowl placed at the bonfire is the Filled Cleansing Bowl (comments: right-click it)
+Q 4812 | As Water Cascades
+U N1 14339
+# N1 now uses the Empty Water Tube; the filled tube is poured on the crystal (the crystal is also the end object)
+Q 5581 | Portals of the Legion
+NONE | portals are right-clicked to release the guardian; the Hand only has to be in bags
+Q 81919 | Brought to Heel
+U O1 220216
+# the lasso binds Calefactus (description); O1 is the kill/loot step at him
+Q 98028 | Baron Marinous
+NONE | N1 is how the globe that starts the quest is earned (amulet at the Fathom Stone); 279277 is right
+Q 310 | Bitter Rivals
+NONE | the swap is the turn-in at the Unguarded Thunder Ale Barrel; "Right clicking your quest item doesnt work" (comments)
+Q 6161 | Claim Rackmore's Treasure!
+NONE | the keys open Rackmore's Chest, the end object, by clicking it
+Q 79242 | No Honor Among Thieves
+NONE | N3 clicks Illari's Loot Cache (end object); "Using the key, you open the cache" happens on the click
+Q 93045 | Test Your Theory
+U N2 256061
+# objective item in questdb is 256061; 258661 (same name) belongs to quest 93062
+Q 96222 | Khan Hratha
+U N2 6074
+Q 5149 | Pamela's Doll
+U N1 12886
+# the three pieces carry a use flag; right-clicking a piece with all three in bags makes the doll
+Q 5202 | A Strange Red Key
+NONE | the quest ends by talking to Arko'narin in the cage (comments); no key click
+Q 5942 | Hidden Treasures
+NONE | the key is handed in at Joseph's Chest, the end object
+Q 6024 | Hameya's Plea
+NONE | the key is handed in at the Mound of Dirt, the end object
+Q 6146 | Nathanos' Ruse
+U N2 15875
+Q 91738 | An Apple Treat
+NONE | the apples are handed in at the Applejack Still (a turn-in, quest 91736); not an item click
+Q 498 | The Rescue
+U O1 3467
+U O2 3499
+# comments: Dull Iron Key frees Drull, Burnished Gold Key frees Tog'thar, "using the key on the Locked Ball and Chain"
+Q 499 | Elixir of Suffering
+NONE | the elixir is given to Umpi at turn-in
+Q 502 | Elixir of Pain
+NONE | the elixir is given to Stanley at turn-in (he turns hostile after)
+# DONE

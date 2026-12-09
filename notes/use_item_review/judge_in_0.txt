@@ -1,0 +1,216 @@
+Q 1783 | The Tome of Divinity | packet scratch/use_items/p000.txt
+  reader A: U N1 6866
+  reader B: U N1 6866
+Q 1786 | The Tome of Divinity | packet scratch/use_items/p000.txt
+  reader A: U N1 6866
+  reader B: U N1 6866
+Q 1858 | The Shattered Hand | packet scratch/use_items/p000.txt
+  reader A: no change
+  reader B: no change | ? N2 uses the Satchel (7209); text says use the key (7208) to open it, unsure which item the click should use
+Q 1920 | Investigate the Blue Recluse | packet scratch/use_items/p000.txt
+  reader A: U N1 "Cantation of Manifestation"; U N2 "Chest of Containment Coffers"
+  reader B: U N1 "Cantation of Manifestation"; U N2 "Chest of Containment Coffers"
+Q 1960 | Investigate the Alchemist Shop | packet scratch/use_items/p000.txt
+  reader A: U N1 "Cantation of Manifestation"; U N2 "Chest of Containment Coffers"
+  reader B: U N1 "Cantation of Manifestation"; U N2 "Chest of Containment Coffers"
+Q 2381 | Plundering the Plunderers | packet scratch/use_items/p000.txt
+  reader A: X O1
+  reader B: X O1
+Q 78092 | It Must Be Destroyed | packet scratch/use_items/p000.txt
+  reader A: M 209748 | ? shatter happens at the Spear after the loot step; may be a turn-in at the object, not an item click
+  reader B: M 209748
+Q 84318 | Oi! | packet scratch/use_items/p000.txt
+  reader A: no change
+  reader B: M 227687
+Q 84330 | A Wee Bit O' Necromancy | packet scratch/use_items/p000.txt
+  reader A: M 227687 | ? only the quest item list names the tooth; Wowhead text does not say how it is used
+  reader B: no change
+Q 84414 | Send Me On Me Way | packet scratch/use_items/p000.txt
+  reader A: no change
+  reader B: no change | ? Orthas' Favorite Gold Tooth (227687) is listed as needed; the quest text does not say how it is used here
+Q 91862 | Lumina Windsinger | packet scratch/use_items/p000.txt
+  reader A: M "Fenris Isle Key"
+  reader B: M "Fenris Isle Key"
+Q 94438 | A Lesson in Divinity | packet scratch/use_items/p000.txt
+  reader A: U N1 6866
+  reader B: U N1 6866
+Q 63 | Call of Water | packet scratch/use_items/p002.txt
+  reader A: M 7811 | ? place-on-brazier may be a world-object click rather than an item use
+  reader B: M 7811 | ? N1 drinks Water Sapta next to the stone; not clear from the text where that happens
+Q 1526 | Call of Fire | packet scratch/use_items/p002.txt
+  reader A: no change
+  reader B: M "Glowing Ember"
+Q 1699 | The Rethban Gauntlet | packet scratch/use_items/p002.txt
+  reader A: M "Barleybrew Scalder"
+  reader B: M "Barleybrew Scalder" | ? the drink is given by Yorus, item not in the packet
+Q 1846 | Dragonmaw Shinbones | packet scratch/use_items/p002.txt
+  reader A: no change
+  reader B: M 7131
+Q 7623 | Lord Banehollow | packet scratch/use_items/p002.txt
+  reader A: U N2 "Shadowy Potion"
+  reader B: U N2 "Shadowy Potion" | ? item id of Shadowy Potion not in packet, name taken from the objectives text
+Q 65602 | What Is Love? | packet scratch/use_items/p002.txt
+  reader A: U N2 190308 | ? the burning torch is used on the cart; unsure of the exact item
+  reader B: U N2 190308 | ? N2 sets the cart ablaze; I assume the lit Burning Torch is what is used on the cart
+Q 65603 | The Binding | packet scratch/use_items/p002.txt
+  reader A: U N1 190186
+  reader B: U N1 190186
+Q 65604 | The Binding | packet scratch/use_items/p002.txt
+  reader A: U N1 190187
+  reader B: U N1 190187
+Q 79365 | With Wind Beneath Your Wings | packet scratch/use_items/p002.txt
+  reader A: M 212982
+  reader B: M 212982 | ? objective is only to return to Rau; drink is from the description
+Q 94467 | Call of Fire | packet scratch/use_items/p002.txt
+  reader A: U N1 6636
+  reader B: M "Glowing Ember"; U N1 "Fire Sapta" | ? Fire Sapta id not in this packet (6636 in quest 1526)
+Q 94497 | Call of Water | packet scratch/use_items/p002.txt
+  reader A: U N1 265732
+  reader B: U N1 265732
+Q 94499 | Call of Water | packet scratch/use_items/p002.txt
+  reader A: U N1 265747
+  reader B: U N1 265747
+Q 94500 | Call of Water | packet scratch/use_items/p002.txt
+  reader A: U N1 265772
+  reader B: U N1 265772
+Q 94502 | Call of Water | packet scratch/use_items/p002.txt
+  reader A: M 7811; U N1 6637 | ? place-on-shrine may be a world-object click rather than an item use
+  reader B: M 7811; U N1 "Water Sapta" | ? Water Sapta id not in this packet (6637 in quest 63)
+Q 652 | Breaking the Keystone | packet scratch/use_items/p003.txt
+  reader A: M "Rod of Order"
+  reader B: M "Rod of Order"
+Q 696 | Attack on the Tower | packet scratch/use_items/p003.txt
+  reader A: U N1 4529 | ? the agate is pressed to a pedestal at the tower base before entering
+  reader B: M 4529
+Q 702 | Guile of the Raptor | packet scratch/use_items/p003.txt
+  reader A: M 4528 | ? quest text says use the orb's energy; no step exists for it
+  reader B: no change
+Q 3791 | The Mystery of Morrowgrain | packet scratch/use_items/p003.txt
+  reader A: no change | ? Evergreen Pouch (11020) may be used with soil and seeds; text does not say, left alone
+  reader B: no change
+Q 84137 | Mechanical Romance | packet scratch/use_items/p003.txt
+  reader A: U N1 226856
+  reader B: U N1 226856
+Q 84213 | Rift Away | packet scratch/use_items/p003.txt
+  reader A: X O1 | ? O1 "Demo the technology" is the later event; N1 already carries the device
+  reader B: no change
+Q 92434 | Blood in the Streets | packet scratch/use_items/p003.txt
+  reader A: no change
+  reader B: U N1 279469 | ? Grimy Key presumably opens the sewer gate by the lake
+Q 96135 | Heed My Call | packet scratch/use_items/p003.txt
+  reader A: no change
+  reader B: M 268582; X O1
+Q 96337 | More Valuable Than Gold | packet scratch/use_items/p003.txt
+  reader A: U O1 274077 | ? quest says use the note to find the treasure; not sure it is a right-click item
+  reader B: no change
+Q 97257 | Call of Fire | packet scratch/use_items/p003.txt
+  reader A: U N1 277329 | ? N2 (place lit torch in the Brazier of Eternal Flame) may also use the torch; left as is
+  reader B: U N1 277329 | ? N2 (light the brazier with the lit torch) might also use the torch
+Q 717 | Tremors of the Earth | packet scratch/use_items/p004.txt
+  reader A: no change | ? placing runestones in the Seal of the Earth has no step; same doubt as quest 793
+  reader B: M 4843
+Q 793 | Broken Alliances | packet scratch/use_items/p004.txt
+  reader A: no change | ? N1 placing the three runestones in the Seal of the Earth may be a click with items in bags, not an item use
+  reader B: U N1 4843 | ? N1 places all three runestones (4843, 4844, 4845); one item shown
+Q 1026 | Raene's Cleansing | packet scratch/use_items/p004.txt
+  reader A: U O1 5475
+  reader B: U O1 5475
+Q 1028 | Raene's Cleansing | packet scratch/use_items/p004.txt
+  reader A: M 5547
+  reader B: M 5547
+Q 1030 | Raene's Cleansing | packet scratch/use_items/p004.txt
+  reader A: U N1 5462
+  reader B: U N1 5462
+Q 1038 | Velinde's Effects | packet scratch/use_items/p004.txt
+  reader A: U O1 5521
+  reader B: U O1 5521
+Q 3602 | Azsharite | packet scratch/use_items/p004.txt
+  reader A: U N1 10831
+  reader B: U N1 10831
+Q 6504 | The Lost Pages | packet scratch/use_items/p004.txt
+  reader A: no change | ? combining pages into chapters (N2-N4) is probably right-click use of a page, but text does not say so
+  reader B: U N2 16645; U N3 16649; U N4 16653 | ? pages are combined by using them (right-click); I assumed Page 1/5/9 click combines the set
+Q 78830 | Terror of the Desert Skies | packet scratch/use_items/p004.txt
+  reader A: no change | ? N2 "use the caged critter at the nest" uses an item whose name/ID is not in the packet (filled cage after N1)
+  reader B: no change | ? N2 "Use the caged critter at the nest" uses NONE; the caged item (made from Empty Bait Cage 211272) has no ID or name in the packet
+Q 86926 | Felfire Burn, Cauldron Bubble | packet scratch/use_items/p004.txt
+  reader A: no change
+  reader B: no change | ? satyrweed and fel mote are put into the cauldron; unclear if that is an item use, so nothing written
+Q 88917 | Slithering Looters | packet scratch/use_items/p004.txt
+  reader A: U O1 "Lady Sesspira's Key"
+  reader B: U O1 "Lady Sesspira's Key"
+Q 91685 | Ley of the Land | packet scratch/use_items/p004.txt
+  reader A: M 247238
+  reader B: M 247238
+Q 97663 | Supplies and Studies | packet scratch/use_items/p004.txt
+  reader A: U O1 "Mus'hale's Stolen Supplies"; U O2 "Mus'hale's Stolen Supplies" | ? N2/N3 are duplicates of O1/O2 (rubbings); I put the item on the O steps
+  reader B: U N2 "Mus'hale's Stolen Supplies"; U N3 "Mus'hale's Stolen Supplies"; U O1 "Mus'hale's Stolen Supplies"; U O2 "Mus'hale's Stolen Supplies" | ? the quest text says use the supplies to take the rubbings; O1/O2 and N2/N3 look like duplicate steps for the same two stones
+Q 1140 | The Tower of Althalaxx | packet scratch/use_items/p005.txt
+  reader A: no change | ? Free the Highborne souls at the Circles of Imprisonment: text does not say whether an item is used
+  reader B: no change
+Q 3627 | Uniting the Shattered Amulet | packet scratch/use_items/p005.txt
+  reader A: M "Enchanted Azsharite Fel Weaponry"
+  reader B: M "Enchanted Azsharite Fel Weaponry"
+Q 3785 | Morrowgrain Research | packet scratch/use_items/p005.txt
+  reader A: M 11020
+  reader B: M 11020
+Q 3825 | Ogre Head On A Stick = Party | packet scratch/use_items/p005.txt
+  reader A: U O1 11079
+  reader B: U O1 11079
+Q 4763 | The Blackwood Corrupted | packet scratch/use_items/p005.txt
+  reader A: U N1 12347
+  reader B: U N1 12347
+Q 4812 | As Water Cascades | packet scratch/use_items/p005.txt
+  reader A: U N1 "Moonwell Water Tube"
+  reader B: U N1 "Moonwell Water Tube"
+Q 5581 | Portals of the Legion | packet scratch/use_items/p005.txt
+  reader A: no change | ? Hand of Iruxos may be used at each portal; text only says you must possess it
+  reader B: no change | ? Hand of Iruxos is provided and must be possessed; text does not say to use it on portals
+Q 81919 | Brought to Heel | packet scratch/use_items/p005.txt
+  reader A: U O1 220216
+  reader B: U O1 220216
+Q 98028 | Baron Marinous | packet scratch/use_items/p005.txt
+  reader A: no change
+  reader B: no change | ? note step N1 uses Mathystral Amulet but quest text only says bring the globe to Onu
+Q 310 | Bitter Rivals | packet scratch/use_items/p006.txt
+  reader A: M 2548
+  reader B: M 2548
+Q 6161 | Claim Rackmore's Treasure! | packet scratch/use_items/p006.txt
+  reader A: no change
+  reader B: M "Rackmore's Silver Key"
+Q 79242 | No Honor Among Thieves | packet scratch/use_items/p006.txt
+  reader A: no change
+  reader B: U N3 212347
+Q 93045 | Test Your Theory | packet scratch/use_items/p006.txt
+  reader A: U N2 "Uthek's Draenethyst Staff" | ? the combined staff has no ID in the packet (only 256058 "Uthek's Staff", the looted part); N1 combining uses crystal 256057, left as is
+  reader B: U N2 "Uthek's Draenethyst Staff"
+Q 96222 | Khan Hratha | packet scratch/use_items/p006.txt
+  reader A: U N2 6074
+  reader B: U N2 6074
+Q 5149 | Pamela's Doll | packet scratch/use_items/p007.txt
+  reader A: U N1 12886 | ? combining the doll pieces is done by using one piece (head used here); sure the head is the clicked one
+  reader B: U N1 12886 combining the doll head and both sides is done by using the pieces | ? Not stated in the quest text; the head/side items are the combine items in the game, from memory
+Q 5202 | A Strange Red Key | packet scratch/use_items/p007.txt
+  reader A: no change
+  reader B: no change | ? Blood Red Key (13140) may open the cage/door in Shadow Hold; the quest text does not say
+Q 5942 | Hidden Treasures | packet scratch/use_items/p007.txt
+  reader A: M 15328
+  reader B: M 15328
+Q 6024 | Hameya's Key | packet scratch/use_items/p007.txt
+  reader A: M "Hameya's Key"
+  reader B: M "Hameya's Key"
+Q 6146 | Nathanos' Ruse | packet scratch/use_items/p007.txt
+  reader A: U N2 15875
+  reader B: U N2 15875 eat the Rotten Apple at Tyr's Hand to change guise
+Q 91738 | An Apple Treat | packet scratch/use_items/p007.txt
+  reader A: U N2 "Shiny Red Apple" | ? apples are bought, no item ID in packet; they are put into the Applejack Still
+  reader B: M "Shiny Red Apple" | ? Apples are bought and put into a still object; unsure it counts as an item use
+Q 498 | The Rescue | packet scratch/use_items/p008.txt
+  reader A: no change
+  reader B: U O1 3467; U O2 3499 | ? key to captive pairing guessed from objective order (Drull/Dull Iron Key, Tog'thar/Burnished Gold Key)
+Q 499 | Elixir of Suffering | packet scratch/use_items/p008.txt
+  reader A: M 3495
+  reader B: no change
+Q 502 | Elixir of Pain | packet scratch/use_items/p008.txt
+  reader A: M 3497
+  reader B: no change

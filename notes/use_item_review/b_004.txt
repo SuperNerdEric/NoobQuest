@@ -1,0 +1,36 @@
+# Batch 004: 240 quests read
+Q 1026 | Raene's Cleansing
+U O1 5475
+Q 1028 | Raene's Cleansing
+M 5547 | Place the rod in the hidden shrine to re-enchant it
+Q 1030 | Raene's Cleansing
+U N1 5462
+Q 1038 | Velinde's Effects
+U O1 5521
+Q 6504 | The Lost Pages
+U N2 16645
+U N3 16649
+U N4 16653
+? pages are combined by using them (right-click); I assumed Page 1/5/9 click combines the set
+Q 3602 | Azsharite
+U N1 10831
+Q 88917 | Slithering Looters
+U O1 "Lady Sesspira's Key"
+Q 91685 | Ley of the Land
+M 247238 | Use the wand on the Leyline Rift in Lake Mennar
+Q 717 | Tremors of the Earth
+M 4843 | Place the three runestones in the Seal of the Earth
+Q 793 | Broken Alliances
+U N1 4843
+? N1 places all three runestones (4843, 4844, 4845); one item shown
+Q 78830 | Terror of the Desert Skies
+? N2 "Use the caged critter at the nest" uses NONE; the caged item (made from Empty Bait Cage 211272) has no ID or name in the packet
+Q 97663 | Supplies and Studies
+U O1 "Mus'hale's Stolen Supplies"
+U O2 "Mus'hale's Stolen Supplies"
+U N2 "Mus'hale's Stolen Supplies"
+U N3 "Mus'hale's Stolen Supplies"
+? the quest text says use the supplies to take the rubbings; O1/O2 and N2/N3 look like duplicate steps for the same two stones
+Q 86926 | Felfire Burn, Cauldron Bubble
+? satyrweed and fel mote are put into the cauldron; unclear if that is an item use, so nothing written
+# DONE

@@ -1,0 +1,19 @@
+# Batch 008: 240 quests read
+Q 2845 | Wandering Shay
+U O2 "Shay's Bell"
+Q 2942 | The Morrow Stone
+U N1 9306
+Q 95599 | The Old Key
+M 287992 | Use the Old Key on the matching old chest by the pool
+Q 499 | Elixir of Suffering
+M 3495 | Give the Elixir of Suffering to Umpi
+Q 502 | Elixir of Pain
+M 3497 | Feed the Elixir of Pain to Stanley
+Q 553 | Helcular's Revenge
+U O1 3710
+U O2 3710
+U O3 3710
+M 3710 | Drive the charged rod into Helcular's grave in Southshore
+Q 2946 | Seeing What Happens
+? Discs may need to be used at the gates of Uldum; text only says "might", so not reported
+# DONE

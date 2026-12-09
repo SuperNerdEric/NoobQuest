@@ -1,0 +1,2510 @@
+{
+ "agree": [
+  {
+   "batch": 0,
+   "q": "1783",
+   "name": "The Tome of Divinity",
+   "a": [
+    "U N1 6866"
+   ],
+   "b": [
+    "U N1 6866"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "1786",
+   "name": "The Tome of Divinity",
+   "a": [
+    "U N1 6866"
+   ],
+   "b": [
+    "U N1 6866"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "1920",
+   "name": "Investigate the Blue Recluse",
+   "a": [
+    "U N1 \"Cantation of Manifestation\"",
+    "U N2 \"Chest of Containment Coffers\""
+   ],
+   "b": [
+    "U N1 \"Cantation of Manifestation\"",
+    "U N2 \"Chest of Containment Coffers\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "1960",
+   "name": "Investigate the Alchemist Shop",
+   "a": [
+    "U N1 \"Cantation of Manifestation\"",
+    "U N2 \"Chest of Containment Coffers\""
+   ],
+   "b": [
+    "U N1 \"Cantation of Manifestation\"",
+    "U N2 \"Chest of Containment Coffers\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "2381",
+   "name": "Plundering the Plunderers",
+   "a": [
+    "X O1"
+   ],
+   "b": [
+    "X O1"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "3083",
+   "name": "Encrypted Tablet",
+   "a": [
+    "M 9554"
+   ],
+   "b": [
+    "M 9554"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "3086",
+   "name": "Glyphic Tablet",
+   "a": [
+    "M 9575"
+   ],
+   "b": [
+    "M 9575"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "3088",
+   "name": "Encrypted Parchment",
+   "a": [
+    "M 9560"
+   ],
+   "b": [
+    "M 9560"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "3096",
+   "name": "Encrypted Scroll",
+   "a": [
+    "M 9559"
+   ],
+   "b": [
+    "M 9559"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "3098",
+   "name": "Glyphic Scroll",
+   "a": [
+    "M 9574"
+   ],
+   "b": [
+    "M 9574"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "3101",
+   "name": "Consecrated Letter",
+   "a": [
+    "M 9570"
+   ],
+   "b": [
+    "M 9570"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "3102",
+   "name": "Encrypted Letter",
+   "a": [
+    "M 9555"
+   ],
+   "b": [
+    "M 9555"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "3104",
+   "name": "Glyphic Letter",
+   "a": [
+    "M 9571"
+   ],
+   "b": [
+    "M 9571"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "3107",
+   "name": "Consecrated Rune",
+   "a": [
+    "M 9563"
+   ],
+   "b": [
+    "M 9563"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "3109",
+   "name": "Encrypted Rune",
+   "a": [
+    "M 9550"
+   ],
+   "b": [
+    "M 9550"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "3113",
+   "name": "Encrypted Memorandum",
+   "a": [
+    "M 9558"
+   ],
+   "b": [
+    "M 9558"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "3114",
+   "name": "Glyphic Memorandum",
+   "a": [
+    "M 9573"
+   ],
+   "b": [
+    "M 9573"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "3118",
+   "name": "Encrypted Sigil",
+   "a": [
+    "M 9551"
+   ],
+   "b": [
+    "M 9551"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "78092",
+   "name": "It Must Be Destroyed",
+   "a": [
+    "M 209748"
+   ],
+   "b": [
+    "M 209748"
+   ],
+   "na": [
+    "? shatter happens at the Spear after the loot step; may be a turn-in at the object, not an item click"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "91862",
+   "name": "Lumina Windsinger",
+   "a": [
+    "M \"Fenris Isle Key\""
+   ],
+   "b": [
+    "M \"Fenris Isle Key\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "92481",
+   "name": "A Student of the Arcane",
+   "a": [
+    "M 282416"
+   ],
+   "b": [
+    "M 282416"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "92483",
+   "name": "At Home in the Shadows",
+   "a": [
+    "M 282422"
+   ],
+   "b": [
+    "M 282422"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "94438",
+   "name": "A Lesson in Divinity",
+   "a": [
+    "U N1 6866"
+   ],
+   "b": [
+    "U N1 6866"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "98576",
+   "name": "Glyphic Parchment",
+   "a": [
+    "M 282380"
+   ],
+   "b": [
+    "M 282380"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 1,
+   "q": "3087",
+   "name": "Etched Parchment",
+   "a": [
+    "M 9553"
+   ],
+   "b": [
+    "M 9553"
+   ],
+   "na": [
+    "? objective says read the item; quest shows no step, only a read"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 1,
+   "q": "3092",
+   "name": "Etched Note",
+   "a": [
+    "M 9565"
+   ],
+   "b": [
+    "M 9565"
+   ],
+   "na": [
+    "? objective says read the item; quest shows no step, only a read"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 1,
+   "q": "3094",
+   "name": "Verdant Note",
+   "a": [
+    "M 9581"
+   ],
+   "b": [
+    "M 9581"
+   ],
+   "na": [
+    "? objective says read the item; quest shows no step, only a read"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 1,
+   "q": "3108",
+   "name": "Etched Rune",
+   "a": [
+    "M 9566"
+   ],
+   "b": [
+    "M 9566"
+   ],
+   "na": [
+    "? objective says read the item; quest shows no step, only a read"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 1,
+   "q": "3117",
+   "name": "Etched Sigil",
+   "a": [
+    "M 9567"
+   ],
+   "b": [
+    "M 9567"
+   ],
+   "na": [
+    "? objective says read the item; quest shows no step, only a read"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 1,
+   "q": "3120",
+   "name": "Verdant Sigil",
+   "a": [
+    "M 9580"
+   ],
+   "b": [
+    "M 9580"
+   ],
+   "na": [
+    "? objective says read the item; quest shows no step, only a read"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 1,
+   "q": "92482",
+   "name": "The Way of the Hunter",
+   "a": [
+    "M 282421"
+   ],
+   "b": [
+    "M 282421"
+   ],
+   "na": [
+    "? objective says read the item; quest shows no step, only a read"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "63",
+   "name": "Call of Water",
+   "a": [
+    "M 7811"
+   ],
+   "b": [
+    "M 7811"
+   ],
+   "na": [
+    "? place-on-brazier may be a world-object click rather than an item use"
+   ],
+   "nb": [
+    "? N1 drinks Water Sapta next to the stone; not clear from the text where that happens"
+   ]
+  },
+  {
+   "batch": 2,
+   "q": "1699",
+   "name": "The Rethban Gauntlet",
+   "a": [
+    "M \"Barleybrew Scalder\""
+   ],
+   "b": [
+    "M \"Barleybrew Scalder\""
+   ],
+   "na": [],
+   "nb": [
+    "? the drink is given by Yorus, item not in the packet"
+   ]
+  },
+  {
+   "batch": 2,
+   "q": "2383",
+   "name": "Simple Parchment",
+   "a": [
+    "M 12635"
+   ],
+   "b": [
+    "M 12635"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3065",
+   "name": "Simple Tablet",
+   "a": [
+    "M 6488"
+   ],
+   "b": [
+    "M 6488"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3084",
+   "name": "Rune-Inscribed Tablet",
+   "a": [
+    "M 9562"
+   ],
+   "b": [
+    "M 9562"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3089",
+   "name": "Rune-Inscribed Parchment",
+   "a": [
+    "M 9568"
+   ],
+   "b": [
+    "M 9568"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3090",
+   "name": "Tainted Parchment",
+   "a": [
+    "M 9579"
+   ],
+   "b": [
+    "M 9579"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3091",
+   "name": "Simple Note",
+   "a": [
+    "M 9547"
+   ],
+   "b": [
+    "M 9547"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3093",
+   "name": "Rune-Inscribed Note",
+   "a": [
+    "M 9552"
+   ],
+   "b": [
+    "M 9552"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3095",
+   "name": "Simple Scroll",
+   "a": [
+    "M 9546"
+   ],
+   "b": [
+    "M 9546"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3099",
+   "name": "Tainted Scroll",
+   "a": [
+    "M 9578"
+   ],
+   "b": [
+    "M 9578"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3100",
+   "name": "Simple Letter",
+   "a": [
+    "M 9542"
+   ],
+   "b": [
+    "M 9542"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3105",
+   "name": "Tainted Letter",
+   "a": [
+    "M 9576"
+   ],
+   "b": [
+    "M 9576"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3106",
+   "name": "Simple Rune",
+   "a": [
+    "M 9543"
+   ],
+   "b": [
+    "M 9543"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3112",
+   "name": "Simple Memorandum",
+   "a": [
+    "M 9544"
+   ],
+   "b": [
+    "M 9544"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3115",
+   "name": "Tainted Memorandum",
+   "a": [
+    "M 9577"
+   ],
+   "b": [
+    "M 9577"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "3116",
+   "name": "Simple Sigil",
+   "a": [
+    "M 9545"
+   ],
+   "b": [
+    "M 9545"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "7623",
+   "name": "Lord Banehollow",
+   "a": [
+    "U N2 \"Shadowy Potion\""
+   ],
+   "b": [
+    "U N2 \"Shadowy Potion\""
+   ],
+   "na": [],
+   "nb": [
+    "? item id of Shadowy Potion not in packet, name taken from the objectives text"
+   ]
+  },
+  {
+   "batch": 2,
+   "q": "65602",
+   "name": "What Is Love?",
+   "a": [
+    "U N2 190308"
+   ],
+   "b": [
+    "U N2 190308"
+   ],
+   "na": [
+    "? the burning torch is used on the cart; unsure of the exact item"
+   ],
+   "nb": [
+    "? N2 sets the cart ablaze; I assume the lit Burning Torch is what is used on the cart"
+   ]
+  },
+  {
+   "batch": 2,
+   "q": "65603",
+   "name": "The Binding",
+   "a": [
+    "U N1 190186"
+   ],
+   "b": [
+    "U N1 190186"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "65604",
+   "name": "The Binding",
+   "a": [
+    "U N1 190187"
+   ],
+   "b": [
+    "U N1 190187"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "79365",
+   "name": "With Wind Beneath Your Wings",
+   "a": [
+    "M 212982"
+   ],
+   "b": [
+    "M 212982"
+   ],
+   "na": [],
+   "nb": [
+    "? objective is only to return to Rau; drink is from the description"
+   ]
+  },
+  {
+   "batch": 2,
+   "q": "92479",
+   "name": "A Scribbled Letter",
+   "a": [
+    "M 251941"
+   ],
+   "b": [
+    "M 251941"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "92532",
+   "name": "The Warrior's Path",
+   "a": [
+    "M 282419"
+   ],
+   "b": [
+    "M 282419"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "94497",
+   "name": "Call of Water",
+   "a": [
+    "U N1 265732"
+   ],
+   "b": [
+    "U N1 265732"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "94499",
+   "name": "Call of Water",
+   "a": [
+    "U N1 265747"
+   ],
+   "b": [
+    "U N1 265747"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "94500",
+   "name": "Call of Water",
+   "a": [
+    "U N1 265772"
+   ],
+   "b": [
+    "U N1 265772"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 3,
+   "q": "652",
+   "name": "Breaking the Keystone",
+   "a": [
+    "M \"Rod of Order\""
+   ],
+   "b": [
+    "M \"Rod of Order\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 3,
+   "q": "84137",
+   "name": "Mechanical Romance",
+   "a": [
+    "U N1 226856"
+   ],
+   "b": [
+    "U N1 226856"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 3,
+   "q": "97257",
+   "name": "Call of Fire",
+   "a": [
+    "U N1 277329"
+   ],
+   "b": [
+    "U N1 277329"
+   ],
+   "na": [
+    "? N2 (place lit torch in the Brazier of Eternal Flame) may also use the torch; left as is"
+   ],
+   "nb": [
+    "? N2 (light the brazier with the lit torch) might also use the torch"
+   ]
+  },
+  {
+   "batch": 4,
+   "q": "1026",
+   "name": "Raene's Cleansing",
+   "a": [
+    "U O1 5475"
+   ],
+   "b": [
+    "U O1 5475"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 4,
+   "q": "1028",
+   "name": "Raene's Cleansing",
+   "a": [
+    "M 5547"
+   ],
+   "b": [
+    "M 5547"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 4,
+   "q": "1030",
+   "name": "Raene's Cleansing",
+   "a": [
+    "U N1 5462"
+   ],
+   "b": [
+    "U N1 5462"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 4,
+   "q": "1038",
+   "name": "Velinde's Effects",
+   "a": [
+    "U O1 5521"
+   ],
+   "b": [
+    "U O1 5521"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 4,
+   "q": "3602",
+   "name": "Azsharite",
+   "a": [
+    "U N1 10831"
+   ],
+   "b": [
+    "U N1 10831"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 4,
+   "q": "88917",
+   "name": "Slithering Looters",
+   "a": [
+    "U O1 \"Lady Sesspira's Key\""
+   ],
+   "b": [
+    "U O1 \"Lady Sesspira's Key\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 4,
+   "q": "91685",
+   "name": "Ley of the Land",
+   "a": [
+    "M 247238"
+   ],
+   "b": [
+    "M 247238"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 5,
+   "q": "3627",
+   "name": "Uniting the Shattered Amulet",
+   "a": [
+    "M \"Enchanted Azsharite Fel Weaponry\""
+   ],
+   "b": [
+    "M \"Enchanted Azsharite Fel Weaponry\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 5,
+   "q": "3785",
+   "name": "Morrowgrain Research",
+   "a": [
+    "M 11020"
+   ],
+   "b": [
+    "M 11020"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 5,
+   "q": "3825",
+   "name": "Ogre Head On A Stick = Party",
+   "a": [
+    "U O1 11079"
+   ],
+   "b": [
+    "U O1 11079"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 5,
+   "q": "4763",
+   "name": "The Blackwood Corrupted",
+   "a": [
+    "U N1 12347"
+   ],
+   "b": [
+    "U N1 12347"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 5,
+   "q": "4812",
+   "name": "As Water Cascades",
+   "a": [
+    "U N1 \"Moonwell Water Tube\""
+   ],
+   "b": [
+    "U N1 \"Moonwell Water Tube\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 5,
+   "q": "81919",
+   "name": "Brought to Heel",
+   "a": [
+    "U O1 220216"
+   ],
+   "b": [
+    "U O1 220216"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 6,
+   "q": "310",
+   "name": "Bitter Rivals",
+   "a": [
+    "M 2548"
+   ],
+   "b": [
+    "M 2548"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 6,
+   "q": "93045",
+   "name": "Test Your Theory",
+   "a": [
+    "U N2 \"Uthek's Draenethyst Staff\""
+   ],
+   "b": [
+    "U N2 \"Uthek's Draenethyst Staff\""
+   ],
+   "na": [
+    "? the combined staff has no ID in the packet (only 256058 \"Uthek's Staff\", the looted part); N1 combining uses crystal 256057, left as is"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 6,
+   "q": "96222",
+   "name": "Khan Hratha",
+   "a": [
+    "U N2 6074"
+   ],
+   "b": [
+    "U N2 6074"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 7,
+   "q": "5942",
+   "name": "Hidden Treasures",
+   "a": [
+    "M 15328"
+   ],
+   "b": [
+    "M 15328"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 7,
+   "q": "6024",
+   "name": "Hameya's Key",
+   "a": [
+    "M \"Hameya's Key\""
+   ],
+   "b": [
+    "M \"Hameya's Key\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 8,
+   "q": "2845",
+   "name": "Wandering Shay",
+   "a": [
+    "U O2 \"Shay's Bell\""
+   ],
+   "b": [
+    "U O2 \"Shay's Bell\""
+   ],
+   "na": [],
+   "nb": [
+    "? the bell is rung to call Shay back; no item ID in the packet"
+   ]
+  },
+  {
+   "batch": 8,
+   "q": "95599",
+   "name": "The Old Key",
+   "a": [
+    "M 287992"
+   ],
+   "b": [
+    "M 287992"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "7029",
+   "name": "Vyletongue Corruption",
+   "a": [
+    "U O2 17693"
+   ],
+   "b": [
+    "U O2 17693"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "7041",
+   "name": "Vyletongue Corruption",
+   "a": [
+    "U O2 17693"
+   ],
+   "b": [
+    "U O2 17693"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "91770",
+   "name": "Bark Bite",
+   "a": [
+    "U O1 \"Herbal Soil Poultice\""
+   ],
+   "b": [
+    "U O1 \"Herbal Soil Poultice\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "92833",
+   "name": "Ve'han's Fall",
+   "a": [
+    "U O1 267079"
+   ],
+   "b": [
+    "U O1 267079"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "92959",
+   "name": "The Dying Ancients",
+   "a": [
+    "U N3 248975"
+   ],
+   "b": [
+    "U N3 248975"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "93444",
+   "name": "Bait the Beast",
+   "a": [
+    "U N2 274151"
+   ],
+   "b": [
+    "U N2 274151"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "93510",
+   "name": "Wake Memories",
+   "a": [
+    "X O1"
+   ],
+   "b": [
+    "X O1"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "93830",
+   "name": "Water of Hyjal",
+   "a": [
+    "U N1 263029"
+   ],
+   "b": [
+    "U N1 263029"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "95316",
+   "name": "The Experimental Method",
+   "a": [
+    "U N1 273323",
+    "U N2 273323",
+    "U N3 273323",
+    "U N4 273323"
+   ],
+   "b": [
+    "U N1 273323",
+    "U N2 273323",
+    "U N3 273323",
+    "U N4 273323"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "95379",
+   "name": "A Revenge So Sweet",
+   "a": [
+    "U O1 274414"
+   ],
+   "b": [
+    "U O1 274414"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "96302",
+   "name": "Arch Absolution",
+   "a": [
+    "U N1 \"Marn's Warding Incense\""
+   ],
+   "b": [
+    "U N1 \"Marn's Warding Incense\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 10,
+   "q": "96561",
+   "name": "Last Wishes",
+   "a": [
+    "U N1 \"Embroidered Scabbard\""
+   ],
+   "b": [
+    "U N1 \"Embroidered Scabbard\""
+   ],
+   "na": [],
+   "nb": [
+    "? scabbard is provided at accept but has no item ID in the packet"
+   ]
+  },
+  {
+   "batch": 11,
+   "q": "94",
+   "name": "A Watchful Eye",
+   "a": [
+    "M 1083"
+   ],
+   "b": [
+    "M 1083"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 11,
+   "q": "248",
+   "name": "Looking Further",
+   "a": [
+    "U N1 1083"
+   ],
+   "b": [
+    "U N1 1083"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 11,
+   "q": "94618",
+   "name": "Wheeler's Fleeing Steeds",
+   "a": [
+    "U N1 267178"
+   ],
+   "b": [
+    "U N1 267178"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 11,
+   "q": "95615",
+   "name": "In Memoriam",
+   "a": [
+    "U N1 269997"
+   ],
+   "b": [
+    "U N1 269997"
+   ],
+   "na": [
+    "? places candles from the bundle on graves; the click may be on the world object"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 11,
+   "q": "95951",
+   "name": "Fetch 'n' Fletch",
+   "a": [
+    "U N2 271629"
+   ],
+   "b": [
+    "U N2 271629"
+   ],
+   "na": [
+    "? clicking the Wood Bundles in bags to fletch spears; the knife is not in the packet"
+   ],
+   "nb": [
+    "? Wood Bundles are fletched into spears by clicking them (knife mentioned in text, no knife ID in packet)."
+   ]
+  },
+  {
+   "batch": 11,
+   "q": "96084",
+   "name": "Something's in the Water",
+   "a": [
+    "U N1 281229"
+   ],
+   "b": [
+    "U N1 281229"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 12,
+   "q": "1089",
+   "name": "The Den",
+   "a": [
+    "M \"Barrow Key\"",
+    "M \"Claw Key\"",
+    "M \"Sleepers' Key\"",
+    "U O1 5687",
+    "U O2 5687",
+    "U O3 5687"
+   ],
+   "b": [
+    "M \"Barrow Key\"",
+    "M \"Claw Key\"",
+    "M \"Sleepers' Key\"",
+    "U O1 5687",
+    "U O2 5687",
+    "U O3 5687"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 12,
+   "q": "4451",
+   "name": "The Key to Freedom",
+   "a": [
+    "U N1 11818"
+   ],
+   "b": [
+    "U N1 11818"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 12,
+   "q": "8315",
+   "name": "The Calling",
+   "a": [
+    "M 20464"
+   ],
+   "b": [
+    "M 20464"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 12,
+   "q": "8743",
+   "name": "Bang a Gong!",
+   "a": [
+    "U N1 \"The Scepter of the Shifting Sands\""
+   ],
+   "b": [
+    "U N1 \"The Scepter of the Shifting Sands\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 12,
+   "q": "92894",
+   "name": "Bone Raising",
+   "a": [
+    "U N1 255403"
+   ],
+   "b": [
+    "U N1 255403"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 14,
+   "q": "8620",
+   "name": "The Only Prescription",
+   "a": [
+    "M 21112"
+   ],
+   "b": [
+    "M 21112"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 15,
+   "q": "3786",
+   "name": "Morrowgrain Research",
+   "a": [
+    "U O1 11020"
+   ],
+   "b": [
+    "U O1 11020"
+   ],
+   "na": [
+    "? Morrowgrain is made by using the Evergreen Pouch with seeds and soil; O1 is shown as a Buy step"
+   ],
+   "nb": [
+    "? Morrowgrain is made by using the Evergreen Pouch (with seeds and soil), O1 is shown as bought"
+   ]
+  },
+  {
+   "batch": 15,
+   "q": "5902",
+   "name": "A Plague Upon Thee",
+   "a": [
+    "U N1 15044"
+   ],
+   "b": [
+    "U N1 15044"
+   ],
+   "na": [
+    "? barrel is placed on the crate in the mill, then opened"
+   ],
+   "nb": [
+    "? note says click crate then barrel; the barrel is the provided item placed at the mill"
+   ]
+  },
+  {
+   "batch": 15,
+   "q": "97485",
+   "name": "Traditions of the Bluff",
+   "a": [
+    "U O1 \"Prepared Incense\""
+   ],
+   "b": [
+    "U O1 \"Prepared Incense\""
+   ],
+   "na": [
+    "? sprinkling the incense at the Hunter's Rise cliff; combining the four bought items (N1) has no clear item"
+   ],
+   "nb": [
+    "? the incense is sprinkled off the cliff at the burner; the combine step N1 may also use an item"
+   ]
+  },
+  {
+   "batch": 16,
+   "q": "5051",
+   "name": "Two Halves Become One",
+   "a": [
+    "U N2 12721"
+   ],
+   "b": [
+    "U N2 12721"
+   ],
+   "na": [],
+   "nb": [
+    "? Combining the two charm halves is by using the half-charm; text only says \"reassemble it\""
+   ]
+  },
+  {
+   "batch": 16,
+   "q": "5904",
+   "name": "A Plague Upon Thee",
+   "a": [
+    "U N1 15044"
+   ],
+   "b": [
+    "U N1 15044"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 17,
+   "q": "290",
+   "name": "Lifting the Curse",
+   "a": [
+    "M \"Intrepid Strongbox Key\""
+   ],
+   "b": [
+    "M \"Intrepid Strongbox Key\""
+   ],
+   "na": [],
+   "nb": []
+  }
+ ],
+ "dis": [
+  {
+   "batch": 0,
+   "q": "1858",
+   "name": "The Shattered Hand",
+   "a": [],
+   "b": [],
+   "na": [],
+   "nb": [
+    "? N2 uses the Satchel (7209); text says use the key (7208) to open it, unsure which item the click should use"
+   ]
+  },
+  {
+   "batch": 0,
+   "q": "84318",
+   "name": "Oi!",
+   "a": [],
+   "b": [
+    "M 227687"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "84330",
+   "name": "A Wee Bit O' Necromancy",
+   "a": [
+    "M 227687"
+   ],
+   "b": [],
+   "na": [
+    "? only the quest item list names the tooth; Wowhead text does not say how it is used"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 0,
+   "q": "84414",
+   "name": "Send Me On Me Way",
+   "a": [],
+   "b": [],
+   "na": [],
+   "nb": [
+    "? Orthas' Favorite Gold Tooth (227687) is listed as needed; the quest text does not say how it is used here"
+   ]
+  },
+  {
+   "batch": 2,
+   "q": "1526",
+   "name": "Call of Fire",
+   "a": [],
+   "b": [
+    "M \"Glowing Ember\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "1846",
+   "name": "Dragonmaw Shinbones",
+   "a": [],
+   "b": [
+    "M 7131"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "7631",
+   "name": "Dreadsteed of Xoroth",
+   "a": [],
+   "b": [
+    "M 18818"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 2,
+   "q": "94467",
+   "name": "Call of Fire",
+   "a": [
+    "U N1 6636"
+   ],
+   "b": [
+    "M \"Glowing Ember\"",
+    "U N1 \"Fire Sapta\""
+   ],
+   "na": [],
+   "nb": [
+    "? Fire Sapta id not in this packet (6636 in quest 1526)"
+   ]
+  },
+  {
+   "batch": 2,
+   "q": "94502",
+   "name": "Call of Water",
+   "a": [
+    "M 7811",
+    "U N1 6637"
+   ],
+   "b": [
+    "M 7811",
+    "U N1 \"Water Sapta\""
+   ],
+   "na": [
+    "? place-on-shrine may be a world-object click rather than an item use"
+   ],
+   "nb": [
+    "? Water Sapta id not in this packet (6637 in quest 63)"
+   ]
+  },
+  {
+   "batch": 3,
+   "q": "696",
+   "name": "Attack on the Tower",
+   "a": [
+    "U N1 4529"
+   ],
+   "b": [
+    "M 4529"
+   ],
+   "na": [
+    "? the agate is pressed to a pedestal at the tower base before entering"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 3,
+   "q": "702",
+   "name": "Guile of the Raptor",
+   "a": [
+    "M 4528"
+   ],
+   "b": [],
+   "na": [
+    "? quest text says use the orb's energy; no step exists for it"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 3,
+   "q": "3791",
+   "name": "The Mystery of Morrowgrain",
+   "a": [],
+   "b": [],
+   "na": [
+    "? Evergreen Pouch (11020) may be used with soil and seeds; text does not say, left alone"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 3,
+   "q": "84213",
+   "name": "Rift Away",
+   "a": [
+    "X O1"
+   ],
+   "b": [],
+   "na": [
+    "? O1 \"Demo the technology\" is the later event; N1 already carries the device"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 3,
+   "q": "92434",
+   "name": "Blood in the Streets",
+   "a": [],
+   "b": [
+    "U N1 279469"
+   ],
+   "na": [],
+   "nb": [
+    "? Grimy Key presumably opens the sewer gate by the lake"
+   ]
+  },
+  {
+   "batch": 3,
+   "q": "96135",
+   "name": "Heed My Call",
+   "a": [],
+   "b": [
+    "M 268582",
+    "X O1"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 3,
+   "q": "96337",
+   "name": "More Valuable Than Gold",
+   "a": [
+    "U O1 274077"
+   ],
+   "b": [],
+   "na": [
+    "? quest says use the note to find the treasure; not sure it is a right-click item"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 4,
+   "q": "717",
+   "name": "Tremors of the Earth",
+   "a": [],
+   "b": [
+    "M 4843"
+   ],
+   "na": [
+    "? placing runestones in the Seal of the Earth has no step; same doubt as quest 793"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 4,
+   "q": "793",
+   "name": "Broken Alliances",
+   "a": [],
+   "b": [
+    "U N1 4843"
+   ],
+   "na": [
+    "? N1 placing the three runestones in the Seal of the Earth may be a click with items in bags, not an item use"
+   ],
+   "nb": [
+    "? N1 places all three runestones (4843, 4844, 4845); one item shown"
+   ]
+  },
+  {
+   "batch": 4,
+   "q": "6504",
+   "name": "The Lost Pages",
+   "a": [],
+   "b": [
+    "U N2 16645",
+    "U N3 16649",
+    "U N4 16653"
+   ],
+   "na": [
+    "? combining pages into chapters (N2-N4) is probably right-click use of a page, but text does not say so"
+   ],
+   "nb": [
+    "? pages are combined by using them (right-click); I assumed Page 1/5/9 click combines the set"
+   ]
+  },
+  {
+   "batch": 4,
+   "q": "78830",
+   "name": "Terror of the Desert Skies",
+   "a": [],
+   "b": [],
+   "na": [
+    "? N2 \"use the caged critter at the nest\" uses an item whose name/ID is not in the packet (filled cage after N1)"
+   ],
+   "nb": [
+    "? N2 \"Use the caged critter at the nest\" uses NONE; the caged item (made from Empty Bait Cage 211272) has no ID or name in the packet"
+   ]
+  },
+  {
+   "batch": 4,
+   "q": "86926",
+   "name": "Felfire Burn, Cauldron Bubble",
+   "a": [],
+   "b": [],
+   "na": [],
+   "nb": [
+    "? satyrweed and fel mote are put into the cauldron; unclear if that is an item use, so nothing written"
+   ]
+  },
+  {
+   "batch": 4,
+   "q": "97663",
+   "name": "Supplies and Studies",
+   "a": [
+    "U O1 \"Mus'hale's Stolen Supplies\"",
+    "U O2 \"Mus'hale's Stolen Supplies\""
+   ],
+   "b": [
+    "U N2 \"Mus'hale's Stolen Supplies\"",
+    "U N3 \"Mus'hale's Stolen Supplies\"",
+    "U O1 \"Mus'hale's Stolen Supplies\"",
+    "U O2 \"Mus'hale's Stolen Supplies\""
+   ],
+   "na": [
+    "? N2/N3 are duplicates of O1/O2 (rubbings); I put the item on the O steps"
+   ],
+   "nb": [
+    "? the quest text says use the supplies to take the rubbings; O1/O2 and N2/N3 look like duplicate steps for the same two stones"
+   ]
+  },
+  {
+   "batch": 5,
+   "q": "1140",
+   "name": "The Tower of Althalaxx",
+   "a": [],
+   "b": [],
+   "na": [
+    "? Free the Highborne souls at the Circles of Imprisonment: text does not say whether an item is used"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 5,
+   "q": "5581",
+   "name": "Portals of the Legion",
+   "a": [],
+   "b": [],
+   "na": [
+    "? Hand of Iruxos may be used at each portal; text only says you must possess it"
+   ],
+   "nb": [
+    "? Hand of Iruxos is provided and must be possessed; text does not say to use it on portals"
+   ]
+  },
+  {
+   "batch": 5,
+   "q": "98028",
+   "name": "Baron Marinous",
+   "a": [],
+   "b": [],
+   "na": [],
+   "nb": [
+    "? note step N1 uses Mathystral Amulet but quest text only says bring the globe to Onu"
+   ]
+  },
+  {
+   "batch": 6,
+   "q": "6161",
+   "name": "Claim Rackmore's Treasure!",
+   "a": [],
+   "b": [
+    "M \"Rackmore's Silver Key\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 6,
+   "q": "79242",
+   "name": "No Honor Among Thieves",
+   "a": [],
+   "b": [
+    "U N3 212347"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 7,
+   "q": "5149",
+   "name": "Pamela's Doll",
+   "a": [
+    "U N1 12886"
+   ],
+   "b": [
+    "U N1 12886 combining the doll head and both sides is done by using the pieces"
+   ],
+   "na": [
+    "? combining the doll pieces is done by using one piece (head used here); sure the head is the clicked one"
+   ],
+   "nb": [
+    "? Not stated in the quest text; the head/side items are the combine items in the game, from memory"
+   ]
+  },
+  {
+   "batch": 7,
+   "q": "5202",
+   "name": "A Strange Red Key",
+   "a": [],
+   "b": [],
+   "na": [],
+   "nb": [
+    "? Blood Red Key (13140) may open the cage/door in Shadow Hold; the quest text does not say"
+   ]
+  },
+  {
+   "batch": 7,
+   "q": "6146",
+   "name": "Nathanos' Ruse",
+   "a": [
+    "U N2 15875"
+   ],
+   "b": [
+    "U N2 15875 eat the Rotten Apple at Tyr's Hand to change guise"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 7,
+   "q": "91738",
+   "name": "An Apple Treat",
+   "a": [
+    "U N2 \"Shiny Red Apple\""
+   ],
+   "b": [
+    "M \"Shiny Red Apple\""
+   ],
+   "na": [
+    "? apples are bought, no item ID in packet; they are put into the Applejack Still"
+   ],
+   "nb": [
+    "? Apples are bought and put into a still object; unsure it counts as an item use"
+   ]
+  },
+  {
+   "batch": 8,
+   "q": "498",
+   "name": "The Rescue",
+   "a": [],
+   "b": [
+    "U O1 3467",
+    "U O2 3499"
+   ],
+   "na": [],
+   "nb": [
+    "? key to captive pairing guessed from objective order (Drull/Dull Iron Key, Tog'thar/Burnished Gold Key)"
+   ]
+  },
+  {
+   "batch": 8,
+   "q": "499",
+   "name": "Elixir of Suffering",
+   "a": [
+    "M 3495"
+   ],
+   "b": [],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 8,
+   "q": "502",
+   "name": "Elixir of Pain",
+   "a": [
+    "M 3497"
+   ],
+   "b": [],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 8,
+   "q": "503",
+   "name": "Gol'dir",
+   "a": [],
+   "b": [
+    "U O1 \"Rusted Iron Key\""
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 8,
+   "q": "553",
+   "name": "Helcular's Revenge",
+   "a": [
+    "M 3710",
+    "U O1 3710",
+    "U O2 3710",
+    "U O3 3710"
+   ],
+   "b": [
+    "U O1 3710",
+    "U O2 3710",
+    "U O3 3710"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 8,
+   "q": "2942",
+   "name": "The Morrow Stone",
+   "a": [
+    "U N1 9306"
+   ],
+   "b": [
+    "U N1 9306",
+    "U O1 9306"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 8,
+   "q": "2946",
+   "name": "Seeing What Happens",
+   "a": [],
+   "b": [],
+   "na": [
+    "? Discs may need to be used at the gates of Uldum; text only says \"might\", so not reported"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 8,
+   "q": "4512",
+   "name": "A Little Slime Goes a Long Way",
+   "a": [],
+   "b": [
+    "U O1 11914",
+    "U O2 11948"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 8,
+   "q": "4513",
+   "name": "A Little Slime Goes a Long Way",
+   "a": [],
+   "b": [
+    "U O1 11953"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "7067",
+   "name": "The Pariah's Instructions",
+   "a": [
+    "M 17781"
+   ],
+   "b": [],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "91698",
+   "name": "Barkskin Breakout",
+   "a": [],
+   "b": [],
+   "na": [
+    "? Deadwood Key may have to be used on the cage (\"lift latch\"); text only says to return to the cage"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "96301",
+   "name": "Power Wash",
+   "a": [
+    "U O2 \"Venom-dripping Heart\""
+   ],
+   "b": [],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 9,
+   "q": "96435",
+   "name": "A Fitting End",
+   "a": [],
+   "b": [
+    "U O1 273296"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 10,
+   "q": "76156",
+   "name": "Stalk With The Earthmother",
+   "a": [
+    "M 206159"
+   ],
+   "b": [
+    "U O1 206159"
+   ],
+   "na": [],
+   "nb": [
+    "? mask is worn to infiltrate the mine while collecting the charges"
+   ]
+  },
+  {
+   "batch": 10,
+   "q": "96971",
+   "name": "To Outfox a Demon",
+   "a": [
+    "M \"Tuft of Fox Fur\""
+   ],
+   "b": [
+    "U O1 \"Tuft of Fox Fur\""
+   ],
+   "na": [],
+   "nb": [
+    "? description says use the tuft on demons to distract them while grabbing supplies; no ID in the packet"
+   ]
+  },
+  {
+   "batch": 10,
+   "q": "96979",
+   "name": "Sacred Refreshment",
+   "a": [
+    "U N1 275991"
+   ],
+   "b": [
+    "U N1 275991",
+    "U O1 275991"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 10,
+   "q": "98477",
+   "name": "Unstable Magic",
+   "a": [
+    "M 281371"
+   ],
+   "b": [
+    "U O1 281371"
+   ],
+   "na": [],
+   "nb": [
+    "? Elemental Attractor extracts the motes from powerful casters"
+   ]
+  },
+  {
+   "batch": 11,
+   "q": "95124",
+   "name": "Admiral Lamora",
+   "a": [
+    "U O2 268520"
+   ],
+   "b": [],
+   "na": [
+    "? key opens the locked treasure chest; may not need a right-click use"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 12,
+   "q": "93546",
+   "name": "Spectral Iron Ore",
+   "a": [],
+   "b": [],
+   "na": [],
+   "nb": [
+    "? Provided Vindael's Spectral Pickaxe (259229) may be needed to mine the deposits; text does not say to use it"
+   ]
+  },
+  {
+   "batch": 12,
+   "q": "96018",
+   "name": "Powering the Pylons",
+   "a": [],
+   "b": [],
+   "na": [
+    "? N2 may need the Mana Sieve used to collect crystals; no item ID in packet, left alone"
+   ],
+   "nb": [
+    "? \"Mana Sieve\" is used to collect crystals (N2 stand in orb blasts); unclear if it is a right-click item"
+   ]
+  },
+  {
+   "batch": 13,
+   "q": "93176",
+   "name": "My Little Friends",
+   "a": [],
+   "b": [],
+   "na": [],
+   "nb": [
+    "? Field Guide (213563) has no step; unsure whether it must be used, left alone"
+   ]
+  },
+  {
+   "batch": 13,
+   "q": "95748",
+   "name": "The Gurubashi Legends of Old",
+   "a": [
+    "U O1 \"Hide and Charcoal\""
+   ],
+   "b": [
+    "U O1 \"Hide and Charcoal\" use the hide and charcoal at the tablet to make the rubbing (exact item name not in packet)"
+   ],
+   "na": [
+    "? The text says use the hide and charcoal on the tablet; the packet gives no item ID or exact name for them"
+   ],
+   "nb": [
+    "? the item name \"Hide and Charcoal\" is guessed from the quest text and description"
+   ]
+  },
+  {
+   "batch": 13,
+   "q": "97047",
+   "name": "The Cook in the Cage",
+   "a": [],
+   "b": [
+    "M \"Compound Cage Key\"",
+    "M \"Kurzen Fighter's Uniform\""
+   ],
+   "na": [],
+   "nb": [
+    "? the objectives only loot both items; the use is implied by the text, no ID in packet"
+   ]
+  },
+  {
+   "batch": 13,
+   "q": "97222",
+   "name": "Gatehouse Goods",
+   "a": [],
+   "b": [],
+   "na": [
+    "? O1 uses the Gatehouse Shipment on the door; it is carried and set down at the door, kept as is, unsure it is an item use"
+   ],
+   "nb": [
+    "? O1 already uses 277198 on the door; unsure whether placing the crate is a right-click item use, left as is"
+   ]
+  },
+  {
+   "batch": 14,
+   "q": "654",
+   "name": "Tanaris Field Sampling",
+   "a": [
+    "U N1 8523 test each sample with the Field Testing Kit"
+   ],
+   "b": [
+    "U N1 8523"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 14,
+   "q": "868",
+   "name": "Egg Hunt",
+   "a": [],
+   "b": [],
+   "na": [],
+   "nb": [
+    "? Digging Claw may be used on silithid mounds; text only says take it and collect eggs"
+   ]
+  },
+  {
+   "batch": 14,
+   "q": "2741",
+   "name": "The Super Egg-O-Matic",
+   "a": [],
+   "b": [],
+   "na": [],
+   "nb": [
+    "? packet has no quest text; may need an Egg-O-Matic item used on the egg, cannot tell"
+   ]
+  },
+  {
+   "batch": 14,
+   "q": "3161",
+   "name": "Gahz'ridian",
+   "a": [],
+   "b": [
+    "U O1 9978"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 14,
+   "q": "3514",
+   "name": "Horde Presence",
+   "a": [
+    "M 10622"
+   ],
+   "b": [
+    "U O1 10622"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 14,
+   "q": "3924",
+   "name": "Samophlange Manual",
+   "a": [],
+   "b": [],
+   "na": [
+    "? Unsure whether the pages and cover are combined by using an item; text only says combine"
+   ],
+   "nb": [
+    "? unsure whether the cover/pages are combined by using an item"
+   ]
+  },
+  {
+   "batch": 15,
+   "q": "264",
+   "name": "Until Death Do Us Part",
+   "a": [],
+   "b": [
+    "M 6145"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 16,
+   "q": "3568",
+   "name": "Seeping Corruption",
+   "a": [
+    "U O1 10687",
+    "U O2 10688",
+    "U O3 10689",
+    "U O4 10690"
+   ],
+   "b": [
+    "U O1 10687 fill Empty Vial #1 at the first tide pool",
+    "U O2 10688",
+    "U O3 10689",
+    "U O4 10690"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 16,
+   "q": "4293",
+   "name": "A Sample of Slime...",
+   "a": [
+    "X O1"
+   ],
+   "b": [],
+   "na": [
+    "? the Testing Equipment is a world object that is clicked; the slime samples only have to be in the bags"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 16,
+   "q": "4294",
+   "name": "... and a Batch of Ooze",
+   "a": [
+    "X O1"
+   ],
+   "b": [],
+   "na": [
+    "? same as 4293: the Testing Equipment is clicked, the samples are only carried"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 16,
+   "q": "5216",
+   "name": "Target: Felstone Field",
+   "a": [
+    "M 13186"
+   ],
+   "b": [
+    "M \"Felstone Field Cauldron Key\"",
+    "M 13186"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 16,
+   "q": "5219",
+   "name": "Target: Dalson's Tears",
+   "a": [
+    "M 13187"
+   ],
+   "b": [
+    "M \"Dalson's Tears Cauldron Key\"",
+    "M 13187"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 16,
+   "q": "5222",
+   "name": "Target: Writhing Haunt",
+   "a": [
+    "M 13188"
+   ],
+   "b": [
+    "M \"Writhing Haunt Cauldron Key\"",
+    "M 13188"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 16,
+   "q": "5225",
+   "name": "Target: Gahrron's Withering",
+   "a": [
+    "M 13189"
+   ],
+   "b": [
+    "M \"Gahrron's Withering Cauldron Key\"",
+    "M 13189"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 16,
+   "q": "5229",
+   "name": "Target: Felstone Field",
+   "a": [
+    "M 13186"
+   ],
+   "b": [
+    "M \"Felstone Field Cauldron Key\"",
+    "M 13186"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 16,
+   "q": "5231",
+   "name": "Target: Dalson's Tears",
+   "a": [
+    "M 13187"
+   ],
+   "b": [
+    "M \"Dalson's Tears Cauldron Key\"",
+    "M 13187"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 16,
+   "q": "5233",
+   "name": "Target: Writhing Haunt",
+   "a": [
+    "M 13188"
+   ],
+   "b": [
+    "M \"Writhing Haunt Cauldron Key\"",
+    "M 13188"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 16,
+   "q": "5235",
+   "name": "Target: Gahrron's Withering",
+   "a": [
+    "M 13189"
+   ],
+   "b": [
+    "M \"Gahrron's Withering Cauldron Key\"",
+    "M 13189"
+   ],
+   "na": [],
+   "nb": []
+  },
+  {
+   "batch": 17,
+   "q": "93927",
+   "name": "A Last Request",
+   "a": [],
+   "b": [],
+   "na": [
+    "? Bloody Note: description says to pick it up and read it; unclear if the read is a step item use, so no U/M written"
+   ],
+   "nb": []
+  },
+  {
+   "batch": 17,
+   "q": "94489",
+   "name": "The Wounds of Betrayal",
+   "a": [],
+   "b": [],
+   "na": [
+    "? Quest hands poultices to heal 7 injured druids but no item is in the packet, so no U/M written"
+   ],
+   "nb": [
+    "? Description says take the poultices to the injured druids and heal them; the poultice item is not in the packet, so no ID"
+   ]
+  }
+ ]
+}

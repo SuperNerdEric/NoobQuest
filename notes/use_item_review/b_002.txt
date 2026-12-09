@@ -1,0 +1,75 @@
+# Batch 002: 240 quests read
+Q 3090 | Tainted Parchment
+M 9579 | read the Tainted Parchment
+Q 3099 | Tainted Scroll
+M 9578 | read the Tainted Scroll
+Q 3105 | Tainted Letter
+M 9576 | read the Tainted Letter
+Q 3115 | Tainted Memorandum
+M 9577 | read the Tainted Memorandum
+Q 7623 | Lord Banehollow
+U N2 "Shadowy Potion"
+? item id of Shadowy Potion not in packet, name taken from the objectives text
+Q 7631 | Dreadsteed of Xoroth
+M 18818 | read Mor'zul's Instructions and perform the dreadsteed summoning ritual
+Q 65602 | What Is Love?
+U N2 190308
+? N2 sets the cart ablaze; I assume the lit Burning Torch is what is used on the cart
+Q 65603 | The Binding
+U N1 190186
+Q 65604 | The Binding
+U N1 190187
+Q 1699 | The Rethban Gauntlet
+M "Barleybrew Scalder" | drink a swig before starting the gauntlet
+? the drink is given by Yorus, item not in the packet
+Q 1846 | Dragonmaw Shinbones
+M 7131 | use each Dragonmaw Shinbone to test whether it is sturdy
+Q 2383 | Simple Parchment
+M 12635 | read the Simple Parchment
+Q 3065 | Simple Tablet
+M 6488 | read the Simple Tablet
+Q 3091 | Simple Note
+M 9547 | read the Simple Note
+Q 3095 | Simple Scroll
+M 9546 | read the Simple Scroll
+Q 3100 | Simple Letter
+M 9542 | read the Simple Letter
+Q 3106 | Simple Rune
+M 9543 | read the Simple Rune
+Q 3112 | Simple Memorandum
+M 9544 | read the Simple Memorandum
+Q 3116 | Simple Sigil
+M 9545 | read the Simple Sigil
+Q 3084 | Rune-Inscribed Tablet
+M 9562 | read the Rune-Inscribed Tablet
+Q 3089 | Rune-Inscribed Parchment
+M 9568 | read the Rune-Inscribed Parchment
+Q 3093 | Rune-Inscribed Note
+M 9552 | read the Rune-Inscribed Note
+Q 92479 | A Scribbled Letter
+M 251941 | read the Scribbled Letter
+Q 92532 | The Warrior's Path
+M 282419 | read the Crumpled Note
+Q 63 | Call of Water
+M 7811 | place bracers and drops on the Brazier of Everfount
+? N1 drinks Water Sapta next to the stone; not clear from the text where that happens
+Q 1526 | Call of Fire
+M "Glowing Ember" | place it in the shrine brazier, then light the torch
+Q 94467 | Call of Fire
+U N1 "Fire Sapta"
+M "Glowing Ember" | place it in the shrine brazier, then light the torch
+? Fire Sapta id not in this packet (6636 in quest 1526)
+Q 94497 | Call of Water
+U N1 265732
+Q 94499 | Call of Water
+U N1 265747
+Q 94500 | Call of Water
+U N1 265772
+Q 94502 | Call of Water
+U N1 "Water Sapta"
+M 7811 | place the bracers and drops on the shrine at Stendel's Pond
+? Water Sapta id not in this packet (6637 in quest 63)
+Q 79365 | With Wind Beneath Your Wings
+M 212982 | drink the Squall-breakers Potion to resist the storm
+? objective is only to return to Rau; drink is from the description
+# DONE

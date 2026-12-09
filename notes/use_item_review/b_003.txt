@@ -1,0 +1,17 @@
+# Batch 003: 240 quests read
+Q 96135 | Heed My Call
+X O1
+M 268582 | Place the Corrupted Totems at the steam pools
+Q 97257 | Call of Fire
+U N1 277329
+? N2 (light the brazier with the lit torch) might also use the torch
+Q 84137 | Mechanical Romance
+U N1 226856
+Q 92434 | Blood in the Streets
+U N1 279469
+? Grimy Key presumably opens the sewer gate by the lake
+Q 652 | Breaking the Keystone
+M "Rod of Order" | Use the Rod of Order on the Keystone
+Q 696 | Attack on the Tower
+M 4529 | Press the Enchanted Agate on a pedestal at tower base
+# DONE

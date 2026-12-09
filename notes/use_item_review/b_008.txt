@@ -1,0 +1,25 @@
+# Batch 008: 240 quests read
+Q 2845 | Wandering Shay
+U O2 "Shay's Bell"
+? the bell is rung to call Shay back; no item ID in the packet
+Q 2942 | The Morrow Stone
+U O1 9306
+U N1 9306
+Q 95599 | The Old Key
+M 287992 | Use the Old Key on the old chest in the pool
+Q 498 | The Rescue
+U O1 3467
+U O2 3499
+? key to captive pairing guessed from objective order (Drull/Dull Iron Key, Tog'thar/Burnished Gold Key)
+Q 503 | Gol'dir
+U O1 "Rusted Iron Key"
+Q 553 | Helcular's Revenge
+U O1 3710
+U O2 3710
+U O3 3710
+Q 4512 | A Little Slime Goes a Long Way
+U O1 11914
+U O2 11948
+Q 4513 | A Little Slime Goes a Long Way
+U O1 11953
+# DONE

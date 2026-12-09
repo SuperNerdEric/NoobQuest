@@ -1,0 +1,19 @@
+# Batch 011: 240 quests read
+Q 94 | A Watchful Eye
+M 1083 | Place the Glyph of Azora on the Lion Statue near the tower
+Q 248 | Looking Further
+U N1 1083
+Q 94618 | Wheeler's Fleeing Steeds
+U N1 267178
+Q 95124 | Admiral Lamora
+U O2 268520
+? key opens the locked treasure chest; may not need a right-click use
+Q 95615 | In Memoriam
+U N1 269997
+? places candles from the bundle on graves; the click may be on the world object
+Q 95951 | Fetch 'n' Fletch
+U N2 271629
+? clicking the Wood Bundles in bags to fletch spears; the knife is not in the packet
+Q 96084 | Something's in the Water
+U N1 281229
+# DONE

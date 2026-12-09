@@ -1,0 +1,14 @@
+# Batch 007: 240 quests read
+Q 5149 | Pamela's Doll
+U N1 12886
+? combining the doll pieces is done by using one piece (head used here); sure the head is the clicked one
+Q 6024 | Hameya's Key
+M "Hameya's Key" | use his key on the Mound of Dirt behind the Undercroft
+Q 5942 | Hidden Treasures
+M 15328 | use Joseph's Key on Joseph's Chest behind the house
+Q 6146 | Nathanos' Ruse
+U N2 15875
+Q 91738 | An Apple Treat
+U N2 "Shiny Red Apple"
+? apples are bought, no item ID in packet; they are put into the Applejack Still
+# DONE
