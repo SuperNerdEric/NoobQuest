@@ -40,6 +40,9 @@ def hostile_to(npc, fac):
         if npc.get('name') in NEUTRAL_TOWNSFOLK: return False
         sp = spawns(npc)                   # townsfolk of a capital (Boborus Overvolt in Ironforge): its own side's
         if sp and all(CAPITALS.get(qdb.zname(z)) == fac for z, _, _ in sp): return False
+        # spawns in capitals of both sides: ambient or event, never a monster of the wild (town Cat 165189 at levels
+        # 7-30, the Infernal 278863 of an invasion, tents): no monster lives in Stormwind and Orgrimmar alike
+        if {CAPITALS.get(qdb.zname(z)) for z, _, _ in sp} >= {'A', 'H'}: return False
         return not f
     eg = FT.get(ft)
     if eg is None: return not f
