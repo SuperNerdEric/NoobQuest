@@ -3890,14 +3890,15 @@ end
 
 R.FALLBACK_QUESTS = 16  -- quests in a fallback plan (once a few are done the player's rules usually find quests again)
 
--- ------------------------------------------------------------------ questing mode "Zone by zone"
--- (settings: questMode = "zone", the zone picked in Settings > Planning > Zone: NQ.char.zonePick, one at a time).
+-- ------------------------------------------------------------------ questing modes "Specific zone" and "Zone by zone"
+-- Specific zone (settings: questMode = "specific", the zone picked in Settings > Planning > Zone: NQ.char.zonePick,
+-- one at a time).
 -- The plan holds that zone's quests only (every stop in the zone or the cities next to it: zoneSet): first every
 -- quest the player's rules allow, in the least time (zoneOrder), then the zone's other quests (any monster level,
 -- only the game's own level limits; a reputation grind longer than the rules allow), strictly after. Their stops are marked (st.outside, step [26] = 1: the full
 -- route's marker and the window's pinned line). No zone picked, or the zone done: the plan is Best XP's
 -- (R.zoneState says which, for the window's pinned line).
-function R.ZoneOn() return NQ.db.questMode == "zone" end
+function R.SpecificOn() return NQ.db.questMode == "specific" end
 function R.ZonePick()
 	local z = NQ.char and NQ.char.zonePick
 	return (z and NQ.W.zones and NQ.W.zones[z]) and z or nil
@@ -4138,9 +4139,10 @@ local function zoneOrder(state, rules, region, only)
 	return best
 end
 
--- the plan for the picked zone (nil: no zone picked, or nothing left in it; R.zoneState says which)
-function R.ZonePlan(state, rules)
-	local z = R.ZonePick()
+-- the plan for zone z (default: the picked zone; nil: no zone picked, or nothing left in it; R.zoneState says which).
+-- inOnly: only its quests within the rules (Zone by zone's visits)
+function R.ZonePlan(state, rules, z, inOnly)
+	z = z or R.ZonePick()
 	if not z then R.zoneState = "none"; return nil end
 	R.ZS.plans = R.ZS.plans + 1
 	local qs = R.ZoneQuests(state, rules)[z] or {}
@@ -4156,7 +4158,7 @@ function R.ZonePlan(state, rules)
 	local in1 = questSet(r1)
 	for id in pairs(fitOnly) do if not in1[id] and not s2.completed[id] then outOnly[id] = true end end
 	R.stage = "zone, quests outside your settings"
-	local r2 = next(outOnly) and zoneOrder(s2, outsideRules(rules), region, outOnly) or {}
+	local r2 = (not inOnly and next(outOnly)) and zoneOrder(s2, outsideRules(rules), region, outOnly) or {}
 	R.stage = stage
 	local planned = questSet(r1)
 	for id in pairs(questSet(r2)) do planned[id] = true end
@@ -4171,6 +4173,56 @@ function R.ZonePlan(state, rules)
 	R.ZS.used = R.ZS.used + 1
 	dbg("zone %d: %d quests within your settings, %d outside them", z, questCount(r1), questCount(r2))
 	return route
+end
+
+R.ZoneOrder, R.StateAfter, R.QuestCount = zoneOrder, stateAfter, questCount   -- (Simulate.lua S.ZoneSearch)
+
+-- Zone by zone (settings: questMode = "zone"): the race's zone route (NQ.ZoneRoute, Data/Zones_<F>_<race>.lua: the
+-- fewest zone visits from 1 to 60, found offline by Simulate.lua S.ZoneSearch with this same zone plan), followed in
+-- order. Each visit is a Specific zone plan of that zone's quests within the rules only. When the visit we are on
+-- has nothing to plan now but a quest of the zone within the rules opens within R.ZONE_GRIND_GAP levels, we grind
+-- there up to it (the second result: that level; as the search did). Otherwise the visit is passed for good
+-- (NQ.char.zoneSeqIdx: the visit we are on). No route for the race, or every visit done: Best XP's plan
+-- (R.zoneState says which, for the window's pinned line).
+function R.ZoneSeqOn() return NQ.db.questMode == "zone" end
+-- a visit whose plan is empty while its zone still has quests within the rules: the level to grind to there when the
+-- first of them opens within `gap` levels (nil: none does; the visit is over)
+R.ZONE_GRIND_GAP = 1
+function R.ZoneGrindTo(state, rules, z, gap)
+	local need
+	for id, fits in pairs((R.ZoneQuests(state, rules))[z] or {}) do
+		if fits then
+			local q = NQ.Q[id]
+			local lo = R.Window(q, rules)
+			if lo then
+				lo = max(lo, state.log[id] and 0 or (q[F.RL] or 1))
+				if lo > state.level + 1e-9 and (not need or lo < need) then need = lo end
+			end
+		end
+	end
+	if need and need - state.level <= (gap or R.ZONE_GRIND_GAP) + 1e-9 then return need end
+	return nil
+end
+function R.ZoneSeqPlan(state, rules)
+	local seq = NQ.ZoneRoute or {}
+	R.zoneSeq = nil
+	if #seq == 0 then R.zoneState = "noseq"; return nil end
+	local cur = max(1, NQ.char.zoneSeqIdx or 1)
+	for i = cur, #seq do
+		local r = R.ZonePlan(state, rules, seq[i][1], true)
+		if r then
+			NQ.char.zoneSeqIdx, R.zoneSeq, R.zoneState = i, i, "seq"
+			return r
+		end
+		local to = i == cur and R.ZoneGrindTo(state, rules, seq[i][1])
+		if to then
+			NQ.char.zoneSeqIdx, R.zoneSeq, R.zoneState = i, i, "seqgrind"
+			return nil, to
+		end
+	end
+	NQ.char.zoneSeqIdx = #seq + 1
+	R.zoneState = "seqdone"
+	return nil
 end
 
 -- R.lookOver: the fallback's plan size for PlanWindow in place of db.lookahead, without touching the saved settings
@@ -4347,12 +4399,22 @@ function R.Plan(state)
 	local ladder = R.Ladder()
 	NQ.Travel.SetLevel(state.level)
 	local db = NQ.db
-	-- zone by zone: the picked zone's quests (within the rules first); no zone picked or the zone done: Best XP's plan
+	-- specific zone: the picked zone's quests (within the rules first); zone by zone: the race's zone route's visit we
+	-- are on. No zone picked, the zone done, no route: Best XP's plan
 	R.zoneState = nil
-	if R.ZoneOn() then
-		local zr = R.ZonePlan(state, ladder[1])
+	if R.SpecificOn() or R.ZoneSeqOn() then
+		local zr, grindTo
+		if R.SpecificOn() then zr = R.ZonePlan(state, ladder[1]) else zr, grindTo = R.ZoneSeqPlan(state, ladder[1]) end
+		if grindTo then   -- zone by zone: grind in the zone up to its next quest (the step is done at that level)
+			R.picked = "zoneseq"
+			local e = NQ.ZoneRoute[R.zoneSeq]
+			local w = NQ.W.zones[e[1]]
+			local lv = floor(grindTo + 1e-9)
+			return { { NQ.STEP.GRIND, 0, 0, 0, 0, grindTo - 10 / 60, -1, 0, 0,
+				"Grind monsters in " .. (w and w[6] or "the zone") .. " to level " .. lv, 10 } }, 1
+		end
 		if zr then
-			R.picked = "zone"
+			R.picked = R.SpecificOn() and "zone" or "zoneseq"
 			local steps
 			zr, steps = R.Finish(zr, state)
 			R.lastRoute = zr
@@ -4459,7 +4521,7 @@ function R.ToSteps(route, state, abandonAt)
 		if st[1] == "obj" and st[5] then row[12], row[13], row[14], row[15] = 0, 0, "", st[5][12] or "" end
 		if st.note then row[16] = st.note end   -- sub-step number (Data/Notes.lua)
 		if st.rep then row[17] = st.rep end     -- reputation farm {faction, target, mob, kills}
-		if st.outside then row[26] = 1 end      -- zone by zone: a quest outside the player's settings
+		if st.outside then row[26] = 1 end      -- specific zone: a quest outside the player's settings
 		if st[1] == "dungeon" then
 			local d = NQ.W.dungeons[st[2]]
 			row[10], row[11], row[12] = d[1], floor(d[4] / 60), R.RunList(route, i, finServe)

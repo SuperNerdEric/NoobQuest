@@ -91,6 +91,11 @@ function NQ.LoadData(faction, race)
 			for _, row in ipairs(chunk) do NQ.Route[#NQ.Route + 1] = row end
 		end
 	end
+	-- questing mode "Zone by zone": the race's zone route, {uiMap, level in, level out, quests, minutes} per visit
+	-- (Data/Zones_<F>_<race>.lua, built by tools/build_zone_routes.py: Simulate.lua S.ZoneSearch)
+	NQ.ZoneRoute = {}
+	local zl = L["Zones_" .. f .. "_" .. (race or "")]
+	if zl then zl(NQ.ZoneRoute) end
 	-- free the loaders: their tables are now built
 	NoobQuestDataLoaders = nil
 end
