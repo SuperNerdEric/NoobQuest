@@ -663,7 +663,9 @@ if #all < 15 or info then fails[#fails+1] = "unsearched: " .. #all .. " settings
 if #UI.SettingsSearch("a") ~= #all then fails[#fails+1] = "one-letter search filtered the list" end
 local k, info2 = UI.SettingsSearch("ARROW")   -- label/description text, case ignored
 if not (#k == 1 and k[1] == "autoNav") then fails[#fails+1] = "'arrow' found " .. table.concat(k, ",") end
-if not (info2 and info2:find("1 of " .. #all, 1, true)) then fails[#fails+1] = "count line: " .. tostring(info2) end
+-- (the count line totals every setting: the other questing modes' sub-options, hidden under the dropdown, too)
+local total = info2 and tonumber(info2:match("^1 of (%d+)"))
+if not (total and total >= #all) then fails[#fails+1] = "count line: " .. tostring(info2) end
 k = UI.SettingsSearch("right now")   -- through colour codes; its parents come along, in order
 if table.concat(k, ",") ~= "prioritizeDungeons,prioritizeSpecific,dungeonNow" then fails[#fails+1] = "'right now' found " .. table.concat(k, ",") end
 k = UI.SettingsSearch("safety")      -- a section's name finds all of it
