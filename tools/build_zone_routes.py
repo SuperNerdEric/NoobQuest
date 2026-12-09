@@ -4,6 +4,7 @@ python -I build_nq.py packs into Data/Zones_<F>_<race>.lua. Like the guides, bui
 (.github/workflows/zones.yml), not on the dev machine.
 
 Usage: python -I build_zone_routes.py [--only Orc,Human] [--to 60] [--beam 6] [--width 8] [--iters 8] [--gap 1] [--jobs N]
+       [--db '{"includeElite": true}']   (setting overrides: experiments)
        [--suffix _try]   (--suffix writes experiment files build_nq.py ignores)
 """
 import json, os, sys, time
@@ -15,7 +16,7 @@ from build_routes import STUBS, RACES, ROOT, to_py, sources   # noqa: E402
 
 
 def build(job):
-    fac, race, to, beam, width, iters, gap, code = job
+    fac, race, to, beam, width, iters, gap, db, code = job
     from lupa import luajit21
     L = luajit21.LuaRuntime(unpack_returned_tuples=True)
     L.execute(STUBS)
@@ -23,10 +24,11 @@ def build(job):
     t0 = time.time()
     opts = L.table_from({'faction': 'Horde' if fac == 'H' else 'Alliance', 'race': race, 'toLevel': to, 'beam': beam,
                          'width': width, 'iters': iters, 'grindGap': gap, 'seed': sum(map(ord, race)),
+                         **({'db': L.table_from(db)} if db else {}),
                          'debugGrind': os.environ.get('ZS_DEBUG') == '1', 'log': lambda m: print(f'{race}: {m}', flush=True)})
     path, summary = L.eval('NoobQuest.Sim.ZoneSearch')(opts)
     visits = [to_py(path[i]) for i in range(1, len(path) + 1)]
-    return {'faction': fac, 'race': race, 'toLevel': to, 'beam': beam, 'width': width, 'iters': iters, 'grindGap': gap,
+    return {'faction': fac, 'race': race, 'toLevel': to, 'beam': beam, 'width': width, 'iters': iters, 'grindGap': gap, 'db': db,
             'builder': 'nq_src/Simulate.lua S.ZoneSearch', **{k: to_py(summary[k]) for k in summary.keys()},
             'cpu': round(time.time() - t0, 1), 'visits': visits}
 
@@ -39,7 +41,8 @@ def main():
     to, beam, width, iters = float(arg('--to', 60)), int(arg('--beam', 6)), int(arg('--width', 8)), int(arg('--iters', 8))
     jobs, suffix, gap = int(arg('--jobs', os.cpu_count() or 1)), arg('--suffix', ''), float(arg('--gap', 1))
     races = [(f, r) for f, r in RACES if not only or r in only]
-    work = [(f, r, to, beam, width, iters, gap, sources(f)) for f, r in races]
+    db = json.loads(arg('--db', '{}'))
+    work = [(f, r, to, beam, width, iters, gap, db, sources(f)) for f, r in races]
     with ProcessPoolExecutor(max_workers=max(1, min(jobs, len(work)))) as ex:
         futs = {ex.submit(build, w): w for w in work}
         for fu in as_completed(futs):

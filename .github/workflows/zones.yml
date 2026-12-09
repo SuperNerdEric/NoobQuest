@@ -26,6 +26,9 @@ on:
       - 'tools/qdb.py'
       - '.github/workflows/zones.yml'
   workflow_dispatch:
+    inputs:
+      gaps: { description: 'grind gaps to search, a JSON list', default: '[0, 1, 2]' }
+      db: { description: 'setting overrides, JSON (experiments: run them on a branch, not main)', default: '{}' }
 
 concurrency:
   group: zones-${{ github.ref }}
@@ -49,7 +52,7 @@ jobs:
       fail-fast: false
       matrix:
         race: [Orc, Troll, Undead, Tauren, SkyborneH, Human, Dwarf, Gnome, NightElf, SkyborneA]
-        gap: [0, 1, 2]
+        gap: ${{ fromJSON(inputs.gaps || '[0, 1, 2]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -60,7 +63,9 @@ jobs:
       - name: Search the zone route
         run: |
           suffix=""; [ "${{ matrix.gap }}" = "$GAP" ] || suffix="_g${{ matrix.gap }}"
-          python -I tools/build_zone_routes.py --jobs 1 --only ${{ matrix.race }} --gap ${{ matrix.gap }} --suffix "$suffix" | grep -v "visits: level"
+          python -I tools/build_zone_routes.py --jobs 1 --only ${{ matrix.race }} --gap ${{ matrix.gap }} --suffix "$suffix" --db "$DB" | grep -v "visits: level"
+        env:
+          DB: ${{ inputs.db || '{}' }}
       - uses: actions/upload-artifact@v4
         with:
           name: zones-${{ matrix.race }}-g${{ matrix.gap }}
@@ -90,6 +95,8 @@ jobs:
               z = json.load(open(p))
               rows.setdefault(z['race'], {})[z.get('grindGap')] = z
           gaps = sorted({g for r in rows.values() for g in r})
+          print(f"settings: {next(iter(next(iter(rows.values())).values())).get('db') or 'defaults'}
+")
           print('| race | ' + ' | '.join(f'gap {g:g}: visits / hours / grinding / level' for g in gaps) + ' |')
           print('|---|' + '---|' * len(gaps))
           for race, r in rows.items():
@@ -98,6 +105,8 @@ jobs:
                   z = r.get(g)
                   cells.append(f"{z['nvisits']} / {z['hours']:.0f} h / {z['grindHours']:.0f} h / {z['level']:.1f}" if z else '-')
               print(f'| {race} | ' + ' | '.join(cells) + ' |')
+          for race, r in rows.items():
+              print(f"{race}: quests " + ', '.join(f"gap {g:g}: {sum(v['quests'] for v in r[g]['visits'])}" for g in gaps if g in r))
           for race, r in rows.items():
               z = r.get(1.0) or r.get(1)
               if not z: continue

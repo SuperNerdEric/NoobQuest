@@ -520,13 +520,14 @@ end
 -- (one per set of zones visited); the first visit count at which one reaches toLevel wins (the soonest of those).
 -- Where no zone has a quest left that can be planned, the character grinds a level (not a visit). Within a visit, a
 -- zone whose next quest within the rules opens within grindGap levels is ground up to it (R.ZoneGrindTo; game too).
--- opts: faction, race, toLevel, beam, width, iters, seed, grindGap (R.ZONE_GRIND_GAP), log.
+-- opts: faction, race, toLevel, beam, width, iters, seed, grindGap (R.ZONE_GRIND_GAP), db (setting overrides), log.
 function S.ZoneSearch(opts)
 	local R, T = NQ.Router, NQ.Travel
 	local log = opts.log or function() end
 	NQ.db = {}
 	for k, v in pairs(NQ.defaults) do NQ.db[k] = v end
 	NQ.db.includeDungeons, NQ.db.useCached, NQ.db.debugRoute = false, false, false
+	for k, v in pairs(opts.db or {}) do NQ.db[k] = v end   -- setting overrides (experiments: --db)
 	NQ.char = { skipped = {}, keepInLog = {}, noteDone = {}, knownTaxi = {}, routeIndex = 1 }
 	NQ.faction, NQ.race, NQ.class = opts.faction, opts.race, "WARRIOR"
 	NQ.LoadData(NQ.faction, NQ.race)
