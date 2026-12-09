@@ -1,0 +1,213 @@
+Q 503 | Gol'dir | packet scratch/use_items/p008.txt
+  reader A: no change
+  reader B: U O1 "Rusted Iron Key"
+Q 553 | Helcular's Revenge | packet scratch/use_items/p008.txt
+  reader A: M 3710; U O1 3710; U O2 3710; U O3 3710
+  reader B: U O1 3710; U O2 3710; U O3 3710
+Q 2845 | Wandering Shay | packet scratch/use_items/p008.txt
+  reader A: U O2 "Shay's Bell"
+  reader B: U O2 "Shay's Bell" | ? the bell is rung to call Shay back; no item ID in the packet
+Q 2942 | The Morrow Stone | packet scratch/use_items/p008.txt
+  reader A: U N1 9306
+  reader B: U N1 9306; U O1 9306
+Q 2946 | Seeing What Happens | packet scratch/use_items/p008.txt
+  reader A: no change | ? Discs may need to be used at the gates of Uldum; text only says "might", so not reported
+  reader B: no change
+Q 4512 | A Little Slime Goes a Long Way | packet scratch/use_items/p008.txt
+  reader A: no change
+  reader B: U O1 11914; U O2 11948
+Q 4513 | A Little Slime Goes a Long Way | packet scratch/use_items/p008.txt
+  reader A: no change
+  reader B: U O1 11953
+Q 95599 | The Old Key | packet scratch/use_items/p008.txt
+  reader A: M 287992
+  reader B: M 287992
+Q 7029 | Vyletongue Corruption | packet scratch/use_items/p009.txt
+  reader A: U O2 17693
+  reader B: U O2 17693
+Q 7041 | Vyletongue Corruption | packet scratch/use_items/p009.txt
+  reader A: U O2 17693
+  reader B: U O2 17693
+Q 91698 | Barkskin Breakout | packet scratch/use_items/p009.txt
+  reader A: no change | ? Deadwood Key may have to be used on the cage ("lift latch"); text only says to return to the cage
+  reader B: no change
+Q 91770 | Bark Bite | packet scratch/use_items/p009.txt
+  reader A: U O1 "Herbal Soil Poultice"
+  reader B: U O1 "Herbal Soil Poultice"
+Q 92833 | Ve'han's Fall | packet scratch/use_items/p009.txt
+  reader A: U O1 267079
+  reader B: U O1 267079
+Q 92959 | The Dying Ancients | packet scratch/use_items/p009.txt
+  reader A: U N3 248975
+  reader B: U N3 248975
+Q 93444 | Bait the Beast | packet scratch/use_items/p009.txt
+  reader A: U N2 274151
+  reader B: U N2 274151
+Q 93510 | Wake Memories | packet scratch/use_items/p009.txt
+  reader A: X O1
+  reader B: X O1
+Q 93830 | Water of Hyjal | packet scratch/use_items/p009.txt
+  reader A: U N1 263029
+  reader B: U N1 263029
+Q 95316 | The Experimental Method | packet scratch/use_items/p009.txt
+  reader A: U N1 273323; U N2 273323; U N3 273323; U N4 273323
+  reader B: U N1 273323; U N2 273323; U N3 273323; U N4 273323
+Q 95379 | A Revenge So Sweet | packet scratch/use_items/p009.txt
+  reader A: U O1 274414
+  reader B: U O1 274414
+Q 96301 | Power Wash | packet scratch/use_items/p009.txt
+  reader A: U O2 "Venom-dripping Heart"
+  reader B: no change
+Q 96302 | Arch Absolution | packet scratch/use_items/p009.txt
+  reader A: U N1 "Marn's Warding Incense"
+  reader B: U N1 "Marn's Warding Incense"
+Q 96435 | A Fitting End | packet scratch/use_items/p009.txt
+  reader A: no change
+  reader B: U O1 273296
+Q 76156 | Stalk With The Earthmother | packet scratch/use_items/p010.txt
+  reader A: M 206159
+  reader B: U O1 206159 | ? mask is worn to infiltrate the mine while collecting the charges
+Q 96561 | Last Wishes | packet scratch/use_items/p010.txt
+  reader A: U N1 "Embroidered Scabbard"
+  reader B: U N1 "Embroidered Scabbard" | ? scabbard is provided at accept but has no item ID in the packet
+Q 96971 | To Outfox a Demon | packet scratch/use_items/p010.txt
+  reader A: M "Tuft of Fox Fur"
+  reader B: U O1 "Tuft of Fox Fur" | ? description says use the tuft on demons to distract them while grabbing supplies; no ID in the packet
+Q 96979 | Sacred Refreshment | packet scratch/use_items/p010.txt
+  reader A: U N1 275991
+  reader B: U N1 275991; U O1 275991
+Q 98477 | Unstable Magic | packet scratch/use_items/p010.txt
+  reader A: M 281371
+  reader B: U O1 281371 | ? Elemental Attractor extracts the motes from powerful casters
+Q 94 | A Watchful Eye | packet scratch/use_items/p011.txt
+  reader A: M 1083
+  reader B: M 1083
+Q 248 | Looking Further | packet scratch/use_items/p011.txt
+  reader A: U N1 1083
+  reader B: U N1 1083
+Q 94618 | Wheeler's Fleeing Steeds | packet scratch/use_items/p011.txt
+  reader A: U N1 267178
+  reader B: U N1 267178
+Q 95124 | Admiral Lamora | packet scratch/use_items/p011.txt
+  reader A: U O2 268520 | ? key opens the locked treasure chest; may not need a right-click use
+  reader B: no change
+Q 95615 | In Memoriam | packet scratch/use_items/p011.txt
+  reader A: U N1 269997 | ? places candles from the bundle on graves; the click may be on the world object
+  reader B: U N1 269997
+Q 95951 | Fetch 'n' Fletch | packet scratch/use_items/p011.txt
+  reader A: U N2 271629 | ? clicking the Wood Bundles in bags to fletch spears; the knife is not in the packet
+  reader B: U N2 271629 | ? Wood Bundles are fletched into spears by clicking them (knife mentioned in text, no knife ID in packet).
+Q 96084 | Something's in the Water | packet scratch/use_items/p011.txt
+  reader A: U N1 281229
+  reader B: U N1 281229
+Q 1089 | The Den | packet scratch/use_items/p012.txt
+  reader A: M "Barrow Key"; M "Claw Key"; M "Sleepers' Key"; U O1 5687; U O2 5687; U O3 5687
+  reader B: M "Barrow Key"; M "Claw Key"; M "Sleepers' Key"; U O1 5687; U O2 5687; U O3 5687
+Q 4451 | The Key to Freedom | packet scratch/use_items/p012.txt
+  reader A: U N1 11818
+  reader B: U N1 11818
+Q 8315 | The Calling | packet scratch/use_items/p012.txt
+  reader A: M 20464
+  reader B: M 20464
+Q 8743 | Bang a Gong! | packet scratch/use_items/p012.txt
+  reader A: U N1 "The Scepter of the Shifting Sands"
+  reader B: U N1 "The Scepter of the Shifting Sands"
+Q 92894 | Bone Raising | packet scratch/use_items/p012.txt
+  reader A: U N1 255403
+  reader B: U N1 255403
+Q 93546 | Spectral Iron Ore | packet scratch/use_items/p012.txt
+  reader A: no change
+  reader B: no change | ? Provided Vindael's Spectral Pickaxe (259229) may be needed to mine the deposits; text does not say to use it
+Q 96018 | Powering the Pylons | packet scratch/use_items/p012.txt
+  reader A: no change | ? N2 may need the Mana Sieve used to collect crystals; no item ID in packet, left alone
+  reader B: no change | ? "Mana Sieve" is used to collect crystals (N2 stand in orb blasts); unclear if it is a right-click item
+Q 93176 | My Little Friends | packet scratch/use_items/p013.txt
+  reader A: no change
+  reader B: no change | ? Field Guide (213563) has no step; unsure whether it must be used, left alone
+Q 95748 | The Gurubashi Legends of Old | packet scratch/use_items/p013.txt
+  reader A: U O1 "Hide and Charcoal" | ? The text says use the hide and charcoal on the tablet; the packet gives no item ID or exact name for them
+  reader B: U O1 "Hide and Charcoal" use the hide and charcoal at the tablet to make the rubbing (exact item name not in packet) | ? the item name "Hide and Charcoal" is guessed from the quest text and description
+Q 97047 | The Cook in the Cage | packet scratch/use_items/p013.txt
+  reader A: no change
+  reader B: M "Compound Cage Key"; M "Kurzen Fighter's Uniform" | ? the objectives only loot both items; the use is implied by the text, no ID in packet
+Q 97222 | Gatehouse Goods | packet scratch/use_items/p013.txt
+  reader A: no change | ? O1 uses the Gatehouse Shipment on the door; it is carried and set down at the door, kept as is, unsure it is an item use
+  reader B: no change | ? O1 already uses 277198 on the door; unsure whether placing the crate is a right-click item use, left as is
+Q 654 | Tanaris Field Sampling | packet scratch/use_items/p014.txt
+  reader A: U N1 8523 test each sample with the Field Testing Kit
+  reader B: U N1 8523
+Q 868 | Egg Hunt | packet scratch/use_items/p014.txt
+  reader A: no change
+  reader B: no change | ? Digging Claw may be used on silithid mounds; text only says take it and collect eggs
+Q 2741 | The Super Egg-O-Matic | packet scratch/use_items/p014.txt
+  reader A: no change
+  reader B: no change | ? packet has no quest text; may need an Egg-O-Matic item used on the egg, cannot tell
+Q 3161 | Gahz'ridian | packet scratch/use_items/p014.txt
+  reader A: no change
+  reader B: U O1 9978
+Q 3514 | Horde Presence | packet scratch/use_items/p014.txt
+  reader A: M 10622
+  reader B: U O1 10622
+Q 3924 | Samophlange Manual | packet scratch/use_items/p014.txt
+  reader A: no change | ? Unsure whether the pages and cover are combined by using an item; text only says combine
+  reader B: no change | ? unsure whether the cover/pages are combined by using an item
+Q 8620 | The Only Prescription | packet scratch/use_items/p014.txt
+  reader A: M 21112
+  reader B: M 21112
+Q 264 | Until Death Do Us Part | packet scratch/use_items/p015.txt
+  reader A: no change
+  reader B: M 6145
+Q 3786 | Morrowgrain Research | packet scratch/use_items/p015.txt
+  reader A: U O1 11020 | ? Morrowgrain is made by using the Evergreen Pouch with seeds and soil; O1 is shown as a Buy step
+  reader B: U O1 11020 | ? Morrowgrain is made by using the Evergreen Pouch (with seeds and soil), O1 is shown as bought
+Q 5902 | A Plague Upon Thee | packet scratch/use_items/p015.txt
+  reader A: U N1 15044 | ? barrel is placed on the crate in the mill, then opened
+  reader B: U N1 15044 | ? note says click crate then barrel; the barrel is the provided item placed at the mill
+Q 97485 | Traditions of the Bluff | packet scratch/use_items/p015.txt
+  reader A: U O1 "Prepared Incense" | ? sprinkling the incense at the Hunter's Rise cliff; combining the four bought items (N1) has no clear item
+  reader B: U O1 "Prepared Incense" | ? the incense is sprinkled off the cliff at the burner; the combine step N1 may also use an item
+Q 3568 | Seeping Corruption | packet scratch/use_items/p016.txt
+  reader A: U O1 10687; U O2 10688; U O3 10689; U O4 10690
+  reader B: U O1 10687 fill Empty Vial #1 at the first tide pool; U O2 10688; U O3 10689; U O4 10690
+Q 4293 | A Sample of Slime... | packet scratch/use_items/p016.txt
+  reader A: X O1 | ? the Testing Equipment is a world object that is clicked; the slime samples only have to be in the bags
+  reader B: no change
+Q 4294 | ... and a Batch of Ooze | packet scratch/use_items/p016.txt
+  reader A: X O1 | ? same as 4293: the Testing Equipment is clicked, the samples are only carried
+  reader B: no change
+Q 5051 | Two Halves Become One | packet scratch/use_items/p016.txt
+  reader A: U N2 12721
+  reader B: U N2 12721 | ? Combining the two charm halves is by using the half-charm; text only says "reassemble it"
+Q 5216 | Target: Felstone Field | packet scratch/use_items/p016.txt
+  reader A: M 13186
+  reader B: M "Felstone Field Cauldron Key"; M 13186
+Q 5219 | Target: Dalson's Tears | packet scratch/use_items/p016.txt
+  reader A: M 13187
+  reader B: M "Dalson's Tears Cauldron Key"; M 13187
+Q 5222 | Target: Writhing Haunt | packet scratch/use_items/p016.txt
+  reader A: M 13188
+  reader B: M "Writhing Haunt Cauldron Key"; M 13188
+Q 5225 | Target: Gahrron's Withering | packet scratch/use_items/p016.txt
+  reader A: M 13189
+  reader B: M "Gahrron's Withering Cauldron Key"; M 13189
+Q 5229 | Target: Felstone Field | packet scratch/use_items/p016.txt
+  reader A: M 13186
+  reader B: M "Felstone Field Cauldron Key"; M 13186
+Q 5231 | Target: Dalson's Tears | packet scratch/use_items/p016.txt
+  reader A: M 13187
+  reader B: M "Dalson's Tears Cauldron Key"; M 13187
+Q 5233 | Target: Writhing Haunt | packet scratch/use_items/p016.txt
+  reader A: M 13188
+  reader B: M "Writhing Haunt Cauldron Key"; M 13188
+Q 5235 | Target: Gahrron's Withering | packet scratch/use_items/p016.txt
+  reader A: M 13189
+  reader B: M "Gahrron's Withering Cauldron Key"; M 13189
+Q 5904 | A Plague Upon Thee | packet scratch/use_items/p016.txt
+  reader A: U N1 15044
+  reader B: U N1 15044
+Q 290 | Lifting the Curse | packet scratch/use_items/p017.txt
+  reader A: M "Intrepid Strongbox Key"
+  reader B: M "Intrepid Strongbox Key"
+Q 94489 | The Wounds of Betrayal | packet scratch/use_items/p017.txt
+  reader A: no change | ? Quest hands poultices to heal 7 injured druids but no item is in the packet, so no U/M written
+  reader B: no change | ? Description says take the poultices to the injured druids and heal them; the poultice item is not in the packet, so no ID

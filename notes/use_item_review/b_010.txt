@@ -1,0 +1,17 @@
+# Batch 010: 240 quests read
+Q 96561 | Last Wishes
+U N1 "Embroidered Scabbard"
+? scabbard is provided at accept but has no item ID in the packet
+Q 96971 | To Outfox a Demon
+U O1 "Tuft of Fox Fur"
+? description says use the tuft on demons to distract them while grabbing supplies; no ID in the packet
+Q 96979 | Sacred Refreshment
+U O1 275991
+U N1 275991
+Q 76156 | Stalk With The Earthmother
+U O1 206159
+? mask is worn to infiltrate the mine while collecting the charges
+Q 98477 | Unstable Magic
+U O1 281371
+? Elemental Attractor extracts the motes from powerful casters
+# DONE

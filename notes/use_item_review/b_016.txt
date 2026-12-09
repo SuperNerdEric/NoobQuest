@@ -1,0 +1,36 @@
+# Batch 016: 240 quests read
+Q 3568 | Seeping Corruption
+U O1 10687    fill Empty Vial #1 at the first tide pool
+U O2 10688
+U O3 10689
+U O4 10690
+Q 5051 | Two Halves Become One
+U N2 12721
+? Combining the two charm halves is by using the half-charm; text only says "reassemble it"
+Q 5904 | A Plague Upon Thee
+U N1 15044
+Q 5216 | Target: Felstone Field
+M 13186 | Use the empty bottle on the unlocked cauldron to fill it
+M "Felstone Field Cauldron Key" | Use the key on the cauldron to unlock it
+Q 5219 | Target: Dalson's Tears
+M 13187 | Use the empty bottle on the unlocked cauldron to fill it
+M "Dalson's Tears Cauldron Key" | Use the key on the cauldron to unlock it
+Q 5222 | Target: Writhing Haunt
+M 13188 | Use the empty bottle on the unlocked cauldron to fill it
+M "Writhing Haunt Cauldron Key" | Use the key on the cauldron to unlock it
+Q 5225 | Target: Gahrron's Withering
+M 13189 | Use the empty bottle on the unlocked cauldron to fill it
+M "Gahrron's Withering Cauldron Key" | Use the key on the cauldron to unlock it
+Q 5229 | Target: Felstone Field
+M 13186 | Use the empty bottle on the unlocked cauldron to fill it
+M "Felstone Field Cauldron Key" | Use the key on the cauldron to unlock it
+Q 5231 | Target: Dalson's Tears
+M 13187 | Use the empty bottle on the unlocked cauldron to fill it
+M "Dalson's Tears Cauldron Key" | Use the key on the cauldron to unlock it
+Q 5233 | Target: Writhing Haunt
+M 13188 | Use the empty bottle on the unlocked cauldron to fill it
+M "Writhing Haunt Cauldron Key" | Use the key on the cauldron to unlock it
+Q 5235 | Target: Gahrron's Withering
+M 13189 | Use the empty bottle on the unlocked cauldron to fill it
+M "Gahrron's Withering Cauldron Key" | Use the key on the cauldron to unlock it
+# DONE

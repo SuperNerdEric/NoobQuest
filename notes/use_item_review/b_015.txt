@@ -1,0 +1,13 @@
+# Batch 015: 240 quests read
+Q 264 | Until Death Do Us Part
+M 6145 | Place the pendant on Yuriv's Tomb in Silverpine
+Q 3786 | Morrowgrain Research
+U O1 11020
+? Morrowgrain is made by using the Evergreen Pouch (with seeds and soil), O1 is shown as bought
+Q 5902 | A Plague Upon Thee
+U N1 15044
+? note says click crate then barrel; the barrel is the provided item placed at the mill
+Q 97485 | Traditions of the Bluff
+U O1 "Prepared Incense"
+? the incense is sprinkled off the cliff at the burner; the combine step N1 may also use an item
+# DONE

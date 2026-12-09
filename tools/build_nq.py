@@ -265,9 +265,9 @@ def quest_rows(fac):
                     o['kind'] == 'item' and o.get('objects') and not o.get('mobs') and filled_from(q, o))
                 ui = use_item(q['objectivesText'], q) if not b and done_with else [0, '']
                 ou = (note.get('objUse') or {}).get(str(oi))   # the Wowhead review: the item this objective is done with
-                if ou and not b:
-                    ui = [int(ou), item_name(ou)]
-                    assert ui[1], ('objUse item not in data/items.json', qid, ou)
+                if ou is not None and not b:   # 0: done with no item (overrides the objectives-text guess)
+                    ui = [int(ou), item_name(ou)] if ou else [0, '']
+                    assert not ou or ui[1], ('objUse item not in data/items.json', qid, ou)
                 hint = (note.get('hints') or {}).get(str(oi)) or ''
                 if ui[0] or hint:
                     if len(p) < 15: p.append(0)

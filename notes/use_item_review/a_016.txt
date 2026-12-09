@@ -1,0 +1,33 @@
+# Batch 016: 240 quests read
+Q 3568 | Seeping Corruption
+U O1 10687
+U O2 10688
+U O3 10689
+U O4 10690
+Q 4293 | A Sample of Slime...
+X O1
+? the Testing Equipment is a world object that is clicked; the slime samples only have to be in the bags
+Q 4294 | ... and a Batch of Ooze
+X O1
+? same as 4293: the Testing Equipment is clicked, the samples are only carried
+Q 5051 | Two Halves Become One
+U N2 12721
+Q 5904 | A Plague Upon Thee
+U N1 15044
+Q 5216 | Target: Felstone Field
+M 13186 | Use the empty bottle at the cauldron once unlocked with the key
+Q 5219 | Target: Dalson's Tears
+M 13187 | Use the empty bottle at the cauldron once unlocked with the key
+Q 5222 | Target: Writhing Haunt
+M 13188 | Use the empty bottle at the cauldron once unlocked with the key
+Q 5225 | Target: Gahrron's Withering
+M 13189 | Use the empty bottle at the cauldron once unlocked with the key
+Q 5229 | Target: Felstone Field
+M 13186 | Use the empty bottle at the cauldron once unlocked with the key
+Q 5231 | Target: Dalson's Tears
+M 13187 | Use the empty bottle at the cauldron once unlocked with the key
+Q 5233 | Target: Writhing Haunt
+M 13188 | Use the empty bottle at the cauldron once unlocked with the key
+Q 5235 | Target: Gahrron's Withering
+M 13189 | Use the empty bottle at the cauldron once unlocked with the key
+# DONE

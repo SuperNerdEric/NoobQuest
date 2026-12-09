@@ -1,0 +1,58 @@
+# Batch 000: 240 quests read
+Q 1783 | The Tome of Divinity
+U N1 6866
+Q 1786 | The Tome of Divinity
+U N1 6866
+Q 94438 | A Lesson in Divinity
+U N1 6866
+Q 3101 | Consecrated Letter
+M 9570 | Read the Consecrated Letter
+Q 3107 | Consecrated Rune
+M 9563 | Read the Consecrated Rune
+Q 78092 | It Must Be Destroyed
+M 209748 | Shatter the orb on the Spear of Mannoroth
+Q 84318 | Oi!
+M 227687 | Rub the gold tooth once the hammer is found
+Q 84414 | Send Me On Me Way
+? Orthas' Favorite Gold Tooth (227687) is listed as needed; the quest text does not say how it is used here
+Q 91862 | Lumina Windsinger
+M "Fenris Isle Key" | Use the key on the cage to free Lumina
+Q 1920 | Investigate the Blue Recluse
+U N1 "Cantation of Manifestation"
+U N2 "Chest of Containment Coffers"
+Q 1960 | Investigate the Alchemist Shop
+U N1 "Cantation of Manifestation"
+U N2 "Chest of Containment Coffers"
+Q 3086 | Glyphic Tablet
+M 9575 | Read the Glyphic Tablet
+Q 3098 | Glyphic Scroll
+M 9574 | Read the Glyphic Scroll
+Q 3104 | Glyphic Letter
+M 9571 | Read the Glyphic Letter
+Q 3114 | Glyphic Memorandum
+M 9573 | Read the Glyphic Memorandum
+Q 98576 | Glyphic Parchment
+M 282380 | Read the Glyphic Parchment
+Q 92481 | A Student of the Arcane
+M 282416 | Examine the Glowing Recall Crystal
+Q 92483 | At Home in the Shadows
+M 282422 | Read the Simple Note
+Q 3083 | Encrypted Tablet
+M 9554 | Read the Encrypted Tablet
+Q 3088 | Encrypted Parchment
+M 9560 | Read the Encrypted Parchment
+Q 3096 | Encrypted Scroll
+M 9559 | Read the Encrypted Scroll
+Q 3102 | Encrypted Letter
+M 9555 | Read the Encrypted Letter
+Q 3109 | Encrypted Rune
+M 9550 | Read the Encrypted Rune
+Q 3113 | Encrypted Memorandum
+M 9558 | Read the Encrypted Memorandum
+Q 3118 | Encrypted Sigil
+M 9551 | Read the Encrypted Sigil
+Q 2381 | Plundering the Plunderers
+X O1
+Q 1858 | The Shattered Hand
+? N2 uses the Satchel (7209); text says use the key (7208) to open it, unsure which item the click should use
+# DONE

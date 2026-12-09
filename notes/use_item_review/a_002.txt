@@ -1,0 +1,64 @@
+# Batch 002: 240 quests read
+Q 63 | Call of Water
+M 7811 | place with the bracers on the Brazier of Everfount
+? place-on-brazier may be a world-object click rather than an item use
+Q 1699 | The Rethban Gauntlet
+M "Barleybrew Scalder" | drink the Scalder before entering Rethban Caverns
+Q 2383 | Simple Parchment
+M 12635 | read the parchment
+Q 3065 | Simple Tablet
+M 6488 | read the tablet
+Q 3084 | Rune-Inscribed Tablet
+M 9562 | read the tablet
+Q 3089 | Rune-Inscribed Parchment
+M 9568 | read the parchment
+Q 3090 | Tainted Parchment
+M 9579 | read the parchment
+Q 3091 | Simple Note
+M 9547 | read the note
+Q 3093 | Rune-Inscribed Note
+M 9552 | read the note
+Q 3095 | Simple Scroll
+M 9546 | read the scroll
+Q 3099 | Tainted Scroll
+M 9578 | read the scroll
+Q 3100 | Simple Letter
+M 9542 | read the letter
+Q 3105 | Tainted Letter
+M 9576 | read the letter
+Q 3106 | Simple Rune
+M 9543 | read the rune
+Q 3112 | Simple Memorandum
+M 9544 | read the memorandum
+Q 3115 | Tainted Memorandum
+M 9577 | read the memorandum
+Q 3116 | Simple Sigil
+M 9545 | read the sigil
+Q 7623 | Lord Banehollow
+U N2 "Shadowy Potion"
+Q 65602 | What Is Love?
+U N2 190308
+? the burning torch is used on the cart; unsure of the exact item
+Q 65603 | The Binding
+U N1 190186
+Q 65604 | The Binding
+U N1 190187
+Q 79365 | With Wind Beneath Your Wings
+M 212982 | drink the potion to survive the storm
+Q 92479 | A Scribbled Letter
+M 251941 | read the letter
+Q 92532 | The Warrior's Path
+M 282419 | read the note
+Q 94467 | Call of Fire
+U N1 6636
+Q 94497 | Call of Water
+U N1 265732
+Q 94499 | Call of Water
+U N1 265747
+Q 94500 | Call of Water
+U N1 265772
+Q 94502 | Call of Water
+U N1 6637
+M 7811 | place with the bracers on the shrine
+? place-on-shrine may be a world-object click rather than an item use
+# DONE

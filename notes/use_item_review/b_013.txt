@@ -1,0 +1,13 @@
+# Batch 013: 240 quests read
+Q 97222 | Gatehouse Goods
+? O1 already uses 277198 on the door; unsure whether placing the crate is a right-click item use, left as is
+Q 95748 | The Gurubashi Legends of Old
+U O1 "Hide and Charcoal"    use the hide and charcoal at the tablet to make the rubbing (exact item name not in packet)
+? the item name "Hide and Charcoal" is guessed from the quest text and description
+Q 97047 | The Cook in the Cage
+M "Compound Cage Key" | Use the key to open Wendel's cage in the compound
+M "Kurzen Fighter's Uniform" | Give or use the disguise on Wendel so he sneaks out
+? the objectives only loot both items; the use is implied by the text, no ID in packet
+Q 93176 | My Little Friends
+? Field Guide (213563) has no step; unsure whether it must be used, left alone
+# DONE
