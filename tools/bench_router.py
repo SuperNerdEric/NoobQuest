@@ -90,9 +90,9 @@ VARIANTS = {
     # rollout lookahead: the k best first picks each followed by 2 more greedy picks, the first pick of the sequence
     # with the best value over added time taken (Router.lua X.rollout)
     'roll3': {'x': {'rollout': 3}}, 'roll5': {'x': {'rollout': 5}},
-    # questing modes (Settings > Planning > Questing mode; the default, Best XP, is base): Zone by zone (Router.lua
-    # R.ZoneChain) and Shortest near me (R.NearOrder, at its default 50% of grinding XP)
-    'modeZone': {'db': {'questMode': 'zone'}}, 'modeNear': {'db': {'questMode': 'near'}},
+    # questing modes (Settings > Planning > Questing mode; the default, Best XP, is base): Shortest near me
+    # (R.NearOrder, at its default 50% of grinding XP). Zone by zone plays the zone the player picks: no variant
+    'modeNear': {'db': {'questMode': 'near'}},
     # splitting Shortest near me: its 50% bar alone (Best XP), its nearest-first order alone (no bar)
     'bestBar50': {'x': {'minVs': 0.5}}, 'modeNear0': {'db': {'questMode': 'near', 'nearPct': 0}},
 }
@@ -548,7 +548,7 @@ def cmd_leaderboard(args):
          'levels against base (mean / median). **Score**: first plan, frozen 6 h yardstick. **CPU**: planner time against '
          'base (geometric mean, different runners: ±15% is noise). **Worst plan**: the longest single plan (s). **Zone '
          'switches**: per 1-60 journey (map changes between runs of 3+ quest steps), and how many of the journeys\' plans '
-         'were zone visits (R.ZonePlan).', '',
+         'were zone by zone plans (R.ZonePlan).', '',
          '| variant | 1-60 hours Δ | 1-60 faster / slower (worst) | 5-level Δ mean / median | faster / slower | score Δ | 5-level gap to best-known | CPU × | worst plan s | zone switches / journey (zone plans of all) | picks: single / dungeon / hub (quests) | errors |',
          '|---|---|---|---|---|---|---|---|---|---|---|---|']
     for r in rows:

@@ -23,9 +23,8 @@ NQ.defaults = {
 	prioritizeSpecific = false,
 	dungeonNow = false,         -- ... and the plan is only those dungeons' quests, right now (Router.lua R.PlanNow) -- ... and the dungeons checked in its list (NoobQuestCharDB.mustDungeons) are a must
 	prioritizeDungeons = false, -- gather each dungeon's quests (and their chains) for one run, before it goes grey (Router.lua "dungeon priority")
-	questMode = "best", -- "best": the most XP over the plan (the guide route while it fits); "near": "Shortest near me" (Router.lua R.NearOrder); "zone": "Zone by zone" (R.ZonePlan)
-	nearPct = 50,
-	zoneXPWeight = 30,  -- "zone": a zone's score is (XP/h)^(1-w) x (total XP)^w, w this % (Router.lua R.ZonePlan)       -- "near": quests must give at least this % of the grinding XP rate (their travel included)
+	questMode = "best", -- "best": the most XP over the plan (the guide route while it fits); "near": "Shortest near me" (Router.lua R.NearOrder); "zone": "Zone by zone", the zone picked (NoobQuestCharDB.zonePick, R.ZonePlan)
+	nearPct = 50,       -- "near": quests must give at least this % of the grinding XP rate (their travel included)
 	logLimit = 40,      -- quest log slots the plan may fill (10-40; the game's log holds 40)
 	lookahead = 200,    -- quests planned ahead (follow-ups that open inside the plan count too)
 	repMaxMin = 90,     -- plan a reputation objective only if its kills take at most this many minutes (0: none)
@@ -355,6 +354,7 @@ local function initChar(c)
 	c.skipped = c.skipped or {}
 	c.keepInLog = c.keepInLog or {}       -- quests the player chose to keep when NoobQuest suggested abandoning them
 	c.mustDungeons = c.mustDungeons or {}   -- "Prioritize specific dungeons": {[dungeonID] = true}
+	-- c.zonePick: questing mode "Zone by zone", the zone picked (uiMap) or nil
 	c.logSeen = c.logSeen or {}       -- quests seen in the log or accepted (found again under a collapsed header)
 	c.noteDone = c.noteDone or {}     -- quest sub-steps already done ("questID:step"), e.g. the mouthpiece was found
 	c.knownTaxi = c.knownTaxi or {}
@@ -365,7 +365,7 @@ end
 -- the old one's progress: a fresh level 1 started its guide route at a turn-in the old character had worked toward.
 -- The save remembers the character's GUID; a different one wipes the progress (settings and the dungeon picks stay).
 -- (UnitGUID may not be known at ADDON_LOADED: checked at PLAYER_ENTERING_WORLD, before the guide starts.)
-local KEEP = { settings = true, mustDungeons = true, bindAlias = true }
+local KEEP = { settings = true, mustDungeons = true, bindAlias = true, zonePick = true }
 local function checkRecreated()
 	local c, guid = NoobQuestCharDB, UnitGUID and UnitGUID("player")
 	if type(c) ~= "table" or type(guid) ~= "string" then return end
