@@ -522,7 +522,7 @@ end
 -- another zone's quests always win over grinding). The search goes on while a state may still beat the soonest
 -- one at toLevel; that one wins, however many visits it takes.
 -- Never grinding: where no zone has a quest within the rules left that can be planned, the visits take the zones'
--- quests of any monster level (tier 2), then elite quests and objectives behind elite packs or bosses too (tier 3:
+-- quests of any monster level (tier 2), then Blizzard's elite quests too (tier 3:
 -- R.ZoneTierRules, the game the same). Where even those run out the route ends below toLevel.
 -- opts: faction, race, toLevel, beam, width, iters, seed, log.
 function S.ZoneSearch(opts)

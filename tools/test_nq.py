@@ -2113,10 +2113,9 @@ local function win(guardSetting, ruleGuard)
   db.guard = guardSetting
   return R.Window(q, { above = 3, below = 99, guard = ruleGuard }) ~= nil
 end
-if win(30, 30) then fails[#fails + 1] = "planned at the default radius" end
-if win(30, 5) then fails[#fails + 1] = "planned under the loosened rules (guard 5 yd)" end
-if win(15, 5) then fails[#fails + 1] = "planned at 15 yd under the loosened rules" end
-if not win(10, 5) then fails[#fails + 1] = "blocked though the player's radius (10 yd) reaches no elite" end
+-- only Blizzard makes a quest elite: elite packs at the objective never block a quest
+if not win(30, 30) then fails[#fails + 1] = "an elite pack at the objective blocks a normal quest" end
+if not win(10, 5) then fails[#fails + 1] = "blocked with a small radius" end
 db.includeElite = true
 if not win(30, 30) then fails[#fails + 1] = "blocked with elite quests on" end
 db.guard, db.includeElite, db.above = saved[1], saved[2], saved[3]
@@ -2126,12 +2125,10 @@ for _, rules in ipairs({ ladder[1], R.FallbackRules(ladder[1]) }) do
   if rules.guard ~= db.guard then fails[#fails + 1] = "rules lower the guard radius to " .. tostring(rules.guard) end
   if rules.above ~= db.above then fails[#fails + 1] = "rules change the top monster level to " .. tostring(rules.above) end
 end
-local rt = NQ.Q[3372]
-if rt then   -- Alliance data only
-  local n = 0
-  for _, g in ipairs(rt[F.GUARDS] or {}) do if (g[4] == 1 or g[4] == 2) and g[3] <= 15 then n = n + 1 end end
-  if n < 2 then fails[#fails + 1] = "3372 has " .. n .. " elites within 15 yd" end
-end
+local rt = NQ.Q[3372]   -- Release Them: Blizzard elite (Alliance data only)
+if rt and not NQ.HasBit(rt[F.FLAGS], NQ.FLAG.eliteTarget) then fails[#fails + 1] = "3372 not elite" end
+local dis = NQ.Q[99134]   -- Discipline: not Blizzard elite (Horde data only)
+if dis and NQ.HasBit(dis[F.FLAGS], NQ.FLAG.eliteTarget) then fails[#fails + 1] = "99134 elite" end
 return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | copied quest " .. tostring(base[F.ID] or "?")
 ''')
 print('elite packs at objectives:', _elitepack)
@@ -2282,7 +2279,7 @@ for _, s in ipairs(zs) do if s[1] == NQ.STEP.GRIND then fails[#fails + 1] = "zon
 local t2 = R.ZoneTierRules(rules, 2)
 if t2.above ~= 99 or R.zoneElite then fails[#fails + 1] = "zone by zone: tier 2 rules" end
 local t3 = R.ZoneTierRules(rules, 3)
-if not (R.EliteOn() and t3.anyElite and t3.guard == 0) then fails[#fails + 1] = "zone by zone: tier 3 rules" end
+if not (R.EliteOn() and t3.above == 99) then fails[#fails + 1] = "zone by zone: tier 3 rules" end
 R.Plan(state)
 if R.zoneElite then fails[#fails + 1] = "zone by zone: elites left on after a plan" end
 NQ.ZoneRoute = {}
