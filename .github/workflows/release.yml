@@ -62,8 +62,17 @@ jobs:
         with: { name: NoobQuest, path: NoobQuest.zip, retention-days: 14 }
       - name: Changelog
         if: env.RELEASE == 'true'
+        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          prev=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "$TAG^" 2>/dev/null || true)
+          # since the last PUBLISHED release, not the newest tag: a tag whose release failed (v0.3.35 and v0.3.36 were
+          # tagged, then their tests failed) never reached players, so its changes belong in these notes
+          prev=""
+          for t in $(gh release list --exclude-drafts --limit 100 --json tagName -q '.[].tagName' | sort -rV); do
+            [ "$t" = "$TAG" ] && continue
+            if git merge-base --is-ancestor "$t" "$TAG" 2>/dev/null; then prev=$t; break; fi
+          done
+          [ -n "$prev" ] || prev=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "$TAG^" 2>/dev/null || true)
+          echo "notes since $prev"
           python -I tools/changelog.py "$prev" "$TAG" > changes.md
           { echo "## NoobQuest $TAG"; echo; cat changes.md; } > changelog.md
           tee -a "$GITHUB_STEP_SUMMARY" < changelog.md
