@@ -1134,12 +1134,12 @@ local SECTIONS = {
 		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of quests whose way is blocked by monsters above your monster levels (the higher, the more) or near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
 	} },
 	{ "Planning", {
-		{ "questMode", "Questing mode", "Best XP: the most XP overall. Shortest near me: always the closest objective. Zone by zone: the quests of a zone you choose.",
-			choice = { { "best", "Best XP" }, { "near", "Shortest near me" }, { "zone", "Zone by zone" } } },
+		{ "questMode", "Questing mode", "Best XP: the most XP overall. Shortest near me: always the closest objective. Zone by zone: your race's 1-60 route through the fewest zones, grinding there when its next quest is a level away. Specific zone: the quests of a zone you choose.",
+			choice = { { "best", "Best XP" }, { "near", "Shortest near me" }, { "zone", "Zone by zone" }, { "specific", "Specific zone" } } },
 		{ "nearPct", "XP threshold", "Only quests giving at least this share of grinding XP per hour, travel included.", 0, 200, 5,
 			function(v) return v .. "%" end, parent = "questMode", parentIs = "near" },
 		{ "zonePick", "Zone", "Its quests within your settings first, in the quickest order; then its other quests.",
-			page = "zones", button = "Choose", parent = "questMode", parentIs = "zone", summary = function()
+			page = "zones", button = "Choose", parent = "questMode", parentIs = "specific", summary = function()
 				local name = NQ.Guide.ZoneName(NQ.Router.ZonePick())
 				return name or "No zone chosen", name == nil
 			end },
@@ -1738,7 +1738,7 @@ do   -- (its own block: the file is near Lua 5.1's 200 locals)
 	end
 	local sortCol, sortAsc = 2, true
 
-	PAGES.zones = { "Zone by zone: choose a zone", function(content, width)
+	PAGES.zones = { "Specific zone: choose a zone", function(content, width)
 		local intro = text(content, "GameFontHighlightSmall"); intro:SetPoint("TOPLEFT", 4, -8); intro:SetWidth(width - 8)
 		intro:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 		intro:SetText("One zone at a time. Its quests within your settings come first, in the quickest order; then the rest of "
@@ -1845,7 +1845,7 @@ do   -- (its own block: the file is near Lua 5.1's 200 locals)
 	end, leave = function()
 		local was = zonePicked0
 		zonePicked0 = nil
-		if was ~= nil and (NQ.char.zonePick or false) ~= was and NQ.Router.ZoneOn() then NQ.Guide.ForceReroute() end
+		if was ~= nil and (NQ.char.zonePick or false) ~= was and NQ.Router.SpecificOn() then NQ.Guide.ForceReroute() end
 	end }
 
 	-- the zone picker page; returns how many zones it lists

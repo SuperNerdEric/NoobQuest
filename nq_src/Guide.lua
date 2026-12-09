@@ -99,13 +99,25 @@ function G.ZoneName(z)
 	local w = z and NQ.W.zones and NQ.W.zones[z]
 	return w and w[6] or nil
 end
--- questing mode "Zone by zone": a text-only pinned line on top while the route is past the zone's quests within the
--- player's settings (the current step is marked outside, [26]), or no zone is picked, or the picked zone is done
+-- questing mode "Specific zone": a text-only pinned line on top while the route is past the zone's quests within the
+-- player's settings (the current step is marked outside, [26]), or no zone is picked, or the picked zone is done.
+-- "Zone by zone": the zone route's visit we are on, or why Best XP plans instead (no route for the race, all done)
 function G.ZonePin()
 	local R = NQ.Router
-	if not (R.ZoneOn and R.ZoneOn()) then return nil end
+	if R.ZoneSeqOn and R.ZoneSeqOn() then
+		local seq = NQ.ZoneRoute or {}
+		if R.zoneState == "noseq" then return "|cffffd100Zone by zone: no zone route for your race yet - planning Best XP|r" end
+		if R.zoneState == "seqdone" then return "|cffffd100Zone by zone: every zone of the route done - planning Best XP|r" end
+		local i = R.zoneSeq
+		local e = i and seq[i]
+		if not e then return nil end
+		local nxt = seq[i + 1] and G.ZoneName(seq[i + 1][1])
+		return "|cffffd100Zone by zone: " .. (G.ZoneName(e[1]) or "?") .. " (zone " .. i .. " of " .. #seq .. ")"
+			.. (nxt and ("|r  |cff8a8c90next: " .. nxt) or "") .. "|r"
+	end
+	if not (R.SpecificOn and R.SpecificOn()) then return nil end
 	local name = G.ZoneName(R.ZonePick())
-	if not name then return "|cffffd100Zone by zone: choose a zone in Settings > Planning|r" end
+	if not name then return "|cffffd100Specific zone: choose a zone in Settings > Planning|r" end
 	if R.zoneState == "done" then return "|cffffd100" .. name .. ": every quest done - choose another zone in Settings > Planning|r" end
 	local s = G.steps and G.steps[1]
 	if s and s[26] == 1 then
@@ -1175,6 +1187,9 @@ function G.PickedText(rung)
 	elseif R.picked == "fallback" then s = "a newly planned route (lower-level quests: none left within your monster level limits)"
 	elseif R.picked == "fresh" then s = "a newly planned route (projects more XP than the guide route modified)"
 	elseif R.picked == "zone" then s = "the quests of " .. (G.ZoneName(R.ZonePick()) or "your zone") .. " (within your settings first, quickest order)"
+	elseif R.picked == "zoneseq" then
+		local e = R.zoneSeq and NQ.ZoneRoute and NQ.ZoneRoute[R.zoneSeq]
+		s = "zone by zone: the quests of " .. (G.ZoneName(e and e[1]) or "the zone") .. " within your settings, quickest order"
 	elseif R.picked == "near" then s = string.format("a nearest-first route (quests at %d%%+ of grinding XP)", NQ.db.nearPct or 50)
 	elseif R.picked == "noguide" then s = "a newly planned route (no guide route to follow from here)"
 	elseif #G.steps == 1 and G.steps[1][1] == STEP.GRIND then s = "no quests left within your rules - grinding"

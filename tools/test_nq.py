@@ -2185,16 +2185,16 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | 
 print('shortest near me:', _near)
 if not _near.startswith('ok'): sys.exit(1)
 
-# questing mode "Zone by zone": the zone the player picks (R.ZonePlan): its quests within the rules first, in the least
+# questing modes "Specific zone": the zone the player picks (R.ZonePlan): its quests within the rules first, in the least
 # time, then its other quests strictly after (marked: step [26]); the picker's list (R.ZoneList); no zone picked or a
-# character above the zone: Best XP's plan, or only quests outside the rules, with the window's pinned line
+# character above the zone: Best XP's plan, or only quests outside the rules, with the window's pinned line; "Zone by zone": the race's zone route (R.ZoneSeqPlan) followed in order
 _zone = L.execute('''
 local NQ, R, G = NoobQuest, NoobQuest.Router, NoobQuest.Guide
 local db = NQ.db
 local saved = { db.questMode, db.includeDungeons, db.prioritizeDungeons, NQ.char.zonePick }
 db.includeDungeons, db.prioritizeDungeons = false, false
 local fails = {}
-db.questMode = "zone"
+db.questMode = "specific"
 NQ.char.zonePick = nil
 if R.UseGuide() then fails[#fails + 1] = "zone mode follows the guide route" end
 local state = { pos = NQ.state.pos, level = NQ.state.level, completed = {}, log = {}, logDone = {}, logCount = 0 }
@@ -2256,10 +2256,34 @@ R.zoneState = "outside"
 if not (G.ZonePin() or ""):find("outside") then fails[#fails + 1] = "no pinned line past the quests within the rules" end
 G.steps = savedSteps
 db.questMode = "best"
-if R.ZoneOn() then fails[#fails + 1] = "best mode plays the zone planner" end
+if R.SpecificOn() or R.ZoneSeqOn() then fails[#fails + 1] = "best mode plays a zone planner" end
+-- zone by zone: the race's zone route followed in order; a visit with nothing to plan passed; no route: Best XP
+db.questMode = "zone"
+local seq0, idx0 = NQ.ZoneRoute, NQ.char.zoneSeqIdx
+local empty   -- a named zone with no quest for this character
+for z, w in pairs(NQ.W.zones) do
+	if w[6] and w[6] ~= "" and not R.ZoneQuests(state, rules)[z] then empty = z; break end
+end
+NQ.ZoneRoute = { { empty or pick.z, 1, 2, 0, 0 }, { pick.z, 1, 10, 10, 60 }, { pick.z, 10, 12, 1, 10 } }
+NQ.char.zoneSeqIdx = nil
+local zs = R.Plan(state)
+if R.picked ~= "zoneseq" then fails[#fails + 1] = "zone by zone: R.Plan picked " .. tostring(R.picked) end
+if R.zoneSeq ~= (empty and 2 or 1) or NQ.char.zoneSeqIdx ~= R.zoneSeq then fails[#fails + 1] = "zone by zone: on visit " .. tostring(R.zoneSeq) end
+if not (G.ZonePin() or ""):find("zone " .. tostring(R.zoneSeq) .. " of 3") then fails[#fails + 1] = "zone by zone: pinned line " .. tostring(G.ZonePin()) end
+for _, s in ipairs(zs) do if s[26] == 1 then fails[#fails + 1] = "zone by zone: a quest outside the rules"; break end end
+local zq = R.ZoneQuests(state, rules)[pick.z] or {}
+for _, st in ipairs(R.lastRoute or {}) do
+	if st[1] ~= "dungeon" and zq[st[2]] ~= true then fails[#fails + 1] = "zone by zone: quest " .. st[2] .. " not the zone's within the rules"; break end
+end
+local to = R.ZoneGrindTo(state, rules, pick.z, 60)
+if to ~= nil and not (to > state.level) then fails[#fails + 1] = "zone by zone: grind to " .. tostring(to) end
+NQ.ZoneRoute = {}
+R.Plan(state)
+if R.zoneState ~= "noseq" or not (G.ZonePin() or ""):find("no zone route") then fails[#fails + 1] = "zone by zone with no route" end
+NQ.ZoneRoute, NQ.char.zoneSeqIdx = seq0, idx0
 db.questMode, db.includeDungeons, db.prioritizeDungeons, NQ.char.zonePick = saved[1], saved[2], saved[3], saved[4]
-return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | %d zones listed (%.1f s); %s: %d quests within the rules, %d outside, %d stops (%.1f s); level 30: %d stops",
-	#list, listSecs, pick.name, nIn, nOut, #route, planSecs, #r2)
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | %d zones listed (%.1f s); %s: %d quests within the rules, %d outside, %d stops (%.1f s); level 30: %d stops; zone by zone: %d steps",
+	#list, listSecs, pick.name, nIn, nOut, #route, planSecs, #r2, #zs)
 ''')
-print('zone by zone:', _zone)
+print('zone modes:', _zone)
 if not _zone.startswith('ok'): sys.exit(1)

@@ -11,6 +11,7 @@ on:
     paths:
       - 'data/**'
       - '!data/route_*.json'
+      - '!data/zones_*.json'  # the Zone by zone routes (zones.yml): built from the same inputs, never read here
       - '!data/rxp_routes*'   # the RestedXP reference routes: benchmark only, the guides do not use them
       - 'nq_src/Router.lua'
       - 'nq_src/Travel.lua'
@@ -103,7 +104,7 @@ jobs:
             git reset -q --hard
             git fetch -q origin main
             # main moved on to new route inputs: those routes are stale, and that push started a newer run
-            if ! git diff --quiet "$GITHUB_SHA" origin/main -- $INPUTS ':!data/route_*.json'; then
+            if ! git diff --quiet "$GITHUB_SHA" origin/main -- $INPUTS ':!data/route_*.json' ':!data/zones_*.json'; then
               echo "main changed the route inputs since $built; leaving it to the newer run" | tee -a "$GITHUB_STEP_SUMMARY"
               exit 0
             fi

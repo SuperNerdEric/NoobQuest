@@ -510,3 +510,181 @@ function S.Build(opts)
 		grindMinutes = grindS / 60, xp = xpTotal, lnsTried = R.LNS.tried, lnsKept = R.LNS.kept, lnsGain = R.LNS.gain,
 	}
 end
+
+-- ------------------------------------------------------------------ questing mode "Zone by zone": the zone route
+-- The fewest zone visits from level 1 to toLevel for a fresh character of the race (tools/build_zone_routes.py ->
+-- data/zones_<F>_<race>.json -> Data/Zones_<F>_<race>.lua, NQ.ZoneRoute). A visit is the game's Specific zone plan
+-- of that zone's quests within the default settings (Router.lua R.ZonePlan's first part: R.ZoneOrder), its end state
+-- the planner's own forward model (R.Play, R.StateAfter). Beam search: each state takes the `width` zones whose
+-- quests within the rules we may do now give the most XP (passing zones whose plan is empty); the `beam` states with the highest level after as many visits go on
+-- (one per set of zones visited); the first visit count at which one reaches toLevel wins (the soonest of those).
+-- Where no zone has a quest left that can be planned, the character grinds a level (not a visit). Within a visit, a
+-- zone whose next quest within the rules opens within grindGap levels is ground up to it (R.ZoneGrindTo; game too).
+-- opts: faction, race, toLevel, beam, width, iters, seed, grindGap (R.ZONE_GRIND_GAP), log.
+function S.ZoneSearch(opts)
+	local R, T = NQ.Router, NQ.Travel
+	local log = opts.log or function() end
+	NQ.db = {}
+	for k, v in pairs(NQ.defaults) do NQ.db[k] = v end
+	NQ.db.includeDungeons, NQ.db.useCached, NQ.db.debugRoute = false, false, false
+	NQ.char = { skipped = {}, keepInLog = {}, noteDone = {}, knownTaxi = {}, routeIndex = 1 }
+	NQ.faction, NQ.race, NQ.class = opts.faction, opts.race, "WARRIOR"
+	NQ.LoadData(NQ.faction, NQ.race)
+	NQ.Route = {}
+	T.Dirty()
+	R.SeedRandom(opts.seed or 1)
+	NQ.ObjProgress = function() return nil end
+	NQ.Rep = function(f) return NQ.REP_START[f] or 0 end
+	NQ.HaveItem = function() return false end
+	NQ.ItemCount = function() return 0 end
+	R.SHARED_DROPS = false
+	local st0 = S.START[NQ.race]
+	local state = { level = 1, completed = {}, log = {}, logDone = {}, progress = {}, logCount = 0,
+		pos = mapPoint(st0[1], st0[2], st0[3]), hsReady = true, hsReadyAt = 0 }
+	local inn = T.NearestInn(state.pos, 3000)
+	if inn then state.bind = { inn[8], inn[9], inn[10], inn[5], inn[6], inn[7] } end
+	NQ.state = state
+	R.ZONE_ITERS = opts.iters or 8
+	local toLevel, B, K = opts.toLevel or 60, opts.beam or 6, opts.width or 8
+	local gap = opts.grindGap or R.ZONE_GRIND_GAP
+	local xpTo = NQ.W.xpToNext
+	local rules = R.Ladder()[1]
+	local plans = 0
+
+	local function grind(s)   -- one level's grinding: seconds
+		local lv = floor(s.level)
+		local t = (lv + 1 - s.level) * (xpTo[lv] or 0) / R.GrindRate(s.level)
+		s.level = lv + 1
+		return t
+	end
+	local function children(node)
+		local s = node.st
+		NQ.state = s
+		T.SetLevel(s.level)
+		R.planLevel = s.level
+		local cands = {}
+		for z, qs in pairs(R.ZoneQuests(s, rules)) do
+			local zw = NQ.W.zones[z]
+			if zw and zw[6] and zw[6] ~= "" then
+				-- ranked by the XP of its quests within the rules we may do now (by level: R.Window)
+				local only, v = {}, 0
+				for id, fits in pairs(qs) do
+					if fits then
+						only[id] = true
+						local lo = R.Window(NQ.Q[id], rules)
+						if lo and lo <= s.level + 1e-9 then v = v + R.Value(NQ.Q[id], s.level, nil, NQ.db) end
+					end
+				end
+				if v > 0 then cands[#cands + 1] = { z = z, v = v, only = only } end
+			end
+		end
+		table.sort(cands, function(a, b) if a.v ~= b.v then return a.v > b.v end return a.z < b.z end)
+		local out = {}
+		for i = 1, #cands do   -- (until `width` zones give a visit)
+			if #out >= K then break end
+			local c = cands[i]
+			NQ.state = s
+			T.SetLevel(s.level)
+			-- a visit: the zone's plan, again from where it ends while more of its quests can be planned (a plan stops
+			-- where the next quest needs a level it does not reach; in game the re-plans carry on there the same way)
+			-- With grindGap, a visit whose zone has quests within the rules left that open within grindGap levels
+			-- grinds there up to the first of them and carries on (R.ZoneGrindTo: the same in game)
+			local s2, secs, nq, only, gs = s, 0, 0, c.only, 0
+			for _ = 1, 40 do
+				NQ.state = s2
+				T.SetLevel(s2.level)
+				R.planLevel = s2.level
+				local r = R.ZoneOrder(s2, rules, R.ZoneSet(c.z), only)
+				plans = plans + 1
+				if #r == 0 then
+					local to = nq > 0 and R.ZoneGrindTo(s2, rules, c.z, gap)
+					if not to then break end
+					local s3 = {}
+					for k, v in pairs(s2) do s3[k] = v end
+					local t = 0
+					while s3.level < to - 1e-9 do
+						local lv = floor(s3.level)
+						local up = min(to, lv + 1)
+						t = t + (up - s3.level) * (xpTo[lv] or 0) / R.GrindRate(s3.level)
+						s3.level = up
+					end
+					s2, secs, gs = s3, secs + t, gs + t
+					NQ.state = s2
+					T.SetLevel(s2.level)
+					R.planLevel = s2.level
+					only = {}
+					for id, fits in pairs((R.ZoneQuests(s2, rules))[c.z] or {}) do if fits then only[id] = true end end
+					r = R.ZoneOrder(s2, rules, R.ZoneSet(c.z), only)
+					plans = plans + 1
+					if #r == 0 then break end
+				end
+				local curve = R.Play(r, s2, nil)
+				secs = secs + (curve[#curve] and curve[#curve][1] or 0)
+				nq = nq + R.QuestCount(r)
+				s2 = R.StateAfter(s2, r, curve)
+				s2.progress = {}
+				if s2.level >= toLevel then break end
+				only = {}
+				for id, fits in pairs((R.ZoneQuests(s2, rules))[c.z] or {}) do if fits then only[id] = true end end
+				if not next(only) then break end
+			end
+			if nq > 0 then
+				local path = {}
+				for j, v in ipairs(node.path) do path[j] = v end
+				path[#path + 1] = { zone = c.z, name = NQ.W.zones[c.z][6], from = floor(s.level * 100) / 100,
+					to = floor(min(s2.level, toLevel) * 100) / 100, quests = nq, minutes = floor(secs / 60 + 0.5), grindMinutes = floor(gs / 60 + 0.5) }
+				out[#out + 1] = { st = s2, clock = node.clock + secs, path = path, grind = node.grind + gs }
+			end
+		end
+		return out
+	end
+
+	local beam = { { st = state, clock = 0, path = {}, grind = 0 } }
+	local won
+	for depth = 1, opts.maxVisits or 100 do
+		local nxt = {}
+		for _, node in ipairs(beam) do
+			local kids = children(node)
+			-- nothing can be planned: grind a level and try again (not a visit)
+			while #kids == 0 and node.st.level < toLevel do
+				if opts.debugGrind then
+					local ids = {}
+					for id in pairs(node.st.log) do ids[#ids + 1] = id .. (node.st.logDone[id] and "d" or "") end
+					log(string.format("grind at %.2f: log %d [%s]", node.st.level, node.st.logCount or -1, table.concat(ids, " ")))
+				end
+				local t = grind(node.st)
+				node.clock, node.grind = node.clock + t, node.grind + t
+				kids = children(node)
+			end
+			for _, k in ipairs(kids) do nxt[#nxt + 1] = k end
+		end
+		if #nxt == 0 then break end
+		local done
+		for _, k in ipairs(nxt) do
+			if k.st.level >= toLevel - 1e-9 and (not done or k.clock < done.clock) then done = k end
+		end
+		if done then won = done; break end
+		table.sort(nxt, function(a, b)
+			if math.abs(a.st.level - b.st.level) > 1e-6 then return a.st.level > b.st.level end
+			return a.clock < b.clock
+		end)
+		beam = {}
+		local seen = {}
+		for _, k in ipairs(nxt) do
+			local zs = {}
+			for _, v in ipairs(k.path) do zs[#zs + 1] = v.zone end
+			table.sort(zs)
+			local key = table.concat(zs, ",")
+			if not seen[key] then
+				seen[key] = true
+				beam[#beam + 1] = k
+				if #beam >= B then break end
+			end
+		end
+		local top = beam[1]
+		log(string.format("%d visits: level %.2f after %.1f h (%d plans)", depth, top.st.level, top.clock / 3600, plans))
+	end
+	won = won or beam[1]   -- (toLevel not reached: the highest state)
+	return won.path, { nvisits = #won.path, hours = won.clock / 3600, level = won.st.level, grindHours = won.grind / 3600,
+		plans = plans }
+end

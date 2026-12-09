@@ -1,0 +1,130 @@
+# Zone routes (data/zones_<F>_<race>.json, questing mode "Zone by zone"): for each race the fewest zone visits from 1
+# to 60 (tools/build_zone_routes.py: nq_src/Simulate.lua S.ZoneSearch). Built here, never on the dev machine. One
+# runner per race and grind gap (how many levels a visit may grind in its zone up to its next quest): the default gap
+# (1) is committed to main; the others are uploaded and shown in the run summary, to compare.
+# Starts on its own when a push to main changes what the zone plan uses; a newer push cancels an older run.
+# By hand: gh workflow run zones.yml        (on main: commits; on another ref: builds and uploads only)
+# Then locally: git pull --ff-only && python tools/build_nq.py
+name: Zone routes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - '!data/route_*.json'
+      - '!data/zones_*.json'
+      - '!data/rxp_routes*'
+      - 'nq_src/Router.lua'
+      - 'nq_src/Travel.lua'
+      - 'nq_src/Data.lua'
+      - 'nq_src/Core.lua'
+      - 'nq_src/Simulate.lua'
+      - 'tools/build_routes.py'
+      - 'tools/build_zone_routes.py'
+      - 'tools/build_nq.py'
+      - 'tools/qdb.py'
+      - '.github/workflows/zones.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: zones-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  INPUTS: >-
+    data nq_src/Router.lua nq_src/Travel.lua nq_src/Data.lua nq_src/Core.lua nq_src/Simulate.lua
+    tools/build_routes.py tools/build_zone_routes.py tools/build_nq.py tools/qdb.py
+  GAP: 1   # the grind gap committed to main (Router.lua R.ZONE_GRIND_GAP: the game grinds the same way)
+
+jobs:
+  build:
+    name: ${{ matrix.race }} gap ${{ matrix.gap }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        race: [Orc, Troll, Undead, Tauren, SkyborneH, Human, Dwarf, Gnome, NightElf, SkyborneA]
+        gap: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install 'lupa>=2.0'
+      - name: Build addon data
+        run: python -I tools/build_nq.py > build.log 2>&1 || { tail -50 build.log; exit 1; }
+      - name: Search the zone route
+        run: |
+          suffix=""; [ "${{ matrix.gap }}" = "$GAP" ] || suffix="_g${{ matrix.gap }}"
+          python -I tools/build_zone_routes.py --jobs 1 --only ${{ matrix.race }} --gap ${{ matrix.gap }} --suffix "$suffix" | grep -v "visits: level"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zones-${{ matrix.race }}-g${{ matrix.gap }}
+          path: data/zones_*_${{ matrix.race }}*.json
+          if-no-files-found: error
+          retention-days: 14
+
+  commit:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install 'lupa>=2.0'
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'zones-*', path: built, merge-multiple: true }
+      - name: Summary
+        run: |
+          python -I - <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, glob
+          rows = {}
+          for p in sorted(glob.glob('built/zones_*.json')):
+              z = json.load(open(p))
+              rows.setdefault(z['race'], {})[z.get('grindGap')] = z
+          gaps = sorted({g for r in rows.values() for g in r})
+          print('| race | ' + ' | '.join(f'gap {g:g}: visits / hours / grinding / level' for g in gaps) + ' |')
+          print('|---|' + '---|' * len(gaps))
+          for race, r in rows.items():
+              cells = []
+              for g in gaps:
+                  z = r.get(g)
+                  cells.append(f"{z['nvisits']} / {z['hours']:.0f} h / {z['grindHours']:.0f} h / {z['level']:.1f}" if z else '-')
+              print(f'| {race} | ' + ' | '.join(cells) + ' |')
+          for race, r in rows.items():
+              z = r.get(1.0) or r.get(1)
+              if not z: continue
+              print(f"\n**{race}** (gap 1): " + ' > '.join(f"{v['name']} {v['from']:.0f}-{v['to']:.0f}" for v in z['visits']))
+          EOF
+      - name: Commit to main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          n=$(ls built/zones_[HA]_*.json 2>/dev/null | grep -v '_g[0-9]' | wc -l)
+          [ "$n" = 10 ] || { echo "::error::expected 10 zone routes at gap $GAP, got $n"; exit 1; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          built=${GITHUB_SHA::7}
+          for i in 1 2 3 4 5; do
+            git reset -q --hard
+            git fetch -q origin main
+            if ! git diff --quiet "$GITHUB_SHA" origin/main -- $INPUTS ':!data/route_*.json' ':!data/zones_*.json'; then
+              echo "main changed the zone route inputs since $built; leaving it to the newer run" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git checkout -q --detach origin/main
+            for f in built/zones_*.json; do case "$f" in *_g[0-9]*) ;; *) cp "$f" data/ ;; esac; done
+            git add data/zones_*.json
+            if git diff --cached --quiet; then echo "zone routes unchanged" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            git commit -q -m "Zone routes rebuilt for $built" -m "Built by the Zone routes workflow, run $GITHUB_RUN_ID."
+            if git push -q origin HEAD:main; then
+              echo "committed $(git rev-parse --short HEAD) to main" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+            fi
+          done
+          echo "::error::could not push to main"; exit 1
