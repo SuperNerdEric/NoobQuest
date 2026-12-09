@@ -205,7 +205,15 @@ def quest_rows(fac):
     T = json.load(open(os.path.join(ROOT, 'data', f'questdb_{fac}.json')))
     # factions some quest needs a standing with: their turn-in gains go in [36] so the guide simulation earns them
     gating = {r[k][0] for r in (q.get('reputation') for q in T.values()) if r for k in ('min', 'max') if r[k]}
-    rows = []
+    rows, drops = [], {}
+    # npc id -> the spots other quests hunt it at (kill / drop objectives): a start item's drop is farmed there, so
+    # its kills double up with that quest's (nq_src/Router.lua sharedWork)
+    hunts = {}
+    for q in T.values():
+        for o in q['objectives']:
+            if o['kind'] in ('kill', 'item') and o.get('mobs') and o.get('locations'):
+                for m in o['mobs']:
+                    hunts.setdefault(m.get('id'), []).append(o['locations'][0])
     for qid, q in T.items():
         fl = q['flags']
         did = q.get('dungeon') if str(q.get('dungeon')) in DUNGEONS else None
@@ -215,6 +223,8 @@ def quest_rows(fac):
         s = ent if did and q.get('startInDungeon') else next((pt(sp) for g in q['start'] for sp in (g.get('spawns') or [])), None)
         e = ent if did and q.get('endInDungeon') else next((pt(sp) for g in q['end'] for sp in (g.get('spawns') or [])), None)
         sitem = next((g for g in q['start'] if g.get('kind') == 'item'), None) if fl.get('itemStarted') else None
+        sdrop = start_drop(sitem, e, hunts) if sitem and not s else None
+        if sdrop: s = sdrop[0]   # started by an item a monster drops: the start is where it drops (looted there)
         if sitem and not s: s = e   # started by using an item from the bags: no giver to walk to (placeholder point)
         if not s or not e: continue
         # one point per objective: {uiMap, x, y, cont, wx, wy, workSeconds, buyItemID, buyCount, vendorName, itemName,
@@ -313,9 +323,10 @@ def quest_rows(fac):
             if srcs: rep = [repo['faction'], repo['target'], srcs]
         # reputation needed to pick the quest up: {minFaction, minStanding, maxFaction, maxStanding} (0 = none)
         rr = q.get('reputation') or {}
+        if sdrop: drops[int(qid)] = sdrop[1]
         repreq = [(rr.get('min') or [0, 0])[0], (rr.get('min') or [0, 0])[1], (rr.get('max') or [0, 0])[0], (rr.get('max') or [0, 0])[1]] if rr else 0
         rows.append((int(qid), [q['name'], q['questLevel'] or 0, q['requiredLevel'] or 1, q['requiredMaxLevel'] or 0, q['xp']['base'] or 0,
-                                (q['fightLevels'] or [-1, 0])[0], (q['fightLevels'] or [-1, 0])[1], flags, race_mask(q['races']),
+                                *fight_levels(q, sdrop), flags, race_mask(q['races']),
                                 class_mask(q['classes']), [int(x) for x in q['prereqAll']], [int(x) for x in q['prereqAny']],
                                 [int(x) for x in q['exclusiveTo']], s, objs, e, round(q['minutes'] * 60), kills, guards, buy, patrol,
                                 # 23: its dungeon; 0 for a quest of several dungeons (41: it rides along with one of
@@ -338,7 +349,50 @@ def quest_rows(fac):
         r.append(list(q.get('targetMobs') or []) or 0)               # 40: npc ids its kill/drop objectives count
         alts = [d for d in q.get('dungeons') or [] if str(d) in DUNGEONS]
         r.append(alts if q.get('dungeons') and alts else 0)            # 41: its dungeons, when several (Router.lua R.Riders)
+        r.append(drops.get(qid) or 0)   # 42: started by a monster's drop {farmSeconds, kills, mobLevel, mobNames} (Router.lua questStops)
     return out
+
+
+# a quest-starting item no hand reading gives a rate for: the objectives' default (tools/build_questdb.py)
+START_DROP_RATE = 35.0
+# how much farther from the turn-in a spot another quest hunts the droppers at may be than their nearest spawn
+SHARED_DROP_YD = 400
+
+
+def start_drop(sitem, e, hunts):
+    """(start point, [farmSeconds, kills, mobLevel, "Mob;Mob"]) for an item that starts a quest and drops from normal
+    monsters out in the world (The Collector's Gold Pickup Schedule from Riverpaw gnolls), or None. The spot: where
+    another quest hunts a dropper (hunts: npc id -> objective spots), so the farm doubles up with its kills; else the
+    dropper's spawn. Of those, the one nearest the turn-in (spawns in other zones are never visited). Farmed like an
+    item objective: 100 / rate kills at half a minute each."""
+    def nearest(shared):
+        best, bd = None, None
+        for m in sitem.get('dropsFrom') or []:
+            if m.get('rank') != 'normal' or not m.get('maxLevel'): continue
+            for sp in (hunts.get(m.get('npc')) or []) if shared else (m.get('spawns') or []):
+                p = pt(sp)
+                if not p or p[0] == 0 or p[3] < 0: continue
+                d = math.hypot(p[4] - e[4], p[5] - e[5]) if e and e[3] == p[3] else 1e9
+                if bd is None or d < bd: best, bd = (p, m), d
+        return best, bd
+    own, od = nearest(False)
+    if not own: return None
+    sh, sd = nearest(True)
+    # a shared spot unless it is much farther out than the droppers' own nearest spawn (yards)
+    p, m = sh if sh and sd <= od + SHARED_DROP_YD else own
+    kills = math.ceil(100 / START_DROP_RATE)
+    lv = round(((m.get('minLevel') or m['maxLevel']) + m['maxLevel']) / 2)
+    names = ';'.join(sorted({x['name'] for x in sitem['dropsFrom'] if x.get('rank') == 'normal' and x.get('name')})[:6])
+    return p, [kills * 30, kills, lv, names]
+
+
+def fight_levels(q, sdrop):
+    """[6]/[7] the monsters' levels: the objectives', and the ones a start item drops from (looted before accepting)"""
+    lo, hi = q['fightLevels'] or [-1, 0]
+    if sdrop:
+        lv = sdrop[1][2]
+        lo, hi = (lv if lo < 0 else min(lo, lv)), max(hi, lv)
+    return lo, hi
 
 
 def chain_links(rows, crumbs=None):
@@ -773,7 +827,7 @@ def write_walks():
 
 
 def write_zone_routes():
-    """data/zones_<F>_<race>.json (questing mode "Zone by zone": the fewest zone visits from 1 to 60, built by
+    """data/zones_<F>_<race>.json (questing mode "Zone by zone": the zone visits that reach 60 soonest, built by
     tools/build_zone_routes.py with the addon's own zone plan) -> Data/Zones_<F>_<race>.lua: {uiMap, level in,
     level out, quests, minutes} per visit"""
     n = 0

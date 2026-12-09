@@ -506,8 +506,15 @@ def giver(lst):
         for i in ids or []:
             if ki == 2:
                 it = qdb.I.get(str(i)) or {}
-                out.append({'kind': 'item', 'id': i, 'name': it.get('name'),
-                            'dropsFrom': [{'npc': d, 'name': (qdb.N.get(str(d)) or {}).get('name')} for d in (it.get('npcDrops') or [])[:10]]})
+                drops = []
+                for d in (it.get('npcDrops') or [])[:10]:
+                    n = qdb.N.get(str(d)) or {}
+                    sp = spawns(n) if n else []
+                    drops.append({'npc': d, 'name': n.get('name'), 'minLevel': n.get('minLevel'), 'maxLevel': n.get('maxLevel'),
+                                  'rank': qdb.RANK.get(n.get('rank') or 0),
+                                  # where it lives: the router walks there to loot the item (nq_src/Router.lua questStops)
+                                  'spawns': [point(z, x, y) for z, x, y in sp[:20]]})
+                out.append({'kind': 'item', 'id': i, 'name': it.get('name'), 'dropsFrom': drops})
                 continue
             src = qdb.N if ki == 0 else qdb.O
             e = src.get(str(i))
