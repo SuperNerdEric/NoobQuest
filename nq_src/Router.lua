@@ -3942,7 +3942,8 @@ end
 -- every zone's quests for this character: {[zone] = {[questID] = fits}}: not done or skipped, usable, no dungeon's,
 -- its reputation within reach (the standing to pick it up, a safe way to the standing it asks for), its own stops
 -- under R.ZONE_MAX_WORK (a rare spawn or a drop that takes days: the planner never places it either), and doable once
--- the zone's other quests are (its prerequisites done, or quests of the zone). fits: the player's rules allow it now
+-- the zone's other quests are (its prerequisites done, or quests of the zone). Only quests the game gives at our level
+-- now (or in the log): one whose required level is still above us joins when we reach it (the cache keys the level). fits: the player's rules allow it now
 -- or at a later level (its window is not below us) and its reputation grind is within "Longest reputation grind".
 -- Cached per state.
 R.ZONE_MAX_WORK = 3 * 3600
@@ -3968,8 +3969,10 @@ function R.ZoneQuests(state, rules)
 			if homes[1] then
 				local inLog = state.log[id]
 				local rr = q[F.REPREQ]
-				local ok = true
-				if not inLog and rr and rr ~= 0 then
+				-- the game gives it at our level (not yet in the log): its required level reached, its max level not passed
+				local Lv = floor(state.level)
+				local ok = inLog and true or ((q[F.RL] or 1) <= Lv and not ((q[F.RMAX] or 0) > 0 and q[F.RMAX] < Lv))
+				if ok and not inLog and rr and rr ~= 0 then
 					if rr[1] > 0 and NQ.Rep(rr[1]) < rr[2] then ok = false end
 					if rr[3] > 0 and NQ.Rep(rr[3]) >= rr[4] then ok = false end
 				end
