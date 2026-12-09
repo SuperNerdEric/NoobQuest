@@ -27,7 +27,13 @@ for m in re.finditer(r'\[(\d+)\]\s*=\s*(\d+)', open(os.path.join(SUP, 'FactionTe
 
 
 # Forever-new NPCs with no faction template that are not monsters: the goblin towns' guards, and capital townsfolk
-NEUTRAL_TOWNSFOLK = {'Booty Bay Enforcer', 'Everlook Enforcer', 'Gadgetzan Enforcer', 'Ratchet Enforcer'}
+NEUTRAL_TOWNSFOLK = {'Booty Bay Enforcer', 'Everlook Enforcer', 'Gadgetzan Enforcer', 'Ratchet Enforcer',
+                     'Tavern Regular'}   # (the Wetlands inn's patrons, level 50)
+# ... and mounts on show at a stable or vendor (Brill's Skeletal Warhorses, Goldshire's Swift Steeds, Mulgore's Great
+# White Kodo): level 1-2 (no level: a riding mount by name) and a mount's name. Real monsters with such names are
+# higher level
+MOUNT_ON_SHOW = re.compile(r'\b(Steed|Warhorse|Kodo|Mare|Pinto|Horse|Ram|Mechanostrider|Raptor|Stallion|Frostsaber|'
+                           r'Nightsaber|Charger|Wolf)\b')
 CAPITALS = {'Ironforge': 'A', 'Stormwind City': 'A', 'Darnassus': 'A', 'Orgrimmar': 'H', 'Thunder Bluff': 'H', 'Undercity': 'H'}
 
 
@@ -38,6 +44,8 @@ def hostile_to(npc, fac):
     if ft is None:                         # Forever-new NPCs without template: hostile unless marked friendly
         if npc.get('questStarts') or npc.get('questEnds'): return False   # or they give / take quests (Korsa, Graal)
         if npc.get('name') in NEUTRAL_TOWNSFOLK: return False
+        nm, lv = npc.get('name') or '', npc.get('maxLevel')
+        if MOUNT_ON_SHOW.search(nm) and ((lv and lv <= 2) or (not lv and ('Riding' in nm or 'Warhorse' in nm))): return False
         sp = spawns(npc)                   # townsfolk of a capital (Boborus Overvolt in Ironforge): its own side's
         if sp and all(CAPITALS.get(qdb.zname(z)) == fac for z, _, _ in sp): return False
         # spawns in capitals of both sides: ambient or event, never a monster of the wild (town Cat 165189 at levels
