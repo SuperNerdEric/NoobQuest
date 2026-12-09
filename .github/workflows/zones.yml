@@ -95,8 +95,8 @@ jobs:
               z = json.load(open(p))
               rows.setdefault(z['race'], {})[z.get('grindGap')] = z
           gaps = sorted({g for r in rows.values() for g in r})
-          print(f"settings: {next(iter(next(iter(rows.values())).values())).get('db') or 'defaults'}
-")
+          print(f"settings: {next(iter(next(iter(rows.values())).values())).get('db') or 'defaults'}")
+          print()
           print('| race | ' + ' | '.join(f'gap {g:g}: visits / hours / grinding / level' for g in gaps) + ' |')
           print('|---|' + '---|' * len(gaps))
           for race, r in rows.items():
