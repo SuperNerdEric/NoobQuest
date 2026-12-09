@@ -12,13 +12,13 @@ end
 NQ.defaults = {
 	above = 0,          -- -3..3: monsters we fight may be at most this many levels above us (negative: below us)
 	below = 8,          -- ... and at least our level minus this
-	guard = 30,         -- hostile monsters within this many yards of an objective count as fights (elite packs too)
+	guard = 30,         -- hostile monsters within this many yards of an objective count as fights (their levels; elites never make a quest elite)
 	preferLo = 2,       -- preferred band: monsters this many levels below us ...
 	preferHi = 3,       -- ... to this many
 	avoidDanger = 2,    -- 0-3: extra time for quests whose walk is blocked by monsters above our monster levels or near-level elites
 	autoQuests = true,  -- accept planned quests and turn in completed ones at the NPC (hold Ctrl to pause)
 	autoEscort = false, -- also auto-accept escort quests (off: they start at once - accept when your party is ready)
-	includeElite = false, -- route elite/group quests too (elite targets, elite packs or bosses at objectives)
+	includeElite = false, -- route Blizzard's elite quests too (data/elite_quests.json)
 	includeDungeons = false, -- route dungeon quests: one run per dungeon does all its quests (run time x1.5, group XP)
 	prioritizeSpecific = false,
 	dungeonNow = false,         -- ... and the plan is only those dungeons' quests, right now (Router.lua R.PlanNow) -- ... and the dungeons checked in its list (NoobQuestCharDB.mustDungeons) are a must

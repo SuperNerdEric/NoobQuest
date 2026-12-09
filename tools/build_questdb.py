@@ -512,6 +512,10 @@ EVENT_RE = re.compile(r'Flickering Flames|Needs Your Help|Honoring a Hero|Festiv
 
 # PvP: never routed. Which quests are PvP was read by hand from every quest's Wowhead page (notes/pvp_quests/README.md)
 PVP = {k for k in json.load(open(os.path.join(ROOT, 'data', 'pvp_quests.json'), encoding='utf-8')) if not k.startswith('_')}
+# Blizzard's elite quests (Wowhead 'Type: Elite', hand-read: data/elite_quests.json) less the hand downgrades: the only
+# elite quests. No monster, escort ambush or pack at the giver ever makes a quest elite
+_EL = json.load(open(os.path.join(ROOT, 'data', 'elite_quests.json'), encoding='utf-8'))
+ELITE = {k for k in _EL if not k.startswith('_') and k != 'downgrades'} - set(_EL.get('downgrades') or {})
 
 
 def giver(lst):
@@ -1068,14 +1072,12 @@ def build(fac):
         oc = outer_cave_hostiles(pts + extra, fac, targets)
         if oc:
             guards = merge_hostiles(guards, oc)
-        escort_elites = False
         if ESCORT_RE.search(txt) and not fight:
             # escorts: you fight the local mobs that ambush; use the normal hostiles around the start and end points
             sp = [(s0['areaId'], s0['x'], s0['y']) for st in starters for s0 in (st.get('spawns') or [])[:3]]
             for o in objs:
                 sp += [(l['areaId'], l['x'], l['y']) for l in o.get('locations', [])[:3]]
             allarea = near_hostiles(sp, fac, targets, 120)
-            if sum(1 for h in allarea if h['rank'] in ('elite', 'rare-elite', 'boss')) >= 2: escort_elites = True
             area = [h for h in allarea if h['rank'] == 'normal' and h['maxLevel']]
             if area:
                 area.sort(key=lambda h: h['maxLevel'])
@@ -1097,12 +1099,6 @@ def build(fac):
             for o in objs:
                 if o['kind'] == 'item' and not o.get('locations') and o.get('id') != q.get('sourceItemId'):
                     o['locations'] = [dict(sobj[0], count=1)]; o['fromStartObject'] = True
-        # aggressive elite packs at the quest giver / turn-in (e.g. Jademir Oracles around Dream Bough): 2+ common elites
-        # within 25 yd make the quest an elite/group quest like a pack at the objective
-        gpts = [(s0['areaId'], s0['x'], s0['y']) for g in starters + enders for s0 in (g.get('spawns') or [])[:2]]
-        # only common elites (5+ spawns) count: unique named NPCs and summoned bosses are not standing guard there
-        gh = [h for h in near_hostiles(gpts, fac, targets, 25) if h['rank'] == 'elite' and (h.get('spawnCount') or 0) >= 5]
-        giver_elites = len(gh) >= 2
         flags = {
             'repeatable': bool((q.get('specialFlags') or 0) & 1),
             'dungeon': qdb.is_dungeon_quest(q),
@@ -1119,7 +1115,7 @@ def build(fac):
                                  any(o['kind'] == 'reputation' and not o.get('sources') for o in objs) or
                                  not objs and (not txt.strip() or (bool(re.search(r'\b(use|kill|slay|destroy|collect|gather|obtain|recover|retrieve|defeat|fill|'
                                                                  r'find (?!out)|search|\d+)\b', txt, re.I)) and not finds_turnin_npc(txt, enders))),
-            'eliteTarget': any(m.get('rank') in ('elite', 'rare-elite', 'boss') for m in fight) or escort_elites or giver_elites,
+            'eliteTarget': str(qid) in ELITE,   # Blizzard's tag only (data/elite_quests.json)
             'classQuest': bool(q.get('requiredClasses')),
             # gathering professions: a herb (7/9) or ore/stone (7/7) objective that only comes from nodes, not from monsters
             # or shops, needs Herbalism / Mining

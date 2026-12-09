@@ -1194,7 +1194,7 @@ local SECTIONS = {
 		{ "guard", "Objective radius", "Hostile monsters this close to an objective count as fights; 2+ elites this close make it an elite quest.", 0, 100, 5, function(v) return v .. " yd" end },
 	} },
 	{ "Elite and Dungeon Quests", {
-		{ "includeElite", "Elite and group quests", "Elite targets, elite packs or bosses near the objectives." },
+		{ "includeElite", "Elite quests", "Quests Blizzard marks Elite." },
 		{ "includeDungeons", "Allow dungeon quests", "One run does all of a dungeon's quests. /reload to load the guide route." },
 		{ "prioritizeDungeons", "Prioritize dungeon quests", "Gather most of a dungeon's quests and chains before its run." },
 		{ "prioritizeSpecific", "Prioritize specific dungeons", "Route only the dungeons you check, with all their quests.",

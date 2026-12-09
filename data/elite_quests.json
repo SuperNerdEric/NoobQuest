@@ -1,0 +1,1649 @@
+{
+ "_readme": "Quests Blizzard marks elite: 'Type: Elite' in the Quick facts of each quest's Wowhead Forever page, read by hand (notes/elite_quests/README.md). tools/build_questdb.py sets the eliteTarget flag from this table only (no monster or guard heuristic ever makes a quest elite); downgrades: Blizzard-elite quests judged safe to treat as normal, each with its reason",
+ "downgrades": {},
+ "19": {
+  "name": "Tharil'zun",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "55": {
+  "name": "Morbent Fel",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "99": {
+  "name": "Arugal's Folly",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "105": {
+  "name": "Alas, Andorhal",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "115": {
+  "name": "Shadow Magic",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "169": {
+  "name": "WANTED: Gath'Ilzogg",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "176": {
+  "name": "WANTED: \"Hogger\"",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "193": {
+  "name": "Panther Mastery",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "197": {
+  "name": "Raptor Mastery",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "202": {
+  "name": "Colonel Kurzen",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "206": {
+  "name": "Mai'Zoth",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "208": {
+  "name": "Big Game Hunter",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "211": {
+  "name": "Alas, Andorhal",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "228": {
+  "name": "Mor'Ladim",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "248": {
+  "name": "Looking Further",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "249": {
+  "name": "Morganth",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "253": {
+  "name": "Bride of the Embalmer",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "255": {
+  "name": "Mercenaries",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "256": {
+  "name": "WANTED: Chok'sul",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "271": {
+  "name": "Vyrin's Revenge",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "278": {
+  "name": "A Dark Threat Looms",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "303": {
+  "name": "The Dark Iron War",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "304": {
+  "name": "A Grim Task",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "314": {
+  "name": "Protecting the Herd",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "442": {
+  "name": "Assault on Fenris Isle",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "450": {
+  "name": "A Recipe For Death",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "452": {
+  "name": "Pyrewood Ambush",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "474": {
+  "name": "Defeat Nek'rosh",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "504": {
+  "name": "Crushridge Warmongers",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "517": {
+  "name": "Elixir of Agony",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "518": {
+  "name": "The Crown of Will",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "519": {
+  "name": "The Crown of Will",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "520": {
+  "name": "The Crown of Will",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "531": {
+  "name": "Vyrin's Revenge",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "540": {
+  "name": "Preserving Knowledge",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "541": {
+  "name": "Battle of Hillsbrad",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "543": {
+  "name": "The Perenolde Tiara",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "547": {
+  "name": "Humbert's Sword",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "591": {
+  "name": "The Mind's Eye",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "611": {
+  "name": "The Curse of the Tides",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "613": {
+  "name": "Cracking Maury's Foot",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "628": {
+  "name": "Excelsior",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "629": {
+  "name": "The Vile Reef",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "630": {
+  "name": "Message in a Bottle",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "631": {
+  "name": "The Thandol Span",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "639": {
+  "name": "Sigil of Strom",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "640": {
+  "name": "The Broken Sigil",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "643": {
+  "name": "Sigil of Arathor",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "644": {
+  "name": "Sigil of Trollbane",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "645": {
+  "name": "Trol'kalar",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "646": {
+  "name": "Trol'kalar",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "652": {
+  "name": "Breaking the Keystone",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "656": {
+  "name": "Summoning the Princess",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "673": {
+  "name": "Foul Magics",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "679": {
+  "name": "Call to Arms",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "680": {
+  "name": "The Real Threat",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "682": {
+  "name": "Stromgarde Badges",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "684": {
+  "name": "WANTED: Marez Cowl",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "685": {
+  "name": "WANTED: Otto and Falconcrest",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "694": {
+  "name": "Trelane's Defenses",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "695": {
+  "name": "An Apprentice's Enchantment",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "696": {
+  "name": "Attack on the Tower",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "697": {
+  "name": "Malin's Request",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "705": {
+  "name": "Pearl Diving",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "706": {
+  "name": "Fiery Blaze Enchantments",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "717": {
+  "name": "Tremors of the Earth",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "735": {
+  "name": "The Star, the Hand and the Heart",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "736": {
+  "name": "The Star, the Hand and the Heart",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "762": {
+  "name": "An Ambassador of Evil",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "793": {
+  "name": "Broken Alliances",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "969": {
+  "name": "Luck Be With You",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1051": {
+  "name": "Vorrel's Revenge",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1089": {
+  "name": "The Den",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1090": {
+  "name": "Gerenzo's Orders",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1100": {
+  "name": "Lonebrow's Journal",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1107": {
+  "name": "Encrusted Tail Fins",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1151": {
+  "name": "Test of Strength",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1166": {
+  "name": "Overlord Mok'Morokk's Concern",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1172": {
+  "name": "The Brood of Onyxia",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1173": {
+  "name": "Challenge Overlord Mok'Morokk",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1383": {
+  "name": "Nothing But The Truth",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1424": {
+  "name": "Pool of Tears",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1448": {
+  "name": "In Search of The Temple",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1488": {
+  "name": "The Corrupter",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1655": {
+  "name": "Bailor's Ore Shipment",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1701": {
+  "name": "Fire Hardened Mail",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1713": {
+  "name": "The Summoning",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "1955": {
+  "name": "The Exorcism",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2078": {
+  "name": "Gyromast's Revenge",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2203": {
+  "name": "Badlands Reagent Run II",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2359": {
+  "name": "Klaven's Tower",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2478": {
+  "name": "Mission: Possible But Not Probable",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2499": {
+  "name": "Oakenscowl",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2501": {
+  "name": "Badlands Reagent Run II",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2721": {
+  "name": "Kirith",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2935": {
+  "name": "Consult Master Gadrin",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2937": {
+  "name": "Summoning Shadra",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2944": {
+  "name": "The Super Snapper FX",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2946": {
+  "name": "Seeing What Happens",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2954": {
+  "name": "The Stone Watcher",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2966": {
+  "name": "Seeing What Happens",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2967": {
+  "name": "Return to Thunder Bluff",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2977": {
+  "name": "Return to Ironforge",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2993": {
+  "name": "Return to the Hinterlands",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "2994": {
+  "name": "Saving Sharpbeak",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3062": {
+  "name": "Dark Heart",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3127": {
+  "name": "Mountain Giant Muisek",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3181": {
+  "name": "The Horn of the Beast",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3182": {
+  "name": "Proof of Deed",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3201": {
+  "name": "At Last!",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3372": {
+  "name": "Release Them",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3385": {
+  "name": "The Undermarket",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3452": {
+  "name": "The Flame's Casing",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3463": {
+  "name": "Set Them Ablaze!",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3510": {
+  "name": "The Name of the Beast",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3514": {
+  "name": "Horde Presence",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3566": {
+  "name": "Rise, Obsidion!",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3602": {
+  "name": "Azsharite",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3627": {
+  "name": "Uniting the Shattered Amulet",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3628": {
+  "name": "You Are Rakh'likh, Demon",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "3962": {
+  "name": "It's Dangerous to Go Alone",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "4023": {
+  "name": "A Taste of Flame",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "4182": {
+  "name": "Dragonkin Menace",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "4787": {
+  "name": "The Ancient Egg",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "4961": {
+  "name": "Cleansing of the Orb of Orahil",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5054": {
+  "name": "Ursius of the Shardtooth",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5055": {
+  "name": "Brumeran of the Chillwind",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5056": {
+  "name": "Shy-Rotam",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5063": {
+  "name": "Cap of the Scarlet Savant",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5065": {
+  "name": "The Lost Tablets of Mosh'aru",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5067": {
+  "name": "Leggings of Arcana",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5068": {
+  "name": "Breastplate of Bloodthirst",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5088": {
+  "name": "Arikara",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5098": {
+  "name": "All Along the Watchtowers",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5121": {
+  "name": "High Chief Winterfall",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5124": {
+  "name": "Fiery Plate Gauntlets",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5151": {
+  "name": "Hypercapacitor Gizmo",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5153": {
+  "name": "A Strange Historian",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5156": {
+  "name": "Verifying the Corruption",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5162": {
+  "name": "Wrath of the Blue Flight",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5164": {
+  "name": "Catalogue of the Wayward",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5166": {
+  "name": "Breastplate of the Chromatic Flight",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5167": {
+  "name": "Legplates of the Chromatic Defier",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5168": {
+  "name": "Heroes of Darrowshire",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5247": {
+  "name": "Fragments of the Past",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5264": {
+  "name": "Lord Maxwell Tyrosus",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5265": {
+  "name": "The Argent Hold",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5461": {
+  "name": "The Human, Ras Frostwhisper",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5462": {
+  "name": "The Dying, Ras Frostwhisper",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5464": {
+  "name": "Menethil's Gift",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5465": {
+  "name": "Soulbound Keepsake",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5803": {
+  "name": "Araj's Scarab",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5804": {
+  "name": "Araj's Scarab",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5862": {
+  "name": "Scarlet Subterfuge",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5944": {
+  "name": "In Dreams",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "5981": {
+  "name": "Rampaging Giants",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6025": {
+  "name": "Unfinished Business",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6041": {
+  "name": "When Smokey Sings, I Get Violent",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6135": {
+  "name": "Duskwing, Oh How I Hate Thee...",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6136": {
+  "name": "The Corpulent One",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6145": {
+  "name": "The Crimson Courier",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6146": {
+  "name": "Nathanos' Ruse",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6147": {
+  "name": "Return to Nathanos",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6148": {
+  "name": "The Scarlet Oracle, Demetria",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6182": {
+  "name": "The First and the Last",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6183": {
+  "name": "Honor the Dead",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6184": {
+  "name": "Flint Shadowmore",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6185": {
+  "name": "The Eastern Plagues",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6186": {
+  "name": "The Blightcaller Cometh",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6283": {
+  "name": "Bloodfury Bloodline",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6284": {
+  "name": "Arachnophobia",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6481": {
+  "name": "Earthen Arise",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "6570": {
+  "name": "Emberstrife",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "7582": {
+  "name": "The Prison's Casing",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "7583": {
+  "name": "Suppression",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "7603": {
+  "name": "Kroshius' Infernal Core",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "7636": {
+  "name": "Stave of the Ancients",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "7701": {
+  "name": "WANTED: Overseer Maltorius",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "7816": {
+  "name": "Gammerita, Mon!",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "7845": {
+  "name": "Kidnapped Elder Torntusk!",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "7846": {
+  "name": "Recover the Key!",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "7847": {
+  "name": "Return to Primal Torntusk",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "7849": {
+  "name": "Separation Anxiety",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "7850": {
+  "name": "Dark Vessels",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "7861": {
+  "name": "Wanted: Vile Priestess Hexx and Her Minions",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "7862": {
+  "name": "Job Opening: Guard Captain of Revantusk Village",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8283": {
+  "name": "Wanted - Deathclasp, Terror of the Sands",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8301": {
+  "name": "The Path of the Righteous",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8302": {
+  "name": "The Hand of the Righteous",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8304": {
+  "name": "Dearest Natalia",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8306": {
+  "name": "Into The Maw of Madness",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8308": {
+  "name": "Brann Bronzebeard's Lost Letter",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8309": {
+  "name": "Glyph Chasing",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8310": {
+  "name": "Breaking the Code",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8314": {
+  "name": "Unraveling the Mystery",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8331": {
+  "name": "Aurel Goldleaf",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8332": {
+  "name": "Dukes of the Council",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8341": {
+  "name": "Lords of the Council",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8348": {
+  "name": "Signet of the Dukes",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8349": {
+  "name": "Bor Wildmane",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8361": {
+  "name": "Abyssal Contacts",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8362": {
+  "name": "Abyssal Crests",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8363": {
+  "name": "Abyssal Signets",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8481": {
+  "name": "The Root of All Evil",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8498": {
+  "name": "Twilight Battle Orders",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8501": {
+  "name": "Target: Hive'Ashi Stingers",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8502": {
+  "name": "Target: Hive'Ashi Workers",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8507": {
+  "name": "Field Duty",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8534": {
+  "name": "Hive'Zora Scout Report",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8535": {
+  "name": "Hoary Templar",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8536": {
+  "name": "Earthen Templar",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8537": {
+  "name": "Crimson Templar",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8538": {
+  "name": "The Four Dukes",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8539": {
+  "name": "Target: Hive'Zora Hive Sisters",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8551": {
+  "name": "The Captain's Chest",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8554": {
+  "name": "Facing Negolash",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8606": {
+  "name": "Decoy!",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8687": {
+  "name": "Target: Hive'Zora Tunnelers",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8731": {
+  "name": "Field Duty",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8737": {
+  "name": "Azure Templar",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8738": {
+  "name": "Hive'Regal Scout Report",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8739": {
+  "name": "Hive'Ashi Scout Report",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8740": {
+  "name": "Twilight Marauders",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8770": {
+  "name": "Target: Hive'Ashi Defenders",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8771": {
+  "name": "Target: Hive'Ashi Sandstalkers",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8772": {
+  "name": "Target: Hive'Zora Waywatchers",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8773": {
+  "name": "Target: Hive'Zora Reavers",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8774": {
+  "name": "Target: Hive'Regal Ambushers",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8775": {
+  "name": "Target: Hive'Regal Spitfires",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8776": {
+  "name": "Target: Hive'Regal Slavemakers",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8777": {
+  "name": "Target: Hive'Regal Burrowers",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8829": {
+  "name": "The Ultimate Deception",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8928": {
+  "name": "A Shifty Merchant",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8962": {
+  "name": "Components of Importance",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8963": {
+  "name": "Components of Importance",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8964": {
+  "name": "Components of Importance",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8965": {
+  "name": "Components of Importance",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8970": {
+  "name": "I See Alcaz Island In Your Future...",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8985": {
+  "name": "More Components of Importance",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8986": {
+  "name": "More Components of Importance",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8987": {
+  "name": "More Components of Importance",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "8988": {
+  "name": "More Components of Importance",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "9051": {
+  "name": "Toxic Test",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "79366": {
+  "name": "Heed My Call",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "81919": {
+  "name": "Brought to Heel",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "84213": {
+  "name": "Rift Away",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "86814": {
+  "name": "Blackmaw Counter-Offensive",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "87491": {
+  "name": "Spark of Freedom",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "88756": {
+  "name": "Bring Back a Bang",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "89015": {
+  "name": "Deadliest Catch",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "91548": {
+  "name": "Vek'zol",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "91611": {
+  "name": "Deadliest Catch",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "91685": {
+  "name": "Ley of the Land",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "91752": {
+  "name": "The Big Picture",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "91775": {
+  "name": "Book Return",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "91777": {
+  "name": "Rare Books",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "91794": {
+  "name": "Flags of Our Forebears",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "91923": {
+  "name": "Celastrus the Bitter",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "92169": {
+  "name": "Paying Back the Pact",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "92329": {
+  "name": "Drum Up Trouble",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "92446": {
+  "name": "Head Scratcher",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "92706": {
+  "name": "WANTED: Bruuz",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "92833": {
+  "name": "Ve'han's Fall",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "92858": {
+  "name": "WANTED: Ohk'zi",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "92867": {
+  "name": "Ground to Keep",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "92878": {
+  "name": "Lost for Words",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "92959": {
+  "name": "The Dying Ancients",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "93318": {
+  "name": "WANTED: Vulgara the Insatiable",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "93422": {
+  "name": "Blackthorne Blackout",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "93444": {
+  "name": "Bait the Beast",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "93604": {
+  "name": "Agamaggan's Blood",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "94533": {
+  "name": "Snargl's Snout",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "94670": {
+  "name": "Bloodmaster's Ring",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "94679": {
+  "name": "Snargl's Snout",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "94739": {
+  "name": "Bloodmaster's Ring",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "94768": {
+  "name": "Bring Me His Head",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "94890": {
+  "name": "Bring Me His Head",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "94926": {
+  "name": "Drop the Hammer",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "94962": {
+  "name": "Bloodmaster's Ring",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "94964": {
+  "name": "Bloodmaster's Ring",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "94965": {
+  "name": "Bloodmaster's Ring",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95042": {
+  "name": "Seeking the Kor Gem",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95063": {
+  "name": "Bloodmaster's Ring",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95120": {
+  "name": "WANTED: Old Rot-Chum",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95140": {
+  "name": "Old Fire-Eye",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95273": {
+  "name": "Water of Hyjal",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95284": {
+  "name": "The Elite of the Elite",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95427": {
+  "name": "Twilight No More!",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95433": {
+  "name": "Death to the Executioner",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95562": {
+  "name": "Cut Off the Heads",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95882": {
+  "name": "WANTED: Scoutmaster Vargas",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95885": {
+  "name": "The Offering of Blood",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95912": {
+  "name": "WANTED: Blademaster Kaijo",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95935": {
+  "name": "Hail the Dragonslayer",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95936": {
+  "name": "Hail the Dragonslayer",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95986": {
+  "name": "King of the Wild Plains",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95991": {
+  "name": "WANTED: Ghostmaw",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95992": {
+  "name": "WANTED: Ghostmaw",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "95999": {
+  "name": "WANTED: Incinerator Gar'im",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "96085": {
+  "name": "Upstream Contamination",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "96105": {
+  "name": "King of the Wild Plains",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "96135": {
+  "name": "Heed My Call",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "96222": {
+  "name": "Khan Hratha",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "96255": {
+  "name": "Amalgamated Marrow",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "96261": {
+  "name": "The Broodmother",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "96558": {
+  "name": "Soldier's Solace",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "96603": {
+  "name": "Unstable Magic",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "96876": {
+  "name": "Ukor's Lost Pack",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "96983": {
+  "name": "Yashiro's Windwalk",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "97003": {
+  "name": "Chol'aruk the Ravener",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "97005": {
+  "name": "Chol'aruk the Ravener",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "97250": {
+  "name": "Wrongly Blamed, Justly Corrected",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "97386": {
+  "name": "The Offense of Grom'gol",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "97405": {
+  "name": "Noise Complaints",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "97490": {
+  "name": "Halt the Hail",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "97821": {
+  "name": "Mirage Mirror",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "97985": {
+  "name": "Thundering Hearts",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "98216": {
+  "name": "Understanding Our Present",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "98283": {
+  "name": "Carnage",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "98291": {
+  "name": "Death to the Dragonmaw",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "98293": {
+  "name": "Forced Disarmament",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "98297": {
+  "name": "Stopping the Cycle",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "98310": {
+  "name": "Gleaning Our Future",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "98403": {
+  "name": "Twisted Hatred",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "98427": {
+  "name": "Ceasing Operations",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "98477": {
+  "name": "Unstable Magic",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "99052": {
+  "name": "Threat from Below",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "99156": {
+  "name": "Rear Guard Patrol",
+  "type": "Elite",
+  "by": "both readings"
+ },
+ "99258": {
+  "name": "Mana Mania",
+  "type": "Elite",
+  "by": "both readings"
+ }
+}

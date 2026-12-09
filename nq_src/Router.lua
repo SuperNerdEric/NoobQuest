@@ -249,7 +249,7 @@ function R.AhAlt(id, item)
 	return false
 end
 
--- elite quests and objectives behind elite packs or bosses: the player's setting, or a Zone by zone visit of the
+-- Blizzard's elite quests: the player's setting, or a Zone by zone visit of the
 -- third tier (R.zoneElite, set for that visit's plan only: R.ZoneTierRules; cleared at every R.Plan)
 function R.EliteOn() return NQ.db.includeElite or R.zoneElite end
 function R.Usable(q, depth)
@@ -308,24 +308,16 @@ function R.Window(q, r)
 	end
 	local fh, fl = q[F.FHI] or 0, q[F.FLO]
 	if fl and fl < 0 then fl = nil end
-	local elites, boss = 0, false
-	-- elite packs and bosses always count within the player's own radius, whatever radius the rules passed in (Release
-	-- Them 3372: four elites 11-15 yd from the artifact)
-	local eliteGuard = r.anyElite and r.guard or max(r.guard, NQ.db.guard or 0)
+	-- only Blizzard makes a quest elite (the eliteTarget flag, data/elite_quests.json): elite packs, bosses and unique
+	-- named monsters near the objective never do, and do not set its monster levels either (rank 1-3 skipped)
 	for _, g in ipairs(q[F.GUARDS] or {}) do -- {maxL, minL, yards, rank}
-		if g[4] == 1 or g[4] == 2 then
-			if g[3] <= eliteGuard then elites = elites + 1 end
-		elseif g[4] == 3 then
-			if g[3] <= eliteGuard then boss = true end
+		if g[4] == 1 or g[4] == 2 or g[4] == 3 then
 		elseif g[3] <= r.guard and g[1] > 0 then
 			if g[1] > fh then fh = g[1] end
 			local gl = g[2] > 0 and g[2] or g[1]
 			if not fl or gl < fl then fl = gl end
 		end
 	end
-	-- (a checked dungeon's quest done outside, or an earlier step of its chain - Kurzen's Mystery before The Drowned
-	-- City's quests: group content like the run)
-	if (elites >= 2 or boss) and not R.EliteOn() and not R.NearMust(q) and not R.MustFeeder(q) then return nil end
 	-- (above may be negative: monsters must then be below us; a quest with no monsters has no such floor)
 	-- the player's top monster level is a hard wall: no rung, fallback or extension raises it
 	local lo = q[F.RL] or 1
@@ -4208,13 +4200,12 @@ R.ZoneOrder, R.StateAfter, R.QuestCount = zoneOrder, stateAfter, questCount   --
 -- (R.zoneState says which, for the window's pinned line).
 function R.ZoneSeqOn() return NQ.db.questMode == "zone" end
 -- Zone by zone never grinds: a visit's quests are of one tier (the route's 6th field): 1 within the player's rules,
--- 2 any monster level (when no zone had a quest within the rules left: outsideRules), 3 elites and objectives behind
--- elite packs or bosses too (when no zone had any other quest left). The rules of tier t (and R.zoneElite for 3)
+-- 2 any monster level (when no zone had a quest within the rules left: outsideRules), 3 Blizzard's elite quests too
+-- (when no zone had any other quest left). The rules of tier t (and R.zoneElite for 3)
 function R.ZoneTierRules(rules, tier)
 	R.zoneElite = (tier or 1) >= 3 or nil
 	if (tier or 1) <= 1 then return rules end
 	local r = outsideRules(rules)
-	if tier >= 3 then r.guard, r.anyElite = 0, true end
 	return r
 end
 function R.ZoneSeqPlan(state, rules)
