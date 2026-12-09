@@ -15,14 +15,14 @@ from build_routes import STUBS, RACES, ROOT, to_py, sources   # noqa: E402
 
 
 def build(job):
-    fac, race, to, beam, width, iters, code = job
+    fac, race, to, beam, width, iters, above, noelite, code = job
     from lupa import luajit21
     L = luajit21.LuaRuntime(unpack_returned_tuples=True)
     L.execute(STUBS)
     for c in code: L.execute(c)
     t0 = time.time()
     opts = L.table_from({'faction': 'Horde' if fac == 'H' else 'Alliance', 'race': race, 'toLevel': to, 'beam': beam,
-                         'width': width, 'iters': iters, 'seed': sum(map(ord, race)),
+                         'width': width, 'iters': iters, 'above': above, 'noElite': noelite, 'seed': sum(map(ord, race)),
                          'log': lambda m: print(f'{race}: {m}', flush=True)})
     path, summary = L.eval('NoobQuest.Sim.ZoneSearch')(opts)
     visits = [to_py(path[i]) for i in range(1, len(path) + 1)]
@@ -38,8 +38,10 @@ def main():
     only = set(arg('--only', '').split(',')) - {''}
     to, beam, width, iters = float(arg('--to', 60)), int(arg('--beam', 6)), int(arg('--width', 8)), int(arg('--iters', 8))
     jobs, suffix = int(arg('--jobs', os.cpu_count() or 1)), arg('--suffix', '')
+    above = int(arg('--above', '-99')); above = None if above == -99 else above
+    noelite = '--no-elite' in a
     races = [(f, r) for f, r in RACES if not only or r in only]
-    work = [(f, r, to, beam, width, iters, sources(f)) for f, r in races]
+    work = [(f, r, to, beam, width, iters, above, noelite, sources(f)) for f, r in races]
     with ProcessPoolExecutor(max_workers=max(1, min(jobs, len(work)))) as ex:
         futs = {ex.submit(build, w): w for w in work}
         for fu in as_completed(futs):

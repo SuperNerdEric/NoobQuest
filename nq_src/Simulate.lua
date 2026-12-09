@@ -524,13 +524,15 @@ end
 -- Never grinding: where no zone has a quest within the rules left that can be planned, the visits take the zones'
 -- quests of any monster level (tier 2), then Blizzard's elite quests too (tier 3:
 -- R.ZoneTierRules, the game the same). Where even those run out the route ends below toLevel.
--- opts: faction, race, toLevel, beam, width, iters, seed, log.
+-- opts: faction, race, toLevel, beam, width, iters, seed, log; above (the top monster level, default the setting's),
+-- noElite (no tier 3: the route ends where tier 2 runs out).
 function S.ZoneSearch(opts)
 	local R, T = NQ.Router, NQ.Travel
 	local log = opts.log or function() end
 	NQ.db = {}
 	for k, v in pairs(NQ.defaults) do NQ.db[k] = v end
 	NQ.db.includeDungeons, NQ.db.useCached, NQ.db.debugRoute = false, false, false
+	if opts.above then NQ.db.above = opts.above end
 	NQ.char = { skipped = {}, keepInLog = {}, noteDone = {}, knownTaxi = {}, routeIndex = 1 }
 	NQ.faction, NQ.race, NQ.class = opts.faction, opts.race, "WARRIOR"
 	NQ.LoadData(NQ.faction, NQ.race)
@@ -636,7 +638,7 @@ function S.ZoneSearch(opts)
 			-- quests within the rules; none left anywhere: any monster level; then elites too
 			local kids = children(node, 1)
 			if #kids == 0 then kids = children(node, 2) end
-			if #kids == 0 then kids = children(node, 3) end
+			if #kids == 0 and not opts.noElite then kids = children(node, 3) end
 			for _, k in ipairs(kids) do nxt[#nxt + 1] = k end
 			-- (no quest left at all: the route ends here, below toLevel)
 			if #kids == 0 and (not stuck or node.st.level > stuck.st.level) then stuck = node end
