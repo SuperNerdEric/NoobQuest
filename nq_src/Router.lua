@@ -249,6 +249,9 @@ function R.AhAlt(id, item)
 	return false
 end
 
+-- elite quests and objectives behind elite packs or bosses: the player's setting, or a Zone by zone visit of the
+-- third tier (R.zoneElite, set for that visit's plan only: R.ZoneTierRules; cleared at every R.Plan)
+function R.EliteOn() return NQ.db.includeElite or R.zoneElite end
 function R.Usable(q, depth)
 	local fl = q[F.FLAGS]
 	if NQ.db.buyAuction == false and R.NeedsAuction(q) then return false end
@@ -261,7 +264,7 @@ function R.Usable(q, depth)
 			and not R.DropFarm(q))   -- (or monsters out in the world drop it: looted where they live)
 		or HasBit(fl, FLAG.unknownObjectives)
 		or (HasBit(fl, FLAG.diesOnPurpose) and NQ.IsHardcore())
-		or (HasBit(fl, FLAG.eliteTarget) and not NQ.db.includeElite and not dq) then return false end
+		or (HasBit(fl, FLAG.eliteTarget) and not R.EliteOn() and not dq) then return false end
 	local rm = q[F.RACE]
 	if rm and rm > 0 and not HasBit(rm, NQ.RACE_BITS[NQ.race] or 0) then return false end
 	local cm = q[F.CLASS]
@@ -308,7 +311,7 @@ function R.Window(q, r)
 	local elites, boss = 0, false
 	-- elite packs and bosses always count within the player's own radius, whatever radius the rules passed in (Release
 	-- Them 3372: four elites 11-15 yd from the artifact)
-	local eliteGuard = max(r.guard, NQ.db.guard or 0)
+	local eliteGuard = r.anyElite and r.guard or max(r.guard, NQ.db.guard or 0)
 	for _, g in ipairs(q[F.GUARDS] or {}) do -- {maxL, minL, yards, rank}
 		if g[4] == 1 or g[4] == 2 then
 			if g[3] <= eliteGuard then elites = elites + 1 end
@@ -322,7 +325,7 @@ function R.Window(q, r)
 	end
 	-- (a checked dungeon's quest done outside, or an earlier step of its chain - Kurzen's Mystery before The Drowned
 	-- City's quests: group content like the run)
-	if (elites >= 2 or boss) and not NQ.db.includeElite and not R.NearMust(q) and not R.MustFeeder(q) then return nil end
+	if (elites >= 2 or boss) and not R.EliteOn() and not R.NearMust(q) and not R.MustFeeder(q) then return nil end
 	-- (above may be negative: monsters must then be below us; a quest with no monsters has no such floor)
 	-- the player's top monster level is a hard wall: no rung, fallback or extension raises it
 	local lo = q[F.RL] or 1
@@ -2506,7 +2509,7 @@ function R.PlanWindow(state, rules, region, opts)
 			end
 			-- (a checked dungeon's quest done outside, or an earlier step of its chain: group content like the run)
 			local grp = R.NearMust(q) or R.MustFeeder(q)
-			if (HasBit(fl, FLAG.eliteTarget) and not db.includeElite and not grp) or (HasBit(fl, FLAG.dungeon) and not grp)
+			if (HasBit(fl, FLAG.eliteTarget) and not R.EliteOn() and not grp) or (HasBit(fl, FLAG.dungeon) and not grp)
 				or (HasBit(fl, FLAG.diesOnPurpose) and NQ.IsHardcore()) then
 				unsafe[id] = HasBit(fl, FLAG.diesOnPurpose) and "hardcore" or true; return nil
 			end
@@ -3974,7 +3977,7 @@ function R.ZoneQuests(state, rules)
 	local nDone = 0
 	for _ in pairs(state.completed) do nDone = nDone + 1 end
 	local key = nDone .. ":" .. (state.logCount or 0) .. ":" .. floor(state.level * 4) .. ":" .. rules.above .. ":" .. rules.below
-		.. ":" .. rules.guard .. ":" .. tostring(NQ.db.includeElite)
+		.. ":" .. rules.guard .. ":" .. tostring(R.EliteOn())
 	if key == zqKey then return zqCache end
 	local skipped = state.skipped or (NQ.char and NQ.char.skipped) or {}
 	local by = {}
@@ -4200,29 +4203,19 @@ R.ZoneOrder, R.StateAfter, R.QuestCount = zoneOrder, stateAfter, questCount   --
 
 -- Zone by zone (settings: questMode = "zone"): the race's zone route (NQ.ZoneRoute, Data/Zones_<F>_<race>.lua: the
 -- zone visits that reach 60 soonest, found offline by Simulate.lua S.ZoneSearch with this same zone plan), followed in
--- order. Each visit is a Specific zone plan of that zone's quests within the rules only. When the visit we are on
--- has nothing to plan now but a quest of the zone within the rules opens within R.ZONE_GRIND_GAP levels, we grind
--- there up to it (the second result: that level; as the search did). Otherwise the visit is passed for good
--- (NQ.char.zoneSeqIdx: the visit we are on). No route for the race, or every visit done: Best XP's plan
+-- order. Each visit is a Specific zone plan of that zone's quests of the visit's tier only (R.ZoneTierRules). Never
+-- grinding: a visit with nothing to plan now is passed for good (NQ.char.zoneSeqIdx: the visit we are on). No route for the race, or every visit done: Best XP's plan
 -- (R.zoneState says which, for the window's pinned line).
 function R.ZoneSeqOn() return NQ.db.questMode == "zone" end
--- a visit whose plan is empty while its zone still has quests within the rules: the level to grind to there when the
--- first of them opens within `gap` levels (nil: none does; the visit is over)
-R.ZONE_GRIND_GAP = 1
-function R.ZoneGrindTo(state, rules, z, gap)
-	local need
-	for id, fits in pairs((R.ZoneQuests(state, rules))[z] or {}) do
-		if fits then
-			local q = NQ.Q[id]
-			local lo = R.Window(q, rules)
-			if lo then
-				lo = max(lo, state.log[id] and 0 or (q[F.RL] or 1))
-				if lo > state.level + 1e-9 and (not need or lo < need) then need = lo end
-			end
-		end
-	end
-	if need and need - state.level <= (gap or R.ZONE_GRIND_GAP) + 1e-9 then return need end
-	return nil
+-- Zone by zone never grinds: a visit's quests are of one tier (the route's 6th field): 1 within the player's rules,
+-- 2 any monster level (when no zone had a quest within the rules left: outsideRules), 3 elites and objectives behind
+-- elite packs or bosses too (when no zone had any other quest left). The rules of tier t (and R.zoneElite for 3)
+function R.ZoneTierRules(rules, tier)
+	R.zoneElite = (tier or 1) >= 3 or nil
+	if (tier or 1) <= 1 then return rules end
+	local r = outsideRules(rules)
+	if tier >= 3 then r.guard, r.anyElite = 0, true end
+	return r
 end
 function R.ZoneSeqPlan(state, rules)
 	local seq = NQ.ZoneRoute or {}
@@ -4230,17 +4223,13 @@ function R.ZoneSeqPlan(state, rules)
 	if #seq == 0 then R.zoneState = "noseq"; return nil end
 	local cur = max(1, NQ.char.zoneSeqIdx or 1)
 	for i = cur, #seq do
-		local r = R.ZonePlan(state, rules, seq[i][1], true)
+		local r = R.ZonePlan(state, R.ZoneTierRules(rules, seq[i][6]), seq[i][1], true)
 		if r then
 			NQ.char.zoneSeqIdx, R.zoneSeq, R.zoneState = i, i, "seq"
 			return r
 		end
-		local to = i == cur and R.ZoneGrindTo(state, rules, seq[i][1])
-		if to then
-			NQ.char.zoneSeqIdx, R.zoneSeq, R.zoneState = i, i, "seqgrind"
-			return nil, to
-		end
 	end
+	R.zoneElite = nil
 	NQ.char.zoneSeqIdx = #seq + 1
 	R.zoneState = "seqdone"
 	return nil
@@ -4422,18 +4411,10 @@ function R.Plan(state)
 	local db = NQ.db
 	-- specific zone: the picked zone's quests (within the rules first); zone by zone: the race's zone route's visit we
 	-- are on. No zone picked, the zone done, no route: Best XP's plan
-	R.zoneState = nil
+	R.zoneState, R.zoneElite = nil, nil
 	if R.SpecificOn() or R.ZoneSeqOn() then
-		local zr, grindTo
-		if R.SpecificOn() then zr = R.ZonePlan(state, ladder[1]) else zr, grindTo = R.ZoneSeqPlan(state, ladder[1]) end
-		if grindTo then   -- zone by zone: grind in the zone up to its next quest (the step is done at that level)
-			R.picked = "zoneseq"
-			local e = NQ.ZoneRoute[R.zoneSeq]
-			local w = NQ.W.zones[e[1]]
-			local lv = floor(grindTo + 1e-9)
-			return { { NQ.STEP.GRIND, 0, 0, 0, 0, grindTo - 10 / 60, -1, 0, 0,
-				"Grind monsters in " .. (w and w[6] or "the zone") .. " to level " .. lv, 10 } }, 1
-		end
+		local zr
+		if R.SpecificOn() then zr = R.ZonePlan(state, ladder[1]) else zr = R.ZoneSeqPlan(state, ladder[1]) end
 		if zr then
 			R.picked = R.SpecificOn() and "zone" or "zoneseq"
 			local steps

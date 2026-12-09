@@ -521,9 +521,10 @@ end
 -- (forward only: the same grind rate the visits grind at, so a visit gains only where its quests beat grinding and
 -- another zone's quests always win over grinding). The search goes on while a state may still beat the soonest
 -- one at toLevel; that one wins, however many visits it takes.
--- Where no zone has a quest left that can be planned, the character grinds a level (not a visit). Within a visit, a
--- zone whose next quest within the rules opens within grindGap levels is ground up to it (R.ZoneGrindTo; game too).
--- opts: faction, race, toLevel, beam, width, iters, seed, grindGap (R.ZONE_GRIND_GAP), log.
+-- Never grinding: where no zone has a quest within the rules left that can be planned, the visits take the zones'
+-- quests of any monster level (tier 2), then elite quests and objectives behind elite packs or bosses too (tier 3:
+-- R.ZoneTierRules, the game the same). Where even those run out the route ends below toLevel.
+-- opts: faction, race, toLevel, beam, width, iters, seed, log.
 function S.ZoneSearch(opts)
 	local R, T = NQ.Router, NQ.Travel
 	local log = opts.log or function() end
@@ -549,19 +550,13 @@ function S.ZoneSearch(opts)
 	NQ.state = state
 	R.ZONE_ITERS = opts.iters or 8
 	local toLevel, B, K = opts.toLevel or 60, opts.beam or 6, opts.width or 8
-	local gap = opts.grindGap or R.ZONE_GRIND_GAP
 	local xpTo = NQ.W.xpToNext
-	local rules = R.Ladder()[1]
+	local rules0 = R.Ladder()[1]
 	local plans = 0
 
-	local function grind(s)   -- one level's grinding: seconds
-		local lv = floor(s.level)
-		local t = (lv + 1 - s.level) * (xpTo[lv] or 0) / R.GrindRate(s.level)
-		s.level = lv + 1
-		return t
-	end
-	local function children(node)
+	local function children(node, tier)
 		local s = node.st
+		local rules = R.ZoneTierRules(rules0, tier)
 		NQ.state = s
 		T.SetLevel(s.level)
 		R.planLevel = s.level
@@ -590,37 +585,14 @@ function S.ZoneSearch(opts)
 			T.SetLevel(s.level)
 			-- a visit: the zone's plan, again from where it ends while more of its quests can be planned (a plan stops
 			-- where the next quest needs a level it does not reach; in game the re-plans carry on there the same way)
-			-- With grindGap, a visit whose zone has quests within the rules left that open within grindGap levels
-			-- grinds there up to the first of them and carries on (R.ZoneGrindTo: the same in game)
-			local s2, secs, nq, only, gs = s, 0, 0, c.only, 0
+			local s2, secs, nq, only = s, 0, 0, c.only
 			for _ = 1, 40 do
 				NQ.state = s2
 				T.SetLevel(s2.level)
 				R.planLevel = s2.level
 				local r = R.ZoneOrder(s2, rules, R.ZoneSet(c.z), only)
 				plans = plans + 1
-				if #r == 0 then
-					local to = nq > 0 and R.ZoneGrindTo(s2, rules, c.z, gap)
-					if not to then break end
-					local s3 = {}
-					for k, v in pairs(s2) do s3[k] = v end
-					local t = 0
-					while s3.level < to - 1e-9 do
-						local lv = floor(s3.level)
-						local up = min(to, lv + 1)
-						t = t + (up - s3.level) * (xpTo[lv] or 0) / R.GrindRate(s3.level)
-						s3.level = up
-					end
-					s2, secs, gs = s3, secs + t, gs + t
-					NQ.state = s2
-					T.SetLevel(s2.level)
-					R.planLevel = s2.level
-					only = {}
-					for id, fits in pairs((R.ZoneQuests(s2, rules))[c.z] or {}) do if fits then only[id] = true end end
-					r = R.ZoneOrder(s2, rules, R.ZoneSet(c.z), only)
-					plans = plans + 1
-					if #r == 0 then break end
-				end
+				if #r == 0 then break end
 				local curve = R.Play(r, s2, nil)
 				secs = secs + (curve[#curve] and curve[#curve][1] or 0)
 				nq = nq + R.QuestCount(r)
@@ -635,14 +607,15 @@ function S.ZoneSearch(opts)
 				local path = {}
 				for j, v in ipairs(node.path) do path[j] = v end
 				path[#path + 1] = { zone = c.z, name = NQ.W.zones[c.z][6], from = floor(s.level * 100) / 100,
-					to = floor(min(s2.level, toLevel) * 100) / 100, quests = nq, minutes = floor(secs / 60 + 0.5), grindMinutes = floor(gs / 60 + 0.5) }
-				out[#out + 1] = { st = s2, clock = node.clock + secs, path = path, grind = node.grind + gs }
+					to = floor(min(s2.level, toLevel) * 100) / 100, quests = nq, minutes = floor(secs / 60 + 0.5), tier = tier }
+				out[#out + 1] = { st = s2, clock = node.clock + secs, path = path }
 			end
 		end
 		return out
 	end
 
-	-- seconds to grind from level L to toLevel (what a state still needs if no quest helped any more)
+	-- seconds to grind from level L to toLevel: the estimate of the time a state still needs (only to rank states; the
+	-- route itself never grinds)
 	local function grindLeft(L)
 		local t = 0
 		while L < toLevel - 1e-9 do
@@ -655,26 +628,18 @@ function S.ZoneSearch(opts)
 	end
 	local function eta(k) return k.clock + grindLeft(k.st.level) end
 
-	local beam = { { st = state, clock = 0, path = {}, grind = 0 } }
-	local won
-	for depth = 1, opts.maxVisits or 100 do
+	local beam = { { st = state, clock = 0, path = {} } }
+	local won, stuck
+	for depth = 1, opts.maxVisits or 400 do   -- (no grinding fills the gaps: many short visits)
 		local nxt = {}
 		for _, node in ipairs(beam) do
-			local kids = children(node)
-			-- nothing can be planned: grind a level and try again (not a visit)
-			while #kids == 0 and node.st.level < toLevel do
-				if opts.debugGrind then
-					local ids = {}
-					for id in pairs(node.st.log) do ids[#ids + 1] = id .. (node.st.logDone[id] and "d" or "") end
-					log(string.format("grind at %.2f: log %d [%s]", node.st.level, node.st.logCount or -1, table.concat(ids, " ")))
-				end
-				local t = grind(node.st)
-				node.clock, node.grind = node.clock + t, node.grind + t
-				kids = children(node)
-			end
+			-- quests within the rules; none left anywhere: any monster level; then elites too
+			local kids = children(node, 1)
+			if #kids == 0 then kids = children(node, 2) end
+			if #kids == 0 then kids = children(node, 3) end
 			for _, k in ipairs(kids) do nxt[#nxt + 1] = k end
-			-- (ground all the way to toLevel: done as it is)
-			if #kids == 0 and (not won or node.clock < won.clock) then won = node end
+			-- (no quest left at all: the route ends here, below toLevel)
+			if #kids == 0 and (not stuck or node.st.level > stuck.st.level) then stuck = node end
 		end
 		if #nxt == 0 then break end
 		local open = {}
@@ -712,9 +677,9 @@ function S.ZoneSearch(opts)
 			(top.eta - top.clock) / 3600, plans))
 	end
 	if not won then   -- (toLevel not reached: the highest state)
-		won = beam[1]
+		won = stuck or beam[1]
 		for _, k in ipairs(beam) do if k.st.level > won.st.level then won = k end end
 	end
-	return won.path, { nvisits = #won.path, hours = won.clock / 3600, level = won.st.level, grindHours = won.grind / 3600,
-		plans = plans }
+	R.zoneElite = nil
+	return won.path, { nvisits = #won.path, hours = won.clock / 3600, level = won.st.level, grindHours = 0, plans = plans }
 end
