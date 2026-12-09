@@ -7,219 +7,264 @@
  "iters": 8,
  "grindGap": 1.0,
  "builder": "nq_src/Simulate.lua S.ZoneSearch",
- "grindHours": 101.3002414825345,
+ "plans": 3255,
+ "nvisits": 28,
+ "grindHours": 97.53776318920237,
+ "hours": 153.37463781732197,
  "level": 60,
- "hours": 156.15072438434026,
- "plans": 2383,
- "nvisits": 23,
- "cpu": 49.0,
+ "cpu": 64.7,
  "visits": [
   {
-   "zone": 1420,
-   "name": "Tirisfal Glades",
-   "to": 13.68,
-   "minutes": 444,
-   "grindMinutes": 77,
-   "quests": 58,
-   "from": 1
+   "minutes": 103,
+   "grindMinutes": 22,
+   "quests": 18,
+   "name": "Mulgore",
+   "from": 1,
+   "to": 6.83,
+   "zone": 1412
   },
   {
-   "zone": 1413,
-   "name": "The Barrens",
-   "to": 20.23,
-   "minutes": 584,
-   "grindMinutes": 124,
-   "quests": 52,
-   "from": 13.68
-  },
-  {
-   "zone": 1421,
-   "name": "Silverpine Forest",
-   "to": 22.07,
-   "minutes": 222,
-   "grindMinutes": 104,
-   "quests": 16,
-   "from": 20.23
-  },
-  {
-   "zone": 1436,
-   "name": "Westfall",
-   "to": 22.28,
-   "minutes": 44,
+   "minutes": 333,
    "grindMinutes": 0,
-   "quests": 3,
-   "from": 22.07
+   "quests": 58,
+   "name": "Tirisfal Glades",
+   "from": 6.83,
+   "to": 13.68,
+   "zone": 1420
   },
   {
-   "zone": 1413,
+   "minutes": 164,
+   "grindMinutes": 56,
+   "quests": 23,
+   "name": "Silverpine Forest",
+   "from": 13.68,
+   "to": 16.31,
+   "zone": 1421
+  },
+  {
+   "minutes": 440,
+   "grindMinutes": 0,
+   "quests": 54,
    "name": "The Barrens",
-   "to": 22.37,
-   "minutes": 31,
+   "from": 16.31,
+   "to": 20.76,
+   "zone": 1413
+  },
+  {
+   "minutes": 146,
+   "grindMinutes": 60,
+   "quests": 12,
+   "name": "Silverpine Forest",
+   "from": 20.76,
+   "to": 22.07,
+   "zone": 1421
+  },
+  {
+   "minutes": 13,
    "grindMinutes": 0,
    "quests": 1,
-   "from": 22.28
+   "name": "Hillsbrad Foothills",
+   "from": 22.07,
+   "to": 22.1,
+   "zone": 1424
   },
   {
-   "zone": 1442,
-   "name": "Stonetalon Mountains",
-   "to": 22.57,
-   "minutes": 45,
-   "grindMinutes": 0,
-   "quests": 3,
-   "from": 22.37
-  },
-  {
-   "zone": 1440,
-   "name": "Ashenvale",
-   "to": 22.79,
-   "minutes": 26,
+   "minutes": 34,
    "grindMinutes": 0,
    "quests": 2,
-   "from": 22.57
+   "name": "The Barrens",
+   "from": 22.1,
+   "to": 22.24,
+   "zone": 1413
   },
   {
-   "zone": 1411,
-   "name": "Durotar",
-   "to": 22.82,
-   "minutes": 26,
+   "minutes": 20,
    "grindMinutes": 0,
    "quests": 5,
-   "from": 22.79
+   "name": "Durotar",
+   "from": 22.24,
+   "to": 22.27,
+   "zone": 1411
   },
   {
-   "zone": 1424,
-   "name": "Hillsbrad Foothills",
-   "to": 22.85,
-   "minutes": 25,
+   "minutes": 49,
    "grindMinutes": 0,
-   "quests": 1,
-   "from": 22.82
+   "quests": 7,
+   "name": "Westfall",
+   "from": 22.27,
+   "to": 22.57,
+   "zone": 1436
   },
   {
-   "zone": 1412,
-   "name": "Mulgore",
-   "to": 22.87,
-   "minutes": 31,
-   "grindMinutes": 0,
-   "quests": 9,
-   "from": 22.85
-  },
-  {
-   "zone": 2521,
-   "name": "Zephras Isle",
-   "to": 22.88,
    "minutes": 24,
    "grindMinutes": 0,
    "quests": 5,
-   "from": 22.87
+   "name": "Zephras Isle",
+   "from": 22.57,
+   "to": 22.57,
+   "zone": 2521
   },
   {
-   "zone": 1413,
-   "name": "The Barrens",
-   "to": 27.07,
-   "minutes": 490,
-   "grindMinutes": 397,
-   "quests": 8,
-   "from": 23
+   "minutes": 46,
+   "grindMinutes": 0,
+   "quests": 3,
+   "name": "Stonetalon Mountains",
+   "from": 22.57,
+   "to": 22.77,
+   "zone": 1442
   },
   {
-   "zone": 1441,
-   "name": "Thousand Needles",
-   "to": 29.14,
-   "minutes": 278,
-   "grindMinutes": 204,
-   "quests": 8,
-   "from": 27.07
+   "minutes": 37,
+   "grindMinutes": 0,
+   "quests": 3,
+   "name": "Ashenvale",
+   "from": 22.77,
+   "to": 22.99,
+   "zone": 1440
   },
   {
-   "zone": 1424,
-   "name": "Hillsbrad Foothills",
-   "to": 30.06,
-   "minutes": 164,
-   "grindMinutes": 74,
-   "quests": 7,
-   "from": 29.14
-  },
-  {
-   "zone": 1434,
-   "name": "Stranglethorn Vale",
-   "to": 33.15,
-   "minutes": 522,
-   "grindMinutes": 397,
-   "quests": 7,
-   "from": 30.06
-  },
-  {
-   "zone": 1441,
-   "name": "Thousand Needles",
-   "to": 35.14,
-   "minutes": 338,
-   "grindMinutes": 233,
-   "quests": 8,
-   "from": 33.15
-  },
-  {
-   "zone": 1443,
-   "name": "Desolace",
-   "to": 40.1,
-   "minutes": 974,
-   "grindMinutes": 585,
-   "quests": 22,
-   "from": 35.14
-  },
-  {
-   "zone": 2548,
-   "name": "Riverglades",
-   "to": 45.16,
-   "minutes": 1038,
-   "grindMinutes": 745,
-   "quests": 32,
-   "from": 40.1
-  },
-  {
-   "zone": 1444,
-   "name": "Feralas",
-   "to": 47.18,
-   "minutes": 459,
-   "grindMinutes": 330,
-   "quests": 12,
-   "from": 45.16
-  },
-  {
-   "zone": 1446,
-   "name": "Tanaris",
-   "to": 50.19,
-   "minutes": 751,
-   "grindMinutes": 566,
-   "quests": 21,
-   "from": 47.18
-  },
-  {
-   "zone": 1449,
-   "name": "Un'Goro Crater",
-   "to": 56.04,
-   "minutes": 1651,
-   "grindMinutes": 1450,
-   "quests": 21,
-   "from": 50.19
-  },
-  {
-   "zone": 1448,
-   "name": "Felwood",
-   "to": 57.05,
-   "minutes": 303,
-   "grindMinutes": 189,
+   "minutes": 493,
+   "grindMinutes": 387,
    "quests": 10,
-   "from": 56.04
+   "name": "The Barrens",
+   "from": 23,
+   "to": 27.07,
+   "zone": 1413
   },
   {
-   "zone": 2482,
-   "name": "Mount Hyjal",
-   "to": 60,
-   "minutes": 887,
-   "grindMinutes": 592,
+   "minutes": 298,
+   "grindMinutes": 198,
+   "quests": 9,
+   "name": "Ashenvale",
+   "from": 27.07,
+   "to": 29.21,
+   "zone": 1440
+  },
+  {
+   "minutes": 24,
+   "grindMinutes": 0,
+   "quests": 3,
+   "name": "Mulgore",
+   "from": 29.21,
+   "to": 29.49,
+   "zone": 1412
+  },
+  {
+   "minutes": 245,
+   "grindMinutes": 135,
+   "quests": 13,
+   "name": "Thousand Needles",
+   "from": 29.49,
+   "to": 31.22,
+   "zone": 1441
+  },
+  {
+   "minutes": 19,
+   "grindMinutes": 0,
+   "quests": 6,
+   "name": "Dustwallow Marsh",
+   "from": 31.22,
+   "to": 31.36,
+   "zone": 1445
+  },
+  {
+   "minutes": 18,
+   "grindMinutes": 0,
+   "quests": 2,
+   "name": "Ashenvale",
+   "from": 31.36,
+   "to": 31.47,
+   "zone": 1440
+  },
+  {
+   "minutes": 8,
+   "grindMinutes": 0,
+   "quests": 1,
+   "name": "Durotar",
+   "from": 31.47,
+   "to": 31.48,
+   "zone": 1411
+  },
+  {
+   "minutes": 13,
+   "grindMinutes": 0,
+   "quests": 1,
+   "name": "Silverpine Forest",
+   "from": 31.48,
+   "to": 31.5,
+   "zone": 1421
+  },
+  {
+   "minutes": 97,
+   "grindMinutes": 40,
+   "quests": 5,
+   "name": "Hillsbrad Foothills",
+   "from": 31.5,
+   "to": 32.12,
+   "zone": 1424
+  },
+  {
+   "minutes": 205,
+   "grindMinutes": 133,
+   "quests": 7,
+   "name": "Arathi Highlands",
+   "from": 32.12,
+   "to": 33.5,
+   "zone": 1417
+  },
+  {
+   "minutes": 1263,
+   "grindMinutes": 820,
+   "quests": 26,
+   "name": "Desolace",
+   "from": 33.5,
+   "to": 40.1,
+   "zone": 1443
+  },
+  {
+   "minutes": 1038,
+   "grindMinutes": 750,
+   "quests": 32,
+   "name": "Riverglades",
+   "from": 40.1,
+   "to": 45.16,
+   "zone": 2548
+  },
+  {
+   "minutes": 1231,
+   "grindMinutes": 1044,
+   "quests": 13,
+   "name": "The Hinterlands",
+   "from": 45.16,
+   "to": 50.06,
+   "zone": 1425
+  },
+  {
+   "minutes": 1678,
+   "grindMinutes": 1470,
+   "quests": 23,
+   "name": "Un'Goro Crater",
+   "from": 50.06,
+   "to": 56.04,
+   "zone": 1449
+  },
+  {
+   "minutes": 280,
+   "grindMinutes": 147,
+   "quests": 14,
+   "name": "Felwood",
+   "from": 56.04,
+   "to": 57.05,
+   "zone": 1448
+  },
+  {
+   "minutes": 882,
+   "grindMinutes": 591,
    "quests": 39,
-   "from": 57.05
+   "name": "Mount Hyjal",
+   "from": 57.05,
+   "to": 60,
+   "zone": 2482
   }
  ]
 }

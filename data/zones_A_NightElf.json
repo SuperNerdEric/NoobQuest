@@ -7,120 +7,255 @@
  "iters": 8,
  "grindGap": 1.0,
  "builder": "nq_src/Simulate.lua S.ZoneSearch",
- "plans": 1775,
- "nvisits": 12,
- "grindHours": 112.9883638343389,
- "hours": 153.66710682009312,
  "level": 60,
- "cpu": 50.9,
+ "plans": 3656,
+ "hours": 150.6356342804598,
+ "nvisits": 27,
+ "grindHours": 86.7004897529395,
+ "cpu": 86.5,
  "visits": [
   {
-   "zone": 1438,
-   "name": "Teldrassil",
-   "minutes": 372,
-   "quests": 64,
-   "to": 13.11,
-   "grindMinutes": 52,
-   "from": 1
+   "quests": 24,
+   "to": 6.83,
+   "name": "Dun Morogh",
+   "minutes": 117,
+   "from": 1,
+   "grindMinutes": 10,
+   "zone": 1426
   },
   {
-   "zone": 1439,
-   "name": "Darkshore",
-   "minutes": 812,
-   "quests": 45,
-   "to": 22.25,
-   "grindMinutes": 475,
-   "from": 13.11
+   "quests": 82,
+   "to": 15.09,
+   "name": "Zephras Isle",
+   "minutes": 385,
+   "from": 6.83,
+   "grindMinutes": 0,
+   "zone": 2521
   },
   {
-   "zone": 1433,
-   "name": "Redridge Mountains",
-   "minutes": 322,
-   "quests": 14,
-   "to": 25.08,
-   "grindMinutes": 220,
-   "from": 22.25
-  },
-  {
-   "zone": 1437,
-   "name": "Wetlands",
-   "minutes": 257,
-   "quests": 15,
-   "to": 27,
-   "grindMinutes": 155,
-   "from": 25.08
-  },
-  {
-   "zone": 1440,
-   "name": "Ashenvale",
-   "minutes": 281,
    "quests": 17,
-   "to": 29,
-   "grindMinutes": 143,
-   "from": 27
+   "to": 18.27,
+   "name": "Loch Modan",
+   "minutes": 285,
+   "from": 15.09,
+   "grindMinutes": 142,
+   "zone": 1432
   },
   {
-   "zone": 1424,
-   "name": "Hillsbrad Foothills",
-   "minutes": 302,
+   "quests": 9,
+   "to": 20.12,
+   "name": "Redridge Mountains",
+   "minutes": 170,
+   "from": 18.27,
+   "grindMinutes": 128,
+   "zone": 1433
+  },
+  {
+   "quests": 44,
+   "to": 22.3,
+   "name": "Darkshore",
+   "minutes": 212,
+   "from": 20.12,
+   "grindMinutes": 0,
+   "zone": 1439
+  },
+  {
+   "quests": 4,
+   "to": 22.68,
+   "name": "Stonetalon Mountains",
+   "minutes": 44,
+   "from": 22.3,
+   "grindMinutes": 0,
+   "zone": 1442
+  },
+  {
+   "quests": 13,
+   "to": 25.25,
+   "name": "Ashenvale",
+   "minutes": 291,
+   "from": 22.68,
+   "grindMinutes": 179,
+   "zone": 1440
+  },
+  {
+   "quests": 7,
+   "to": 27.09,
+   "name": "Redridge Mountains",
+   "minutes": 235,
+   "from": 25.25,
+   "grindMinutes": 145,
+   "zone": 1433
+  },
+  {
+   "quests": 24,
+   "to": 27.87,
+   "name": "Duskwood",
+   "minutes": 94,
+   "from": 27.09,
+   "grindMinutes": 0,
+   "zone": 1431
+  },
+  {
+   "quests": 3,
+   "to": 27.9,
+   "name": "Westfall",
+   "minutes": 10,
+   "from": 27.87,
+   "grindMinutes": 0,
+   "zone": 1436
+  },
+  {
    "quests": 2,
-   "to": 31,
-   "grindMinutes": 263,
-   "from": 29
+   "to": 27.95,
+   "name": "Silverpine Forest",
+   "minutes": 31,
+   "from": 27.9,
+   "grindMinutes": 0,
+   "zone": 1421
   },
   {
-   "zone": 1443,
-   "name": "Desolace",
-   "minutes": 1634,
+   "quests": 2,
+   "to": 28.06,
+   "name": "Hillsbrad Foothills",
+   "minutes": 21,
+   "from": 27.95,
+   "grindMinutes": 0,
+   "zone": 1424
+  },
+  {
+   "quests": 1,
+   "to": 28.06,
+   "name": "Loch Modan",
+   "minutes": 18,
+   "from": 28.06,
+   "grindMinutes": 0,
+   "zone": 1432
+  },
+  {
+   "quests": 21,
+   "to": 30,
+   "name": "Wetlands",
+   "minutes": 289,
+   "from": 28.06,
+   "grindMinutes": 122,
+   "zone": 1437
+  },
+  {
+   "quests": 16,
+   "to": 30.93,
+   "name": "Ashenvale",
+   "minutes": 140,
+   "from": 30,
+   "grindMinutes": 0,
+   "zone": 1440
+  },
+  {
+   "quests": 16,
+   "to": 32.09,
+   "name": "Duskwood",
+   "minutes": 198,
+   "from": 30.93,
+   "grindMinutes": 68,
+   "zone": 1431
+  },
+  {
+   "quests": 1,
+   "to": 32.17,
+   "name": "Ashenvale",
+   "minutes": 32,
+   "from": 32.09,
+   "grindMinutes": 0,
+   "zone": 1440
+  },
+  {
    "quests": 21,
    "to": 40.14,
-   "grindMinutes": 1254,
-   "from": 31
+   "name": "Desolace",
+   "minutes": 1450,
+   "from": 32.17,
+   "grindMinutes": 1082,
+   "zone": 1443
   },
   {
-   "zone": 2548,
-   "name": "Riverglades",
-   "minutes": 1225,
+   "quests": 8,
+   "to": 40.74,
+   "name": "Badlands",
+   "minutes": 112,
+   "from": 40.14,
+   "grindMinutes": 0,
+   "zone": 1418
+  },
+  {
    "quests": 48,
    "to": 46,
-   "grindMinutes": 892,
-   "from": 40.14
+   "name": "Riverglades",
+   "minutes": 1080,
+   "from": 40.74,
+   "grindMinutes": 779,
+   "zone": 2548
   },
   {
-   "zone": 1444,
-   "name": "Feralas",
-   "minutes": 804,
-   "quests": 21,
+   "quests": 12,
+   "to": 46.58,
+   "name": "Tanaris",
+   "minutes": 96,
+   "from": 46,
+   "grindMinutes": 0,
+   "zone": 1446
+  },
+  {
+   "quests": 22,
    "to": 49.18,
-   "grindMinutes": 651,
-   "from": 46
+   "name": "Feralas",
+   "minutes": 652,
+   "from": 46.58,
+   "grindMinutes": 499,
+   "zone": 1444
   },
   {
-   "zone": 1449,
-   "name": "Un'Goro Crater",
-   "minutes": 1929,
-   "quests": 21,
+   "quests": 23,
    "to": 56.04,
-   "grindMinutes": 1695,
-   "from": 49.18
+   "name": "Un'Goro Crater",
+   "minutes": 1917,
+   "from": 49.18,
+   "grindMinutes": 1676,
+   "zone": 1449
   },
   {
-   "zone": 1448,
-   "name": "Felwood",
-   "minutes": 318,
-   "quests": 9,
+   "quests": 14,
    "to": 57.05,
-   "grindMinutes": 181,
-   "from": 56.04
+   "name": "Felwood",
+   "minutes": 291,
+   "from": 56.04,
+   "grindMinutes": 82,
+   "zone": 1448
   },
   {
-   "zone": 1451,
-   "name": "Silithus",
-   "minutes": 966,
-   "quests": 9,
+   "quests": 49,
+   "to": 59.22,
+   "name": "Mount Hyjal",
+   "minutes": 633,
+   "from": 57.05,
+   "grindMinutes": 291,
+   "zone": 2482
+  },
+  {
+   "quests": 10,
+   "to": 59.5,
+   "name": "Winterspring",
+   "minutes": 77,
+   "from": 59.22,
+   "grindMinutes": 0,
+   "zone": 1452
+  },
+  {
+   "quests": 10,
    "to": 60,
-   "grindMinutes": 798,
-   "from": 57.05
+   "name": "Silithus",
+   "minutes": 156,
+   "from": 59.5,
+   "grindMinutes": 0,
+   "zone": 1451
   }
  ]
 }
