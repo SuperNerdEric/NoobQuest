@@ -2185,41 +2185,81 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | 
 print('shortest near me:', _near)
 if not _near.startswith('ok'): sys.exit(1)
 
-# questing mode "Zone by zone": the zone-first planner (second try, R.ZonePlan with zone2's rules) in game; no guide route
+# questing mode "Zone by zone": the zone the player picks (R.ZonePlan): its quests within the rules first, in the least
+# time, then its other quests strictly after (marked: step [26]); the picker's list (R.ZoneList); no zone picked or a
+# character above the zone: Best XP's plan, or only quests outside the rules, with the window's pinned line
 _zone = L.execute('''
-local NQ, R = NoobQuest, NoobQuest.Router
+local NQ, R, G = NoobQuest, NoobQuest.Router, NoobQuest.Guide
 local db = NQ.db
-local saved = { db.questMode, db.includeDungeons, db.prioritizeDungeons }
+local saved = { db.questMode, db.includeDungeons, db.prioritizeDungeons, NQ.char.zonePick }
 db.includeDungeons, db.prioritizeDungeons = false, false
 local fails = {}
 db.questMode = "zone"
+NQ.char.zonePick = nil
 if R.UseGuide() then fails[#fails + 1] = "zone mode follows the guide route" end
-if not R.ZoneOn() then fails[#fails + 1] = "zone mode not on" end
 local state = { pos = NQ.state.pos, level = NQ.state.level, completed = {}, log = {}, logDone = {}, logCount = 0 }
 local rules = R.Ladder()[1]
-local normal = R.PlanWindow(state, rules) or {}
-local ok, zr = pcall(R.ZonePlan, state, rules, nil, normal, nil)
-if not ok then fails[#fails + 1] = "R.ZonePlan error: " .. tostring(zr)
-elseif zr and #zr == 0 then fails[#fails + 1] = "empty zone visit" end
+-- no zone picked: Best XP's plan and a pinned line asking for one
+if R.ZonePlan(state, rules) ~= nil or R.zoneState ~= "none" then fails[#fails + 1] = "a plan with no zone picked" end
+if not (G.ZonePin() or ""):find("choose a zone") then fails[#fails + 1] = "no pinned line asking for a zone" end
 local t0 = os.clock()
-local savedLook = db.lookahead
-db.lookahead = 60
-local chain = R.ZoneChain(state, rules, nil, normal, nil) or {}
-db.lookahead = savedLook
-local secs = os.clock() - t0
-local cq, seenq = 0, {}
-for _, x in ipairs(chain) do if x[1] ~= "dungeon" and not seenq[x[2]] then seenq[x[2]] = true; cq = cq + 1 end end
-local vq, seenv = 0, {}
-for _, x in ipairs(zr or {}) do if x[1] ~= "dungeon" and not seenv[x[2]] then seenv[x[2]] = true; vq = vq + 1 end end
-if cq <= vq then fails[#fails + 1] = "the chain holds no more than the first visit (" .. cq .. " quests)" end
-if R.zoneQuick then fails[#fails + 1] = "R.zoneQuick left on" end
-local planned = {}
-for id in pairs(seenq) do planned[id] = true end
-if not R.RouteOk(chain, {}, {}, planned, state.level, {}) then fails[#fails + 1] = "the chained route breaks R.RouteOk" end
+local list = R.ZoneList(state)
+local listSecs = os.clock() - t0
+local here = state.pos and state.pos[4]
+local pick
+for _, e in ipairs(list) do
+	if not (e.z and e.name and e.fit and e.all and e.all.n >= e.fit.n) then fails[#fails + 1] = "bad list entry " .. tostring(e.z) end
+	if e.z == here and e.fit.n > 0 then pick = e end
+end
+pick = pick or list[1]
+if not pick then return "no zone in the list" end
+NQ.char.zonePick = pick.z
+t0 = os.clock()
+local route = R.ZonePlan(state, rules) or {}
+local planSecs = os.clock() - t0
+local qs = R.ZoneQuests(state, rules)[pick.z]
+local set = R.ZoneSet(pick.z)
+local nIn, nOut, outSeen, planned = 0, 0, false, {}
+for _, st in ipairs(route) do
+	if st[1] ~= "dungeon" then
+		planned[st[2]] = true
+		if qs[st[2]] == nil then fails[#fails + 1] = "quest " .. st[2] .. " is not the zone's"; break end
+		if st.outside then outSeen = true elseif outSeen then fails[#fails + 1] = "a quest within the rules after one outside them"; break end
+	end
+end
+for id in pairs(planned) do if qs[id] then nIn = nIn + 1 else nOut = nOut + 1 end end
+if #route == 0 then fails[#fails + 1] = "empty zone plan" end
+if not R.RouteOk(route, {}, {}, planned, state.level, {}) then fails[#fails + 1] = "the zone plan breaks R.RouteOk" end
+local steps = R.Plan(state)
+if R.picked ~= "zone" then fails[#fails + 1] = "R.Plan picked " .. tostring(R.picked) end
+local stepOut = false
+for _, s in ipairs(steps) do
+	if s[26] == 1 then stepOut = true elseif stepOut and (s[1] == NQ.STEP.ACCEPT or s[1] == NQ.STEP.TURNIN) then fails[#fails + 1] = "steps within the rules after the marker"; break end
+end
+-- a level 30 character in the zone: none of its quests within the rules, all of them after the marker
+local hi = { pos = state.pos, level = 30, completed = {}, log = {}, logDone = {}, logCount = 0 }
+local r2 = R.ZonePlan(hi, rules) or {}
+local nOut2 = 0
+for _, st in ipairs(r2) do
+	if st[1] ~= "dungeon" then
+		local lo, top = R.Window(NQ.Q[st[2]], rules)
+		local within = lo ~= nil and top >= 30
+		if st.outside then nOut2 = nOut2 + 1 end
+		if not st.outside and not within then fails[#fails + 1] = "level 30: quest " .. st[2] .. " below the rules planned as within them"; break end
+	end
+end
+if pick.low > 0 and pick.high < 20 and nOut2 == 0 then fails[#fails + 1] = "level 30: no quest of " .. pick.name .. " outside the rules" end
+local savedSteps = G.steps
+G.steps = { { NQ.STEP.ACCEPT, 1, 0, 0, 0, 30, 0, 0, 0, "", 0 } }
+G.steps[1][26] = 1
+R.zoneState = "outside"
+if not (G.ZonePin() or ""):find("outside") then fails[#fails + 1] = "no pinned line past the quests within the rules" end
+G.steps = savedSteps
 db.questMode = "best"
 if R.ZoneOn() then fails[#fails + 1] = "best mode plays the zone planner" end
-db.questMode, db.includeDungeons, db.prioritizeDungeons = saved[1], saved[2], saved[3]
-return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | normal %d stops, zone visit %s stops, chain %d quests in %d stops (plan ahead 60, %.1f s)", #normal, zr and type(zr) == "table" and #zr or "none", cq, #chain, secs)
+db.questMode, db.includeDungeons, db.prioritizeDungeons, NQ.char.zonePick = saved[1], saved[2], saved[3], saved[4]
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | %d zones listed (%.1f s); %s: %d quests within the rules, %d outside, %d stops (%.1f s); level 30: %d stops",
+	#list, listSecs, pick.name, nIn, nOut, #route, planSecs, #r2)
 ''')
 print('zone by zone:', _zone)
 if not _zone.startswith('ok'): sys.exit(1)

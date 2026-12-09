@@ -318,7 +318,9 @@ function R.Window(q, r)
 	-- (above may be negative: monsters must then be below us; a quest with no monsters has no such floor)
 	-- the player's top monster level is a hard wall: no rung, fallback or extension raises it
 	local lo = q[F.RL] or 1
-	if fh > 0 then lo = max(lo, fh - min(r.above, NQ.db.above or 0)) end
+	-- (the player's top monster level is a wall, whatever the rules passed in, except for zone by zone's quests outside
+	-- the player's settings: r.past, R.ZonePlan)
+	if fh > 0 then lo = max(lo, fh - (r.past and r.above or min(r.above, NQ.db.above or 0))) end
 	-- too low: by the quest's own level or its monsters', whichever is higher (as in the dungeon case above)
 	local hi = fl and (max(fl, (q[F.QL] or 0) > 0 and q[F.QL] or fl) + r.below) or 60
 	if (q[F.RMAX] or 0) > 0 then hi = min(hi, q[F.RMAX]) end
@@ -502,9 +504,7 @@ end
 -- every stop of the quest inside the region (bought items: at least one of the shops)
 local function inRegion(q, region)
 	if not region then return true end
-	if region.__extra and region.__extra[q] then return true end   -- (zone2: a quest over the border, close to the zone)
-	-- (region.__anyEnd: a zone visit, R.ZonePlan - the turn-in may be anywhere, a later visit can take it)
-	if not region[q[F.S][1]] or (not region.__anyEnd and not region[q[F.E][1]]) then return false end
+	if not region[q[F.S][1]] or not region[q[F.E][1]] then return false end
 	local buyOk = {}
 	for _, p in ipairs(q[F.OBJ] or {}) do
 		local item = p[8]
@@ -1705,12 +1705,6 @@ local function stopsTime(stops)
 end
 
 -- the follow-ups a stretch may take, under the rules (and region) a plan is made with: fits(id, q, L)
--- the region a chain's follow-ups are valued in: a zone visit in questing mode "Zone by zone" counts the whole chain
--- (follow-ups in other zones too: a later visit does them), only the visit's own quests are planned (inRegion)
-local function chainRegion(region)
-	if region and region.__anyEnd and NQ.db.questMode == "zone" then return nil end
-	return region
-end
 local function fitsFor(rules, region, skipped, log)
 	return function(f, fq, Lv)
 		if (skipped and skipped[f]) or (log and log[f]) or R.DungeonOf(fq) then return false end
@@ -2329,7 +2323,7 @@ function R.PlanWindow(state, rules, region, opts)
 	local route, planned, nPlanned = {}, {}, 0
 	R.riderRoute = opts.seed or route   -- (quests of several dungeons: the runs of the route being built)
 	stopCache = {}
-	local fits = fitsFor(rules, chainRegion(region), skipped, state.log)   -- follow-ups a chain stretch may take
+	local fits = fitsFor(rules, region, skipped, state.log)   -- follow-ups a chain stretch may take
 	local lookahead = opts.lookahead or R.lookOver or db.lookahead or 200
 	local cap = NQ.LogCap()
 	-- log quests the plan may have the player abandon (R.FreeableLog): each one the route does not use frees a slot
@@ -2352,7 +2346,7 @@ function R.PlanWindow(state, rules, region, opts)
 	-- experiment's, R.X.bar)
 	local X = R.X
 	local function minRatio(lv)
-		if R.nowPlan then return -huge end   -- (the dungeon right now: every quest of R.NowSet goes in)
+		if R.nowPlan or opts.all then return -huge end   -- (the dungeon right now, zone by zone: every quest goes in)
 		if R.NearOn() then return max(opts.bar or 0, R.NearBar(lv or L)) end   -- (questing mode "Shortest near me")
 		if X.minVs then return max(opts.bar or 0, X.minVs * R.GrindRate(lv or L)) end   -- experiment: a weak-quest bar
 		return opts.bar or 0
@@ -3842,7 +3836,7 @@ function R.Hindsight(route, state, rules, region)
 	-- 2. pull in: chain starts the plan leaves out whose stretch (with its follow-ups) pays, best rate first
 	local set = questSet(route)
 	local fits = fitsFor(rules, region, skipped, log)
-	local chainFits = fitsFor(rules, chainRegion(region), skipped, log)   -- (zone by zone: the chain's follow-ups anywhere)
+	local chainFits = fitsFor(rules, region, skipped, log)
 	local top = state.level
 	for _, lv in pairs(base.at) do top = max(top, lv) end
 	local cands = {}
@@ -3897,32 +3891,25 @@ end
 R.FALLBACK_QUESTS = 16  -- quests in a fallback plan (once a few are done the player's rules usually find quests again)
 
 -- ------------------------------------------------------------------ questing mode "Zone by zone"
--- (settings: questMode = "zone"; R.ZoneChain). Plan the way a person might: pick a zone, do its quests, leave,
--- pick the next. The zones the character can do now are shortlisted by a cheap bound (their quests' value over the
--- walk there and their own time; a log quest counts where its objectives are, a complete one at its turn-in) and each
--- shortlisted zone's visit is planned with the greedy limited to its quests: started there or just over its border
--- ("connections": quests started in an adjacent zone whose every stop lies within R.ZONE.reach yards of the zone's own
--- quest points), objectives there or in its adjacent cities, the turn-in anywhere; the chain bonus counts follow-ups in
--- any zone (chainRegion). Turn-ins outside the zone wait for a later visit ("bridges"), unless a quest of this visit
--- needs them first. With R.ZONE.finish (on) a visit does every quest of the zone the player's rules allow; without it,
--- a visit is cut where leaving pays: the last turn-in where its XP minus R.ZONE.stay x (the best other
--- zone's XP/s) x time is highest (that zone's best XP/s over a stay of at least R.ZONE.minTurnins turn-ins, the walk
--- there counted), and lasts at least R.ZONE.minStay minutes unless the zone runs out. R.ZONE.beam of the best visits
--- are followed by each of the R.ZONE.top2 best zones from where they end, and the first visit of the pair with the most
--- XP per second wins; we stay where we stand while that zone's visit pays at least R.ZONE.sticky x the best one. The
--- chosen visit is refined like any plan (warm start and hindsight, inside the zone) and cut again (R.ZONE.polish).
--- Forward only (static quest data and travel times); every quest still goes through the player's level window.
--- Not with a dungeon run in the normal plan (the normal plan goes ahead then).
+-- (settings: questMode = "zone", the zone picked in Settings > Planning > Zone: NQ.char.zonePick, one at a time).
+-- The plan holds that zone's quests only (every stop in the zone or the cities next to it: zoneSet): first every
+-- quest the player's rules allow, in the least time (zoneOrder), then the zone's other quests (any monster level,
+-- only the game's own level limits; a reputation grind longer than the rules allow), strictly after. Their stops are marked (st.outside, step [26] = 1: the full
+-- route's marker and the window's pinned line). No zone picked, or the zone done: the plan is Best XP's
+-- (R.zoneState says which, for the window's pinned line).
 function R.ZoneOn() return NQ.db.questMode == "zone" end
-R.ZONE = { top = 6, beam = 3, top2 = 4, stay = 0.95, minTurnins = 3, sticky = 0.85, reach = 150, polish = true, minStay = 0, finish = true }
-R.ZS = { plans = 0, used = 0, visits = 0, stripped = 0, normal = 0, sticky = 0 }
+function R.ZonePick()
+	local z = NQ.char and NQ.char.zonePick
+	return (z and NQ.W.zones and NQ.W.zones[z]) and z or nil
+end
+R.ZS = { plans = 0, used = 0 }
 
-local zoneSets, byStart, byStartQ = {}, nil, nil
+local zoneSets = {}
 -- a zone and its adjacent cities (their quests and turn-ins count as the zone's)
 local function zoneSet(z)
 	local s = zoneSets[z]
 	if s then return s end
-	s = { [z] = true, __anyEnd = true }
+	s = { [z] = true }
 	local Wd = NQ.W
 	for _, v in ipairs((Wd.adj and Wd.adj[z]) or {}) do
 		local zi = Wd.zoneInfo and Wd.zoneInfo[v]
@@ -3931,187 +3918,161 @@ local function zoneSet(z)
 	zoneSets[z] = s
 	return s
 end
--- zone2: the zone set plus its connections (quests from adjacent zones close to the zone's quest points), cached
-local zoneSets2 = {}
-local function zoneSet2(z)
-	local s = zoneSets2[z]
-	if s and s.__q == NQ.Q then return s end
-	local base = zoneSet(z)
-	s = { __anyEnd = true, __extra = {}, __q = NQ.Q }
-	for k, v in pairs(base) do if k ~= "__anyEnd" then s[k] = v end end
-	local reach = R.ZONE.reach or 0
-	zoneSets2[z] = s
-	if reach <= 0 then return s end
-	local Q = NQ.Q
-	local function pts(q, f)
-		if q[F.S] then f(q[F.S]) end
-		if q[F.E] then f(q[F.E]) end
-		for _, p in ipairs(q[F.OBJ] or {}) do if not (p[8] and p[8] > 0) then f(p) end end
-	end
-	local grid = {}
-	local function key(c, x, y) return c .. ":" .. floor(x / reach) .. ":" .. floor(y / reach) end
-	local Wd = NQ.W
-	local near = {}
-	for _, v in ipairs((Wd.adj and Wd.adj[z]) or {}) do if not s[v] then near[v] = true end end
-	for _, q in pairs(Q) do
-		local m = q[F.S] and q[F.S][1]
-		if m and base[m] then
-			pts(q, function(p)
-				local w = W(p)
-				if w and w[1] and w[1] >= 0 then
-					local k = key(w[1], w[2], w[3])
-					grid[k] = grid[k] or {}
-					table.insert(grid[k], w)
-				end
-			end)
-		end
-	end
-	local r2 = reach * reach
-	local function close(w)
-		local cx, cy = floor(w[2] / reach), floor(w[3] / reach)
-		for dx = -1, 1 do
-			for dy = -1, 1 do
-				for _, g in ipairs(grid[w[1] .. ":" .. (cx + dx) .. ":" .. (cy + dy)] or {}) do
-					local ax, ay = g[2] - w[2], g[3] - w[3]
-					if ax * ax + ay * ay <= r2 then return true end
-				end
-			end
-		end
-		return false
-	end
-	for _, q in pairs(Q) do
-		local m = q[F.S] and q[F.S][1]
-		if m and near[m] then
-			local ok, any = true, false
-			pts(q, function(p)
-				if not ok then return end
-				local w = W(p)
-				if not (w and w[1] and w[1] >= 0) or not close(w) then ok = false else any = true end
-			end)
-			if ok and any then s.__extra[q] = true end
-		end
-	end
-	return s
-end
--- quest ids by the map their giver is on (built once per quest table)
-local function startIndex()
-	if byStartQ ~= NQ.Q then
-		byStart, byStartQ = {}, NQ.Q
-		for id, q in pairs(NQ.Q) do
-			local m = q[F.S] and q[F.S][1]
-			if m then byStart[m] = byStart[m] or {}; table.insert(byStart[m], id) end
-		end
-	end
-	return byStart
-end
+R.ZoneSet = zoneSet
 
--- the quests a visit to zone z may plan: those picked up in it (and its cities), and log quests with a stop left there
-local function zonePool(z, state)
-	local set, idx, only = zoneSet2(z), startIndex(), {}
-	for m in pairs(set) do
-		if type(m) == "number" then for _, id in ipairs(idx[m] or {}) do only[id] = true end end
-	end
-	for id, q in pairs(NQ.Q) do if set.__extra and set.__extra[q] then only[id] = true end end
-	for id in pairs(state.log) do
-		local q = NQ.Q[id]
-		if q then
-			if set[q[F.E][1]] then only[id] = true end
-			if not state.logDone[id] then
-				for _, p in ipairs(q[F.OBJ] or {}) do if set[p[1]] then only[id] = true end end
-			end
-		end
-	end
-	return only, set
-end
+-- the rules of the zone's quests outside the player's: monsters of any level (past the player's top monster level
+-- too: r.past, R.Window), the game's own level limits still hold
+local function outsideRules(rules) return { above = 99, below = 99, guard = rules.guard, past = true } end
 
--- the zones worth a look: the quests we could pick up now (and log turn-ins), summed per zone; the best `n` by value
--- over (walk to the zone's nearest quest + the quests' own time)
-local function zoneCands(state, rules, region, n)
-	local Q, db = NQ.Q, NQ.db
-	local L, pos, done, log = state.level, state.pos, state.completed, state.log
-	local skipped = state.skipped or NQ.char.skipped or {}
-	local by, list = {}, {}
-	local function add(z, v, t, p)
-		if not z or (region and not region[z]) then return end
-		local e = by[z]
-		if not e then e = { z = z, v = 0, t = 0, near = huge }; by[z] = e; list[#list + 1] = e end
-		e.v, e.t = e.v + v, e.t + t
-		if p and p[1] and p[1] >= 0 and pos then
-			local d = NQ.Travel.Seconds(pos, p)
-			if d < e.near then e.near, e.entry = d, p end
-		end
-	end
-	stopCache = {}
-	for id, q in pairs(Q) do
-		tick()
-		if not done[id] and not skipped[id] and not log[id] and not R.DungeonOf(q) and R.Usable(q) then
-			local lo, hi = R.Window(q, rules)
-			if lo and max(lo, q[F.RL] or 1) <= L + 1 and hi >= L and prereqsMet(q, done, log) then
-				local t, first = stopsTime(stopsOf(id, q))
-				add(q[F.S][1], R.Value(q, L, nil, db), max(t, 30), first)
-			end
-		end
-	end
-	-- log quests: a complete one counts where it is turned in (30 s); one with objectives left counts where they are,
-	-- with their time (at its turn-in zone at 30 s, a zone with nothing else to do there topped the list)
-	for id in pairs(log) do
-		local q = Q[id]
-		if q and not skipped[id] and not R.DungeonOf(q) then
-			if state.logDone[id] then add(q[F.E][1], R.Value(q, L, nil, db), 30, W(q[F.E]))
-			else
-				local o = q[F.OBJ] and q[F.OBJ][1]
-				local t, first = stopsTime(stopsOf(id, q))
-				add(o and o[1] or q[F.E][1], R.Value(q, L, nil, db), max(t, 30), (o and W(o)) or first)
-			end
-		end
-	end
-	for _, e in ipairs(list) do e.b = e.v / max((e.near < huge and e.near or 3600) + e.t, 30) end
-	table.sort(list, function(a, b) if a.b ~= b.b then return a.b > b.b end return a.z < b.z end)
+-- the zones a quest belongs to: every one (not a city) holding all its stops with its cities
+local function homesOf(q)
+	local s = q[F.S] and q[F.S][1]
+	if not s then return {} end
+	local zi = NQ.W.zoneInfo and NQ.W.zoneInfo[s]
+	local cands = { s }
+	if zi and zi[2] == 1 then cands = (NQ.W.adj and NQ.W.adj[s]) or {} end
 	local out = {}
-	for k = 1, min(n, #list) do out[k] = list[k] end
+	for _, z in ipairs(cands) do
+		local i = NQ.W.zoneInfo and NQ.W.zoneInfo[z]
+		if not (i and i[2] == 1) and inRegion(q, zoneSet(z)) then out[#out + 1] = z end
+	end
 	return out
 end
 
--- turn-ins outside the zone wait for a later visit (bridges), unless a quest of the visit needs them first or the
--- log would overflow holding them
-local function stripBridges(r, set, state)
-	local need = {}
-	for _, s in ipairs(r) do
-		local q = s[1] == "accept" and NQ.Q[s[2]]
-		if q then
-			for _, p in ipairs(q[F.PREALL] or {}) do need[p] = true end
-			for _, p in ipairs(q[F.PREANY] or {}) do need[p] = true end
+-- every zone's quests for this character: {[zone] = {[questID] = fits}}: not done or skipped, usable, no dungeon's,
+-- its reputation within reach (the standing to pick it up, a safe way to the standing it asks for), its own stops
+-- under R.ZONE_MAX_WORK (a rare spawn or a drop that takes days: the planner never places it either), and doable once
+-- the zone's other quests are (its prerequisites done, or quests of the zone). fits: the player's rules allow it now
+-- or at a later level (its window is not below us) and its reputation grind is within "Longest reputation grind".
+-- Cached per state.
+R.ZONE_MAX_WORK = 3 * 3600
+local zqCache, zqKey
+function R.ZoneQuests(state, rules)
+	local nDone = 0
+	for _ in pairs(state.completed) do nDone = nDone + 1 end
+	local key = nDone .. ":" .. (state.logCount or 0) .. ":" .. floor(state.level * 4) .. ":" .. rules.above .. ":" .. rules.below
+		.. ":" .. rules.guard .. ":" .. tostring(NQ.db.includeElite)
+	if key == zqKey then return zqCache end
+	local skipped = state.skipped or (NQ.char and NQ.char.skipped) or {}
+	local by = {}
+	local planLevel0 = R.planLevel
+	R.planLevel = state.level   -- (kills costed at our level)
+	for id, q in pairs(NQ.Q) do
+		tick()
+		if not state.completed[id] and not skipped[id] and not R.DungeonOf(q) and R.Usable(q) then
+			local homes = homesOf(q)
+			-- closed for good: a quest exclusive to it done, or one that closes its gate
+			local g = gateOf(q)
+			for _, x in ipairs(q[F.EXCL] or {}) do if state.completed[x] then homes = {} end end
+			for _, x in ipairs(g and g[1] or {}) do if state.completed[x] then homes = {} end end
+			if homes[1] then
+				local inLog = state.log[id]
+				local rr = q[F.REPREQ]
+				local ok = true
+				if not inLog and rr and rr ~= 0 then
+					if rr[1] > 0 and NQ.Rep(rr[1]) < rr[2] then ok = false end
+					if rr[3] > 0 and NQ.Rep(rr[3]) >= rr[4] then ok = false end
+				end
+				local rp = ok and R.RepPlan(q, state.level, rules.above)
+				if rp == nil then ok = false end
+				if ok and stopsTime(questStops(id, q, inLog, state.logDone[id], nil)) > R.ZONE_MAX_WORK then ok = false end
+				if ok then
+					local lo, hi = R.Window(q, rules)
+					local fits = (lo and hi >= state.level and not (rp and rp.seconds > (NQ.db.repMaxMin or 90) * 60)) and true or false
+					for _, z in ipairs(homes) do
+						by[z] = by[z] or {}
+						by[z][id] = fits
+					end
+				end
+			end
 		end
 	end
-	local out, n = {}, 0
-	for _, s in ipairs(r) do
-		local q = NQ.Q[s[2]]
-		if s[1] == "turnin" and q and not need[s[2]] and not set[q[F.E][1]] and not (set.__extra and set.__extra[q]) then n = n + 1 else out[#out + 1] = s end
+	-- quests whose prerequisites lie outside the zone (and are not done) can never be picked up there
+	for _, qs in pairs(by) do
+		local changed = true
+		while changed do
+			changed = false
+			for id in pairs(qs) do
+				local q = NQ.Q[id]
+				local function have(p) return state.completed[p] or qs[p] ~= nil end
+				local ok = state.log[id] and true or false
+				if not ok then
+					ok = true
+					for _, p in ipairs(q[F.PREALL] or {}) do if not have(p) then ok = false; break end end
+					local any = q[F.PREANY]
+					if ok and type(any) == "table" and #any > 0 then
+						ok = false
+						for _, p in ipairs(any) do if have(p) then ok = true; break end end
+					end
+				end
+				if not ok then qs[id] = nil; changed = true end
+			end
+		end
 	end
-	if n == 0 then return r, 0 end
-	local used, cap = state.logCount or 0, NQ.LogCap()
-	for _, s in ipairs(out) do
-		if s[1] == "accept" then used = used + 1; if used > cap then return r, 0 end
-		elseif s[1] == "turnin" then used = used - 1 end
-	end
-	return R.Reglue(out, state.log), n
+	R.planLevel = planLevel0
+	for z, qs in pairs(by) do if not next(qs) then by[z] = nil end end
+	zqCache, zqKey = by, key
+	return by
 end
 
--- the visit up to stop i: quests with stops after it leave the visit (a log quest keeps what it did)
-local function cutAt(r, i, log)
-	if i >= #r then return r, {} end
-	local after = {}
-	for k = i + 1, #r do after[r[k][2]] = true end
+-- the zone picker's numbers for each zone: {z, name, low, high, fit = {n, xp, secs}, all = {n, xp, secs}}, lowest
+-- level first. XP at the current level (quest and kill XP); time: each quest's stops (work and the walks between
+-- them) plus a nearest-first walk from quest to quest: an estimate, not a plan
+local function zoneEstimate(ids, state)
+	local L = state.level
+	local xp, t, pts = 0, 0, {}
+	for _, id in ipairs(ids) do
+		local q = NQ.Q[id]
+		xp = xp + R.Value(q, L, nil, NQ.db)
+		local st, first = stopsTime(questStops(id, q, state.log[id], state.logDone[id], nil))
+		t = t + st
+		if first then pts[#pts + 1] = first end
+	end
+	-- nearest first, straight lines to choose; the walks themselves by the travel model
+	local used, cur = {}, pts[1]
+	if cur then used[1] = true end
+	for _ = 2, #pts do
+		local bi, bd
+		for j, p in ipairs(pts) do
+			if not used[j] then
+				local d = p[1] == cur[1] and ((p[2] - cur[2]) ^ 2 + (p[3] - cur[3]) ^ 2) or 1e12
+				if not bd or d < bd then bi, bd = j, d end
+			end
+		end
+		used[bi] = true
+		t = t + NQ.Travel.Seconds(cur, pts[bi])
+		cur = pts[bi]
+	end
+	return { n = #ids, xp = xp, secs = t }
+end
+function R.ZoneList(state)
+	state = state or NQ.state
+	local rules = R.Ladder()[1]
+	NQ.Travel.SetLevel(state.level)
 	local out = {}
-	for k = 1, i do
-		local s = r[k]
-		if s[1] == "dungeon" or not after[s[2]] or log[s[2]] then out[#out + 1] = s end
+	local zq = R.ZoneQuests(state, rules)
+	local planLevel0 = R.planLevel
+	R.planLevel = state.level   -- (kills costed at our level)
+	for z, qs in pairs(zq) do
+		local fit, all = {}, {}
+		for id, fits in pairs(qs) do all[#all + 1] = id; if fits then fit[#fit + 1] = id end end
+		local zi = NQ.W.zoneInfo and NQ.W.zoneInfo[z] or {}
+		local zw = NQ.W.zones[z]
+		if zw and zw[6] and zw[6] ~= "" then
+			out[#out + 1] = { z = z, name = zw[6], low = zi[1] or 0, high = zi[3] or 0,
+				fit = zoneEstimate(fit, state), all = zoneEstimate(all, state) }
+		end
 	end
-	return R.Reglue(out, log), after
+	R.planLevel = planLevel0
+	table.sort(out, function(a, b)
+		if a.low ~= b.low then return a.low < b.low end
+		return a.name < b.name
+	end)
+	return out
 end
 
--- the character where a visit ends: level, position, quests done, the log (bridged quests in it, objectives done)
-local function stateAfter(state, r, c, partial)
+-- the character where a part of the plan ends: level, position, quests done, the log
+local function stateAfter(state, r, c)
 	local s2 = {}
 	for k, v in pairs(state) do s2[k] = v end
 	local done, log, logDone = {}, {}, {}
@@ -4124,9 +4085,7 @@ local function stateAfter(state, r, c, partial)
 		elseif s[1] == "turnin" then log[s[2]], logDone[s[2]], done[s[2]] = nil, nil, true; turned[s[2]] = true end
 	end
 	for _, s in ipairs(r) do
-		if (s[1] == "accept" or s[1] == "obj") and log[s[2]] and not turned[s[2]] and not (partial and partial[s[2]]) then
-			logDone[s[2]] = true
-		end
+		if (s[1] == "accept" or s[1] == "obj") and log[s[2]] and not turned[s[2]] then logDone[s[2]] = true end
 	end
 	local n = 0
 	for _ in pairs(log) do n = n + 1 end
@@ -4136,212 +4095,78 @@ local function stateAfter(state, r, c, partial)
 	return s2
 end
 
--- one visit to zone z from state st: the greedy limited to the zone, bridges held back. Planned as if standing at the
--- zone's entry (its quest nearest to us): the walk there is paid once by the whole visit (R.Play from where we are),
--- not by its first quest against the bar. Returns the planned stops and their curve, or nil
-local function planVisit(zc, st, rules)
-	local z = zc.z
-	local only, set = zonePool(z, st)
-	if not next(only) then return nil end
-	NQ.Travel.SetLevel(st.level)
-	local at = st
-	if zc.entry then
-		at = {}
-		for k, v in pairs(st) do at[k] = v end
-		at.pos = zc.entry
-	end
-	local r = R.PlanWindow(at, rules, set, { only = only, noDungeons = true })
-	if #r == 0 then return nil end
-	local n
-	r, n = stripBridges(r, set, st)
-	if #r == 0 then return nil end
-	local c = R.Play(r, st, nil)
-	if #c == 0 or c[#c][1] <= 0 then return nil end
-	return { z = z, r = r, c = c, bridged = n }
+local function questCount(route)
+	local n, seen = 0, {}
+	for _, st in ipairs(route) do if st[1] ~= "dungeon" and not seen[st[2]] then seen[st[2]] = true; n = n + 1 end end
+	return n
 end
 
--- where a visit may end: after each turn-in, and its last stop
-local function cutPoints(v)
-	local out, nt = {}, 0
-	for i, s in ipairs(v.r) do
-		if s[1] == "turnin" then nt = nt + 1; out[#out + 1] = { i, nt } end
+-- quests `only` in the least time: the greedy taking every one (cheapest insertion first: rank = -time added), then
+-- ruin-and-recreate keeping a rebuild that holds as many quests and ends sooner (R.ZONE_ITERS rounds)
+R.ZONE_ITERS = 40
+local function zoneOrder(state, rules, region, only)
+	local function opts(extra)
+		local o = { only = only, noDungeons = true, all = true, lambda = 1e6, lookahead = 1000 }
+		for k, v in pairs(extra or {}) do o[k] = v end
+		return o
 	end
-	if not out[1] or out[#out][1] ~= #v.r then out[#out + 1] = { #v.r, nt } end
-	return out
-end
--- a zone's best XP/s over a stay of at least minTurnins turn-ins (or the whole visit), the walk there counted
-local function bestRate(v)
-	local best = 0
-	local pts = cutPoints(v)
-	for k, p in ipairs(pts) do
-		local c = v.c[p[1]]
-		if (p[2] >= R.ZONE.minTurnins or k == #pts) and c[1] > 0 then best = max(best, c[2] / c[1]) end
+	local function cost(r)
+		local c = R.Play(r, state, nil)
+		return c[#c] and c[#c][1] or huge, questCount(r)
 	end
+	local best = R.PlanWindow(state, rules, region, opts())
+	if #best == 0 then return best end
+	local bestT, bestN = cost(best)
+	local keep = { R.dropped, R.runQuests, R.blocked }
+	for _ = 1, R.ZONE_ITERS do
+		local out = ruinPick(best)
+		if next(out) then
+			local seed = {}
+			for _, st in ipairs(best) do if not out[st[2]] then seed[#seed + 1] = st end end
+			local r = R.PlanWindow(state, rules, region, opts({ seed = seed, noise = NOISE[rint(1, #NOISE)], rng = rnd }))
+			local t, n = cost(r)
+			if n > bestN or (n == bestN and t < bestT - 1) then
+				best, bestT, bestN = r, t, n
+				keep = { R.dropped, R.runQuests, R.blocked }
+			end
+		end
+	end
+	R.dropped, R.runQuests, R.blocked = keep[1], keep[2], keep[3]
 	return best
 end
--- leave where XP - stay x A x time is highest (A: the best other zone's XP/s); the visit cut there, played again.
--- R.ZONE.finish: never leave early, the visit does every quest of the zone it planned (the player's rules decide which)
-local function leaveAt(v, A, st)
-	local bi, bg = #v.r, -huge
-	if R.ZONE.finish then A = 0; bg = huge end
-	local minT = (R.ZONE.minStay or 0) * 60
-	local pts = cutPoints(v)
-	for k, p in ipairs(pts) do
-		local c = v.c[p[1]]
-		if c[1] >= minT or k == #pts then   -- (zone2: not before the minimum stay, unless the zone runs out)
-			local g = c[2] - R.ZONE.stay * A * c[1]
-			if g > bg + 1e-9 then bi, bg = p[1], g end
-		end
-	end
-	local r, partial = cutAt(v.r, bi, st.log)
-	if #r == 0 then return nil end
-	local c = R.Play(r, st, nil)
-	if #c == 0 or c[#c][1] <= 0 then return nil end
-	return { z = v.z, r = r, c = c, xp = c[#c][2], t = c[#c][1], partial = partial, bridged = v.bridged }
-end
 
-local ZONE_LOOK = 4   -- candidate zones looked at per visit wanted (R.ZONE.top / top2)
-function R.ZonePlan(state, rules, region, normal, prev)
-	local Z = R.ZONE
+-- the plan for the picked zone (nil: no zone picked, or nothing left in it; R.zoneState says which)
+function R.ZonePlan(state, rules)
+	local z = R.ZonePick()
+	if not z then R.zoneState = "none"; return nil end
 	R.ZS.plans = R.ZS.plans + 1
-	for _, s in ipairs(normal) do if s[1] == "dungeon" then R.ZS.normal = R.ZS.normal + 1; return nil end end
+	local qs = R.ZoneQuests(state, rules)[z] or {}
+	local fitOnly, outOnly = {}, {}
+	for id, fits in pairs(qs) do if fits then fitOnly[id] = true else outOnly[id] = true end end
+	local region = zoneSet(z)
+	local stage = R.stage
+	R.stage = "zone, quests within your settings"
+	local r1 = next(fitOnly) and zoneOrder(state, rules, region, fitOnly) or {}
 	local keep = { R.dropped, R.runQuests, R.blocked }
-	local function restore() R.dropped, R.runQuests, R.blocked = keep[1], keep[2], keep[3]; NQ.Travel.SetLevel(state.level) end
-	local stage = R.stage
-	-- 1. this zone's visits: planned, each zone's best rate, then each cut where leaving pays
-	-- (the cheap bound only shortlists: each of the best Z.top x ZONE_LOOK zones is planned, and every zone with a visit
-	-- competes by what its visit earns - a zone whose quests all fall out when planned, or whose bound flatters it, does
-	-- not crowd out a better one further down: Azshara at 41k XP/h was 16th by the bound for a level-56 character)
-	local first, rates = {}, {}
-	for _, zc in ipairs(zoneCands(state, rules, region, Z.top * (R.zoneQuick and 2 or ZONE_LOOK))) do
-		local v = planVisit(zc, state, rules)
-		if v then first[#first + 1] = v; rates[zc.z] = bestRate(v) end
-	end
-	if #first == 0 then restore(); R.ZS.normal = R.ZS.normal + 1; return nil end
-	local function other(z)   -- the best rate among the other zones
-		local a = 0
-		for z2, r in pairs(rates) do if z2 ~= z and r > a then a = r end end
-		return a
-	end
-	local visits = {}
-	for _, v in ipairs(first) do
-		local cut = leaveAt(v, other(v.z), state)
-		if cut then visits[#visits + 1] = cut end
-	end
-	if #visits == 0 then restore(); R.ZS.normal = R.ZS.normal + 1; return nil end
-	-- a visit's score blends its XP per hour and its total XP: (XP/h)^(1-w) x XP^w, w the "Total XP weight" setting,
-	-- so a zone with a quest or two at a high rate does not win over a zone full of good quests (w 30%: a zone with a
-	-- quarter of the XP needs about 1.8x the rate). A pair of visits (the look one visit further): their scores
-	-- averaged over their time
-	local w = min(1, max(0, (tonumber(NQ.db.zoneXPWeight) or 30) / 100))
-	local function blend(v) return (v.xp / v.t * 3600) ^ (1 - w) * max(v.xp, 1) ^ w end
-	for _, v in ipairs(visits) do v.s = blend(v) end
-	table.sort(visits, function(a, b)
-		local ra, rb = a.s, b.s
-		if ra ~= rb then return ra > rb end
-		return a.z < b.z
-	end)
-	-- 2. look one visit further from where each of the best ends: the pair with the most XP per second wins
-	local best, bestR
-	for k = 1, min(R.zoneQuick and 0 or Z.beam, #visits) do   -- (R.ZoneChain's later visits: no look further)
-		local v = visits[k]
-		local s2 = stateAfter(state, v.r, v.c, v.partial)
-		local seqR = v.s
-		local got = 0
-		for _, zc in ipairs(zoneCands(s2, rules, region, Z.top2 * ZONE_LOOK)) do
-			local w = planVisit(zc, s2, rules)
-			local cut = w and leaveAt(w, other(zc.z), s2)
-			if cut then seqR = max(seqR, (v.s * v.t + blend(cut) * cut.t) / (v.t + cut.t)); got = got + 1 end
-			if got >= Z.top2 then break end
-		end
-		if not bestR or seqR > bestR + 1e-9 then best, bestR = v, seqR end
-	end
-	if not best then best = visits[1]; bestR = best.s end   -- (beam 0: no look further)
-	local here = state.pos and state.pos[4]
-	if here and best.z ~= here then   -- stay where we are while it pays nearly as well
-		for _, v in ipairs(visits) do
-			if v.z == here and v.s >= (Z.sticky or 1) * best.s then best = v; R.ZS.sticky = (R.ZS.sticky or 0) + 1; break end
-		end
-	end
-	restore()
+	local s2 = #r1 > 0 and stateAfter(state, r1, R.Play(r1, state, nil)) or state
+	-- quests within the rules the first part could not take (not yet offered, the log full) go with the rest
+	local in1 = questSet(r1)
+	for id in pairs(fitOnly) do if not in1[id] and not s2.completed[id] then outOnly[id] = true end end
+	R.stage = "zone, quests outside your settings"
+	local r2 = next(outOnly) and zoneOrder(s2, outsideRules(rules), region, outOnly) or {}
 	R.stage = stage
-	if Z.polish and not R.zoneQuick then   -- refined inside the zone (warm start, hindsight), bridges held back, cut again
-		local set = zoneSet2(best.z)
-		if region then
-			local s2 = { __anyEnd = true, __extra = {} }
-			for k, v in pairs(set) do if type(k) == "number" and region[k] then s2[k] = v end end
-			for q in pairs(set.__extra) do if region[q[F.S][1]] then s2.__extra[q] = true end end
-			set = s2
-		end
-		R.lastOpts, R.runQuests = { noDungeons = true }, {}
-		local r = R.Variants(best.r, state, rules, set, prev)
-		r = stripBridges(r, set, state)
-		local c = #r > 0 and R.Play(r, state, nil) or {}
-		local cut = #c > 0 and leaveAt({ z = best.z, r = r, c = c }, other(best.z), state)
-		local partial = best.partial
-		if cut then r, partial = cut.r, cut.partial end
-		if R.X.hindsight and #r > 0 then r = R.Hindsight(r, state, rules, set) end
-		if #r > 0 then
-			c = R.Play(r, state, nil)
-			if #c > 0 and c[#c][1] > 0 then best = { z = best.z, r = r, c = c, xp = c[#c][2], t = c[#c][1], bridged = best.bridged, partial = partial } end
-		end
-		restore()
-		R.stage = stage
-	end
-	best.s = best.s or blend(best)   -- (a polished visit is scored again for the debug line)
-	-- the plan: that visit only. Log quests the normal plan leaves out (and this visit does not use) may be dropped
-	local set = questSet(best.r)
+	local planned = questSet(r1)
+	for id in pairs(questSet(r2)) do planned[id] = true end
 	local dropped = {}
-	for _, d in ipairs(keep[1] or {}) do if not set[d[1]] then dropped[#dropped + 1] = d end end
+	for _, d in ipairs(keep[1] or {}) do if qs[d[1]] ~= nil and not planned[d[1]] and d[2] ~= "value" then dropped[#dropped + 1] = d end end
 	R.dropped, R.runQuests, R.blocked = dropped, {}, keep[3]
-	R.ZS.used, R.ZS.visits, R.ZS.stripped = R.ZS.used + 1, R.ZS.visits + #first, R.ZS.stripped + (best.bridged or 0)
-	dbg("zone first: %d zones looked at; map %d for %.0f min, %.0f XP (%.0f XP/h; score %.0f, with the next visit %.0f), %d turn-ins held for a later visit",
-		#first, best.z, best.t / 60, best.xp, best.xp / best.t * 3600, best.s or 0, bestR, best.bridged or 0)
-	return best.r, best.partial
-end
--- Questing mode "Zone by zone": visit after visit, each planned from where the one before ends (level, position,
--- quests done, the log: stateAfter), until the plan holds the "Plan ahead" quest count or no zone has a visit left.
--- The first visit is planned in full (R.ZonePlan); the later ones skip the look one visit further and the polish
--- (R.zoneQuick): they are planned again once reached.
-function R.ZoneChain(state, rules, region, normal, prev)
-	local first, partial = R.ZonePlan(state, rules, region, normal, prev)
-	if not first or #first == 0 then return nil end
-	local dropped0, blocked0 = R.dropped, R.blocked
-	local want = R.lookOver or NQ.db.lookahead or 200
-	local route, seen, n = {}, {}, 0
-	local function add(r)
-		local n0 = n
-		for _, s in ipairs(r) do
-			route[#route + 1] = s
-			if s[1] ~= "dungeon" and not seen[s[2]] then seen[s[2]] = true; n = n + 1 end
-		end
-		return n > n0
-	end
-	add(first)
-	local stage = R.stage
-	local st = stateAfter(state, first, R.Play(first, state, nil), partial)
-	R.zoneQuick = true
-	for k = 2, 100 do
-		if n >= want then break end
-		R.stage = "zone by zone, visit " .. k
-		local r, p = R.ZonePlan(st, rules, region, {}, nil)
-		if not r or #r == 0 then break end
-		local c = R.Play(r, st, nil)
-		-- (a visit of turn-ins held from an earlier one adds no new quest but still moves on; one that adds no quest
-		-- and earns nothing would repeat itself to the 100th visit: an objective stateAfter cannot mark done)
-		if not add(r) and (#c == 0 or c[#c][2] <= 0) then
-			for _ = 1, #r do route[#route] = nil end
-			break
-		end
-		st = stateAfter(st, r, c, p)
-	end
-	R.zoneQuick = false
-	R.stage = stage
-	NQ.Travel.SetLevel(state.level)
-	local dropped = {}
-	for _, d in ipairs(dropped0 or {}) do if not seen[d[1]] then dropped[#dropped + 1] = d end end
-	R.dropped, R.runQuests, R.blocked = dropped, {}, blocked0
-	dbg("zone by zone: %d quests planned over the visits (plan ahead %d)", n, want)
+	local route = {}
+	for _, st in ipairs(r1) do route[#route + 1] = st end
+	for _, st in ipairs(r2) do st.outside = true; route[#route + 1] = st end
+	if #route == 0 then R.zoneState = "done"; return nil end
+	R.zoneState = #r1 > 0 and "on" or "outside"
+	R.ZS.used = R.ZS.used + 1
+	dbg("zone %d: %d quests within your settings, %d outside them", z, questCount(r1), questCount(r2))
 	return route
 end
 
@@ -4511,7 +4336,6 @@ end
 
 function R.Plan(state)
 	R.nowPlan = false   -- (in case a plan "right now" stopped half way)
-	R.zoneQuick = false   -- (in case a zone-by-zone chain stopped half way)
 	R.picked, R.pickedInfo = nil, nil   -- which plan won (withRepaired): the window's chat line after a re-plan
 	R.lookOver = nil   -- (the fallback's, in case a plan errored inside it)
 	R.riders = {}   -- (each quest of several dungeons gets a run of this plan: PlanWindow)
@@ -4520,6 +4344,18 @@ function R.Plan(state)
 	local ladder = R.Ladder()
 	NQ.Travel.SetLevel(state.level)
 	local db = NQ.db
+	-- zone by zone: the picked zone's quests (within the rules first); no zone picked or the zone done: Best XP's plan
+	R.zoneState = nil
+	if R.ZoneOn() then
+		local zr = R.ZonePlan(state, ladder[1])
+		if zr then
+			R.picked = "zone"
+			local steps
+			zr, steps = R.Finish(zr, state)
+			R.lastRoute = zr
+			return steps, 1
+		end
+	end
 	for li, rules in ipairs(ladder) do
 		R.stage = "all zones"
 		-- (the plan may count on abandoning log quests it does not use where the log would overflow: R.FitLog puts
@@ -4527,13 +4363,10 @@ function R.Plan(state)
 		local route = R.PlanPair(state, rules, nil)
 		if #route > 0 then
 			dbg("planning at level %.2f (%s)", state.level, R.stage or "")
-			-- questing modes: zone by zone (R.ZoneChain: visit after visit, as it is) or shortest near me (R.NearOrder)
-			local near = R.NearOn()
-			local zr = R.ZoneOn() and R.ZoneChain(state, rules, nil, route, prev) or nil
-			if zr then route = zr; R.picked = "zone" end
-			if near then
+			-- questing mode shortest near me (R.NearOrder)
+			if R.NearOn() then
 				route = R.NearOrder(route, state); R.picked = "near"
-			elseif not zr then
+			else
 				route = withRepaired(route, state, rules, nil)
 				route = R.Variants(route, state, rules, nil, prev)
 				if (R.LNS.iters or 0) > 0 then route = R.Improve(route, state, rules, nil) end
@@ -4623,6 +4456,7 @@ function R.ToSteps(route, state, abandonAt)
 		if st[1] == "obj" and st[5] then row[12], row[13], row[14], row[15] = 0, 0, "", st[5][12] or "" end
 		if st.note then row[16] = st.note end   -- sub-step number (Data/Notes.lua)
 		if st.rep then row[17] = st.rep end     -- reputation farm {faction, target, mob, kills}
+		if st.outside then row[26] = 1 end      -- zone by zone: a quest outside the player's settings
 		if st[1] == "dungeon" then
 			local d = NQ.W.dungeons[st[2]]
 			row[10], row[11], row[12] = d[1], floor(d[4] / 60), R.RunList(route, i, finServe)

@@ -842,15 +842,21 @@ local function routeRow(i)
 	return r
 end
 
--- one line of the list onto a row frame: "zone" heading, "step" (numbered, striped / highlighted) or "ding" marker
+-- one line of the list onto a row frame: "zone" heading, "step" (numbered, striped / highlighted), "ding" marker or
+-- "outside" marker (zone by zone: the quests outside the player's settings start here)
+local OUTSIDE_RGB = { 1, 0.6, 0.2 }
 local function fillRow(r, it)
-	r.zone:SetShown(it.kind == "zone"); r.line:SetShown(it.kind == "zone"); r.bar:SetShown(it.kind == "ding")
+	local marker = it.kind == "ding" or it.kind == "outside"
+	r.zone:SetShown(it.kind == "zone"); r.line:SetShown(it.kind == "zone"); r.bar:SetShown(marker)
+	if it.kind == "outside" then r.bar:SetColorTexture(OUTSIDE_RGB[1], OUTSIDE_RGB[2], OUTSIDE_RGB[3], 1)
+	else r.bar:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 1) end
 	if it.kind == "zone" then
 		r.num:SetText(""); r.txt:SetText(""); r.zone:SetText(it.text); r.bg:SetColorTexture(0, 0, 0, 0)
 		return
 	end
 	r.num:SetText(it.num and (it.num .. ".") or ""); r.txt:SetText(it.text)
 	if it.kind == "ding" then r.bg:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.16)
+	elseif it.kind == "outside" then r.bg:SetColorTexture(OUTSIDE_RGB[1], OUTSIDE_RGB[2], OUTSIDE_RGB[3], 0.16)
 	elseif it.num == 1 then r.bg:SetColorTexture(C.accent[1], C.accent[2], C.accent[3], 0.10)
 	elseif it.num % 2 == 0 then r.bg:SetColorTexture(1, 1, 1, 0.025)
 	else r.bg:SetColorTexture(0, 0, 0, 0) end
@@ -994,7 +1000,14 @@ function UI.UpdateRoute(force)
 	local items, y, lastZone = {}, 0, nil
 	local level, dings = NQ.state.level or 1, 0
 	local function add(it) it.top = y; items[#items + 1] = it; y = y + it.h end
+	local outside = false
 	for i, s in ipairs(list) do
+		-- zone by zone: one marker where the quests outside the player's settings start (they all come after)
+		if s[26] == 1 and not outside then
+			outside = true
+			add({ kind = "outside", h = 24,
+				text = "|cffff9933Outside your settings from here|r  |cff8a8c90the zone's quests within them are done|r" })
+		end
 		local zone = zoneName(s)
 		if zone and zone ~= lastZone then
 			add({ kind = "zone", text = zone:upper(), h = 30 })
@@ -1121,12 +1134,15 @@ local SECTIONS = {
 		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of quests whose way is blocked by monsters above your monster levels (the higher, the more) or near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
 	} },
 	{ "Planning", {
-		{ "questMode", "Questing mode", "Best XP: the most XP overall. Shortest near me: always the closest objective. Zone by zone: every quest of a zone, then the next zone.",
+		{ "questMode", "Questing mode", "Best XP: the most XP overall. Shortest near me: always the closest objective. Zone by zone: the quests of a zone you choose.",
 			choice = { { "best", "Best XP" }, { "near", "Shortest near me" }, { "zone", "Zone by zone" } } },
 		{ "nearPct", "XP threshold", "Only quests giving at least this share of grinding XP per hour, travel included.", 0, 200, 5,
 			function(v) return v .. "%" end, parent = "questMode", parentIs = "near" },
-		{ "zoneXPWeight", "Total XP weight", "How much a zone's total XP counts against its XP per hour. 0%: XP per hour only. Higher favors zones with more quests.", 0, 100, 5,
-			function(v) return v .. "%" end, parent = "questMode", parentIs = "zone" },
+		{ "zonePick", "Zone", "Its quests within your settings first, in the quickest order; then its other quests.",
+			page = "zones", button = "Choose", parent = "questMode", parentIs = "zone", summary = function()
+				local name = NQ.Guide.ZoneName(NQ.Router.ZonePick())
+				return name or "No zone chosen", name == nil
+			end },
 		{ "logLimit", "Quest log limit", "The plan keeps at most this many quests in your log at once.", 10, 40, 1, function(v) return v .. " quests" end },
 		{ "lookahead", "Plan ahead", "The plan holds this many quests, unless fewer are left to do.", 20, 300, 10, function(v) return v .. " quests" end },
 		{ "repMaxMin", "Longest reputation grind", "Skip quests whose reputation objective takes longer than this.", 0, 600, 15, function(v) return v == 0 and "None" or v < 60 and v .. " min" or string.format("%g h", v / 60) end },
@@ -1290,7 +1306,11 @@ local function settingRow(content, y, def, controls)
 		row:SetScript("OnMouseUp", function() UI.OpenSettingsPage(def.page) end)
 		local sumFs = text(row, "GameFontHighlightSmall", "RIGHT"); sumFs:SetWidth(140)
 		sumFs:SetPoint("RIGHT", b, "LEFT", -10, 0); sumFs:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-		controls[#controls + 1] = function() sumFs:SetText((def.summary())) end
+		controls[#controls + 1] = function()
+			sumFs:SetText((def.summary()))
+			local on = settingEnabled(def)   -- (greyed out while its parent is off)
+			row:SetAlpha(on and 1 or 0.4); b:EnableMouse(on); row:EnableMouse(on)
+		end
 	elseif def.range then
 		local r = def.range
 		local value = text(row, "GameFontHighlight", "RIGHT"); value:SetWidth(80)
@@ -1666,6 +1686,81 @@ end }
 function UI.ShowDungeonList()
 	UI.OpenSettingsPage("dungeons")
 	return dungeonCount
+end
+
+-- ------------------------------------------------------------------ page: zone picker ("Zone by zone" > Zone)
+-- Every zone with a quest this character can still do (NQ.Router.ZoneList), lowest level first: its level range, and
+-- for the quests within the player's settings and for all of them: how many, their XP and an estimate of XP per hour
+-- (Router.lua zoneEstimate). One zone at a time (NoobQuestCharDB.zonePick); a new pick re-routes when the page is left.
+do   -- (its own block: the file is near Lua 5.1's 200 locals)
+	local ZL_ROW, ZL_TOP = 40, 46
+	local zoneRows, zonePicked0 = 0, nil
+
+	local function kxp(v)
+		if v >= 1000 then return string.format("%.1fk", v / 1000) end
+		return tostring(math.floor(v + 0.5))
+	end
+	local function zoneStats(e)
+		if e.n == 0 then return "none" end
+		local rate = e.secs > 0 and (e.xp / e.secs * 3600) or 0
+		return e.n .. (e.n == 1 and " quest" or " quests") .. "  " .. kxp(e.xp) .. " XP  ~" .. kxp(rate) .. " XP/h"
+	end
+
+	PAGES.zones = { "Zone by zone: choose a zone", function(content, width)
+		local intro = text(content, "GameFontHighlightSmall"); intro:SetPoint("TOPLEFT", 4, -8); intro:SetWidth(width - 8)
+		intro:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+		intro:SetText("One zone at a time. Its quests within your settings come first, in the quickest order; then the rest of "
+			.. "its quests. Numbers are for quests you can still do: within your settings, and all of them. XP per hour is an estimate.")
+		local rows = {}
+		local function refresh()
+			for _, r in ipairs(rows) do if r:IsShown() then r.box:Set(NQ.char.zonePick == r.z) end end
+		end
+		return function()
+			zonePicked0 = zonePicked0 == nil and (NQ.char.zonePick or false) or zonePicked0
+			local list = NQ.Router.ZoneList(NQ.state)
+			local here = NQ.state.pos and NQ.state.pos[4]
+			for i, e in ipairs(list) do
+				local r = rows[i]
+				if not r then
+					r = CreateFrame("Button", nil, content)
+					r:SetSize(width, ZL_ROW)
+					local hl = r:CreateTexture(nil, "BACKGROUND"); hl:SetAllPoints(true); hl:SetColorTexture(C.row[1], C.row[2], C.row[3], C.row[4]); hl:Hide()
+					r:SetScript("OnEnter", function() hl:Show() end); r:SetScript("OnLeave", function() hl:Hide() end)
+					r.box = checkBox(r, function() NQ.char.zonePick = r.z; refresh() end)   -- (one at a time: a click picks)
+					r.box:SetPoint("LEFT", 8, 0)
+					r:SetScript("OnClick", function() r.box:Click() end)   -- the whole row picks it
+					r.name = text(r, "GameFontHighlight"); r.name:SetPoint("TOPLEFT", r.box, "TOPRIGHT", 10, 8)
+					r.range = text(r, "GameFontHighlightSmall"); r.range:SetPoint("TOPLEFT", r.name, "BOTTOMLEFT", 0, -3)
+					r.range:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+					r.fit = text(r, "GameFontHighlightSmall", "RIGHT"); r.fit:SetPoint("TOPRIGHT", -8, -7)
+					r.all = text(r, "GameFontHighlightSmall", "RIGHT"); r.all:SetPoint("TOPRIGHT", r.fit, "BOTTOMRIGHT", 0, -4)
+					r.all:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+					rows[i] = r
+				end
+				r:SetPoint("TOPLEFT", 0, -(ZL_TOP + (i - 1) * ZL_ROW))
+				r.z = e.z
+				r.name:SetText(e.name .. (e.z == here and "  |cff8a8c90(you are here)|r" or ""))
+				r.range:SetText(e.low > 0 and ("Levels " .. e.low .. (e.high > e.low and ("-" .. e.high) or "")) or "")
+				r.fit:SetText("Within your settings: " .. zoneStats(e.fit))
+				r.all:SetText("All quests: " .. zoneStats(e.all))
+				r:Show()
+			end
+			for i = #list + 1, #rows do rows[i]:Hide() end
+			refresh()
+			zoneRows = #list
+			return ZL_TOP + #list * ZL_ROW + 4
+		end
+	end, leave = function()
+		local was = zonePicked0
+		zonePicked0 = nil
+		if was ~= nil and (NQ.char.zonePick or false) ~= was and NQ.Router.ZoneOn() then NQ.Guide.ForceReroute() end
+	end }
+
+	-- the zone picker page; returns how many zones it lists
+	function UI.ShowZones()
+		UI.OpenSettingsPage("zones")
+		return zoneRows
+	end
 end
 
 -- ------------------------------------------------------------------ page: skipped quests ("Skipped quests")

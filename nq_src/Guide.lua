@@ -94,6 +94,25 @@ G.ZONE_PINS = {
 	  text = "While in the zone look out for Power Crystals for another quest, you need 7 of each" },
 }
 local function dist(pos, c, x, y) return pos[1] == c and math.sqrt((pos[2] - x) ^ 2 + (pos[3] - y) ^ 2) or math.huge end
+-- a zone's name (uiMap), or nil
+function G.ZoneName(z)
+	local w = z and NQ.W.zones and NQ.W.zones[z]
+	return w and w[6] or nil
+end
+-- questing mode "Zone by zone": a text-only pinned line on top while the route is past the zone's quests within the
+-- player's settings (the current step is marked outside, [26]), or no zone is picked, or the picked zone is done
+function G.ZonePin()
+	local R = NQ.Router
+	if not (R.ZoneOn and R.ZoneOn()) then return nil end
+	local name = G.ZoneName(R.ZonePick())
+	if not name then return "|cffffd100Zone by zone: choose a zone in Settings > Planning|r" end
+	if R.zoneState == "done" then return "|cffffd100" .. name .. ": every quest done - choose another zone in Settings > Planning|r" end
+	local s = G.steps and G.steps[1]
+	if s and s[26] == 1 then
+		return "|cffff9933" .. name .. ": no quests left within your settings - now doing quests outside them|r"
+	end
+	return nil
+end
 function G.PinnedLines()
 	local out, st, pos = {}, NQ.state, NQ.state.pos
 	for id in pairs(st.log or {}) do
@@ -140,6 +159,8 @@ function G.PinnedLines()
 			if short then table.insert(out, 1, { text = z.text, ready = true }) end
 		end
 	end
+	local zp = G.ZonePin()
+	if zp then table.insert(out, 1, { text = zp, ready = true }) end
 	return out
 end
 
@@ -1153,7 +1174,7 @@ function G.PickedText(rung)
 		s = string.format("the guide route, modified (%d of its quests kept, %d dropped, %d added)", i.kept, i.dropped, i.added)
 	elseif R.picked == "fallback" then s = "a newly planned route (lower-level quests: none left within your monster level limits)"
 	elseif R.picked == "fresh" then s = "a newly planned route (projects more XP than the guide route modified)"
-	elseif R.picked == "zone" then s = "a zone-by-zone route (every quest of this zone, then the next zone)"
+	elseif R.picked == "zone" then s = "the quests of " .. (G.ZoneName(R.ZonePick()) or "your zone") .. " (within your settings first, quickest order)"
 	elseif R.picked == "near" then s = string.format("a nearest-first route (quests at %d%%+ of grinding XP)", NQ.db.nearPct or 50)
 	elseif R.picked == "noguide" then s = "a newly planned route (no guide route to follow from here)"
 	elseif #G.steps == 1 and G.steps[1][1] == STEP.GRIND then s = "no quests left within your rules - grinding"
