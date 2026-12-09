@@ -1304,7 +1304,7 @@ local function settingRow(content, y, def, controls)
 	fs:SetWidth(((def[4] or def.range) and CONTENT_W - 310 or (def.page or def.choice) and CONTENT_W - 330 or CONTENT_W - 80) - indent)
 	fs:SetText(label)
 	local d = text(row, "GameFontHighlightSmall"); d:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	d:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", 0, -3); d:SetWidth(CONTENT_W - 20 - indent); d:SetText(desc)
+	d:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", 0, -3); d:SetWidth(CONTENT_W - (def.choice and 210 or 20) - indent); d:SetText(desc)   -- (a choice: wraps clear of its dropdown)
 	if def.parent then   -- a thin accent bar ties it to the option above
 		local bar = tex(row, "ARTWORK", C.accent); bar:SetSize(2, 26); bar:SetAlpha(0.5); bar:SetPoint("TOPLEFT", 16 + 28 * (depth - 1), -8)
 	end
