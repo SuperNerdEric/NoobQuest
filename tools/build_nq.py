@@ -733,6 +733,17 @@ def write_notes():
             if vias['accept']: out[qid]['viaAccept'] = vias['accept']
             if vias['turnin']: out[qid]['viaTurnin'] = vias['turnin']
             if n.get('viaLeash'): out[qid]['viaLeash'] = int(n['viaLeash'])
+            # orHave: {item: {classes, items}} - a needed item (bought) the player can do without: a class with the spell
+            # for it (Strahnbrad Mystery's fire damage: mages, warlocks, shamans, hunters) or another item in the bags.
+            # {[itemID] = {classMask, {itemID, ...}}} (Data.lua NQ.HaveFor)
+            if n.get('orHave'):
+                oh = {}
+                for it, o in n['orHave'].items():
+                    assert set(o) <= {'classes', 'items', 'why'} and all(c in qdb.CLASS_BITS for c in o.get('classes') or []), \
+                        ('orHave: unknown key or class', key)
+                    assert item_name(it) and all(item_name(x) for x in o.get('items') or []), ('orHave item not in data/items.json', key)
+                    oh[int(it)] = [class_mask(o.get('classes')), [int(x) for x in o.get('items') or []]]
+                out[qid]['orHave'] = oh
             # acceptLast: the giver offers the quest only once its objectives are done (Locked Away's cabinet opens with
             # its key in the bags): the router puts its accept after them, the guide keeps them due before the pickup
             # doneQuest: a step done once that quest is turned in (Mrs. Dalson's Diary read before the key hunt)

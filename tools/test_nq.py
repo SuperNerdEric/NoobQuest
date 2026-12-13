@@ -1981,6 +1981,30 @@ return "ok | quest " .. id .. " (" .. q[1] .. ")"
 print('auction house option:', _ah)
 if not _ah.startswith('ok'): sys.exit(1)
 
+# a needed item the player can do without (notes orHave): Strahnbrad Mystery's dynamite is an Auction House buy for a
+# warrior with empty bags, not for a mage (fire spells) nor for anyone carrying a fire wand
+_oh = L.execute('''
+local R, NQ = NoobQuest.Router, NoobQuest
+local q = NQ.Q[95534]
+if not q then return "Strahnbrad Mystery (95534) not loaded" end
+if not q.orHave then return "95534 has no orHave" end
+local cls = P.class
+P.class = "WARRIOR"
+local warrior = R.NeedsAuction(q)
+HAVE[5213] = 1   -- Scorching Wand
+local wand = R.NeedsAuction(q)
+HAVE[5213] = nil
+P.class = "MAGE"
+local mage = R.NeedsAuction(q)
+P.class = cls
+if not warrior then return "a warrior with no fire item is not sent to buy dynamite" end
+if wand then return "a Scorching Wand in the bags still buys dynamite" end
+if mage then return "a mage still buys dynamite" end
+return "ok"
+''')
+print('fire stand-ins (orHave):', _oh)
+if not _oh.startswith('ok'): sys.exit(1)
+
 # items the Auction House sells too (F.AHALT): the farm stop carries the buy as its alternative, the insertion keeps the
 # cheaper (farming credited its kills' XP at the grind rate), the setting off drops the alternative, and skipping the
 # buy step farms instead for this session without skipping the quest
