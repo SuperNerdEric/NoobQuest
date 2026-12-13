@@ -235,7 +235,7 @@ function R.NeedsAuction(q)
 	for _, p in ipairs(q[F.OBJ] or {}) do
 		local item = p[8]
 		if item and item > 0 and type(p[10]) == "string" and p[10]:find("Auction House$")
-			and not NQ.HaveItem(item, p[9] or 1) then return true end
+			and not NQ.HaveFor(q, item, p[9] or 1) then return true end
 	end
 	return false
 end
@@ -736,7 +736,7 @@ local function objStops(id, q, ref, out)
 		if p then
 		local item = p[8]
 		if item and item > 0 then
-			if not NQ.HaveItem(item, (R.ItemNeed(id, item, p[9] or 1))) and placed(p) then   -- (shared: see R.ItemNeed)
+			if not NQ.HaveFor(q, item, (R.ItemNeed(id, item, p[9] or 1))) and placed(p) then   -- (shared: see R.ItemNeed)
 				if not buys[item] then buys[item] = {}; order[#order + 1] = item end
 				table.insert(buys[item], p)
 			end

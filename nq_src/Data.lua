@@ -52,6 +52,19 @@ function NQ.HaveItem(item, n)
 	if not item then return false end
 	return NQ.ItemCount(item) >= (n or 1)
 end
+-- does the player have an item the quest needs, or what stands in for it (Data/Notes.lua orHave: a class with the
+-- spell for it, another item in the bags)? q: the quest (NQ.Q row; LoadData gives it its note's orHave)
+function NQ.HaveFor(q, item, n)
+	if NQ.HaveItem(item, n) then return true end
+	local o = q and q.orHave and q.orHave[item]
+	if not o then return false end
+	local ok, _, class = pcall(UnitClass, "player")
+	if ok and class and NQ.HasBit(o[1], NQ.CLASS_BITS[class] or 0) then return true end
+	for _, it in ipairs(o[2]) do
+		if NQ.HaveItem(it, 1) then return true end
+	end
+	return false
+end
 NQ.RACE_BITS = { Human = 1, Orc = 2, Dwarf = 4, NightElf = 8, Scourge = 16, Undead = 16, Tauren = 32, Gnome = 64,
 	Troll = 128, SkyborneA = 4294967296, SkyborneH = 8589934592 }
 NQ.CLASS_BITS = { WARRIOR = 1, PALADIN = 2, HUNTER = 4, ROGUE = 8, PRIEST = 16, SHAMAN = 64, MAGE = 128,
@@ -76,6 +89,9 @@ function NQ.LoadData(faction, race)
 	if L.Walks then L.Walks(NQ.Walks) end
 	NQ.Notes = {}   -- hand-written sub-steps for quests whose data alone gives vague steps (Data/Notes.lua)
 	if L.Notes then L.Notes(NQ.Notes) end
+	for id, n in pairs(NQ.Notes) do   -- items the quest can do without (NQ.HaveFor)
+		if n.orHave and NQ.Q[id] then NQ.Q[id].orHave = n.orHave end
+	end
 	NQ.ObjIcon = {}   -- the arrow's icon per objective / note sub-step (Data/ObjIcons.lua; Guide.ArrowIcon reads it)
 	if L.ObjIcons then L.ObjIcons(NQ.ObjIcon) end
 	NQ.DungeonChain = {}   -- dungeon quests and quests whose chain leads to one (kept when the log is full)

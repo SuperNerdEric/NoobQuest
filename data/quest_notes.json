@@ -8749,14 +8749,22 @@
   "replaces": [],
   "steps": [
    {
-    "text": "Deal fire damage on both bellows to summon elemental",
+    "text": "Fire damage on top of both bellows (dynamite works) summons elemental",
+    "useItem": 6714,
     "uiMap": 1416,
     "x": 60.96,
     "y": 46.91,
     "minutes": 2.0
    }
   ],
-  "source": "Wowhead review: Wowhead Forever quest 95534 comments (Arleos1, Killigann, Intorp, Trogor)"
+  "orHave": {
+   "6714": {
+    "classes": ["Mage", "Warlock", "Shaman", "Hunter"],
+    "items": [4358, 4365, 4378, 10507, 18641, 18588, 260792, 260798, 260814, 4598, 5069, 5208, 5210, 5213, 280766, 6953, 6220],
+    "why": "Fire sources the Wowhead Forever comments say lit the bellows (all 77 read 2026-12-13): Mage Flamestrike / Fireball, Warlock Rain of Fire / Hellfire, Shaman Magma / Searing Totem / Flametongue / Fire Nova, Hunter Immolation / Explosive Trap; other dynamite (SAF-T, Goblin Fishing Pole), fire wands (Fire, Smoldering, Burning, Scorching Wand), Satchel of Potions, Verigan's Fist and Meteor Shard procs. Oil of Immolation left out: 1 yes, 2 no."
+   }
+  },
+  "source": "Wowhead review: Wowhead Forever quest 95534 comments (Arleos1, Killigann, Intorp, Trogor); fire sources: all 77 comments read 2026-12-13"
  },
  "99191,99192,99193": {
   "replaces": [],

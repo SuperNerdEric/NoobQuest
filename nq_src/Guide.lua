@@ -364,7 +364,7 @@ local function satisfied(s)
 	end
 	if t == STEP.BUY then   -- (the route may buy before the accept: not being in the log yet is no reason to skip it)
 		return st.completed[id] or st.logDone[id] or NQ.char.skipped[id]
-			or NQ.HaveItem(s[12], (NQ.Router.ItemNeed(id, s[12], s[13] or 1)))   -- (other quests wanting it take theirs first)
+			or NQ.HaveFor(NQ.Q[id], s[12], (NQ.Router.ItemNeed(id, s[12], s[13] or 1)))   -- (other quests wanting it take theirs first)
 	end
 	if t == STEP.FP then return NQ.char.knownTaxi[id] end
 	if t == STEP.SETHEARTH then return NQ.db.setHearth == false or (id and id > 0 and NQ.char.bindInn == id) or st.bindName == s[10] end
