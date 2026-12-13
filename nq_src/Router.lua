@@ -3909,7 +3909,8 @@ R.FALLBACK_QUESTS = 16  -- quests in a fallback plan (once a few are done the pl
 -- ------------------------------------------------------------------ questing modes "Specific zone" and "Zone by zone"
 -- Specific zone (settings: questMode = "specific", the zone picked in Settings > Planning > Zone: NQ.char.zonePick,
 -- one at a time).
--- The plan holds that zone's quests only (every stop in the zone or the cities next to it: zoneSet): first every
+-- The plan holds that zone's quests only (every stop in the zone or the cities next to it: zoneSet; a quest of two
+-- bordering zones: homesOf, R.ZoneRegion): first every
 -- quest the player's rules allow, in the least time (zoneOrder), then the zone's other quests (any monster level,
 -- only the game's own level limits; a reputation grind longer than the rules allow), strictly after. Their stops are marked (st.outside, step [26] = 1: the full
 -- route's marker and the window's pinned line). No zone picked, or the zone done: the plan is Best XP's
@@ -3941,19 +3942,90 @@ R.ZoneSet = zoneSet
 -- too: r.past, R.Window), the game's own level limits still hold
 local function outsideRules(rules) return { above = 99, below = 99, guard = rules.guard, past = true } end
 
--- the zones a quest belongs to: every one (not a city) holding all its stops with its cities
-local function homesOf(q)
-	local s = q[F.S] and q[F.S][1]
-	if not s then return {} end
-	local zi = NQ.W.zoneInfo and NQ.W.zoneInfo[s]
-	local cands = { s }
-	if zi and zi[2] == 1 then cands = (NQ.W.adj and NQ.W.adj[s]) or {} end
-	local out = {}
-	for _, z in ipairs(cands) do
-		local i = NQ.W.zoneInfo and NQ.W.zoneInfo[z]
-		if not (i and i[2] == 1) and inRegion(q, zoneSet(z)) then out[#out + 1] = z end
+local function isCity(z)
+	local i = NQ.W.zoneInfo and NQ.W.zoneInfo[z]
+	return i and i[2] == 1
+end
+
+-- a zone with the zones bordering it, and all their cities (a quest of two zones: R.ZoneRegion)
+local wideSets = {}
+local function wideSet(z)
+	local s = wideSets[z]
+	if s then return s end
+	s = {}
+	for k in pairs(zoneSet(z)) do s[k] = true end
+	for _, v in ipairs((NQ.W.adj and NQ.W.adj[z]) or {}) do
+		if not isCity(v) then for k in pairs(zoneSet(v)) do s[k] = true end end
 	end
-	return out
+	wideSets[z] = s
+	return s
+end
+
+-- the zones (not cities) a quest's stops are in, and the zones next to its cities
+local function stopZones(q)
+	local zs, seen = {}, {}
+	local function add(z)
+		if not z or seen[z] then return end
+		seen[z] = true
+		if isCity(z) then
+			for _, v in ipairs((NQ.W.adj and NQ.W.adj[z]) or {}) do add(v) end
+		else zs[#zs + 1] = z end
+	end
+	add(q[F.S] and q[F.S][1])
+	add(q[F.E] and q[F.E][1])
+	for _, p in ipairs(q[F.OBJ] or {}) do add(p[1]) end
+	return zs
+end
+
+-- the zones a quest belongs to: every one (not a city) holding all its stops with its cities. A quest of two zones
+-- (given and turned in at Southshore, its monsters in Alterac Mountains): each zone of its stops whose borders hold
+-- the rest (that zone with the zones bordering it: wideSet); its plan walks into them (R.ZoneRegion)
+local homesCache = setmetatable({}, { __mode = "k" })
+local function homesOf(q)
+	local h = homesCache[q]
+	if h then return h end
+	h = {}
+	local s = q[F.S] and q[F.S][1]
+	if s then
+		local cands = { s }
+		if isCity(s) then cands = (NQ.W.adj and NQ.W.adj[s]) or {} end
+		for _, z in ipairs(cands) do
+			if not isCity(z) and inRegion(q, zoneSet(z)) then h[#h + 1] = z end
+		end
+		if not h[1] then
+			for _, z in ipairs(stopZones(q)) do
+				if inRegion(q, wideSet(z)) then h[#h + 1] = z; h.wide = true end
+			end
+		end
+	end
+	homesCache[q] = h
+	return h
+end
+
+-- the zones a zone's plan may go to: the zone and its cities, and the bordering zones its quests of two zones go to
+local regions, regionsOf = {}, nil
+function R.ZoneRegion(z)
+	if regionsOf ~= NQ.Q then regions, regionsOf = {}, NQ.Q end
+	local r = regions[z]
+	if r then return r end
+	r = {}
+	for k in pairs(zoneSet(z)) do r[k] = true end
+	for _, q in pairs(NQ.Q) do
+		local h = homesOf(q)
+		if h.wide then
+			for _, hz in ipairs(h) do
+				if hz == z then
+					local zs = { q[F.S] and q[F.S][1], q[F.E] and q[F.E][1] }
+					for _, p in ipairs(q[F.OBJ] or {}) do zs[#zs + 1] = p[1] end
+					local w = wideSet(z)   -- (an item that drops elsewhere too: only where inRegion found it)
+					for _, v in pairs(zs) do if v and w[v] then r[v] = true end end
+					break
+				end
+			end
+		end
+	end
+	regions[z] = r
+	return r
 end
 
 -- every zone's quests for this character: {[zone] = {[questID] = fits}}: not done or skipped, usable, no dungeon's,
@@ -4164,7 +4236,7 @@ function R.ZonePlan(state, rules, z, inOnly)
 	local qs = R.ZoneQuests(state, rules)[z] or {}
 	local fitOnly, outOnly = {}, {}
 	for id, fits in pairs(qs) do if fits then fitOnly[id] = true else outOnly[id] = true end end
-	local region = zoneSet(z)
+	local region = R.ZoneRegion(z)
 	local stage = R.stage
 	R.stage = "zone, quests within your settings"
 	local r1 = next(fitOnly) and zoneOrder(state, rules, region, fitOnly) or {}

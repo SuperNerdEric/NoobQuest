@@ -590,7 +590,7 @@ function S.ZoneSearch(opts)
 				NQ.state = s2
 				T.SetLevel(s2.level)
 				R.planLevel = s2.level
-				local r = R.ZoneOrder(s2, rules, R.ZoneSet(c.z), only)
+				local r = R.ZoneOrder(s2, rules, R.ZoneRegion(c.z), only)
 				plans = plans + 1
 				if #r == 0 then break end
 				local curve = R.Play(r, s2, nil)
