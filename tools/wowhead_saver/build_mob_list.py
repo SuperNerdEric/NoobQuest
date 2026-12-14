@@ -7,6 +7,8 @@ Sources:
 
 Left out: placeholder NPCs (triggers, GM-only, <NYI>, [DND], test NPCs, ...) and QuestieDB NPCs
 Wowhead doesn't list (player totems and the like). Order, each by NPC ID:
+  0. monsters of the zones in priority_zones.json (Mount Hyjal), zone by zone: NPCs that spawn
+     there (QuestieDB) or are on the zone's Wowhead page; the hostile ones, then the neutral ones;
   1. mobs that drop an item QuestieDB knows (mostly quest items);
   2. other mobs: not friendly to both factions in QuestieDB, with spawns;
   3. NPCs Wowhead marks hostile that 1-2 missed (QuestieDB calls them friendly, or they have no
@@ -24,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 NPCS = os.path.join(ROOT, 'data', 'npcs.json')
 ITEMS = os.path.join(ROOT, 'data', 'items.json')
 WOWHEAD = os.path.join(HERE, 'wowhead_npcs.json')
+ZONES = os.path.join(HERE, 'priority_zones.json')
 OUT = os.path.join(HERE, 'mobs.js')
 
 PLACEHOLDER = re.compile(r'trigger|only gm|<\s*nyi\s*>|\bdnd\b|visual|bunny|invisible|\[ph\]|unused|\btest\b', re.I)
@@ -74,7 +77,37 @@ for nid, row in wh.items():
     if nid not in tier and str(nid) not in npcs and not PLACEHOLDER.search(row[0] or ''):
         tier[nid] = (3, row[0] or '')
 
+
+def monster_kind(nid):
+    """'hostile' or 'neutral' to at least one faction, or None (friendly to both). Uses Wowhead's
+    reaction; QuestieDB's faction when Wowhead has none (counted as hostile)."""
+    react = (wh.get(nid) or [None] * 4)[3]
+    if react and any(r is not None for r in react):
+        if -1 in react:
+            return 'hostile'
+        return 'neutral' if 0 in react else None
+    v = npcs.get(str(nid))
+    return 'hostile' if v and v.get('friendlyToFaction') != 'AH' else None
+
+
+# Priority zones go in front of everything: their tiers are numbered below 0, hostile NPCs
+# first, then neutral ones (beasts, critters).
+zones = json.load(open(ZONES, encoding='utf-8'))['zones'] if os.path.exists(ZONES) else []
+ZONE_TIERS = [f"{z['name']} {kind}" for z in zones for kind in ('hostile', 'neutral')]
+for rank, z in enumerate(zones):
+    members = set(z.get('wowhead_npcs') or [])
+    members |= {int(k) for k, v in npcs.items()
+                if v.get('zoneID') == z['id'] or str(z['id']) in (v.get('spawns') or {})}
+    for nid in sorted(members):
+        kind = monster_kind(nid)
+        if nid in tier and tier[nid][0] >= 0 and kind:
+            t = 2 * rank + (kind == 'neutral')
+            tier[nid] = (t - len(ZONE_TIERS), tier[nid][1])
+TIERS = ZONE_TIERS + TIERS
+
 order = sorted(tier, key=lambda i: (tier[i][0], i))
+for i in tier:  # make tier numbers index TIERS
+    tier[i] = (tier[i][0] + len(ZONE_TIERS), tier[i][1])
 counts = [sum(1 for t, _ in tier.values() if t == n) for n in range(len(TIERS))]
 
 rows = ',\n'.join(json.dumps([i, tier[i][1]], ensure_ascii=False) for i in order)
