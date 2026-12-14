@@ -76,7 +76,8 @@ function R.DungeonOf(q)
 	local alt = q[F.ALTDUN]
 	if alt and alt ~= 0 then did = R.riderRoute and riderRun(alt, R.riderRoute) or R.riders[q] end
 	if not (did and did > 0) and nearElite(q) then did = q[F.NEAR] end
-	if did and did > 0 and R.DungeonsOn() and NQ.W.dungeons and NQ.W.dungeons[did] then return did end
+	-- (a checked chain's step inside a dungeon brings its run even with dungeon quests off: "Attunement/Chain")
+	if did and did > 0 and (R.DungeonsOn() or R.ChainQuest(q)) and NQ.W.dungeons and NQ.W.dungeons[did] then return did end
 end
 
 -- a quest filed under a dungeon although nothing of it is inside (F.NEAR: in the caves and tunnels in front of the
@@ -115,6 +116,78 @@ function R.MustFeeder(q)
 		end
 	end
 	return feeders[q] or false
+end
+
+-- ------------------------------------------------------------------ attunements and chains
+-- "Attunement/Chain" (db.chainQuests): long chains the player wants finished whatever their XP, picked on their own
+-- page (NQ.char.mustChains = {[last quest] = true}, per character). Each checked chain's steps (the last quest and
+-- every quest it needs first, PREALL and one way in through PREANY) are picked before any ordinary quest as soon as
+-- the plan can fit them (PlanWindow's chain pass), at the player's level settings. They are group content like a
+-- checked dungeon's: elite steps are fine, a step inside a dungeon brings its run even with dungeon quests off, the
+-- guide route is not followed and hindsight never drops them.
+-- R.CHAINS: {last quest, name, note} - In Dreams: Tirion Fordring's story (Western and Eastern Plaguelands, one
+-- Stratholme step, an elite escort out of Hearthglen)
+R.CHAINS = {
+	{ 5944, "In Dreams", "Tirion Fordring's story, through Stratholme" },
+}
+function R.ChainOn() return NQ.db.chainQuests and true or false end
+-- a chain's quests this character could do, earlier steps first: {questID, ...}
+local chainLists = {}
+function R.ChainQuests(last)
+	if chainLists[last] then return chainLists[last] end
+	local out, seen = {}, {}
+	local function walk(id, depth)
+		if seen[id] or depth > 40 then return end
+		seen[id] = true
+		local q = NQ.Q[id]
+		if not q then return end
+		for _, p in ipairs(q[F.PREALL] or {}) do walk(p, depth + 1) end
+		local py = q[F.PREANY]
+		if py and #py > 0 then   -- one way in: the first step this character has data for
+			for _, p in ipairs(py) do if NQ.Q[p] then walk(p, depth + 1); break end end
+		end
+		out[#out + 1] = id
+	end
+	walk(last, 0)
+	chainLists[last] = out
+	return out
+end
+-- every quest of the checked chains: {[quest row] = true}, rebuilt when the checked chains change
+local chainSet, chainKey
+function R.ChainQuest(q)
+	if not (R.ChainOn() and NQ.char and NQ.char.mustChains) then return false end
+	local key = ""
+	for _, c in ipairs(R.CHAINS) do if NQ.char.mustChains[c[1]] then key = key .. c[1] .. "," end end
+	if key ~= chainKey then
+		chainSet, chainKey = {}, key
+		for _, c in ipairs(R.CHAINS) do
+			if NQ.char.mustChains[c[1]] then
+				for _, id in ipairs(R.ChainQuests(c[1])) do if NQ.Q[id] then chainSet[NQ.Q[id]] = true end end
+			end
+		end
+	end
+	return chainSet[q] or false
+end
+-- at least one chain is checked
+function R.AnyChain()
+	if not (R.ChainOn() and NQ.char and NQ.char.mustChains) then return false end
+	for _, c in ipairs(R.CHAINS) do if NQ.char.mustChains[c[1]] then return true end end
+	return false
+end
+-- a chain's quests this character could ever do (faction, race, class) and how many of them are done
+function R.ChainOffer(last)
+	local n, done = 0, 0
+	local comp = NQ.state and NQ.state.completed or {}
+	for _, id in ipairs(R.ChainQuests(last)) do
+		local q = NQ.Q[id]
+		local rm, cm = q[F.RACE], q[F.CLASS]
+		if not (rm and rm > 0 and not HasBit(rm, NQ.RACE_BITS[NQ.race] or 0))
+			and not (cm and cm > 0 and not HasBit(cm, NQ.CLASS_BITS[NQ.class] or 0)) then
+			n = n + 1
+			if comp[id] then done = done + 1 end
+		end
+	end
+	return n, done
 end
 
 -- a quest started by an item normal monsters out in the world drop (The Collector's Gold Pickup Schedule from the
@@ -255,9 +328,10 @@ function R.EliteOn() return NQ.db.includeElite or R.zoneElite end
 function R.Usable(q, depth)
 	local fl = q[F.FLAGS]
 	if NQ.db.buyAuction == false and R.NeedsAuction(q) then return false end
-	local dq = R.DungeonOf(q) or R.NearMust(q) or R.MustFeeder(q)
-	-- "Prioritize specific dungeons" with dungeons checked: no other dungeon's quests are planned
-	if dq and R.DungeonOf(q) and R.AnyMust() and not R.IsMust(R.DungeonOf(q)) then return false end
+	local dq = R.DungeonOf(q) or R.NearMust(q) or R.MustFeeder(q) or R.ChainQuest(q)
+	-- "Prioritize specific dungeons" with dungeons checked: no other dungeon's quests are planned (a checked chain's
+	-- step still is)
+	if dq and R.DungeonOf(q) and R.AnyMust() and not R.IsMust(R.DungeonOf(q)) and not R.ChainQuest(q) then return false end
 	if (HasBit(fl, FLAG.dungeon) and not dq) or HasBit(fl, FLAG.event) or HasBit(fl, FLAG.profession) or HasBit(fl, FLAG.repeatable)
 		or (HasBit(fl, FLAG.itemStarted) and not ((q[F.SITEM] or 0) > 0 and NQ.HaveItem(q[F.SITEM], 1))   -- the item is in our bags
 			and not R.DropInside(q)   -- (or it drops in the run of a checked dungeon)
@@ -1907,7 +1981,7 @@ function R.DungeonList()
 	table.sort(out, function(a, b) if a[3] ~= b[3] then return a[3] < b[3] end return a[2] < b[2] end)
 	return out
 end
-function R.UseGuide() return NQ.db.useCached and not NQ.db.prioritizeDungeons and (NQ.db.questMode or "best") == "best" end
+function R.UseGuide() return NQ.db.useCached and not NQ.db.prioritizeDungeons and not R.AnyChain() and (NQ.db.questMode or "best") == "best" end
 
 -- the highest level at which most of the dungeon's monsters still give XP (not grey, and Forever's rule: none from
 -- monsters more than 12 levels below us)
@@ -2500,7 +2574,7 @@ function R.PlanWindow(state, rules, region, opts)
 				return 0, 99, nil
 			end
 			-- (a checked dungeon's quest done outside, or an earlier step of its chain: group content like the run)
-			local grp = R.NearMust(q) or R.MustFeeder(q)
+			local grp = R.NearMust(q) or R.MustFeeder(q) or R.ChainQuest(q)
 			if (HasBit(fl, FLAG.eliteTarget) and not R.EliteOn() and not grp) or (HasBit(fl, FLAG.dungeon) and not grp)
 				or (HasBit(fl, FLAG.diesOnPurpose) and NQ.IsHardcore()) then
 				unsafe[id] = HasBit(fl, FLAG.diesOnPurpose) and "hardcore" or true; return nil
@@ -2509,7 +2583,7 @@ function R.PlanWindow(state, rules, region, opts)
 			if not lo then unsafe[id] = true; return nil end
 			return lo, 99, flo
 		end
-		if opts.noDungeons and R.DungeonOf(q) then return nil end
+		if opts.noDungeons and R.DungeonOf(q) and not R.ChainQuest(q) then return nil end
 		if not R.Usable(q) or not inRegion(q, region) then return nil end
 		local lo, hi, fl, runLo = R.Window(q, rules)
 		if not lo then return nil end
@@ -2912,6 +2986,20 @@ function R.PlanWindow(state, rules, region, opts)
 		end
 		mustPass()
 		if best and best.kind == "must" then forced = true end   -- (nothing else is weighed this round)
+		-- "Attunement/Chain": the next step of a checked chain the plan can fit comes before any ordinary pick
+		if not best and not forced and not opts.only and not R.nowPlan and R.AnyChain() then
+			for _, c in ipairs(R.CHAINS) do
+				if NQ.char.mustChains[c[1]] then
+					for _, id in ipairs(R.ChainQuests(c[1])) do
+						if not planned[id] and not done[id] and Q[id] then
+							local r, add, v = try(id, route)
+							if r then best = { v / max(add, 30), { id }, r, add, huge, kind = "chain" }; break end
+						end
+					end
+					if best then forced = true; break end
+				end
+			end
+		end
 		-- the best single pick on route rt from the shortlist: {ratio, {id}, r, add, rk, v}; into cands (when given) every
 		-- pick that beats the bar
 		local function bestSingle(rt, cands)
@@ -3796,7 +3884,7 @@ function R.Hindsight(route, state, rules, region)
 	local bestS = scoreCurve(base.curve, state)
 	local s0, nDrop, nPull = bestS, 0, 0
 	local T = R.SCORE_HOURS * 3600
-	local function fixed(id) return log[id] or inRun[id] or not Q[id] or R.DungeonOf(Q[id]) end
+	local function fixed(id) return log[id] or inRun[id] or not Q[id] or R.DungeonOf(Q[id]) or R.ChainQuest(Q[id]) end
 
 	-- 1. drop: from the last quest the score sees back to the first
 	local order, seen = {}, {}

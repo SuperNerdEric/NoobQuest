@@ -22,6 +22,7 @@ NQ.defaults = {
 	includeDungeons = false, -- route dungeon quests: one run per dungeon does all its quests (run time x1.5, group XP)
 	prioritizeSpecific = false,
 	dungeonNow = false,         -- ... and the plan is only those dungeons' quests, right now (Router.lua R.PlanNow) -- ... and the dungeons checked in its list (NoobQuestCharDB.mustDungeons) are a must
+	chainQuests = false,        -- "Attunement/Chain": the chains checked on its page (NoobQuestCharDB.mustChains) are a must (Router.lua "attunements and chains")
 	prioritizeDungeons = false, -- gather each dungeon's quests (and their chains) for one run, before it goes grey (Router.lua "dungeon priority")
 	questMode = "best", -- "best": the most XP over the plan (the guide route while it fits); "near": "Shortest near me" (Router.lua R.NearOrder); "specific": "Specific zone", the zone picked (NoobQuestCharDB.zonePick, R.ZonePlan); "zone": "Zone by zone", the race's zone route (R.ZoneSeqPlan)
 	nearPct = 50,       -- "near": quests must give at least this % of the grinding XP rate (their travel included)
@@ -354,6 +355,7 @@ local function initChar(c)
 	c.skipped = c.skipped or {}
 	c.keepInLog = c.keepInLog or {}       -- quests the player chose to keep when NoobQuest suggested abandoning them
 	c.mustDungeons = c.mustDungeons or {}   -- "Prioritize specific dungeons": {[dungeonID] = true}
+	c.mustChains = c.mustChains or {}       -- "Attunement/Chain": {[the chain's last quest] = true}
 	-- c.zonePick: questing mode "Specific zone", the zone picked (uiMap) or nil; c.zoneSeqIdx: "Zone by zone", the
 	-- zone route's visit we are on (R.ZoneSeqPlan)
 	c.logSeen = c.logSeen or {}       -- quests seen in the log or accepted (found again under a collapsed header)
@@ -366,7 +368,7 @@ end
 -- the old one's progress: a fresh level 1 started its guide route at a turn-in the old character had worked toward.
 -- The save remembers the character's GUID; a different one wipes the progress (settings and the dungeon picks stay).
 -- (UnitGUID may not be known at ADDON_LOADED: checked at PLAYER_ENTERING_WORLD, before the guide starts.)
-local KEEP = { settings = true, mustDungeons = true, bindAlias = true, zonePick = true }
+local KEEP = { settings = true, mustDungeons = true, mustChains = true, bindAlias = true, zonePick = true }
 local function checkRecreated()
 	local c, guid = NoobQuestCharDB, UnitGUID and UnitGUID("player")
 	if type(c) ~= "table" or type(guid) ~= "string" then return end
