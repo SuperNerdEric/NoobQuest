@@ -143,17 +143,17 @@ end
 -- with Heart of Disruption. Alliance: An Alarming Request (Southshore) ... Friend of the Kirin Tor (92459); Horde:
 -- Prison Break In and Key to the City (the Grimy Key) for Dalaran Patrols, Blood in the Streets ... Shrewd
 -- Negotiations (97287), all from Magus Wordeen Voidglare in Tarren Mill
-R.CHAINS = {
-	{ { 5944 }, "In Dreams", "Tirion Fordring's story, through Stratholme" },
-	{ { 5505, 5511 }, "The Key to Scholomance", "the Skeleton Key, through Un'Goro" },
-	{ { 6502, 6602 }, "Onyxia Attunement", "Drakefire Amulet / Blood of the Black Dragon Champion" },
-	{ { 4743 }, "Seal of Ascension", "the Upper Blackrock Spire key" },
-	{ { 3802 }, "Shadowforge Key", "Dark Iron Legacy, the Blackrock Depths key" },
-	{ { 7046 }, "Scepter of Celebras", "the Maraudon teleport staff" },
-	{ { 92459, 97287 }, "Dalaran Sewer Key", "the City of Dalaran key" },
+R.CHAINS = {   -- {last quests (first one this character can take), the game's own item or quest name, the common name}
+	{ { 5944 }, "In Dreams", "Tirion Fordring's chain, through Stratholme" },
+	{ { 5505, 5511 }, "Skeleton Key", "Scholomance key" },
+	{ { 6502, 6602 }, "Drakefire Amulet", "Onyxia attunement" },
+	{ { 4743 }, "Seal of Ascension", "Upper Blackrock Spire key" },
+	{ { 3802 }, "Shadowforge Key", "Blackrock Depths key" },
+	{ { 7046 }, "Scepter of Celebras", "Maraudon teleport staff" },
+	{ { 92459, 97287 }, "Dalaran Sewer Key", "City of Dalaran key" },
 	{ { 84195, 84196, 84197, 84198, 84199, 84200, 84201, 84202, 97450,     -- Alliance, Druid ... Warrior, Shaman
 		84203, 84204, 84205, 84206, 84207, 84208, 84209, 84210, 97414 },   -- Horde, Druid ... Warrior, Paladin
-		"Tier 0.5 Dungeon Set", "your class's Dungeon Set 2, Anthion and Bodley" },
+		"Saving the Best for Last", "Tier 0.5 Dungeon Set" },
 }
 -- the chains this character's faction has: {{last quest, name, note}, ...} (NQ.char.mustChains is keyed by that quest)
 local chainList
