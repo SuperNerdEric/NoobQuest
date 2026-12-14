@@ -1210,7 +1210,7 @@ local SECTIONS = {
 		{ "chainQuests", "Attunement/Chain", "Plan only the checked chains' quests you can get now, nothing else.",
 			page = "chains", summary = function()
 				local n = 0
-				for _, c in ipairs(NQ.Router.CHAINS) do if NQ.char and NQ.char.mustChains and NQ.char.mustChains[c[1]] then n = n + 1 end end
+				for _, c in ipairs(NQ.Router.ChainList()) do if NQ.char and NQ.char.mustChains and NQ.char.mustChains[c[1]] then n = n + 1 end end
 				return n == 0 and "No chains checked" or n .. (n == 1 and " chain" or " chains") .. " checked", n == 0
 			end },
 	} },
@@ -1826,7 +1826,7 @@ function UI.ShowDungeonList()
 end
 
 -- ------------------------------------------------------------------ page: chain list ("Attunement/Chain")
--- Every chain NoobQuest knows (NQ.Router.CHAINS): its name, what it is, how many of its quests are done, and a check
+-- Every chain NoobQuest knows for our faction (NQ.Router.ChainList): its name, what it is, how many of its quests are done, and a check
 -- box; the checked ones are saved per character (NoobQuestCharDB.mustChains) and the planner puts their steps first
 -- (Router.lua "attunements and chains").
 PAGES.chains = { "Attunement/Chain", function(content, width)
@@ -1836,7 +1836,7 @@ PAGES.chains = { "Attunement/Chain", function(content, width)
 	local rows = {}
 	return function()   -- (counts follow quests done since the page last opened)
 		local must = NQ.char.mustChains
-		for i, c in ipairs(NQ.Router.CHAINS) do
+		for i, c in ipairs(NQ.Router.ChainList()) do
 			local r = rows[i]
 			if not r then
 				r = CreateFrame("Button", nil, content)
@@ -1859,7 +1859,7 @@ PAGES.chains = { "Attunement/Chain", function(content, width)
 			r.box:Set(must[c[1]])
 			r:Show()
 		end
-		return DL_TOP + #NQ.Router.CHAINS * DL_ROW + 4
+		return DL_TOP + #NQ.Router.ChainList() * DL_ROW + 4
 	end
 end }
 

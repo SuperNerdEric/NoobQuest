@@ -125,11 +125,27 @@ end
 -- and every quest it needs first, PREALL and one way in through PREANY) that the game offers at our level, at only
 -- the game's own level limits. They are group content like a checked dungeon's: elite steps are fine and a step inside
 -- a dungeon brings its run even with dungeon quests off.
--- R.CHAINS: {last quest, name, note} - In Dreams: Tirion Fordring's story (Western and Eastern Plaguelands, one
--- Stratholme step, an elite escort out of Hearthglen)
+-- R.CHAINS: {{last quest, ...}, name, note}: the last quest of each faction's version (the one in this character's
+-- quest data is used: NQ.Q holds only our faction's quests, so the player never picks a faction).
+-- In Dreams: Tirion Fordring's story (Western and Eastern Plaguelands, one Stratholme step, an elite escort out of
+-- Hearthglen; both factions). The Key to Scholomance: Alliance from Chillwind Camp (Clear the Way ... 5505), Horde
+-- from the Bulwark (Scarlet Diversions ... 5511); both through Gadgetzan, Un'Goro's Fire Plume Ridge and Araj
 R.CHAINS = {
-	{ 5944, "In Dreams", "Tirion Fordring's story, through Stratholme" },
+	{ { 5944 }, "In Dreams", "Tirion Fordring's story, through Stratholme" },
+	{ { 5505, 5511 }, "The Key to Scholomance", "the Skeleton Key, through Un'Goro" },
 }
+-- the chains this character's faction has: {{last quest, name, note}, ...} (NQ.char.mustChains is keyed by that quest)
+local chainList
+function R.ChainList()
+	if chainList then return chainList end
+	chainList = {}
+	for _, c in ipairs(R.CHAINS) do
+		for _, id in ipairs(c[1]) do
+			if NQ.Q and NQ.Q[id] then chainList[#chainList + 1] = { id, c[2], c[3] }; break end
+		end
+	end
+	return chainList
+end
 function R.ChainOn() return NQ.db.chainQuests and true or false end
 -- a chain's quests this character could do, earlier steps first: {questID, ...}
 local chainLists = {}
@@ -157,10 +173,10 @@ local chainSet, chainKey
 function R.ChainQuest(q)
 	if not (R.ChainOn() and NQ.char and NQ.char.mustChains) then return false end
 	local key = ""
-	for _, c in ipairs(R.CHAINS) do if NQ.char.mustChains[c[1]] then key = key .. c[1] .. "," end end
+	for _, c in ipairs(R.ChainList()) do if NQ.char.mustChains[c[1]] then key = key .. c[1] .. "," end end
 	if key ~= chainKey then
 		chainSet, chainKey = {}, key
-		for _, c in ipairs(R.CHAINS) do
+		for _, c in ipairs(R.ChainList()) do
 			if NQ.char.mustChains[c[1]] then
 				for _, id in ipairs(R.ChainQuests(c[1])) do if NQ.Q[id] then chainSet[NQ.Q[id]] = true end end
 			end
@@ -171,7 +187,7 @@ end
 -- at least one chain is checked
 function R.AnyChain()
 	if not (R.ChainOn() and NQ.char and NQ.char.mustChains) then return false end
-	for _, c in ipairs(R.CHAINS) do if NQ.char.mustChains[c[1]] then return true end end
+	for _, c in ipairs(R.ChainList()) do if NQ.char.mustChains[c[1]] then return true end end
 	return false
 end
 -- a chain's quests this character could ever do (faction, race, class) and how many of them are done
@@ -2368,7 +2384,7 @@ function R.NowSet(state)
 		end
 	end
 	if R.AnyChain() then   -- "Attunement/Chain": the checked chains' steps
-		for _, c in ipairs(R.CHAINS) do
+		for _, c in ipairs(R.ChainList()) do
 			if NQ.char.mustChains[c[1]] then for _, id in ipairs(R.ChainQuests(c[1])) do can(id, 0) end end
 		end
 	end
