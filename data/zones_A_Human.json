@@ -6,1578 +6,1542 @@
  "width": 8,
  "iters": 8,
  "builder": "nq_src/Simulate.lua S.ZoneSearch",
- "nvisits": 174,
+ "nvisits": 170,
  "grindHours": 0,
  "level": 60,
- "plans": 17966,
- "hours": 175.34637455897865,
- "cpu": 516.6,
+ "hours": 175.1275160180765,
+ "plans": 17636,
+ "cpu": 469.0,
  "visits": [
   {
-   "minutes": 295,
-   "quests": 51,
-   "name": "Teldrassil",
    "zone": 1438,
+   "name": "Teldrassil",
+   "quests": 51,
    "tier": 1,
    "to": 11.56,
-   "from": 1
+   "from": 1,
+   "minutes": 295
   },
   {
-   "minutes": 15,
-   "quests": 5,
-   "name": "Westfall",
    "zone": 1436,
+   "name": "Westfall",
+   "quests": 5,
    "tier": 1,
    "to": 11.82,
-   "from": 11.56
+   "from": 11.56,
+   "minutes": 15
   },
   {
-   "minutes": 213,
-   "quests": 50,
-   "name": "Dun Morogh",
    "zone": 1426,
+   "name": "Dun Morogh",
+   "quests": 50,
    "tier": 1,
    "to": 14.76,
-   "from": 11.82
+   "from": 11.82,
+   "minutes": 213
   },
   {
-   "minutes": 111,
-   "quests": 26,
-   "name": "Darkshore",
    "zone": 1439,
+   "name": "Darkshore",
+   "quests": 26,
    "tier": 1,
    "to": 16.63,
-   "from": 14.76
+   "from": 14.76,
+   "minutes": 111
   },
   {
-   "minutes": 190,
-   "quests": 18,
-   "name": "The Barrens",
    "zone": 1413,
+   "name": "The Barrens",
+   "quests": 18,
    "tier": 1,
    "to": 18.92,
-   "from": 16.63
+   "from": 16.63,
+   "minutes": 190
   },
   {
-   "minutes": 181,
+   "zone": 1439,
+   "name": "Darkshore",
    "quests": 28,
-   "name": "Darkshore",
-   "zone": 1439,
    "tier": 1,
-   "to": 20.91,
-   "from": 18.92
+   "to": 20.89,
+   "from": 18.92,
+   "minutes": 176
   },
   {
-   "minutes": 65,
+   "zone": 1440,
+   "name": "Ashenvale",
    "quests": 7,
-   "name": "Ashenvale",
-   "zone": 1440,
    "tier": 1,
-   "to": 21.39,
-   "from": 20.91
+   "to": 21.37,
+   "from": 20.89,
+   "minutes": 65
   },
   {
-   "minutes": 106,
-   "quests": 21,
-   "name": "Redridge Mountains",
    "zone": 1433,
+   "name": "Redridge Mountains",
+   "quests": 21,
    "tier": 1,
-   "to": 22.5,
-   "from": 21.39
+   "to": 22.48,
+   "from": 21.37,
+   "minutes": 110
   },
   {
-   "minutes": 98,
-   "quests": 4,
-   "name": "Darkshore",
    "zone": 1439,
-   "tier": 1,
-   "to": 23.2,
-   "from": 22.5
-  },
-  {
-   "minutes": 61,
-   "quests": 5,
-   "name": "Ashenvale",
-   "zone": 1440,
-   "tier": 1,
-   "to": 23.65,
-   "from": 23.2
-  },
-  {
-   "minutes": 33,
-   "quests": 2,
-   "name": "Redridge Mountains",
-   "zone": 1433,
-   "tier": 1,
-   "to": 23.86,
-   "from": 23.65
-  },
-  {
-   "minutes": 103,
-   "quests": 21,
-   "name": "Duskwood",
-   "zone": 1431,
-   "tier": 1,
-   "to": 24.61,
-   "from": 23.86
-  },
-  {
-   "minutes": 30,
-   "quests": 5,
-   "name": "Redridge Mountains",
-   "zone": 1433,
-   "tier": 1,
-   "to": 25.06,
-   "from": 24.61
-  },
-  {
-   "minutes": 107,
-   "quests": 11,
-   "name": "Wetlands",
-   "zone": 1437,
-   "tier": 1,
-   "to": 25.84,
-   "from": 25.06
-  },
-  {
-   "minutes": 28,
-   "quests": 2,
-   "name": "Hillsbrad Foothills",
-   "zone": 1424,
-   "tier": 1,
-   "to": 25.97,
-   "from": 25.84
-  },
-  {
-   "minutes": 30,
-   "quests": 3,
-   "name": "Duskwood",
-   "zone": 1431,
-   "tier": 1,
-   "to": 26.26,
-   "from": 25.97
-  },
-  {
-   "minutes": 15,
-   "quests": 2,
-   "name": "Redridge Mountains",
-   "zone": 1433,
-   "tier": 1,
-   "to": 26.38,
-   "from": 26.26
-  },
-  {
-   "minutes": 34,
+   "name": "Darkshore",
    "quests": 4,
-   "name": "Dun Morogh",
+   "tier": 1,
+   "to": 23.19,
+   "from": 22.48,
+   "minutes": 105
+  },
+  {
+   "zone": 1440,
+   "name": "Ashenvale",
+   "quests": 5,
+   "tier": 1,
+   "to": 23.64,
+   "from": 23.19,
+   "minutes": 54
+  },
+  {
+   "zone": 1433,
+   "name": "Redridge Mountains",
+   "quests": 2,
+   "tier": 1,
+   "to": 23.85,
+   "from": 23.64,
+   "minutes": 33
+  },
+  {
+   "zone": 1424,
+   "name": "Hillsbrad Foothills",
+   "quests": 2,
+   "tier": 1,
+   "to": 24,
+   "from": 23.85,
+   "minutes": 43
+  },
+  {
+   "zone": 1433,
+   "name": "Redridge Mountains",
+   "quests": 4,
+   "tier": 1,
+   "to": 24.36,
+   "from": 24,
+   "minutes": 35
+  },
+  {
+   "zone": 1431,
+   "name": "Duskwood",
+   "quests": 22,
+   "tier": 1,
+   "to": 25.2,
+   "from": 24.36,
+   "minutes": 108
+  },
+  {
+   "zone": 1433,
+   "name": "Redridge Mountains",
+   "quests": 1,
+   "tier": 1,
+   "to": 25.27,
+   "from": 25.2,
+   "minutes": 4
+  },
+  {
+   "zone": 1437,
+   "name": "Wetlands",
+   "quests": 24,
+   "tier": 1,
+   "to": 26.8,
+   "from": 25.27,
+   "minutes": 222
+  },
+  {
    "zone": 1426,
+   "name": "Dun Morogh",
+   "quests": 4,
    "tier": 1,
-   "to": 26.66,
-   "from": 26.38
+   "to": 27.07,
+   "from": 26.8,
+   "minutes": 29
   },
   {
-   "minutes": 132,
-   "quests": 15,
-   "name": "Wetlands",
    "zone": 1437,
-   "tier": 1,
-   "to": 27.59,
-   "from": 26.66
-  },
-  {
-   "minutes": 18,
-   "quests": 1,
-   "name": "Redridge Mountains",
-   "zone": 1433,
-   "tier": 1,
-   "to": 27.68,
-   "from": 27.59
-  },
-  {
-   "minutes": 41,
-   "quests": 8,
-   "name": "Duskwood",
-   "zone": 1431,
-   "tier": 1,
-   "to": 27.94,
-   "from": 27.68
-  },
-  {
-   "minutes": 31,
+   "name": "Wetlands",
    "quests": 2,
-   "name": "Silverpine Forest",
-   "zone": 1421,
    "tier": 1,
-   "to": 27.98,
-   "from": 27.94
+   "to": 27.29,
+   "from": 27.07,
+   "minutes": 23
   },
   {
-   "minutes": 10,
-   "quests": 1,
-   "name": "Westfall",
+   "zone": 1431,
+   "name": "Duskwood",
+   "quests": 10,
+   "tier": 1,
+   "to": 27.72,
+   "from": 27.29,
+   "minutes": 58
+  },
+  {
    "zone": 1436,
-   "tier": 1,
-   "to": 28,
-   "from": 27.98
-  },
-  {
-   "minutes": 56,
-   "quests": 3,
-   "name": "Wetlands",
-   "zone": 1437,
-   "tier": 1,
-   "to": 28.23,
-   "from": 28
-  },
-  {
-   "minutes": 20,
-   "quests": 1,
-   "name": "Hillsbrad Foothills",
-   "zone": 1424,
-   "tier": 1,
-   "to": 28.31,
-   "from": 28.23
-  },
-  {
-   "minutes": 111,
-   "quests": 10,
-   "name": "Ashenvale",
-   "zone": 1440,
-   "tier": 1,
-   "to": 28.97,
-   "from": 28.31
-  },
-  {
-   "minutes": 9,
+   "name": "Westfall",
    "quests": 2,
-   "name": "Duskwood",
-   "zone": 1431,
    "tier": 1,
-   "to": 29.01,
-   "from": 28.97
+   "to": 27.77,
+   "from": 27.72,
+   "minutes": 32
   },
   {
-   "minutes": 70,
+   "zone": 1433,
+   "name": "Redridge Mountains",
+   "quests": 3,
+   "tier": 1,
+   "to": 27.97,
+   "from": 27.77,
+   "minutes": 24
+  },
+  {
+   "zone": 1437,
+   "name": "Wetlands",
+   "quests": 3,
+   "tier": 1,
+   "to": 28.21,
+   "from": 27.97,
+   "minutes": 56
+  },
+  {
+   "zone": 1417,
+   "name": "Arathi Highlands",
+   "quests": 1,
+   "tier": 1,
+   "to": 28.28,
+   "from": 28.21,
+   "minutes": 20
+  },
+  {
+   "zone": 1421,
+   "name": "Silverpine Forest",
+   "quests": 2,
+   "tier": 1,
+   "to": 28.32,
+   "from": 28.28,
+   "minutes": 15
+  },
+  {
+   "zone": 1440,
+   "name": "Ashenvale",
+   "quests": 10,
+   "tier": 1,
+   "to": 28.99,
+   "from": 28.32,
+   "minutes": 117
+  },
+  {
+   "zone": 1437,
+   "name": "Wetlands",
+   "quests": 7,
+   "tier": 1,
+   "to": 29.57,
+   "from": 28.99,
+   "minutes": 95
+  },
+  {
+   "zone": 1431,
+   "name": "Duskwood",
+   "quests": 2,
+   "tier": 1,
+   "to": 29.6,
+   "from": 29.57,
+   "minutes": 8
+  },
+  {
+   "zone": 1429,
+   "name": "Elwynn Forest",
    "quests": 36,
-   "name": "Elwynn Forest",
-   "zone": 1429,
    "tier": 1,
-   "to": 29.31,
-   "from": 29.01
+   "to": 29.91,
+   "from": 29.6,
+   "minutes": 71
   },
   {
-   "minutes": 21,
-   "quests": 5,
-   "name": "Duskwood",
    "zone": 1431,
-   "tier": 1,
-   "to": 29.4,
-   "from": 29.31
-  },
-  {
-   "minutes": 2,
-   "quests": 3,
-   "name": "Elwynn Forest",
-   "zone": 1429,
-   "tier": 1,
-   "to": 29.44,
-   "from": 29.4
-  },
-  {
-   "minutes": 117,
-   "quests": 10,
-   "name": "Wetlands",
-   "zone": 1437,
-   "tier": 1,
-   "to": 30.12,
-   "from": 29.44
-  },
-  {
-   "minutes": 17,
-   "quests": 2,
-   "name": "Badlands",
-   "zone": 1418,
-   "tier": 1,
-   "to": 30.28,
-   "from": 30.12
-  },
-  {
-   "minutes": 121,
-   "quests": 14,
    "name": "Duskwood",
-   "zone": 1431,
+   "quests": 18,
    "tier": 1,
-   "to": 31.15,
-   "from": 30.28
+   "to": 30.82,
+   "from": 29.91,
+   "minutes": 133
   },
   {
-   "minutes": 28,
-   "quests": 1,
-   "name": "Alterac Mountains",
-   "zone": 1416,
-   "tier": 1,
-   "to": 31.21,
-   "from": 31.15
-  },
-  {
-   "minutes": 7,
-   "quests": 1,
-   "name": "Arathi Highlands",
-   "zone": 1417,
-   "tier": 1,
-   "to": 31.23,
-   "from": 31.21
-  },
-  {
-   "minutes": 12,
-   "quests": 1,
-   "name": "Hillsbrad Foothills",
-   "zone": 1424,
-   "tier": 1,
-   "to": 31.25,
-   "from": 31.23
-  },
-  {
-   "minutes": 112,
+   "zone": 1440,
+   "name": "Ashenvale",
    "quests": 11,
-   "name": "Ashenvale",
-   "zone": 1440,
    "tier": 1,
-   "to": 31.83,
-   "from": 31.25
+   "to": 31.43,
+   "from": 30.82,
+   "minutes": 106
   },
   {
-   "minutes": 41,
-   "quests": 3,
-   "name": "Stonetalon Mountains",
-   "zone": 1442,
-   "tier": 1,
-   "to": 31.94,
-   "from": 31.83
-  },
-  {
-   "minutes": 36,
-   "quests": 5,
-   "name": "Desolace",
-   "zone": 1443,
-   "tier": 1,
-   "to": 32.21,
-   "from": 31.94
-  },
-  {
-   "minutes": 42,
-   "quests": 5,
-   "name": "Duskwood",
    "zone": 1431,
-   "tier": 1,
-   "to": 32.49,
-   "from": 32.21
-  },
-  {
-   "minutes": 79,
-   "quests": 9,
-   "name": "Stranglethorn Vale",
-   "zone": 1434,
-   "tier": 1,
-   "to": 32.84,
-   "from": 32.49
-  },
-  {
-   "minutes": 85,
-   "quests": 6,
-   "name": "Hillsbrad Foothills",
-   "zone": 1424,
-   "tier": 1,
-   "to": 33.23,
-   "from": 32.84
-  },
-  {
-   "minutes": 27,
-   "quests": 2,
-   "name": "Arathi Highlands",
-   "zone": 1417,
-   "tier": 1,
-   "to": 33.37,
-   "from": 33.23
-  },
-  {
-   "minutes": 28,
-   "quests": 4,
-   "name": "Stranglethorn Vale",
-   "zone": 1434,
-   "tier": 1,
-   "to": 33.56,
-   "from": 33.37
-  },
-  {
-   "minutes": 28,
-   "quests": 1,
-   "name": "Ashenvale",
-   "zone": 1440,
-   "tier": 1,
-   "to": 33.63,
-   "from": 33.56
-  },
-  {
-   "minutes": 25,
-   "quests": 1,
-   "name": "Desolace",
-   "zone": 1443,
-   "tier": 1,
-   "to": 33.7,
-   "from": 33.63
-  },
-  {
-   "minutes": 39,
-   "quests": 1,
-   "name": "Feralas",
-   "zone": 1444,
-   "tier": 1,
-   "to": 33.76,
-   "from": 33.7
-  },
-  {
-   "minutes": 101,
-   "quests": 13,
-   "name": "Dustwallow Marsh",
-   "zone": 1445,
-   "tier": 1,
-   "to": 34.18,
-   "from": 33.76
-  },
-  {
-   "minutes": 16,
-   "quests": 2,
    "name": "Duskwood",
-   "zone": 1431,
-   "tier": 1,
-   "to": 34.29,
-   "from": 34.18
-  },
-  {
-   "minutes": 250,
-   "quests": 7,
-   "name": "Desolace",
-   "zone": 1443,
-   "tier": 1,
-   "to": 35.54,
-   "from": 34.29
-  },
-  {
-   "minutes": 42,
-   "quests": 3,
-   "name": "Alterac Mountains",
-   "zone": 1416,
-   "tier": 1,
-   "to": 35.66,
-   "from": 35.54
-  },
-  {
-   "minutes": 9,
    "quests": 1,
-   "name": "Arathi Highlands",
-   "zone": 1417,
    "tier": 1,
-   "to": 35.67,
-   "from": 35.66
+   "to": 31.48,
+   "from": 31.43,
+   "minutes": 14
   },
   {
-   "minutes": 105,
-   "quests": 6,
-   "name": "Stranglethorn Vale",
-   "zone": 1434,
-   "tier": 1,
-   "to": 36.16,
-   "from": 35.67
-  },
-  {
-   "minutes": 53,
-   "quests": 5,
-   "name": "Arathi Highlands",
-   "zone": 1417,
-   "tier": 1,
-   "to": 36.33,
-   "from": 36.16
-  },
-  {
-   "minutes": 21,
-   "quests": 1,
-   "name": "Hillsbrad Foothills",
-   "zone": 1424,
-   "tier": 1,
-   "to": 36.44,
-   "from": 36.33
-  },
-  {
-   "minutes": 31,
-   "quests": 2,
-   "name": "Desolace",
-   "zone": 1443,
-   "tier": 1,
-   "to": 36.54,
-   "from": 36.44
-  },
-  {
-   "minutes": 34,
-   "quests": 1,
-   "name": "Mulgore",
-   "zone": 1412,
-   "tier": 1,
-   "to": 36.55,
-   "from": 36.54
-  },
-  {
-   "minutes": 71,
-   "quests": 4,
-   "name": "The Barrens",
-   "zone": 1413,
-   "tier": 1,
-   "to": 36.79,
-   "from": 36.55
-  },
-  {
-   "minutes": 76,
-   "quests": 7,
-   "name": "Thousand Needles",
-   "zone": 1441,
-   "tier": 1,
-   "to": 37.09,
-   "from": 36.79
-  },
-  {
-   "minutes": 61,
-   "quests": 10,
-   "name": "Stranglethorn Vale",
-   "zone": 1434,
-   "tier": 1,
-   "to": 37.51,
-   "from": 37.09
-  },
-  {
-   "minutes": 22,
-   "quests": 2,
-   "name": "Swamp of Sorrows",
-   "zone": 1435,
-   "tier": 1,
-   "to": 37.59,
-   "from": 37.51
-  },
-  {
-   "minutes": 90,
-   "quests": 6,
-   "name": "Badlands",
    "zone": 1418,
+   "name": "Badlands",
+   "quests": 2,
    "tier": 1,
-   "to": 38.14,
-   "from": 37.59
+   "to": 31.63,
+   "from": 31.48,
+   "minutes": 27
   },
   {
-   "minutes": 57,
-   "quests": 12,
-   "name": "Riverglades",
-   "zone": 2548,
-   "tier": 1,
-   "to": 38.39,
-   "from": 38.14
-  },
-  {
-   "minutes": 80,
-   "quests": 3,
-   "name": "Dustwallow Marsh",
-   "zone": 1445,
-   "tier": 1,
-   "to": 38.68,
-   "from": 38.39
-  },
-  {
-   "minutes": 48,
-   "quests": 4,
-   "name": "Desolace",
-   "zone": 1443,
-   "tier": 1,
-   "to": 38.85,
-   "from": 38.68
-  },
-  {
-   "minutes": 19,
-   "quests": 1,
-   "name": "Feralas",
-   "zone": 1444,
-   "tier": 1,
-   "to": 38.89,
-   "from": 38.85
-  },
-  {
-   "minutes": 44,
-   "quests": 1,
-   "name": "Alterac Mountains",
    "zone": 1416,
-   "tier": 1,
-   "to": 38.95,
-   "from": 38.89
-  },
-  {
-   "minutes": 22,
-   "quests": 3,
-   "name": "Swamp of Sorrows",
-   "zone": 1435,
-   "tier": 1,
-   "to": 39.06,
-   "from": 38.95
-  },
-  {
-   "minutes": 61,
-   "quests": 9,
-   "name": "Riverglades",
-   "zone": 2548,
-   "tier": 1,
-   "to": 39.48,
-   "from": 39.06
-  },
-  {
-   "minutes": 15,
+   "name": "Alterac Mountains",
    "quests": 1,
-   "name": "Tanaris",
-   "zone": 1446,
    "tier": 1,
-   "to": 39.51,
-   "from": 39.48
+   "to": 31.69,
+   "from": 31.63,
+   "minutes": 26
   },
   {
-   "minutes": 3,
+   "zone": 1417,
+   "name": "Arathi Highlands",
    "quests": 1,
-   "name": "Elwynn Forest",
+   "tier": 1,
+   "to": 31.72,
+   "from": 31.69,
+   "minutes": 7
+  },
+  {
+   "zone": 1424,
+   "name": "Hillsbrad Foothills",
+   "quests": 1,
+   "tier": 1,
+   "to": 31.73,
+   "from": 31.72,
+   "minutes": 12
+  },
+  {
+   "zone": 2521,
+   "name": "Zephras Isle",
+   "quests": 7,
+   "tier": 1,
+   "to": 31.74,
+   "from": 31.73,
+   "minutes": 24
+  },
+  {
    "zone": 1429,
+   "name": "Elwynn Forest",
+   "quests": 3,
+   "tier": 1,
+   "to": 31.77,
+   "from": 31.74,
+   "minutes": 5
+  },
+  {
+   "zone": 1437,
+   "name": "Wetlands",
+   "quests": 2,
+   "tier": 1,
+   "to": 31.84,
+   "from": 31.77,
+   "minutes": 23
+  },
+  {
+   "zone": 1445,
+   "name": "Dustwallow Marsh",
+   "quests": 13,
+   "tier": 1,
+   "to": 32.35,
+   "from": 31.84,
+   "minutes": 97
+  },
+  {
+   "zone": 1431,
+   "name": "Duskwood",
+   "quests": 5,
+   "tier": 1,
+   "to": 32.63,
+   "from": 32.35,
+   "minutes": 42
+  },
+  {
+   "zone": 1424,
+   "name": "Hillsbrad Foothills",
+   "quests": 6,
+   "tier": 1,
+   "to": 33.04,
+   "from": 32.63,
+   "minutes": 81
+  },
+  {
+   "zone": 1417,
+   "name": "Arathi Highlands",
+   "quests": 2,
+   "tier": 1,
+   "to": 33.18,
+   "from": 33.04,
+   "minutes": 27
+  },
+  {
+   "zone": 1434,
+   "name": "Stranglethorn Vale",
+   "quests": 13,
+   "tier": 1,
+   "to": 33.69,
+   "from": 33.18,
+   "minutes": 98
+  },
+  {
+   "zone": 1443,
+   "name": "Desolace",
+   "quests": 9,
+   "tier": 1,
+   "to": 34.89,
+   "from": 33.69,
+   "minutes": 211
+  },
+  {
+   "zone": 1431,
+   "name": "Duskwood",
+   "quests": 2,
+   "tier": 1,
+   "to": 35.01,
+   "from": 34.89,
+   "minutes": 16
+  },
+  {
+   "zone": 1434,
+   "name": "Stranglethorn Vale",
+   "quests": 3,
+   "tier": 1,
+   "to": 35.32,
+   "from": 35.01,
+   "minutes": 75
+  },
+  {
+   "zone": 1416,
+   "name": "Alterac Mountains",
+   "quests": 3,
+   "tier": 1,
+   "to": 35.44,
+   "from": 35.32,
+   "minutes": 40
+  },
+  {
+   "zone": 1417,
+   "name": "Arathi Highlands",
+   "quests": 1,
+   "tier": 1,
+   "to": 35.45,
+   "from": 35.44,
+   "minutes": 9
+  },
+  {
+   "zone": 1442,
+   "name": "Stonetalon Mountains",
+   "quests": 1,
+   "tier": 1,
+   "to": 35.45,
+   "from": 35.45,
+   "minutes": 28
+  },
+  {
+   "zone": 1443,
+   "name": "Desolace",
+   "quests": 4,
+   "tier": 1,
+   "to": 35.75,
+   "from": 35.45,
+   "minutes": 65
+  },
+  {
+   "zone": 1440,
+   "name": "Ashenvale",
+   "quests": 4,
+   "tier": 1,
+   "to": 35.97,
+   "from": 35.75,
+   "minutes": 84
+  },
+  {
+   "zone": 1443,
+   "name": "Desolace",
+   "quests": 2,
+   "tier": 1,
+   "to": 36.07,
+   "from": 35.97,
+   "minutes": 17
+  },
+  {
+   "zone": 1417,
+   "name": "Arathi Highlands",
+   "quests": 5,
+   "tier": 1,
+   "to": 36.23,
+   "from": 36.07,
+   "minutes": 52
+  },
+  {
+   "zone": 1424,
+   "name": "Hillsbrad Foothills",
+   "quests": 1,
+   "tier": 1,
+   "to": 36.35,
+   "from": 36.23,
+   "minutes": 21
+  },
+  {
+   "zone": 1434,
+   "name": "Stranglethorn Vale",
+   "quests": 3,
+   "tier": 1,
+   "to": 36.52,
+   "from": 36.35,
+   "minutes": 38
+  },
+  {
+   "zone": 2548,
+   "name": "Riverglades",
+   "quests": 8,
+   "tier": 1,
+   "to": 36.58,
+   "from": 36.52,
+   "minutes": 48
+  },
+  {
+   "zone": 1444,
+   "name": "Feralas",
+   "quests": 1,
+   "tier": 1,
+   "to": 36.6,
+   "from": 36.58,
+   "minutes": 47
+  },
+  {
+   "zone": 1441,
+   "name": "Thousand Needles",
+   "quests": 9,
+   "tier": 1,
+   "to": 36.95,
+   "from": 36.6,
+   "minutes": 102
+  },
+  {
+   "zone": 1418,
+   "name": "Badlands",
+   "quests": 6,
+   "tier": 1,
+   "to": 37.52,
+   "from": 36.95,
+   "minutes": 91
+  },
+  {
+   "zone": 1434,
+   "name": "Stranglethorn Vale",
+   "quests": 10,
+   "tier": 1,
+   "to": 37.94,
+   "from": 37.52,
+   "minutes": 58
+  },
+  {
+   "zone": 1435,
+   "name": "Swamp of Sorrows",
+   "quests": 2,
+   "tier": 1,
+   "to": 38.01,
+   "from": 37.94,
+   "minutes": 22
+  },
+  {
+   "zone": 2548,
+   "name": "Riverglades",
+   "quests": 4,
+   "tier": 1,
+   "to": 38.17,
+   "from": 38.01,
+   "minutes": 37
+  },
+  {
+   "zone": 1445,
+   "name": "Dustwallow Marsh",
+   "quests": 3,
+   "tier": 1,
+   "to": 38.47,
+   "from": 38.17,
+   "minutes": 82
+  },
+  {
+   "zone": 1444,
+   "name": "Feralas",
+   "quests": 1,
+   "tier": 1,
+   "to": 38.51,
+   "from": 38.47,
+   "minutes": 17
+  },
+  {
+   "zone": 1443,
+   "name": "Desolace",
+   "quests": 4,
+   "tier": 1,
+   "to": 38.67,
+   "from": 38.51,
+   "minutes": 47
+  },
+  {
+   "zone": 1429,
+   "name": "Elwynn Forest",
+   "quests": 1,
+   "tier": 1,
+   "to": 38.67,
+   "from": 38.67,
+   "minutes": 3
+  },
+  {
+   "zone": 1416,
+   "name": "Alterac Mountains",
+   "quests": 1,
+   "tier": 1,
+   "to": 38.74,
+   "from": 38.67,
+   "minutes": 43
+  },
+  {
+   "zone": 1424,
+   "name": "Hillsbrad Foothills",
+   "quests": 1,
+   "tier": 1,
+   "to": 38.74,
+   "from": 38.74,
+   "minutes": 2
+  },
+  {
+   "zone": 1417,
+   "name": "Arathi Highlands",
+   "quests": 2,
+   "tier": 1,
+   "to": 38.93,
+   "from": 38.74,
+   "minutes": 52
+  },
+  {
+   "zone": 1446,
+   "name": "Tanaris",
+   "quests": 1,
+   "tier": 1,
+   "to": 38.96,
+   "from": 38.93,
+   "minutes": 32
+  },
+  {
+   "zone": 1435,
+   "name": "Swamp of Sorrows",
+   "quests": 3,
+   "tier": 1,
+   "to": 39.08,
+   "from": 38.96,
+   "minutes": 27
+  },
+  {
+   "zone": 2548,
+   "name": "Riverglades",
+   "quests": 9,
+   "tier": 1,
+   "to": 39.49,
+   "from": 39.08,
+   "minutes": 60
+  },
+  {
+   "zone": 1412,
+   "name": "Mulgore",
+   "quests": 1,
+   "tier": 1,
+   "to": 39.5,
+   "from": 39.49,
+   "minutes": 58
+  },
+  {
+   "zone": 1443,
+   "name": "Desolace",
+   "quests": 1,
    "tier": 1,
    "to": 39.52,
-   "from": 39.51
+   "from": 39.5,
+   "minutes": 13
   },
   {
-   "minutes": 89,
-   "quests": 4,
-   "name": "Arathi Highlands",
-   "zone": 1417,
-   "tier": 1,
-   "to": 39.77,
-   "from": 39.52
-  },
-  {
-   "minutes": 7,
+   "zone": 1413,
+   "name": "The Barrens",
    "quests": 1,
-   "name": "Hillsbrad Foothills",
-   "zone": 1424,
    "tier": 1,
-   "to": 39.78,
-   "from": 39.77
+   "to": 39.65,
+   "from": 39.52,
+   "minutes": 31
   },
   {
-   "minutes": 160,
+   "zone": 1434,
+   "name": "Stranglethorn Vale",
    "quests": 10,
-   "name": "Stranglethorn Vale",
-   "zone": 1434,
    "tier": 1,
-   "to": 40.32,
-   "from": 39.78
+   "to": 40.2,
+   "from": 39.65,
+   "minutes": 157
   },
   {
-   "minutes": 70,
-   "quests": 3,
-   "name": "Badlands",
    "zone": 1418,
+   "name": "Badlands",
+   "quests": 3,
    "tier": 1,
-   "to": 40.69,
-   "from": 40.32
+   "to": 40.58,
+   "from": 40.2,
+   "minutes": 70
   },
   {
-   "minutes": 295,
+   "zone": 1424,
+   "name": "Hillsbrad Foothills",
+   "quests": 3,
+   "tier": 1,
+   "to": 40.74,
+   "from": 40.58,
+   "minutes": 34
+  },
+  {
+   "zone": 2548,
+   "name": "Riverglades",
    "quests": 34,
-   "name": "Riverglades",
-   "zone": 2548,
    "tier": 1,
-   "to": 42.38,
-   "from": 40.69
+   "to": 42.41,
+   "from": 40.74,
+   "minutes": 290
   },
   {
-   "minutes": 125,
+   "zone": 1434,
+   "name": "Stranglethorn Vale",
    "quests": 13,
-   "name": "Stranglethorn Vale",
-   "zone": 1434,
    "tier": 1,
-   "to": 43.13,
-   "from": 42.38
+   "to": 43.15,
+   "from": 42.41,
+   "minutes": 124
   },
   {
-   "minutes": 87,
-   "quests": 5,
-   "name": "Desolace",
-   "zone": 1443,
-   "tier": 1,
-   "to": 43.52,
-   "from": 43.13
-  },
-  {
-   "minutes": 27,
-   "quests": 3,
-   "name": "Badlands",
-   "zone": 1418,
-   "tier": 1,
-   "to": 43.67,
-   "from": 43.52
-  },
-  {
-   "minutes": 99,
-   "quests": 13,
-   "name": "Riverglades",
    "zone": 2548,
-   "tier": 1,
-   "to": 44.2,
-   "from": 43.67
-  },
-  {
-   "minutes": 55,
-   "quests": 4,
-   "name": "Stranglethorn Vale",
-   "zone": 1434,
-   "tier": 1,
-   "to": 44.51,
-   "from": 44.2
-  },
-  {
-   "minutes": 60,
-   "quests": 4,
-   "name": "Dustwallow Marsh",
-   "zone": 1445,
-   "tier": 1,
-   "to": 44.76,
-   "from": 44.51
-  },
-  {
-   "minutes": 137,
-   "quests": 11,
-   "name": "Tanaris",
-   "zone": 1446,
-   "tier": 1,
-   "to": 45.45,
-   "from": 44.76
-  },
-  {
-   "minutes": 38,
-   "quests": 4,
    "name": "Riverglades",
-   "zone": 2548,
-   "tier": 1,
-   "to": 45.66,
-   "from": 45.45
-  },
-  {
-   "minutes": 29,
-   "quests": 1,
-   "name": "Badlands",
-   "zone": 1418,
-   "tier": 1,
-   "to": 45.78,
-   "from": 45.66
-  },
-  {
-   "minutes": 14,
-   "quests": 3,
-   "name": "Searing Gorge",
-   "zone": 1427,
-   "tier": 1,
-   "to": 45.86,
-   "from": 45.78
-  },
-  {
-   "minutes": 20,
-   "quests": 2,
-   "name": "Alterac Mountains",
-   "zone": 1416,
-   "tier": 1,
-   "to": 45.93,
-   "from": 45.86
-  },
-  {
-   "minutes": 35,
-   "quests": 6,
-   "name": "The Hinterlands",
-   "zone": 1425,
-   "tier": 1,
-   "to": 46.15,
-   "from": 45.93
-  },
-  {
-   "minutes": 46,
-   "quests": 3,
-   "name": "Riverglades",
-   "zone": 2548,
-   "tier": 1,
-   "to": 46.29,
-   "from": 46.15
-  },
-  {
-   "minutes": 12,
-   "quests": 1,
-   "name": "Tanaris",
-   "zone": 1446,
-   "tier": 1,
-   "to": 46.34,
-   "from": 46.29
-  },
-  {
-   "minutes": 70,
-   "quests": 9,
-   "name": "Feralas",
-   "zone": 1444,
-   "tier": 1,
-   "to": 46.64,
-   "from": 46.34
-  },
-  {
-   "minutes": 7,
-   "quests": 1,
-   "name": "Elwynn Forest",
-   "zone": 1429,
-   "tier": 1,
-   "to": 46.65,
-   "from": 46.64
-  },
-  {
-   "minutes": 21,
-   "quests": 2,
-   "name": "Searing Gorge",
-   "zone": 1427,
-   "tier": 1,
-   "to": 46.7,
-   "from": 46.65
-  },
-  {
-   "minutes": 5,
-   "quests": 1,
-   "name": "Dun Morogh",
-   "zone": 1426,
-   "tier": 1,
-   "to": 46.7,
-   "from": 46.7
-  },
-  {
-   "minutes": 54,
-   "quests": 7,
-   "name": "Arathi Highlands",
-   "zone": 1417,
-   "tier": 1,
-   "to": 46.87,
-   "from": 46.7
-  },
-  {
-   "minutes": 26,
-   "quests": 1,
-   "name": "Stranglethorn Vale",
-   "zone": 1434,
-   "tier": 1,
-   "to": 46.93,
-   "from": 46.87
-  },
-  {
-   "minutes": 39,
-   "quests": 11,
-   "name": "Loch Modan",
-   "zone": 1432,
-   "tier": 1,
-   "to": 46.96,
-   "from": 46.93
-  },
-  {
-   "minutes": 63,
-   "quests": 3,
-   "name": "Feralas",
-   "zone": 1444,
-   "tier": 1,
-   "to": 47.09,
-   "from": 46.96
-  },
-  {
-   "minutes": 18,
-   "quests": 2,
-   "name": "Un'Goro Crater",
-   "zone": 1449,
-   "tier": 1,
-   "to": 47.14,
-   "from": 47.09
-  },
-  {
-   "minutes": 33,
-   "quests": 3,
-   "name": "Azshara",
-   "zone": 1447,
-   "tier": 1,
-   "to": 47.29,
-   "from": 47.14
-  },
-  {
-   "minutes": 38,
-   "quests": 1,
-   "name": "The Hinterlands",
-   "zone": 1425,
-   "tier": 1,
-   "to": 47.4,
-   "from": 47.29
-  },
-  {
-   "minutes": 12,
-   "quests": 1,
-   "name": "Searing Gorge",
-   "zone": 1427,
-   "tier": 1,
-   "to": 47.43,
-   "from": 47.4
-  },
-  {
-   "minutes": 33,
-   "quests": 7,
-   "name": "Zephras Isle",
-   "zone": 2521,
-   "tier": 1,
-   "to": 47.44,
-   "from": 47.43
-  },
-  {
-   "minutes": 17,
-   "quests": 1,
-   "name": "Teldrassil",
-   "zone": 1438,
-   "tier": 1,
-   "to": 47.44,
-   "from": 47.44
-  },
-  {
-   "minutes": 106,
-   "quests": 7,
-   "name": "Blasted Lands",
-   "zone": 1419,
-   "tier": 2,
-   "to": 48.03,
-   "from": 47.44
-  },
-  {
-   "minutes": 6,
-   "quests": 1,
-   "name": "Burning Steppes",
-   "zone": 1428,
-   "tier": 1,
-   "to": 48.04,
-   "from": 48.03
-  },
-  {
-   "minutes": 5,
-   "quests": 1,
-   "name": "Searing Gorge",
-   "zone": 1427,
-   "tier": 1,
-   "to": 48.07,
-   "from": 48.04
-  },
-  {
-   "minutes": 16,
-   "quests": 1,
-   "name": "Felwood",
-   "zone": 1448,
-   "tier": 1,
-   "to": 48.1,
-   "from": 48.07
-  },
-  {
-   "minutes": 16,
-   "quests": 1,
-   "name": "Stranglethorn Vale",
-   "zone": 1434,
-   "tier": 1,
-   "to": 48.14,
-   "from": 48.1
-  },
-  {
-   "minutes": 41,
-   "quests": 2,
-   "name": "Tanaris",
-   "zone": 1446,
-   "tier": 1,
-   "to": 48.22,
-   "from": 48.14
-  },
-  {
-   "minutes": 261,
-   "quests": 19,
-   "name": "Un'Goro Crater",
-   "zone": 1449,
-   "tier": 2,
-   "to": 49.45,
-   "from": 48.22
-  },
-  {
-   "minutes": 55,
-   "quests": 9,
-   "name": "Feralas",
-   "zone": 1444,
-   "tier": 1,
-   "to": 49.65,
-   "from": 49.45
-  },
-  {
-   "minutes": 96,
-   "quests": 7,
-   "name": "Searing Gorge",
-   "zone": 1427,
-   "tier": 1,
-   "to": 50.15,
-   "from": 49.65
-  },
-  {
-   "minutes": 9,
-   "quests": 2,
-   "name": "Swamp of Sorrows",
-   "zone": 1435,
-   "tier": 1,
-   "to": 50.19,
-   "from": 50.15
-  },
-  {
-   "minutes": 67,
    "quests": 8,
-   "name": "Tanaris",
-   "zone": 1446,
    "tier": 1,
-   "to": 50.45,
-   "from": 50.19
+   "to": 43.46,
+   "from": 43.15,
+   "minutes": 59
   },
   {
-   "minutes": 20,
+   "zone": 1418,
+   "name": "Badlands",
    "quests": 3,
-   "name": "Un'Goro Crater",
-   "zone": 1449,
    "tier": 1,
-   "to": 50.55,
-   "from": 50.45
+   "to": 43.61,
+   "from": 43.46,
+   "minutes": 23
   },
   {
-   "minutes": 24,
-   "quests": 2,
-   "name": "Feralas",
+   "zone": 1417,
+   "name": "Arathi Highlands",
+   "quests": 9,
+   "tier": 1,
+   "to": 43.94,
+   "from": 43.61,
+   "minutes": 74
+  },
+  {
+   "zone": 1425,
+   "name": "The Hinterlands",
+   "quests": 5,
+   "tier": 1,
+   "to": 44.14,
+   "from": 43.94,
+   "minutes": 32
+  },
+  {
+   "zone": 1434,
+   "name": "Stranglethorn Vale",
+   "quests": 4,
+   "tier": 1,
+   "to": 44.46,
+   "from": 44.14,
+   "minutes": 58
+  },
+  {
+   "zone": 1443,
+   "name": "Desolace",
+   "quests": 4,
+   "tier": 1,
+   "to": 44.79,
+   "from": 44.46,
+   "minutes": 80
+  },
+  {
    "zone": 1444,
+   "name": "Feralas",
+   "quests": 8,
    "tier": 1,
-   "to": 50.64,
-   "from": 50.55
+   "to": 45.06,
+   "from": 44.79,
+   "minutes": 56
   },
   {
-   "minutes": 36,
-   "quests": 2,
-   "name": "Azshara",
+   "zone": 1446,
+   "name": "Tanaris",
+   "quests": 11,
+   "tier": 1,
+   "to": 45.73,
+   "from": 45.06,
+   "minutes": 129
+  },
+  {
+   "zone": 2548,
+   "name": "Riverglades",
+   "quests": 12,
+   "tier": 1,
+   "to": 46.28,
+   "from": 45.73,
+   "minutes": 110
+  },
+  {
+   "zone": 1446,
+   "name": "Tanaris",
+   "quests": 1,
+   "tier": 1,
+   "to": 46.33,
+   "from": 46.28,
+   "minutes": 12
+  },
+  {
+   "zone": 1445,
+   "name": "Dustwallow Marsh",
+   "quests": 4,
+   "tier": 1,
+   "to": 46.54,
+   "from": 46.33,
+   "minutes": 51
+  },
+  {
+   "zone": 1427,
+   "name": "Searing Gorge",
+   "quests": 5,
+   "tier": 1,
+   "to": 46.67,
+   "from": 46.54,
+   "minutes": 29
+  },
+  {
+   "zone": 1418,
+   "name": "Badlands",
+   "quests": 1,
+   "tier": 1,
+   "to": 46.78,
+   "from": 46.67,
+   "minutes": 26
+  },
+  {
+   "zone": 1426,
+   "name": "Dun Morogh",
+   "quests": 1,
+   "tier": 1,
+   "to": 46.78,
+   "from": 46.78,
+   "minutes": 6
+  },
+  {
+   "zone": 1425,
+   "name": "The Hinterlands",
+   "quests": 1,
+   "tier": 1,
+   "to": 46.82,
+   "from": 46.78,
+   "minutes": 14
+  },
+  {
+   "zone": 1429,
+   "name": "Elwynn Forest",
+   "quests": 1,
+   "tier": 1,
+   "to": 46.83,
+   "from": 46.82,
+   "minutes": 7
+  },
+  {
+   "zone": 1434,
+   "name": "Stranglethorn Vale",
+   "quests": 1,
+   "tier": 1,
+   "to": 46.88,
+   "from": 46.83,
+   "minutes": 24
+  },
+  {
+   "zone": 1444,
+   "name": "Feralas",
+   "quests": 1,
+   "tier": 1,
+   "to": 46.94,
+   "from": 46.88,
+   "minutes": 39
+  },
+  {
+   "zone": 1432,
+   "name": "Loch Modan",
+   "quests": 11,
+   "tier": 1,
+   "to": 46.98,
+   "from": 46.94,
+   "minutes": 40
+  },
+  {
+   "zone": 1444,
+   "name": "Feralas",
+   "quests": 3,
+   "tier": 1,
+   "to": 47.11,
+   "from": 46.98,
+   "minutes": 62
+  },
+  {
    "zone": 1447,
+   "name": "Azshara",
+   "quests": 3,
+   "tier": 1,
+   "to": 47.26,
+   "from": 47.11,
+   "minutes": 33
+  },
+  {
+   "zone": 1427,
+   "name": "Searing Gorge",
+   "quests": 1,
+   "tier": 1,
+   "to": 47.3,
+   "from": 47.26,
+   "minutes": 12
+  },
+  {
+   "zone": 1449,
+   "name": "Un'Goro Crater",
+   "quests": 2,
+   "tier": 1,
+   "to": 47.34,
+   "from": 47.3,
+   "minutes": 27
+  },
+  {
+   "zone": 1419,
+   "name": "Blasted Lands",
+   "quests": 7,
+   "tier": 2,
+   "to": 47.91,
+   "from": 47.34,
+   "minutes": 98
+  },
+  {
+   "zone": 1425,
+   "name": "The Hinterlands",
+   "quests": 2,
+   "tier": 1,
+   "to": 48.09,
+   "from": 47.91,
+   "minutes": 52
+  },
+  {
+   "zone": 1427,
+   "name": "Searing Gorge",
+   "quests": 1,
+   "tier": 1,
+   "to": 48.13,
+   "from": 48.09,
+   "minutes": 11
+  },
+  {
+   "zone": 1428,
+   "name": "Burning Steppes",
+   "quests": 1,
+   "tier": 1,
+   "to": 48.13,
+   "from": 48.13,
+   "minutes": 2
+  },
+  {
+   "zone": 1448,
+   "name": "Felwood",
+   "quests": 1,
+   "tier": 1,
+   "to": 48.15,
+   "from": 48.13,
+   "minutes": 16
+  },
+  {
+   "zone": 1438,
+   "name": "Teldrassil",
+   "quests": 1,
+   "tier": 1,
+   "to": 48.15,
+   "from": 48.15,
+   "minutes": 12
+  },
+  {
+   "zone": 1434,
+   "name": "Stranglethorn Vale",
+   "quests": 1,
+   "tier": 1,
+   "to": 48.2,
+   "from": 48.15,
+   "minutes": 16
+  },
+  {
+   "zone": 1446,
+   "name": "Tanaris",
+   "quests": 2,
+   "tier": 1,
+   "to": 48.28,
+   "from": 48.2,
+   "minutes": 41
+  },
+  {
+   "zone": 1449,
+   "name": "Un'Goro Crater",
+   "quests": 19,
+   "tier": 2,
+   "to": 49.49,
+   "from": 48.28,
+   "minutes": 256
+  },
+  {
+   "zone": 1447,
+   "name": "Azshara",
+   "quests": 2,
+   "tier": 1,
+   "to": 49.61,
+   "from": 49.49,
+   "minutes": 36
+  },
+  {
+   "zone": 1427,
+   "name": "Searing Gorge",
+   "quests": 7,
+   "tier": 1,
+   "to": 50.11,
+   "from": 49.61,
+   "minutes": 97
+  },
+  {
+   "zone": 1446,
+   "name": "Tanaris",
+   "quests": 8,
+   "tier": 1,
+   "to": 50.38,
+   "from": 50.11,
+   "minutes": 68
+  },
+  {
+   "zone": 1449,
+   "name": "Un'Goro Crater",
+   "quests": 3,
+   "tier": 1,
+   "to": 50.47,
+   "from": 50.38,
+   "minutes": 20
+  },
+  {
+   "zone": 1444,
+   "name": "Feralas",
+   "quests": 11,
    "tier": 1,
    "to": 50.75,
-   "from": 50.64
+   "from": 50.47,
+   "minutes": 72
   },
   {
-   "minutes": 49,
-   "quests": 3,
-   "name": "Felwood",
+   "zone": 1419,
+   "name": "Blasted Lands",
+   "quests": 1,
+   "tier": 1,
+   "to": 50.78,
+   "from": 50.75,
+   "minutes": 8
+  },
+  {
+   "zone": 1435,
+   "name": "Swamp of Sorrows",
+   "quests": 1,
+   "tier": 1,
+   "to": 50.78,
+   "from": 50.78,
+   "minutes": 1
+  },
+  {
    "zone": 1448,
+   "name": "Felwood",
+   "quests": 3,
    "tier": 1,
-   "to": 50.94,
-   "from": 50.75
+   "to": 50.97,
+   "from": 50.78,
+   "minutes": 58
   },
   {
-   "minutes": 3,
-   "quests": 1,
-   "name": "Elwynn Forest",
    "zone": 1429,
+   "name": "Elwynn Forest",
+   "quests": 1,
    "tier": 1,
-   "to": 50.94,
-   "from": 50.94
+   "to": 50.98,
+   "from": 50.97,
+   "minutes": 3
   },
   {
-   "minutes": 10,
+   "zone": 1426,
+   "name": "Dun Morogh",
    "quests": 1,
-   "name": "Wetlands",
-   "zone": 1437,
    "tier": 1,
-   "to": 50.94,
-   "from": 50.94
+   "to": 50.98,
+   "from": 50.98,
+   "minutes": 10
   },
   {
-   "minutes": 25,
-   "quests": 1,
-   "name": "The Hinterlands",
-   "zone": 1425,
+   "zone": 1422,
+   "name": "Western Plaguelands",
+   "quests": 2,
    "tier": 1,
    "to": 51,
-   "from": 50.94
+   "from": 50.98,
+   "minutes": 17
   },
   {
-   "minutes": 9,
-   "quests": 2,
-   "name": "Western Plaguelands",
    "zone": 1422,
-   "tier": 1,
-   "to": 51.03,
-   "from": 51
+   "name": "Western Plaguelands",
+   "quests": 20,
+   "tier": 2,
+   "to": 51.73,
+   "from": 51,
+   "minutes": 170
   },
   {
-   "minutes": 205,
-   "quests": 13,
-   "name": "Felwood",
    "zone": 1448,
+   "name": "Felwood",
+   "quests": 13,
    "tier": 2,
-   "to": 51.98,
-   "from": 51.03
+   "to": 52.66,
+   "from": 51.73,
+   "minutes": 198
   },
   {
-   "minutes": 54,
-   "quests": 5,
-   "name": "Azshara",
-   "zone": 1447,
-   "tier": 1,
-   "to": 52.2,
-   "from": 51.98
-  },
-  {
-   "minutes": 121,
+   "zone": 1428,
+   "name": "Burning Steppes",
    "quests": 2,
-   "name": "Burning Steppes",
-   "zone": 1428,
    "tier": 1,
-   "to": 52.66,
-   "from": 52.2
+   "to": 53.12,
+   "from": 52.66,
+   "minutes": 121
   },
   {
-   "minutes": 24,
+   "zone": 1447,
+   "name": "Azshara",
+   "quests": 8,
+   "tier": 1,
+   "to": 53.46,
+   "from": 53.12,
+   "minutes": 90
+  },
+  {
+   "zone": 1452,
+   "name": "Winterspring",
+   "quests": 4,
+   "tier": 1,
+   "to": 53.48,
+   "from": 53.46,
+   "minutes": 20
+  },
+  {
+   "zone": 1422,
+   "name": "Western Plaguelands",
    "quests": 1,
-   "name": "Winterspring",
-   "zone": 1452,
    "tier": 1,
-   "to": 52.66,
-   "from": 52.66
+   "to": 53.48,
+   "from": 53.48,
+   "minutes": 21
   },
   {
-   "minutes": 152,
-   "quests": 14,
-   "name": "Winterspring",
-   "zone": 1452,
-   "tier": 2,
-   "to": 53.38,
-   "from": 52.66
-  },
-  {
-   "minutes": 48,
+   "zone": 1422,
+   "name": "Western Plaguelands",
    "quests": 3,
-   "name": "Azshara",
-   "zone": 1447,
-   "tier": 1,
-   "to": 53.56,
-   "from": 53.38
+   "tier": 2,
+   "to": 53.64,
+   "from": 53.48,
+   "minutes": 26
   },
   {
-   "minutes": 21,
+   "zone": 1452,
+   "name": "Winterspring",
+   "quests": 12,
+   "tier": 2,
+   "to": 54.31,
+   "from": 53.64,
+   "minutes": 153
+  },
+  {
+   "zone": 1419,
+   "name": "Blasted Lands",
    "quests": 1,
-   "name": "Western Plaguelands",
-   "zone": 1422,
    "tier": 1,
-   "to": 53.56,
-   "from": 53.56
+   "to": 54.35,
+   "from": 54.31,
+   "minutes": 12
   },
   {
-   "minutes": 47,
-   "quests": 5,
-   "name": "Burning Steppes",
    "zone": 1428,
-   "tier": 2,
-   "to": 53.77,
-   "from": 53.56
-  },
-  {
-   "minutes": 179,
-   "quests": 23,
-   "name": "Western Plaguelands",
-   "zone": 1422,
-   "tier": 2,
-   "to": 54.59,
-   "from": 53.77
-  },
-  {
-   "minutes": 28,
+   "name": "Burning Steppes",
    "quests": 1,
-   "name": "Azshara",
+   "tier": 1,
+   "to": 54.43,
+   "from": 54.35,
+   "minutes": 20
+  },
+  {
+   "zone": 1438,
+   "name": "Teldrassil",
+   "quests": 2,
+   "tier": 1,
+   "to": 54.43,
+   "from": 54.43,
+   "minutes": 17
+  },
+  {
+   "zone": 2482,
+   "name": "Mount Hyjal",
+   "quests": 12,
+   "tier": 1,
+   "to": 54.59,
+   "from": 54.43,
+   "minutes": 92
+  },
+  {
    "zone": 1447,
+   "name": "Azshara",
+   "quests": 1,
    "tier": 1,
    "to": 54.65,
-   "from": 54.59
+   "from": 54.59,
+   "minutes": 19
   },
   {
-   "minutes": 12,
-   "quests": 1,
-   "name": "Blasted Lands",
-   "zone": 1419,
-   "tier": 1,
-   "to": 54.69,
-   "from": 54.65
-  },
-  {
-   "minutes": 17,
-   "quests": 2,
-   "name": "Teldrassil",
-   "zone": 1438,
-   "tier": 1,
-   "to": 54.7,
-   "from": 54.69
-  },
-  {
-   "minutes": 92,
-   "quests": 12,
-   "name": "Mount Hyjal",
    "zone": 2482,
-   "tier": 1,
-   "to": 54.85,
-   "from": 54.7
-  },
-  {
-   "minutes": 684,
+   "name": "Mount Hyjal",
    "quests": 80,
-   "name": "Mount Hyjal",
-   "zone": 2482,
    "tier": 2,
-   "to": 57.43,
-   "from": 54.85
+   "to": 57.24,
+   "from": 54.65,
+   "minutes": 704
   },
   {
-   "minutes": 13,
-   "quests": 2,
-   "name": "Burning Steppes",
    "zone": 1428,
-   "tier": 1,
-   "to": 57.54,
-   "from": 57.43
-  },
-  {
-   "minutes": 22,
-   "quests": 1,
-   "name": "Blasted Lands",
-   "zone": 1419,
-   "tier": 1,
-   "to": 57.61,
-   "from": 57.54
-  },
-  {
-   "minutes": 0,
-   "quests": 2,
-   "name": "Swamp of Sorrows",
-   "zone": 1435,
-   "tier": 1,
-   "to": 57.65,
-   "from": 57.61
-  },
-  {
-   "minutes": 66,
+   "name": "Burning Steppes",
    "quests": 6,
-   "name": "Eastern Plaguelands",
-   "zone": 1423,
    "tier": 1,
-   "to": 57.86,
-   "from": 57.65
+   "to": 57.45,
+   "from": 57.24,
+   "minutes": 32
   },
   {
-   "minutes": 105,
-   "quests": 5,
-   "name": "Silithus",
-   "zone": 1451,
-   "tier": 1,
-   "to": 58.19,
-   "from": 57.86
-  },
-  {
-   "minutes": 23,
-   "quests": 2,
-   "name": "Un'Goro Crater",
-   "zone": 1449,
-   "tier": 1,
-   "to": 58.26,
-   "from": 58.19
-  },
-  {
-   "minutes": 15,
-   "quests": 2,
-   "name": "Tanaris",
-   "zone": 1446,
-   "tier": 1,
-   "to": 58.29,
-   "from": 58.26
-  },
-  {
-   "minutes": 60,
-   "quests": 5,
-   "name": "Azshara",
-   "zone": 1447,
-   "tier": 1,
-   "to": 58.43,
-   "from": 58.29
-  },
-  {
-   "minutes": 37,
+   "zone": 1435,
+   "name": "Swamp of Sorrows",
    "quests": 3,
-   "name": "Winterspring",
-   "zone": 1452,
    "tier": 1,
-   "to": 58.52,
-   "from": 58.43
+   "to": 57.57,
+   "from": 57.45,
+   "minutes": 21
   },
   {
-   "minutes": 16,
-   "quests": 1,
-   "name": "Western Plaguelands",
+   "zone": 1423,
+   "name": "Eastern Plaguelands",
+   "quests": 6,
+   "tier": 1,
+   "to": 57.77,
+   "from": 57.57,
+   "minutes": 66
+  },
+  {
    "zone": 1422,
-   "tier": 1,
-   "to": 58.52,
-   "from": 58.52
-  },
-  {
-   "minutes": 7,
+   "name": "Western Plaguelands",
    "quests": 1,
-   "name": "Eastern Plaguelands",
-   "zone": 1423,
    "tier": 1,
-   "to": 58.54,
-   "from": 58.52
+   "to": 57.77,
+   "from": 57.77,
+   "minutes": 1
   },
   {
-   "minutes": 78,
-   "quests": 8,
-   "name": "Eastern Plaguelands",
+   "zone": 1451,
+   "name": "Silithus",
+   "quests": 5,
+   "tier": 1,
+   "to": 58.11,
+   "from": 57.77,
+   "minutes": 106
+  },
+  {
+   "zone": 1449,
+   "name": "Un'Goro Crater",
+   "quests": 2,
+   "tier": 1,
+   "to": 58.18,
+   "from": 58.11,
+   "minutes": 23
+  },
+  {
+   "zone": 1446,
+   "name": "Tanaris",
+   "quests": 2,
+   "tier": 1,
+   "to": 58.21,
+   "from": 58.18,
+   "minutes": 15
+  },
+  {
+   "zone": 1447,
+   "name": "Azshara",
+   "quests": 5,
+   "tier": 1,
+   "to": 58.35,
+   "from": 58.21,
+   "minutes": 60
+  },
+  {
+   "zone": 1452,
+   "name": "Winterspring",
+   "quests": 3,
+   "tier": 1,
+   "to": 58.44,
+   "from": 58.35,
+   "minutes": 37
+  },
+  {
    "zone": 1423,
+   "name": "Eastern Plaguelands",
+   "quests": 1,
+   "tier": 1,
+   "to": 58.46,
+   "from": 58.44,
+   "minutes": 20
+  },
+  {
+   "zone": 1422,
+   "name": "Western Plaguelands",
+   "quests": 1,
+   "tier": 2,
+   "to": 58.53,
+   "from": 58.46,
+   "minutes": 25
+  },
+  {
+   "zone": 1423,
+   "name": "Eastern Plaguelands",
+   "quests": 8,
    "tier": 2,
    "to": 58.84,
-   "from": 58.54
+   "from": 58.53,
+   "minutes": 80
   },
   {
-   "minutes": 23,
-   "quests": 1,
-   "name": "Western Plaguelands",
-   "zone": 1422,
-   "tier": 2,
-   "to": 58.92,
-   "from": 58.84
-  },
-  {
-   "minutes": 110,
-   "quests": 6,
-   "name": "Silithus",
-   "zone": 1451,
-   "tier": 2,
-   "to": 59.28,
-   "from": 58.92
-  },
-  {
-   "minutes": 20,
-   "quests": 1,
-   "name": "Feralas",
-   "zone": 1444,
-   "tier": 2,
-   "to": 59.3,
-   "from": 59.28
-  },
-  {
-   "minutes": 30,
-   "quests": 1,
-   "name": "Blasted Lands",
    "zone": 1419,
+   "name": "Blasted Lands",
+   "quests": 1,
+   "tier": 2,
+   "to": 58.9,
+   "from": 58.84,
+   "minutes": 30
+  },
+  {
+   "zone": 1451,
+   "name": "Silithus",
+   "quests": 6,
+   "tier": 2,
+   "to": 59.29,
+   "from": 58.9,
+   "minutes": 110
+  },
+  {
+   "zone": 1444,
+   "name": "Feralas",
+   "quests": 1,
+   "tier": 2,
+   "to": 59.31,
+   "from": 59.29,
+   "minutes": 20
+  },
+  {
+   "zone": 1435,
+   "name": "Swamp of Sorrows",
+   "quests": 6,
+   "tier": 2,
+   "to": 59.35,
+   "from": 59.31,
+   "minutes": 47
+  },
+  {
+   "zone": 1445,
+   "name": "Dustwallow Marsh",
+   "quests": 1,
+   "tier": 2,
+   "to": 59.35,
+   "from": 59.35,
+   "minutes": 21
+  },
+  {
+   "zone": 1411,
+   "name": "Durotar",
+   "quests": 4,
    "tier": 2,
    "to": 59.36,
-   "from": 59.3
+   "from": 59.35,
+   "minutes": 30
   },
   {
-   "minutes": 42,
-   "quests": 6,
-   "name": "Swamp of Sorrows",
-   "zone": 1435,
+   "zone": 1413,
+   "name": "The Barrens",
+   "quests": 2,
    "tier": 2,
-   "to": 59.39,
-   "from": 59.36
+   "to": 59.37,
+   "from": 59.36,
+   "minutes": 32
   },
   {
-   "minutes": 21,
-   "quests": 1,
-   "name": "Dustwallow Marsh",
-   "zone": 1445,
+   "zone": 1426,
+   "name": "Dun Morogh",
+   "quests": 6,
+   "tier": 2,
+   "to": 59.38,
+   "from": 59.37,
+   "minutes": 19
+  },
+  {
+   "zone": 1439,
+   "name": "Darkshore",
+   "quests": 2,
+   "tier": 2,
+   "to": 59.38,
+   "from": 59.38,
+   "minutes": 21
+  },
+  {
+   "zone": 1440,
+   "name": "Ashenvale",
+   "quests": 5,
    "tier": 2,
    "to": 59.4,
-   "from": 59.39
+   "from": 59.38,
+   "minutes": 34
   },
   {
-   "minutes": 28,
-   "quests": 4,
-   "name": "Durotar",
-   "zone": 1411,
+   "zone": 1439,
+   "name": "Darkshore",
+   "quests": 2,
    "tier": 2,
-   "to": 59.41,
-   "from": 59.4
+   "to": 59.42,
+   "from": 59.4,
+   "minutes": 9
   },
   {
-   "minutes": 39,
-   "quests": 3,
-   "name": "Ashenvale",
-   "zone": 1440,
+   "zone": 1431,
+   "name": "Duskwood",
+   "quests": 1,
+   "tier": 2,
+   "to": 59.42,
+   "from": 59.42,
+   "minutes": 8
+  },
+  {
+   "zone": 1438,
+   "name": "Teldrassil",
+   "quests": 8,
    "tier": 2,
    "to": 59.43,
-   "from": 59.41
+   "from": 59.42,
+   "minutes": 39
   },
   {
-   "minutes": 40,
-   "quests": 8,
-   "name": "Teldrassil",
-   "zone": 1438,
-   "tier": 2,
-   "to": 59.44,
-   "from": 59.43
-  },
-  {
-   "minutes": 30,
-   "quests": 1,
-   "name": "Hillsbrad Foothills",
-   "zone": 1424,
-   "tier": 2,
-   "to": 59.45,
-   "from": 59.44
-  },
-  {
-   "minutes": 19,
-   "quests": 6,
-   "name": "Dun Morogh",
-   "zone": 1426,
-   "tier": 2,
-   "to": 59.45,
-   "from": 59.45
-  },
-  {
-   "minutes": 21,
-   "quests": 2,
-   "name": "Darkshore",
-   "zone": 1439,
+   "zone": 1442,
+   "name": "Stonetalon Mountains",
+   "quests": 7,
    "tier": 2,
    "to": 59.46,
-   "from": 59.45
+   "from": 59.43,
+   "minutes": 62
   },
   {
-   "minutes": 34,
-   "quests": 5,
-   "name": "Ashenvale",
-   "zone": 1440,
-   "tier": 2,
-   "to": 59.48,
-   "from": 59.46
-  },
-  {
-   "minutes": 9,
-   "quests": 2,
-   "name": "Darkshore",
-   "zone": 1439,
-   "tier": 2,
-   "to": 59.49,
-   "from": 59.48
-  },
-  {
-   "minutes": 8,
-   "quests": 1,
-   "name": "Duskwood",
-   "zone": 1431,
-   "tier": 2,
-   "to": 59.49,
-   "from": 59.49
-  },
-  {
-   "minutes": 38,
-   "quests": 1,
-   "name": "The Barrens",
-   "zone": 1413,
-   "tier": 2,
-   "to": 59.5,
-   "from": 59.49
-  },
-  {
-   "minutes": 36,
-   "quests": 5,
-   "name": "Stonetalon Mountains",
-   "zone": 1442,
-   "tier": 2,
-   "to": 59.52,
-   "from": 59.5
-  },
-  {
-   "minutes": 61,
-   "quests": 1,
-   "name": "Badlands",
-   "zone": 1418,
-   "tier": 2,
-   "to": 59.52,
-   "from": 59.52
-  },
-  {
-   "minutes": 79,
-   "quests": 18,
-   "name": "Loch Modan",
-   "zone": 1432,
-   "tier": 2,
-   "to": 59.58,
-   "from": 59.52
-  },
-  {
-   "minutes": 140,
-   "quests": 25,
-   "name": "Westfall",
    "zone": 1436,
+   "name": "Westfall",
+   "quests": 24,
+   "tier": 2,
+   "to": 59.51,
+   "from": 59.46,
+   "minutes": 124
+  },
+  {
+   "zone": 1429,
+   "name": "Elwynn Forest",
+   "quests": 4,
+   "tier": 1,
+   "to": 59.52,
+   "from": 59.51,
+   "minutes": 8
+  },
+  {
+   "zone": 1429,
+   "name": "Elwynn Forest",
+   "quests": 52,
+   "tier": 2,
+   "to": 59.57,
+   "from": 59.52,
+   "minutes": 130
+  },
+  {
+   "zone": 1432,
+   "name": "Loch Modan",
+   "quests": 19,
    "tier": 2,
    "to": 59.63,
-   "from": 59.58
+   "from": 59.57,
+   "minutes": 135
   },
   {
-   "minutes": 8,
-   "quests": 4,
-   "name": "Elwynn Forest",
-   "zone": 1429,
-   "tier": 1,
-   "to": 59.64,
-   "from": 59.63
-  },
-  {
-   "minutes": 128,
-   "quests": 52,
-   "name": "Elwynn Forest",
-   "zone": 1429,
-   "tier": 2,
-   "to": 59.69,
-   "from": 59.64
-  },
-  {
-   "minutes": 239,
-   "quests": 76,
-   "name": "Zephras Isle",
    "zone": 2521,
+   "name": "Zephras Isle",
+   "quests": 76,
    "tier": 2,
-   "to": 59.78,
-   "from": 59.69
+   "to": 59.72,
+   "from": 59.63,
+   "minutes": 236
   },
   {
-   "minutes": 33,
-   "quests": 3,
-   "name": "Silithus",
    "zone": 1451,
+   "name": "Silithus",
+   "quests": 3,
    "tier": 3,
-   "to": 59.9,
-   "from": 59.78
+   "to": 59.84,
+   "from": 59.72,
+   "minutes": 33
   },
   {
-   "minutes": 51,
-   "quests": 9,
-   "name": "Searing Gorge",
-   "zone": 1427,
+   "zone": 1422,
+   "name": "Western Plaguelands",
+   "quests": 6,
    "tier": 3,
    "to": 60,
-   "from": 59.9
+   "from": 59.84,
+   "minutes": 61
   }
  ]
 }
