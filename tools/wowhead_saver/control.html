@@ -22,10 +22,14 @@
 <h1>Wowhead Bulk Saver</h1>
 
 <fieldset>
-  <legend>1. Quests</legend>
+  <legend>1. What to save</legend>
+  <label><input type="radio" name="kind" id="kindQuest" value="quest" checked> Quest pages</label>
+  <label><input type="radio" name="kind" id="kindNpc" value="npc"> Mob pages with drop rates</label>
   <div id="linkCount"></div>
-  <div class="muted">Every WoW Forever quest from QuestieDB is built in (priority list first, then by ID).
-    To refresh it, run build_quest_list.py and reload the add-on.</div>
+  <div class="muted">Quests: every WoW Forever quest from QuestieDB (priority list first, then by ID; build_quest_list.py).
+    Mobs: every hostile WoW Forever NPC from QuestieDB (ones that drop quest items first; build_mob_list.py).
+    Mob pages save every page of the Drops tab and the other loot tabs (Pickpocketing, Skinning, …)
+    with their count and drop %. After rebuilding a list, reload the add-on.</div>
 </fieldset>
 
 <fieldset>
@@ -67,6 +71,7 @@
 <div id="log"></div>
 
 <script src="quests.js"></script>
+<script src="mobs.js"></script>
 <script src="control.js"></script>
 </body>
 </html>

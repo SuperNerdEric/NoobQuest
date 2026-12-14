@@ -29,11 +29,18 @@ function log(msg, cls = "") {
 }
 function status(msg) { $("status").textContent = msg; }
 
-// The quest list is built in (quests.js, generated from QuestieDB Forever).
-// "#comments" makes Wowhead open the Comments tab itself, so no tab click is needed.
-const LINKS = QUESTS.map(([id]) => `https://www.wowhead.com/forever/quest=${id}#comments`);
+// The quest and mob lists are built in (quests.js / mobs.js, generated from QuestieDB Forever).
+// Quests open at "#comments" so Wowhead opens the Comments tab itself; mobs open at "#drops".
+const kind = () => ($("kindNpc").checked ? "npc" : "quest");
+function linksFor(k) {
+  return k === "npc"
+    ? MOBS.map(([id]) => `https://www.wowhead.com/forever/npc=${id}#drops`)
+    : QUESTS.map(([id]) => `https://www.wowhead.com/forever/quest=${id}#comments`);
+}
 function updateCount() {
-  $("linkCount").textContent = `${LINKS.length} quests built in.`;
+  $("linkCount").textContent = kind() === "npc"
+    ? `${MOBS.length} mobs built in (saved as npc-<id>.html).`
+    : `${QUESTS.length} quests built in (saved as quest-<id>.html).`;
 }
 
 function fileNameFor(url) {
@@ -89,7 +96,7 @@ async function ensureWorkerTab() {
 // If the tab is already on this quest, changing only the "#comments" part would not reload it,
 // so step through about:blank first.
 async function navigateAndWait(tabId, url, timeoutMs) {
-  const strip = (u) => (u || "").replace(/#.*$/, "").replace(/(quest=\d+)\/[^?#]*/, "$1");
+  const strip = (u) => (u || "").replace(/#.*$/, "").replace(/((?:quest|npc)=\d+)\/[^?#]*/, "$1");
   const cur = await chrome.tabs.get(tabId).catch(() => null);
   if (cur && strip(cur.url) === strip(url)) {
     await withTimeout(chrome.tabs.update(tabId, { url: "about:blank" }), 10000, "clearing the tab");
@@ -119,7 +126,7 @@ function navigateAndWaitRaw(tabId, url, timeoutMs) {
 }
 
 // ---------- runs INSIDE the Wowhead page ----------
-async function captureInPage(settleMs, disableScripts) {
+async function captureInPage(settleMs, disableScripts, pageKind) {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const title = document.title || "";
   // Bot checks: Wowhead's Amazon WAF captcha ("Let's confirm you are human"), plus Cloudflare-style ones.
@@ -128,6 +135,55 @@ async function captureInPage(settleMs, disableScripts) {
     !!document.querySelector('#captcha-container, .amzn-captcha-root, #amzn-captcha-verify-button, ' +
       '#challenge-form, #cf-challenge-running, .cf-turnstile, iframe[src*="captcha"], iframe[src*="challenges.cloudflare"]');
   if (isBotCheck()) return { challenge: true, title };
+
+  // Mob pages: loot tables (Drops, Pickpocketing, Skinning, ...) show 50 rows a page. Open each
+  // loot tab and walk every page, keeping copies of the rows. Paging is client-side (no page loads).
+  // The rows are put back together at the end, after all tab clicks, so nothing re-renders them.
+  const LOOT_TAB = /^(drops|pickpocketing|skinning|mining|herbalism|gathering|engineering|salvag\w*|fishing|disenchant\w*)$/;
+  const tabKey = (t) => (t.dataset.href || "").replace(/^#/, "").replace(/;.*$/, "");
+  const loot = [];
+  let lootTabs = [];
+  if (pageKind === "npc") {
+    // Wait up to ~8s for the tab bar (the Comments tab is always there once it has rendered).
+    for (let i = 0; i < 32; i++) {
+      lootTabs = [...document.querySelectorAll('[role="tab"][data-href]')].filter((t) => LOOT_TAB.test(tabKey(t)));
+      if (lootTabs.length || document.querySelector('[role="tab"][data-href="#comments"]')) break;
+      await sleep(250);
+    }
+    for (const t of lootTabs) {
+      const id = tabKey(t);
+      const label = (t.textContent || "").match(/\(([\d,]+)\)/);
+      const entry = { id, expected: label ? Number(label[1].replace(/,/g, "")) : null, rows: 0, pages: 0, collected: null };
+      loot.push(entry);
+      if (t.getAttribute("aria-selected") !== "true") t.click();
+      const root = () => document.getElementById(`tab-${id}`);
+      const body = () => root() && root().querySelector("table tbody");
+      for (let i = 0; i < 50 && !(body() && body().children.length); i++) await sleep(100);
+      if (!body()) continue;
+      const navLink = (re) => [...root().querySelectorAll(".listview-nav a.listview-nav-link")]
+        .find((a) => re.test(a.textContent.trim()) && a.dataset.visible !== "false" && a.offsetParent !== null);
+      const sig = () => body().firstElementChild && body().firstElementChild.textContent;
+      const turn = async (a) => {
+        const before = sig();
+        a.click();
+        for (let i = 0; i < 50 && sig() === before; i++) await sleep(100);
+        return sig() !== before;
+      };
+      const first = navLink(/first/i); // should already be on page 1; make sure
+      if (first) await turn(first);
+      const total = (root().querySelector(".listview-nav span")?.textContent || "").match(/of\s+([\d,]+)/);
+      if (total) entry.expected = Number(total[1].replace(/,/g, ""));
+      entry.collected = [...body().children].map((c) => c.cloneNode(true));
+      entry.pages = 1;
+      for (let guard = 0; guard < 200; guard++) {
+        const nx = navLink(/^next/i);
+        if (!nx || !(await turn(nx))) break;
+        entry.pages++;
+        entry.collected.push(...[...body().children].map((c) => c.cloneNode(true)));
+      }
+      entry.rows = entry.collected.length;
+    }
+  }
 
   // Wait up to ~8s for the comment scope toggle to render. On some pages another tab
   // ("See also", or none) is open by default and the toggle only appears once the
@@ -199,6 +255,32 @@ async function captureInPage(settleMs, disableScripts) {
   // The check can also appear while we waited above; never save it.
   if (isBotCheck()) return { challenge: true, title: document.title };
 
+  // Mob pages: open the first loot tab (Drops) again so the saved file shows it, then put each
+  // loot table's rows from every page into one table.
+  if (lootTabs.length) {
+    lootTabs[0].click();
+    await sleep(300);
+    for (const e of loot) {
+      const root = document.getElementById(`tab-${e.id}`);
+      const body = root && root.querySelector("table tbody");
+      if (!body || !e.collected) continue;
+      if (e.pages > 1) {
+        body.replaceChildren(...e.collected);
+        root.querySelectorAll(".listview-nav").forEach((nav) => {
+          nav.querySelectorAll("a.listview-nav-link").forEach((a) => { a.style.display = "none"; });
+          const span = nav.querySelector("span");
+          if (span) span.textContent = `All ${e.collected.length} (${e.pages} pages merged)`;
+        });
+      }
+      e.rows = body.children.length;
+      e.collected = null; // DOM nodes can't be sent back to the control page
+    }
+  }
+  const lootShort = loot.some((e) => e.expected != null && e.rows < e.expected);
+  const lootTag = pageKind === "npc"
+    ? ` | loot:${loot.length ? loot.map((e) => `${e.id}=${e.rows}/${e.expected ?? "?"}`).join(",") : "none"}`
+    : "";
+
   // Snapshot the live DOM (what you see), like Save Page WE.
   const clone = document.documentElement.cloneNode(true);
   // Live form state is not reflected in attributes; copy it over.
@@ -232,11 +314,11 @@ async function captureInPage(settleMs, disableScripts) {
 
   const meta = document.createElement("meta");
   meta.name = "saved-from";
-  meta.content = `${location.href} | ${new Date().toISOString()} | all-eras:${allEras} | comments:${commentCount}/${expected ?? "?"}`;
+  meta.content = `${location.href} | ${new Date().toISOString()} | all-eras:${allEras} | comments:${commentCount}/${expected ?? "?"}${lootTag}`;
   head.appendChild(meta);
 
   const doctype = document.doctype ? `<!DOCTYPE ${document.doctype.name}>` : "<!DOCTYPE html>";
-  return { html: `${doctype}\n${clone.outerHTML}`, title, url: location.href, allEras, commentCount, expected, pages, openedCommentsTab };
+  return { html: `${doctype}\n${clone.outerHTML}`, title, url: location.href, allEras, commentCount, expected, pages, openedCommentsTab, loot, lootShort };
 }
 
 // Runs INSIDE the page while paused: is the bot check still showing?
@@ -349,7 +431,8 @@ async function inlineStylesheets(html) {
 // Files whose capture missed the "All eras" toggle are redone; everything else is skipped.
 // "old-format" = saved by v1.0, which only kept the first 40 comments.
 // "no-comments-tab" is retried too: every real quest page has one, and v1.3 gave that status to bot-check pages.
-const BAD_STATUSES = new Set(["not-found", "click-did-not-stick", "old-format", "bot-check", "no-comments-tab"]);
+// "loot-short" = a mob page whose loot tables came out with fewer rows than Wowhead's count.
+const BAD_STATUSES = new Set(["not-found", "click-did-not-stick", "old-format", "bot-check", "no-comments-tab", "loot-short"]);
 let scannedFiles = null; // FileList from the "already saved" folder picker (works in Firefox too)
 
 function statusFromHtml(text) {
@@ -358,6 +441,8 @@ function statusFromHtml(text) {
   if (!m) return "unknown";
   const st = m[1].match(/all-eras:([a-z-]+)/i);
   if (!/\| comments:/.test(m[1])) return "old-format";
+  const loot = m[1].match(/\| loot:([^|]*)/);
+  if (loot && [...loot[1].matchAll(/=(\d+)\/(\d+)/g)].some(([, got, want]) => Number(got) < Number(want))) return "loot-short";
   return st ? st[1] : "unknown";
 }
 function dlSubfolder() {
@@ -418,8 +503,10 @@ async function save(name, html, captureStatus) {
 
 // ---------- main loop ----------
 async function run() {
-  const links = LINKS;
+  const pageKind = kind();
+  const links = linksFor(pageKind);
   if (!links.length) { log("No links to process.", "warn"); return; }
+  log(`Saving ${pageKind === "npc" ? "mob" : "quest"} pages: ${links.length} in the list.`);
 
   if (dirHandle) {
     const perm = await dirHandle.requestPermission({ mode: "readwrite" });
@@ -428,13 +515,14 @@ async function run() {
 
   running = true;
   $("start").disabled = true; $("stop").disabled = false;
+  $("kindQuest").disabled = $("kindNpc").disabled = true;
   $("progress").max = links.length; $("progress").value = 0;
 
   const throttle = readRange("throttleMin", "throttleMax", 1, 1000); // seconds -> ms, floor 1s
   const settle = readRange("settleMin", "settleMax", 0, 1);          // ms
   log(`Waits: ${throttle.min / 1000}-${throttle.max / 1000}s between pages, ${settle.min}-${settle.max}ms after "All eras".`);
   const loadTimeoutMs = Math.max(5, Number($("loadTimeout").value) || 30) * 1000;
-  const stats = { saved: 0, skipped: 0, redone: 0, failed: 0, noToggle: 0, short: 0, checks: 0 };
+  const stats = { saved: 0, skipped: 0, redone: 0, failed: 0, noToggle: 0, short: 0, lootShort: 0, checks: 0 };
   const failures = [];
   let lastStart = 0;
 
@@ -497,7 +585,7 @@ async function run() {
         const [{ result }] = await withTimeout(chrome.scripting.executeScript({
           target: { tabId },
           func: captureInPage,
-          args: [Math.round(randomBetween(settle.min, settle.max)), $("stripScripts").checked],
+          args: [Math.round(randomBetween(settle.min, settle.max)), $("stripScripts").checked, pageKind],
         }), 90000, "capturing the page");
         if (!result) throw new Error("capture returned nothing");
 
@@ -515,8 +603,9 @@ async function run() {
 
         let html = result.html;
         if ($("inlineCss").checked) html = await inlineStylesheets(html);
-        const where = await save(name, html, result.allEras);
-        saved.set(name, result.allEras);
+        const captureStatus = result.lootShort ? "loot-short" : result.allEras;
+        const where = await save(name, html, captureStatus);
+        saved.set(name, captureStatus);
         stats.saved++;
         pagesUntilBreak--;
         if (slow > 1 && ++cleanPages >= 30) {
@@ -528,10 +617,14 @@ async function run() {
         if (bad) stats.noToggle++;
         const missing = result.expected != null && result.commentCount < result.expected;
         if (missing) stats.short++;
+        if (result.lootShort) stats.lootShort++;
         const counts = result.expected != null ? `, ${result.commentCount}/${result.expected} comments` +
           (result.pages > 1 ? ` from ${result.pages} pages` : "") : "";
-        log(`Saved ${where}  (All eras: ${result.allEras}${counts}${result.openedCommentsTab ? ", opened Comments tab" : ""})`,
-          bad || missing ? "warn" : "ok");
+        const loot = pageKind !== "npc" ? "" : result.loot.length
+          ? "; loot " + result.loot.map((e) => `${e.id} ${e.rows}/${e.expected ?? "?"}` + (e.pages > 1 ? ` from ${e.pages} pages` : "")).join(", ")
+          : "; no loot tabs";
+        log(`Saved ${where}  (All eras: ${result.allEras}${counts}${result.openedCommentsTab && pageKind !== "npc" ? ", opened Comments tab" : ""}${loot})`,
+          bad || missing || result.lootShort ? "warn" : "ok");
         break;
       } catch (e) {
         if (attempt < 3) {
@@ -550,6 +643,7 @@ async function run() {
   const summary = `${running ? "Done" : "Stopped"}. Saved ${stats.saved} (${stats.redone} redone), skipped ${stats.skipped} already saved, failed ${stats.failed}` +
     (stats.noToggle ? `, ${stats.noToggle} still missed "All eras" (re-run to retry them)` : "") +
     (stats.short ? `, ${stats.short} saved fewer comments than Wowhead's count` : "") +
+    (stats.lootShort ? `, ${stats.lootShort} saved fewer loot rows than Wowhead's count (re-run to retry them)` : "") +
     (stats.checks ? `, paused for ${stats.checks} human check(s)` : "") + ".";
   status(summary);
   log(summary, stats.failed ? "warn" : "ok");
@@ -557,6 +651,7 @@ async function run() {
 
   running = false;
   $("start").disabled = false; $("stop").disabled = true;
+  $("kindQuest").disabled = $("kindNpc").disabled = false;
 }
 
 // ---------- wiring ----------
@@ -589,8 +684,15 @@ $("start").addEventListener("click", () => {
     .catch((e) => {
       log(`Run aborted: ${e.message}`, "err");
       running = false; $("start").disabled = false; $("stop").disabled = true;
+      $("kindQuest").disabled = $("kindNpc").disabled = false;
     });
 });
+for (const id of ["kindQuest", "kindNpc"]) {
+  $(id).addEventListener("change", () => {
+    updateCount();
+    chrome.storage.local.set({ [OPT_PREFIX + "kind"]: kind() });
+  });
+}
 $("stop").addEventListener("click", () => { running = false; status("Stopping after the current page…"); });
 
 // Persist option values.
@@ -617,6 +719,7 @@ for (const id of optIds) {
     if ($(id).type === "checkbox") $(id).checked = v; else $(id).value = v;
   }
   if (Number($("throttleMin").value) < 1) $("throttleMin").value = 1;
+  if (stored[OPT_PREFIX + "kind"] === "npc") $("kindNpc").checked = true;
   updateCount();
   try {
     dirHandle = (await kvGet("dir")) || null;
