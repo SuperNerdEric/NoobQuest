@@ -244,7 +244,7 @@ function G.Describe(s)
 		if s[22] and s[22] ~= 0 and q then extra = " - use |cffffff00" .. (q[F.SITEMNAME] or "the item") .. "|r from your bags"
 		elseif s[27] and s[27] ~= 0 and q then   -- started by a drop: loot it here first (Router.lua questStops)
 			local mob = (s[20] or ""):match("^[^;]+")
-			extra = " - loot |cffffff00" .. (q[F.SITEMNAME] or "the item") .. "|r" .. (mob and (" from " .. mob) or "") .. ", then use it"
+			extra = " - " .. (s[28] == 1 and "get" or "loot") .. " |cffffff00" .. (q[F.SITEMNAME] or "the item") .. "|r" .. (mob and (" from " .. mob) or "") .. ", then use it"
 		elseif q and NQ.HasBit(q[F.FLAGS], NQ.FLAG.escort) and not NQ.db.autoEscort then
 			extra = " |cffff8800- accept it yourself when your party is ready|r"   -- escorts start at once
 		end
