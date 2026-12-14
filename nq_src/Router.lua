@@ -129,10 +129,14 @@ end
 -- quest data is used: NQ.Q holds only our faction's quests, so the player never picks a faction).
 -- In Dreams: Tirion Fordring's story (Western and Eastern Plaguelands, one Stratholme step, an elite escort out of
 -- Hearthglen; both factions). The Key to Scholomance: Alliance from Chillwind Camp (Clear the Way ... 5505), Horde
--- from the Bulwark (Scarlet Diversions ... 5511); both through Gadgetzan, Un'Goro's Fire Plume Ridge and Araj
+-- from the Bulwark (Scarlet Diversions ... 5511); both through Gadgetzan, Un'Goro's Fire Plume Ridge and Araj.
+-- Onyxia Attunement: Alliance from Dragonkin Menace (Burning Steppes) through Blackrock Depths, Stormwind and Blackrock
+-- Spire to Drakefire Amulet (6502); Horde from Warlord's Command through Blackrock Spire, Desolace and Dustwallow
+-- Marsh to Blood of the Black Dragon Champion (6602)
 R.CHAINS = {
 	{ { 5944 }, "In Dreams", "Tirion Fordring's story, through Stratholme" },
 	{ { 5505, 5511 }, "The Key to Scholomance", "the Skeleton Key, through Un'Goro" },
+	{ { 6502, 6602 }, "Onyxia Attunement", "Drakefire Amulet / Blood of the Black Dragon Champion" },
 }
 -- the chains this character's faction has: {{last quest, name, note}, ...} (NQ.char.mustChains is keyed by that quest)
 local chainList
@@ -169,21 +173,38 @@ function R.ChainQuests(last)
 	return out
 end
 -- every quest of the checked chains: {[quest row] = true}, rebuilt when the checked chains change
-local chainSet, chainKey
+local chainSet, chainKey, chainDungeons
 function R.ChainQuest(q)
 	if not (R.ChainOn() and NQ.char and NQ.char.mustChains) then return false end
 	local key = ""
 	for _, c in ipairs(R.ChainList()) do if NQ.char.mustChains[c[1]] then key = key .. c[1] .. "," end end
 	if key ~= chainKey then
-		chainSet, chainKey = {}, key
+		chainSet, chainKey, chainDungeons = {}, key, {}
 		for _, c in ipairs(R.ChainList()) do
 			if NQ.char.mustChains[c[1]] then
-				for _, id in ipairs(R.ChainQuests(c[1])) do if NQ.Q[id] then chainSet[NQ.Q[id]] = true end end
+				for _, id in ipairs(R.ChainQuests(c[1])) do
+					local cq = NQ.Q[id]
+					if cq then
+						chainSet[cq] = true
+						local did = cq[F.DUNGEON]
+						if did and did > 0 then chainDungeons[did] = true end
+					end
+				end
 			end
 		end
 	end
 	return chainSet[q] or false
 end
+-- a dungeon a checked chain goes through: like a checked dungeon it gets as many runs as the chain needs (the
+-- Onyxia attunement meets Marshal Windsor in Blackrock Depths, is handed in outside, then goes back in for the
+-- jail break) and a step starting from an item dropped inside is picked up in the run (A Crumpled Up Note)
+function R.ChainDungeon(did)
+	if not R.AnyChain() then return false end
+	R.ChainQuest(nil)   -- (builds the sets)
+	return chainDungeons and chainDungeons[did] or false
+end
+-- a checked dungeon ("Prioritize specific dungeons") or one a checked chain goes through
+function R.MustRun(did) return did and (R.IsMust(did) or R.ChainDungeon(did)) or false end
 -- at least one chain is checked
 function R.AnyChain()
 	if not (R.ChainOn() and NQ.char and NQ.char.mustChains) then return false end
@@ -216,7 +237,7 @@ end
 -- a checked dungeon's quest that starts from an item dropped inside (A Crumpled Up Note): picked up during the run
 function R.DropInside(q)
 	local did = R.DungeonOf(q)
-	return did and q[F.SIN] == 1 and (q[F.SITEM] or 0) > 0 and R.IsMust(did) and not NQ.HaveItem(q[F.SITEM], 1) or false
+	return did and q[F.SIN] == 1 and (q[F.SITEM] or 0) > 0 and R.MustRun(did) and not NQ.HaveItem(q[F.SITEM], 1) or false
 end
 
 -- Items several quests ask for (two quests each wanting 8 Chunks of Boar Meat). The client counts the whole stack in
@@ -1302,7 +1323,7 @@ local function questStops(id, q, inLog, logDone, pos)
 	-- picked up inside a checked dungeon with objectives outside (The Love Potion: Mistress Nagmara in the Grim
 	-- Guzzler hands over the vial, the veins and the water are far away): taken in one run (an accept stop right
 	-- after it, insertQuest), its objectives done after it, handed in on a later run
-	if did and not inLog and q[F.SIN] == 1 and R.IsMust(did) and NQ.W.dungeons[did] then
+	if did and not inLog and q[F.SIN] == 1 and R.MustRun(did) and NQ.W.dungeons[did] then
 		local outside = false
 		for _, st in ipairs(s) do if st[1] == "obj" and not st.afterRun then outside = true end end
 		if outside then table.insert(s, 1, { "accept", id, W(NQ.W.dungeons[did][6]), 0, inRun = did }) end
@@ -1353,7 +1374,7 @@ end
 
 -- a checked dungeon gets as many runs as its quests need: a follow-up that opens only after one run's turn-ins (The
 -- Fate of the Kingdom after The Bearer of Bad News) goes in a later run. Other dungeons keep one run.
-local function multiRun(did) return did and R.IsMust(did) end
+local function multiRun(did) return R.MustRun(did) end
 
 -- the run indices of each dungeon in route ({did = {i, ...}}), and whether any dungeon has more than one
 local function runsOf(route)
