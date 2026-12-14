@@ -1814,11 +1814,18 @@
   }
  },
  "84189": {
-  "why": "Same as 9018 (its Forever twin): Magister's Mantle from Ras Frostwhisper, pinned on the page beside Baron Rivendare and Hearthsinger Forresten",
+  "why": "Same as 9018 (its Forever twin): Magister's Mantle from Ras Frostwhisper, pinned on the page beside Baron Rivendare and Hearthsinger Forresten. Tier 0.5 (Mage): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84189: 'Return to Mokvar in Orgimmar with a set of Magister's Boots, Magister's Leggings and Magister's Mantle.'",
   "16689": {
    "mobs": [
     10508
-   ]
+   ],
+   "ownGear": true
+  },
+  "16682": {
+   "ownGear": true
+  },
+  "16687": {
+   "ownGear": true
   }
  },
  "8953": {
@@ -1830,11 +1837,18 @@
   }
  },
  "84181": {
-  "why": "Same as 9018 (the Alliance Forever twin): Magister's Mantle from Ras Frostwhisper",
+  "why": "Same as 9018 (the Alliance Forever twin): Magister's Mantle from Ras Frostwhisper. Tier 0.5 (Mage): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84181: 'Return to Deliana in Ironforge with a set of Magister's Boots, Magister's Leggings and Magister's Mantle.'",
   "16689": {
    "mobs": [
     10508
-   ]
+   ],
+   "ownGear": true
+  },
+  "16682": {
+   "ownGear": true
+  },
+  "16687": {
+   "ownGear": true
   }
  },
  "8961": {
@@ -2191,25 +2205,33 @@
   }
  },
  "84168": {
-  "why": "Shadowcraft Belt listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Shadow Hunter Vosh'gajin in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9236 \"Shadow Hunter Vosh'gajin\"') (later copy of 8935)",
+  "why": "Shadowcraft Belt listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Shadow Hunter Vosh'gajin in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9236 \"Shadow Hunter Vosh'gajin\"') (later copy of 8935). Tier 0.5 (Rogue): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84168: 'Bring a Shadowcraft Belt and a set of Shadowcraft Gloves to Deliana in Ironforge.'",
   "16713": {
    "exclude": [
     9046
    ],
    "mobs": [
     9236
-   ]
+   ],
+   "ownGear": true
+  },
+  "16712": {
+   "ownGear": true
   }
  },
  "84175": {
-  "why": "Shadowcraft Belt listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Shadow Hunter Vosh'gajin in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9236 \"Shadow Hunter Vosh'gajin\"') (later copy of 8941)",
+  "why": "Shadowcraft Belt listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Shadow Hunter Vosh'gajin in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9236 \"Shadow Hunter Vosh'gajin\"') (later copy of 8941). Tier 0.5 (Rogue): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84175: 'Bring a Shadowcraft Belt and a set of Shadowcraft Gloves to Mokvar in Orgrimmar.'",
   "16713": {
    "exclude": [
     9046
    ],
    "mobs": [
     9236
-   ]
+   ],
+   "ownGear": true
+  },
+  "16712": {
+   "ownGear": true
   }
  },
  "8942": {
@@ -2224,25 +2246,33 @@
   }
  },
  "84176": {
-  "why": "Cord of Elements listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Pyroguard Emberseer in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9816 \"Pyroguard Emberseer\"') (later copy of 8942)",
+  "why": "Cord of Elements listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Pyroguard Emberseer in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9816 \"Pyroguard Emberseer\"') (later copy of 8942). Tier 0.5 (Shaman): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84176: 'Bring a Cord of the Elements and a set of Gauntlets of the Elements to Mokvar in Orgrimmar.'",
   "16673": {
    "exclude": [
     9046
    ],
    "mobs": [
     9816
-   ]
+   ],
+   "ownGear": true
+  },
+  "16672": {
+   "ownGear": true
   }
  },
  "97448": {
-  "why": "Cord of Elements listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Pyroguard Emberseer in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9816 \"Pyroguard Emberseer\"') (Alliance twin of 84176)",
+  "why": "Cord of Elements listed only from the Scarshield Quartermaster (Blackrock Mountain, outside the instances); the page's only source pin is Pyroguard Emberseer in Blackrock Spire ('Blackrock Spire [1583]: sourcerequirement npc 9816 \"Pyroguard Emberseer\"') (Alliance twin of 84176). Tier 0.5 (Shaman): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 97448: 'Bring a Cord of the Elements and a set of Gauntlets of the Elements to Deliana in Ironforge.'",
   "16673": {
    "exclude": [
     9046
    ],
    "mobs": [
     9816
-   ]
+   ],
+   "ownGear": true
+  },
+  "16672": {
+   "ownGear": true
   }
  },
  "93016": {
@@ -2359,5 +2389,55 @@
    "objects": []
   }
  },
-  "95534": {"why": "EZ-Thro Dynamite (crafted by engineers, usable by anyone) lights the bellows for players without fire spells: bought at the Auction House. Fire damage on both Strahnbrad bellows summons the Ancient Fire Elemental (Wowhead Forever comments, all 77 read 2026-12-13). Players without a fire spell need a fire item: Arleos1 (top comment) 'Get some Easy Throw Dynamite ... toss one on each of the 2 bellows'; the user confirms dynamite works. Several (nerazull, Ssateneth, leafless, Stiverton) say EZ-Thro throws failed at first (the bellows have a respawn cooldown, the throw must land on top), so buy spares. Mages, warlocks, shamans and hunters have fire spells and other fire items in the bags stand in (quest_notes.json orHave).", "6714": {"auction": true}}
+  "95534": {"why": "EZ-Thro Dynamite (crafted by engineers, usable by anyone) lights the bellows for players without fire spells: bought at the Auction House. Fire damage on both Strahnbrad bellows summons the Ancient Fire Elemental (Wowhead Forever comments, all 77 read 2026-12-13). Players without a fire spell need a fire item: Arleos1 (top comment) 'Get some Easy Throw Dynamite ... toss one on each of the 2 bellows'; the user confirms dynamite works. Several (nerazull, Ssateneth, leafless, Stiverton) say EZ-Thro throws failed at first (the bellows have a respawn cooldown, the throw must land on top), so buy spares. Mages, warlocks, shamans and hunters have fire spells and other fire items in the bags stand in (quest_notes.json orHave).", "6714": {"auction": true}},
+ "84152": {"why": "Tier 0.5 (Rogue): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84152: 'Acquire 15 Winterspring Blood Samples and 20 gold and bring them along with a set of Shadowcraft Bracers to Deliana in Ironforge.'", "16710": {"ownGear": true}},
+ "84163": {"why": "Tier 0.5 (Druid): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84163: 'Bring a Wildheart Belt and a set of Wildheart Gloves Deliana in Ironforge.'", "16716": {"ownGear": true}, "16717": {"ownGear": true}},
+ "84164": {"why": "Tier 0.5 (Hunter): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84164: 'Bring a Beaststalker's Belt and a set of Beaststalker's Gloves to Deliana in Ironforge.'", "16680": {"ownGear": true}, "16676": {"ownGear": true}},
+ "84165": {"why": "Tier 0.5 (Mage): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84165: 'Bring a Magister's Belt and a set of Magister's Gloves to Deliana in Ironforge.'", "16685": {"ownGear": true}, "16684": {"ownGear": true}},
+ "84166": {"why": "Tier 0.5 (Paladin): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84166: 'Bring a Lightforge Belt and a set of Lightforge Gauntlets to Deliana in Ironforge.'", "16723": {"ownGear": true}, "16724": {"ownGear": true}},
+ "84167": {"why": "Tier 0.5 (Priest): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84167: 'Bring a Devout Belt and a set of Devout Gloves to Deliana in Ironforge.'", "16696": {"ownGear": true}, "16692": {"ownGear": true}},
+ "84169": {"why": "Tier 0.5 (Warlock): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84169: 'Bring a Dreadmist Belt and a set of Dreadmist Wraps to Deliana in Ironforge.'", "16702": {"ownGear": true}, "16705": {"ownGear": true}},
+ "84170": {"why": "Tier 0.5 (Warrior): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84170: 'Bring a Belt of Valor and a set of Gauntlets of Valor to Deliana in Ironforge.'", "16736": {"ownGear": true}, "16737": {"ownGear": true}},
+ "84179": {"why": "Tier 0.5 (Druid): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84179: 'Return to Deliana in Ironforge with a set of Wildheart Boots, a Wildheart Kilt and Wildheart Spaulders.'", "16715": {"ownGear": true}, "16719": {"ownGear": true}, "16718": {"ownGear": true}},
+ "84180": {"why": "Tier 0.5 (Hunter): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84180: 'Return to Deliana in Ironforge with a set of Beaststalker's Boots, Beaststalker's Pants and Beaststalker's Mantle.'", "16675": {"ownGear": true}, "16678": {"ownGear": true}, "16679": {"ownGear": true}},
+ "84182": {"why": "Tier 0.5 (Paladin): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84182: 'Return to Deliana in Ironforge with a set of Lightforge Boots, Lightforge Legplates and Lightforge Spaulders.'", "16725": {"ownGear": true}, "16728": {"ownGear": true}, "16729": {"ownGear": true}},
+ "84183": {"why": "Tier 0.5 (Priest): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84183: 'Return to Deliana in Ironforge with a set of Devout Sandals, Devout Skirt and Devout Mantle.'", "16691": {"ownGear": true}, "16694": {"ownGear": true}, "16695": {"ownGear": true}},
+ "84184": {"why": "Tier 0.5 (Rogue): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84184: 'Return to Deliana in Ironforge with a set of Shadowcraft Boots, Shadowcraft Pants and Shadowcraft Spaulders.'", "16711": {"ownGear": true}, "16709": {"ownGear": true}, "16708": {"ownGear": true}},
+ "84185": {"why": "Tier 0.5 (Warlock): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84185: 'Return to Deliana in Ironforge with a set of Dreadmist Sandals, Dreadmist Leggings and Dreadmist Mantle.'", "16704": {"ownGear": true}, "16699": {"ownGear": true}, "16701": {"ownGear": true}},
+ "84186": {"why": "Tier 0.5 (Warrior): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84186: 'Return to Deliana in Ironforge with a set of Boots of Valor, Legplates of Valor and Spaulders of Valor.'", "16734": {"ownGear": true}, "16732": {"ownGear": true}, "16733": {"ownGear": true}},
+ "97449": {"why": "Tier 0.5 (Shaman): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 97449: 'Return to Deliana in Ironforge with a set of Boots of Elements, Kilt of Elements and Pauldrons of Elements.'", "16670": {"ownGear": true}, "16668": {"ownGear": true}, "16669": {"ownGear": true}},
+ "84195": {"why": "Tier 0.5 (Druid): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84195: 'Give Deliana your Wildheart Cowl and Wildheart Vest.'", "16720": {"ownGear": true}, "16706": {"ownGear": true}},
+ "84196": {"why": "Tier 0.5 (Hunter): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84196: 'Give Deliana your Beaststalker's Cap and Beaststalker's Tunic.'", "16677": {"ownGear": true}, "16674": {"ownGear": true}},
+ "84197": {"why": "Tier 0.5 (Mage): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84197: 'Give Deliana your Magister's Crown and Magister's Robes.'", "16686": {"ownGear": true}, "16688": {"ownGear": true}},
+ "84198": {"why": "Tier 0.5 (Paladin): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84198: 'Give Deliana your Lightforge Helm and Lightforge Breastplate.'", "16727": {"ownGear": true}, "16726": {"ownGear": true}},
+ "84199": {"why": "Tier 0.5 (Priest): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84199: 'Give Deliana your Devout Crown and Devout Robe.'", "16693": {"ownGear": true}, "16690": {"ownGear": true}},
+ "84200": {"why": "Tier 0.5 (Rogue): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84200: 'Give Deliana your Shadowcraft Cap and Shadowcraft Tunic.'", "16707": {"ownGear": true}, "16721": {"ownGear": true}},
+ "84201": {"why": "Tier 0.5 (Warlock): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84201: 'Give Deliana your Dreadmist Mask and Dreadmist Robe.'", "16698": {"ownGear": true}, "16700": {"ownGear": true}},
+ "84202": {"why": "Tier 0.5 (Warrior): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84202: 'Give Deliana your Helm of Valor and Breastplate of Valor.'", "16731": {"ownGear": true}, "16730": {"ownGear": true}},
+ "97450": {"why": "Tier 0.5 (Shaman): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 97450: 'Give Deliana your Coif of Elements and Vest of Elements.'", "16667": {"ownGear": true}, "16666": {"ownGear": true}},
+ "84159": {"why": "Tier 0.5 (Rogue): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84159: 'Acquire 15 Silithus Venom Samples and 20 gold and bring them along with a set of Shadowcraft Bracers to Mokvar in Orgrimmar.'", "16710": {"ownGear": true}},
+ "84171": {"why": "Tier 0.5 (Druid): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84171: 'Bring a Wildheart Belt and a set of Wildheart Gloves to Mokvar in Orgrimmar.'", "16716": {"ownGear": true}, "16717": {"ownGear": true}},
+ "84172": {"why": "Tier 0.5 (Hunter): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84172: 'Bring a Beaststalker's Belt and a set of Beaststalker's Gloves to Mokvar in Orgrimmar.'", "16680": {"ownGear": true}, "16676": {"ownGear": true}},
+ "84173": {"why": "Tier 0.5 (Mage): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84173: 'Bring a Magister's Belt and a set of Magister's Gloves to Mokvar in Orgrimmar.'", "16685": {"ownGear": true}, "16684": {"ownGear": true}},
+ "84174": {"why": "Tier 0.5 (Priest): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84174: 'Bring a Devout Belt and a set of Devout Gloves to Mokvar in Orgrimmar.'", "16696": {"ownGear": true}, "16692": {"ownGear": true}},
+ "84177": {"why": "Tier 0.5 (Warlock): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84177: 'Bring a Dreadmist Belt and a set of Dreadmist Wraps to Mokvar in Orgrimmar.'", "16702": {"ownGear": true}, "16705": {"ownGear": true}},
+ "84178": {"why": "Tier 0.5 (Warrior): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84178: 'Bring a Belt of Valor and a set of Gauntlets of Valor to Mokvar in Orgrimmar.'", "16736": {"ownGear": true}, "16737": {"ownGear": true}},
+ "97412": {"why": "Tier 0.5 (Paladin): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 97412: 'Bring a Lightforge Belt and a set of Lightforge Gauntlets to Mokvar in Orgrimmar.'", "16723": {"ownGear": true}, "16724": {"ownGear": true}},
+ "84187": {"why": "Tier 0.5 (Druid): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84187: 'Return to Mokvar in Orgimmar with a set of Wildheart Boots, a Wildheart Kilt and Wildheart Spaulders.'", "16715": {"ownGear": true}, "16719": {"ownGear": true}, "16718": {"ownGear": true}},
+ "84188": {"why": "Tier 0.5 (Hunter): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84188: 'Return to Mokvar in Orgimmar with a set of Beaststalker's Boots, Beaststalker's Pants and Beaststalker's Mantle.'", "16675": {"ownGear": true}, "16678": {"ownGear": true}, "16679": {"ownGear": true}},
+ "84190": {"why": "Tier 0.5 (Priest): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84190: 'Return to Mokvar in Orgimmar with a set of Devout Sandals, Devout Skirt and Devout Mantle.'", "16691": {"ownGear": true}, "16694": {"ownGear": true}, "16695": {"ownGear": true}},
+ "84191": {"why": "Tier 0.5 (Rogue): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84191: 'Return to Mokvar in Orgimmar with a set of Shadowcraft Boots, Shadowcraft Pants and Shadowcraft Spaulders.'", "16711": {"ownGear": true}, "16709": {"ownGear": true}, "16708": {"ownGear": true}},
+ "84192": {"why": "Tier 0.5 (Shaman): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84192: 'Return to Mokvar in Orgimmar with a set of Boots of Elements, Kilt of Elements and Pauldrons of Elements.'", "16670": {"ownGear": true}, "16668": {"ownGear": true}, "16669": {"ownGear": true}},
+ "84193": {"why": "Tier 0.5 (Warlock): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84193: 'Return to Mokvar in Orgimmar with a set of Dreadmist Sandals, Dreadmist Leggings and Dreadmist Mantle.'", "16704": {"ownGear": true}, "16699": {"ownGear": true}, "16701": {"ownGear": true}},
+ "84194": {"why": "Tier 0.5 (Warrior): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84194: 'Return to Mokvar in Orgimmar with a set of Boots of Valor, Legplates of Valor and Spaulders of Valor.'", "16734": {"ownGear": true}, "16732": {"ownGear": true}, "16733": {"ownGear": true}},
+ "97413": {"why": "Tier 0.5 (Paladin): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 97413: 'Return to Mokvar in Orgrimmar with a set of Lightforge Boots, Lightforge Legplates and Lightforge Spaulders.'", "16725": {"ownGear": true}, "16728": {"ownGear": true}, "16729": {"ownGear": true}},
+ "84203": {"why": "Tier 0.5 (Druid): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84203: 'Give Mokvar your Wildheart Cowl and Wildheart Vest.'", "16720": {"ownGear": true}, "16706": {"ownGear": true}},
+ "84204": {"why": "Tier 0.5 (Hunter): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84204: 'Give Mokvar your Beaststalker's Cap and Beaststalker's Tunic.'", "16677": {"ownGear": true}, "16674": {"ownGear": true}},
+ "84205": {"why": "Tier 0.5 (Mage): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84205: 'Give Mokvar your Magister's Crown and Magister's Robes.'", "16686": {"ownGear": true}, "16688": {"ownGear": true}},
+ "84206": {"why": "Tier 0.5 (Priest): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84206: 'Give Mokvar your Devout Crown and Devout Robe.'", "16693": {"ownGear": true}, "16690": {"ownGear": true}},
+ "84207": {"why": "Tier 0.5 (Rogue): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84207: 'Give Mokvar your Shadowcraft Cap and Shadowcraft Tunic.'", "16707": {"ownGear": true}, "16721": {"ownGear": true}},
+ "84208": {"why": "Tier 0.5 (Shaman): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84208: 'Give Mokvar your Coif of Elements and Vest of Elements.'", "16667": {"ownGear": true}, "16666": {"ownGear": true}},
+ "84209": {"why": "Tier 0.5 (Warlock): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84209: 'Give Mokvar your Dreadmist Mask and Dreadmist Robe.'", "16698": {"ownGear": true}, "16700": {"ownGear": true}},
+ "84210": {"why": "Tier 0.5 (Warrior): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 84210: 'Give Mokvar your Helm of Valor and Breastplate of Valor.'", "16731": {"ownGear": true}, "16730": {"ownGear": true}},
+ "97414": {"why": "Tier 0.5 (Paladin): the Dungeon Set 1 pieces it asks for are gear the player farmed beforehand (random boss and trash drops, nothing a route can plan), so the quest is planned only as a step of the checked Tier 0.5 chain. Wowhead Forever quest 97414: 'Give Mokvar your Lightforge Helm and Lightforge Breastplate.'", "16727": {"ownGear": true}, "16726": {"ownGear": true}}
 }

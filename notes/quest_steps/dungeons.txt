@@ -11,14 +11,18 @@ G 79946,1951,78676 | Scarlet Monastery
 # Zul'Farrak
 G 82084,80411 | Zul'Farrak
 # Stratholme
-G 84330 | Stratholme
+# 8946 Proof of Life: Ysida Harmon gives it in Stratholme once Dead Man's Plea frees her (Wowhead Forever pins her in
+# Stratholme [2017] with 0 spawns; QuestieDB has none, so the quest was left out of the addon)
+G 84330,8946 | Stratholme
 # Dire Maul
 G 7643,7463,5526,7581,7631,96076 | Dire Maul
 # Razorfen Kraul
 G 79360,96264,1701,1838 | Razorfen Kraul
 # Blackrock Spire
 # 6821 Eye of the Emberseer is not in WoW Forever yet (data/quest_fixes.json: hidden); put it back here when it is
-G 8994 | Blackrock Spire
+# 8996 Return to Bodley: the Spirit of Lord Valthalak gives it in the Spire where Mea Culpa ends (Wowhead Forever pins
+# him in Blackrock Spire [1583]; QuestieDB has no spawn for him, so the quest was left out of the addon)
+G 8994,8996 | Blackrock Spire
 # Uldaman
 G 1956 | Uldaman
 # Shadowfang Keep
@@ -40,12 +44,9 @@ G 83934 | Blackrock Depths, Blackrock Spire, Stratholme, Scholomance, Dire Maul
 #   95483 and More Valuable Than Gold 96337 come from inside (Mason's note leads to Connery's Trunk in Moonbrook)
 G 95262,95263,96381,96332,95309,95454,96369,95483,96335,96337 | Alcaz Prison
 # Just Compensation: both pieces from one dungeon (or the other piece placed outside).
-# The Forever copies (841xx, 974xx) have no class in the data: the third field sets it.
+# The Forever copies (841xx, 974xx) are not tagged: their pieces are gear farmed before (quest_objective_fixes ownGear),
+# handed in as a step of the Tier 0.5 chain; their class is in data/quest_fixes.json.
 G 8931,8938 | Blackrock Spire
-G 84164,84172 | Blackrock Spire | Hunter
 G 8935,8941 | Blackrock Spire
-G 84168,84175 | Blackrock Spire | Rogue
 G 8942 | Blackrock Spire
-G 84176,97448 | Blackrock Spire | Shaman
 G 8933 | Stratholme
-G 84166,97412 | Stratholme | Paladin
