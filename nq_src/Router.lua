@@ -134,12 +134,15 @@ end
 -- Spire to Drakefire Amulet (6502); Horde from Warlord's Command through Blackrock Spire, Desolace and Dustwallow
 -- Marsh to Blood of the Black Dragon Champion (6602).
 -- Seal of Ascension: the Upper Blackrock Spire key (both factions): the three gemstones and the Unadorned Seal from
--- Lower Blackrock Spire (4742, from Vaelan inside), then Emberstrife in Dustwallow Marsh charges the seal (4743)
+-- Lower Blackrock Spire (4742, from Vaelan inside), then Emberstrife in Dustwallow Marsh charges the seal (4743).
+-- Shadowforge Key: Dark Iron Legacy (both factions): Franclorn Forgewright's ghost in Blackrock Mountain (3801), then
+-- Fineous Darkvire's hammer Ironfel in Blackrock Depths, placed on Franclorn's statue there (3802)
 R.CHAINS = {
 	{ { 5944 }, "In Dreams", "Tirion Fordring's story, through Stratholme" },
 	{ { 5505, 5511 }, "The Key to Scholomance", "the Skeleton Key, through Un'Goro" },
 	{ { 6502, 6602 }, "Onyxia Attunement", "Drakefire Amulet / Blood of the Black Dragon Champion" },
 	{ { 4743 }, "Seal of Ascension", "the Upper Blackrock Spire key" },
+	{ { 3802 }, "Shadowforge Key", "Dark Iron Legacy, the Blackrock Depths key" },
 }
 -- the chains this character's faction has: {{last quest, name, note}, ...} (NQ.char.mustChains is keyed by that quest)
 local chainList
