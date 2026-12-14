@@ -9,7 +9,8 @@ quest built in (`quests.js`, 6073 quests from QuestieDB Forever; `<NYI>` quests 
 
 It can also save **mob pages with their drop rates**: pick "Mob pages with drop rates" under
 **What to save**. The list (`mobs.js`) has every NPC on Wowhead's WoW Forever database, 15571 of
-them (only test/placeholder NPCs left out), most useful first: mobs that drop a QuestieDB item
+them (only test/placeholder NPCs left out), most useful first: Mount Hyjal's monsters (hostile,
+then neutral; the zones and their Wowhead NPC IDs are in `priority_zones.json`), mobs that drop a QuestieDB item
 (mostly quest items), other mobs, hostile NPCs QuestieDB misses (summoned bosses, scripted mobs),
 NPCs only Wowhead knows, then everything else (vendors, trainers, critters). Stop the run whenever
 you have enough; Start again resumes. For each NPC it loads
