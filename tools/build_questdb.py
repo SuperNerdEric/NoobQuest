@@ -450,6 +450,8 @@ USED_COUNTS = set()   # (quest id, key) the build used: a table key a built ques
 #   pickpocket: the item is pickpocketed from its NPCs (a rogue in stealth), not looted from a kill: go to them, no fight
 #   carried: the player already has the item (the quest or an earlier one hands it over, or the player makes it):
 #            nowhere to go for it, nothing to farm or buy
+#   ownGear: gear the player farmed before the quest asks for it (Tier 0.5 hands in Dungeon Set 1 pieces, random boss
+#            and trash drops): carried, and the quest is planned only as a step of a checked Attunement/Chain
 #   fish:    caught by fishing: the quest needs the Fishing profession
 #   drop:    the objective is not in WoW Forever: left out
 #   replace: <item id> Forever asks for this item in the objective's place (same slot)
@@ -464,7 +466,7 @@ OBJ_FIXES = {k: v for k, v in json.load(open(_OF, encoding='utf-8')).items() if 
 _fix_counts = [f'{q}/{o}' for q, v in OBJ_FIXES.items() for o, f in v.items() if isinstance(f, dict) and 'count' in f]
 if _fix_counts:
     sys.exit(f'quest_objective_fixes.json holds counts ({", ".join(_fix_counts[:10])}): put them in data/quest_counts.json')
-_OF_KEYS = {'exclude', 'mobs', 'talk', 'gather', 'level', 'rate', 'objects', 'pickpocket', 'carried', 'fish', 'drop',
+_OF_KEYS = {'exclude', 'mobs', 'talk', 'gather', 'level', 'rate', 'objects', 'pickpocket', 'carried', 'ownGear', 'fish', 'drop',
             'replace', 'name', 'auction'}
 _bad_fix = [f'{q}/{o}: {sorted(set(f) - _OF_KEYS)}' for q, v in OBJ_FIXES.items() for o, f in v.items()
             if isinstance(f, dict) and set(f) - _OF_KEYS]
@@ -701,11 +703,12 @@ def objectives(q, fac, qid=None):
                 objs[-1]['buy'] = {'item': int(o[0]), 'name': it.get('name'), 'count': cnt, 'auction': True,
                                    'vendors': [dict(a, label='at the ' + a['city'] + ' Auction House') for a in ah]}
                 continue
-            if f.get('carried') or f.get('fish'):
-                # hand fix: already in the bags (handed over or made by the player), or caught by fishing: no droppers,
-                # no shop, no auction house
+            if f.get('carried') or f.get('fish') or f.get('ownGear'):
+                # hand fix: already in the bags (handed over or made by the player, or gear farmed before: ownGear), or
+                # caught by fishing: no droppers, no shop, no auction house
                 add('item', o[0], it.get('name'), cnt, [], [], None)
-                objs[-1]['carried' if f.get('carried') else 'fishing'] = True
+                objs[-1]['fishing' if f.get('fish') else 'carried'] = True
+                if f.get('ownGear'): objs[-1]['ownGear'] = True
                 continue
             drops = list(f['mobs']) if f.get('mobs') else [n for n in (it.get('npcDrops') or []) if n not in (f.get('exclude') or [])]
             allm = dm(drops[:15])
@@ -1180,6 +1183,9 @@ def build(fac):
             o['minutes'] = round(w, 1)
             t += w
         if flags['escort']: t += 6
+        # hands in gear farmed before (quest_objective_fixes ownGear): planned only as a step of a checked chain (set
+        # only when true, like the hand flags below)
+        if any(o.get('ownGear') for o in objs): flags['ownGear'] = True
         spread = 0
         for o in objs:
             locs = o.get('locations') or []
@@ -1294,7 +1300,12 @@ def tag_dungeon(o, q):
         # Theka)
         if ob['kind'] == 'explore' and (not ob.get('locations') or any(_at_entrance(l) for l in ob['locations'])):
             ob['inDungeon'] = True
-    if did is None: return
+    if did is None:
+        # every objective is something the player already carries (Tier 0.5's Dungeon Set pieces): nothing inside
+        if any(ob.get('carried') for ob in o['objectives']) and all(ob.get('carried') for ob in o['objectives']
+                                                                    if ob['kind'] in ('item', 'kill', 'killcredit', 'object')):
+            o['flags']['dungeon'] = False
+        return
     # no giver / turn-in in the data for a hand-tagged quest: it starts or ends inside (Mason Connery in his Alcaz cell;
     # The Secret Prison completes in the prison and pushes Somber News)
     giver_inside = lambda gl: (not gl and bool(tagged)) or bool(gl) and all(not g.get('spawns') or inside_zone((qdb.N.get(str(g.get('id'))) or {}).get('zoneID')) for g in gl)
@@ -1315,7 +1326,7 @@ def tag_dungeon(o, q):
     o['endInDungeon'] = ein
     # only objectives outside the dungeon can make it undoable now
     o['flags']['unknownObjectives'] = any(ob['kind'] in ('item', 'kill', 'killcredit', 'object') and not ob.get('locations')
-                                          and not ob.get('inDungeon') for ob in o['objectives'])
+                                          and not ob.get('inDungeon') and not ob.get('carried') for ob in o['objectives'])
 
 
 if __name__ == '__main__':

@@ -151,18 +151,32 @@ R.CHAINS = {
 	{ { 3802 }, "Shadowforge Key", "Dark Iron Legacy, the Blackrock Depths key" },
 	{ { 7046 }, "Scepter of Celebras", "the Maraudon teleport staff" },
 	{ { 92459, 97287 }, "Dalaran Sewer Key", "the City of Dalaran key" },
+	{ { 84195, 84196, 84197, 84198, 84199, 84200, 84201, 84202, 97450,     -- Alliance, Druid ... Warrior, Shaman
+		84203, 84204, 84205, 84206, 84207, 84208, 84209, 84210, 97414 },   -- Horde, Druid ... Warrior, Paladin
+		"Tier 0.5 Dungeon Set", "your class's Dungeon Set 2, Anthion and Bodley" },
 }
 -- the chains this character's faction has: {{last quest, name, note}, ...} (NQ.char.mustChains is keyed by that quest)
 local chainList
+-- a quest this character can take: in our faction's data, and our race and class (the Tier 0.5 chain has a version
+-- of its set-piece quests per class, and class-pair variants of Lord Valthalak's amulet steps)
+local function chainOurs(id)
+	local q = NQ.Q and NQ.Q[id]
+	if not q then return false end
+	local rm, cm = q[F.RACE], q[F.CLASS]
+	if rm and rm > 0 and not HasBit(rm, NQ.RACE_BITS[NQ.race] or 0) then return false end
+	if cm and cm > 0 and not HasBit(cm, NQ.CLASS_BITS[NQ.class] or 0) then return false end
+	return true
+end
 function R.ChainList()
 	if chainList then return chainList end
-	chainList = {}
+	local list = {}
 	for _, c in ipairs(R.CHAINS) do
 		for _, id in ipairs(c[1]) do
-			if NQ.Q and NQ.Q[id] then chainList[#chainList + 1] = { id, c[2], c[3] }; break end
+			if chainOurs(id) then list[#list + 1] = { id, c[2], c[3] }; break end
 		end
 	end
-	return chainList
+	if NQ.class and NQ.race then chainList = list end   -- (not kept before the character is known)
+	return list
 end
 function R.ChainOn() return NQ.db.chainQuests and true or false end
 -- a chain's quests this character could do, earlier steps first: {questID, ...}
@@ -177,8 +191,8 @@ function R.ChainQuests(last)
 		if not q then return end
 		for _, p in ipairs(q[F.PREALL] or {}) do walk(p, depth + 1) end
 		local py = q[F.PREANY]
-		if py and #py > 0 then   -- one way in: the first step this character has data for
-			for _, p in ipairs(py) do if NQ.Q[p] then walk(p, depth + 1); break end end
+		if py and #py > 0 then   -- one way in: the first step this character can take (our class's variant)
+			for _, p in ipairs(py) do if chainOurs(p) then walk(p, depth + 1); break end end
 		end
 		out[#out + 1] = id
 	end
@@ -219,6 +233,8 @@ function R.ChainDungeon(did)
 end
 -- a checked dungeon ("Prioritize specific dungeons") or one a checked chain goes through
 function R.MustRun(did) return did and (R.IsMust(did) or R.ChainDungeon(did)) or false end
+-- forget the chains worked out for this character (the offline test plays several classes in one session)
+function R.ResetChainCache() chainList, chainLists, chainKey = nil, {}, nil end
 -- at least one chain is checked
 function R.AnyChain()
 	if not (R.ChainOn() and NQ.char and NQ.char.mustChains) then return false end
@@ -389,6 +405,7 @@ function R.Usable(q, depth)
 			and not R.DropFarm(q))   -- (or monsters out in the world drop it: looted where they live)
 		or HasBit(fl, FLAG.unknownObjectives)
 		or (HasBit(fl, FLAG.diesOnPurpose) and NQ.IsHardcore())
+		or (HasBit(fl, FLAG.ownGear) and not R.ChainQuest(q))   -- (Dungeon Set pieces: only when the chain is checked)
 		or (HasBit(fl, FLAG.eliteTarget) and not R.EliteOn() and not dq) then return false end
 	local rm = q[F.RACE]
 	if rm and rm > 0 and not HasBit(rm, NQ.RACE_BITS[NQ.race] or 0) then return false end
@@ -513,12 +530,15 @@ function R.RouteOk(route, done0, log0, planned, L0, logDone)
 	for id in pairs(log0) do active[id] = true end
 	local lv, db = L0, NQ.db
 	local function qxp(q) return NQ.QuestXP(floor(lv), q[F.QL] > 0 and q[F.QL] or floor(lv), q[F.XP], db.restBonus) end
-	for _, st in ipairs(route) do
+	-- several runs of one dungeon (a checked chain's steps: Tier 0.5 goes into Dire Maul three times): a quest is done
+	-- in the run that serves it, not the first (done at the first, it would close its own earlier chain steps)
+	local serveAt = R.RunServes(route, planned)
+	for i, st in ipairs(route) do
 		local k, id = st[1], st[2]
 		if k == "dungeon" then
 			if lv then lv = NQ.AddXP(lv, NQ.DungeonRunXP(id, lv)) end
 			for _, qid in ipairs(R.QuestsOfDungeon(id)) do
-				if planned[qid] and NQ.Q[qid][F.EIN] == 1 then
+				if planned[qid] and NQ.Q[qid][F.EIN] == 1 and (not serveAt or (serveAt[qid] or i) == i) then
 					done[qid] = true; active[qid] = nil
 					if lv then lv = NQ.AddXP(lv, qxp(NQ.Q[qid])) end
 				end

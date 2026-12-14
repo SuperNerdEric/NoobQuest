@@ -2370,7 +2370,7 @@ for _, lv in ipairs({ 55, 60 }) do
 end
 -- the faction-picked chains: The Key to Scholomance (Horde 5511 / Alliance 5505) and the Onyxia Attunement (6602 /
 -- 6502) and the Seal of Ascension (4743, both) the Shadowforge Key (3802, both), the Scepter of Celebras (7046, both) and the
--- Dalaran Sewer Key (97287 / 92459), never both versions; every step planned (a stop of its own, or done in a run: A Shred of Hope), nothing else
+-- Dalaran Sewer Key (97287 / 92459), never both versions (Tier 0.5 below: per class); every step planned (a stop of its own, or done in a run: A Shred of Hope), nothing else
 NQ.char.mustChains[5944] = nil
 local horde = NQ.Q[5511] and true or false
 for _, t in ipairs({ { "The Key to Scholomance", horde and 5511 or 5505, 8 }, { "Onyxia Attunement", horde and 6602 or 6502, horde and 14 or 16 }, { "Seal of Ascension", 4743, 2 }, { "Shadowforge Key", 3802, 2 },
@@ -2397,6 +2397,44 @@ for _, t in ipairs({ { "The Key to Scholomance", horde and 5511 or 5505, 8 }, { 
 	for _, id in ipairs(kChain) do if not kGot[id] then fails[#fails + 1] = name .. ": quest " .. id .. " not planned" end end
 	NQ.char.mustChains[key] = nil
 end
+-- Tier 0.5 (the Dungeon Set 2 chain): one version per class, picked by the character's class (and faction): its class
+-- steps (An Earnest Proposition ... Saving the Best for Last, the class-pair amulet quests), 29 quests, every one planned
+-- with its several Dire Maul and Blackrock Spire runs; the Dungeon Set 1 hand-ins (ownGear) only with the chain checked
+local T05 = horde and { DRUID = 84203, HUNTER = 84204, MAGE = 84205, PALADIN = 97414, PRIEST = 84206, ROGUE = 84207,
+	SHAMAN = 84208, WARLOCK = 84209, WARRIOR = 84210 } or { DRUID = 84195, HUNTER = 84196, MAGE = 84197, PALADIN = 84198,
+	PRIEST = 84199, ROGUE = 84200, SHAMAN = 97450, WARLOCK = 84201, WARRIOR = 84202 }
+local class0 = NQ.class
+for cls, key in pairs(T05) do
+	NQ.class = cls
+	R.ResetChainCache()
+	local nKey = 0
+	for _, c in ipairs(R.ChainList()) do
+		if c[2] == "Tier 0.5 Dungeon Set" then nKey = nKey + 1; if c[1] ~= key then fails[#fails + 1] = cls .. " Tier 0.5 chain is " .. c[1] end end
+	end
+	if nKey ~= 1 then fails[#fails + 1] = nKey .. " Tier 0.5 chains listed for " .. cls end
+	local kChain = R.ChainQuests(key)
+	if #kChain ~= 29 then fails[#fails + 1] = cls .. " Tier 0.5 chain has " .. #kChain .. " quests" end
+	local gear = kChain[#kChain]
+	if R.Usable(NQ.Q[gear]) then fails[#fails + 1] = cls .. ": Saving the Best for Last usable with the chain unchecked" end
+	NQ.char.mustChains[key] = true
+	if not R.Usable(NQ.Q[gear]) then fails[#fails + 1] = cls .. ": Saving the Best for Last not usable in the chain" end
+	R.Plan({ pos = NQ.state.pos, level = 60, completed = {}, log = {}, logDone = {}, logCount = 0 })
+	local kGot, kIn, runs = {}, {}, {}
+	for _, id in ipairs(kChain) do kIn[id] = true end
+	for _, ids in pairs(R.runQuests or {}) do for _, id in ipairs(ids) do kGot[id] = true end end
+	for _, st in ipairs(R.lastRoute or {}) do
+		if st[1] == "dungeon" then runs[st[2]] = (runs[st[2]] or 0) + 1
+		else
+			kGot[st[2]] = true
+			if not kIn[st[2]] then fails[#fails + 1] = cls .. " Tier 0.5: quest " .. st[2] .. " planned besides the chain"; break end
+		end
+	end
+	for _, id in ipairs(kChain) do if not kGot[id] then fails[#fails + 1] = cls .. " Tier 0.5: quest " .. id .. " not planned" end end
+	NQ.char.mustChains[key] = nil
+	if cls == "WARRIOR" then info[#info + 1] = string.format("T0.5 warrior: %d Dire Maul, %d Spire runs", runs[2557] or 0, runs[1583] or 0) end
+end
+NQ.class = class0
+R.ResetChainCache()
 db.chainQuests, NQ.char.mustChains[5944] = false, nil
 if R.NowOn() then fails[#fails + 1] = "right now left on with no chain checked" end
 local n, done = R.ChainOffer(5944)
