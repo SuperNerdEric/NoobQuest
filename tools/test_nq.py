@@ -2355,28 +2355,33 @@ for _, lv in ipairs({ 55, 60 }) do
 	if not run then fails[#fails + 1] = "level " .. lv .. ": no Stratholme run" end
 	info[#info + 1] = string.format("level %d: %d stops (%.1f s)", lv, #(R.lastRoute or {}), os.clock() - t0)
 end
--- The Key to Scholomance: this faction's version (Horde 5511 / Alliance 5505, never both), all 8 steps, nothing else
+-- the faction-picked chains: The Key to Scholomance (Horde 5511 / Alliance 5505) and the Onyxia Attunement (6602 /
+-- 6502), never both versions; every step planned (a stop of its own, or done in a run: A Shred of Hope), nothing else
 NQ.char.mustChains[5944] = nil
-local key = NQ.Q[5511] and 5511 or 5505
-local nKey = 0
-for _, c in ipairs(R.ChainList()) do
-	if c[2] == "The Key to Scholomance" then nKey = nKey + 1; if c[1] ~= key then fails[#fails + 1] = "Scholomance key chain is " .. c[1] end end
-end
-if nKey ~= 1 then fails[#fails + 1] = nKey .. " Scholomance key chains listed" end
-NQ.char.mustChains[key] = true
-local kChain = R.ChainQuests(key)
-if #kChain ~= 8 then fails[#fails + 1] = "Scholomance key chain has " .. #kChain .. " quests" end
-R.Plan({ pos = NQ.state.pos, level = 58, completed = {}, log = {}, logDone = {}, logCount = 0 })
-local kGot, kIn = {}, {}
-for _, id in ipairs(kChain) do kIn[id] = true end
-for _, st in ipairs(R.lastRoute or {}) do
-	if st[1] ~= "dungeon" then
-		kGot[st[2]] = true
-		if not kIn[st[2]] then fails[#fails + 1] = "Scholomance key: quest " .. st[2] .. " planned besides the chain"; break end
+local horde = NQ.Q[5511] and true or false
+for _, t in ipairs({ { "The Key to Scholomance", horde and 5511 or 5505, 8 }, { "Onyxia Attunement", horde and 6602 or 6502, horde and 14 or 16 } }) do
+	local name, key, size = t[1], t[2], t[3]
+	local nKey = 0
+	for _, c in ipairs(R.ChainList()) do
+		if c[2] == name then nKey = nKey + 1; if c[1] ~= key then fails[#fails + 1] = name .. " chain is " .. c[1] end end
 	end
+	if nKey ~= 1 then fails[#fails + 1] = nKey .. " " .. name .. " chains listed" end
+	NQ.char.mustChains[key] = true
+	local kChain = R.ChainQuests(key)
+	if #kChain ~= size then fails[#fails + 1] = name .. " chain has " .. #kChain .. " quests" end
+	R.Plan({ pos = NQ.state.pos, level = 58, completed = {}, log = {}, logDone = {}, logCount = 0 })
+	local kGot, kIn = {}, {}
+	for _, id in ipairs(kChain) do kIn[id] = true end
+	for _, ids in pairs(R.runQuests or {}) do for _, id in ipairs(ids) do kGot[id] = true end end
+	for _, st in ipairs(R.lastRoute or {}) do
+		if st[1] ~= "dungeon" then
+			kGot[st[2]] = true
+			if not kIn[st[2]] then fails[#fails + 1] = name .. ": quest " .. st[2] .. " planned besides the chain"; break end
+		end
+	end
+	for _, id in ipairs(kChain) do if not kGot[id] then fails[#fails + 1] = name .. ": quest " .. id .. " not planned" end end
+	NQ.char.mustChains[key] = nil
 end
-for _, id in ipairs(kChain) do if not kGot[id] then fails[#fails + 1] = "Scholomance key: quest " .. id .. " not planned" end end
-NQ.char.mustChains[key] = nil
 db.chainQuests, NQ.char.mustChains[5944] = false, nil
 if R.NowOn() then fails[#fails + 1] = "right now left on with no chain checked" end
 local n, done = R.ChainOffer(5944)
