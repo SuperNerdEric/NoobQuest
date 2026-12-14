@@ -1833,33 +1833,39 @@ PAGES.chains = { "Attunement/Chain", function(content, width)
 	local intro = text(content, "GameFontHighlightSmall"); intro:SetPoint("TOPLEFT", 4, -8); intro:SetWidth(width - 8)
 	intro:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
 	intro:SetText("With a chain checked the plan is only that chain: every step the game offers you now, elite and dungeon steps included. Nothing else is planned.")
-	local rows = {}
+	local rows, CH_ROW = {}, 38   -- (two lines a row: the name and its count, the note under them)
 	return function()   -- (counts follow quests done since the page last opened)
 		local must = NQ.char.mustChains
 		for i, c in ipairs(NQ.Router.ChainList()) do
 			local r = rows[i]
 			if not r then
 				r = CreateFrame("Button", nil, content)
-				r:SetSize(width, DL_ROW)
+				r:SetSize(width, CH_ROW)
 				local hl = r:CreateTexture(nil, "BACKGROUND"); hl:SetAllPoints(true); hl:SetColorTexture(C.row[1], C.row[2], C.row[3], C.row[4]); hl:Hide()
 				r:SetScript("OnEnter", function() hl:Show() end); r:SetScript("OnLeave", function() hl:Hide() end)
 				r.box = checkBox(r, function(on) NQ.char.mustChains[r.last] = on or nil end)
-				r.box:SetPoint("LEFT", 8, 0)
+				r.box:SetPoint("TOPLEFT", 8, -6)
 				r:SetScript("OnClick", function() r.box:Click() end)   -- the whole row toggles it
-				r.name = text(r, "GameFontHighlight"); r.name:SetPoint("LEFT", r.box, "RIGHT", 10, 0)
-				r.info = text(r, "GameFontHighlightSmall", "RIGHT"); r.info:SetPoint("RIGHT", -8, 0)
+				r.info = text(r, "GameFontHighlightSmall", "RIGHT"); r.info:SetPoint("TOPRIGHT", -8, -7)
 				r.info:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+				r.name = text(r, "GameFontHighlight"); r.name:SetPoint("TOPLEFT", r.box, "TOPRIGHT", 10, 4)
+				r.name:SetPoint("RIGHT", r.info, "LEFT", -12, 0)
+				r.note = text(r, "GameFontHighlightSmall"); r.note:SetPoint("TOPLEFT", r.name, "BOTTOMLEFT", 0, -3)
+				r.note:SetPoint("RIGHT", r, "RIGHT", -8, 0)
+				r.note:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+				r.name:SetWordWrap(false); r.note:SetWordWrap(false)
 				rows[i] = r
 			end
-			r:SetPoint("TOPLEFT", 0, -(DL_TOP + (i - 1) * DL_ROW))
+			r:SetPoint("TOPLEFT", 0, -(DL_TOP + (i - 1) * CH_ROW))
 			r.last = c[1]
 			local n, done = NQ.Router.ChainOffer(c[1])
-			r.name:SetText(c[2] .. "  |cff8a8c90" .. c[3] .. "|r")
+			r.name:SetText(c[2])
+			r.note:SetText(c[3])
 			r.info:SetText(done .. " of " .. n .. " quests done")
 			r.box:Set(must[c[1]])
 			r:Show()
 		end
-		return DL_TOP + #NQ.Router.ChainList() * DL_ROW + 4
+		return DL_TOP + #NQ.Router.ChainList() * CH_ROW + 4
 	end
 end }
 
