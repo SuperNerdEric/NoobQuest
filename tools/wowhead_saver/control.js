@@ -39,7 +39,7 @@ function linksFor(k) {
 }
 function updateCount() {
   $("linkCount").textContent = kind() === "npc"
-    ? `${MOBS.length} mobs built in (saved as npc-<id>.html).`
+    ? `${MOBS.length} NPCs built in, mobs first (saved as npc-<id>.html).`
     : `${QUESTS.length} quests built in (saved as quest-<id>.html).`;
 }
 

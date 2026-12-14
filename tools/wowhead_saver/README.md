@@ -8,8 +8,11 @@ quest built in (`quests.js`, 6073 quests from QuestieDB Forever; `<NYI>` quests 
 3. snapshots the live page (like Save Page WE) and saves it as `quest-<id>.html`.
 
 It can also save **mob pages with their drop rates**: pick "Mob pages with drop rates" under
-**What to save**. The mob list (`mobs.js`, 9132 hostile NPCs from QuestieDB Forever) has the mobs
-that drop a QuestieDB item (mostly quest items) first, then the rest by ID. For each mob it loads
+**What to save**. The list (`mobs.js`) has every NPC on Wowhead's WoW Forever database, 15571 of
+them (only test/placeholder NPCs left out), most useful first: mobs that drop a QuestieDB item
+(mostly quest items), other mobs, hostile NPCs QuestieDB misses (summoned bosses, scripted mobs),
+NPCs only Wowhead knows, then everything else (vendors, trainers, critters). Stop the run whenever
+you have enough; Start again resumes. For each NPC it loads
 `npc=<id>#drops`, opens every loot tab (Drops, Pickpocketing, Skinning, Mining, Herbalism, …),
 walks every page of each one (Wowhead shows 50 rows a page) and puts all the rows into one table.
 It also saves the comments (All eras), then reopens the Drops tab. Each row keeps Wowhead's count
@@ -70,4 +73,9 @@ Failed URLs are listed at the end; press Start again to retry them.
 
 ## Updating the quest and mob lists
 Run `python build_quest_list.py` (reads `data/quests.json`) or `python build_mob_list.py` (reads
-`data/npcs.json` and `data/items.json`) in this folder, then reload the add-on.
+`data/npcs.json`, `data/items.json` and `wowhead_npcs.json`) in this folder, then reload the add-on.
+
+`wowhead_npcs.json` is Wowhead's own list of every Forever NPC (15912 on 2026-12-14). To refresh it
+when Wowhead adds NPCs: open https://www.wowhead.com/forever/npcs, paste `collect_wowhead_npcs.js`
+into the browser console (F12), wait about 2 minutes (~35 requests), and move the downloaded
+`wowhead_npcs.json` into this folder. Wowhead refuses scripts outside a browser, so it runs there.
