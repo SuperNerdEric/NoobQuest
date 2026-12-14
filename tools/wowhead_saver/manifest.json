@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Wowhead Bulk Saver",
-  "version": "1.5.1",
-  "description": "Opens a list of Wowhead links in your own browser, switches comments to 'All eras', and saves each page's HTML.",
+  "version": "1.6.0",
+  "description": "Opens Wowhead quest or mob pages in your own browser, switches comments to 'All eras', walks every page of mob drop tables, and saves each page's HTML.",
   "permissions": ["tabs", "scripting", "downloads", "storage"],
   "host_permissions": ["https://*.wowhead.com/*", "https://*.zamimg.com/*"],
   "action": { "default_title": "Wowhead Bulk Saver" },

@@ -7,6 +7,17 @@ quest built in (`quests.js`, 6073 quests from QuestieDB Forever; `<NYI>` quests 
 2. clicks **All eras** in the comments section,
 3. snapshots the live page (like Save Page WE) and saves it as `quest-<id>.html`.
 
+It can also save **mob pages with their drop rates**: pick "Mob pages with drop rates" under
+**What to save**. The mob list (`mobs.js`, 9132 hostile NPCs from QuestieDB Forever) has the mobs
+that drop a QuestieDB item (mostly quest items) first, then the rest by ID. For each mob it loads
+`npc=<id>#drops`, opens every loot tab (Drops, Pickpocketing, Skinning, Mining, Herbalism, …),
+walks every page of each one (Wowhead shows 50 rows a page) and puts all the rows into one table.
+It also saves the comments (All eras), then reopens the Drops tab. Each row keeps Wowhead's count
+("14 out of 58,889") and drop %. Pages are saved as `npc-<id>.html`, and their
+`<meta name="saved-from">` gets `| loot:drops=199/199,pickpocketing=11/11` (rows saved / Wowhead's
+count). A page that came out short is redone on the next run. The page's script data (kept as
+inert text) also holds every row's raw `count`/`outof`.
+
 Pacing (Wowhead's human checks are triggered by how many pages load per minute):
 - the gap between page loads is random, default 6-12 seconds (never under 1);
 - every 30-60 pages it takes a 1-3 minute break;
@@ -17,7 +28,7 @@ Comments tab itself; the tab is only clicked as a fallback.
 
 ## Install (once)
 1. Go to `chrome://extensions`, turn on **Developer mode** (top right).
-2. Click **Load unpacked** and pick this folder (`_guide_project/tools/wowhead_saver`).
+2. Click **Load unpacked** and pick this folder (`tools/wowhead_saver`).
 3. Pin the extension and click its icon. The control page opens.
 
 ## Install in Firefox instead (128 or newer)
@@ -57,6 +68,6 @@ Failed URLs are listed at the end; press Start again to retry them.
 - Scripts are kept as inert text (Wowhead embeds data there) so reopening the file won't re-run them.
 - `<meta name="saved-from">` records the URL, time, and whether All eras was clicked.
 
-## Updating the quest list
-Run `python build_quest_list.py` in this folder (it reads `_guide_project/data/quests.json`), then
-reload the add-on.
+## Updating the quest and mob lists
+Run `python build_quest_list.py` (reads `data/quests.json`) or `python build_mob_list.py` (reads
+`data/npcs.json` and `data/items.json`) in this folder, then reload the add-on.
