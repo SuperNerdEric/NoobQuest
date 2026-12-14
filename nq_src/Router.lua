@@ -136,13 +136,21 @@ end
 -- Seal of Ascension: the Upper Blackrock Spire key (both factions): the three gemstones and the Unadorned Seal from
 -- Lower Blackrock Spire (4742, from Vaelan inside), then Emberstrife in Dustwallow Marsh charges the seal (4743).
 -- Shadowforge Key: Dark Iron Legacy (both factions): Franclorn Forgewright's ghost in Blackrock Mountain (3801), then
--- Fineous Darkvire's hammer Ironfel in Blackrock Depths, placed on Franclorn's statue there (3802)
+-- Fineous Darkvire's hammer Ironfel in Blackrock Depths, placed on Franclorn's statue there (3802).
+-- Scepter of Celebras (both factions): Legends of Maraudon (7044, the Celebrian Rod and Diamond inside), then
+-- Celebras the Redeemed makes the scepter (7046): the portal inside Maraudon.
+-- Dalaran Sewer Key (WoW Forever's City of Dalaran): the Image of Archmage Modera by the sewer entrance hands it over
+-- with Heart of Disruption. Alliance: An Alarming Request (Southshore) ... Friend of the Kirin Tor (92459); Horde:
+-- Prison Break In and Key to the City (the Grimy Key) for Dalaran Patrols, Blood in the Streets ... Shrewd
+-- Negotiations (97287), all from Magus Wordeen Voidglare in Tarren Mill
 R.CHAINS = {
 	{ { 5944 }, "In Dreams", "Tirion Fordring's story, through Stratholme" },
 	{ { 5505, 5511 }, "The Key to Scholomance", "the Skeleton Key, through Un'Goro" },
 	{ { 6502, 6602 }, "Onyxia Attunement", "Drakefire Amulet / Blood of the Black Dragon Champion" },
 	{ { 4743 }, "Seal of Ascension", "the Upper Blackrock Spire key" },
 	{ { 3802 }, "Shadowforge Key", "Dark Iron Legacy, the Blackrock Depths key" },
+	{ { 7046 }, "Scepter of Celebras", "the Maraudon teleport staff" },
+	{ { 92459, 97287 }, "Dalaran Sewer Key", "the City of Dalaran key" },
 }
 -- the chains this character's faction has: {{last quest, name, note}, ...} (NQ.char.mustChains is keyed by that quest)
 local chainList
