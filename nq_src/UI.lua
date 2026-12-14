@@ -1206,6 +1206,14 @@ local SECTIONS = {
 		{ "dungeonNow", "I need to do the dungeon |cffff6040right now|r", "Plan only the checked dungeons' quests you can get now, then the run.",
 			parent = "prioritizeSpecific" },
 	} },
+	{ "Attunements and Chains", {
+		{ "chainQuests", "Attunement/Chain", "Finish the chains you check, whatever their XP: each step comes first once your level fits it.",
+			page = "chains", summary = function()
+				local n = 0
+				for _, c in ipairs(NQ.Router.CHAINS) do if NQ.char and NQ.char.mustChains and NQ.char.mustChains[c[1]] then n = n + 1 end end
+				return n == 0 and "No chains checked" or n .. (n == 1 and " chain" or " chains") .. " checked", n == 0
+			end },
+	} },
 	{ "Safety", {
 		{ "avoidDanger", "Avoid dangerous areas", "Steer clear of quests whose way is blocked by monsters above your monster levels (the higher, the more) or near-level elites.", 0, 3, 1, function(v) return DANGER[v] or tostring(v) end },
 	} },
@@ -1816,6 +1824,44 @@ function UI.ShowDungeonList()
 	UI.OpenSettingsPage("dungeons")
 	return dungeonCount
 end
+
+-- ------------------------------------------------------------------ page: chain list ("Attunement/Chain")
+-- Every chain NoobQuest knows (NQ.Router.CHAINS): its name, what it is, how many of its quests are done, and a check
+-- box; the checked ones are saved per character (NoobQuestCharDB.mustChains) and the planner puts their steps first
+-- (Router.lua "attunements and chains").
+PAGES.chains = { "Attunement/Chain", function(content, width)
+	local intro = text(content, "GameFontHighlightSmall"); intro:SetPoint("TOPLEFT", 4, -8); intro:SetWidth(width - 8)
+	intro:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+	intro:SetText("Checked chains are finished whatever their XP: each step is planned first once your level fits it. Elite and dungeon steps included.")
+	local rows = {}
+	return function()   -- (counts follow quests done since the page last opened)
+		local must = NQ.char.mustChains
+		for i, c in ipairs(NQ.Router.CHAINS) do
+			local r = rows[i]
+			if not r then
+				r = CreateFrame("Button", nil, content)
+				r:SetSize(width, DL_ROW)
+				local hl = r:CreateTexture(nil, "BACKGROUND"); hl:SetAllPoints(true); hl:SetColorTexture(C.row[1], C.row[2], C.row[3], C.row[4]); hl:Hide()
+				r:SetScript("OnEnter", function() hl:Show() end); r:SetScript("OnLeave", function() hl:Hide() end)
+				r.box = checkBox(r, function(on) NQ.char.mustChains[r.last] = on or nil end)
+				r.box:SetPoint("LEFT", 8, 0)
+				r:SetScript("OnClick", function() r.box:Click() end)   -- the whole row toggles it
+				r.name = text(r, "GameFontHighlight"); r.name:SetPoint("LEFT", r.box, "RIGHT", 10, 0)
+				r.info = text(r, "GameFontHighlightSmall", "RIGHT"); r.info:SetPoint("RIGHT", -8, 0)
+				r.info:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+				rows[i] = r
+			end
+			r:SetPoint("TOPLEFT", 0, -(DL_TOP + (i - 1) * DL_ROW))
+			r.last = c[1]
+			local n, done = NQ.Router.ChainOffer(c[1])
+			r.name:SetText(c[2] .. "  |cff8a8c90" .. c[3] .. "|r")
+			r.info:SetText(done .. " of " .. n .. " quests done")
+			r.box:Set(must[c[1]])
+			r:Show()
+		end
+		return DL_TOP + #NQ.Router.CHAINS * DL_ROW + 4
+	end
+end }
 
 -- ------------------------------------------------------------------ page: zone picker ("Zone by zone" > Zone)
 -- Every zone with a quest this character can still do (NQ.Router.ZoneList) as a table: the zone, its level range, and
