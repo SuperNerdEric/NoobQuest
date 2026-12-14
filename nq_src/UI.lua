@@ -1207,7 +1207,7 @@ local SECTIONS = {
 			parent = "prioritizeSpecific" },
 	} },
 	{ "Attunements and Chains", {
-		{ "chainQuests", "Attunement/Chain", "Finish the chains you check, whatever their XP: each step comes first once your level fits it.",
+		{ "chainQuests", "Attunement/Chain", "Plan only the checked chains' quests you can get now, nothing else.",
 			page = "chains", summary = function()
 				local n = 0
 				for _, c in ipairs(NQ.Router.CHAINS) do if NQ.char and NQ.char.mustChains and NQ.char.mustChains[c[1]] then n = n + 1 end end
@@ -1832,7 +1832,7 @@ end
 PAGES.chains = { "Attunement/Chain", function(content, width)
 	local intro = text(content, "GameFontHighlightSmall"); intro:SetPoint("TOPLEFT", 4, -8); intro:SetWidth(width - 8)
 	intro:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
-	intro:SetText("Checked chains are finished whatever their XP: each step is planned first once your level fits it. Elite and dungeon steps included.")
+	intro:SetText("With a chain checked the plan is only that chain: every step the game offers you now, elite and dungeon steps included. Nothing else is planned.")
 	local rows = {}
 	return function()   -- (counts follow quests done since the page last opened)
 		local must = NQ.char.mustChains

@@ -119,12 +119,12 @@ function R.MustFeeder(q)
 end
 
 -- ------------------------------------------------------------------ attunements and chains
--- "Attunement/Chain" (db.chainQuests): long chains the player wants finished whatever their XP, picked on their own
--- page (NQ.char.mustChains = {[last quest] = true}, per character). Each checked chain's steps (the last quest and
--- every quest it needs first, PREALL and one way in through PREANY) are picked before any ordinary quest as soon as
--- the plan can fit them (PlanWindow's chain pass), at the player's level settings. They are group content like a
--- checked dungeon's: elite steps are fine, a step inside a dungeon brings its run even with dungeon quests off, the
--- guide route is not followed and hindsight never drops them.
+-- "Attunement/Chain" (db.chainQuests): long chains the player wants done now, picked on their own page
+-- (NQ.char.mustChains = {[last quest] = true}, per character). Like "I need to do the dungeon right now", with a chain
+-- checked the plan is that chain and nothing else (R.PlanNow, R.NowSet): each checked chain's steps (the last quest
+-- and every quest it needs first, PREALL and one way in through PREANY) that the game offers at our level, at only
+-- the game's own level limits. They are group content like a checked dungeon's: elite steps are fine and a step inside
+-- a dungeon brings its run even with dungeon quests off.
 -- R.CHAINS: {last quest, name, note} - In Dreams: Tirion Fordring's story (Western and Eastern Plaguelands, one
 -- Stratholme step, an elite escort out of Hearthglen)
 R.CHAINS = {
@@ -1942,7 +1942,9 @@ function R.Prioritize() return (R.DungeonsOn() and NQ.db.prioritizeDungeons and 
 function R.MustOn() return (R.DungeonsOn() and NQ.db.prioritizeDungeons and NQ.db.prioritizeSpecific) and true or false end
 -- "I need to do the dungeon right now" (under "Prioritize specific dungeons"): the plan is the checked dungeons' quests
 -- and nothing else (R.PlanNow)
-function R.NowOn() return (R.MustOn() and NQ.db.dungeonNow) and true or false end
+function R.DungeonNowOn() return (R.MustOn() and NQ.db.dungeonNow) and true or false end
+-- ... or a chain checked under "Attunement/Chain": the plan is only those chains (and dungeons), right now
+function R.NowOn() return R.DungeonNowOn() or R.AnyChain() end
 function R.IsMust(did)
 	return R.MustOn() and NQ.char and NQ.char.mustDungeons and NQ.char.mustDungeons[did] and true or false
 end
@@ -2345,7 +2347,7 @@ function R.NowSet(state)
 		local q = Q[id]
 		if not q or skipped[id] or depth > 25 then return false end
 		local d = R.DungeonOf(q)
-		if d and not R.IsMust(d) then return false end
+		if d and not R.IsMust(d) and not R.ChainQuest(q) then return false end
 		if not log[id] then
 			if not R.Usable(q) or (q[F.RL] or 1) > L then return false end
 			for _, p in ipairs(q[F.PREALL] or {}) do if not can(p, depth + 1) then return false end end
@@ -2360,8 +2362,15 @@ function R.NowSet(state)
 		ok[id], out[id] = true, true
 		return true
 	end
-	for did in pairs(NQ.char.mustDungeons or {}) do
-		if NQ.W.dungeons[did] then for _, id in ipairs(R.QuestsOfDungeon(did, true)) do can(id, 0) end end
+	if R.DungeonNowOn() then
+		for did in pairs(NQ.char.mustDungeons or {}) do
+			if NQ.W.dungeons[did] then for _, id in ipairs(R.QuestsOfDungeon(did, true)) do can(id, 0) end end
+		end
+	end
+	if R.AnyChain() then   -- "Attunement/Chain": the checked chains' steps
+		for _, c in ipairs(R.CHAINS) do
+			if NQ.char.mustChains[c[1]] then for _, id in ipairs(R.ChainQuests(c[1])) do can(id, 0) end end
+		end
 	end
 	-- a quest in the log that keeps one of the set from being offered until it is handed in (the breadcrumb Yuka
 	-- Screwspigot before Ribbly Screwspigot): its turn-in goes first
@@ -2386,7 +2395,7 @@ end
 -- the plan "right now": only R.NowSet's quests, at the levels the game allows (R.Window), runs as soon as their quests
 -- are in hand; no guide, no other quests, no comparison with grinding. The run steps name what is left out (MustMissing).
 function R.PlanNow(state)
-	R.stage = "the dungeon right now"
+	R.stage = R.DungeonNowOn() and "the dungeon right now" or "the chain right now"
 	NQ.Travel.SetLevel(state.level)
 	R.nowPlan = true
 	local set
@@ -2397,7 +2406,7 @@ function R.PlanNow(state)
 	R.nowPlan = false
 	if steps then R.lastRoute = route; return steps, 1 end
 	return { { NQ.STEP.GRIND, 0, 0, 0, 0, state.level, -1, 0, 0,
-		"Nothing for your checked dungeons", 10 } }, 1
+		R.DungeonNowOn() and "Nothing for your checked dungeons" or "Nothing for your checked chains", 10 } }, 1
 end
 
 function R.PlanWindow(state, rules, region, opts)
@@ -2986,20 +2995,6 @@ function R.PlanWindow(state, rules, region, opts)
 		end
 		mustPass()
 		if best and best.kind == "must" then forced = true end   -- (nothing else is weighed this round)
-		-- "Attunement/Chain": the next step of a checked chain the plan can fit comes before any ordinary pick
-		if not best and not forced and not opts.only and not R.nowPlan and R.AnyChain() then
-			for _, c in ipairs(R.CHAINS) do
-				if NQ.char.mustChains[c[1]] then
-					for _, id in ipairs(R.ChainQuests(c[1])) do
-						if not planned[id] and not done[id] and Q[id] then
-							local r, add, v = try(id, route)
-							if r then best = { v / max(add, 30), { id }, r, add, huge, kind = "chain" }; break end
-						end
-					end
-					if best then forced = true; break end
-				end
-			end
-		end
 		-- the best single pick on route rt from the shortlist: {ratio, {id}, r, add, rk, v}; into cands (when given) every
 		-- pick that beats the bar
 		local function bestSingle(rt, cands)
@@ -3884,7 +3879,7 @@ function R.Hindsight(route, state, rules, region)
 	local bestS = scoreCurve(base.curve, state)
 	local s0, nDrop, nPull = bestS, 0, 0
 	local T = R.SCORE_HOURS * 3600
-	local function fixed(id) return log[id] or inRun[id] or not Q[id] or R.DungeonOf(Q[id]) or R.ChainQuest(Q[id]) end
+	local function fixed(id) return log[id] or inRun[id] or not Q[id] or R.DungeonOf(Q[id]) end
 
 	-- 1. drop: from the last quest the score sees back to the first
 	local order, seen = {}, {}

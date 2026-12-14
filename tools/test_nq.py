@@ -2317,9 +2317,9 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | 
 print('zone modes:', _zone)
 if not _zone.startswith('ok'): sys.exit(1)
 
-# "Attunement/Chain": a checked chain (In Dreams, R.CHAINS) is planned whole at level 55 with dungeon and elite quests
-# off: every step, its elite escort and its Stratholme step with the run; hindsight keeps it; the guide is not followed.
-# Unchecked, In Dreams (elite) is not planned.
+# "Attunement/Chain": with a chain checked (In Dreams, R.CHAINS) the plan is that chain and nothing else (R.PlanNow),
+# with dungeon and elite quests off: every step at level 55 and 60, its elite escort, its Stratholme step with the run.
+# Unchecked, In Dreams (elite) is not planned and the guide may be followed again.
 _chain = L.execute('''
 local NQ, R = NoobQuest, NoobQuest.Router
 local db = NQ.db
@@ -2328,33 +2328,38 @@ db.includeDungeons, db.prioritizeDungeons, db.includeElite = false, false, false
 local fails = {}
 local chain = R.ChainQuests(5944)
 if #chain ~= 11 or chain[#chain] ~= 5944 then fails[#fails + 1] = "In Dreams chain has " .. #chain .. " quests" end
-local state = { pos = NQ.state.pos, level = 55, completed = {}, log = {}, logDone = {}, logCount = 0 }
+local inChain = {}
+for _, id in ipairs(chain) do inChain[id] = true end
 local rules = R.Ladder()[1]
-local function plan()
-	local route = R.PlanPair(state, rules, nil)
-	local set, run = {}, false
-	for _, st in ipairs(route) do
-		if st[1] == "dungeon" then run = run or st[2] == 2017 else set[st[2]] = true end
-	end
-	return route, set, run
-end
 db.chainQuests, NQ.char.mustChains[5944] = false, nil
-local _, off = plan()
-if off[5944] then fails[#fails + 1] = "In Dreams planned with the chain unchecked" end
+local s55 = { pos = NQ.state.pos, level = 55, completed = {}, log = {}, logDone = {}, logCount = 0 }
+for _, st in ipairs(R.PlanPair(s55, rules, nil)) do
+	if st[2] == 5944 and st[1] ~= "dungeon" then fails[#fails + 1] = "In Dreams planned with the chain unchecked"; break end
+end
 db.chainQuests, NQ.char.mustChains[5944] = true, true
 if R.UseGuide() then fails[#fails + 1] = "a checked chain follows the guide route" end
-local t0 = os.clock()
-local route, on, run = plan()
-local secs = os.clock() - t0
-for _, id in ipairs(chain) do if not on[id] then fails[#fails + 1] = "quest " .. id .. " not planned" end end
-if not run then fails[#fails + 1] = "no Stratholme run" end
-local hs = R.Hindsight(route, state, rules, nil)
-local kept = {}
-for _, st in ipairs(hs) do kept[st[2]] = true end
-for _, id in ipairs(chain) do if not kept[id] then fails[#fails + 1] = "hindsight dropped " .. id; break end end
+if not R.NowOn() then fails[#fails + 1] = "a checked chain does not plan right now" end
+local info = {}
+for _, lv in ipairs({ 55, 60 }) do
+	local state = { pos = NQ.state.pos, level = lv, completed = {}, log = {}, logDone = {}, logCount = 0 }
+	local t0 = os.clock()
+	R.Plan(state)
+	local got, run, other = {}, false, nil
+	for _, st in ipairs(R.lastRoute or {}) do
+		if st[1] == "dungeon" then run = run or st[2] == 2017
+		elseif inChain[st[2]] then got[st[2]] = true
+		else other = other or st[2] end
+	end
+	if other then fails[#fails + 1] = "level " .. lv .. ": quest " .. other .. " planned besides the chain" end
+	for _, id in ipairs(chain) do if not got[id] then fails[#fails + 1] = "level " .. lv .. ": quest " .. id .. " not planned" end end
+	if not run then fails[#fails + 1] = "level " .. lv .. ": no Stratholme run" end
+	info[#info + 1] = string.format("level %d: %d stops (%.1f s)", lv, #(R.lastRoute or {}), os.clock() - t0)
+end
+db.chainQuests, NQ.char.mustChains[5944] = false, nil
+if R.NowOn() then fails[#fails + 1] = "right now left on with no chain checked" end
 local n, done = R.ChainOffer(5944)
 db.chainQuests, db.includeDungeons, db.prioritizeDungeons, db.includeElite, NQ.char.mustChains[5944] = saved[1], saved[2], saved[3], saved[4], saved[5]
-return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | %d stops (%.1f s), offer %d/%d", #route, secs, done, n)
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. " | " .. table.concat(info, ", ") .. string.format(", offer %d/%d", done, n)
 ''')
 print('attunement/chain:', _chain)
 if not _chain.startswith('ok'): sys.exit(1)
