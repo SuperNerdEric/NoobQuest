@@ -983,7 +983,7 @@ local function huntNames(st)
 	if st.dropFarm then   -- an accept that loots its starting item: its droppers (F.SDROP), shared like an objective's
 		local q = NQ.Q[st[2]]
 		local d = q and q[F.SDROP]
-		s = d and d ~= 0 and d[4]
+		s = d and d ~= 0 and d[5] ~= 1 and d[4]   -- a friendly giver (d[5] = 1) is no hunt
 	else
 		if st[1] ~= "obj" or st.note or st.rep then return nil end
 		local p = st[5]
@@ -4754,7 +4754,8 @@ function R.ToSteps(route, state, abandonAt)
 		local q = NQ.Q[st[2]]
 		if st[1] == "accept" and q and st.byItem then row[22] = st.byItem   -- [22] item to use (starts the quest)
 		elseif st[1] == "accept" and q and st.dropFarm then   -- [27] item to loot here (starts the quest); its droppers
-			row[27], row[20], row[21] = st.dropFarm, q[F.SDROP][4], 1
+			row[27], row[20], row[21] = st.dropFarm, q[F.SDROP][4], q[F.SDROP][5] == 1 and 0 or 1
+			row[28] = q[F.SDROP][5] == 1 and 1 or nil   -- [28] 1 = a friendly NPC hands the item over
 		elseif st[1] == "accept" and q then row[20], row[21] = q[F.SNAME], 0
 		elseif st[1] == "turnin" and q then row[20], row[21] = q[F.ENAME], 0
 		elseif st.note and NQ.Notes[st[2]] then
