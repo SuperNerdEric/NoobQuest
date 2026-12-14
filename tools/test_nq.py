@@ -845,6 +845,19 @@ NQ.RefreshLog()
 if not NQ.state.log[2877] then fails[#fails+1] = "lost under a collapsed header" end
 if NQ.state.logDone[2877] then fails[#fails+1] = "counted as complete" end
 if NQ.ObjProgress(2877, "Green Sludge") then fails[#fails+1] = "kills counted as done" end
+-- one objective's name inside another's line (Demon Dogs): each step gets its own line, whatever the order
+P.log[5542] = "accepted"
+P.prog[5542] = { {text = "Plaguehound Runt slain: 14/20", numFulfilled = 14, numRequired = 20, finished = false},
+	{text = "Plaguehound slain: 3/5", numFulfilled = 3, numRequired = 5, finished = false},
+	{text = "Frenzied Plaguehound slain: 5/5", numFulfilled = 5, numRequired = 5, finished = true} }
+NQ.RefreshLog()
+local _, _, oP = NQ.ObjProgress(5542, "Plaguehound")
+local _, _, oR = NQ.ObjProgress(5542, "Plaguehound Runt")
+local fF = NQ.ObjProgress(5542, "Frenzied Plaguehound")
+if not (oP and oP.text == "Plaguehound slain: 3/5") then fails[#fails+1] = "Plaguehound matched " .. tostring(oP and oP.text) end
+if not (oR and oR.text == "Plaguehound Runt slain: 14/20") then fails[#fails+1] = "Plaguehound Runt matched " .. tostring(oR and oR.text) end
+if not fF then fails[#fails+1] = "Frenzied Plaguehound not done" end
+P.log[5542] = nil; P.prog[5542] = nil
 P.log[2877] = nil; P.collapsed[2877] = nil; P.prog[2877] = nil
 NQ.RefreshLog()
 if NQ.state.log[2877] or NQ.char.logSeen[2877] then fails[#fails+1] = "kept after it left the log" end
