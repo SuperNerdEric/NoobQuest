@@ -2356,10 +2356,10 @@ for _, lv in ipairs({ 55, 60 }) do
 	info[#info + 1] = string.format("level %d: %d stops (%.1f s)", lv, #(R.lastRoute or {}), os.clock() - t0)
 end
 -- the faction-picked chains: The Key to Scholomance (Horde 5511 / Alliance 5505) and the Onyxia Attunement (6602 /
--- 6502), never both versions; every step planned (a stop of its own, or done in a run: A Shred of Hope), nothing else
+-- 6502) and the Seal of Ascension (4743, both), never both versions; every step planned (a stop of its own, or done in a run: A Shred of Hope), nothing else
 NQ.char.mustChains[5944] = nil
 local horde = NQ.Q[5511] and true or false
-for _, t in ipairs({ { "The Key to Scholomance", horde and 5511 or 5505, 8 }, { "Onyxia Attunement", horde and 6602 or 6502, horde and 14 or 16 } }) do
+for _, t in ipairs({ { "The Key to Scholomance", horde and 5511 or 5505, 8 }, { "Onyxia Attunement", horde and 6602 or 6502, horde and 14 or 16 }, { "Seal of Ascension", 4743, 2 } }) do
 	local name, key, size = t[1], t[2], t[3]
 	local nKey = 0
 	for _, c in ipairs(R.ChainList()) do

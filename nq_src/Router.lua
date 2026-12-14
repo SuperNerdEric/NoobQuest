@@ -132,11 +132,14 @@ end
 -- from the Bulwark (Scarlet Diversions ... 5511); both through Gadgetzan, Un'Goro's Fire Plume Ridge and Araj.
 -- Onyxia Attunement: Alliance from Dragonkin Menace (Burning Steppes) through Blackrock Depths, Stormwind and Blackrock
 -- Spire to Drakefire Amulet (6502); Horde from Warlord's Command through Blackrock Spire, Desolace and Dustwallow
--- Marsh to Blood of the Black Dragon Champion (6602)
+-- Marsh to Blood of the Black Dragon Champion (6602).
+-- Seal of Ascension: the Upper Blackrock Spire key (both factions): the three gemstones and the Unadorned Seal from
+-- Lower Blackrock Spire (4742, from Vaelan inside), then Emberstrife in Dustwallow Marsh charges the seal (4743)
 R.CHAINS = {
 	{ { 5944 }, "In Dreams", "Tirion Fordring's story, through Stratholme" },
 	{ { 5505, 5511 }, "The Key to Scholomance", "the Skeleton Key, through Un'Goro" },
 	{ { 6502, 6602 }, "Onyxia Attunement", "Drakefire Amulet / Blood of the Black Dragon Champion" },
+	{ { 4743 }, "Seal of Ascension", "the Upper Blackrock Spire key" },
 }
 -- the chains this character's faction has: {{last quest, name, note}, ...} (NQ.char.mustChains is keyed by that quest)
 local chainList
