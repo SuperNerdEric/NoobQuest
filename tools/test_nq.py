@@ -2409,7 +2409,7 @@ for cls, key in pairs(T05) do
 	R.ResetChainCache()
 	local nKey = 0
 	for _, c in ipairs(R.ChainList()) do
-		if c[2] == "Saving the Best for Last" then nKey = nKey + 1; if c[1] ~= key then fails[#fails + 1] = cls .. " Tier 0.5 chain is " .. c[1] end end
+		if c[2] == "Tier 0.5" then nKey = nKey + 1; if c[1] ~= key then fails[#fails + 1] = cls .. " Tier 0.5 chain is " .. c[1] end end
 	end
 	if nKey ~= 1 then fails[#fails + 1] = nKey .. " Tier 0.5 chains listed for " .. cls end
 	local kChain = R.ChainQuests(key)
