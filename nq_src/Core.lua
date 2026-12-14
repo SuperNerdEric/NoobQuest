@@ -133,18 +133,23 @@ function NQ.RefreshLog(acceptedID)
 end
 
 -- progress of one objective of a quest in the log, matched by our objective name in the client's line.
--- Returns finished, fraction done (0..1); nil when unknown.
+-- Returns finished, fraction done (0..1); nil when unknown. Of the lines holding the name, the one with the least
+-- else in it (its counts left out): Demon Dogs' "Plaguehound" is in "Plaguehound Runt slain: 14/20" too, and the first
+-- such line made the Plaguehound step show and count the runts
 function NQ.ObjProgress(id, name)
 	local list = NQ.state.progress and NQ.state.progress[id]
 	if not list or not name or name == "" then return nil end
 	name = name:lower()
+	local best, bestExtra
 	for _, o in ipairs(list) do
 		if o.low:find(name, 1, true) then
-			local frac = o.need > 0 and math.min(1, o.have / o.need) or (o.finished and 1 or 0)
-			return o.finished or frac >= 1, frac, o
+			local extra = #(o.low:gsub("[%d%s:/]", "")) - #(name:gsub("[%d%s:/]", ""))
+			if not best or extra < bestExtra then best, bestExtra = o, extra end
 		end
 	end
-	return nil
+	if not best then return nil end
+	local frac = best.need > 0 and math.min(1, best.have / best.need) or (best.finished and 1 or 0)
+	return best.finished or frac >= 1, frac, best
 end
 
 -- reputation standing with a faction (C_Reputation.GetFactionDataByID().currentStanding: Neutral 0, Friendly 3000,
