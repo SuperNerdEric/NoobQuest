@@ -772,6 +772,10 @@ def write_notes():
             # doneQuest: a step done once that quest is turned in (Mrs. Dalson's Diary read before the key hunt)
             dq = {k + 1: int(st['doneQuest']) for k, st in enumerate(n.get('steps') or []) if st.get('doneQuest')}
             if dq: out[qid]['doneQuest'] = dq
+            # buff: a step done only while the player wears that aura [spellID, name] (Scarlet Subterfuge's Scarlet
+            # Illusion from Myranda): never remembered as done, it is due again once the aura is gone
+            bf = {k + 1: [int(st['buff'][0]), st['buff'][1]] for k, st in enumerate(n.get('steps') or []) if st.get('buff')}
+            if bf: out[qid]['buff'] = bf
             if n.get('acceptLast'):
                 assert n.get('steps'), ('acceptLast needs sub-steps that tell from the bags when they are done', key)
                 out[qid]['acceptLast'] = True
@@ -913,7 +917,7 @@ def write_routes():
 # ------------------------------------------------------------------ API audit
 ALLOWED = {
     'UnitFactionGroup', 'UnitName', 'UnitLevel', 'UnitRace', 'UnitClass', 'UnitGUID', 'UnitXP', 'UnitXPMax',
-    'C_Map.GetBestMapForUnit', 'C_Map.GetPlayerMapPosition', 'C_Map.GetMapInfo', 'C_Map.GetWorldPosFromMapPos', 'CreateVector2D', 'C_Reputation.GetFactionDataByID', 'date', 'Settings.RegisterCanvasLayoutCategory', 'IsControlKeyDown', 'C_GossipInfo.GetActiveQuests', 'C_GossipInfo.GetAvailableQuests',
+    'C_Map.GetBestMapForUnit', 'C_Map.GetPlayerMapPosition', 'C_Map.GetMapInfo', 'C_Map.GetWorldPosFromMapPos', 'CreateVector2D', 'C_Reputation.GetFactionDataByID', 'C_UnitAuras.GetPlayerAuraBySpellID', 'C_UnitAuras.GetAuraDataByIndex', 'date', 'Settings.RegisterCanvasLayoutCategory', 'IsControlKeyDown', 'C_GossipInfo.GetActiveQuests', 'C_GossipInfo.GetAvailableQuests',
     'C_GossipInfo.SelectActiveQuest', 'C_GossipInfo.SelectAvailableQuest', 'GetNumActiveQuests', 'GetActiveTitle', 'SelectActiveQuest',
     'GetNumAvailableQuests', 'GetAvailableTitle', 'SelectAvailableQuest', 'GetQuestID', 'AcceptQuest', 'ConfirmAcceptQuest',
     'IsQuestCompletable', 'CompleteQuest', 'GetNumQuestChoices', 'GetQuestReward', 'C_GameRules.IsHardcoreActive', 'Settings.RegisterAddOnCategory', 'InterfaceOptions_AddCategory', 'IsSecureCmd',

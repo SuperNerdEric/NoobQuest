@@ -176,6 +176,24 @@ function NQ.Rep(faction)
 end
 function NQ.ResetRep() repCache = {} end
 
+-- is an aura on the player? By spell ID, else by name (a client whose ID differs). Unreadable -> false.
+function NQ.HasAura(spell, name)
+	if not C_UnitAuras then return false end
+	if spell and C_UnitAuras.GetPlayerAuraBySpellID then
+		local ok, a = pcall(C_UnitAuras.GetPlayerAuraBySpellID, spell)
+		if ok and type(a) == "table" then return true end
+	end
+	if name and C_UnitAuras.GetAuraDataByIndex then
+		for i = 1, 40 do
+			local ok, a = pcall(C_UnitAuras.GetAuraDataByIndex, "player", i, "HELPFUL")
+			if not ok or type(a) ~= "table" then break end
+			local n = safe(a.name)
+			if n == name or safe(a.spellId) == spell then return true end
+		end
+	end
+	return false
+end
+
 -- this build of the addon: "<Version>+<X-Build>" from the TOC (tools/build_nq.py stamps X-Build with a fingerprint of
 -- the code and data), nil when the client cannot say
 function NQ.BuildKey()
@@ -500,6 +518,25 @@ function handlers.BAG_UPDATE_DELAYED()   -- buy steps tick off; a looted quest-s
 end
 function handlers.ZONE_CHANGED_NEW_AREA() NQ.RefreshPosition(); NQ.RefreshHearth(); if NQ.Guide then NQ.Guide.OnMove() end end
 function handlers.TAXIMAP_OPENED() NQ.LearnTaxi(); if NQ.Guide then NQ.Guide.OnQuest("fp") end end
+-- quests in the log with a sub-step done only while an aura is on (note 'buff'): gaining it ticks the step off,
+-- losing it (Scarlet Illusion drops when gathering) re-plans so the step comes back
+local auraOn = {}
+function handlers.UNIT_AURA(unit)
+	if unit ~= "player" or not NQ.Notes or not NQ.state or not NQ.state.log then return end
+	local changed, lost = false, false
+	for id in pairs(NQ.state.log) do
+		local n = NQ.Notes[id]
+		if n and n.buff then
+			for k, b in pairs(n.buff) do
+				local key, on = id .. ":" .. k, NQ.HasAura(b[1], b[2])
+				if (auraOn[key] or false) ~= on then changed = true; lost = lost or not on; auraOn[key] = on end
+			end
+		end
+	end
+	if changed and NQ.Guide then
+		if lost then NQ.Guide.replanWhy = "your disguise wore off"; NQ.Guide.Replan() else NQ.Guide.Refresh() end
+	end
+end
 function handlers.UPDATE_FACTION() NQ.ResetRep(); if NQ.Guide then NQ.Guide.Refresh() end end   -- reputation steps tick off
 function handlers.HEARTHSTONE_BOUND() NQ.LearnBind(); if NQ.Guide then NQ.Guide.OnQuest("bind") end end
 function handlers.TAXIMAP_CLOSED() if NQ.SyncTaxi() and NQ.Guide then NQ.Guide.OnQuest("fp") end end

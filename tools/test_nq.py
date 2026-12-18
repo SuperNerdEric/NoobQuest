@@ -587,6 +587,32 @@ return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | 
 print('reputation to pick up:', _rep)
 if not _rep.startswith('ok'): sys.exit(1)
 
+# aura sub-steps (note 'buff'): Scarlet Subterfuge's "get the Scarlet Illusion" is done only while the aura is on
+_aura = L.execute('''
+local NQ, R = NoobQuest, NoobQuest.Router
+local fails = {}
+local n = NQ.Notes[5862]
+if not (n and n.buff and n.buff[1] and n.buff[1][1] == 17961) then return "5862 has no Scarlet Illusion step" end
+local st = n.steps[1]
+local real = C_UnitAuras
+local on = false
+C_UnitAuras = { GetPlayerAuraBySpellID = function(id) if on and id == 17961 then return { name = "Scarlet Illusion", spellId = id } end end,
+  GetAuraDataByIndex = function() return nil end }
+local a = R.NoteStepDone(5862, 1, st)
+on = true
+local b = R.NoteStepDone(5862, 1, st)
+on = false
+local c = R.NoteStepDone(5862, 1, st)
+C_UnitAuras = real
+if a then fails[#fails + 1] = "done without the aura" end
+if not b then fails[#fails + 1] = "not done with the aura" end
+if c then fails[#fails + 1] = "still done after the aura dropped" end
+if NQ.char.noteDone["5862:1"] then fails[#fails + 1] = "remembered as done" end
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | without %s, with %s, after %s", tostring(a), tostring(b), tostring(c))
+''')
+print('aura sub-steps:', _aura)
+if not _aura.startswith('ok'): sys.exit(1)
+
 # quest links: step lines and the quest log panel carry |Hquest links; plain text strips them
 _links = L.execute('''
 local G, UI = NoobQuest.Guide, NoobQuest.UI

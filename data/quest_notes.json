@@ -19064,9 +19064,20 @@
  },
  "5862": {
   "replaces": [],
-  "steps": [],
-  "source": "Wowhead review: Wowhead Forever quest 5862 comments (Allakhazam 2006-09-29, Thottbot 2005-10-09)",
-  "turnin": "Upstairs in Mardenholde Keep"
+  "steps": [
+   {
+    "text": "Talk to Myranda again for the Scarlet Illusion disguise; don't gather after",
+    "uiMap": 1422,
+    "x": 50.8,
+    "y": 77.8,
+    "minutes": 0.5,
+    "target": "Myranda the Hag",
+    "friendly": true,
+    "buff": [17961, "Scarlet Illusion"]
+   }
+  ],
+  "source": "Wowhead review: Wowhead Forever quest 5862 comments (Allakhazam 2006-09-29, Thottbot 2005-10-09); disguise step: quest text, comments 1437, Celoria (gathering drops it)",
+  "turnin": "Upstairs in Mardenholde Keep, keep the disguise on"
  },
  "5944": {
   "replaces": [
