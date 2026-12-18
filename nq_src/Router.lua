@@ -689,6 +689,8 @@ local function placed(p) local w = W(p); return w and w[1] and w[1] >= 0 end   -
 -- Stop: {kind, questID, travelPoint, workSeconds, objPoint [, alts = {objPoint...}]}
 -- a note step is done once its item is in the bags, its client objective is finished, or it was seen done before
 function R.NoteStepDone(id, k, st)
+	local bf = R.NoteBuff(id, k)
+	if bf then return NQ.HasAura(bf[1], bf[2]) end   -- while the aura is on (it can drop: due again)
 	if NQ.char.noteDone[id .. ":" .. k] then return true end
 	local dq = NQ.Notes[id] and NQ.Notes[id].doneQuest and NQ.Notes[id].doneQuest[k]   -- that quest turned in
 	if dq and NQ.state and NQ.state.completed and NQ.state.completed[dq] then return true end
@@ -708,6 +710,11 @@ function R.NoteStepDone(id, k, st)
 	return false
 end
 R.NOTE_ARRIVE = 15   -- yards from a sub-step's spot that count as reaching it
+-- a sub-step done only while an aura is on the player (note 'buff'): {spellID, name} or nil
+function R.NoteBuff(id, k)
+	local n = NQ.Notes[id]
+	return n and n.buff and n.buff[k] or nil
+end
 -- a quest the client lists with no objectives: complete the moment it is accepted (The Hidden Key 328), so "complete"
 -- says nothing about its hand-written sub-steps (Data/Notes.lua): they stay due until reached or turned in
 -- a quest the giver offers only once its objectives are done (note acceptLast: the Locked Cabinet of Locked Away opens
@@ -864,10 +871,11 @@ local function objStops(id, q, ref, out)
 		local later = false
 		for k = #note.steps, 1, -1 do   -- a later step done means the earlier ones are too (the mouthpiece is used up)
 			local st = note.steps[k]
-			if later or R.NoteStepDone(id, k, st) then later = true; NQ.char.noteDone[id .. ":" .. k] = true end
+			if R.NoteBuff(id, k) then   -- an aura step is never remembered as done: it holds only while the aura does
+			elseif later or R.NoteStepDone(id, k, st) then later = true; NQ.char.noteDone[id .. ":" .. k] = true end
 		end
 		for k, st in ipairs(note.steps) do
-			if not NQ.char.noteDone[id .. ":" .. k] then
+			if not NQ.char.noteDone[id .. ":" .. k] and not (R.NoteBuff(id, k) and R.NoteStepDone(id, k, st)) then
 				local p = { st[2], st[3], st[4], st[5], st[6], st[7], st[8], 0, 0, "", "", st[10] }
 				local tp, work = viaStop(id, p, st[8], nil, "#" .. k)
 				local s = { "obj", id, tp, work, p, note = k }
