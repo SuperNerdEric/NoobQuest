@@ -19066,7 +19066,7 @@
   "replaces": [],
   "steps": [
    {
-    "text": "Talk to Myranda again for the Scarlet Illusion disguise; don't gather after",
+    "text": "Get Myranda's Scarlet Illusion; mining, herbing or clicking objects removes it",
     "uiMap": 1422,
     "x": 50.8,
     "y": 77.8,
@@ -19076,7 +19076,7 @@
     "buff": [17961, "Scarlet Illusion"]
    }
   ],
-  "source": "Wowhead review: Wowhead Forever quest 5862 comments (Allakhazam 2006-09-29, Thottbot 2005-10-09); disguise step: quest text, comments 1437, Celoria (gathering drops it)",
+  "source": "Wowhead review: Wowhead Forever quest 5862 comments (Allakhazam 2006-09-29, Thottbot 2005-10-09); disguise step: quest text, comments 1437, Celoria (mining or herbing drops it), funkymillah (clicking another quest object fades it)",
   "turnin": "Upstairs in Mardenholde Keep, keep the disguise on"
  },
  "5944": {
