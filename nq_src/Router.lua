@@ -154,6 +154,7 @@ R.CHAINS = {   -- {last quests (first one this character can take), the game's o
 	{ { 84195, 84196, 84197, 84198, 84199, 84200, 84201, 84202, 97450,     -- Alliance, Druid ... Warrior, Shaman
 		84203, 84204, 84205, 84206, 84207, 84208, 84209, 84210, 97414 },   -- Horde, Druid ... Warrior, Paladin
 		"Tier 0.5", "Dungeon Set 2 for your class" },   -- (its last quest, Saving the Best for Last, would confuse)
+	{ { 79976 }, "Cozy Sleeping Bag", "sleeping bag chain, Westfall or the Barrens to Arathi" },
 }
 -- the chains this character's faction has: {{last quest, name, note}, ...} (NQ.char.mustChains is keyed by that quest)
 local chainList

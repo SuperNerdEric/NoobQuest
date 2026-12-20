@@ -2400,7 +2400,8 @@ end
 NQ.char.mustChains[5944] = nil
 local horde = NQ.Q[5511] and true or false
 for _, t in ipairs({ { "Skeleton Key", horde and 5511 or 5505, 8 }, { "Drakefire Amulet", horde and 6602 or 6502, horde and 14 or 16 }, { "Seal of Ascension", 4743, 2 }, { "Shadowforge Key", 3802, 2 },
-	{ "Scepter of Celebras", 7046, 2 }, { "Dalaran Sewer Key", horde and 97287 or 92459, horde and 6 or 3 } }) do
+	{ "Scepter of Celebras", 7046, 2 }, { "Dalaran Sewer Key", horde and 97287 or 92459, horde and 6 or 3 },
+	{ "Cozy Sleeping Bag", 79976, 6 } }) do
 	local name, key, size = t[1], t[2], t[3]
 	local nKey = 0
 	for _, c in ipairs(R.ChainList()) do
