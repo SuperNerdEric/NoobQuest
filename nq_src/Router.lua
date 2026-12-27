@@ -4076,7 +4076,8 @@ R.FALLBACK_QUESTS = 16  -- quests in a fallback plan (once a few are done the pl
 -- Specific zone (settings: questMode = "specific", the zone picked in Settings > Planning > Zone: NQ.char.zonePick,
 -- one at a time).
 -- The plan holds that zone's quests only (every stop in the zone or the cities next to it: zoneSet; a quest of two
--- bordering zones: homesOf, R.ZoneRegion): first every
+-- bordering zones: homesOf, R.ZoneRegion), and in Specific zone the quests elsewhere that lead into it (R.ZoneLead):
+-- first every
 -- quest the player's rules allow, in the least time (zoneOrder), then the zone's other quests (any monster level,
 -- only the game's own level limits; a reputation grind longer than the rules allow), strictly after. Their stops are marked (st.outside, step [26] = 1: the full
 -- route's marker and the window's pinned line). No zone picked, or the zone done: the plan is Best XP's
@@ -4210,7 +4211,30 @@ end
 -- or at a later level (its window is not below us) and its reputation grind is within "Longest reputation grind".
 -- Cached per state.
 R.ZONE_MAX_WORK = 3 * 3600
-local zqCache, zqKey
+local zqCache, zqKey, zqLead
+-- can the character do quest id at its level now? nil: no; else whether the player's rules allow it (fits, above)
+local function zoneFits(id, state, rules, skipped)
+	local q = NQ.Q[id]
+	if not q or state.completed[id] or skipped[id] or R.DungeonOf(q) or not R.Usable(q) then return nil end
+	-- closed for good: a quest exclusive to it done, or one that closes its gate
+	local g = gateOf(q)
+	for _, x in ipairs(q[F.EXCL] or {}) do if state.completed[x] then return nil end end
+	for _, x in ipairs(g and g[1] or {}) do if state.completed[x] then return nil end end
+	local inLog = state.log[id]
+	local rr = q[F.REPREQ]
+	-- the game gives it at our level (not yet in the log): its required level reached, its max level not passed
+	local Lv = floor(state.level)
+	if not inLog and ((q[F.RL] or 1) > Lv or ((q[F.RMAX] or 0) > 0 and q[F.RMAX] < Lv)) then return nil end
+	if not inLog and rr and rr ~= 0 then
+		if rr[1] > 0 and NQ.Rep(rr[1]) < rr[2] then return nil end
+		if rr[3] > 0 and NQ.Rep(rr[3]) >= rr[4] then return nil end
+	end
+	local rp = R.RepPlan(q, state.level, rules.above)
+	if rp == nil then return nil end
+	if stopsTime(questStops(id, q, inLog, state.logDone[id], nil)) > R.ZONE_MAX_WORK then return nil end
+	local lo, hi = R.Window(q, rules)
+	return (lo and hi >= state.level and not (rp and rp.seconds > (NQ.db.repMaxMin or 90) * 60)) and true or false
+end
 function R.ZoneQuests(state, rules)
 	local nDone = 0
 	for _ in pairs(state.completed) do nDone = nDone + 1 end
@@ -4218,33 +4242,16 @@ function R.ZoneQuests(state, rules)
 		.. ":" .. rules.guard .. ":" .. tostring(R.EliteOn())
 	if key == zqKey then return zqCache end
 	local skipped = state.skipped or (NQ.char and NQ.char.skipped) or {}
-	local by = {}
+	local by, lead = {}, {}
 	local planLevel0 = R.planLevel
 	R.planLevel = state.level   -- (kills costed at our level)
 	for id, q in pairs(NQ.Q) do
 		tick()
 		if not state.completed[id] and not skipped[id] and not R.DungeonOf(q) and R.Usable(q) then
 			local homes = homesOf(q)
-			-- closed for good: a quest exclusive to it done, or one that closes its gate
-			local g = gateOf(q)
-			for _, x in ipairs(q[F.EXCL] or {}) do if state.completed[x] then homes = {} end end
-			for _, x in ipairs(g and g[1] or {}) do if state.completed[x] then homes = {} end end
 			if homes[1] then
-				local inLog = state.log[id]
-				local rr = q[F.REPREQ]
-				-- the game gives it at our level (not yet in the log): its required level reached, its max level not passed
-				local Lv = floor(state.level)
-				local ok = inLog and true or ((q[F.RL] or 1) <= Lv and not ((q[F.RMAX] or 0) > 0 and q[F.RMAX] < Lv))
-				if ok and not inLog and rr and rr ~= 0 then
-					if rr[1] > 0 and NQ.Rep(rr[1]) < rr[2] then ok = false end
-					if rr[3] > 0 and NQ.Rep(rr[3]) >= rr[4] then ok = false end
-				end
-				local rp = ok and R.RepPlan(q, state.level, rules.above)
-				if rp == nil then ok = false end
-				if ok and stopsTime(questStops(id, q, inLog, state.logDone[id], nil)) > R.ZONE_MAX_WORK then ok = false end
-				if ok then
-					local lo, hi = R.Window(q, rules)
-					local fits = (lo and hi >= state.level and not (rp and rp.seconds > (NQ.db.repMaxMin or 90) * 60)) and true or false
+				local fits = zoneFits(id, state, rules, skipped)
+				if fits ~= nil then
 					for _, z in ipairs(homes) do
 						by[z] = by[z] or {}
 						by[z][id] = fits
@@ -4252,6 +4259,10 @@ function R.ZoneQuests(state, rules)
 				end
 			end
 		end
+	end
+	for z, qs in pairs(by) do   -- (as found, before the cut below: R.ZoneLead starts from these)
+		lead[z] = {}
+		for id, fits in pairs(qs) do lead[z][id] = fits end
 	end
 	-- quests whose prerequisites lie outside the zone (and are not done) can never be picked up there
 	for _, qs in pairs(by) do
@@ -4277,8 +4288,86 @@ function R.ZoneQuests(state, rules)
 	end
 	R.planLevel = planLevel0
 	for z, qs in pairs(by) do if not next(qs) then by[z] = nil end end
-	zqCache, zqKey = by, key
+	zqCache, zqKey, zqLead = by, key, { from = lead, sets = {}, memo = {} }
 	return by
+end
+
+-- "Specific zone": zone z's quests with the quests elsewhere that lead into it, {[questID] = fits} as R.ZoneQuests:
+-- quests turned in there (Arathi's Theldurin the Lost sends you to the Badlands), and every earlier step, wherever it
+-- is, of the zone's quests and of those. One that needs a step the character cannot do now (its level, a dungeon) is
+-- left out with that step. Zone by zone's visits do not take them (its route was found without). Cached with
+-- R.ZoneQuests.
+function R.ZoneLead(state, rules, z)
+	R.ZoneQuests(state, rules)
+	local lead = zqLead
+	if lead.sets[z] then return lead.sets[z] end
+	local skipped = state.skipped or (NQ.char and NQ.char.skipped) or {}
+	local planLevel0 = R.planLevel
+	R.planLevel = state.level
+	local function fitsOf(id)
+		local v = lead.memo[id]
+		if v == nil then
+			v = zoneFits(id, state, rules, skipped)
+			if v == nil then v = "no" end
+			lead.memo[id] = v
+		end
+		if v == "no" then return nil end
+		return v
+	end
+	-- need(id): the quests to do for id, itself included ({[id] = true}), or nil when one of them cannot be done
+	local needs, busy = {}, {}
+	local need
+	local function join(into, set) for k in pairs(set) do into[k] = true end end
+	local function size(set) local n = 0; for _ in pairs(set) do n = n + 1 end return n end
+	local function cheapest(list)   -- any one of these quests: the one with the fewest steps left
+		local best, bestN
+		for _, p in ipairs(list) do if state.completed[p] then return {} end end
+		for _, p in ipairs(list) do
+			local s = need(p)
+			local n = s and size(s)
+			if s and (not best or n < bestN) then best, bestN = s, n end
+		end
+		return best
+	end
+	function need(id)
+		if needs[id] ~= nil then return needs[id] or nil end
+		if busy[id] then return nil end   -- (a loop in the data)
+		if fitsOf(id) == nil then needs[id] = false; return nil end
+		local q, out = NQ.Q[id], { [id] = true }
+		if not state.log[id] then
+			busy[id] = true
+			local g, ok = gateOf(q), true
+			for _, p in ipairs(q[F.PREALL] or {}) do
+				local any = { p }
+				for _, a in ipairs(g and g[5] and g[5][p] or {}) do any[#any + 1] = a end
+				local s = cheapest(any)
+				if not s then ok = false; break end
+				join(out, s)
+			end
+			local py = q[F.PREANY]
+			if ok and type(py) == "table" and #py > 0 then
+				local s = cheapest(py)
+				if s then join(out, s) else ok = false end
+			end
+			busy[id] = nil
+			if not ok then needs[id] = false; return nil end
+		end
+		needs[id] = out
+		return out
+	end
+	local set = {}
+	local function take(id)
+		local s = need(id)
+		if s then for k in pairs(s) do set[k] = fitsOf(k) end end
+	end
+	for id in pairs(lead.from[z] or {}) do take(id) end
+	for id, q in pairs(NQ.Q) do
+		tick()
+		if q[F.E] and q[F.E][1] == z and set[id] == nil then take(id) end
+	end
+	R.planLevel = planLevel0
+	lead.sets[z] = set
+	return set
 end
 
 -- the zone picker's numbers for each zone: {z, name, low, high, fit = {n, xp, secs}, all = {n, xp, secs}}, lowest
@@ -4319,7 +4408,8 @@ function R.ZoneList(state)
 	local zq = R.ZoneQuests(state, rules)
 	local planLevel0 = R.planLevel
 	R.planLevel = state.level   -- (kills costed at our level)
-	for z, qs in pairs(zq) do
+	for z in pairs(zq) do
+		local qs = R.ZoneLead(state, rules, z)   -- (as Specific zone plans it)
 		local fit, all = {}, {}
 		for id, fits in pairs(qs) do all[#all + 1] = id; if fits then fit[#fit + 1] = id end end
 		local zi = NQ.W.zoneInfo and NQ.W.zoneInfo[z] or {}
@@ -4407,10 +4497,10 @@ function R.ZonePlan(state, rules, z, inOnly)
 	z = z or R.ZonePick()
 	if not z then R.zoneState = "none"; return nil end
 	R.ZS.plans = R.ZS.plans + 1
-	local qs = R.ZoneQuests(state, rules)[z] or {}
+	local qs = inOnly and (R.ZoneQuests(state, rules)[z] or {}) or R.ZoneLead(state, rules, z)
 	local fitOnly, outOnly = {}, {}
 	for id, fits in pairs(qs) do if fits then fitOnly[id] = true else outOnly[id] = true end end
-	local region = R.ZoneRegion(z)
+	local region = inOnly and R.ZoneRegion(z) or nil   -- (Specific zone: the quests that lead into it are anywhere)
 	local stage = R.stage
 	R.stage = "zone, quests within your settings"
 	local r1 = next(fitOnly) and zoneOrder(state, rules, region, fitOnly) or {}
