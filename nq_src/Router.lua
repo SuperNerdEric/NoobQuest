@@ -650,9 +650,11 @@ function R.QuestsOfDungeon(did, near)
 	return (near and byNear[did] or byDungeon[did]) or {}
 end
 
--- every stop of the quest inside the region (bought items: at least one of the shops)
-local function inRegion(q, region)
+-- every stop of the quest inside the region (bought items: at least one of the shops; anyShop, or a zone plan's region
+-- (region.anyShop, R.ZoneRegion): shops anywhere)
+local function inRegion(q, region, anyShop)
 	if not region then return true end
+	anyShop = anyShop or region.anyShop
 	if not region[q[F.S][1]] or not region[q[F.E][1]] then return false end
 	local buyOk = {}
 	for _, p in ipairs(q[F.OBJ] or {}) do
@@ -661,6 +663,7 @@ local function inRegion(q, region)
 			if region[p[1]] then buyOk[item] = true elseif buyOk[item] == nil then buyOk[item] = false end
 		elseif not region[p[1]] then return false end
 	end
+	if anyShop then return true end
 	for _, ok in pairs(buyOk) do if not ok then return false end end
 	return true
 end
@@ -4124,8 +4127,8 @@ local function wideSet(z)
 	return s
 end
 
--- the zones (not cities) a quest's stops are in, and the zones next to its cities
-local function stopZones(q)
+-- the zones (not cities) a quest's stops are in, and the zones next to its cities (noShops: shops left out)
+local function stopZones(q, noShops)
 	local zs, seen = {}, {}
 	local function add(z)
 		if not z or seen[z] then return end
@@ -4136,13 +4139,17 @@ local function stopZones(q)
 	end
 	add(q[F.S] and q[F.S][1])
 	add(q[F.E] and q[F.E][1])
-	for _, p in ipairs(q[F.OBJ] or {}) do add(p[1]) end
+	for _, p in ipairs(q[F.OBJ] or {}) do
+		if not (noShops and p[8] and p[8] > 0) then add(p[1]) end
+	end
 	return zs
 end
 
 -- the zones a quest belongs to: every one (not a city) holding all its stops with its cities. A quest of two zones
 -- (given and turned in at Southshore, its monsters in Alterac Mountains): each zone of its stops whose borders hold
--- the rest (that zone with the zones bordering it: wideSet); its plan walks into them (R.ZoneRegion)
+-- the rest (that zone with the zones bordering it: wideSet); its plan walks into them (R.ZoneRegion). A quest with no
+-- such zone only because its item is sold elsewhere (Badlands has no Auction House near: Coolant Heads Prevail) belongs
+-- to the zones of its other stops: the plan goes to the shop
 local homesCache = setmetatable({}, { __mode = "k" })
 local function homesOf(q)
 	local h = homesCache[q]
@@ -4152,13 +4159,17 @@ local function homesOf(q)
 	if s then
 		local cands = { s }
 		if isCity(s) then cands = (NQ.W.adj and NQ.W.adj[s]) or {} end
-		for _, z in ipairs(cands) do
-			if not isCity(z) and inRegion(q, zoneSet(z)) then h[#h + 1] = z end
-		end
-		if not h[1] then
-			for _, z in ipairs(stopZones(q)) do
-				if inRegion(q, wideSet(z)) then h[#h + 1] = z; h.wide = true end
+		for pass = 1, 2 do
+			local anyShop = pass == 2
+			for _, z in ipairs(cands) do
+				if not isCity(z) and inRegion(q, zoneSet(z), anyShop) then h[#h + 1] = z end
 			end
+			if not h[1] then
+				for _, z in ipairs(stopZones(q, anyShop)) do
+					if inRegion(q, wideSet(z), anyShop) then h[#h + 1] = z; h.wide = true end
+				end
+			end
+			if h[1] then break end
 		end
 	end
 	homesCache[q] = h
@@ -4171,7 +4182,7 @@ function R.ZoneRegion(z)
 	if regionsOf ~= NQ.Q then regions, regionsOf = {}, NQ.Q end
 	local r = regions[z]
 	if r then return r end
-	r = {}
+	r = { anyShop = true }   -- (inRegion: an item may be bought anywhere)
 	for k in pairs(zoneSet(z)) do r[k] = true end
 	for _, q in pairs(NQ.Q) do
 		local h = homesOf(q)
