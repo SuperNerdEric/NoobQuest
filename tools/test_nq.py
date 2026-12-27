@@ -2279,7 +2279,7 @@ NQ.char.zonePick = pick.z
 t0 = os.clock()
 local route = R.ZonePlan(state, rules) or {}
 local planSecs = os.clock() - t0
-local qs = R.ZoneQuests(state, rules)[pick.z]
+local qs = R.ZoneLead(state, rules, pick.z)
 local set = R.ZoneSet(pick.z)
 local nIn, nOut, outSeen, planned = 0, 0, false, {}
 for _, st in ipairs(route) do
@@ -2311,6 +2311,29 @@ for _, st in ipairs(r2) do
 	end
 end
 if pick.low > 0 and pick.high < 20 and nOut2 == 0 then fails[#fails + 1] = "level 30: no quest of " .. pick.name .. " outside the rules" end
+-- an item sold only outside the zone (Badlands has no Auction House near: Coolant Heads Prevail's Frost Oil) does not
+-- take the quest, and the chain behind it up to the Nifty Stopwatch (778), out of the zone: the plan goes to buy it
+local iters0 = R.ZONE_ITERS
+R.ZONE_ITERS, NQ.char.zonePick = 0, 1418
+local bl = { pos = { 0, -6767.6, -3133.7, 1418, 42.4, 52.9 }, level = 40, completed = {}, log = {}, logDone = {}, logCount = 0 }
+local bq, bought, stopwatch = R.ZoneQuests(bl, rules)[1418] or {}, false, false
+for _, id in ipairs({ 713, 714, 715, 716, 734, 777, 778 }) do
+	if bq[id] == nil then fails[#fails + 1] = "Badlands lacks quest " .. id end
+end
+for _, st in ipairs(R.ZonePlan(bl, rules) or {}) do
+	if st[1] == "buy" and st[2] == 713 then bought = true end
+	if st[1] == "turnin" and st[2] == 778 then stopwatch = true end
+end
+if not (bought and stopwatch) then fails[#fails + 1] = "Badlands plan: Frost Oil bought " .. tostring(bought) .. ", 778 done " .. tostring(stopwatch) end
+-- quests elsewhere that lead into the zone are its too, with every step before them: Martek the Exiled (1106, from
+-- Thousand Needles) and what opens it (1104, 1105) before the Badlands' Indurium (1108)
+local lead, at = R.ZoneLead(bl, rules, 1418), {}
+for i, st in ipairs(R.ZonePlan(bl, rules) or {}) do if st[1] == "turnin" then at[st[2]] = i end end
+for _, id in ipairs({ 1104, 1105, 1106 }) do
+	if lead[id] == nil then fails[#fails + 1] = "Badlands lacks the lead-in quest " .. id end
+	if not at[id] or (at[1108] and at[id] > at[1108]) then fails[#fails + 1] = "Badlands plan: lead-in " .. id .. " missing or late" end
+end
+R.ZONE_ITERS, NQ.char.zonePick = iters0, pick.z
 local savedSteps = G.steps
 G.steps = { { NQ.STEP.ACCEPT, 1, 0, 0, 0, 30, 0, 0, 0, "", 0 } }
 G.steps[1][26] = 1
