@@ -1119,6 +1119,110 @@ R.AlongEscort = alongEscort
 -- route index from which the plan being built is projected at level 40+ (mounted travel); set by PlanWindow's scan.
 -- Indices shift as stops go in, so it is a close estimate until the next scan.
 local mountAt = huge
+
+-- One Auction House trip: every Auction House buy of a plan is made in one visit, at one city's house. The buys stand
+-- next to each other in the route (st.ahBuy; nothing is slotted in between, the tidy pass leaves them) at the place and
+-- city that cost the least travel, before the first turn-in that needs one of the items. Shops are not part of it.
+-- Off with R.X.ahLate (buys in order with the objectives).
+function R.IsAhBuy(st)
+	local p = st[1] == "buy" and st[5]
+	return p and type(p[10]) == "string" and p[10]:find("Auction House$") ~= nil or false
+end
+-- would a stop put at index i split the trip?
+function R.InTrip(r, i) return i > 1 and r[i] and r[i].ahBuy and r[i - 1].ahBuy or false end
+-- how many visits the route's Auction House buys take
+function R.AhTrips(route)
+	local n, prev = 0, nil
+	for _, st in ipairs(route) do
+		local at = R.IsAhBuy(st) and st[5][10] or nil
+		if at and at ~= prev then n = n + 1 end
+		prev = at
+	end
+	return n
+end
+-- route with its Auction House buys, and the new ones (allowed up to route index `up`), as one trip. Returns the route
+-- and the seconds it adds; nil when there is no place for it (an escort or timed quest under way holds the front of
+-- the route, or no city sells them all)
+function R.GroupBuys(route, pos, new, up)
+	local S, spd = NQ.Travel.Seconds, NQ.Travel.SpeedAt
+	local group, base, cur = {}, {}, {}
+	local old, top, before = 0, nil, nil   -- top: the last base index the trip may go at
+	local turnAt, runs = {}, {}
+	for i, st in ipairs(route) do
+		if up and i == up then top = #base + 1 end
+		if R.IsAhBuy(st) then
+			group[#group + 1] = st; cur[#group] = #base + 1
+			before = before or (i > 1 and route[i - 1][3] or pos)   -- (the stop the visit starts from)
+			local nxt = route[i + 1]
+			local v = i >= mountAt and spd(NQ.Travel.MOUNT_LEVEL) or nil
+			old = old + S(i > 1 and route[i - 1][3] or pos, st[3], v) + st[4]
+			if not (nxt and R.IsAhBuy(nxt)) then
+				if nxt then old = old + S(st[3], nxt[3], v) - S(before, nxt[3], v) end
+				before = nil
+			end
+		else
+			base[#base + 1] = st
+			if st[1] == "turnin" then turnAt[st[2]] = turnAt[st[2]] or #base
+			elseif st[1] == "dungeon" then runs[#runs + 1] = #base end
+		end
+	end
+	top = top or #base + 1
+	for k, st in ipairs(group) do
+		local lim, q = turnAt[st[2]], NQ.Q[st[2]]
+		if not lim or (q and R.DungeonOf(q)) then   -- a dungeon quest's: in hand before its run
+			local run = cur[k]
+			for _, i in ipairs(runs) do if i >= cur[k] then run = i; break end end
+			lim = min(lim or huge, run)
+		end
+		top = min(top, lim)
+	end
+	for _, st in ipairs(new or {}) do group[#group + 1] = st end
+	if #group == 0 then return route, 0 end
+	local function altsOf(st) return st.ahAlts or st.alts or { st[5] } end
+	local function altAt(st, label)
+		for _, p in ipairs(altsOf(st)) do if p[10] == label and placed(p) then return p end end
+	end
+	local work = 0
+	for _, st in ipairs(group) do work = work + st[4] end
+	local bestI, bestC, bestLabel
+	for _, p in ipairs(altsOf(group[1])) do
+		local all = placed(p)
+		for _, st in ipairs(group) do if not altAt(st, p[10]) then all = false; break end end
+		if all then
+			local tp = W(p)
+			local function look(i)
+				if i > top or (base[i] and (base[i].glued or base[i].chain)) then return end
+				local prev, nxt = i > 1 and base[i - 1][3] or pos, base[i] and base[i][3]
+				local v = i >= mountAt and spd(NQ.Travel.MOUNT_LEVEL) or nil
+				local c = S(prev, tp, v) + work + (nxt and (S(tp, nxt, v) - S(prev, nxt, v)) or 0)
+				tick()
+				if not bestC or c < bestC then bestI, bestC, bestLabel = i, c, p[10] end
+			end
+			for _, i in ipairs(nearPositions(base, tp, 1, top)) do look(i) end
+			if not bestI then for i = 1, top do look(i) end end
+		end
+	end
+	if not bestI or bestC >= huge then return nil end
+	local out = {}
+	for i = 1, #base + 1 do
+		if i == bestI then
+			for _, st in ipairs(group) do
+				local c, p = copyStop(st), altAt(st, bestLabel)
+				c.ahAlts, c.alts = altsOf(st), nil
+				c[3], c[5], c.ahBuy = W(p), p, true
+				out[#out + 1] = c
+			end
+		end
+		out[#out + 1] = base[i]
+	end
+	return out, bestC - old
+end
+-- the route's own buys as one trip (unchanged when there is no place for it)
+function R.OneTrip(route, pos)
+	if R.X.ahLate then return route end
+	return R.GroupBuys(route, pos) or route
+end
+
 local insertBuys
 local function insertStops(route, stops, pos, lo0, hi0, keepBuys)
 	-- farm or buy at the Auction House (stop.ah): both are tried, the cheaper kept. Farming earns the kills' XP, counted
@@ -1170,7 +1274,7 @@ local function insertStops(route, stops, pos, lo0, hi0, keepBuys)
 				for _, i in ipairs(sp.chain and { lo } or nearPositions(r, tp, lo, sp.alts and hi)) do
 					-- stops that must precede a dungeon run stay before it; a glued pair is never split; nothing goes
 					-- into an escort but monsters right on its path
-					if not (hi and i > hi) and not (r[i] and r[i].glued)
+					if not (hi and i > hi) and not (r[i] and r[i].glued) and not R.InTrip(r, i)
 						and not (r[i] and r[i].chain and not alongEscort(sp, tp, r[i])) then
 						local prev = i > 1 and r[i - 1][3] or pos
 						local nxt = r[i] and r[i][3]
@@ -1188,7 +1292,7 @@ local function insertStops(route, stops, pos, lo0, hi0, keepBuys)
 		local alongAt
 		if sp.along then
 			for i = lo, #r + 1 do
-				if not (hi and i > hi) and not (r[i] and (r[i].glued or r[i].chain)) then
+				if not (hi and i > hi) and not (r[i] and (r[i].glued or r[i].chain)) and not R.InTrip(r, i) then
 					local prev = i > 1 and r[i - 1][3] or pos
 					if R.AlongIn(sp.along, prev) then
 						local nxt = r[i] and r[i][3]
@@ -1227,7 +1331,8 @@ local function insertStops(route, stops, pos, lo0, hi0, keepBuys)
 end
 -- a quest's buy stops (Auction House / vendor) after its other stops: each wherever it costs least from lo0 on, before
 -- the accept too (shopping on a city visit the plan makes anyway), up to right before its turn-in. With no turn-in in
--- this call (a dungeon quest's pickups), no later than right after the last stop placed (or hi0). Returns as
+-- this call (a dungeon quest's pickups), no later than right after the last stop placed (or hi0). Auction House buys
+-- join the plan's one trip (R.GroupBuys), which moves with them: the seconds added are the whole trip's. Returns as
 -- insertStops; first = the first non-buy stop (where the quest is picked up), last = the last stop placed.
 function insertBuys(route, rest, buys, pos, lo0, hi0)
 	local r, add, first, last = route, 0, nil, (lo0 or 1) - 1
@@ -1235,12 +1340,35 @@ function insertBuys(route, rest, buys, pos, lo0, hi0)
 		r, add, first, last = insertStops(route, rest, pos, lo0, hi0, true)
 		if not r then return nil end
 	end
-	for _, sp in ipairs(buys) do
+	local function upTo(sp)
 		local up = hi0 or #r + 1
 		if first then up = min(up, last + 1) end
 		for i = first or last + 1, last do
 			if r[i][1] == "turnin" and r[i][2] == sp[2] then up = i; break end
 		end
+		return up
+	end
+	local shop, ah = {}, {}
+	for _, sp in ipairs(buys) do
+		if R.IsAhBuy(sp) then ah[#ah + 1] = sp else shop[#shop + 1] = sp end
+	end
+	if #ah > 0 then
+		local r2, a2 = R.GroupBuys(r, pos, ah, upTo(ah[1]))
+		if r2 then   -- (the trip may have moved: the indices of the quest's stops and of hi0 again)
+			local s1, s2, hiSt = first and r[first], first and r[last], hi0 and r[hi0]
+			local i1, i2, trip, hi2 = nil, nil, 0, hi0 and #r2 + 1
+			for i, st in ipairs(r2) do
+				if s1 and st == s1 then i1 = i end
+				if s2 and st == s2 then i2 = i end
+				if hiSt and st == hiSt then hi2 = i end
+				if st.ahBuy then trip = i end
+			end
+			first, last = i1, max(i2 or (lo0 or 1) - 1, trip)
+			r, add, hi0 = r2, add + a2, hi2
+		else shop = buys end
+	end
+	for _, sp in ipairs(shop) do
+		local up = upTo(sp)
 		local r2, a2, at = insertStops(r, { sp }, pos, lo0, up, true)
 		if not r2 then return nil end
 		if first and at <= first then first = first + 1 end
@@ -1754,7 +1882,7 @@ local function improve(route, pos, ok)
 			-- shared-kill pair (moving either one would cost the discount the plan was built on)
 			-- a stop done along the way belongs where the route is out in its area (its point is the stop before it)
 			local fixed = st[1] == "dungeon" or (NQ.Q[st[2]] and R.DungeonOf(NQ.Q[st[2]]))
-				or st.glued or (route[i + 1] and route[i + 1].glued) or st.alongAt
+				or st.glued or (route[i + 1] and route[i + 1].glued) or st.alongAt or st.ahBuy   -- (the trip: R.OneTrip)
 				or st.chain or (route[i + 1] and route[i + 1].chain)   -- an escort and what leads into it stay put
 			local prev = i > 1 and route[i - 1][3] or pos
 			local nxt = route[i + 1] and route[i + 1][3]
@@ -1763,7 +1891,7 @@ local function improve(route, pos, ok)
 			for k = 1, #route do if k ~= i then r2[#r2 + 1] = route[k] end end
 			local bestJ, bestC = nil, gain - 1
 			for _, j in ipairs(fixed and {} or nearPositions(r2, st[3], 1)) do
-				if j <= IMPROVE_N + 1 and not (r2[j] and r2[j].glued)
+				if j <= IMPROVE_N + 1 and not (r2[j] and r2[j].glued) and not R.InTrip(r2, j)
 					and not (r2[j] and r2[j].chain and not alongEscort(st, st[3], r2[j])) then
 					local p = j > 1 and r2[j - 1][3] or pos
 					local n = r2[j] and r2[j][3]
@@ -2890,6 +3018,7 @@ function R.PlanWindow(state, rules, region, opts)
 			if d and runs[d] and not planned[id] and not done[id] then planned[id] = true; nPlanned = nPlanned + 1 end
 		end
 		R.seedKept = nPlanned
+		route = R.OneTrip(route, pos)
 	end
 	scan()
 	rescore()
@@ -2971,9 +3100,22 @@ function R.PlanWindow(state, rules, region, opts)
 			local planLevel0 = R.planLevel
 			local lvIns = max(levels[#levels] or L, need)
 			R.planLevel = lvIns
+			-- the index in rt (levels) of r[i], counted without the Auction House trip: it may have moved (nil: no trip)
+			local function lvIndex(r, i)
+				local n, trip = 1, false
+				for j, st in ipairs(r) do
+					if st.ahBuy then trip = true
+					elseif j < i and (st[1] == "dungeon" or st[2] ~= id) then n = n + 1 end
+				end
+				if not trip then return nil end
+				for j, st in ipairs(rt) do
+					if not st.ahBuy then n = n - 1; if n == 0 then return j end end
+				end
+				return #rt + 1
+			end
 			local r, add, first, last, runAdded = insertQuest(rt, id, q, inLog, state.logDone[id], pos, from, runFrom, runTo)
 			if r then
-				local lvAt = levels[min(first or from, #levels)] or L
+				local lvAt = levels[min(first and lvIndex(r, first) or first or from, #levels)] or L
 				if floor(lvAt) ~= floor(lvIns) then
 					R.planLevel = lvAt
 					r, add, first, last, runAdded = insertQuest(rt, id, q, inLog, state.logDone[id], pos, from, runFrom, runTo)
@@ -2985,7 +3127,7 @@ function R.PlanWindow(state, rules, region, opts)
 			-- log full (maxOcc: the route as last scanned). A freeable log quest taken into the route is one slot less to free
 			local fr = inLog and freeable[id] and not unsafe[id] and not unplaceable[id]
 			if not ((inLog and not fr) or maxOcc < curCap - (fr and 1 or 0) or logFits(r)) then R.blocked = true; return nil, "log", r end
-			local at = levels[min(first or from, #levels)] or L
+			local at = levels[min(first and lvIndex(r, first) or first or from, #levels)] or L
 			if at < need or at > hi then return nil end
 			if capSlack and not R.CapOk(r, last, q, at, capSlack) then return nil end   -- would outlevel a run
 			if runLo then   -- a dungeon quest: picked up from its required level, but the run comes in its monsters' window
@@ -2996,7 +3138,7 @@ function R.PlanWindow(state, rules, region, opts)
 				if ri then
 					local k = 0   -- (this quest's stops before the run add no XP: the run's level is the route's there)
 					for j = 1, ri - 1 do if r[j][2] == id and r[j][1] ~= "dungeon" then k = k + 1 end end
-					local lr = levels[min(ri - k, #levels)] or L
+					local lr = levels[min(lvIndex(r, ri) or ri - k, #levels)] or L
 					if lr < runLo - 0.05 or lr > hi then return nil end
 				end
 			end
@@ -3252,7 +3394,8 @@ function R.PlanWindow(state, rules, region, opts)
 	R.progress = { "Tidying the route", 0.95 }
 	-- the tidy pass may move an accept earlier: still offered there, and not below its required level
 	mountAt = huge
-	return improve(route, pos, function(r) return R.RouteOk(r, done, state.log, planned, L, state.logDone) end)
+	route = improve(R.OneTrip(route, pos), pos, function(r) return R.RouteOk(r, done, state.log, planned, L, state.logDone) end)
+	return R.OneTrip(route, pos)
 end
 
 -- Log quests the plan may have the player abandon when the log would overflow: in the log, not kept by the player
@@ -3369,6 +3512,7 @@ end
 function R.Finish(route, state)
 	local at
 	R.AssignRiders(route, state.log)
+	if R.AhTrips(route) > 1 then route = R.OneTrip(route, state.pos) end   -- (a zone plan's two parts, each with its own)
 	route, at = R.FitLog(route, state)
 	return route, R.ToSteps(route, state, at)
 end
@@ -3708,9 +3852,10 @@ local function warmSeed(prev, state)
 		if st[1] ~= "dungeon" then
 			local id = st[2]
 			local e = info[id]
-			if not e then e = { obj = {} }; info[id] = e; order[#order + 1] = id end
+			if not e then e = { obj = {}, buy = {} }; info[id] = e; order[#order + 1] = id end
 			if st[1] == "accept" then e.acc = e.acc or i
 			elseif st[1] == "turnin" then e.turn = e.turn or i
+			elseif st[1] == "buy" then e.buy[st[5] and st[5][8] or 0] = i   -- (apart: a buy may come before the accept)
 			else e.obj[#e.obj + 1] = i end
 		end
 	end
@@ -3724,6 +3869,7 @@ local function warmSeed(prev, state)
 				local at
 				if st[1] == "accept" then at = e.acc
 				elseif st[1] == "turnin" then at = e.turn
+				elseif st[1] == "buy" then at = e.buy[st[5] and st[5][8] or 0] or (e.turn - 0.5)
 				else oi = oi + 1; at = e.obj[oi] or (e.turn - 0.5) end
 				k = k + 1
 				seed[#seed + 1] = { at, k, st }
@@ -4592,7 +4738,7 @@ function R.NearOrder(route, state)
 	for i, st in ipairs(route) do
 		tick()
 		local b = blocks[#blocks]
-		if b and (st.glued or st.alongAt) then
+		if b and (st.glued or st.alongAt or R.InTrip(route, i)) then   -- (the Auction House trip stays one)
 			b.last = i
 		elseif st.chain then
 			local j = st[1] ~= "dungeon" and lastOf[st[2]] or nil
@@ -4612,7 +4758,7 @@ function R.NearOrder(route, state)
 	end
 	for k, b in ipairs(blocks) do for i = b.first, b.last do blockOf[i] = k end end
 	-- what each block waits for: other blocks, and a level
-	local prevSame, runOf = {}, {}
+	local prevSame, buysOf = {}, {}
 	local lastRun = {}   -- dungeon -> latest run index so far
 	for i, st in ipairs(route) do
 		local k = blockOf[i]
@@ -4623,12 +4769,16 @@ function R.NearOrder(route, state)
 			local did = st[2]
 			for j = 1, i - 1 do
 				local sj = route[j]
-				local qj = sj[1] == "accept" and Q[sj[2]]
+				local qj = (sj[1] == "accept" or sj.ahBuy) and Q[sj[2]]
 				if qj and R.DungeonOf(qj) == did then need(j) end
 			end
 			lastRun[did] = i
+		elseif st.ahBuy then   -- bought whenever the walk comes by, before the turn-in
+			local l = buysOf[st[2]] or {}
+			buysOf[st[2]] = l; l[#l + 1] = i
 		else
 			need(prevSame[st[2]])
+			if st[1] == "turnin" then for _, j in ipairs(buysOf[st[2]] or {}) do need(j) end end
 			local q = Q[st[2]]
 			local did = q and R.DungeonOf(q)
 			if st.inRun then need(lastRun[st.inRun]) elseif did then need(lastRun[did]) end
