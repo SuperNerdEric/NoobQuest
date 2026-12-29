@@ -2112,6 +2112,59 @@ return #fails == 0 and ("ok | quest " .. id .. " (" .. q[1] .. "), " .. tostring
 print('auction house alternative:', _ahalt)
 if not _ahalt.startswith('ok'): sys.exit(1)
 
+# every Auction House buy of a plan is one trip (R.GroupBuys): quests going in one after another join it, it moves in
+# front of the first turn-in that needs one, nothing is slotted into it, and two trips are merged into one
+_ahtrip = L.execute('''
+local R, NQ, F = NoobQuest.Router, NoobQuest, NoobQuest.F
+local fails, ids = {}, {}
+for id, q in pairs(NQ.Q) do
+  if R.NeedsAuction(q) and R.Usable(q) and not NQ.state.log[id] and not R.DungeonOf(q) and not R.IsEscort(id, q)
+    and not R.TimeLimit(id, q) and R.W(q[F.S]) and R.W(q[F.E]) and R.W(q[F.S])[1] >= 0 and R.W(q[F.E])[1] >= 0 then ids[#ids+1] = id end
+end
+table.sort(ids)
+local pos, route, n = NQ.state.pos, {}, 0
+local function check(r, what)
+  local turned, buys = {}, 0
+  for _, st in ipairs(r) do
+    if st[1] == "turnin" then turned[st[2]] = true end
+    if R.IsAhBuy(st) then
+      buys = buys + 1
+      if turned[st[2]] then fails[#fails+1] = what .. ": quest " .. st[2] .. " buys after its turn-in" end
+    end
+  end
+  if R.AhTrips(r) ~= 1 then fails[#fails+1] = what .. ": " .. R.AhTrips(r) .. " trips" end
+  return buys
+end
+for k = 1, math.min(#ids, 6) do
+  local id = ids[k * math.floor(#ids / math.min(#ids, 6))]
+  local r, add, first, last = R.InsertStops(route, R.QuestStops(id, NQ.Q[id], false, false, pos), pos, 1)
+  if r then
+    if #r <= #route then fails[#fails+1] = "quest " .. id .. " added no stops" end
+    if r[first][2] ~= id or r[first][1] == "buy" then fails[#fails+1] = "first stop index off for " .. id end
+    if r[last][2] ~= id or r[last][1] ~= "turnin" then fails[#fails+1] = "last stop index off for " .. id end
+    route, n = r, n + 1
+    check(route, "after quest " .. id)
+  end
+end
+if n < 2 then return "only " .. n .. " quests with an Auction House buy to try" end
+local buys = check(route, "all")
+-- a trip taken apart (a buy moved to the front, a stop at the other end between) is put together again, none lost
+local apart, late = {}, {}
+for _, st in ipairs(route) do if R.IsAhBuy(st) and #apart == 0 then apart[1] = st else late[#late+1] = st end end
+for _, st in ipairs(late) do apart[#apart+1] = st end
+table.insert(apart, 2, { "obj", 1, R.W(NQ.Q[ids[1]][F.S]), 60 })
+local one = R.OneTrip(apart, pos)
+if check(one, "merged") ~= buys then fails[#fails+1] = "buys lost in the merge" end
+if #one ~= #route + 1 then fails[#fails+1] = "stops lost in the merge" end
+-- the plan followed now
+local live, nl = R.lastRoute or {}, 0
+for _, st in ipairs(live) do if R.IsAhBuy(st) then nl = nl + 1 end end
+if R.AhTrips(live) > 1 then fails[#fails+1] = "live plan: " .. R.AhTrips(live) .. " trips" end
+return (#fails == 0 and "ok" or table.concat(fails, "; ")) .. string.format(" | %d quests, %d buys in one trip; live plan: %d buys, %d trips", n, buys, nl, R.AhTrips(live))
+''')
+print('auction house trip:', _ahtrip)
+if not _ahtrip.startswith('ok'): sys.exit(1)
+
 print('looted quest items:', _slot)
 if not _slot.startswith('ok'): sys.exit(1)
 _w = NQ.Travel.stats
