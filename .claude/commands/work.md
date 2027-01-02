@@ -40,6 +40,15 @@ Do the task as you normally would, following the repo's conventions and your mem
 - **Router, travel or quest data changes** (`Router.lua`, `Travel.lua`, `Data.lua`, `Core.lua`, `Simulate.lua`, questdb, `quest_notes.json`, walk costs): `python tools/build_nq.py`, then `python tools/test_nq.py` in the background (it takes several minutes), plus `tools/test_repair.py` or `tools/check_routes.py` when routing rules changed.
 - **Nothing in `nq_src/` or the data pipeline changed** (docs, notes, `.claude/`, CI config): no build or test.
 
+**Quest data is read and changed by hand, never by script.**
+
+- **Changing quest data** (objectives, names, locations, counts, NPCs, items, notes, anything else about a quest): read each entry you change, and the source that backs the change, into your context window. Then make each edit yourself with the Edit or Write tool. Don't use python, regex, sed, jq or any other script to work out or apply the changes, even when there are many of them.
+- **Reading quest information** (downloaded Wowhead pages and their comments, Questie data, any other source we have): open it with the Read tool and read the text itself. Don't use python, regex, grep or any other tool to extract, filter, summarize or classify it for you. A search may only find which file, or which place in a large file, to open; its output is never the evidence for a change.
+- **Generators**: the repo's existing build steps (`build_questdb.py`, `build_nq.py`, the route rebuild) may still turn the hand-edited sources into built files. Don't add a parser or extractor to them to fill in or fix quest data. When a generator's output changes quest data, read the changed quest entries in the diff before committing; the route files are exempt.
+- **Too much to read in one go**: work through it in batches, and report what was read and what is left. Don't switch to a script to finish faster.
+
+**Why:** a script can change many quests at once with nobody checking them, so its mistakes go unnoticed. Reading every entry is the check.
+
 Commit in logical commits with clear messages (and the attribution trailer the session tells you to use). If you can't verify something, say so in the final report. Don't hide it.
 
 **Get the fix to the user first; full guide rebuilds come last.** **Never run `python tools/build_routes.py` on this machine** (the ~50 min rebuild of all 20 `data/route_*.json` guides), even when the change affects routing (questdb, `quest_notes.json`, router or travel code, walk costs). Commit the source and the quick generated files (`build_questdb.py` output, the addon build), leave the route files as they are on main, and go straight through steps 3–7 so the user can `/reload` and test. The in-game live route re-plans from the new data, so stale guides are fine for testing. `check_routes.py` may report guide steps that break new rules until the rebuild; note the count and move on. The guides are rebuilt on GitHub Actions (`.github/workflows/routes.yml`), which starts by itself when the merge reaches main; step 8 pulls the result in.
