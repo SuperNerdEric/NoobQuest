@@ -285,11 +285,15 @@ def quest_rows(fac):
                     ui = [int(ou), item_name(ou)] if ou else [0, '']
                     assert not ou or ui[1], ('objUse item not in data/items.json', qid, ou)
                 hint = (note.get('hints') or {}).get(str(oi)) or ''
-                if ui[0] or hint:
+                # [19] what to do, in place of "Do" (note 'do', written by hand: "Kill Grel'borg the Miser")
+                do = (note.get('do') or {}).get(str(oi)) or ''
+                assert len(do.split()) <= 12, ('do text must stay at 12 words or fewer', qid, do)
+                if ui[0] or hint or do:
                     if len(p) < 15: p.append(0)
                     p += ui if ui[0] else [0, '']
                 # [18] a short hint added to the step's text (the Wowhead review: "upstairs in the inn")
-                if hint: p.append(hint)
+                if hint or do: p.append(hint)
+                if do: p.append(do)
                 objs.append(p)
         kills = [list(k) for o in q['objectives'] if not (did and o.get('inDungeon')) for k in (o.get('kills') or [])]
         # unique named monsters (<= 2 spawns) count like an elite patrol: one is fine, two block the spot
