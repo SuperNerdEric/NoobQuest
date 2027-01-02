@@ -280,6 +280,7 @@ function G.Describe(s)
 			end
 		end
 		if act then
+			if (s[15] or "") == "" then text = "" end   -- no name: the text says it all, not the whole quest text again
 			return act .. (text ~= "" and (": " .. text) or "") .. " (" .. questLink(id) .. ")" .. (hint and (" - " .. hint) or "")
 		end
 		-- done with an item (the verb click uses it): say so, "Use Krakle's Thermometer for [Finding the Source]: ..."

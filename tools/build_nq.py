@@ -96,6 +96,25 @@ def load_notes():
     return notes
 
 
+_DO = None
+
+
+def load_do():
+    """{quest id: {objective number: text}}: what to do, in place of "Do" ("Kill Grel'borg the Miser"). Written by hand
+    in the batch files data/quest_do/*.json (every page read twice: notes/quest_do/README.md); only loaded here.
+    An empty text: read, and "Do" stays."""
+    global _DO
+    if _DO is None:
+        _DO = {}
+        for f in sorted(glob.glob(os.path.join(ROOT, 'data', 'quest_do', '*.json'))):
+            for qid, t in json.load(open(f, encoding='utf-8')).items():
+                assert int(qid) not in _DO, ('quest in two data/quest_do files', qid, f)
+                for i, s in t.items():
+                    assert i.isdigit() and isinstance(s, str) and len(s.split()) <= 12, ('do text: 12 words or fewer', f, qid, i, s)
+                _DO[int(qid)] = t
+    return _DO
+
+
 def note_ids():
     """quest id -> note entry from data/quest_notes.json (ids or name+objective matches)"""
     notes = load_notes()
@@ -285,8 +304,8 @@ def quest_rows(fac):
                     ui = [int(ou), item_name(ou)] if ou else [0, '']
                     assert not ou or ui[1], ('objUse item not in data/items.json', qid, ou)
                 hint = (note.get('hints') or {}).get(str(oi)) or ''
-                # [19] what to do, in place of "Do" (note 'do', written by hand: "Kill Grel'borg the Miser")
-                do = (note.get('do') or {}).get(str(oi)) or ''
+                # [19] what to do, in place of "Do" (note 'do', else data/quest_do; written by hand: "Kill Grel'borg the Miser")
+                do = (note.get('do') or {}).get(str(oi)) or (load_do().get(int(qid)) or {}).get(str(oi)) or ''
                 assert len(do.split()) <= 12, ('do text must stay at 12 words or fewer', qid, do)
                 if ui[0] or hint or do:
                     if len(p) < 15: p.append(0)
