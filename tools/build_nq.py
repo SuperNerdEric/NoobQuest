@@ -200,28 +200,18 @@ def giver_name(givers):
     return (g.get('name') or '') if g and g.get('kind', 'npc') == 'npc' else ''
 
 
-_LINES = None
-
-
 def load_questdb(fac):
-    """data/questdb_<fac>.json with each objective named as the client's progress line says it. The data names an
-    objective after its object or credit marker ("Cannon Ammunition" three times, "Credit", "PvP ALT-N Credit Marker"),
-    the client by what is done ("First Ship Charge planted"): the addon matches the two by name (NQ.ObjProgress), so
-    such a step never ticked off before the whole quest was complete. The line is the one read by hand from Wowhead
-    (data/quest_counts.json 'read'). Only quests with several objectives (one alone is done when its quest is), not
-    items (the line is the item's name) nor objectives a note replaces by that name. 'dataName' keeps the old name."""
-    global _LINES
-    if _LINES is None: _LINES = json.load(open(os.path.join(ROOT, 'data', 'quest_counts.json'), encoding='utf-8'))
+    """data/questdb_<fac>.json with the objective names written by hand in data/quest_notes.json 'names' ({objective
+    number: name}). The data names some objectives after an object or credit marker ("Cannon Ammunition" three times,
+    "Credit"), the client by what is done ("First Ship Charge planted"); the addon matches the two by name
+    (NQ.ObjProgress), so such a step never ticked off before the whole quest was complete. Names are read from the
+    quest's page and written by hand, never worked out here. 'dataName' keeps the old name (write_routes)."""
     T, notes = json.load(open(os.path.join(ROOT, 'data', f'questdb_{fac}.json'))), note_ids()
     for qid, q in T.items():
-        if len(q['objectives']) < 2: continue
-        replaced = {r.lower() for r in (notes.get(int(qid)) or {}).get('replaces') or []}
-        for o in q['objectives']:
-            r, name = (_LINES.get(qid) or {}).get(f"{o.get('kind')}:{o.get('id')}"), o.get('name') or ''
-            if not isinstance(r, dict) or r.get('from') != 'objective' or o['kind'] == 'item': continue
-            line = re.sub(r'\s*\(\d+\)\s*$', '', r.get('read') or '').rstrip('.')
-            if line and name and name.lower() not in line.lower() and name.lower() not in replaced:
-                o['dataName'], o['name'] = name, line
+        for i, name in ((notes.get(int(qid)) or {}).get('names') or {}).items():
+            assert 1 <= int(i) <= len(q['objectives']), ('names: no such objective', qid, i)
+            o = q['objectives'][int(i) - 1]
+            o['dataName'], o['name'] = o.get('name') or '', name
     return T
 
 
@@ -925,7 +915,7 @@ def write_routes():
         fac, race = R['faction'], R['race'] + ('_D' if R.get('dungeons') else '')
         rows = R['rows']
         if fac not in db: db[fac] = load_questdb(fac)
-        for r in rows:   # guides built before load_questdb renamed an objective: its step by name and place
+        for r in rows:   # guides built before a name was written in the notes: the step gets it, found by old name and place
             if r[0] != 2 or len(r) < 15 or not r[14]: continue
             was = [o for o in (db[fac].get(str(r[1])) or {'objectives': []})['objectives'] if o.get('dataName') == r[14]]
             if was: r[14] = min(was, key=lambda o: min([abs(l['x'] - r[3]) + abs(l['y'] - r[4]) for l in o.get('locations') or []
