@@ -5087,10 +5087,12 @@ function R.ToSteps(route, state, abandonAt)
 end
 
 -- ------------------------------------------------------------------ async driver
-local job
-function R.Run(state, done, work)
+local job, jobCancelled
+-- one plan at a time: a call while one runs does nothing (R.Cancel first to start over). cancelled: called in place of
+-- done when the plan is cancelled
+function R.Run(state, done, work, cancelled)
 	if job then return end
-	ops = 0
+	ops, jobCancelled = 0, cancelled
 	local co = coroutine.create(work or function() return R.Plan(state) end)
 	local started, slices = GetTime(), 0
 	R.progress = { "Starting", 0 }
@@ -5117,3 +5119,13 @@ function R.Run(state, done, work)
 end
 
 function R.Busy() return job ~= nil end
+
+-- stop the plan under way, if any: its done is never called. What a half-made plan leaves set and the next one does
+-- not set itself before reading it is cleared here
+function R.Cancel()
+	if not job then return end
+	local cancelled = jobCancelled
+	job:Cancel(); job, jobCancelled, R.progress = nil, nil, nil
+	R.nowPlan, R.lookOver, R.zoneElite, R.riderRoute, R.forceMissing = false, nil, nil, nil, nil
+	if cancelled then cancelled() end
+end

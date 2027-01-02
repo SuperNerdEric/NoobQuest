@@ -1068,7 +1068,7 @@ function G.SlotIn(id)
 		local steps, r = NQ.Router.SlotIn(state, id, rows, i0, maxLevel, G.rung)
 		why = r
 		return steps
-	end)
+	end, function() NQ.char.slotTried[id] = nil end)   -- cancelled: never judged, so it may be tried again
 	if NQ.UI then NQ.UI.Update() end
 end
 
@@ -1128,7 +1128,10 @@ function G.ItemUses(item)
 	return out
 end
 
-function G.ForceReroute()
+-- the player asked for a re-route: a plan still under way (perhaps with settings changed since) is dropped for a fresh
+-- one. keepRunning: leave a plan under way alone
+function G.ForceReroute(keepRunning)
+	if not keepRunning then NQ.Router.Cancel() end
 	G.mode = "live"; G.steps = {}; lastNav = nil
 	G.replanWhy = "You asked for a re-route"
 	G.Replan()

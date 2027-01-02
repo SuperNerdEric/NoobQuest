@@ -1695,6 +1695,53 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 print('drift baseline ignores done stops further on:', _driftAhead)
 if _driftAhead != 'ok': sys.exit(1)
 
+# Re-route while a plan is under way: that plan is dropped (it never becomes the route) and a fresh one starts with the
+# settings as they are now; any other re-plan leaves a plan under way alone
+_rerouteBusy = L.execute('''
+local NQ = NoobQuest
+local G, R = NQ.Guide, NQ.Router
+local fails = {}
+local function finish() for _ = 1, 200000 do if not R.Busy() then return end runTimers(1) end fails[#fails + 1] = "never finished" end
+finish()
+local plan0, print0, slice0, look0 = R.Plan, NQ.Print, R.SLICE_MS, NQ.db.lookahead
+local started, ended, routes = {}, {}, 0
+R.Plan = function(st)
+  started[#started + 1] = NQ.db.lookahead
+  local n = #started
+  local steps, li = plan0(st)
+  ended[#ended + 1] = n
+  return steps, li
+end
+NQ.Print = function(m) if tostring(m):find("^Route: ") then routes = routes + 1 end end
+R.SLICE_MS = -1   -- yield at every check, so a plan takes many slices
+NQ.db.lookahead = 20
+G.ForceReroute(); runTimers(3)
+if not R.Busy() or #started ~= 1 then fails[#fails + 1] = "first plan not under way" end
+G.Replan(); G.ForceReroute(true); runTimers(1)
+if #started ~= 1 then fails[#fails + 1] = "another re-plan restarted it" end
+NQ.db.lookahead = 10
+R.nowPlan, R.riderRoute = true, {}
+G.ForceReroute()
+if R.nowPlan or R.riderRoute then fails[#fails + 1] = "state of the dropped plan left" end
+if not R.Busy() then fails[#fails + 1] = "no fresh plan" end
+R.SLICE_MS = slice0
+finish()
+if #started ~= 2 or started[2] ~= 10 then fails[#fails + 1] = "plans started: " .. table.concat(started, ",") end
+if #ended ~= 1 or ended[1] ~= 2 then fails[#fails + 1] = "plans finished: " .. table.concat(ended, ",") end
+if routes ~= 1 then fails[#fails + 1] = routes .. " routes shown" end
+if #G.steps == 0 then fails[#fails + 1] = "no steps" end
+-- a looted quest item being slotted in when Re-route is pressed is not marked as tried
+local dropped = 0
+R.Run({}, function() fails[#fails + 1] = "done called after a cancel" end, function() coroutine.yield() end, function() dropped = dropped + 1 end)
+runTimers(1); R.Cancel(); runTimers(2); R.Cancel()
+if dropped ~= 1 or R.Busy() then fails[#fails + 1] = "cancelled called " .. dropped .. " times" end
+R.Plan, NQ.Print, NQ.db.lookahead = plan0, print0, look0
+G.ForceReroute(); finish()
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('re-route drops the plan under way:', _rerouteBusy)
+if _rerouteBusy != 'ok': sys.exit(1)
+
 # go steps (cave waypoints) on a live plan: Skip on one keeps it reached however far away you are (it came back and
 # the whole route was re-planned the moment you were far from the cave); a waypoint forgotten after walking away puts
 # its go steps back in front of what they lead to, without a re-plan; one no quest ahead uses is just forgotten

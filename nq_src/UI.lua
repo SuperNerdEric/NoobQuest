@@ -2007,7 +2007,7 @@ do   -- (its own block: the file is near Lua 5.1's 200 locals)
 	end, leave = function()
 		local was = zonePicked0
 		zonePicked0 = nil
-		if was ~= nil and (NQ.char.zonePick or false) ~= was and NQ.Router.SpecificOn() then NQ.Guide.ForceReroute() end
+		if was ~= nil and (NQ.char.zonePick or false) ~= was and NQ.Router.SpecificOn() then NQ.Guide.ForceReroute(true) end
 	end }
 
 	-- the zone picker page; returns how many zones it lists
