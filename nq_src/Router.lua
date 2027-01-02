@@ -737,6 +737,16 @@ function R.NoObjectives(id)
 	local q = NQ.Q[id]
 	return q ~= nil and NQ.Notes[id] ~= nil and #(q[F.OBJ] or {}) == 0
 end
+-- is "complete" in the log no proof its sub-steps are done? Our data lacks the objectives of some quests the client
+-- does count (From Seed to Sprout 94843: "Sapling planted: 5/5"): a finished count there means complete is real. Item
+-- lines don't say so: a quest that hands over the item to carry has "1/1" from the accept on
+function R.DoneOnAccept(id)
+	if not R.NoObjectives(id) then return false end
+	for _, o in ipairs(NQ.state and NQ.state.progress and NQ.state.progress[id] or {}) do
+		if o.finished and o.need > 0 and o.type and o.type ~= "item" then return false end
+	end
+	return true
+end
 
 -- a quest with Data/Notes.lua 'via' waypoints (a cave entrance far from the spot above the objective): its objective
 -- stops are travelled to at the first waypoint not yet reached, and the walk from there through the others to the
@@ -1481,7 +1491,7 @@ local function questStops(id, q, inLog, logDone, pos)
 		local tp, work = viaStop(id, q[F.S], 5, "accept")   -- the giver inside a cave: walk in through its waypoints
 		s[1] = { "accept", id, tp, work }
 	end
-	if not logDone or R.NoObjectives(id) then objStops(id, q, W(q[F.S]), s) end   -- (its sub-steps: until reached)
+	if not logDone or R.DoneOnAccept(id) then objStops(id, q, W(q[F.S]), s) end   -- (its sub-steps: until reached)
 	if s[1] and s[1][1] == "accept" and R.AcceptLast(id) then   -- offered once the objectives are done: accept after them
 		table.insert(s, table.remove(s, 1))
 	end

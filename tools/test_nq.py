@@ -921,6 +921,22 @@ st.pos = { 0, -11505, -652, 1434, 45, 8 }   -- at the cave mouth
 if not G.Satisfied(step(1)) then fails[#fails+1] = "cave step not done on arrival" end
 st.pos = { 0, -11492, -944, 1434, 49.6, 7.6 }   -- at the strongbox: using the key is the turn-in, not arriving
 if G.Satisfied(step(2)) then fails[#fails+1] = "item step done by standing there" end
+-- our data lacks its objectives but the client counts them (From Seed to Sprout: "Sapling planted: 5/5"): complete in
+-- the log is real then. The item a quest hands over to carry ("1/1" from the accept on) says nothing
+local function planned()
+	local n = 0
+	for _, s in ipairs(R.QuestStops(id, NQ.Q[id], true, true, st.pos)) do if s[1] == "obj" then n = n + 1 end end
+	return n
+end
+local savedProg = st.progress
+st.pos = { 0, -11000, -900, 1434, 50, 50 }
+NQ.char.noteDone[id .. ":1"] = nil
+st.progress = { [id] = { { text = "Small Brass Key: 1/1", low = "small brass key: 1/1", have = 1, need = 1, finished = true, type = "item" } } }
+if G.Satisfied(step(2)) or planned() ~= 2 then fails[#fails+1] = "carried item read as the sub-steps done" end
+st.progress = { [id] = { { text = "Sapling planted: 5/5", low = "sapling planted: 5/5", have = 5, need = 5, finished = true, type = "object" } } }
+if not G.Satisfied(step(2)) then fails[#fails+1] = "sub-step kept after the client counted it complete" end
+if planned() ~= 0 then fails[#fails+1] = "planner kept sub-steps the client counted complete" end
+st.progress = savedProg
 st.completed[id] = true
 if not G.Satisfied(step(2)) then fails[#fails+1] = "item step not done after the turn-in" end
 NQ.Q[id], NQ.Notes[id], st.log[id], st.logDone[id], st.completed[id], st.pos = nil, nil, nil, nil, nil, savedPos
@@ -929,6 +945,34 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
 print('objective-less sub-steps:', _noobj)
 if not _noobj.startswith('ok'): sys.exit(1)
+
+# objectives the data names alike ("Cannon Ammunition" three times: See Ya, Scallywags! 95165) carry the client's own
+# lines (tools/build_nq.py load_questdb), so each step ticks off by itself
+_lines = L.execute('''
+local NQ, STEP, F = NoobQuest, NoobQuest.STEP, NoobQuest.F
+local G, R, st = NQ.Guide, NQ.Router, NQ.state
+local fails, id = {}, 95165
+local q = NQ.Q[id]
+if not q then return "quest 95165 is not in the data" end
+local function line(n, have) local t = n .. " Ship Charge planted: " .. have .. "/1"
+	return { text = t, low = t:lower(), have = have, need = 1, finished = have == 1, type = "object" } end
+local savedProg, savedLog = st.progress, st.log[id]
+st.log[id] = true
+st.progress = { [id] = { line("First", 1), line("Second", 1), line("Third", 0) } }
+for k, want in ipairs({ true, true, false }) do
+	local p = q[F.OBJ][k]
+	local s = { STEP.OBJ, id, p[1], p[2], p[3], 44, p[4], p[5], p[6], "", 0, 0, 0, "", p[12] }
+	if (G.Satisfied(s) and true or false) ~= want then fails[#fails+1] = p[12] .. " done: " .. tostring(not want) end
+	if not want and not G.Describe(s):find("Third Ship Charge planted: 0/1", 1, true) then fails[#fails+1] = "text: " .. G.Describe(s) end
+end
+local left = {}
+for _, s in ipairs(R.QuestStops(id, q, true, false, st.pos)) do if s[1] == "obj" then left[#left+1] = s[5][12] end end
+if #left ~= 1 or left[1] ~= "Third Ship Charge planted" then fails[#fails+1] = "planned: " .. table.concat(left, ", ") end
+st.progress, st.log[id] = savedProg, savedLog
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('objectives named alike:', _lines)
+if not _lines.startswith('ok'): sys.exit(1)
 
 # quests not picked up yet keep their objective steps in a live plan: "not in the log" must not read as done before
 # the accept (Slay the Spitelash / Skulk Rock Clean-up showed only Accept and Turn in, the kills were dropped)
