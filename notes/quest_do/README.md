@@ -25,12 +25,16 @@ Every quest is read twice, independently, by hand. Packets: `scratch/do/p###.txt
 
 1. Start with one plain verb that says what the player does. It becomes the clickable word. Use: Kill, Loot, Click,
    Collect, Talk to, Use, Open, Destroy, Free, Escort, Defend, Find, Explore, Go to, Fish, Skin, Mine, Buy, Wait for.
-   Never start with "Do", "Complete" or "Obtain".
+   Another plain verb is fine when none of these is true to the game ("Fight Clubtoe until he gives up"). Never start
+   with "Do", "Complete" or "Obtain". Taking an item out of a crate, chest, book or pile is "Loot"; "Open" is for doors
+   and cages; "Click" is for things that give no item.
 2. Items that drop from monsters: name the monsters. "Kill Mirefin Oracles". Not the item: the progress line has it.
-3. If the click targets an enemy, the text has to be about that enemy.
+3. If the click targets an enemy, the text has to be about that enemy. The page may list more monsters than our data:
+   then follow the page, and note what our data lacks.
 4. Several monsters: name them if it stays short ("Kill Kolkar Maulers or Windchasers"), else what they have in common
    in the players' eyes ("Kill any Kolkar centaur"), and only when every kind of them counts according to the page or our
-   data. If some kinds look alike but do not count, name the ones that do.
+   data, or the quest text asks for the whole kind. If some kinds look alike but do not count, name the ones that do.
+   Two full names when they share a first word ("Scarlet Converts or Scarlet Initiates"); from three on, share it.
 5. Objects: say what it looks like or is called and what you do with it ("Loot the crates of fish on the docks").
    Use the object's real name from the page or our data where there is one.
 6. Places to explore or discover: "Go to ..." with the place's name.
@@ -38,7 +42,8 @@ Every quest is read twice, independently, by hand. Packets: `scratch/do/p###.txt
    no article for one named monster.
 8. 2 to 8 words if possible, never more than 12. No coordinates, no level or class advice, no final period.
 9. Do not repeat the hint shown after it, nor the progress line word for word (a "Mottled Boar" kill objective is still
-   "Kill Mottled Boars").
+   "Kill Mottled Boars", and an object's real name may be the same as the line's). With a hint that already says it
+   all, keep the text short and plain and leave the place to the hint.
 10. A trick without which the step cannot be done belongs in it if it fits ("Hurt Lar'korwi's mate, then ..." ), when the
     page's text or several comments agree on it. General tactics do not.
 11. Two objectives of one quest with the same name get the same text (the addon tells them apart by name).
