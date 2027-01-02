@@ -268,7 +268,12 @@
  },
  "86796": {
   "source": "Wowhead Forever quest 86796 (objective 'Help Graal break out of Legashi Stronghold'); QuestieDB lists no objective. Graal is held inside the stronghold among ~280 level 53-54 Legashi satyrs and Prince Halanox (55 elite); no comments read, so the breakout time is an estimate; Wowhead review: Wowhead Forever quest 86796 comments (Polyblank2)",
-  "replaces": [],
+  "names": {
+   "1": "Help Graal break out of Legashi Stronghold"
+  },
+  "replaces": [
+   "Help Graal break out of Legashi Stronghold"
+  ],
   "steps": [
    {
     "text": "Free Graal inside Legashi Stronghold and fight your way out.",
@@ -276,7 +281,7 @@
     "x": 66.6,
     "y": 14.6,
     "minutes": 6.0,
-    "objName": "break out of Legashi",
+    "objName": "Help Graal break out of Legashi Stronghold",
     "target": "Graal",
     "friendly": true
    }
@@ -299,7 +304,12 @@
  },
  "92872": {
   "source": "Wowhead Forever quest 92872 comments, pasted by the user 2026-12-02: stand on the ledge behind Stromgarde Keep (17.6,71.9; also 19.8,71.3 and 16.0,64.3) and use the pouch; falling into the water fails it; Wowhead review: Wowhead Forever quest 92872 comments (Thyeda, Mesmus9)",
-  "replaces": [],
+  "names": {
+   "1": "Pouch of Tomb Dust thrown into the sea behind Stromgarde"
+  },
+  "replaces": [
+   "Pouch of Tomb Dust thrown into the sea behind Stromgarde"
+  ],
   "steps": [
    {
     "text": "Use the Pouch of Tomb Dust from the cliff behind Stromgarde.",
@@ -307,14 +317,18 @@
     "x": 17.6,
     "y": 71.9,
     "minutes": 1.0,
-    "useItem": 278543
+    "useItem": 278543,
+    "objName": "Pouch of Tomb Dust thrown into the sea behind Stromgarde"
    }
   ]
  },
  "98059": {
   "source": "Wowhead Forever quest 98059 comments, pasted by the user 2026-12-02: Hillsbrad town hall inside the stone walls west of the quest giver (not Southshore); use the request from the bags on the fence/lectern in front of Magistrate Burnside, left of the Hillsbrad Proclamation (29.7,41.7); he need not be alive; not in shapeshift form; some placed it on the table in the middle of the room instead; Wowhead review: Wowhead Forever quest 98059 comments (Malinq, wolframwow, Jaziero, KodaTheWild)",
+  "names": {
+   "1": "Sealed Company Request delivered to Hillsbrad council"
+  },
   "replaces": [
-   "Sealed Company Request delivered"
+   "Sealed Company Request delivered to Hillsbrad council"
   ],
   "steps": [
    {
@@ -330,8 +344,11 @@
  },
  "98071": {
   "source": "Wowhead Forever quest 98071 comments, pasted by the user 2026-12-02: inside Dun Garok go left, round the back and down to the bottom floor; use the case from the bags by the fireplace (table and chairs); the hops lie between the two staircases down to it (Homebrew Hops object spawns 71.8,81.7 / 72.0,80.4 / 72.6,79.8 / 72.9,80.3). Fireplace spot is estimated from the hops spawns; Wowhead review: Wowhead Forever quest 98071 comments (Jemina, Versailes, gozwow, Motorcharge)",
+  "names": {
+   "2": "Fallrook Varietal delivered to Dun Garok"
+  },
   "replaces": [
-   "Fallrook Varietal delivered",
+   "Fallrook Varietal delivered to Dun Garok",
    "Sack of Homebrew Hops"
   ],
   "steps": [
@@ -494,6 +511,9 @@
  },
  "96085": {
   "source": "Wowhead Forever comments",
+  "names": {
+   "2": "Contaminant eliminated"
+  },
   "replaces": [
    "Contaminant eliminated",
    "Krek the Noxious"
@@ -908,7 +928,12 @@
  },
  "96979": {
   "source": "Wowhead Forever comments",
-  "replaces": [],
+  "names": {
+   "1": "Galvinquam's Drinking Gourd refilled"
+  },
+  "replaces": [
+   "Galvinquam's Drinking Gourd refilled"
+  ],
   "steps": [
    {
     "text": "Take the path up; use the gourd at the bridge stones.",
@@ -916,7 +941,8 @@
     "x": 41.5,
     "y": 45.3,
     "minutes": 1.0,
-    "useItem": 275991
+    "useItem": 275991,
+    "objName": "Galvinquam's Drinking Gourd refilled"
    }
   ],
   "objUse": {
@@ -4250,14 +4276,20 @@
  },
  "96449": {
   "source": "Wowhead Forever comments",
-  "replaces": [],
+  "names": {
+   "1": "Ride the Old Dinghy"
+  },
+  "replaces": [
+   "Ride the Old Dinghy"
+  ],
   "steps": [
    {
     "text": "Click the Old Dinghy just south of the docks.",
     "uiMap": 1437,
     "x": 9.7,
     "y": 62.3,
-    "minutes": 1.0
+    "minutes": 1.0,
+    "objName": "Ride the Old Dinghy"
    },
    {
     "text": "Kill the elite; search the Slain Scarlet Crusader.",
@@ -6115,8 +6147,12 @@
   "source": "Wowhead review: Wowhead Forever quest 95125 comments (Visceron)"
  },
  "96204": {
+  "names": {
+   "2": "Escort Lumina Windsinger to safety"
+  },
   "replaces": [
-   "Lumina Windsinger"
+   "Lumina Windsinger",
+   "Escort Lumina Windsinger to safety"
   ],
   "steps": [
    {
@@ -6126,7 +6162,7 @@
     "y": 23.3,
     "minutes": 5.0,
     "target": "Lumina Windsinger",
-    "objName": "Lumina Windsinger",
+    "objName": "Escort Lumina Windsinger to safety",
     "friendly": true
    }
   ],
@@ -6140,6 +6176,9 @@
   "turnin": "Click the Broken Warhammer"
  },
  "96476": {
+  "names": {
+   "2": "Follow Aeonas's trail in Felwood"
+  },
   "replaces": [
    "Follow Aeonas's trail in Felwood",
    "Look for signs of Aeonas at the Emerald Sanctuary"
@@ -10246,6 +10285,9 @@
   "escort": true
  },
  "944": {
+  "names": {
+   "1": "Enter the Master's Glaive"
+  },
   "replaces": [
    "Enter the Master's Glaive"
   ],
@@ -13709,6 +13751,9 @@
   "source": "Wowhead review: Wowhead Forever quest 95273 comments (locketto, Freetek)"
  },
  "95611": {
+  "names": {
+   "1": "Remains buried"
+  },
   "replaces": [
    "Remains buried"
   ],
@@ -13804,7 +13849,12 @@
   "escort": true
  },
  "97010": {
-  "replaces": [],
+  "names": {
+   "1": "Explosive Runeshards detonated"
+  },
+  "replaces": [
+   "Explosive Runeshards detonated"
+  ],
   "steps": [
    {
     "text": "Climb to the tower top; throw Runeshard at the ground",
@@ -13812,7 +13862,8 @@
     "x": 53.0,
     "y": 33.0,
     "minutes": 1,
-    "useItem": 276145
+    "useItem": 276145,
+    "objName": "Explosive Runeshards detonated"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 97010 comments (Spooh, Dingacik, zaonpt, dilldiablo)"
@@ -14566,8 +14617,11 @@
   }
  },
  "94927": {
+  "names": {
+   "1": "Help Dunston break out of Bolder'ok"
+  },
   "replaces": [
-   "Pedestal examined"
+   "Help Dunston break out of Bolder'ok"
   ],
   "steps": [
    {
@@ -14583,6 +14637,9 @@
   "escort": true
  },
  "94963": {
+  "names": {
+   "1": "Help Fuzzle escape Sunnyglade."
+  },
   "replaces": [
    "Help Fuzzle escape Sunnyglade."
   ],
@@ -14600,6 +14657,9 @@
   "escort": true
  },
  "94992": {
+  "names": {
+   "1": "Escort the lost horse to Wheeler's Grange"
+  },
   "replaces": [
    "Escort the lost horse to Wheeler's Grange"
   ],
@@ -15047,6 +15107,9 @@
   "source": "Wowhead review: Wowhead Forever quest 3181 comments (Ormriss, 3013, Thottbot, Allakhazam, xoxojessika)"
  },
  "3367": {
+  "names": {
+   "1": "Dorius Escort"
+  },
   "replaces": [
    "Dorius Escort"
   ],
@@ -16549,6 +16612,9 @@
   "source": "Wowhead review: Wowhead Forever quest 6182 comments (BADIMO)"
  },
  "6403": {
+  "names": {
+   "1": "Reginald's March"
+  },
   "replaces": [
    "Reginald's March"
   ],
@@ -16793,14 +16859,20 @@
   }
  },
  "93585": {
-  "replaces": [],
+  "names": {
+   "1": "Escort Father Tuttle to The Harborage"
+  },
+  "replaces": [
+   "Escort Father Tuttle to The Harborage"
+  ],
   "steps": [
    {
     "text": "Escort Father Tuttle to The Harborage.",
     "uiMap": 1435,
     "x": 25.98,
     "y": 31.4,
-    "minutes": 5.0
+    "minutes": 5.0,
+    "objName": "Escort Father Tuttle to The Harborage"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 93585 comments (EvilMerc, Rukene)",
@@ -18583,8 +18655,12 @@
   "source": "Wowhead review: Wowhead Forever quest 3909 comments (Thottbot, katebrown)"
  },
  "3912": {
+  "names": {
+   "2": "Videre Elixir Used at Gravestone"
+  },
   "replaces": [
-   "Videre Elixir"
+   "Videre Elixir",
+   "Videre Elixir Used at Gravestone"
   ],
   "steps": [
    {
@@ -18731,6 +18807,9 @@
   ]
  },
  "4491": {
+  "names": {
+   "1": "Escort Ringo to Spraggle Frock at Marshal's Refuge"
+  },
   "replaces": [
    "Escort Ringo to Spraggle Frock at Marshal's Refuge"
   ],
@@ -18760,6 +18839,9 @@
   "timer": 25
  },
  "4492": {
+  "names": {
+   "1": "Escort Ringo to Spraggle Frock at Marshal's Refuge"
+  },
   "replaces": [
    "Escort Ringo to Spraggle Frock at Marshal's Refuge"
   ],
@@ -19295,6 +19377,9 @@
   "turnin": "Upstairs in Mardenholde Keep, keep the disguise on"
  },
  "5944": {
+  "names": {
+   "1": "Redemption?"
+  },
   "replaces": [
    "Redemption?"
   ],
@@ -20705,7 +20790,12 @@
   "source": "Wowhead review: Wowhead Forever quest 90750 comments (Okiwari)"
  },
  "91696": {
-  "replaces": [],
+  "names": {
+   "1": "Escort the Furbolg family out of Deadwood Den"
+  },
+  "replaces": [
+   "Escort the Furbolg family out of Deadwood Den"
+  ],
   "steps": [
    {
     "text": "Escort the Matriarch out of Deadwood Den",
@@ -20713,6 +20803,7 @@
     "x": 31.5,
     "y": 58.6,
     "minutes": 8.0,
+    "objName": "Escort the Furbolg family out of Deadwood Den",
     "target": "Barkskin Matriarch",
     "friendly": true
    }
@@ -20777,21 +20868,28 @@
   "source": "Wowhead review: Wowhead Forever quest 93127 comments (Evooh) and map pins"
  },
  "93572": {
-  "replaces": [],
+  "names": {
+   "1": "Protect the draenei refugees as they pass through Kum'isha's rift"
+  },
+  "replaces": [
+   "Protect the draenei refugees as they pass through Kum'isha's rift"
+  ],
   "steps": [
    {
     "text": "Protect the draenei refugees as they pass through the rift",
     "uiMap": 1419,
     "x": 51.8,
     "y": 35.6,
-    "minutes": 1
+    "minutes": 1,
+    "objName": "Protect the draenei refugees as they pass through Kum'isha's rift"
    },
    {
     "text": "Kill the three waves: imps, hounds, infernal",
     "uiMap": 1419,
     "x": 51.8,
     "y": 35.6,
-    "minutes": 1
+    "minutes": 1,
+    "objName": "Protect the draenei refugees as they pass through Kum'isha's rift"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 93572 comments (McMowens)",
@@ -20821,7 +20919,12 @@
   }
  },
  "96302": {
-  "replaces": [],
+  "names": {
+   "1": "Warding Ritual performed"
+  },
+  "replaces": [
+   "Warding Ritual performed"
+  ],
   "steps": [
    {
     "text": "Use the incense in front of the big skeleton",
@@ -20829,7 +20932,8 @@
     "x": 70.6,
     "y": 40.7,
     "minutes": 1,
-    "useItem": 273801
+    "useItem": 273801,
+    "objName": "Warding Ritual performed"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 96302 comments (Distorted, Tyrvana, Murre95)"
