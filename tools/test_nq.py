@@ -729,6 +729,23 @@ local hot = { STEP.OBJ, 974 }; hot[15] = "Fire Plume Ridge Hot Spot"   -- Findin
 local hd = G.Plain(G.Describe(hot))
 if not hd:find("^Use Krakle's Thermometer for .-Finding the Source.-: Fire Plume Ridge Hot Spot") or hd:find("Krakle in Un'Goro", 1, true) then
 	fails[#fails+1] = "use-item text: " .. hd end
+-- The Star, the Hand and the Heart: names the monster to kill, and the click targets it and marks it with a skull
+local star, F = NoobQuest.Q[735] and 735 or 736, NoobQuest.F
+local kills = { ["Star of Xil'yeh"] = { "Grel'borg the Miser" }, ["The Legacy Heart"] = { "Mogh the Undying" },
+	["Enchanted Sea Kelp"] = { "Mirefin Oracles", "Mirefin Oracle" } }
+if star == 735 then kills["Hand of Dagun"] = { "Dagun the Ravenous" } end   -- (Horde: a hand-written step)
+for item, m in pairs(kills) do
+	local s = { STEP.OBJ, star }; s[15] = item
+	for _, p in ipairs(NoobQuest.Q[star][F.OBJ]) do if p[12] == item then s[20], s[21] = p[13], p[14] end end
+	local verb, rest = G.Parts(s)
+	if verb ~= "Kill" or not G.Plain(rest):find(m[1] .. ": " .. item, 1, true) then
+		fails[#fails+1] = "kill text: " .. G.Plain(G.Describe(s)) end
+	local who, hostile = G.Target(s)
+	UI.SetLine(1, s, rest, verb, who, hostile)
+	a = NoobQuestStepButton1.attr or {}
+	if a.type ~= "macro" or a.macrotext ~= "/cleartarget\\n/targetexact " .. (m[2] or m[1]) .. "\\n/tm !8" then
+		fails[#fails+1] = "kill click: " .. tostring(a.macrotext) end
+end
 local plain = { STEP.OBJ, 92102 }; plain[16] = nil; plain[15] = "nothing"
 if G.UseItem(plain) then fails[#fails+1] = "item on a step without one" end
 return #fails == 0 and "ok" or table.concat(fails, "; ")

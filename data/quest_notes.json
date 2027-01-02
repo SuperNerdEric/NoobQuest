@@ -9595,7 +9595,13 @@
     "useItem": 4639
    }
   ],
-  "source": "Wowhead review: Wowhead Forever quest 735 comments (Thottbot, 9750, Allakhazam)"
+  "source": "Wowhead review: Wowhead Forever quest 735 comments (Thottbot, 9750, Allakhazam)",
+  "do": {
+   "1": "Kill Grel'borg the Miser",
+   "2": "Kill Dagun the Ravenous",
+   "3": "Kill Mogh the Undying",
+   "4": "Kill Mirefin Oracles"
+  }
  },
  "762": {
   "replaces": [],
@@ -18704,7 +18710,7 @@
   ],
   "steps": [
    {
-    "text": "Use kelp on altar, kill Dagun",
+    "text": "Use kelp on altar, kill Dagun the Ravenous",
     "uiMap": 1445,
     "x": 60.0,
     "y": 10.0,
@@ -18714,7 +18720,12 @@
     "objName": "Hand of Dagun"
    }
   ],
-  "source": "Wowhead review: Wowhead Forever quest 736 comments (Thottbot, Allakhazam, 3013)"
+  "source": "Wowhead review: Wowhead Forever quest 736 comments (Thottbot, Allakhazam, 3013)",
+  "do": {
+   "1": "Kill Grel'borg the Miser",
+   "3": "Kill Mogh the Undying",
+   "4": "Kill Mirefin Oracles"
+  }
  },
  "1164": {
   "replaces": [],

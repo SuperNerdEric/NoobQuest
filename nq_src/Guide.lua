@@ -269,9 +269,18 @@ function G.Describe(s)
 		if o then text = o.text end   -- the client's own line, e.g. "Mottled Boar slain: 3/10"
 		local shared = q and G.SharedText(id, q, s[15])
 		if shared then text = shared end
-		local hint   -- [18] of the objective's point: a short where-to hint (the Wowhead review: "upstairs in the inn")
+		-- of the objective's point: [18] a short where-to hint (the Wowhead review: "upstairs in the inn"), [19] what to
+		-- do in place of "Do" ("Kill Grel'borg the Miser"), both written by hand in data/quest_notes.json
+		local hint, act
 		for _, op in ipairs(q and q[F.OBJ] or {}) do
-			if op[12] == s[15] and type(op[18]) == "string" and op[18] ~= "" then hint = op[18]; break end
+			if op[12] == s[15] and ((op[18] or "") ~= "" or (op[19] or "") ~= "") then
+				hint = (op[18] or "") ~= "" and op[18] or nil
+				act = (op[19] or "") ~= "" and op[19] or nil
+				break
+			end
+		end
+		if act then
+			return act .. (text ~= "" and (": " .. text) or "") .. " (" .. questLink(id) .. ")" .. (hint and (" - " .. hint) or "")
 		end
 		-- done with an item (the verb click uses it): say so, "Use Krakle's Thermometer for [Finding the Source]: ..."
 		local useID, useName = G.UseItem(s)
