@@ -115,6 +115,26 @@ def load_do():
     return _DO
 
 
+_DO_NAMES, _DO_MOVED = None, set()
+
+
+def do_text(qid, oi, name):
+    """The data/quest_do text of a quest's objective, None when nobody has read it yet. data/quest_do_names.json has the
+    name each objective had when it was read: after a data refresh that reorders or renames the objectives the text is
+    left out (and the build says so) instead of standing on the wrong step."""
+    global _DO_NAMES
+    if _DO_NAMES is None:
+        f = os.path.join(ROOT, 'data', 'quest_do_names.json')
+        _DO_NAMES = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    text = (load_do().get(int(qid)) or {}).get(str(oi))
+    was = (_DO_NAMES.get(str(qid)) or {}).get(str(oi))
+    if text is None or was is None or was == (name or ''): return text
+    if (qid, oi) not in _DO_MOVED:
+        _DO_MOVED.add((qid, oi))
+        print(f'  do text left out, objective changed: quest {qid} step {oi}: "{was}" is now "{name or str()}" ("{text}")')
+    return None
+
+
 def note_ids():
     """quest id -> note entry from data/quest_notes.json (ids or name+objective matches)"""
     notes = load_notes()
@@ -305,7 +325,7 @@ def quest_rows(fac):
                     assert not ou or ui[1], ('objUse item not in data/items.json', qid, ou)
                 hint = (note.get('hints') or {}).get(str(oi)) or ''
                 # [19] what to do, in place of "Do" (note 'do', else data/quest_do; written by hand: "Kill Grel'borg the Miser")
-                do = (note.get('do') or {}).get(str(oi)) or (load_do().get(int(qid)) or {}).get(str(oi)) or ''
+                do = (note.get('do') or {}).get(str(oi)) or do_text(qid, oi, o.get('name')) or ''
                 assert len(do.split()) <= 12, ('do text must stay at 12 words or fewer', qid, do)
                 if ui[0] or hint or do:
                     if len(p) < 15: p.append(0)

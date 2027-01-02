@@ -6,7 +6,10 @@ One packet per batch: for each quest with such a step, what the step shows now a
 (wowhead/quests/<id>.txt) unchanged. Nothing is suggested or pre-filled: the reader reads the page and writes the text.
 Lines over 1500 characters are split at spaces so the Read tool shows them whole.
 
-  python tools/quest_do_packets.py [--budget 300000] [--max-quests 45]   -> scratch/do/p###.txt + batches.json
+  python tools/quest_do_packets.py [--budget 300000] [--max-quests 45] [--start 100]
+      -> scratch/do/p###.txt (numbered from --start) + batches.json
+  python tools/quest_do_packets.py --names   -> data/quest_do_names.json: the objective name every text was written for
+      (new texts only; the build leaves a text out when its objective has another name after a data refresh)
 """
 import json, os, sys
 
@@ -35,7 +38,7 @@ def steps():
             for i, o in enumerate(q['objectives'], 1):
                 p = points.get(o.get('name') or '')
                 if not p or (did and o.get('inDungeon')) or not o.get('locations') or o.get('buy'): continue
-                if (o.get('name') or '').lower() in rep or p[15] or p[18]: continue
+                if (o.get('name') or '').lower() in rep or p[15] or p[18] or B.do_text(qid, i, o.get('name')) is not None: continue
                 objs.append((i, o, p))
             if objs:
                 e = out.setdefault(qid, {'q': q, 'fac': '', 'objs': objs})
@@ -70,10 +73,25 @@ def packet_entry(qid, e):
     return '\n'.join(L) + '\n\n'
 
 
+def record_names():
+    path = os.path.join(B.ROOT, 'data', 'quest_do_names.json')
+    names = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+    dbs, added = [B.load_questdb(f) for f in 'AH'], 0
+    for qid, texts in sorted(B.load_do().items()):
+        objs = next((db[str(qid)]['objectives'] for db in dbs if str(qid) in db), None) or []
+        for i in texts:
+            if int(i) > len(objs): print(f'quest {qid} step {i}: no such objective'); continue
+            e = names.setdefault(str(qid), {})
+            if i not in e: e[i] = objs[int(i) - 1].get('name') or ''; added += 1
+    with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write('{\n' + ',\n'.join(f'"{q}": {json.dumps(names[q], ensure_ascii=False)}' for q in sorted(names, key=int)) + '\n}\n')
+    print(f'{added} objective names added -> {path}')
+
+
 def main():
+    if '--names' in sys.argv: return record_names()
     budget, most = arg('--budget', 300000), arg('--max-quests', 45)
-    done = B.load_do()
-    todo = {k: v for k, v in sorted(steps().items()) if k not in done}
+    start, todo = arg('--start', 0), dict(sorted(steps().items()))
     os.makedirs(OUT, exist_ok=True)
     batches, text, ids = [], '', []
     for qid, e in todo.items():
@@ -83,7 +101,7 @@ def main():
         text += t; ids.append(qid)
     if ids: batches.append((ids, text))
     index = []
-    for n, (ids, text) in enumerate(batches):
+    for n, (ids, text) in enumerate(batches, start):
         with open(os.path.join(OUT, f'p{n:03d}.txt'), 'w', encoding='utf-8') as fh: fh.write(text)
         index.append({'batch': n, 'quests': ids, 'chars': len(text), 'lines': text.count('\n'),
                       'steps': sum(len(todo[i]['objs']) for i in ids)})
