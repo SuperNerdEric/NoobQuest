@@ -1,5 +1,5 @@
 {
- "_about": "Hand-checked NPC places for WoW Forever: QuestieDB files a few NPCs under zone 10074 (Blackrock Mountain), which has no map of its own; it maps to the Eastern Kingdoms continent map (uiMap 1415), which has no offline bounds and puts the NPC in the wrong spot in game. Each entry replaces the NPC's spawns with its Wowhead Forever map pin (zone = area id, spawns = [[x, y]] on that zone's map), read by hand from the saved pages (wowhead/quests/<id>.txt); 'why' quotes the page. tools/qdb.py applies it when it loads data/npcs.json, so every quest that deals with the NPC gets the place. Edited by hand only.",
+ "_about": "Hand-checked NPC places for WoW Forever: QuestieDB files a few NPCs under zone 10074 (Blackrock Mountain; 10073 is the same for Kalimdor, uiMap 1414), which has no map of its own; it maps to the Eastern Kingdoms continent map (uiMap 1415), which has no offline bounds and puts the NPC in the wrong spot in game. Each entry replaces the NPC's spawns with its Wowhead Forever map pin (zone = area id, spawns = [[x, y]] on that zone's map), read by hand from the saved pages (wowhead/quests/<id>.txt); 'why' quotes the page. tools/qdb.py applies it when it loads data/npcs.json, so every quest that deals with the NPC gets the place. Edited by hand only.",
  "9026": {
   "name": "Overmaster Pyron",
   "zone": 51,
@@ -11,5 +11,27 @@
   "zone": 46,
   "spawns": [[32.2, 25.6]],
   "why": "QuestieDB: zone 10074 at 48.896,63.93. Wowhead Forever quests 8960, 8961 and 8970 pin him at 'Burning Steppes [46]: start npc 16033 \"Bodley\" at 32.2,25.6'"
+ },
+ "228956": {
+  "name": "Sebastian Jurgens",
+  "zone": 440,
+  "spawns": [
+   [
+    59.2,
+    99.6
+   ]
+  ],
+  "why": "QuestieDB (2027-01-01): zone 10073, the Kalimdor continent map, at 59.155,99.64. Page 84137, comment 2026-11-24: he stands on the goblin oil rig at '/way 59.2, 99.7' on the Tanaris map, Questie's own older place"
+ },
+ "255669": {
+  "name": "Virulent Blood of Agamaggan",
+  "zone": 17,
+  "spawns": [
+   [
+    49.12,
+    93.47
+   ]
+  ],
+  "why": "QuestieDB (2027-01-01) files it under Razorfen Downs (722) though its only spawn is in the Barrens, which made 93604 a dungeon run. Page 93604, comments since the 2026-11-17 maintenance: 'The quest no longer takes you into the dungeon proper, but it is right outside the dungeon portal'; '/way 49.1 93.3'"
  }
 }

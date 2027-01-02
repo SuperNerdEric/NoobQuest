@@ -104,7 +104,11 @@
  },
  "93444": {
   "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 93444 comments (Olivinee)",
-  "replaces": [],
+  "replaces": [
+   "Ghansurok baited with Nightsaber meat",
+   "Venom-dripping Heart",
+   "Tender Nightsaber Haunch"
+  ],
   "steps": [
    {
     "text": "Kill a Nightsaber Guardian and loot its haunch.",
@@ -112,7 +116,8 @@
     "x": 70.1,
     "y": 34.3,
     "minutes": 3.0,
-    "target": "Nightsaber Guardian"
+    "target": "Nightsaber Guardian",
+    "objName": "Tender Nightsaber Haunch"
    },
    {
     "text": "Use the haunch on the Bony Remains on the ridge.",
@@ -120,7 +125,8 @@
     "x": 69.0,
     "y": 21.0,
     "minutes": 1.0,
-    "useItem": 274151
+    "useItem": 274151,
+    "objName": "Ghansurok baited with Nightsaber meat"
    },
    {
     "text": "Kill Ghansurok (elite) and loot the chimaera heart.",
@@ -128,7 +134,8 @@
     "x": 69.2,
     "y": 21.8,
     "minutes": 5.0,
-    "target": "Ghansurok"
+    "target": "Ghansurok",
+    "objName": "Venom-dripping Heart"
    }
   ]
  },
@@ -155,7 +162,9 @@
  },
  "96558": {
   "source": "Wowhead Forever comments",
-  "replaces": [],
+  "replaces": [
+   "Spirits put to rest"
+  ],
   "steps": [
    {
     "text": "Take the small path up behind the Veteran.",
@@ -170,7 +179,8 @@
     "x": 29.0,
     "y": 52.6,
     "minutes": 6.0,
-    "target": "Spectral Frostwyrm"
+    "target": "Spectral Frostwyrm",
+    "objName": "Spirits put to rest"
    },
    {
     "text": "Open the Battle Cache again to finish.",
@@ -183,7 +193,9 @@
  },
  "92959": {
   "source": "Wowhead Forever comments",
-  "replaces": [],
+  "replaces": [
+   "Seed planted in Sunderbark's remains"
+  ],
   "steps": [
    {
     "text": "Click the Corrupted Tree to summon Sunderbark.",
@@ -206,7 +218,8 @@
     "x": 63.2,
     "y": 74.1,
     "minutes": 0.5,
-    "useItem": 248975
+    "useItem": 248975,
+    "objName": "Seed planted in Sunderbark's remains"
    }
   ]
  },
@@ -255,7 +268,12 @@
  },
  "86796": {
   "source": "Wowhead Forever quest 86796 (objective 'Help Graal break out of Legashi Stronghold'); QuestieDB lists no objective. Graal is held inside the stronghold among ~280 level 53-54 Legashi satyrs and Prince Halanox (55 elite); no comments read, so the breakout time is an estimate; Wowhead review: Wowhead Forever quest 86796 comments (Polyblank2)",
-  "replaces": [],
+  "names": {
+   "1": "Help Graal break out of Legashi Stronghold"
+  },
+  "replaces": [
+   "Help Graal break out of Legashi Stronghold"
+  ],
   "steps": [
    {
     "text": "Free Graal inside Legashi Stronghold and fight your way out.",
@@ -263,7 +281,7 @@
     "x": 66.6,
     "y": 14.6,
     "minutes": 6.0,
-    "objName": "break out of Legashi",
+    "objName": "Help Graal break out of Legashi Stronghold",
     "target": "Graal",
     "friendly": true
    }
@@ -286,7 +304,12 @@
  },
  "92872": {
   "source": "Wowhead Forever quest 92872 comments, pasted by the user 2026-12-02: stand on the ledge behind Stromgarde Keep (17.6,71.9; also 19.8,71.3 and 16.0,64.3) and use the pouch; falling into the water fails it; Wowhead review: Wowhead Forever quest 92872 comments (Thyeda, Mesmus9)",
-  "replaces": [],
+  "names": {
+   "1": "Pouch of Tomb Dust thrown into the sea behind Stromgarde"
+  },
+  "replaces": [
+   "Pouch of Tomb Dust thrown into the sea behind Stromgarde"
+  ],
   "steps": [
    {
     "text": "Use the Pouch of Tomb Dust from the cliff behind Stromgarde.",
@@ -294,14 +317,18 @@
     "x": 17.6,
     "y": 71.9,
     "minutes": 1.0,
-    "useItem": 278543
+    "useItem": 278543,
+    "objName": "Pouch of Tomb Dust thrown into the sea behind Stromgarde"
    }
   ]
  },
  "98059": {
   "source": "Wowhead Forever quest 98059 comments, pasted by the user 2026-12-02: Hillsbrad town hall inside the stone walls west of the quest giver (not Southshore); use the request from the bags on the fence/lectern in front of Magistrate Burnside, left of the Hillsbrad Proclamation (29.7,41.7); he need not be alive; not in shapeshift form; some placed it on the table in the middle of the room instead; Wowhead review: Wowhead Forever quest 98059 comments (Malinq, wolframwow, Jaziero, KodaTheWild)",
+  "names": {
+   "1": "Sealed Company Request delivered to Hillsbrad council"
+  },
   "replaces": [
-   "Sealed Company Request delivered"
+   "Sealed Company Request delivered to Hillsbrad council"
   ],
   "steps": [
    {
@@ -317,8 +344,11 @@
  },
  "98071": {
   "source": "Wowhead Forever quest 98071 comments, pasted by the user 2026-12-02: inside Dun Garok go left, round the back and down to the bottom floor; use the case from the bags by the fireplace (table and chairs); the hops lie between the two staircases down to it (Homebrew Hops object spawns 71.8,81.7 / 72.0,80.4 / 72.6,79.8 / 72.9,80.3). Fireplace spot is estimated from the hops spawns; Wowhead review: Wowhead Forever quest 98071 comments (Jemina, Versailes, gozwow, Motorcharge)",
+  "names": {
+   "2": "Fallrook Varietal delivered to Dun Garok"
+  },
   "replaces": [
-   "Fallrook Varietal delivered",
+   "Fallrook Varietal delivered to Dun Garok",
    "Sack of Homebrew Hops"
   ],
   "steps": [
@@ -358,7 +388,12 @@
  },
  "95316": {
   "source": "Wowhead Forever comments",
-  "replaces": [],
+  "replaces": [
+   "Vessel Workstation disrupted",
+   "Disease Workstation disrupted",
+   "Alchemy Workstation disrupted",
+   "Slime Workstation disrupted"
+  ],
   "steps": [
    {
     "text": "Throw a pinecone at the Vessel Workstation.",
@@ -366,7 +401,8 @@
     "x": 49.6,
     "y": 69.7,
     "minutes": 1.0,
-    "useItem": 273323
+    "useItem": 273323,
+    "objName": "Vessel Workstation disrupted"
    },
    {
     "text": "Throw a pinecone at the Disease Workstation.",
@@ -374,7 +410,8 @@
     "x": 46.4,
     "y": 67.7,
     "minutes": 1.0,
-    "useItem": 273323
+    "useItem": 273323,
+    "objName": "Disease Workstation disrupted"
    },
    {
     "text": "Throw a pinecone at the Alchemy Workstation.",
@@ -382,7 +419,8 @@
     "x": 44.4,
     "y": 68.5,
     "minutes": 1.0,
-    "useItem": 273323
+    "useItem": 273323,
+    "objName": "Alchemy Workstation disrupted"
    },
    {
     "text": "Throw a pinecone at the Slime Workstation.",
@@ -390,7 +428,8 @@
     "x": 42.8,
     "y": 72.0,
     "minutes": 1.0,
-    "useItem": 273323
+    "useItem": 273323,
+    "objName": "Slime Workstation disrupted"
    }
   ]
  },
@@ -447,7 +486,10 @@
  },
  "95108": {
   "source": "Wowhead Forever comments",
-  "replaces": [],
+  "replaces": [
+   "Deadwood Death Mystic",
+   "Deadwood Cauldron"
+  ],
   "steps": [
    {
     "text": "Kill 2 Deadwood Death Mystics in Deadwood Den.",
@@ -455,7 +497,8 @@
     "x": 26.5,
     "y": 59.5,
     "minutes": 3.0,
-    "target": "Deadwood Death Mystic"
+    "target": "Deadwood Death Mystic",
+    "objName": "Deadwood Death Mystic"
    },
    {
     "text": "Destroy 2 Deadwood Cauldrons inside Deadwood Den.",
@@ -468,7 +511,13 @@
  },
  "96085": {
   "source": "Wowhead Forever comments",
-  "replaces": [],
+  "names": {
+   "2": "Contaminant eliminated"
+  },
+  "replaces": [
+   "Contaminant eliminated",
+   "Krek the Noxious"
+  ],
   "steps": [
    {
     "text": "Kill Krek the Noxious (elite turtle) below the waterfall.",
@@ -476,7 +525,8 @@
     "x": 59.4,
     "y": 29.4,
     "minutes": 4.0,
-    "target": "Krek the Noxious"
+    "target": "Krek the Noxious",
+    "objName": "Contaminant eliminated"
    }
   ]
  },
@@ -495,7 +545,9 @@
  },
  "86812": {
   "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 86812 comments (Emsarrev, IonuTzz)",
-  "replaces": [],
+  "replaces": [
+   "Satyrweed Tincture tested"
+  ],
   "steps": [
    {
     "text": "Weaken poisoned Coursers/Skystormers to 35%, then use the Tincture.",
@@ -504,7 +556,8 @@
     "y": 20.0,
     "minutes": 6.0,
     "target": "Mosshoof Courser;Thunderhead Skystormer",
-    "useItem": 235509
+    "useItem": 235509,
+    "objName": "Satyrweed Tincture tested"
    }
   ]
  },
@@ -586,20 +639,25 @@
  },
  "96303": {
   "source": "Wowhead Forever comments",
-  "replaces": [],
+  "replaces": [
+   "Wisp released"
+  ],
   "steps": [
    {
     "text": "Use the Enchanted Branch on 5 wisps flying above Nordrassil.",
     "uiMap": 2482,
     "x": 69.0,
     "y": 49.8,
-    "minutes": 4.0
+    "minutes": 4.0,
+    "objName": "Wisp released"
    }
   ]
  },
  "95642": {
   "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 95642 comments (cipriani2k, Novigbi, Crakjack)",
-  "replaces": [],
+  "replaces": [
+   "Crystal Catalyst filled"
+  ],
   "steps": [
    {
     "text": "Enter the cave under Sunnyglade",
@@ -615,7 +673,8 @@
     "y": 51.5,
     "minutes": 8.0,
     "target": "Twilight Ritualist;Empowered Brute",
-    "useItem": 269990
+    "useItem": 269990,
+    "objName": "Crystal Catalyst filled"
    },
    {
     "text": "Use the Catalyst on Twilight Ritual Circles",
@@ -623,7 +682,8 @@
     "x": 45.2,
     "y": 51.5,
     "minutes": 1.0,
-    "useItem": 269990
+    "useItem": 269990,
+    "objName": "Crystal Catalyst filled"
    }
   ]
  },
@@ -691,14 +751,17 @@
  },
  "93828": {
   "source": "Wowhead Forever comments",
-  "replaces": [],
+  "replaces": [
+   "Dried Hanging Herbs"
+  ],
   "steps": [
    {
     "text": "Loot 10 dark red Dried Hanging Herbs inside the cave.",
     "uiMap": 2482,
     "x": 20.5,
     "y": 78.8,
-    "minutes": 4.0
+    "minutes": 4.0,
+    "objName": "Dried Hanging Herbs"
    }
   ]
  },
@@ -774,7 +837,10 @@
  },
  "94829": {
   "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 94829 comments (Bairead, capangel, GibbleFenwick, Zenawi)",
-  "replaces": [],
+  "replaces": [
+   "Farmers' Mementos",
+   "Mementos buried"
+  ],
   "steps": [
    {
     "text": "Kill Twilight Raiders for 5 Farmers' Mementos.",
@@ -783,7 +849,8 @@
     "y": 46.2,
     "minutes": 5.0,
     "target": "Twilight Raider",
-    "haveItem": 266148
+    "haveItem": 266148,
+    "objName": "Farmers' Mementos"
    },
    {
     "text": "Use mementos on Loose Soil in the west graveyard.",
@@ -791,13 +858,16 @@
     "x": 48.4,
     "y": 43.8,
     "minutes": 2.0,
-    "useItem": 266148
+    "useItem": 266148,
+    "objName": "Mementos buried"
    }
   ]
  },
  "94843": {
   "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 94843 comments (LapisVR, deffar); item from packet",
-  "replaces": [],
+  "replaces": [
+   "Sapling planted"
+  ],
   "steps": [
    {
     "text": "Plant 5 saplings on Loamy Soil mounds up the hill.",
@@ -805,20 +875,24 @@
     "x": 38.0,
     "y": 63.0,
     "minutes": 4.0,
-    "useItem": 266161
+    "useItem": 266161,
+    "objName": "Sapling planted"
    }
   ]
  },
  "96550": {
   "source": "Wowhead Forever comments",
-  "replaces": [],
+  "replaces": [
+   "War Veteran's story told"
+  ],
   "steps": [
    {
     "text": "Use the Embroidered Scabbard here, then talk to the Veteran.",
     "uiMap": 2482,
     "x": 8.8,
     "y": 46.5,
-    "minutes": 2.0
+    "minutes": 2.0,
+    "objName": "War Veteran's story told"
    }
   ]
  },
@@ -854,7 +928,12 @@
  },
  "96979": {
   "source": "Wowhead Forever comments",
-  "replaces": [],
+  "names": {
+   "1": "Galvinquam's Drinking Gourd refilled"
+  },
+  "replaces": [
+   "Galvinquam's Drinking Gourd refilled"
+  ],
   "steps": [
    {
     "text": "Take the path up; use the gourd at the bridge stones.",
@@ -862,7 +941,8 @@
     "x": 41.5,
     "y": 45.3,
     "minutes": 1.0,
-    "useItem": 275991
+    "useItem": 275991,
+    "objName": "Galvinquam's Drinking Gourd refilled"
    }
   ],
   "objUse": {
@@ -1183,7 +1263,9 @@
  },
  "92169": {
   "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 92169 comments (visconwow, Lewymate)",
-  "replaces": [],
+  "replaces": [
+   "Blackthorne Adept"
+  ],
   "steps": [
    {
     "text": "Weaken Blackthorne Pact, use the Staff, then kill 10.",
@@ -1660,7 +1742,9 @@
  },
  "94888": {
   "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 94888 comments (capangel, hiderplo)",
-  "replaces": [],
+  "replaces": [
+   "Twilight Key"
+  ],
   "steps": [
    {
     "text": "Kill Twilight Champions for cage keys.",
@@ -1669,7 +1753,8 @@
     "y": 42.0,
     "minutes": 4.0,
     "target": "Twilight Champion",
-    "haveItem": 265821
+    "haveItem": 265821,
+    "objName": "Twilight Key"
    },
    {
     "text": "Free scouts from the cage here; it refills every 60s.",
@@ -2177,14 +2262,17 @@
  },
  "95615": {
   "source": "Wowhead Forever comments",
-  "replaces": [],
+  "replaces": [
+   "Candles replaced"
+  ],
   "steps": [
    {
     "text": "Click 3 Memorial Candles outside the chapel onto graves.",
     "uiMap": 2548,
     "x": 61.65,
     "y": 83.45,
-    "minutes": 2.0
+    "minutes": 2.0,
+    "objName": "Candles replaced"
    }
   ]
  },
@@ -4188,14 +4276,20 @@
  },
  "96449": {
   "source": "Wowhead Forever comments",
-  "replaces": [],
+  "names": {
+   "1": "Ride the Old Dinghy"
+  },
+  "replaces": [
+   "Ride the Old Dinghy"
+  ],
   "steps": [
    {
     "text": "Click the Old Dinghy just south of the docks.",
     "uiMap": 1437,
     "x": 9.7,
     "y": 62.3,
-    "minutes": 1.0
+    "minutes": 1.0,
+    "objName": "Ride the Old Dinghy"
    },
    {
     "text": "Kill the elite; search the Slain Scarlet Crusader.",
@@ -5782,7 +5876,9 @@
   "source": "Wowhead review: Wowhead Forever quest 81790 comments (WillowJane, ragef1st, wutru)"
  },
  "81885": {
-  "replaces": [],
+  "replaces": [
+   "Complete the Ritual"
+  ],
   "steps": [
    {
     "text": "Talk to Gregory to start the ritual",
@@ -5791,7 +5887,8 @@
     "y": 52.0,
     "minutes": 2.0,
     "target": "Gregory",
-    "friendly": true
+    "friendly": true,
+    "objName": "Complete the Ritual"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 81885 page text (quest text only)"
@@ -6050,8 +6147,12 @@
   "source": "Wowhead review: Wowhead Forever quest 95125 comments (Visceron)"
  },
  "96204": {
+  "names": {
+   "2": "Escort Lumina Windsinger to safety"
+  },
   "replaces": [
-   "Lumina Windsinger"
+   "Lumina Windsinger",
+   "Escort Lumina Windsinger to safety"
   ],
   "steps": [
    {
@@ -6061,7 +6162,7 @@
     "y": 23.3,
     "minutes": 5.0,
     "target": "Lumina Windsinger",
-    "objName": "Lumina Windsinger",
+    "objName": "Escort Lumina Windsinger to safety",
     "friendly": true
    }
   ],
@@ -6075,8 +6176,12 @@
   "turnin": "Click the Broken Warhammer"
  },
  "96476": {
+  "names": {
+   "2": "Follow Aeonas's trail in Felwood"
+  },
   "replaces": [
-   "Follow Aeonas's trail in Felwood"
+   "Follow Aeonas's trail in Felwood",
+   "Look for signs of Aeonas at the Emerald Sanctuary"
   ],
   "steps": [
    {
@@ -6086,7 +6191,8 @@
     "y": 81.7,
     "minutes": 1.0,
     "target": "Silver Hand Charger",
-    "friendly": true
+    "friendly": true,
+    "objName": "Look for signs of Aeonas at the Emerald Sanctuary"
    },
    {
     "text": "Climb the rope up to Aeonas",
@@ -7101,7 +7207,11 @@
   }
  },
  "81924": {
-  "replaces": [],
+  "replaces": [
+   "Guardian of Feralas",
+   "Guardian of the Hinterlands",
+   "Guardian of Azshara"
+  ],
   "steps": [
    {
     "text": "Read the Feralas shrine text",
@@ -7132,7 +7242,8 @@
     "x": 58.5,
     "y": 52.1,
     "minutes": 1,
-    "target": "Treant Avatar"
+    "target": "Treant Avatar",
+    "objName": "Guardian of Feralas"
    },
    {
     "text": "Read shrine, cast Tranquility then Hurricane at once",
@@ -7147,7 +7258,8 @@
     "x": 66.0,
     "y": 53.0,
     "minutes": 1,
-    "target": "Moonkin Avatar"
+    "target": "Moonkin Avatar",
+    "objName": "Guardian of the Hinterlands"
    },
    {
     "text": "Read shrine; melee Child of Apa'ro for Sacred Stag Heart",
@@ -7165,7 +7277,8 @@
     "y": 48.8,
     "minutes": 1,
     "target": "Hippogryph Avatar",
-    "useItem": 221326
+    "useItem": 221326,
+    "objName": "Guardian of Azshara"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 81924 comments (MrHexo, TheGoldenMan, Kerristrasz)"
@@ -9384,7 +9497,9 @@
   "source": "Wowhead review: Wowhead Forever quest 8729 comments (description, Maws pin)"
  },
  "86813": {
-  "replaces": [],
+  "replaces": [
+   "Panacea administered"
+  ],
   "steps": [
    {
     "text": "Give Bramblesnap's Panacea to Furze at the camp.",
@@ -9394,7 +9509,8 @@
     "minutes": 1,
     "target": "Furze",
     "friendly": true,
-    "useItem": 235510
+    "useItem": 235510,
+    "objName": "Panacea administered"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 86813 comments (nerfux)"
@@ -10169,6 +10285,9 @@
   "escort": true
  },
  "944": {
+  "names": {
+   "1": "Enter the Master's Glaive"
+  },
   "replaces": [
    "Enter the Master's Glaive"
   ],
@@ -13451,7 +13570,10 @@
   "source": "Wowhead review: Wowhead Forever quest 92015 comments (Murfdawgg)"
  },
  "92328": {
-  "replaces": [],
+  "replaces": [
+   "Battery cables connected",
+   "Left and right gears adjusted"
+  ],
   "steps": [
    {
     "text": "Pull lever, turn both gears, click both batteries",
@@ -13509,7 +13631,9 @@
   "accept": "Click the Bookshelf"
  },
  "93547": {
-  "replaces": [],
+  "replaces": [
+   "Ashen Soil"
+  ],
   "steps": [
    {
     "text": "Plant a thorn seed in the ashen soil",
@@ -13572,7 +13696,11 @@
   "source": "Wowhead review: Wowhead Forever quest 93615 comments (Cryptichead, grigorigo)"
  },
  "93747": {
-  "replaces": [],
+  "replaces": [
+   "Ruined Ballista reclaimed",
+   "Ruined Flying Machine reclaimed",
+   "Ruined Catapult reclaimed"
+  ],
   "steps": [
    {
     "text": "Plant seeds at the Ruined Ballista",
@@ -13580,7 +13708,8 @@
     "x": 66.3,
     "y": 79.0,
     "minutes": 1.0,
-    "useItem": 269944
+    "useItem": 269944,
+    "objName": "Ruined Ballista reclaimed"
    },
    {
     "text": "Plant seeds at the Ruined Flying Machine",
@@ -13588,7 +13717,8 @@
     "x": 66.2,
     "y": 83.3,
     "minutes": 1.0,
-    "useItem": 269944
+    "useItem": 269944,
+    "objName": "Ruined Flying Machine reclaimed"
    },
    {
     "text": "Plant seeds at the Ruined Catapult",
@@ -13596,13 +13726,16 @@
     "x": 62.8,
     "y": 82.8,
     "minutes": 1.0,
-    "useItem": 269944
+    "useItem": 269944,
+    "objName": "Ruined Catapult reclaimed"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 93747 comments (hbivnm, Metalkai)"
  },
  "95273": {
-  "replaces": [],
+  "replaces": [
+   "Secrets of the depths discovered"
+  ],
   "steps": [
    {
     "text": "Use tonic by the skull, kill the water elemental",
@@ -13611,13 +13744,19 @@
     "y": 61.6,
     "minutes": 3.0,
     "target": "Murkborn Elemental",
-    "useItem": 274373
+    "useItem": 274373,
+    "objName": "Secrets of the depths discovered"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 95273 comments (locketto, Freetek)"
  },
  "95611": {
-  "replaces": [],
+  "names": {
+   "1": "Remains buried"
+  },
+  "replaces": [
+   "Remains buried"
+  ],
   "steps": [
    {
     "text": "Bury the bundle at the standing stones",
@@ -13625,7 +13764,8 @@
     "x": 66.6,
     "y": 84.1,
     "minutes": 1.0,
-    "useItem": 269998
+    "useItem": 269998,
+    "objName": "Remains buried"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 95611 comments (Moundsniffer, hbivnm)"
@@ -13709,7 +13849,12 @@
   "escort": true
  },
  "97010": {
-  "replaces": [],
+  "names": {
+   "1": "Explosive Runeshards detonated"
+  },
+  "replaces": [
+   "Explosive Runeshards detonated"
+  ],
   "steps": [
    {
     "text": "Climb to the tower top; throw Runeshard at the ground",
@@ -13717,7 +13862,8 @@
     "x": 53.0,
     "y": 33.0,
     "minutes": 1,
-    "useItem": 276145
+    "useItem": 276145,
+    "objName": "Explosive Runeshards detonated"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 97010 comments (Spooh, Dingacik, zaonpt, dilldiablo)"
@@ -14411,7 +14557,9 @@
   "turnin": "Hurley is on the wagon's back"
  },
  "94861": {
-  "replaces": [],
+  "replaces": [
+   "Go with Hurley to save Curly."
+  ],
   "steps": [
    {
     "text": "Follow Hurley to Curly.",
@@ -14427,7 +14575,8 @@
     "x": 46.1,
     "y": 71.0,
     "minutes": 2.0,
-    "target": "Hungry Crocolisk"
+    "target": "Hungry Crocolisk",
+    "objName": "Go with Hurley to save Curly."
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 94861 comments (Murre95, CottonAndy)",
@@ -14468,20 +14617,29 @@
   }
  },
  "94927": {
-  "replaces": [],
+  "names": {
+   "1": "Help Dunston break out of Bolder'ok"
+  },
+  "replaces": [
+   "Help Dunston break out of Bolder'ok"
+  ],
   "steps": [
    {
     "text": "Escort Dunston out of Bolder'ok.",
     "uiMap": 2548,
     "x": 67.0,
     "y": 31.0,
-    "minutes": 10.0
+    "minutes": 10.0,
+    "objName": "Help Dunston break out of Bolder'ok"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 94927 comments (best4bond, xoqt, Murre95)",
   "escort": true
  },
  "94963": {
+  "names": {
+   "1": "Help Fuzzle escape Sunnyglade."
+  },
   "replaces": [
    "Help Fuzzle escape Sunnyglade."
   ],
@@ -14499,7 +14657,12 @@
   "escort": true
  },
  "94992": {
-  "replaces": [],
+  "names": {
+   "1": "Escort the lost horse to Wheeler's Grange"
+  },
+  "replaces": [
+   "Escort the lost horse to Wheeler's Grange"
+  ],
   "steps": [
    {
     "text": "Escort the lost horse to Wheeler's Grange",
@@ -14507,7 +14670,8 @@
     "x": 54.8,
     "y": 73.0,
     "minutes": 1,
-    "friendly": true
+    "friendly": true,
+    "objName": "Escort the lost horse to Wheeler's Grange"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 94992 comments (vikingskeebu)",
@@ -14943,6 +15107,9 @@
   "source": "Wowhead review: Wowhead Forever quest 3181 comments (Ormriss, 3013, Thottbot, Allakhazam, xoxojessika)"
  },
  "3367": {
+  "names": {
+   "1": "Dorius Escort"
+  },
   "replaces": [
    "Dorius Escort"
   ],
@@ -16445,6 +16612,9 @@
   "source": "Wowhead review: Wowhead Forever quest 6182 comments (BADIMO)"
  },
  "6403": {
+  "names": {
+   "1": "Reginald's March"
+  },
   "replaces": [
    "Reginald's March"
   ],
@@ -16689,14 +16859,20 @@
   }
  },
  "93585": {
-  "replaces": [],
+  "names": {
+   "1": "Escort Father Tuttle to The Harborage"
+  },
+  "replaces": [
+   "Escort Father Tuttle to The Harborage"
+  ],
   "steps": [
    {
     "text": "Escort Father Tuttle to The Harborage.",
     "uiMap": 1435,
     "x": 25.98,
     "y": 31.4,
-    "minutes": 5.0
+    "minutes": 5.0,
+    "objName": "Escort Father Tuttle to The Harborage"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 93585 comments (EvilMerc, Rukene)",
@@ -18479,8 +18655,12 @@
   "source": "Wowhead review: Wowhead Forever quest 3909 comments (Thottbot, katebrown)"
  },
  "3912": {
+  "names": {
+   "2": "Videre Elixir Used at Gravestone"
+  },
   "replaces": [
-   "Videre Elixir"
+   "Videre Elixir",
+   "Videre Elixir Used at Gravestone"
   ],
   "steps": [
    {
@@ -18627,6 +18807,9 @@
   ]
  },
  "4491": {
+  "names": {
+   "1": "Escort Ringo to Spraggle Frock at Marshal's Refuge"
+  },
   "replaces": [
    "Escort Ringo to Spraggle Frock at Marshal's Refuge"
   ],
@@ -18656,6 +18839,9 @@
   "timer": 25
  },
  "4492": {
+  "names": {
+   "1": "Escort Ringo to Spraggle Frock at Marshal's Refuge"
+  },
   "replaces": [
    "Escort Ringo to Spraggle Frock at Marshal's Refuge"
   ],
@@ -19191,6 +19377,9 @@
   "turnin": "Upstairs in Mardenholde Keep, keep the disguise on"
  },
  "5944": {
+  "names": {
+   "1": "Redemption?"
+  },
   "replaces": [
    "Redemption?"
   ],
@@ -20583,7 +20772,9 @@
   "source": "Wowhead review: Wowhead Forever quest 86747 page text (Severed Legashi Horn x5)"
  },
  "90750": {
-  "replaces": [],
+  "replaces": [
+   "Speak with the worker"
+  ],
   "steps": [
    {
     "text": "Talk to the peasant carrying wood",
@@ -20592,13 +20783,19 @@
     "y": 51.0,
     "minutes": 1.0,
     "target": "Peasant",
-    "friendly": true
+    "friendly": true,
+    "objName": "Speak with the worker"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 90750 comments (Okiwari)"
  },
  "91696": {
-  "replaces": [],
+  "names": {
+   "1": "Escort the Furbolg family out of Deadwood Den"
+  },
+  "replaces": [
+   "Escort the Furbolg family out of Deadwood Den"
+  ],
   "steps": [
    {
     "text": "Escort the Matriarch out of Deadwood Den",
@@ -20606,6 +20803,7 @@
     "x": 31.5,
     "y": 58.6,
     "minutes": 8.0,
+    "objName": "Escort the Furbolg family out of Deadwood Den",
     "target": "Barkskin Matriarch",
     "friendly": true
    }
@@ -20636,48 +20834,62 @@
   }
  },
  "93127": {
-  "replaces": [],
+  "replaces": [
+   "Western Sentinel Stone",
+   "Northern Sentinel Stone",
+   "Southern Sentinel Stone"
+  ],
   "steps": [
    {
     "text": "Empower the Western Sentinel Stone",
     "uiMap": 2482,
     "x": 68.5,
     "y": 27.4,
-    "minutes": 1
+    "minutes": 1,
+    "objName": "Western Sentinel Stone"
    },
    {
     "text": "Empower the Northern Sentinel Stone",
     "uiMap": 2482,
     "x": 83.0,
     "y": 26.6,
-    "minutes": 1
+    "minutes": 1,
+    "objName": "Northern Sentinel Stone"
    },
    {
     "text": "Empower the Southern Sentinel Stone",
     "uiMap": 2482,
     "x": 84.8,
     "y": 36.3,
-    "minutes": 1
+    "minutes": 1,
+    "objName": "Southern Sentinel Stone"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 93127 comments (Evooh) and map pins"
  },
  "93572": {
-  "replaces": [],
+  "names": {
+   "1": "Protect the draenei refugees as they pass through Kum'isha's rift"
+  },
+  "replaces": [
+   "Protect the draenei refugees as they pass through Kum'isha's rift"
+  ],
   "steps": [
    {
     "text": "Protect the draenei refugees as they pass through the rift",
     "uiMap": 1419,
     "x": 51.8,
     "y": 35.6,
-    "minutes": 1
+    "minutes": 1,
+    "objName": "Protect the draenei refugees as they pass through Kum'isha's rift"
    },
    {
     "text": "Kill the three waves: imps, hounds, infernal",
     "uiMap": 1419,
     "x": 51.8,
     "y": 35.6,
-    "minutes": 1
+    "minutes": 1,
+    "objName": "Protect the draenei refugees as they pass through Kum'isha's rift"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 93572 comments (McMowens)",
@@ -20707,7 +20919,12 @@
   }
  },
  "96302": {
-  "replaces": [],
+  "names": {
+   "1": "Warding Ritual performed"
+  },
+  "replaces": [
+   "Warding Ritual performed"
+  ],
   "steps": [
    {
     "text": "Use the incense in front of the big skeleton",
@@ -20715,7 +20932,8 @@
     "x": 70.6,
     "y": 40.7,
     "minutes": 1,
-    "useItem": 273801
+    "useItem": 273801,
+    "objName": "Warding Ritual performed"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 96302 comments (Distorted, Tyrvana, Murre95)"
@@ -20738,21 +20956,26 @@
   "source": "Wowhead review: Wowhead Forever quest 96561 map pins and quest text"
  },
  "96959": {
-  "replaces": [],
+  "replaces": [
+   "South Bonfire",
+   "Southeast Bonfire"
+  ],
   "steps": [
    {
     "text": "Light the South Bonfire",
     "uiMap": 2482,
     "x": 49.1,
     "y": 35.8,
-    "minutes": 1
+    "minutes": 1,
+    "objName": "South Bonfire"
    },
    {
     "text": "Light the Southeast Bonfire",
     "uiMap": 2482,
     "x": 54.8,
     "y": 39.8,
-    "minutes": 1
+    "minutes": 1,
+    "objName": "Southeast Bonfire"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 96959 comments (andreas0912) and map pins"
@@ -21374,6 +21597,18 @@
   "replaces": [],
   "steps": [],
   "turnin": "hand over your Coif of Elements and Vest of Elements"
+ },
+ "95925": {
+  "source": "Wowhead Forever quest 95925: use the provided cartographer's kit at each landmark",
+  "replaces": [],
+  "steps": [],
+  "objUse": {
+   "1": 271770,
+   "2": 271770,
+   "3": 271770,
+   "4": 271770,
+   "5": 271770
+  }
  },
  "4022": {
   "source": "Wowhead Forever quest 4022 page",

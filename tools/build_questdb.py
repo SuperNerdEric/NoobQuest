@@ -1041,7 +1041,7 @@ def build(fac):
         f = factions(q.get('requiredRaces'))
         if (fac == 'H' and 'Horde' not in f) or (fac == 'A' and 'Alliance' not in f): continue
         hx = qdb.QXP.get(qid)
-        if hx is None: NO_XP[qid] = q.get('name')
+        if hx is None and (q.get('startedBy') or q.get('finishedBy')): NO_XP[qid] = q.get('name')   # (a stub without giver and ender is never planned)
         hx = hx or {}
         lvl = hx.get('level') or q.get('questLevel')   # the page's level (hand-read), else QuestieDB's
         if 'questLevel' in (QUEST_FIXES.get(qid) or {}): lvl = QUEST_FIXES[qid]['questLevel']   # hand-checked level
@@ -1195,7 +1195,7 @@ def build(fac):
         out[qid] = {
             'id': int(qid), 'name': q.get('name'), 'questLevel': lvl, 'requiredLevel': q.get('requiredLevel'),
             'requiredMaxLevel': q.get('requiredMaxLevel'), 'factions': f,
-            'races': bits(q.get('requiredRaces'), RACES) if q.get('requiredRaces') and len(f) < 2 or (q.get('requiredRaces') and bin(q.get('requiredRaces')).count('1') < 5) else [],
+            'races': bits(q.get('requiredRaces'), RACES) if q.get('requiredRaces') and (len(f) < 2 or q['requiredRaces'] & 0xFF != 0xFF) else [],
             'classes': bits(q.get('requiredClasses'), CLASSES),
             'reputation': {'min': q.get('requiredMinRep'), 'max': q.get('requiredMaxRep')} if q.get('requiredMinRep') or q.get('requiredMaxRep') else None,
             'repReward': q.get('reputationReward') or [],   # [[faction, amount]] gained on turn-in
@@ -1353,7 +1353,11 @@ if __name__ == '__main__':
     if UNREAD_YIELDS:
         print(f'{len(UNREAD_YIELDS)} dropped items still wait for their hand reading (data/drop_yields.json "unread"); '
               f'their kills are the old estimate (one item per drop, 35% without a rate)')
-    left_y = sorted(set(YIELDS) - USED_YIELDS, key=int)
+    # items of quests Questie hides (raids of a later content phase) keep their reading for when they open
+    later = {str(i) for k in RUNTIME['hidden'] for q in [qdb.Q.get(k) or {}]
+             for o in [q.get('objectives') or []] for g in [o.get('3') if isinstance(o, dict) else o[2] if len(o) > 2 else None]
+             for i in [x[0] for x in (g.values() if isinstance(g, dict) else g or []) if x] + list(q.get('requiredSourceItems') or [])}
+    left_y = sorted(set(YIELDS) - USED_YIELDS - later, key=int)
     if left_y:
         sys.exit(f'{len(left_y)} items in data/drop_yields.json are no built quest\'s drop: {", ".join(left_y[:20])}. '
                  f'Remove them by hand. Nothing was written.')

@@ -1,0 +1,136 @@
+{
+ "_about": "Hand-checked corrections to single QuestieDB NPCs and objects for WoW Forever, applied by tools/qdb.py when it loads the data. npcs: friendly = the sides an NPC is friendly to (A, H, AH), where Questie's player traces lost it (without it a Forever NPC counts as a hostile monster). objects: spawns = {zone area id: [[x, y], ...]}, replacing Questie's. NPC places are in data/npc_place_fixes.json. Edited by hand only; each entry says why.",
+ "npcs": {
+  "244512": {
+   "name": "Ortak Lomgok",
+   "friendly": "H",
+   "why": "Questie's own value until the 2026-12 refresh blanked it"
+  },
+  "254357": {
+   "name": "Khan Jehn",
+   "friendly": "AH",
+   "why": "Turn-in of 93196 and resurrected in it ('Khan Jehn resurrected (1)'), not fought"
+  },
+  "255009": {
+   "name": "Veteran of the Third War",
+   "friendly": "AH",
+   "why": "Giver of 92100, 'Side: Both'"
+  },
+  "259096": {
+   "name": "Cenarion Warden",
+   "friendly": "AH",
+   "why": "Level 62 guards of Moonglade; without it 12 elites-by-level guard the quests there"
+  },
+  "260405": {
+   "name": "Wharfmaster Steamfizzle",
+   "friendly": "AH",
+   "why": "Gives and takes quests of both sides (95296, 95383)"
+  },
+  "265788": {
+   "name": "Kal'tinzan",
+   "friendly": "H",
+   "why": "Horde quest giver (91794, 95769)"
+  },
+  "265896": {
+   "name": "Elderly War Kodo",
+   "friendly": "H",
+   "why": "Stands in the Horde's Elderwild camp, beside its quest givers"
+  },
+  "266508": {
+   "name": "Sergeant Danneth",
+   "friendly": "A",
+   "why": "Alliance quest giver (96798, 96811)"
+  },
+  "266878": {
+   "name": "Valiant Watcher",
+   "friendly": "AH",
+   "why": "Level 63 elite guards of the Wardens' camp in Winterspring, on the same spots as the friendly Wardens (266880), around givers 266861 and 268606"
+  },
+  "267121": {
+   "name": "Yashiro",
+   "friendly": "AH",
+   "why": "Quest giver for both sides (96959, 96983)"
+  },
+  "268048": {
+   "name": "Darkspear Emissary",
+   "friendly": "H",
+   "why": "Questie's own value until the 2026-12 refresh blanked it"
+  },
+  "274944": {
+   "name": "Zeth Darkleaf",
+   "friendly": "AH",
+   "why": "Questie's own value until the 2026-12 refresh blanked it"
+  },
+  "274965": {
+   "name": "Elderwild Alliance Defender",
+   "friendly": "A",
+   "why": "An Alliance guard by name and place"
+  }
+ },
+ "objects": {
+  "656669": {
+   "name": "Southeast Bonfire",
+   "spawns": {
+    "616": [
+     [
+      54.8,
+      39.8
+     ]
+    ]
+   },
+   "why": "QuestieDB: 54.9,10.11. Page 96959 pins it at 54.8,39.8; comment 2026-12-01: 'Bonfire 2: /way 54.8 40'"
+  },
+  "456814": {
+   "name": "Vertically Composited Patch Hampler",
+   "spawns": {
+    "46": [
+     [
+      52.3,
+      25.04
+     ],
+     [
+      53.13,
+      26.92
+     ],
+     [
+      53.16,
+      26.38
+     ],
+     [
+      53.47,
+      26.16
+     ]
+    ]
+   },
+   "why": "A stray player-trace point in Mount Hyjal (60.09,61.42) left out: every pin of 84211 is in Burning Steppes"
+  },
+  "650234": {
+   "name": "Loose Cog",
+   "spawns": {
+    "616": [
+     [
+      58.28,
+      84.19
+     ],
+     [
+      66.2,
+      78.97
+     ],
+     [
+      66.17,
+      83.28
+     ],
+     [
+      66.18,
+      85.41
+     ],
+     [
+      75.26,
+      77.39
+     ]
+    ]
+   },
+   "why": "A stray point at 19.4,62.7 left out: 94479 plays in the Tainted Foothills in the south-east"
+  }
+ }
+}
