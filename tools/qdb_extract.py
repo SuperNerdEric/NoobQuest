@@ -121,6 +121,8 @@ def extract(meta, prefix, fields):
         if s is None:
             continue
         row = cbor(b64(s))
+        if isinstance(row, list):   # a row with only its first fields set is packed as an array
+            row = {i: v for i, v in enumerate(row, 1) if v is not None}
         rec = {}
         p = row.get('p', 0) if isinstance(row, dict) else 0
         for idx, name in enumerate(fields, 1):

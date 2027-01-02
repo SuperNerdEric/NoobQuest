@@ -2630,7 +2630,7 @@ end
 -- Dalaran Sewer Key (97287 / 92459), never both versions (Tier 0.5 below: per class); every step planned (a stop of its own, or done in a run: A Shred of Hope), nothing else
 NQ.char.mustChains[5944] = nil
 local horde = NQ.Q[5511] and true or false
-for _, t in ipairs({ { "Skeleton Key", horde and 5511 or 5505, 8 }, { "Drakefire Amulet", horde and 6602 or 6502, horde and 14 or 16 }, { "Seal of Ascension", 4743, 2 }, { "Shadowforge Key", 3802, 2 },
+for _, t in ipairs({ { "Skeleton Key", horde and 5511 or 5505, 8 }, { "Drakefire Amulet", horde and 6602 or 6502, horde and 15 or 16 }, { "Seal of Ascension", 4743, 2 }, { "Shadowforge Key", 3802, 2 },
 	{ "Scepter of Celebras", 7046, 2 }, { "Dalaran Sewer Key", horde and 97287 or 92459, horde and 6 or 3 },
 	{ "Cozy Sleeping Bag", 79976, 6 } }) do
 	local name, key, size = t[1], t[2], t[3]

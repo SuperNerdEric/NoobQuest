@@ -339,14 +339,6 @@
 "maxLevel": 19,
 "elite": true,
 "levelAssumed": false
-},
-{
-"id": 253370,
-"name": "[DNT] Kill Credit: Place Explosives",
-"minLevel": 18,
-"maxLevel": 18,
-"elite": false,
-"levelAssumed": true
 }
 ]
 },
@@ -1106,70 +1098,6 @@
 "levelAssumed": false
 },
 {
-"id": 203218,
-"name": "Giant Whirlpool",
-"minLevel": 26,
-"maxLevel": 26,
-"elite": false,
-"levelAssumed": true
-},
-{
-"id": 205724,
-"name": "Blackfathom Tendril",
-"minLevel": 27,
-"maxLevel": 27,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 207397,
-"name": "Corrupted Windfury Totem",
-"minLevel": 27,
-"maxLevel": 27,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 207457,
-"name": "Corrupted Lightning Shield Totem",
-"minLevel": 27,
-"maxLevel": 27,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 207576,
-"name": "Corrupted Molten Fury Totem",
-"minLevel": 27,
-"maxLevel": 27,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 209758,
-"name": "Invading Nightmare",
-"minLevel": 26,
-"maxLevel": 26,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 209815,
-"name": "Phantasmal Priestess",
-"minLevel": 25,
-"maxLevel": 25,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 212462,
-"name": "Phantasmal Softshell",
-"minLevel": 25,
-"maxLevel": 25,
-"elite": false,
-"levelAssumed": false
-},
-{
 "id": 235325,
 "name": "Fathom Dweller",
 "minLevel": 26,
@@ -1576,134 +1504,6 @@
 "name": "Tink Sprocketwhistle",
 "minLevel": 24,
 "maxLevel": 24,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 217308,
-"name": "Irradiated Goo",
-"minLevel": 41,
-"maxLevel": 41,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 217582,
-"name": "Caverndeep Ambusher",
-"minLevel": 41,
-"maxLevel": 41,
-"elite": true,
-"levelAssumed": false
-},
-{
-"id": 217689,
-"name": "Ziri \"The Wrench\" Littlesprocket",
-"minLevel": 40,
-"maxLevel": 40,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 217969,
-"name": "Blastmaster Emi Shortfuse",
-"minLevel": 42,
-"maxLevel": 42,
-"elite": true,
-"levelAssumed": false
-},
-{
-"id": 218344,
-"name": "Explosive Egg",
-"minLevel": 42,
-"maxLevel": 42,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 218349,
-"name": "Walking Bomb",
-"minLevel": 30,
-"maxLevel": 30,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 218969,
-"name": "STX-96/FR",
-"minLevel": 32,
-"maxLevel": 32,
-"elite": true,
-"levelAssumed": true
-},
-{
-"id": 218970,
-"name": "STX-97/IC",
-"minLevel": 9999,
-"maxLevel": 9999,
-"elite": true,
-"levelAssumed": false
-},
-{
-"id": 218971,
-"name": "STX-97/IC",
-"minLevel": 32,
-"maxLevel": 32,
-"elite": true,
-"levelAssumed": true
-},
-{
-"id": 218972,
-"name": "STX-98/PO",
-"minLevel": 9999,
-"maxLevel": 9999,
-"elite": true,
-"levelAssumed": false
-},
-{
-"id": 218973,
-"name": "STX-98/PO",
-"minLevel": 32,
-"maxLevel": 32,
-"elite": true,
-"levelAssumed": true
-},
-{
-"id": 218974,
-"name": "STX-99/XD",
-"minLevel": 9999,
-"maxLevel": 9999,
-"elite": true,
-"levelAssumed": false
-},
-{
-"id": 218975,
-"name": "STX-99/XD",
-"minLevel": 32,
-"maxLevel": 32,
-"elite": true,
-"levelAssumed": true
-},
-{
-"id": 219110,
-"name": "Incendiary Bomb",
-"minLevel": 41,
-"maxLevel": 41,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 219111,
-"name": "Frost Bomb",
-"minLevel": 41,
-"maxLevel": 41,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 219112,
-"name": "Radioactive Bomb",
-"minLevel": 41,
-"maxLevel": 41,
 "elite": false,
 "levelAssumed": false
 }
@@ -2398,30 +2198,6 @@
 "maxLevel": 30,
 "elite": false,
 "levelAssumed": false
-},
-{
-"id": 217996,
-"name": "Aeonas",
-"minLevel": 40,
-"maxLevel": 40,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 233315,
-"name": "Beldruk Doombrow",
-"minLevel": 38,
-"maxLevel": 38,
-"elite": false,
-"levelAssumed": true
-},
-{
-"id": 242867,
-"name": "The Will of the Ashbringer",
-"minLevel": 9999,
-"maxLevel": 9999,
-"elite": true,
-"levelAssumed": false
 }
 ]
 },
@@ -2615,10 +2391,10 @@
 "levelAssumed": false
 },
 {
-"id": 222522,
-"name": "Spirit of Agamaggan",
-"minLevel": 61,
-"maxLevel": 61,
+"id": 255669,
+"name": "Virulent Blood of Agamaggan",
+"minLevel": 42,
+"maxLevel": 42,
 "elite": true,
 "levelAssumed": false
 }
@@ -3842,126 +3618,6 @@
 "maxLevel": 1,
 "elite": true,
 "levelAssumed": false
-},
-{
-"id": 218624,
-"name": "Atal'alarion",
-"minLevel": 9999,
-"maxLevel": 9999,
-"elite": true,
-"levelAssumed": false
-},
-{
-"id": 222088,
-"name": "Nightmare Whelpling",
-"minLevel": 51,
-"maxLevel": 51,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 222089,
-"name": "Nightmare Scalebane",
-"minLevel": 51,
-"maxLevel": 51,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 222192,
-"name": "Nightmare Vine",
-"minLevel": 52,
-"maxLevel": 52,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 222542,
-"name": "Atal'ai Drum",
-"minLevel": 50,
-"maxLevel": 50,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 222543,
-"name": "Atal'ai Slab",
-"minLevel": 50,
-"maxLevel": 50,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 222544,
-"name": "Atal'ai Mask",
-"minLevel": 50,
-"maxLevel": 50,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 222545,
-"name": "Atal'ai Candle",
-"minLevel": 50,
-"maxLevel": 50,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 222566,
-"name": "Animated Flame",
-"minLevel": 51,
-"maxLevel": 51,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 224244,
-"name": "Slime Maggot",
-"minLevel": 50,
-"maxLevel": 50,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 224245,
-"name": "Oozeling",
-"minLevel": 50,
-"maxLevel": 50,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 224256,
-"name": "Nightmare Whelp",
-"minLevel": 50,
-"maxLevel": 50,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 224257,
-"name": "Atal'ai Slave",
-"minLevel": 50,
-"maxLevel": 50,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 224262,
-"name": "Unliving Atal'ai",
-"minLevel": 51,
-"maxLevel": 51,
-"elite": true,
-"levelAssumed": false
-},
-{
-"id": 224263,
-"name": "Atal'ai Witch Doctor",
-"minLevel": 51,
-"maxLevel": 51,
-"elite": true,
-"levelAssumed": false
 }
 ]
 },
@@ -4678,6 +4334,14 @@
 "maxLevel": 1,
 "elite": false,
 "levelAssumed": false
+},
+{
+"id": 278644,
+"name": "Warbringer Construct",
+"minLevel": 56,
+"maxLevel": 56,
+"elite": true,
+"levelAssumed": true
 }
 ]
 },
@@ -5402,22 +5066,6 @@
 {
 "id": 16048,
 "name": "Lord Valthalak Trigger",
-"minLevel": 60,
-"maxLevel": 60,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 230775,
-"name": "Rage Talon Quartermaster",
-"minLevel": 60,
-"maxLevel": 60,
-"elite": true,
-"levelAssumed": false
-},
-{
-"id": 231050,
-"name": "Syndicate Infiltrator",
 "minLevel": 60,
 "maxLevel": 60,
 "elite": false,
@@ -6634,38 +6282,6 @@
 "levelAssumed": false
 },
 {
-"id": 227511,
-"name": "Pedestal",
-"minLevel": 60,
-"maxLevel": 60,
-"elite": false,
-"levelAssumed": false
-},
-{
-"id": 243056,
-"name": "Knight Farris",
-"minLevel": 9999,
-"maxLevel": 9999,
-"elite": true,
-"levelAssumed": false
-},
-{
-"id": 243057,
-"name": "Knight Stearn",
-"minLevel": 9999,
-"maxLevel": 9999,
-"elite": true,
-"levelAssumed": false
-},
-{
-"id": 243250,
-"name": "Knight-Captain Caldoran",
-"minLevel": 9999,
-"maxLevel": 9999,
-"elite": true,
-"levelAssumed": false
-},
-{
 "id": 243252,
 "name": "Leonid Barthalomew",
 "minLevel": 60,
@@ -6688,6 +6304,14 @@
 "maxLevel": 1,
 "elite": false,
 "levelAssumed": false
+},
+{
+"id": 244766,
+"name": "Balnazzar",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
 }
 ]
 },
@@ -7163,6 +6787,46 @@
 "levelAssumed": true
 },
 {
+"id": 263396,
+"name": "Dark Iron Looter",
+"minLevel": 16,
+"maxLevel": 16,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 263397,
+"name": "Dark Iron Engineer",
+"minLevel": 16,
+"maxLevel": 16,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 263438,
+"name": "Dark Iron Summoner",
+"minLevel": 16,
+"maxLevel": 16,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 263466,
+"name": "Lesser Stone Golem",
+"minLevel": 16,
+"maxLevel": 16,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 263470,
+"name": "Bloodhound Runt",
+"minLevel": 16,
+"maxLevel": 16,
+"elite": false,
+"levelAssumed": true
+},
+{
 "id": 265002,
 "name": "Ghostly Attendant",
 "minLevel": 16,
@@ -7210,6 +6874,22 @@
 "levelAssumed": true
 },
 {
+"id": 250484,
+"name": "Spider",
+"minLevel": 18,
+"maxLevel": 18,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 250488,
+"name": "Tarantula",
+"minLevel": 18,
+"maxLevel": 18,
+"elite": true,
+"levelAssumed": true
+},
+{
 "id": 250618,
 "name": "Skeleton",
 "minLevel": 18,
@@ -7220,6 +6900,14 @@
 {
 "id": 250619,
 "name": "Broodwidow",
+"minLevel": 18,
+"maxLevel": 18,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 250620,
+"name": "Shrieking Banshee",
 "minLevel": 18,
 "maxLevel": 18,
 "elite": true,
@@ -7250,6 +6938,14 @@
 "levelAssumed": true
 },
 {
+"id": 250625,
+"name": "Broodling",
+"minLevel": 18,
+"maxLevel": 18,
+"elite": false,
+"levelAssumed": true
+},
+{
 "id": 250626,
 "name": "Skeletal Soldier",
 "minLevel": 18,
@@ -7260,6 +6956,14 @@
 {
 "id": 250627,
 "name": "Ghoul",
+"minLevel": 18,
+"maxLevel": 18,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 250629,
+"name": "Stone Watcher",
 "minLevel": 18,
 "maxLevel": 18,
 "elite": true,
@@ -7279,6 +6983,38 @@
 "minLevel": 18,
 "maxLevel": 18,
 "elite": true,
+"levelAssumed": true
+},
+{
+"id": 250650,
+"name": "Wailing Banshee",
+"minLevel": 18,
+"maxLevel": 18,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 250651,
+"name": "Vengeful Citizen",
+"minLevel": 18,
+"maxLevel": 18,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 250652,
+"name": "Spiteful Phantom",
+"minLevel": 18,
+"maxLevel": 18,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 250654,
+"name": "Ghostly Citizen",
+"minLevel": 18,
+"maxLevel": 18,
+"elite": false,
 "levelAssumed": true
 },
 {
@@ -7314,6 +7050,14 @@
 "levelAssumed": true
 },
 {
+"id": 250735,
+"name": "Venom Lurker",
+"minLevel": 18,
+"maxLevel": 18,
+"elite": true,
+"levelAssumed": true
+},
+{
 "id": 255109,
 "name": "Flesh Golem",
 "minLevel": 18,
@@ -7340,6 +7084,14 @@
 {
 "id": 256035,
 "name": "Viktor the Vile",
+"minLevel": 18,
+"maxLevel": 18,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 256040,
+"name": "Deep Widow",
 "minLevel": 18,
 "maxLevel": 18,
 "elite": true,
@@ -7385,6 +7137,14 @@
 ],
 "mobs": [
 {
+"id": 260322,
+"name": "Saltspine",
+"minLevel": 26,
+"maxLevel": 26,
+"elite": true,
+"levelAssumed": true
+},
+{
 "id": 260325,
 "name": "Shadetooth",
 "minLevel": 26,
@@ -7398,6 +7158,38 @@
 "minLevel": 26,
 "maxLevel": 26,
 "elite": true,
+"levelAssumed": true
+},
+{
+"id": 260796,
+"name": "Marsh Crocolisk",
+"minLevel": 26,
+"maxLevel": 26,
+"elite": false,
+"levelAssumed": false
+},
+{
+"id": 260797,
+"name": "Elder Crocolisk",
+"minLevel": 27,
+"maxLevel": 27,
+"elite": true,
+"levelAssumed": false
+},
+{
+"id": 260798,
+"name": "Young Crocolisk",
+"minLevel": 26,
+"maxLevel": 26,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 260799,
+"name": "Young Riptooth",
+"minLevel": 26,
+"maxLevel": 26,
+"elite": false,
 "levelAssumed": true
 },
 {
@@ -7425,8 +7217,72 @@
 "levelAssumed": true
 },
 {
+"id": 260804,
+"name": "Highland Lurker",
+"minLevel": 28,
+"maxLevel": 29,
+"elite": true,
+"levelAssumed": false
+},
+{
+"id": 260808,
+"name": "Highland Horror",
+"minLevel": 28,
+"maxLevel": 28,
+"elite": true,
+"levelAssumed": false
+},
+{
+"id": 260810,
+"name": "Highland Snapper",
+"minLevel": 26,
+"maxLevel": 26,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262465,
+"name": "Daewyn Songblade",
+"minLevel": 26,
+"maxLevel": 26,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262681,
+"name": "Ardin Grassman",
+"minLevel": 26,
+"maxLevel": 26,
+"elite": true,
+"levelAssumed": true
+},
+{
 "id": 271732,
 "name": "Thicket Stalker",
+"minLevel": 26,
+"maxLevel": 26,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 271749,
+"name": "Oil Slime",
+"minLevel": 26,
+"maxLevel": 26,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 271750,
+"name": "Tar Ooze",
+"minLevel": 26,
+"maxLevel": 26,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 274715,
+"name": "Marsh Skulker",
 "minLevel": 26,
 "maxLevel": 26,
 "elite": true,
@@ -7488,6 +7344,38 @@
 ],
 "mobs": [
 {
+"id": 245999,
+"name": "Arcane Anomaly",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 246003,
+"name": "Fel Ancient",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 246008,
+"name": "Mana Devourer",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 246016,
+"name": "Arcanic Enigma",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
 "id": 246017,
 "name": "Unstable Sentinel",
 "minLevel": 30,
@@ -7504,8 +7392,176 @@
 "levelAssumed": true
 },
 {
+"id": 246600,
+"name": "Mana Echo",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 246602,
+"name": "Mana Fiend",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 246664,
+"name": "Fragmented Sentry",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 246683,
+"name": "Mana Phantom",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 246805,
+"name": "Kirin Tor Wizard",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 246888,
+"name": "Arcane Elemental",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 246890,
+"name": "Arcane Manaling",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 246990,
+"name": "Phantasm",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 246992,
+"name": "Arcane Echo",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 246993,
+"name": "Mana Stalker",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 247001,
+"name": "Saturated Remnant",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 247003,
+"name": "Seeking Remnant",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 247016,
+"name": "Suffused Treant",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 247032,
+"name": "Lyn the Ignored",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
 "id": 247126,
 "name": "Atrexis the Grave Knight",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255065,
+"name": "Risen Terror",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255066,
+"name": "Fallen Mage",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255068,
+"name": "Mindless Horror",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255069,
+"name": "Fallen Warrior",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255070,
+"name": "Skeletal Warder",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255071,
+"name": "Sewer Fiend",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 255072,
+"name": "Dark Caster",
 "minLevel": 30,
 "maxLevel": 30,
 "elite": true,
@@ -7518,6 +7574,14 @@
 "maxLevel": 30,
 "elite": false,
 "levelAssumed": true
+},
+{
+"id": 269134,
+"name": "Kirin Tor Necromancer",
+"minLevel": 30,
+"maxLevel": 30,
+"elite": true,
+"levelAssumed": true
 }
 ]
 },
@@ -7526,7 +7590,8 @@
 "name": "The Shaper's Terrace",
 "ids": [
 3001,
-16985
+16985,
+16667
 ],
 "levels": [
 58,
@@ -7553,11 +7618,459 @@
 ],
 "mobs": [
 {
-"id": 0,
-"name": "(assumed)",
+"id": 253201,
+"name": "Titanosaur",
 "minLevel": 59,
 "maxLevel": 59,
 "elite": true,
+"levelAssumed": true
+},
+{
+"id": 253214,
+"name": "Ravasaur Hunter",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 253215,
+"name": "Ravasaur Matriarch",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 253218,
+"name": "Izha'Rel",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 261749,
+"name": "Devilsaur",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261750,
+"name": "Tyranosaur",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261752,
+"name": "Devilsaur",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261770,
+"name": "Azurepetal Trapper",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261771,
+"name": "Diemetradon",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261773,
+"name": "Tar Lurker",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261774,
+"name": "Azurepetal Flayer",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261779,
+"name": "Tar Walker",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261780,
+"name": "Quickpetal Lasher",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261781,
+"name": "Tar Crawler",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261782,
+"name": "Tar Hunter",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261783,
+"name": "Thunderstomp Stegodon",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261784,
+"name": "Spiked Stegodon",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261785,
+"name": "Plated Stegodon",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261786,
+"name": "Ironhide Ravasaur",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261809,
+"name": "Nanaya",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261811,
+"name": "Tor'Rel",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 261812,
+"name": "Thunderhoof",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261813,
+"name": "Venomridge",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261898,
+"name": "Ravasaur Juvenile",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 261934,
+"name": "Ravasaur Stalker",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261968,
+"name": "Azurepetal Sporecaller",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261974,
+"name": "Cinder",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 261993,
+"name": "King Op",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262081,
+"name": "Bolt",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262114,
+"name": "Ravasaur Trapper",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262115,
+"name": "Ravasaur Assassin",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262117,
+"name": "Stegodon Young",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262127,
+"name": "Direhorn Matriarch",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262164,
+"name": "Emerald Flayer",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262166,
+"name": "Emerald Overgrowth",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262167,
+"name": "Emerald Seedling",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 262168,
+"name": "Emerald Harvester",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262188,
+"name": "Emberleaf Flayer",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262190,
+"name": "Emberleaf Germinator",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262191,
+"name": "Emberleaf Scorcher",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262197,
+"name": "Quickpetal Flayer",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262297,
+"name": "Snowtalon",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262299,
+"name": "Eastgrotto Gorilla",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262300,
+"name": "Eastgrotto Dweller",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262301,
+"name": "Eastgrotto Silverback",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262682,
+"name": "Creeping Sludge",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262684,
+"name": "Seeping Slime",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262685,
+"name": "Ravasaur Trapper",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262687,
+"name": "Ravasaur Assassin",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262689,
+"name": "Ravasaur Juvenile",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 262696,
+"name": "Ravasaur Juvenile",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 262697,
+"name": "Ravasaur Trapper",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 272317,
+"name": "Stone Guardian",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 272318,
+"name": "Living Blaze",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 272319,
+"name": "Scorching Elemental",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 272561,
+"name": "Vitrix",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 279811,
+"name": "Young Diemetradon",
+"minLevel": 59,
+"maxLevel": 59,
+"elite": false,
 "levelAssumed": true
 }
 ]
@@ -7593,8 +8106,216 @@
 ],
 "mobs": [
 {
-"id": 0,
-"name": "(assumed)",
+"id": 250187,
+"name": "Bladetooth Frenzy",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258792,
+"name": "Risen Sentry",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258797,
+"name": "Champion of the Deep",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258799,
+"name": "Brinescale Explorer",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258804,
+"name": "Brinescale Sorceress",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258818,
+"name": "Chasm Crawler",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258849,
+"name": "Saltscale Muckdweller",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 258897,
+"name": "Makrura Snapper",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258905,
+"name": "Zul'Alai",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258924,
+"name": "Var'Taka",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 259979,
+"name": "Saltseer Murderer",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 259981,
+"name": "Saltseer Cultist",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 259987,
+"name": "Saltseer Manhunter",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 260042,
+"name": "Captain Dreadrise",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 260202,
+"name": "Deathless Marrow",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 260243,
+"name": "Min'loth the Serpent",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 260353,
+"name": "Saltseer Coroner",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 260468,
+"name": "\"Pyromancer\" Braxton",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 263196,
+"name": "Profane Necromancer",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 263742,
+"name": "Zin'aka",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 263886,
+"name": "Primeval Elemental",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 263899,
+"name": "Undying Offering",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 264172,
+"name": "Umbra",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 264177,
+"name": "Gill",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 268300,
+"name": "Mindless Gorger",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 268321,
+"name": "Bound Elemental",
+"minLevel": 38,
+"maxLevel": 38,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 268462,
+"name": "Mana-Rich Frenzy",
 "minLevel": 38,
 "maxLevel": 38,
 "elite": true,
@@ -7633,8 +8354,168 @@
 ],
 "mobs": [
 {
-"id": 0,
-"name": "(assumed)",
+"id": 257885,
+"name": "Krol'dok Centurion",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 257888,
+"name": "Krol'dok Shaman",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 257900,
+"name": "Redridge Prisoner",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 258038,
+"name": "Shadowhide Bully",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258040,
+"name": "Shadowhide Curseweaver",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258042,
+"name": "Twilight Grunt",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258100,
+"name": "Twilight Warlock",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258102,
+"name": "Twilight Outrider",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258104,
+"name": "Twilight Lieutenant",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258687,
+"name": "Krol'dok Brute",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258964,
+"name": "Nar'gurk",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258966,
+"name": "Slavecrusher Grox",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258968,
+"name": "Overlord Mugg",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258972,
+"name": "Twilight Commander Zarmok",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 259256,
+"name": "Tunk",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 259281,
+"name": "War Handler Ashka",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262065,
+"name": "Riding Wolf",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 262067,
+"name": "Twilight Peon",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 262716,
+"name": "Kroog",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 264773,
+"name": "Bossman Toof",
+"minLevel": 42,
+"maxLevel": 42,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 268423,
+"name": "Zalfan Moonshadow",
 "minLevel": 42,
 "maxLevel": 42,
 "elite": true,
@@ -7673,8 +8554,160 @@
 ],
 "mobs": [
 {
-"id": 0,
-"name": "(assumed)",
+"id": 255262,
+"name": "Alcaz Chaplain",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255267,
+"name": "Slavering Hound",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255271,
+"name": "Defias Truthfinder",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255276,
+"name": "Defias Mercenary",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255309,
+"name": "Defias Bounty Hunter",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255364,
+"name": "Renegade Conjurer",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255373,
+"name": "Strashaz Enchantress",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255377,
+"name": "Alcaz Jailer",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255391,
+"name": "Overseer Wrex",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255702,
+"name": "Blazeroar",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255707,
+"name": "Zarla Ober",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255995,
+"name": "Strashaz Soldier",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255997,
+"name": "Tidemistress Ca'zass",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 256236,
+"name": "The Questioner",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 257016,
+"name": "Katerina the Cleaner",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 260386,
+"name": "Commander Folkar",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 264770,
+"name": "Mason Connery",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 264845,
+"name": "Mason Connery",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 271780,
+"name": "Defias Mercenary",
+"minLevel": 50,
+"maxLevel": 50,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 271784,
+"name": "Alcaz Jailer",
 "minLevel": 50,
 "maxLevel": 50,
 "elite": true,
@@ -7713,11 +8746,251 @@
 ],
 "mobs": [
 {
-"id": 0,
-"name": "(assumed)",
+"id": 247195,
+"name": "Withermaw",
 "minLevel": 58,
 "maxLevel": 58,
 "elite": true,
+"levelAssumed": true
+},
+{
+"id": 247198,
+"name": "Bonesnout the Unbroken",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 247206,
+"name": "Impaan the Imprisoner",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 247207,
+"name": "Blackmaw Behemoth",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 247209,
+"name": "Elder Shaman Bloodmane",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 247231,
+"name": "Unbound Spirit",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 247234,
+"name": "Varrox Bleakhoof",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 247235,
+"name": "Legashi Subjugator",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 247237,
+"name": "Blackmaw Berserker",
+"minLevel": 55,
+"maxLevel": 57,
+"elite": true,
+"levelAssumed": false
+},
+{
+"id": 247248,
+"name": "Legashi Summoner",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 247249,
+"name": "Felfire Imp",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 247412,
+"name": "Mopes",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 249717,
+"name": "Flesh-Eating Lasher",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 250023,
+"name": "Blackmaw Thrall",
+"minLevel": 55,
+"maxLevel": 57,
+"elite": true,
+"levelAssumed": false
+},
+{
+"id": 250027,
+"name": "Blackmaw Headhunter",
+"minLevel": 55,
+"maxLevel": 57,
+"elite": true,
+"levelAssumed": false
+},
+{
+"id": 250034,
+"name": "Tunnelweb Matriarch",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 255347,
+"name": "Legashi Slayer",
+"minLevel": 55,
+"maxLevel": 57,
+"elite": true,
+"levelAssumed": false
+},
+{
+"id": 255394,
+"name": "Blackmaw Champion",
+"minLevel": 57,
+"maxLevel": 57,
+"elite": true,
+"levelAssumed": false
+},
+{
+"id": 258152,
+"name": "Blackmaw Spearfisher",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258264,
+"name": "Depraved Owlbeast",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258329,
+"name": "Bloated Grizzly",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258508,
+"name": "Blackmaw Shaman",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258516,
+"name": "Blackmaw Druid",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 258668,
+"name": "Legashi Ritualist",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 268834,
+"name": "Bloodstarved Frenzy",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 268864,
+"name": "Legashi Plaguebringer",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 268865,
+"name": "Festering Swarmer",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": false,
+"levelAssumed": true
+},
+{
+"id": 269104,
+"name": "Moontouched Wanderer",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 269111,
+"name": "Gortek the Apprentice",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 269151,
+"name": "Sabella No-Eyes",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": true,
+"levelAssumed": true
+},
+{
+"id": 277474,
+"name": "Blackmaw Devotee",
+"minLevel": 58,
+"maxLevel": 58,
+"elite": false,
 "levelAssumed": true
 }
 ]
