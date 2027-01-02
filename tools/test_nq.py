@@ -921,6 +921,22 @@ st.pos = { 0, -11505, -652, 1434, 45, 8 }   -- at the cave mouth
 if not G.Satisfied(step(1)) then fails[#fails+1] = "cave step not done on arrival" end
 st.pos = { 0, -11492, -944, 1434, 49.6, 7.6 }   -- at the strongbox: using the key is the turn-in, not arriving
 if G.Satisfied(step(2)) then fails[#fails+1] = "item step done by standing there" end
+-- our data lacks its objectives but the client counts them (From Seed to Sprout: "Sapling planted: 5/5"): complete in
+-- the log is real then. The item a quest hands over to carry ("1/1" from the accept on) says nothing
+local function planned()
+	local n = 0
+	for _, s in ipairs(R.QuestStops(id, NQ.Q[id], true, true, st.pos)) do if s[1] == "obj" then n = n + 1 end end
+	return n
+end
+local savedProg = st.progress
+st.pos = { 0, -11000, -900, 1434, 50, 50 }
+NQ.char.noteDone[id .. ":1"] = nil
+st.progress = { [id] = { { text = "Small Brass Key: 1/1", low = "small brass key: 1/1", have = 1, need = 1, finished = true, type = "item" } } }
+if G.Satisfied(step(2)) or planned() ~= 2 then fails[#fails+1] = "carried item read as the sub-steps done" end
+st.progress = { [id] = { { text = "Sapling planted: 5/5", low = "sapling planted: 5/5", have = 5, need = 5, finished = true, type = "object" } } }
+if not G.Satisfied(step(2)) then fails[#fails+1] = "sub-step kept after the client counted it complete" end
+if planned() ~= 0 then fails[#fails+1] = "planner kept sub-steps the client counted complete" end
+st.progress = savedProg
 st.completed[id] = true
 if not G.Satisfied(step(2)) then fails[#fails+1] = "item step not done after the turn-in" end
 NQ.Q[id], NQ.Notes[id], st.log[id], st.logDone[id], st.completed[id], st.pos = nil, nil, nil, nil, nil, savedPos

@@ -91,7 +91,7 @@ function NQ.RefreshLog(acceptedID)
 					local text = safe(o.text)
 					if type(text) == "string" then
 						list[#list + 1] = { text = text, low = text:lower(), have = safe(o.numFulfilled) or 0,
-							need = safe(o.numRequired) or 0, finished = safe(o.finished) and true or false }
+							need = safe(o.numRequired) or 0, finished = safe(o.finished) and true or false, type = safe(o.type) }
 					end
 				end
 				progress[id] = list

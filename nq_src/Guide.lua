@@ -129,7 +129,7 @@ function G.PinnedLines()
 	local out, st, pos = {}, NQ.state, NQ.state.pos
 	for id in pairs(st.log or {}) do
 		local note = NQ.Notes[id]
-		if note and (not st.logDone[id] or NQ.Router.NoObjectives(id)) and not st.completed[id] then
+		if note and (not st.logDone[id] or NQ.Router.DoneOnAccept(id)) and not st.completed[id] then
 			for k, ns in ipairs(note.steps) do
 				local p = type(ns[16]) == "table" and ns[16]
 				local shown = p and not NQ.Router.NoteStepDone(id, k, ns)
@@ -328,7 +328,7 @@ local function satisfied(s)
 		-- not in the log: abandoned, except a quest picked up only once its objectives are done (its sub-steps say)
 		if not st.log[id] and not NQ.Router.AcceptLast(id) then return true end
 		-- complete in the log: done, except a sub-step of a quest with no objectives (complete on accept: The Hidden Key)
-		if st.logDone[id] and not (s[16] and NQ.Router.NoObjectives(id)) then return true end
+		if st.logDone[id] and not (s[16] and NQ.Router.DoneOnAccept(id)) then return true end
 		if type(s[17]) == "table" then return NQ.Rep(s[17][1]) >= s[17][2] end   -- reputation reached
 		local note = s[16] and NQ.Notes[id] and NQ.Notes[id].steps[s[16]]
 		if note then
