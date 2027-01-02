@@ -731,9 +731,7 @@ if not hd:find("^Use Krakle's Thermometer for .-Finding the Source.-: Fire Plume
 	fails[#fails+1] = "use-item text: " .. hd end
 -- The Star, the Hand and the Heart: names the monster to kill, and the click targets it and marks it with a skull
 local star, F = NoobQuest.Q[735] and 735 or 736, NoobQuest.F
-local kills = { ["Star of Xil'yeh"] = { "Grel'borg the Miser" }, ["The Legacy Heart"] = { "Mogh the Undying" },
-	["Enchanted Sea Kelp"] = { "Mirefin Oracles", "Mirefin Oracle" } }
-if star == 735 then kills["Hand of Dagun"] = { "Dagun the Ravenous" } end   -- (Horde: a hand-written step)
+local kills = { ["Star of Xil'yeh"] = { "Grel'borg the Miser" }, ["The Legacy Heart"] = { "Mogh the Undying" } }
 for item, m in pairs(kills) do
 	local s = { STEP.OBJ, star }; s[15] = item
 	for _, p in ipairs(NoobQuest.Q[star][F.OBJ]) do if p[12] == item then s[20], s[21] = p[13], p[14] end end
@@ -743,8 +741,19 @@ for item, m in pairs(kills) do
 	local who, hostile = G.Target(s)
 	UI.SetLine(1, s, rest, verb, who, hostile)
 	a = NoobQuestStepButton1.attr or {}
-	if a.type ~= "macro" or a.macrotext ~= "/cleartarget\\n/targetexact " .. (m[2] or m[1]) .. "\\n/tm !8" then
+	if a.type ~= "macro" or a.macrotext ~= "/cleartarget\\n/targetexact " .. m[1] .. "\\n/tm !8" then
 		fails[#fails+1] = "kill click: " .. tostring(a.macrotext) end
+end
+for k, ns in ipairs(NoobQuest.Notes[star].steps) do   -- its kelp / Dagun steps: the click targets those monsters too
+	if ns[11] ~= "" and ns[13] == 0 then
+		local s = { STEP.OBJ, star }; s[16], s[20], s[21] = k, ns[11], ns[12]
+		local verb, rest = G.Parts(s)
+		local who, hostile = G.Target(s)
+		UI.SetLine(1, s, rest, verb, who, hostile)
+		a = NoobQuestStepButton1.attr or {}
+		if verb ~= "Kill" or a.macrotext ~= "/cleartarget\\n/targetexact " .. ns[11] .. "\\n/tm !8" then
+			fails[#fails+1] = "note kill click: " .. tostring(verb) .. " " .. tostring(a.macrotext) end
+	end
 end
 local plain = { STEP.OBJ, 92102 }; plain[16] = nil; plain[15] = "nothing"
 if G.UseItem(plain) then fails[#fails+1] = "item on a step without one" end
@@ -962,6 +971,44 @@ return #fails == 0 and "ok" or table.concat(fails, "; ")
 ''')
 print('objective-less sub-steps:', _noobj)
 if not _noobj.startswith('ok'): sys.exit(1)
+
+# The Star, the Hand and the Heart (735 / 736): the kelp that summons Dagun is no client objective, so the bags tell it is
+# found; used up on the altar it stays found, and the Hand of Dagun clears every step of the summoning
+_kelp = L.execute('''
+local NQ, STEP = NoobQuest, NoobQuest.STEP
+local G, R, st = NQ.Guide, NQ.Router, NQ.state
+local fails, id = {}, NQ.Q[735] and 735 or 736
+local n = #NQ.Notes[id].steps
+local sLog, sDone, sProg, sComp, sCount = st.log[id], st.logDone[id], st.progress, st.completed[id], NQ.ItemCount
+local kelp = 0
+NQ.ItemCount = function(i) return i == 4639 and kelp or 0 end
+st.log[id], st.logDone[id], st.completed[id] = true, nil, nil
+for k = 1, n do NQ.char.noteDone[id .. ":" .. k] = nil end
+local function line(name, have) return { text = have .. "/1 " .. name, low = (have .. "/1 " .. name):lower(), have = have, need = 1, finished = have == 1, type = "item" } end
+local function bags(k, star, hand, heart)
+	kelp = k
+	st.progress = { [id] = { line("Star of Xil'yeh", star), line("Hand of Dagun", hand), line("The Legacy Heart", heart) } }
+end
+local function check(what, due, stops)   -- due: the hand-written steps still due, stops: objective stops planned
+	local got, planned = 0, 0
+	for k = 1, n do
+		local s = { STEP.OBJ, id }; s[15], s[16] = NQ.Notes[id].steps[k][10], k
+		if not G.Satisfied(s) then got = got + 1 end
+	end
+	for _, s in ipairs(R.QuestStops(id, NQ.Q[id], true, false, st.pos)) do if s[1] == "obj" then planned = planned + 1 end end
+	if got ~= due or planned ~= stops then fails[#fails+1] = what .. ": " .. got .. " due, " .. planned .. " planned" end
+end
+bags(0, 0, 0, 0); check("nothing yet", n, n + 2)
+bags(0, 0, 0, 1); check("Heart first", n, n + 1)
+bags(1, 0, 0, 1); check("kelp found", n - 1, n)
+bags(0, 0, 0, 1); check("kelp used", n - 1, n)
+bags(0, 0, 1, 1); check("Hand looted", 0, 1)
+for k = 1, n do NQ.char.noteDone[id .. ":" .. k] = nil end
+st.log[id], st.logDone[id], st.progress, st.completed[id], NQ.ItemCount = sLog, sDone, sProg, sComp, sCount
+return #fails == 0 and "ok" or table.concat(fails, "; ")
+''')
+print('kelp steps:', _kelp)
+if _kelp != 'ok': sys.exit(1)
 
 # objectives the data names alike ("Cannon Ammunition" three times: See Ya, Scallywags! 95165) carry the client's own
 # lines (tools/build_nq.py load_questdb), so each step ticks off by itself

@@ -9584,23 +9584,45 @@
   "source": "Wowhead review: Wowhead Forever quest 732 comments (nerji, VictorVolts, PlasticLemonss)"
  },
  "735": {
-  "replaces": [],
+  "replaces": [
+   "Enchanted Sea Kelp",
+   "Hand of Dagun"
+  ],
   "steps": [
+   {
+    "text": "Kill Mirefin Oracles for the Enchanted Sea Kelp",
+    "uiMap": 1445,
+    "x": 58.8,
+    "y": 9.8,
+    "minutes": 10,
+    "target": "Mirefin Oracle",
+    "haveItem": 4639,
+    "useItem": 0
+   },
    {
     "text": "Use Enchanted Sea Kelp on the altar to summon Dagun",
     "uiMap": 1445,
     "x": 59.0,
     "y": 10.0,
     "minutes": 1,
-    "useItem": 4639
+    "useItem": 4639,
+    "objName": "Hand of Dagun"
+   },
+   {
+    "text": "Kill Dagun the Ravenous for the Hand of Dagun",
+    "uiMap": 1445,
+    "x": 59.7,
+    "y": 10.1,
+    "minutes": 3,
+    "target": "Dagun the Ravenous",
+    "useItem": 0,
+    "objName": "Hand of Dagun"
    }
   ],
   "source": "Wowhead review: Wowhead Forever quest 735 comments (Thottbot, 9750, Allakhazam)",
   "do": {
    "1": "Kill Grel'borg the Miser",
-   "2": "Kill Dagun the Ravenous",
-   "3": "Kill Mogh the Undying",
-   "4": "Kill Mirefin Oracles"
+   "3": "Kill Mogh the Undying"
   }
  },
  "762": {
@@ -18706,9 +18728,20 @@
  },
  "736": {
   "replaces": [
+   "Enchanted Sea Kelp",
    "Hand of Dagun"
   ],
   "steps": [
+   {
+    "text": "Kill Mirefin Oracles for the Enchanted Sea Kelp",
+    "uiMap": 1445,
+    "x": 58.8,
+    "y": 9.8,
+    "minutes": 10,
+    "target": "Mirefin Oracle",
+    "haveItem": 4639,
+    "useItem": 0
+   },
    {
     "text": "Use kelp on altar, kill Dagun the Ravenous",
     "uiMap": 1445,
@@ -18723,8 +18756,7 @@
   "source": "Wowhead review: Wowhead Forever quest 736 comments (Thottbot, Allakhazam, 3013)",
   "do": {
    "1": "Kill Grel'borg the Miser",
-   "3": "Kill Mogh the Undying",
-   "4": "Kill Mirefin Oracles"
+   "3": "Kill Mogh the Undying"
   }
  },
  "1164": {
