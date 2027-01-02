@@ -1013,5 +1013,47 @@
   "why": "Requires winning Darkspear Islands battleground while holding three bases",
   "read": "Win in Darkspear Islands while holding at least three bases at the same time, then return to Nizook Boof at The Merchant Coast.",
   "by": "both readings"
+ },
+ "98918": {
+  "name": "Conquering the Isles",
+  "why": "Requires winning Darkspear Islands holding three bases",
+  "read": "Win in Darkspear Islands while holding at least three bases at the same time, then return to Brelinda McFarry at Northwatch Hold.",
+  "by": "2027-01-01 Questie refresh"
+ },
+ "98916": {
+  "name": "Take Full Control",
+  "why": "Requires winning Darkspear Islands holding all four bases",
+  "read": "Win in Darkspear Islands while holding all four bases at the same time, then return to Nizook Boof at The Merchant Coast.",
+  "by": "2027-01-01 Questie refresh"
+ },
+ "98917": {
+  "name": "Darkspear Island Domination",
+  "why": "Requires winning Darkspear Islands holding all four bases",
+  "read": "Win in Darkspear Islands while holding all four bases at the same time, then return to Brelinda McFarry at Northwatch Hold.",
+  "by": "2027-01-01 Questie refresh"
+ },
+ "96916": {
+  "name": "Field of Honor: Week 5",
+  "why": "Kills players in Arathi Basin",
+  "read": "Kill 25 players of the enemy faction in Arathi Basin.",
+  "by": "2027-01-01 Questie refresh"
+ },
+ "96917": {
+  "name": "Field of Honor: Week 6",
+  "why": "Requires Darkspear Islands battles",
+  "read": "Complete 3 Darkspear Islands battles.",
+  "by": "2027-01-01 Questie refresh"
+ },
+ "96918": {
+  "name": "Field of Honor: Week 7",
+  "why": "Kills players in Darkspear Islands",
+  "read": "Kill 25 players of the enemy faction in Darkspear Islands.",
+  "by": "2027-01-01 Questie refresh"
+ },
+ "96919": {
+  "name": "Field of Honor: Week 8",
+  "why": "Kills players in the Gurubashi Arena",
+  "read": "Kill 25 players in the Battle Ring at Gurubashi Arena.",
+  "by": "2027-01-01 Questie refresh"
  }
 }

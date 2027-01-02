@@ -33,6 +33,12 @@ for _nid, _fx in _load('npc_place_fixes.json').items():
     if _nid.startswith('_') or _nid not in N: continue
     N[_nid] = dict(N[_nid], spawns={str(_fx['zone']): [list(p) for p in _fx['spawns']]}, zoneID=_fx['zone'])
 O = _load('objects.json')
+# hand-checked corrections to single NPCs (side they are friendly to) and objects (places): data/entity_fixes.json
+_EF = _load('entity_fixes.json')
+for _nid, _fx in _EF['npcs'].items():
+    if _nid in N: N[_nid] = dict(N[_nid], friendlyToFaction=_fx['friendly'])
+for _oid, _fx in _EF['objects'].items():
+    if _oid in O: O[_oid] = dict(O[_oid], spawns=_fx['spawns'])
 I = _load('items.json')
 # quest id -> {"level", "xp", "from", "read", "by", ...}: each quest's level and XP, read by hand from its Wowhead
 # Forever page (data/quest_xp.json, edited by hand only: notes/quest_xp/README.md)

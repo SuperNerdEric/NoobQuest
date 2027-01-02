@@ -1,15 +1,169 @@
 {
 "fixes": {
 "A": {
+"113": {
+"nextQuestInChain": 162
+},
+"1198": {
+"breadcrumbForQuestId": 1200
+},
+"1393": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"1718": {
+"startedBy": [
+[
+5113,
+5479
+]
+]
+},
+"1947": {
+"startedBy": [
+[
+5144,
+5497
+]
+]
+},
+"1953": {
+"startedBy": [
+[
+5144,
+5497
+]
+]
+},
+"2278": {
+"nextQuestInChain": 2279
+},
+"2741": {
+"reputationReward": [
+[
+69,
+100
+]
+]
+},
+"2747": {
+"reputationReward": [
+[
+69,
+10
+]
+]
+},
+"2748": {
+"reputationReward": [
+[
+69,
+10
+]
+]
+},
+"2749": {
+"reputationReward": [
+[
+69,
+10
+]
+]
+},
+"2750": {
+"reputationReward": [
+[
+69,
+10
+]
+]
+},
+"2861": {
+"startedBy": [
+[
+5144,
+5497
+]
+]
+},
 "2945": {
 "nextQuestInChain": 2947
+},
+"2954": {
+"nextQuestInChain": 2977
+},
+"4507": {
+"nextQuestInChain": 4508
+},
+"4985": {
+"nextQuestInChain": 4986
+},
+"5021": {
+"nextQuestInChain": 5022
+},
+"5050": {
+"startedBy": [
+[
+3520
+]
+]
+},
+"60860": {
+"finishedBy": [
+[
+5111,
+6735,
+6740
+]
+],
+"startedBy": [
+[
+5111,
+6735,
+6740
+]
+]
 },
 "652": {
 "nextQuestInChain": 653
 },
+"6804": {
+"reputationReward": {}
+},
 "687": {
 "preQuestSingle": [
 653
+],
+"startedBy": [
+[
+2786
+]
+]
+},
+"6981": {
+"nextQuestInChain": 3370
+},
+"709": {
+"nextQuestInChain": 727
+},
+"737": {
+"startedBy": [
+[
+2786
+]
+]
+},
+"7562": {
+"requiredRaces": 0,
+"startedBy": [
+[
+5520,
+6382
+]
 ]
 },
 "78124": {
@@ -189,9 +343,6 @@
 211033
 ]
 ],
-"objectivesText": [
-"You will need to hand in 10 books to complete this quest, however you can hand 1 in at any time."
-],
 "startedBy": [
 [
 211033
@@ -332,6 +483,14 @@
 ],
 "zoneOrSort": 1519
 },
+"79192": {
+"startedBy": {
+"2": [
+417072,
+424010
+]
+}
+},
 "79535": {
 "finishedBy": [
 [
@@ -356,9 +515,6 @@
 [
 211033
 ]
-],
-"objectivesText": [
-"You will need to hand in 20 books to complete this quest, however you can hand 1 in at any time."
 ],
 "startedBy": [
 [
@@ -499,6 +655,15 @@
 ]
 ],
 "zoneOrSort": 1519
+},
+"8151": {
+"startedBy": [
+[
+4205,
+5116,
+5516
+]
+]
 },
 "81947": {
 "finishedBy": [
@@ -652,6 +817,42 @@
 ],
 "zoneOrSort": 1519
 },
+"82062": {
+"reputationReward": [
+[
+47,
+375
+],
+[
+54,
+150
+],
+[
+69,
+150
+],
+[
+72,
+375
+],
+[
+469,
+150
+]
+]
+},
+"82084": {
+"finishedBy": [
+[
+211033
+]
+],
+"startedBy": [
+[
+211033
+]
+]
+},
 "82208": {
 "finishedBy": [
 [
@@ -661,6 +862,89 @@
 "startedBy": [
 [
 211033
+]
+],
+"zoneOrSort": 1519
+},
+"8233": {
+"startedBy": [
+[
+918,
+4163,
+5165,
+5167
+]
+]
+},
+"8250": {
+"startedBy": [
+[
+331,
+7312
+]
+]
+},
+"8254": {
+"startedBy": [
+[
+5489,
+11406
+]
+]
+},
+"8315": {
+"nextQuestInChain": 8316
+},
+"8417": {
+"startedBy": [
+[
+5113,
+5479,
+7315
+]
+]
+},
+"8419": {
+"startedBy": [
+[
+461,
+5172
+]
+]
+},
+"84213": {
+"reputationReward": [
+[
+47,
+250
+],
+[
+54,
+100
+],
+[
+69,
+100
+],
+[
+72,
+250
+],
+[
+469,
+100
+]
+]
+},
+"84394": {
+"finishedBy": [
+[
+5497
+]
+],
+"startedBy": [
+[
+5497
 ]
 ],
 "zoneOrSort": 1519
@@ -817,32 +1101,2170 @@
 ],
 "zoneOrSort": 1519
 },
+"8619": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8635": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8636": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8642": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8643": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8644": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8645": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8646": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8647": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8648": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8649": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8650": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8651": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8652": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8653": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8654": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8670": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8671": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8672": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8673": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8674": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8675": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8676": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8677": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8678": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8679": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8680": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8681": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8682": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8683": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8684": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8685": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8686": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8688": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8713": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8714": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8715": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8716": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8717": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8718": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8719": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8720": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8721": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8722": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8723": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8724": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8725": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8726": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8727": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8866": {
+"reputationReward": [
+[
+469,
+50
+]
+]
+},
+"8928": {
+"nextQuestInChain": 8977
+},
+"8977": {
+"nextQuestInChain": 84170
+},
+"8996": {
+"nextQuestInChain": 8997
+},
+"8997": {
+"nextQuestInChain": 84202
+},
+"9015": {
+"nextQuestInChain": 84186
+},
+"9063": {
+"startedBy": [
+[
+4217,
+5505,
+12042
+]
+]
+},
 "91899": {
+"finishedBy": [
+[
+256390
+]
+],
+"startedBy": [
+[
+256390
+]
+],
 "zoneOrSort": 44
 },
 "91900": {
+"finishedBy": [
+[
+256390
+]
+],
+"startedBy": [
+[
+256390
+]
+],
 "zoneOrSort": 44
 },
 "91901": {
+"finishedBy": [
+[
+256390
+]
+],
+"startedBy": [
+[
+256390
+]
+],
 "zoneOrSort": 44
 },
 "91902": {
+"finishedBy": [
+[
+256390
+]
+],
+"startedBy": [
+[
+256390
+]
+],
 "zoneOrSort": 44
 },
 "91903": {
+"finishedBy": [
+[
+256390
+]
+],
+"startedBy": [
+[
+256390
+]
+],
 "zoneOrSort": 44
 },
 "91904": {
+"finishedBy": [
+[
+256390
+]
+],
+"startedBy": [
+[
+256390
+]
+],
 "zoneOrSort": 44
 },
 "91905": {
+"finishedBy": [
+[
+256390
+]
+],
+"startedBy": [
+[
+256390
+]
+],
 "zoneOrSort": 44
 },
 "91906": {
+"finishedBy": [
+[
+256390
+]
+],
+"startedBy": [
+[
+256390
+]
+],
 "zoneOrSort": 44
 },
 "91907": {
+"finishedBy": [
+[
+256390
+]
+],
+"startedBy": [
+[
+256390
+]
+],
 "zoneOrSort": 44
+},
+"92460": {
+"reputationReward": [
+[
+2779,
+25
+]
+]
+},
+"92461": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92462": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92463": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92464": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92465": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92470": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92471": {
+"reputationReward": [
+[
+2779,
+10
+]
+]
+},
+"92473": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92474": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92482": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92483": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92485": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92515": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92516": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92517": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92532": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92544": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92550": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92551": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92553": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92640": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92642": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92643": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92644": {
+"reputationReward": [
+[
+2779,
+10
+]
+]
+},
+"92645": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"92703": {
+"reputationReward": [
+[
+2779,
+100
+]
+]
+},
+"92880": {
+"reputationReward": [
+[
+2779,
+25
+]
+]
+},
+"92881": {
+"reputationReward": [
+[
+2779,
+10
+]
+]
+},
+"92947": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"93036": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"93226": {
+"startedBy": [
+[
+5396,
+253139
+]
+]
+},
+"93227": {
+"startedBy": [
+[
+5396,
+253140
+]
+]
+},
+"93318": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"93319": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"93320": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"93552": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"93862": {
+"finishedBy": [
+[
+256390
+]
+],
+"reputationReward": [
+[
+2586,
+50
+]
+],
+"startedBy": [
+[
+256390
+]
+],
+"zoneOrSort": 44
+},
+"9388": {
+"startedBy": [
+[
+16817
+]
+]
+},
+"9389": {
+"startedBy": [
+[
+16817
+]
+]
+},
+"93926": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"93927": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"93948": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"93951": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"93958": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"94003": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"94004": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94212": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94213": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94214": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94215": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94216": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94217": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94218": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94219": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94220": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94221": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94222": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94223": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94224": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94225": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94226": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94227": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94228": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94229": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94230": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94231": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94232": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94233": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94234": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94235": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94236": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94237": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94238": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94239": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94240": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94241": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94242": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94243": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94244": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94245": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94246": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94247": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94248": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94249": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94250": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94251": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94252": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94253": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94254": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94255": {
+"reputationReward": [
+[
+2586,
+175
+]
+]
+},
+"94256": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94257": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94258": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94259": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94260": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94261": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94262": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94263": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94264": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94265": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94266": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94267": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94268": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94269": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94270": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94271": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94272": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94273": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94274": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94275": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94276": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94277": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94278": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94279": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94280": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94281": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94282": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94283": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94284": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94285": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94286": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94287": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94288": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94289": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94290": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94291": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94292": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94293": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94294": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94295": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94296": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94297": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94298": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94299": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94300": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94301": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94302": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94303": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94304": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94305": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94306": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94307": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94308": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94309": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94310": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94311": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94312": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94313": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94314": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94315": {
+"reputationReward": [
+[
+2586,
+225
+]
+]
+},
+"94316": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94317": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94318": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94319": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94320": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94321": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94322": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94323": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94324": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94325": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94326": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94327": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94328": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94329": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94330": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94331": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94332": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94333": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94334": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94335": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94336": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94337": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94338": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94339": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94340": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94341": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94342": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94343": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94344": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94345": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94346": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94347": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94348": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94349": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94350": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94351": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94352": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94353": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94354": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94355": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94356": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94357": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94358": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94359": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94360": {
+"reputationReward": [
+[
+2586,
+300
+]
+]
+},
+"94414": {
+"reputationReward": [
+[
+2779,
+10
+]
+]
+},
+"94568": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"95534": {
+"finishedBy": [
+[
+2378
+]
+]
+},
+"96996": {
+"reputationReward": [
+[
+2779,
+25
+]
+]
+},
+"97281": {
+"reputationReward": [
+[
+470,
+100
+]
+]
+},
+"97282": {
+"reputationReward": [
+[
+470,
+100
+]
+]
 },
 "97286": {
 "finishedBy": [
@@ -855,11 +3277,173 @@
 211033
 ]
 ]
+},
+"97821": {
+"finishedBy": [
+[
+269577
+]
+]
+},
+"98109": {
+"nextQuestInChain": 97987
+},
+"98512": {
+"reputationReward": [
+[
+2779,
+50
+]
+]
+},
+"99216": {
+"reputationReward": [
+[
+2779,
+25
+]
+]
 }
 },
 "H": {
+"113": {
+"nextQuestInChain": 32
+},
+"1198": {
+"nextQuestInChain": 0,
+"reputationReward": [
+[
+529,
+150
+]
+]
+},
+"1393": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"1718": {
+"startedBy": [
+[
+3041,
+3354,
+4595
+]
+]
+},
+"1947": {
+"startedBy": [
+[
+3048,
+4568,
+5885
+]
+]
+},
+"1953": {
+"startedBy": [
+[
+3048,
+4568,
+5885
+]
+]
+},
+"2278": {
+"nextQuestInChain": 2280
+},
+"2741": {
+"reputationReward": [
+[
+81,
+100
+]
+]
+},
+"2747": {
+"reputationReward": [
+[
+81,
+10
+]
+]
+},
+"2748": {
+"reputationReward": [
+[
+81,
+10
+]
+]
+},
+"2749": {
+"reputationReward": [
+[
+81,
+10
+]
+]
+},
+"2750": {
+"reputationReward": [
+[
+81,
+10
+]
+]
+},
+"2861": {
+"startedBy": [
+[
+4568,
+5885
+]
+]
+},
 "2945": {
 "nextQuestInChain": 2949
+},
+"2954": {
+"nextQuestInChain": 2967
+},
+"3741": {
+"reputationReward": {}
+},
+"4507": {
+"nextQuestInChain": 4509
+},
+"4985": {
+"nextQuestInChain": 4987
+},
+"5021": {
+"nextQuestInChain": 5023
+},
+"5050": {
+"startedBy": [
+[
+8403
+]
+]
+},
+"60860": {
+"finishedBy": [
+[
+6741,
+6746,
+6929
+]
+],
+"startedBy": [
+[
+6741,
+6746,
+6929
+]
+]
 },
 "652": {
 "nextQuestInChain": 688
@@ -867,6 +3451,33 @@
 "687": {
 "preQuestSingle": [
 688
+],
+"startedBy": [
+[
+2787
+]
+]
+},
+"6981": {
+"nextQuestInChain": 3369
+},
+"709": {
+"nextQuestInChain": 728
+},
+"737": {
+"startedBy": [
+[
+2934
+]
+]
+},
+"7562": {
+"requiredRaces": 0,
+"startedBy": [
+[
+5753,
+5815
+]
 ]
 },
 "78124": {
@@ -1046,9 +3657,6 @@
 211022
 ]
 ],
-"objectivesText": [
-"You will need to hand in 10 books to complete this quest, however you can hand 1 in at any time."
-],
 "startedBy": [
 [
 211022
@@ -1189,6 +3797,13 @@
 ],
 "zoneOrSort": 1497
 },
+"79192": {
+"startedBy": {
+"2": [
+424010
+]
+}
+},
 "79535": {
 "finishedBy": [
 [
@@ -1213,9 +3828,6 @@
 [
 211022
 ]
-],
-"objectivesText": [
-"You will need to hand in 20 books to complete this quest, however you can hand 1 in at any time."
 ],
 "startedBy": [
 [
@@ -1356,6 +3968,14 @@
 ]
 ],
 "zoneOrSort": 1497
+},
+"8151": {
+"startedBy": [
+[
+3039,
+3352
+]
+]
 },
 "81947": {
 "finishedBy": [
@@ -1509,6 +4129,42 @@
 ],
 "zoneOrSort": 1497
 },
+"82062": {
+"reputationReward": [
+[
+67,
+150
+],
+[
+68,
+375
+],
+[
+76,
+375
+],
+[
+81,
+150
+],
+[
+530,
+150
+]
+]
+},
+"82084": {
+"finishedBy": [
+[
+211022
+]
+],
+"startedBy": [
+[
+211022
+]
+]
+},
 "82208": {
 "finishedBy": [
 [
@@ -1518,6 +4174,88 @@
 "startedBy": [
 [
 211022
+]
+],
+"zoneOrSort": 1497
+},
+"8233": {
+"startedBy": [
+[
+3328,
+4583
+]
+]
+},
+"8250": {
+"startedBy": [
+[
+3047,
+4567,
+7311
+]
+]
+},
+"8254": {
+"startedBy": [
+[
+3045,
+6018
+]
+]
+},
+"8315": {
+"nextQuestInChain": 8316
+},
+"8417": {
+"startedBy": [
+[
+3041,
+3354,
+4593
+]
+]
+},
+"8419": {
+"startedBy": [
+[
+3326,
+4563
+]
+]
+},
+"84213": {
+"reputationReward": [
+[
+67,
+100
+],
+[
+68,
+250
+],
+[
+76,
+250
+],
+[
+81,
+100
+],
+[
+530,
+100
+]
+]
+},
+"84394": {
+"finishedBy": [
+[
+7825
+]
+],
+"startedBy": [
+[
+7825
 ]
 ],
 "zoneOrSort": 1497
@@ -1674,32 +4412,2196 @@
 ],
 "zoneOrSort": 1497
 },
+"8619": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8635": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8636": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8642": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8643": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8644": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8645": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8646": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8647": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8648": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8649": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8650": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8651": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8652": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8653": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8654": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8670": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8671": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8672": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8673": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8674": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8675": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8676": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8677": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8678": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8679": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8680": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8681": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8682": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8683": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8684": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8685": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8686": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8688": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8713": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8714": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8715": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8716": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8717": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8718": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8719": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8720": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8721": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8722": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8723": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8724": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8725": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8726": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8727": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8866": {
+"reputationReward": [
+[
+67,
+50
+]
+]
+},
+"8928": {
+"nextQuestInChain": 8978
+},
+"8978": {
+"nextQuestInChain": 84178
+},
+"8996": {
+"nextQuestInChain": 8998
+},
+"8998": {
+"nextQuestInChain": 84210
+},
+"9015": {
+"nextQuestInChain": 84194
+},
+"9063": {
+"startedBy": [
+[
+3033,
+12042
+]
+]
+},
 "91899": {
+"finishedBy": [
+[
+256386
+]
+],
+"startedBy": [
+[
+256386
+]
+],
 "zoneOrSort": 17
 },
 "91900": {
+"finishedBy": [
+[
+256386
+]
+],
+"startedBy": [
+[
+256386
+]
+],
 "zoneOrSort": 17
 },
 "91901": {
+"finishedBy": [
+[
+256386
+]
+],
+"startedBy": [
+[
+256386
+]
+],
 "zoneOrSort": 17
 },
 "91902": {
+"finishedBy": [
+[
+256386
+]
+],
+"startedBy": [
+[
+256386
+]
+],
 "zoneOrSort": 17
 },
 "91903": {
+"finishedBy": [
+[
+256386
+]
+],
+"startedBy": [
+[
+256386
+]
+],
 "zoneOrSort": 17
 },
 "91904": {
+"finishedBy": [
+[
+256386
+]
+],
+"startedBy": [
+[
+256386
+]
+],
 "zoneOrSort": 17
 },
 "91905": {
+"finishedBy": [
+[
+256386
+]
+],
+"startedBy": [
+[
+256386
+]
+],
 "zoneOrSort": 17
 },
 "91906": {
+"finishedBy": [
+[
+256386
+]
+],
+"startedBy": [
+[
+256386
+]
+],
 "zoneOrSort": 17
 },
 "91907": {
+"finishedBy": [
+[
+256386
+]
+],
+"startedBy": [
+[
+256386
+]
+],
 "zoneOrSort": 17
+},
+"92460": {
+"reputationReward": [
+[
+2778,
+25
+]
+]
+},
+"92461": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92462": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92463": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92464": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92465": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92470": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92471": {
+"reputationReward": [
+[
+2778,
+10
+]
+]
+},
+"92473": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92474": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92482": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92483": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92485": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92515": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92516": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92517": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92532": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92544": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92550": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92551": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92553": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92640": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92642": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92643": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92644": {
+"reputationReward": [
+[
+2778,
+10
+]
+]
+},
+"92645": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"92703": {
+"reputationReward": [
+[
+2778,
+100
+]
+]
+},
+"92867": {
+"parentQuest": 96786,
+"requiredClasses": 8,
+"requiredRaces": 8589934770
+},
+"92880": {
+"reputationReward": [
+[
+2778,
+25
+]
+]
+},
+"92881": {
+"reputationReward": [
+[
+2778,
+10
+]
+]
+},
+"92947": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"93036": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"93226": {
+"startedBy": [
+[
+253139
+]
+]
+},
+"93227": {
+"startedBy": [
+[
+253140
+]
+]
+},
+"93318": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"93319": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"93320": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"93552": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"93862": {
+"finishedBy": [
+[
+256386
+]
+],
+"reputationReward": [
+[
+2587,
+50
+]
+],
+"startedBy": [
+[
+256386
+]
+],
+"zoneOrSort": 17
+},
+"9388": {
+"startedBy": [
+[
+16818
+]
+]
+},
+"9389": {
+"startedBy": [
+[
+16818
+]
+]
+},
+"93926": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"93927": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"93948": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"93951": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"93958": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"94003": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"94004": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94212": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94213": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94214": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94215": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94216": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94217": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94218": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94219": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94220": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94221": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94222": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94223": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94224": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94225": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94226": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94227": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94228": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94229": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94230": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94231": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94232": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94233": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94234": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94235": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94236": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94237": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94238": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94239": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94240": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94241": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94242": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94243": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94244": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94245": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94246": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94247": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94248": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94249": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94250": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94251": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94252": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94253": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94254": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94255": {
+"reputationReward": [
+[
+2587,
+175
+]
+]
+},
+"94256": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94257": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94258": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94259": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94260": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94261": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94262": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94263": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94264": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94265": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94266": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94267": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94268": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94269": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94270": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94271": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94272": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94273": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94274": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94275": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94276": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94277": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94278": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94279": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94280": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94281": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94282": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94283": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94284": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94285": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94286": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94287": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94288": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94289": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94290": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94291": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94292": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94293": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94294": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94295": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94296": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94297": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94298": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94299": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94300": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94301": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94302": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94303": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94304": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94305": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94306": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94307": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94308": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94309": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94310": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94311": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94312": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94313": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94314": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94315": {
+"reputationReward": [
+[
+2587,
+225
+]
+]
+},
+"94316": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94317": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94318": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94319": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94320": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94321": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94322": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94323": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94324": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94325": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94326": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94327": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94328": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94329": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94330": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94331": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94332": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94333": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94334": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94335": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94336": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94337": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94338": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94339": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94340": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94341": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94342": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94343": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94344": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94345": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94346": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94347": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94348": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94349": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94350": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94351": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94352": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94353": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94354": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94355": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94356": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94357": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94358": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94359": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94360": {
+"reputationReward": [
+[
+2587,
+300
+]
+]
+},
+"94414": {
+"reputationReward": [
+[
+2778,
+10
+]
+]
+},
+"94568": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"95144": {
+"reputationReward": {}
+},
+"95534": {
+"finishedBy": [
+[
+2402
+]
+]
+},
+"96786": {
+"childQuests": [
+92867
+]
+},
+"96996": {
+"reputationReward": [
+[
+2778,
+25
+]
+]
+},
+"97281": {
+"reputationReward": [
+[
+76,
+100
+],
+[
+470,
+100
+],
+[
+530,
+100
+]
+]
+},
+"97282": {
+"reputationReward": [
+[
+76,
+100
+],
+[
+470,
+100
+],
+[
+530,
+100
+]
+]
 },
 "97286": {
 "finishedBy": [
@@ -1717,6 +6619,35 @@
 "finishedBy": [
 [
 269127
+]
+]
+},
+"97490": {
+"reputationReward": {}
+},
+"97821": {
+"finishedBy": [
+[
+269647
+]
+]
+},
+"98109": {
+"nextQuestInChain": 97988
+},
+"98512": {
+"reputationReward": [
+[
+2778,
+50
+]
+]
+},
+"99216": {
+"reputationReward": [
+[
+2778,
+25
 ]
 ]
 }
@@ -2540,7 +7471,9 @@
 "25181": "blacklist",
 "25198": "blacklist",
 "25199": "blacklist",
+"2521": "blacklist",
 "25212": "blacklist",
+"2522": "blacklist",
 "25226": "blacklist",
 "2523": "map",
 "25245": "blacklist",
@@ -3510,6 +8443,9 @@
 "3366": "blacklist",
 "3381": "blacklist",
 "3482": "blacklist",
+"3504": "blacklist",
+"3506": "blacklist",
+"3507": "blacklist",
 "3861": "map",
 "3911": "blacklist",
 "402": "blacklist",
@@ -3565,6 +8501,9 @@
 "5704": "blacklist",
 "5705": "blacklist",
 "5706": "blacklist",
+"5707": "blacklist",
+"5708": "blacklist",
+"5709": "blacklist",
 "5805": "blacklist",
 "5841": "blacklist",
 "5842": "blacklist",
@@ -3611,6 +8550,17 @@
 "65561": "blacklist",
 "65562": "blacklist",
 "6606": "blacklist",
+"6642": "blacklist",
+"6643": "blacklist",
+"6644": "blacklist",
+"6645": "blacklist",
+"6646": "blacklist",
+"6804": "blacklist",
+"6805": "blacklist",
+"6821": "blacklist",
+"6822": "blacklist",
+"6823": "blacklist",
+"6824": "blacklist",
 "6843": "blacklist",
 "6847": "blacklist",
 "6848": "blacklist",
@@ -3671,10 +8621,19 @@
 "7427": "blacklist",
 "7428": "blacklist",
 "7462": "blacklist",
+"7486": "blacklist",
 "7487": "blacklist",
 "7521": "blacklist",
 "7522": "blacklist",
 "7561": "blacklist",
+"7604": "blacklist",
+"7621": "blacklist",
+"7622": "blacklist",
+"7632": "blacklist",
+"7633": "blacklist",
+"7634": "blacklist",
+"7635": "blacklist",
+"7636": "blacklist",
 "7660": "blacklist",
 "7661": "blacklist",
 "7662": "blacklist",
@@ -3693,7 +8652,16 @@
 "7681": "blacklist",
 "7682": "blacklist",
 "7704": "blacklist",
-"7741": "blacklist",
+"7736": "blacklist",
+"7737": "blacklist",
+"7761": "blacklist",
+"7781": "blacklist",
+"7782": "blacklist",
+"7783": "blacklist",
+"7784": "blacklist",
+"7785": "blacklist",
+"7786": "blacklist",
+"7787": "blacklist",
 "7788": "blacklist",
 "7789": "blacklist",
 "7797": "blacklist",
@@ -3732,6 +8700,7 @@
 "78288": "blacklist",
 "78297": "blacklist",
 "78304": "blacklist",
+"7848": "blacklist",
 "785": "blacklist",
 "78611": "blacklist",
 "7869": "blacklist",
@@ -3826,6 +8795,7 @@
 "79595": "blacklist",
 "7961": "blacklist",
 "79637": "blacklist",
+"79731": "blacklist",
 "7981": "blacklist",
 "79947": "map",
 "79948": "map",
@@ -3853,14 +8823,77 @@
 "8026": "blacklist",
 "80324": "blacklist",
 "80325": "blacklist",
+"8041": "blacklist",
 "80417": "blacklist",
+"8042": "blacklist",
 "80421": "blacklist",
 "80422": "blacklist",
 "80423": "blacklist",
+"8043": "blacklist",
+"8044": "blacklist",
+"8045": "blacklist",
+"8046": "blacklist",
+"8047": "blacklist",
+"8048": "blacklist",
+"8049": "blacklist",
+"8050": "blacklist",
+"8051": "blacklist",
+"8052": "blacklist",
+"8053": "blacklist",
+"8054": "blacklist",
+"8055": "blacklist",
+"8056": "blacklist",
+"8057": "blacklist",
+"8058": "blacklist",
+"8059": "blacklist",
+"8060": "blacklist",
+"8061": "blacklist",
+"8062": "blacklist",
+"8063": "blacklist",
+"8064": "blacklist",
+"8065": "blacklist",
+"8066": "blacklist",
+"8067": "blacklist",
+"8068": "blacklist",
+"8069": "blacklist",
+"8070": "blacklist",
+"8071": "blacklist",
+"8072": "blacklist",
+"8073": "blacklist",
+"8074": "blacklist",
+"8075": "blacklist",
+"8076": "blacklist",
+"8077": "blacklist",
+"8078": "blacklist",
+"8079": "blacklist",
 "8080": "blacklist",
 "8081": "blacklist",
+"8101": "blacklist",
+"8102": "blacklist",
+"8103": "blacklist",
+"8104": "blacklist",
+"8106": "blacklist",
+"8107": "blacklist",
+"8108": "blacklist",
+"8109": "blacklist",
+"8110": "blacklist",
+"8111": "blacklist",
+"8112": "blacklist",
+"8113": "blacklist",
+"8116": "blacklist",
+"8117": "blacklist",
+"8118": "blacklist",
+"8119": "blacklist",
 "8123": "blacklist",
 "8124": "blacklist",
+"8141": "blacklist",
+"8142": "blacklist",
+"8143": "blacklist",
+"8144": "blacklist",
+"8145": "blacklist",
+"8146": "blacklist",
+"8147": "blacklist",
+"8148": "blacklist",
 "8149": "blacklist",
 "8150": "blacklist",
 "8154": "blacklist",
@@ -3901,6 +8934,7 @@
 "81817": "blacklist",
 "81820": "blacklist",
 "81826": "blacklist",
+"8183": "blacklist",
 "81830": "blacklist",
 "81832": "blacklist",
 "81833": "blacklist",
@@ -3909,6 +8943,8 @@
 "81837": "blacklist",
 "81838": "blacklist",
 "81839": "blacklist",
+"8184": "blacklist",
+"8185": "blacklist",
 "81850": "blacklist",
 "81851": "blacklist",
 "81852": "blacklist",
@@ -3917,6 +8953,7 @@
 "81857": "blacklist",
 "81858": "blacklist",
 "81859": "blacklist",
+"8186": "blacklist",
 "81860": "blacklist",
 "81861": "blacklist",
 "81863": "blacklist",
@@ -3925,21 +8962,30 @@
 "81866": "blacklist",
 "81867": "blacklist",
 "81868": "blacklist",
+"8187": "blacklist",
 "81870": "blacklist",
 "81871": "blacklist",
 "81872": "blacklist",
 "81873": "blacklist",
 "81874": "blacklist",
+"8188": "blacklist",
+"8189": "blacklist",
+"8190": "blacklist",
+"8191": "blacklist",
+"8192": "blacklist",
 "8193": "map",
 "8194": "map",
 "81947": "map",
 "81949": "map",
+"8195": "blacklist",
 "81951": "map",
 "81952": "map",
 "81953": "map",
 "81954": "map",
 "81955": "map",
 "81956": "map",
+"8196": "blacklist",
+"8201": "blacklist",
 "82068": "blacklist",
 "82208": "map",
 "8221": "map",
@@ -3948,6 +8994,7 @@
 "8224": "map",
 "8225": "map",
 "8226": "blacklist",
+"8227": "blacklist",
 "82271": "blacklist",
 "82272": "blacklist",
 "82273": "blacklist",
@@ -3966,6 +9013,13 @@
 "8230": "blacklist",
 "82323": "blacklist",
 "8237": "blacklist",
+"8238": "blacklist",
+"8239": "blacklist",
+"8240": "blacklist",
+"8241": "blacklist",
+"8242": "blacklist",
+"8243": "blacklist",
+"8246": "blacklist",
 "82656": "blacklist",
 "82657": "blacklist",
 "8266": "blacklist",
@@ -3975,6 +9029,8 @@
 "8269": "blacklist",
 "8270": "blacklist",
 "8274": "blacklist",
+"8286": "blacklist",
+"8288": "blacklist",
 "8289": "blacklist",
 "8290": "blacklist",
 "8291": "blacklist",
@@ -3992,12 +9048,25 @@
 "82989": "blacklist",
 "8299": "blacklist",
 "8300": "blacklist",
+"8301": "blacklist",
+"8302": "blacklist",
+"8303": "blacklist",
+"8305": "blacklist",
 "8311": "blacklist",
 "8312": "blacklist",
+"8319": "blacklist",
 "8322": "blacklist",
 "8329": "blacklist",
+"8333": "blacklist",
 "8339": "blacklist",
 "8340": "blacklist",
+"8341": "blacklist",
+"8342": "blacklist",
+"8343": "blacklist",
+"8348": "blacklist",
+"8349": "blacklist",
+"8351": "blacklist",
+"8352": "blacklist",
 "8353": "blacklist",
 "8354": "blacklist",
 "8355": "blacklist",
@@ -4006,9 +9075,14 @@
 "8358": "blacklist",
 "8359": "blacklist",
 "8360": "blacklist",
+"8361": "blacklist",
+"8362": "blacklist",
+"8363": "blacklist",
+"8364": "blacklist",
 "8373": "blacklist",
 "8409": "blacklist",
 "84385": "blacklist",
+"84394": "map",
 "84395": "map",
 "84396": "map",
 "84397": "map",
@@ -4019,6 +9093,8 @@
 "84402": "map",
 "8444": "blacklist",
 "8445": "blacklist",
+"8446": "blacklist",
+"8447": "blacklist",
 "8448": "blacklist",
 "8449": "blacklist",
 "8450": "blacklist",
@@ -4029,9 +9105,35 @@
 "84555": "blacklist",
 "8478": "blacklist",
 "8489": "blacklist",
+"8496": "blacklist",
+"8497": "blacklist",
+"8498": "blacklist",
+"8501": "blacklist",
+"8502": "blacklist",
+"8507": "blacklist",
+"8508": "blacklist",
+"8519": "blacklist",
 "8530": "blacklist",
 "8531": "blacklist",
+"8534": "blacklist",
+"8535": "blacklist",
+"8536": "blacklist",
+"8537": "blacklist",
+"8538": "blacklist",
+"8539": "blacklist",
+"8540": "blacklist",
+"8541": "blacklist",
+"8544": "blacklist",
 "8547": "blacklist",
+"8548": "blacklist",
+"8555": "blacklist",
+"8556": "blacklist",
+"8557": "blacklist",
+"8558": "blacklist",
+"8559": "blacklist",
+"8560": "blacklist",
+"8561": "blacklist",
+"8562": "blacklist",
 "8565": "blacklist",
 "8566": "blacklist",
 "8567": "blacklist",
@@ -4041,11 +9143,54 @@
 "8571": "blacklist",
 "85712": "blacklist",
 "85713": "blacklist",
+"8572": "blacklist",
+"8573": "blacklist",
+"8574": "blacklist",
+"8575": "blacklist",
+"8576": "blacklist",
+"8577": "blacklist",
+"8578": "blacklist",
+"8579": "blacklist",
+"8584": "blacklist",
+"8585": "blacklist",
+"8586": "blacklist",
+"8587": "blacklist",
+"8592": "blacklist",
+"8593": "blacklist",
+"8594": "blacklist",
+"8595": "blacklist",
+"8596": "blacklist",
+"8597": "blacklist",
+"8598": "blacklist",
+"8599": "blacklist",
+"8602": "blacklist",
+"8603": "blacklist",
+"8606": "blacklist",
 "8617": "blacklist",
 "8618": "blacklist",
 "8619": "blacklist",
+"8620": "blacklist",
+"8621": "blacklist",
+"8622": "blacklist",
+"8623": "blacklist",
+"8624": "blacklist",
+"8625": "blacklist",
+"8626": "blacklist",
+"8627": "blacklist",
+"8628": "blacklist",
+"8629": "blacklist",
+"8630": "blacklist",
+"8631": "blacklist",
+"8632": "blacklist",
+"8633": "blacklist",
+"8634": "blacklist",
 "8635": "blacklist",
 "8636": "blacklist",
+"8637": "blacklist",
+"8638": "blacklist",
+"8639": "blacklist",
+"8640": "blacklist",
+"8641": "blacklist",
 "8642": "blacklist",
 "8643": "blacklist",
 "8644": "blacklist",
@@ -4059,6 +9204,21 @@
 "8652": "blacklist",
 "8653": "blacklist",
 "8654": "blacklist",
+"8655": "blacklist",
+"8656": "blacklist",
+"8657": "blacklist",
+"8658": "blacklist",
+"8659": "blacklist",
+"8660": "blacklist",
+"8661": "blacklist",
+"8662": "blacklist",
+"8663": "blacklist",
+"8664": "blacklist",
+"8665": "blacklist",
+"8666": "blacklist",
+"8667": "blacklist",
+"8668": "blacklist",
+"8669": "blacklist",
 "8670": "blacklist",
 "8671": "blacklist",
 "8672": "blacklist",
@@ -4076,7 +9236,32 @@
 "8684": "blacklist",
 "8685": "blacklist",
 "8686": "blacklist",
+"8687": "blacklist",
 "8688": "blacklist",
+"8689": "blacklist",
+"8690": "blacklist",
+"8691": "blacklist",
+"8692": "blacklist",
+"8693": "blacklist",
+"8694": "blacklist",
+"8695": "blacklist",
+"8696": "blacklist",
+"8697": "blacklist",
+"8698": "blacklist",
+"8699": "blacklist",
+"8700": "blacklist",
+"8701": "blacklist",
+"8702": "blacklist",
+"8703": "blacklist",
+"8704": "blacklist",
+"8705": "blacklist",
+"8706": "blacklist",
+"8707": "blacklist",
+"8708": "blacklist",
+"8709": "blacklist",
+"8710": "blacklist",
+"8711": "blacklist",
+"8712": "blacklist",
 "8713": "blacklist",
 "8714": "blacklist",
 "8715": "blacklist",
@@ -4092,19 +9277,86 @@
 "8725": "blacklist",
 "8726": "blacklist",
 "8727": "blacklist",
+"8728": "blacklist",
+"8729": "blacklist",
+"8730": "blacklist",
+"8731": "blacklist",
 "87318": "blacklist",
+"8732": "blacklist",
+"8733": "blacklist",
+"8734": "blacklist",
+"8735": "blacklist",
+"8736": "blacklist",
+"8737": "blacklist",
+"8738": "blacklist",
+"8739": "blacklist",
+"8740": "blacklist",
+"8741": "blacklist",
+"8742": "blacklist",
+"8743": "blacklist",
 "8744": "blacklist",
+"8745": "blacklist",
 "8746": "blacklist",
+"8747": "blacklist",
+"8748": "blacklist",
+"8749": "blacklist",
+"8750": "blacklist",
+"8751": "blacklist",
+"8752": "blacklist",
+"8753": "blacklist",
+"8754": "blacklist",
+"8755": "blacklist",
+"8756": "blacklist",
+"8757": "blacklist",
+"8758": "blacklist",
+"8759": "blacklist",
+"8760": "blacklist",
+"8761": "blacklist",
 "8762": "blacklist",
 "8763": "blacklist",
+"8764": "blacklist",
+"8765": "blacklist",
+"8766": "blacklist",
 "8767": "blacklist",
 "8768": "blacklist",
 "8769": "blacklist",
+"8770": "blacklist",
+"8771": "blacklist",
+"8772": "blacklist",
+"8773": "blacklist",
+"8774": "blacklist",
+"8775": "blacklist",
+"8776": "blacklist",
+"8777": "blacklist",
+"8778": "blacklist",
+"8779": "blacklist",
+"8780": "blacklist",
+"8781": "blacklist",
+"8782": "blacklist",
+"8783": "blacklist",
+"8784": "blacklist",
+"8785": "blacklist",
+"8786": "blacklist",
+"8787": "blacklist",
 "8788": "blacklist",
+"8789": "blacklist",
+"8790": "blacklist",
+"8791": "blacklist",
 "8799": "blacklist",
+"8800": "blacklist",
+"8801": "blacklist",
+"8802": "blacklist",
 "8803": "blacklist",
+"8804": "blacklist",
+"8805": "blacklist",
+"8806": "blacklist",
+"8807": "blacklist",
+"8808": "blacklist",
+"8809": "blacklist",
+"8810": "blacklist",
 "8827": "blacklist",
 "8828": "blacklist",
+"8829": "blacklist",
 "8856": "blacklist",
 "8857": "blacklist",
 "8858": "blacklist",
@@ -4166,6 +9418,47 @@
 "8902": "blacklist",
 "8903": "blacklist",
 "8904": "blacklist",
+"8905": "blacklist",
+"8906": "blacklist",
+"8907": "blacklist",
+"8908": "blacklist",
+"8909": "blacklist",
+"8910": "blacklist",
+"8911": "blacklist",
+"8912": "blacklist",
+"8913": "blacklist",
+"8914": "blacklist",
+"8915": "blacklist",
+"8916": "blacklist",
+"8917": "blacklist",
+"8918": "blacklist",
+"8919": "blacklist",
+"8920": "blacklist",
+"8926": "blacklist",
+"8927": "blacklist",
+"8931": "blacklist",
+"8932": "blacklist",
+"8933": "blacklist",
+"8934": "blacklist",
+"8935": "blacklist",
+"8936": "blacklist",
+"8937": "blacklist",
+"8938": "blacklist",
+"8939": "blacklist",
+"8940": "blacklist",
+"8941": "blacklist",
+"8942": "blacklist",
+"8943": "blacklist",
+"8944": "blacklist",
+"8951": "blacklist",
+"8952": "blacklist",
+"8953": "blacklist",
+"8954": "blacklist",
+"8955": "blacklist",
+"8956": "blacklist",
+"8957": "blacklist",
+"8958": "blacklist",
+"8959": "blacklist",
 "8971": "blacklist",
 "8972": "blacklist",
 "8973": "blacklist",
@@ -4179,6 +9472,30 @@
 "8983": "blacklist",
 "8984": "blacklist",
 "8993": "blacklist",
+"8999": "blacklist",
+"9000": "blacklist",
+"9001": "blacklist",
+"9002": "blacklist",
+"9003": "blacklist",
+"9004": "blacklist",
+"9005": "blacklist",
+"9006": "blacklist",
+"9007": "blacklist",
+"9008": "blacklist",
+"9009": "blacklist",
+"9010": "blacklist",
+"9011": "blacklist",
+"9012": "blacklist",
+"9013": "blacklist",
+"9014": "blacklist",
+"9016": "blacklist",
+"9017": "blacklist",
+"9018": "blacklist",
+"9019": "blacklist",
+"9020": "blacklist",
+"9021": "blacklist",
+"9022": "blacklist",
+"9023": "blacklist",
 "9024": "blacklist",
 "9025": "blacklist",
 "9026": "blacklist",
@@ -4186,14 +9503,120 @@
 "9028": "blacklist",
 "9029": "blacklist",
 "9030": "blacklist",
+"9032": "blacklist",
+"9033": "blacklist",
+"9034": "blacklist",
+"9036": "blacklist",
+"9037": "blacklist",
+"9038": "blacklist",
+"9039": "blacklist",
+"9040": "blacklist",
+"9041": "blacklist",
+"9042": "blacklist",
+"9043": "blacklist",
+"9044": "blacklist",
+"9045": "blacklist",
+"9046": "blacklist",
+"9047": "blacklist",
+"9048": "blacklist",
+"9049": "blacklist",
+"9050": "blacklist",
+"9054": "blacklist",
+"9055": "blacklist",
+"9056": "blacklist",
+"9057": "blacklist",
+"9058": "blacklist",
+"9059": "blacklist",
+"9060": "blacklist",
+"9061": "blacklist",
 "9065": "blacklist",
+"9068": "blacklist",
+"9069": "blacklist",
+"9070": "blacklist",
+"9071": "blacklist",
+"9072": "blacklist",
+"9073": "blacklist",
+"9074": "blacklist",
+"9075": "blacklist",
+"9077": "blacklist",
+"9078": "blacklist",
+"9079": "blacklist",
 "908": "blacklist",
+"9080": "blacklist",
+"9081": "blacklist",
+"9082": "blacklist",
+"9083": "blacklist",
+"9084": "blacklist",
+"9085": "blacklist",
+"9086": "blacklist",
+"9087": "blacklist",
+"9088": "blacklist",
+"9089": "blacklist",
 "909": "blacklist",
+"9090": "blacklist",
+"9091": "blacklist",
+"9092": "blacklist",
+"9093": "blacklist",
+"9094": "blacklist",
+"9095": "blacklist",
+"9096": "blacklist",
+"9097": "blacklist",
+"9098": "blacklist",
+"9099": "blacklist",
 "910": "blacklist",
+"9100": "blacklist",
+"9101": "blacklist",
+"9102": "blacklist",
+"9103": "blacklist",
+"9104": "blacklist",
+"9105": "blacklist",
+"9106": "blacklist",
+"9107": "blacklist",
+"9108": "blacklist",
+"9109": "blacklist",
 "911": "blacklist",
+"9110": "blacklist",
+"9111": "blacklist",
+"9112": "blacklist",
+"9113": "blacklist",
+"9114": "blacklist",
+"9115": "blacklist",
+"9116": "blacklist",
+"9117": "blacklist",
+"9118": "blacklist",
+"9120": "blacklist",
+"9121": "blacklist",
+"9122": "blacklist",
+"9123": "blacklist",
+"9124": "blacklist",
+"9125": "blacklist",
+"9126": "blacklist",
+"9127": "blacklist",
+"9128": "blacklist",
+"9129": "blacklist",
+"9131": "blacklist",
+"9132": "blacklist",
+"9136": "blacklist",
+"9137": "blacklist",
+"9141": "blacklist",
+"9142": "blacklist",
 "915": "blacklist",
+"9153": "blacklist",
+"9154": "blacklist",
+"9165": "blacklist",
 "9168": "blacklist",
+"9178": "blacklist",
+"9179": "blacklist",
+"9181": "blacklist",
+"9182": "blacklist",
+"9183": "blacklist",
+"9184": "blacklist",
+"9185": "blacklist",
+"9186": "blacklist",
+"9187": "blacklist",
+"9188": "blacklist",
 "91899": "map",
+"9190": "blacklist",
 "91900": "map",
 "91901": "map",
 "91902": "map",
@@ -4202,19 +9625,87 @@
 "91905": "map",
 "91906": "map",
 "91907": "map",
+"9191": "blacklist",
+"9194": "blacklist",
+"9195": "blacklist",
+"9196": "blacklist",
+"9197": "blacklist",
+"9198": "blacklist",
+"9200": "blacklist",
+"9201": "blacklist",
+"9202": "blacklist",
+"9203": "blacklist",
+"9204": "blacklist",
+"9205": "blacklist",
+"9206": "blacklist",
+"9208": "blacklist",
+"9209": "blacklist",
+"9210": "blacklist",
+"9211": "blacklist",
+"9213": "blacklist",
+"9221": "blacklist",
+"9222": "blacklist",
+"9223": "blacklist",
+"9224": "blacklist",
+"9225": "blacklist",
+"9226": "blacklist",
+"9227": "blacklist",
+"9228": "blacklist",
+"9229": "blacklist",
+"9230": "blacklist",
+"9232": "blacklist",
+"9233": "blacklist",
+"9234": "blacklist",
+"9235": "blacklist",
+"9236": "blacklist",
+"9237": "blacklist",
+"9238": "blacklist",
+"9239": "blacklist",
+"9240": "blacklist",
+"9241": "blacklist",
+"9242": "blacklist",
+"9243": "blacklist",
+"9244": "blacklist",
+"9245": "blacklist",
+"9246": "blacklist",
 "9247": "blacklist",
+"9248": "blacklist",
 "9249": "blacklist",
 "925": "blacklist",
+"9250": "blacklist",
+"9251": "blacklist",
+"9257": "blacklist",
+"9260": "blacklist",
+"9261": "blacklist",
+"9262": "blacklist",
+"9263": "blacklist",
+"9264": "blacklist",
+"9265": "blacklist",
+"9269": "blacklist",
+"9270": "blacklist",
+"9271": "blacklist",
 "9273": "blacklist",
 "9278": "blacklist",
 "9284": "blacklist",
 "9285": "blacklist",
 "9286": "blacklist",
+"9292": "blacklist",
+"9295": "blacklist",
 "9296": "blacklist",
 "9297": "blacklist",
 "9298": "blacklist",
+"9299": "blacklist",
+"9300": "blacklist",
+"9301": "blacklist",
+"9302": "blacklist",
+"9304": "blacklist",
+"9310": "blacklist",
 "9316": "blacklist",
+"9317": "blacklist",
+"9318": "blacklist",
 "9319": "blacklist",
+"9320": "blacklist",
+"9321": "blacklist",
 "9322": "blacklist",
 "9323": "blacklist",
 "9324": "blacklist",
@@ -4223,9 +9714,17 @@
 "9330": "blacklist",
 "9331": "blacklist",
 "9332": "blacklist",
+"9333": "blacklist",
+"9334": "blacklist",
+"9335": "blacklist",
+"9336": "blacklist",
+"9337": "blacklist",
+"9338": "blacklist",
 "9339": "blacklist",
 "934": "blacklist",
+"9341": "blacklist",
 "9342": "blacklist",
+"9343": "blacklist",
 "9344": "blacklist",
 "9346": "blacklist",
 "9347": "blacklist",
@@ -4234,7 +9733,6 @@
 "9353": "blacklist",
 "9354": "blacklist",
 "9357": "blacklist",
-"936": "blacklist",
 "9365": "blacklist",
 "9367": "blacklist",
 "9368": "blacklist",
@@ -4252,20 +9750,30 @@
 "9389": "blacklist",
 "93928": "blacklist",
 "9408": "blacklist",
+"9415": "blacklist",
+"9416": "blacklist",
+"9419": "blacklist",
+"9422": "blacklist",
 "94969": "blacklist",
 "95056": "blacklist",
 "9510": "blacklist",
 "9511": "blacklist",
+"95181": "blacklist",
 "9546": "blacklist",
 "9556": "blacklist",
 "9568": "blacklist",
 "9577": "blacklist",
 "9599": "blacklist",
+"96027": "blacklist",
+"96028": "blacklist",
 "9611": "blacklist",
 "96253": "blacklist",
 "96254": "blacklist",
 "96339": "map",
 "96383": "map",
+"96601": "map",
+"9664": "blacklist",
+"9665": "blacklist",
 "9681": "blacklist",
 "9684": "blacklist",
 "9695": "blacklist",
@@ -4280,6 +9788,11 @@
 "9755": "blacklist",
 "97583": "map",
 "9767": "blacklist",
+"98338": "blacklist",
+"98426": "blacklist",
+"98977": "blacklist",
+"98983": "blacklist",
+"99145": "blacklist",
 "9926": "blacklist",
 "99267": "blacklist",
 "9929": "blacklist",

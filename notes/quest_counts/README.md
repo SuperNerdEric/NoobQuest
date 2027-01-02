@@ -70,3 +70,9 @@ or objectives (a QuestieDB update, or a hand fix that swaps or adds an objective
 with the list of objectives to read; a count left behind for an objective the quest no longer has stops it too. No
 script fills or rewrites the table, and nothing is parsed from the pages: every entry is a person's (or a reading
 agent's) reading of the page.
+
+## QuestieDB refresh (2027-01-01)
+
+62 quests with new objectives were read twice blind (`notes/questie_refresh_20270101/counts_saved_a|b.jsonl`), all
+agreeing; 5 on their live page (`by: online`). 29 quests whose page Wowhead refused have counts from QuestieDB's quest
+log text (`by: log text`): check them against the page when it can be read.

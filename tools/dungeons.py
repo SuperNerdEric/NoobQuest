@@ -60,8 +60,8 @@ TABLE = {
     16620: ("Alcaz Prison", 48, 53, 60, "estimate"),
     16554: ("Blackmaw Hold", 55, 60, 75, "estimate"),
 }
-# area ids quests use for a dungeon besides the one above (Questie: The Shaper's Terrace quests use 16985)
-EXTRA_IDS = {3001: [16985]}
+# area ids quests use for a dungeon besides the one above (Questie: The Shaper's Terrace quests use 16667, before 16985)
+EXTRA_IDS = {3001: [16985, 16667]}
 # Entrances neither QuestieDB nor SPF has: (outdoor zone area id, x, y, source)
 MANUAL_ENTRANCES = {
     16550: (33, 21.4, 27.9, "gametruth.com / space4games.com: Sunken Hollow, underwater off western Stranglethorn"),
@@ -122,6 +122,9 @@ def build():
         mid = round((lo + hi) / 2)
         for nid, n in qdb.N.items():
             z = n.get('zoneID')
+            # no monsters of this dungeon: placeholder levels (9999: raid bosses), credit markers, and the Season of
+            # Discovery raid versions of the Classic dungeons (ids 200000-234999, see build_questdb.py)
+            if (n.get('maxLevel') or 0) >= 99 or (n.get('name') or '').startswith('[DNT]') or 200000 <= int(nid) < 235000: continue
             if (z in ids or PAR.get(z) in ids) and n.get('factionID') not in (35,):
                 # Forever's new dungeons have no NPC levels in QuestieDB: assume the middle of the dungeon's range
                 mobs.append({'id': int(nid), 'name': n.get('name'), 'minLevel': n.get('minLevel') or mid,
