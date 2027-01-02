@@ -21,9 +21,10 @@ refresh was 2026-12-08.
   per-faction quest correction files instead of one, and the real race / class / faction numbers.
 - `tools/dungeons.py`: The Shaper's Terrace quests moved to area 16667; placeholder level 9999 bosses, credit markers and
   Season of Discovery raid monsters are no dungeon monsters (they put Gnomeregan's average monster level at 668).
-- `tools/build_questdb.py`: a quest for some races of both sides keeps its races (Praise 93551 / 92102); Craftsman's
-  Writs are repeatable whatever QuestieDB says; `<NYI> <TXT>` is cut from names; a stub without giver and ender needs no
-  XP entry.
+- `tools/build_questdb.py`: a quest for some races of both sides keeps its races (Praise 93551 / 92102); a stub
+  without giver and ender needs no XP entry; drop rates read for quests of a later content phase are kept.
+- `nq_src/Router.lua`: an Attunement/Chain includes the quest that must be in the log first (Horde Onyxia: Blood and
+  Thunder 98325 before Warlord's Command 4903, page 98325, comment 2026-11-17 Deags).
 - `data/entity_fixes.json` (new, `tools/qdb.py`): NPC reactions Questie lost, object places it has wrong.
 
 ## Decided against
@@ -42,4 +43,6 @@ refresh was 2026-12-08.
   52+, after 5128) is the one a levelling player meets. Read them when Wowhead allows.
 - 5634-5637 Desperate Prayer: text says Rohan, ender is Laurena. 84318: Orthas (228619) probably starts it near
   Eastern Plaguelands 23.9,73.2. 84213: the Mech Arm's Tirisfal place is missing.
+- Craftsman's Writs (94004, 94212-94360) lost QuestieDB's repeatable flag though their pages say 'Type: Daily'. They
+  give no XP, so none is planned.
 - 1920 / 1960: the coffers' per-faction places (legacy/classicObjectFixes.lua) are not loaded.

@@ -131,7 +131,7 @@ end
 -- Hearthglen; both factions). The Key to Scholomance: Alliance from Chillwind Camp (Clear the Way ... 5505), Horde
 -- from the Bulwark (Scarlet Diversions ... 5511); both through Gadgetzan, Un'Goro's Fire Plume Ridge and Araj.
 -- Onyxia Attunement: Alliance from Dragonkin Menace (Burning Steppes) through Blackrock Depths, Stormwind and Blackrock
--- Spire to Drakefire Amulet (6502); Horde from Warlord's Command through Blackrock Spire, Desolace and Dustwallow
+-- Spire to Drakefire Amulet (6502); Horde from Blood and Thunder and Warlord's Command through Blackrock Spire, Desolace and Dustwallow
 -- Marsh to Blood of the Black Dragon Champion (6602).
 -- Seal of Ascension: the Upper Blackrock Spire key (both factions): the three gemstones and the Unadorned Seal from
 -- Lower Blackrock Spire (4742, from Vaelan inside), then Emberstrife in Dustwallow Marsh charges the seal (4743).
@@ -191,6 +191,9 @@ function R.ChainQuests(last)
 		local q = NQ.Q[id]
 		if not q then return end
 		for _, p in ipairs(q[F.PREALL] or {}) do walk(p, depth + 1) end
+		-- offered only once another quest is in the log (Warlord's Command: Blood and Thunder first, 98325)
+		local g = q[F.GATE]
+		if g and g ~= 0 and g[4] and g[4] ~= 0 then walk(g[4], depth + 1) end
 		local py = q[F.PREANY]
 		if py and #py > 0 then   -- one way in: the first step this character can take (our class's variant)
 			for _, p in ipairs(py) do if chainOurs(p) then walk(p, depth + 1); break end end
@@ -1982,7 +1985,12 @@ local function prereqsPlanned(q, done, turnAt, log, at)
 		for _, x in ipairs(g[1]) do if done[x] then return false end end   -- closed for good
 		log = log or {}
 		if g[3] > 0 and not log[g[3]] and not turnAt[g[3]] then return false end
-		if g[4] > 0 and not (done[g[4]] or log[g[4]] or turnAt[g[4]]) then return false end
+		if g[4] > 0 and not (done[g[4]] or log[g[4]]) then
+			-- offered only once that quest was taken: the pickup goes after its turn-in. Without a place in the order the
+			-- two tie at one NPC (Blood and Thunder and Warlord's Command, both Goretooth) and R.RouteOk throws it away
+			if not turnAt[g[4]] then return false end
+			after = max(after, turnAt[g[4]])
+		end
 	end
 	return true, after
 end

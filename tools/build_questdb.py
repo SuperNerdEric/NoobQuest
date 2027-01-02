@@ -1103,8 +1103,7 @@ def build(fac):
                 if o['kind'] == 'item' and not o.get('locations') and o.get('id') != q.get('sourceItemId'):
                     o['locations'] = [dict(sobj[0], count=1)]; o['fromStartObject'] = True
         flags = {
-            # (Craftsman's Writs: every page says 'Type: Daily'; QuestieDB dropped their flag in 2026-12)
-            'repeatable': bool((q.get('specialFlags') or 0) & 1) or (q.get('name') or '').startswith("Craftsman's Writ"),
+            'repeatable': bool((q.get('specialFlags') or 0) & 1),
             'dungeon': qdb.is_dungeon_quest(q),
             'escort': bool(ESCORT_RE.search(txt)),
             'timed': bool(re.search(r'time limit|within \d+ minutes|before time', txt, re.I)),
@@ -1194,7 +1193,7 @@ def build(fac):
                 spread += sum((yards(locs[0]['areaId'], (locs[0]['x'], locs[0]['y']), (l['x'], l['y'])) or 0) for l in locs[1:4] if l['areaId'] == locs[0]['areaId']) / 3
         t += spread / 7.0 / 60
         out[qid] = {
-            'id': int(qid), 'name': re.sub(r'\s*<(?:NYI|TXT)>', '', q.get('name') or '') or None, 'questLevel': lvl, 'requiredLevel': q.get('requiredLevel'),
+            'id': int(qid), 'name': q.get('name'), 'questLevel': lvl, 'requiredLevel': q.get('requiredLevel'),
             'requiredMaxLevel': q.get('requiredMaxLevel'), 'factions': f,
             'races': bits(q.get('requiredRaces'), RACES) if q.get('requiredRaces') and (len(f) < 2 or q['requiredRaces'] & 0xFF != 0xFF) else [],
             'classes': bits(q.get('requiredClasses'), CLASSES),

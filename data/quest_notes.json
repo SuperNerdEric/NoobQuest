@@ -1,5 +1,5 @@
 {
- "_about": "Hand-written sub-steps for quests whose data alone gives vague steps. Each step: text (< 20 words), uiMap, x, y (map %), minutes (work at that spot), haveItem (step done once the bags hold it) and/or objName (done when that client objective is finished). 'replaces' = objective names these steps stand in for. Sources noted per quest. Keys are quest IDs (comma-separated) or a label with 'match': {name, objective} - the notes then attach to every quest (both factions, every variant) with that name and objective. Optional: 'turnin' (text added to the turn-in step), 'accept' (text added to the accept step), per step 'doneQuest' (quest id: the step is done once that quest is turned in), 'acceptLast' (the giver offers the quest only once its sub-steps are done, e.g. a key in the bags: the accept goes after them), 'diesOnPurpose' (completing it means dying: never routed on Hardcore realms; clears the 'unknown objectives' flag the item would otherwise set). Maps without offline bounds (Shen'dralas) are placed in game. Optional per step: target ('A;B' NPC names the clickable verb targets and marks), friendly (true = star instead of skull). Optional 'via': waypoints {text, uiMap, x, y} (a cave entrance far from the spot right above the objective). Each becomes its own 'go' step before the objective: a checkpoint (not quest progress) reached within 15 yards, each after the one before it on that quest's path. Reached waypoints are shared by every quest using the same point and reset once the player is more than 80 yards from every path through them (waypoints, then objective). Both routers travel to the first one and charge the walk through the rest to the objective and back out as work. Optional per step: useItem (item ID; clicking the step's verb uses that item, after targeting 'target' if set). Steps that name the quest's provided item after a use-verb (Use/Throw/Drink/Open/Plant... the Pouch of Tomb Dust) get it automatically; useItem 0 turns that off. Optional per step: 'along' {uses, cooldown (s), awayFrom {uiMap, x, y}, yards, place} - the step is using its item `uses` times, `cooldown` seconds apart, anywhere in that zone at least `yards` from awayFrom (outside a town): the router does it while the route is out there anyway (the step's x, y is the spot used when it is not), and pins a line for it (see 'pin'); needs an item to use and an objName. Optional per step: 'pin' {zone (uiMap), awayFrom {uiMap, x, y, yards}, near {uiMap, x, y, yards}, text, place} - a line pinned on top of the window while the quest is open and the step not done: shown only in that zone / within `near`, greyed ('leave town first') within `awayFrom`, greyed while the step's item is on cooldown; its click uses the step's item or targets its NPC(s); progress n/N from objName; text defaults to the item and place, else the step text. 'along' steps pin by default.",
+ "_about": "Hand-written sub-steps for quests whose data alone gives vague steps. Each step: text (< 20 words), uiMap, x, y (map %), minutes (work at that spot), haveItem (step done once the bags hold it) and/or objName (done when that client objective is finished). 'replaces' = objective names these steps stand in for. Optional 'names': {objective number (from 1, questdb order): name} - the client's own progress line without its count, read from the quest's Wowhead page, for objectives the data names after an object or credit marker; the addon ticks a step off by finding this name in the client's line. Sources noted per quest. Keys are quest IDs (comma-separated) or a label with 'match': {name, objective} - the notes then attach to every quest (both factions, every variant) with that name and objective. Optional: 'turnin' (text added to the turn-in step), 'accept' (text added to the accept step), per step 'doneQuest' (quest id: the step is done once that quest is turned in), 'acceptLast' (the giver offers the quest only once its sub-steps are done, e.g. a key in the bags: the accept goes after them), 'diesOnPurpose' (completing it means dying: never routed on Hardcore realms; clears the 'unknown objectives' flag the item would otherwise set). Maps without offline bounds (Shen'dralas) are placed in game. Optional per step: target ('A;B' NPC names the clickable verb targets and marks), friendly (true = star instead of skull). Optional 'via': waypoints {text, uiMap, x, y} (a cave entrance far from the spot right above the objective). Each becomes its own 'go' step before the objective: a checkpoint (not quest progress) reached within 15 yards, each after the one before it on that quest's path. Reached waypoints are shared by every quest using the same point and reset once the player is more than 80 yards from every path through them (waypoints, then objective). Both routers travel to the first one and charge the walk through the rest to the objective and back out as work. Optional per step: useItem (item ID; clicking the step's verb uses that item, after targeting 'target' if set). Steps that name the quest's provided item after a use-verb (Use/Throw/Drink/Open/Plant... the Pouch of Tomb Dust) get it automatically; useItem 0 turns that off. Optional per step: 'along' {uses, cooldown (s), awayFrom {uiMap, x, y}, yards, place} - the step is using its item `uses` times, `cooldown` seconds apart, anywhere in that zone at least `yards` from awayFrom (outside a town): the router does it while the route is out there anyway (the step's x, y is the spot used when it is not), and pins a line for it (see 'pin'); needs an item to use and an objName. Optional per step: 'pin' {zone (uiMap), awayFrom {uiMap, x, y, yards}, near {uiMap, x, y, yards}, text, place} - a line pinned on top of the window while the quest is open and the step not done: shown only in that zone / within `near`, greyed ('leave town first') within `awayFrom`, greyed while the step's item is on cooldown; its click uses the step's item or targets its NPC(s); progress n/N from objName; text defaults to the item and place, else the step text. 'along' steps pin by default.",
  "3444": {
   "source": "user report 2026-12-04; chest spot from data/objects.json (Marvon's Chest, object 149036)",
   "replaces": [
@@ -686,6 +686,10 @@
  },
  "97663": {
   "source": "Wowhead Forever comments",
+  "names": {
+   "1": "Small rock rubbing",
+   "2": "Large rock rubbing"
+  },
   "replaces": [],
   "steps": [
    {
@@ -1804,6 +1808,10 @@
   ]
  },
  "96018": {
+  "names": {
+   "1": "Western pylon repaired",
+   "2": "Eastern pylon repaired"
+  },
   "source": "Wowhead Forever comments; Wowhead review: Wowhead Forever quest 96018 comments (Jahikoi, iriecolorado, Sevenfm)",
   "replaces": [],
   "steps": [
@@ -2564,6 +2572,9 @@
   ]
  },
  "95194": {
+  "names": {
+   "1": "Find Shaw's Agent in Theramore"
+  },
   "source": "Wowhead Forever comments",
   "replaces": [],
   "steps": [
@@ -3078,6 +3089,9 @@
   ]
  },
  "97485": {
+  "names": {
+   "1": "Spread incense"
+  },
   "source": "Wowhead Forever comments",
   "replaces": [
    "Prepared Incense"
@@ -6978,6 +6992,9 @@
   "turnin": "Upstairs in the house"
  },
  "28,29": {
+  "names": {
+   "1": "Complete the Trial of the Lake"
+  },
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 28 comments (14485, geekySmurfer, zoransis, Lorrain)",
@@ -8820,6 +8837,9 @@
   }
  },
  "95534": {
+  "names": {
+   "1": "Discover the fiery mystery of Strahnbrad"
+  },
   "replaces": [],
   "steps": [
    {
@@ -9641,18 +9661,46 @@
   "source": "Wowhead review: Wowhead Forever quest 732 comments (nerji, VictorVolts, PlasticLemonss)"
  },
  "735": {
-  "replaces": [],
+  "replaces": [
+   "Enchanted Sea Kelp",
+   "Hand of Dagun"
+  ],
   "steps": [
+   {
+    "text": "Kill Mirefin Oracles for the Enchanted Sea Kelp",
+    "uiMap": 1445,
+    "x": 58.8,
+    "y": 9.8,
+    "minutes": 10,
+    "target": "Mirefin Oracle",
+    "haveItem": 4639,
+    "useItem": 0
+   },
    {
     "text": "Use Enchanted Sea Kelp on the altar to summon Dagun",
     "uiMap": 1445,
     "x": 59.0,
     "y": 10.0,
     "minutes": 1,
-    "useItem": 4639
+    "useItem": 4639,
+    "objName": "Hand of Dagun"
+   },
+   {
+    "text": "Kill Dagun the Ravenous for the Hand of Dagun",
+    "uiMap": 1445,
+    "x": 59.7,
+    "y": 10.1,
+    "minutes": 3,
+    "target": "Dagun the Ravenous",
+    "useItem": 0,
+    "objName": "Hand of Dagun"
    }
   ],
-  "source": "Wowhead review: Wowhead Forever quest 735 comments (Thottbot, 9750, Allakhazam)"
+  "source": "Wowhead review: Wowhead Forever quest 735 comments (Thottbot, 9750, Allakhazam)",
+  "do": {
+   "1": "Kill Grel'borg the Miser",
+   "3": "Kill Mogh the Undying"
+  }
  },
  "762": {
   "replaces": [],
@@ -9971,6 +10019,12 @@
   "turnin": "Top floor of the house"
  },
  "2681": {
+  "names": {
+   "1": "Servants of Razelikh Freed",
+   "2": "Servants of Grol Freed",
+   "3": "Servants of Allistarj Freed",
+   "4": "Servants of Sevine Freed"
+  },
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 2681 comments (howa003, Sutasu, Thottbot)",
@@ -10565,6 +10619,12 @@
   "accept": "Middle floor of the Enclave"
  },
  "98067": {
+  "names": {
+   "1": "Cenarion Hold depths entrance",
+   "2": "Darnassus Bank",
+   "3": "Craftsman's Terrace Inn",
+   "4": "City Gate"
+  },
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 98067 comments (123user, PortageLakes)",
@@ -11650,6 +11710,9 @@
   "accept": "Hoofprints in grass outside inn"
  },
  "1273": {
+  "names": {
+   "1": "Question Reethe with Ogron"
+  },
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 1273 comments (Thottbot, FroRev, DavidJBower, Shaundel, Moklar)",
@@ -11918,6 +11981,10 @@
   "source": "Wowhead review: Wowhead Forever quest 9141 comments (Murre95)"
  },
  "96622": {
+  "names": {
+   "1": "Poultice Delivered to Enho",
+   "2": "Poultice Delivered to Maruke"
+  },
   "replaces": [
    "Poultice Delivered to Enho"
   ],
@@ -13659,6 +13726,9 @@
   "source": "Wowhead review: Wowhead Forever quest 95611 comments (Moundsniffer, hbivnm)"
  },
  "96003": {
+  "names": {
+   "1": "Bethra'zel slain"
+  },
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 96003 comments (horgs, coolbird)",
@@ -14588,6 +14658,11 @@
   }
  },
  "95165": {
+  "names": {
+   "1": "First Ship Charge planted",
+   "2": "Second Ship Charge planted",
+   "3": "Third Ship Charge planted"
+  },
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 95165 comments (IKLFax)",
@@ -15752,6 +15827,9 @@
   ]
  },
  "95885": {
+  "names": {
+   "2": "Willingly offer blood"
+  },
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 95885 comments (123user, badfreddyboy)",
@@ -17430,6 +17508,9 @@
   ]
  },
  "92753": {
+  "names": {
+   "1": "Explosives placed"
+  },
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 92753 comments (123user, Lejak, genaia)",
@@ -17950,6 +18031,9 @@
   ]
  },
  "1086": {
+  "names": {
+   "1": "Place the Toxic Fogger"
+  },
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 1086 comments (WokkaD, MorsGladius, Allakhazam)",
@@ -18748,11 +18832,22 @@
  },
  "736": {
   "replaces": [
+   "Enchanted Sea Kelp",
    "Hand of Dagun"
   ],
   "steps": [
    {
-    "text": "Use kelp on altar, kill Dagun",
+    "text": "Kill Mirefin Oracles for the Enchanted Sea Kelp",
+    "uiMap": 1445,
+    "x": 58.8,
+    "y": 9.8,
+    "minutes": 10,
+    "target": "Mirefin Oracle",
+    "haveItem": 4639,
+    "useItem": 0
+   },
+   {
+    "text": "Use kelp on altar, kill Dagun the Ravenous",
     "uiMap": 1445,
     "x": 60.0,
     "y": 10.0,
@@ -18762,7 +18857,11 @@
     "objName": "Hand of Dagun"
    }
   ],
-  "source": "Wowhead review: Wowhead Forever quest 736 comments (Thottbot, Allakhazam, 3013)"
+  "source": "Wowhead review: Wowhead Forever quest 736 comments (Thottbot, Allakhazam, 3013)",
+  "do": {
+   "1": "Kill Grel'borg the Miser",
+   "3": "Kill Mogh the Undying"
+  }
  },
  "1164": {
   "replaces": [],
@@ -19062,6 +19161,12 @@
   "source": "Wowhead review: Wowhead Forever quest 5096 comments (Allakhazam, Thottbot, ArxonHavenloft, Matsiftari)"
  },
  "5097": {
+  "names": {
+   "1": "Tower One marked",
+   "2": "Tower Two marked",
+   "3": "Tower Three marked",
+   "4": "Tower Four marked"
+  },
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 5097 comments (Thottbot, Allakhazam, MaXiiczek)",
@@ -19079,6 +19184,12 @@
   }
  },
  "5098": {
+  "names": {
+   "1": "Tower One marked",
+   "2": "Tower Two marked",
+   "3": "Tower Three marked",
+   "4": "Tower Four marked"
+  },
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 5098 comments (5665, 9646, LadyJessa, Thottbot, Allakhazam)",
@@ -19931,6 +20042,9 @@
   "viaLeash": 60
  },
  "92528": {
+  "names": {
+   "1": "Learn about the cultists' plans"
+  },
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 92528 comments (Tenderoni, kydbakep, nicebloke)",
@@ -20227,6 +20341,10 @@
   }
  },
  "92849": {
+  "names": {
+   "1": "Find Fillion Flamebreeze",
+   "2": "Carry Fillion Flamebreeze to safety while avoiding enemies"
+  },
   "replaces": [],
   "steps": [],
   "source": "Wowhead review: Wowhead Forever quest 92849 comments (saillaw, dreamgarden, neysa01)",
@@ -21069,6 +21187,9 @@
   }
  },
  "7029": {
+  "names": {
+   "1": "Vylestem Vines healed"
+  },
   "source": "use-item review",
   "replaces": [],
   "steps": [],
@@ -21077,6 +21198,9 @@
   }
  },
  "7041": {
+  "names": {
+   "1": "Vylestem Vines healed"
+  },
   "source": "use-item review",
   "replaces": [],
   "steps": [],
@@ -21381,5 +21505,91 @@
    "4": 271770,
    "5": 271770
   }
+ },
+ "4022": {
+  "source": "Wowhead Forever quest 4022 page",
+  "names": {
+   "2": "Proof Presented"
+  },
+  "replaces": [],
+  "steps": []
+ },
+ "4811": {
+  "source": "Wowhead Forever quest 4811 page",
+  "names": {
+   "1": "Locate the large, red crystal on Darkshore's eastern mountain range"
+  },
+  "replaces": [],
+  "steps": []
+ },
+ "6185": {
+  "source": "Wowhead Forever quest 6185 page",
+  "names": {
+   "4": "The Blightcaller Uncovered"
+  },
+  "replaces": [],
+  "steps": []
+ },
+ "7301": {
+  "source": "Wowhead Forever quest 7301 page; comments (46535) for which spot is whose",
+  "names": {
+   "1": "Ichman's Location Discovered",
+   "2": "Vipore's Location Discovered",
+   "3": "Slidore's Location Discovered"
+  },
+  "replaces": [],
+  "steps": []
+ },
+ "7302": {
+  "source": "Wowhead Forever quest 7302 page; comments (Skan, 37231) for which spot is whose",
+  "names": {
+   "1": "Guse's Location Discovered",
+   "2": "Jeztor's Location Discovered",
+   "3": "Mulverick's Location Discovered"
+  },
+  "replaces": [],
+  "steps": []
+ },
+ "9664": {
+  "source": "Wowhead Forever quest 9664 page",
+  "names": {
+   "1": "Capture Crown Guard Tower",
+   "2": "Capture Eastwall Tower",
+   "3": "Capture Northpass Tower",
+   "4": "Capture Plaguewood Tower"
+  },
+  "replaces": [],
+  "steps": []
+ },
+ "9665": {
+  "source": "Wowhead Forever quest 9665 page",
+  "names": {
+   "1": "Capture Crown Guard Tower",
+   "2": "Capture Eastwall Tower",
+   "3": "Capture Northpass Tower",
+   "4": "Capture Plaguewood Tower"
+  },
+  "replaces": [],
+  "steps": []
+ },
+ "93461": {
+  "source": "Wowhead Forever quest 93461 page (Coriella Calmbreeze runs the inn)",
+  "names": {
+   "1": "Speak with Rathiril Sunlance",
+   "2": "Speak with the Innkeeper"
+  },
+  "replaces": [],
+  "steps": []
+ },
+ "95511": {
+  "source": "Wowhead Forever quest 95511 page",
+  "names": {
+   "1": "Inspect the Striped Frostsaber",
+   "2": "Inspect the Striped Nightsaber",
+   "3": "Inspect the Spotted Frostsaber",
+   "4": "Inspect the Striped Dawnsaber"
+  },
+  "replaces": [],
+  "steps": []
  }
 }
